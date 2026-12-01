@@ -1,18 +1,13 @@
 /* ---------------------------------------------------------------------------
- * 01 Hero: three photographs blended in place, scalp concerns, then mist
+ * 01 Hero: three photographs faded in place, scalp concerns, then mist
  * into Section 02.
  *
  * hero-1, hero-2 and hero-3 are the same scene (same camera, light, leaves
  * and wall) with the guest, basin and waterfall turning towards the viewer.
  * They are stacked in ONE `.hero-scene` box, so they stay registered for
- * every crop, and blended by scroll: each incoming photograph fades in over
- * the outgoing one, which stays fully opaque beneath it, so the stage
- * background never shows. No zoom, slide or cut.
- *
- * `.hero-persist` is a masked copy of hero-1 over the stack: the leaves
- * (upper left) and the left strip of wall and blurred plants. Those parts
- * are identical in all three frames, so holding one copy keeps them
- * perfectly still and free of flicker while the guest turns beneath.
+ * every crop, and changed by scroll with an eased fade (no morph, zoom or
+ * slide): each incoming photograph fades in over the outgoing one, which
+ * stays opaque beneath it.
  *
  * Arrival: hero-1 full screen; the H1 ("Care in Harmony", set as an eyebrow)
  * and the display line rise a short way as they fade in, then P1 and the two
@@ -20,22 +15,24 @@
  *
  * One scrubbed GSAP timeline over a CSS-sticky stage, measured in svh of
  * scroll (TRACK below; matches --hero-scroll in index.css). Scrub has a soft
- * lag so fast scrolling stays fluid; it reverses cleanly and holds any blend
+ * lag so fast scrolling stays fluid; it reverses cleanly and holds any point
  * where the visitor stops:
  *     0– 20  hold on hero-1; the scroll cue goes
- *    20–125  hero-1 → hero-2. The copy stays exactly where it is
- *   125–150  on hero-2, the copy gives way
- *   150–180  "The KOMO approach" (eyebrow, H2, copy, About link) rises in,
- *            in the same copy space
- *   180–265  hold on hero-2 with the approach copy, long enough to read
- *   245–350  hero-2 → hero-3; the approach copy fades out with it (265–330)
+ *    42–102  hero-1 fades to hero-2, and the copy changes with it: the
+ *            opening copy gives way (45–70) and "The KOMO approach"
+ *            (eyebrow, H2, copy, About link) rises in, in the same copy
+ *            space (72–102), as hero-2 settles
+ *   102–265  hold on hero-2 with the approach copy, long enough to read
+ *   245–350  fading to hero-3 over 267–327; the approach copy fades out (265–330)
  *   350–505  hold on hero-3. Once hero-3 is fully in (by the scrubbed
  *            timeline, not the raw scroll), a 1.5 s delay, then the scalp
- *            dot, the connecting line and the three concern cards play in
- *            (timed, not scrubbed). Scrolling back before 350 reverses them.
- *            Scrolling down stops at 505 until all three cards are in and
- *            have been on screen for READ_MS, so the steam never starts
- *            over cards still arriving.
+ *            three concerns play in, top to bottom (timed, not scrubbed):
+ *            each one's point on her scalp, an angular leader line drawn
+ *            out from it (45° then level), then its card at the line's end.
+ *            Phones: no points or lines, the cards come in on their own.
+ *            Scrolling back before 350 reverses them. Scrolling down stops
+ *            at 505 until all three cards are in and have been on screen
+ *            for READ_MS, so the steam never starts over cards arriving.
  *
  * Steam into Section 02 (src/lib/steam.ts; a transparent WebGL overlay
  * above both sections). Transition 430–930, i.e. 0–100 % of its own range:
@@ -120,21 +117,43 @@ gsap.registerPlugin(ScrollTrigger);
 
 /** Scroll length of the sequence in svh; keep in step with --hero-scroll. */
 const TRACK = 930;
-/** Timeline point where hero-3 is fully in and sharp (end of its blend). */
+/** Timeline point where hero-3 counts as settled (the concerns may begin). */
 const THIRD_IN = 350;
 /** Timeline point where the steam begins; the scroll holds here until the
     three concern cards are in (see the hold in the timeline effect). */
 const STEAM_AT = 505;
 /** Reading time after the last card lands, before the steam may begin. */
 const READ_MS = 900;
-/** Peak softness (SVG blur, px) of the subject while two frames cross. */
-const SOFT = 4.5;
+
+/** Length of each frame's fade, in svh of scroll. */
+const FADE = 60;
+
+/** Leader line (desktop): how far it rises from the scalp point before
+    turning level (px), and where it meets the first card, from its top. */
+const RISE = 72;
+const LEAD_IN = 44;
+
+/** The hero's phone layout (photograph above, copy and cards beneath):
+    phones and portrait tablets. Matches index.css and App.tsx. */
+const HERO_PHONE = "(max-width: 720px), (orientation: portrait) and (max-width: 1100px)";
+
+/** Gap between the starts of the three callouts' reveals (s). */
+const REVEAL_STAGGER = 0.2;
+
+/** The concern shown on the right of her head on desktop (0-based), and
+    its gap from the screen's right edge (px). */
+const RIGHT_CARD = 1;
+const RIGHT_GAP = 24;
+
+/** hero-3's film plays slowed, so the water falls calmly. */
+const FILM_RATE = 0.5;
 
 /**
- * Places the scalp dot on its anchor in the photograph's box and draws the
- * connecting line from it to the concern cards: across to the cards' right
- * edge when they sit beside her (desktop), down to their top when they sit
- * below (phones). Rerun whenever the layout changes.
+ * Places the three scalp points on their anchors in the photograph's box
+ * and lays out a leader line from each to its concern card: a two-segment
+ * elbow (45° out from the point, then level to the card's title) when the
+ * cards sit beside her (desktop). Phones have no points or lines. Rerun
+ * whenever the layout changes.
  */
 function useLineGeometry(sectionRef: React.RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
@@ -144,36 +163,95 @@ function useLineGeometry(sectionRef: React.RefObject<HTMLElement | null>) {
     const layout = () => {
       for (const block of blocks) {
         const box = block.parentElement;
-        const anchor = box?.querySelector<HTMLElement>(".hero-dot-anchor");
-        const dot = block.querySelector<HTMLElement>(".hero-dot");
         const list = block.querySelector<HTMLElement>(".hero-concern-list");
-        const path = block.querySelector<SVGPathElement>(".hero-line path");
-        if (!box || !anchor || !dot || !list || !path) continue;
+        if (!box || !list) continue;
+        const anchors = Array.from(box.querySelectorAll<HTMLElement>(".hero-dot-anchor"));
+        const dots = Array.from(block.querySelectorAll<HTMLElement>(".hero-dot"));
+        const paths = Array.from(block.querySelectorAll<SVGPathElement>(".hero-line path"));
+        const cards = Array.from(block.querySelectorAll<HTMLElement>(".hero-concern"));
         const origin = block.getBoundingClientRect();
-        const a = anchor.getBoundingClientRect();
-        const l = list.getBoundingClientRect();
-        const dx = a.left + a.width / 2 - origin.left;
-        const dy = a.top + a.height / 2 - origin.top;
-        dot.style.left = `${dx}px`;
-        dot.style.top = `${dy}px`;
-        const left = l.left - origin.left;
-        const right = l.right - origin.left;
-        const top = l.top - origin.top;
-        let d: string;
-        if (right < dx - 40) {
-          const ex = right + 12;
-          const ey = top + l.height / 2;
-          const w = dx - ex;
-          d = `M${dx} ${dy} C${dx - w * 0.45} ${dy} ${ex + w * 0.35} ${ey} ${ex} ${ey}`;
-        } else {
-          // Cards below her (phones): arc out to the left of her face and
-          // down onto the first card, never across her features.
-          const ex = left + (right - left) / 6;
-          const ey = top - 10;
-          const h = ey - dy;
-          d = `M${dx} ${dy} C${ex - 12} ${dy} ${ex - 12} ${dy + h * 0.55} ${ex} ${ey}`;
+        // One scalp point per card, placed on its anchor.
+        const points = anchors.map((anchor, i) => {
+          const a = anchor.getBoundingClientRect();
+          const x = a.left + a.width / 2 - origin.left;
+          const y = a.top + a.height / 2 - origin.top;
+          if (dots[i]) {
+            dots[i].style.left = `${x}px`;
+            dots[i].style.top = `${y}px`;
+          }
+          return [x, y] as const;
+        });
+        // Beside her (desktop): the cards hang so the first line rises RISE
+        // from its point before turning level. Phones: no lines.
+        const beside = !window.matchMedia(HERO_PHONE).matches;
+        const first = points[0];
+        const level = first ? Math.max(origin.height * 0.16, first[1] - RISE) : 0;
+        list.style.top = beside && first ? `${level - LEAD_IN}px` : "";
+        list.style.translate = beside && first ? "0 0" : "";
+        if (!beside) {
+          for (const card of cards) card.style.left = card.style.top = "";
+          continue;
         }
-        path.setAttribute("d", d);
+        const l = list.getBoundingClientRect();
+        const listLeft = l.left - origin.left;
+        const listTop = l.top - origin.top;
+        const face = box.querySelector(".hero-face-zone")?.getBoundingClientRect();
+        const header = document.querySelector(".site-header")?.getBoundingClientRect();
+        const minTop = (header ? header.bottom - origin.top : 0) + 14;
+        const firstCard = cards[0];
+        cards.forEach((card, i) => {
+          const point = points[i];
+          const path = paths[i];
+          if (!point || !path) return;
+          const [dx, dy] = point;
+          if (i === RIGHT_CARD && firstCard) {
+            // 02 on the right, its top about halfway down 01, against the
+            // right edge. If that would cover her face, it rests above her
+            // head instead, title only.
+            card.classList.remove("is-compact");
+            const right = origin.width - RIGHT_GAP;
+            const place = () => {
+              const w = card.offsetWidth;
+              const h = card.offsetHeight;
+              return { w, h, left: right - w };
+            };
+            let { w, h, left } = place();
+            let top = listTop + firstCard.offsetTop + firstCard.offsetHeight / 2;
+            const covers = (t: number, ht: number, lf: number) =>
+              !!face &&
+              lf < face.right - origin.left + 4 &&
+              t + ht > face.top - origin.top - 8 &&
+              t < face.bottom - origin.top;
+            const fits = !covers(top, h, left) && left > dx + 40;
+            if (!fits) {
+              card.classList.add("is-compact");
+              ({ w, h, left } = place());
+              top = minTop;
+            }
+            card.style.left = `${left - listLeft}px`;
+            card.style.top = `${top - listTop}px`;
+            if (fits) {
+              // To its left edge, at the title: 45° then level.
+              const ey = top + LEAD_IN;
+              const kx = Math.min(left - 30, dx + Math.abs(dy - ey));
+              path.setAttribute("d", `M${dx} ${dy} L${kx} ${ey} L${left} ${ey}`);
+            } else {
+              // Up to its bottom edge: 45° up and out, then straight up.
+              const bottom = top + h;
+              const tx = Math.min(left + w - 24, Math.max(left + 24, dx + Math.max(0, dy - bottom - 24)));
+              const run = Math.min(Math.abs(tx - dx), Math.max(0, dy - bottom));
+              const kx = dx + Math.sign(tx - dx) * run;
+              path.setAttribute("d", `M${dx} ${dy} L${kx} ${dy - run} L${kx} ${bottom}`);
+            }
+            return;
+          }
+          // 01 and 03: 45° out from the point, then level to the card's
+          // right edge at its title (offsets ignore the entry y).
+          const ex = listLeft + card.offsetLeft + card.offsetWidth;
+          const ey = listTop + card.offsetTop + LEAD_IN;
+          const kx = Math.max(ex + 60, dx - Math.abs(dy - ey));
+          path.setAttribute("d", `M${dx} ${dy} L${kx} ${ey} L${ex} ${ey}`);
+        });
       }
     };
     layout();
@@ -258,7 +336,7 @@ export function Hero() {
     return () => ctx.revert();
   }, [still]);
 
-  // 01.2 Three photographs blended in place, scrubbed by scroll.
+  // 01.2 Three photographs faded in place, scrubbed by scroll.
   useLayoutEffect(() => {
     const section = sectionRef.current;
     if (still || !section) return;
@@ -287,40 +365,28 @@ export function Hero() {
       // opaque beneath it. autoAlpha hides a layer completely (and from the
       // header's brightness check) while it is not showing.
       //
-      // Her head moves between frames, so a plain crossfade would show two
-      // faces. Each blend is a focus pull instead: the subject layer softens
-      // (SVG blur, edges duplicated so nothing shows at the frame edge), the
-      // photographs cross while it is soft, then it sharpens on the new
-      // frame. The leaves and left edge (.hero-persist) stay sharp throughout.
-      const soften = section.querySelector<SVGFEGaussianBlurElement>("#hero-soften feGaussianBlur");
-      const subject = section.querySelector<HTMLElement>(".hero-subject");
-      const focus = { blur: 0 };
-      const applyFocus = () => {
-        if (!soften || !subject) return;
-        soften.setAttribute("stdDeviation", focus.blur.toFixed(2));
-        subject.style.filter = focus.blur > 0.05 ? "url(#hero-soften)" : "";
-      };
-      const blend = (layer: HTMLElement | null, at: number) => {
-        tl.to(focus, { blur: SOFT, duration: 32, ease: "sine.inOut", onUpdate: applyFocus }, at)
-          .to(focus, { blur: 0, duration: 32, ease: "sine.inOut", onUpdate: applyFocus }, at + 73);
+      // Each frame fades in over the last (which stays opaque beneath, so
+      // nothing shows through), eased in and out, centred on 72 and 297.
+      const fade = (layer: HTMLElement | null, at: number) => {
         if (layer) {
-          tl.fromTo(layer, { autoAlpha: 0 }, { autoAlpha: 1, duration: 55, ease: "sine.inOut" }, at + 25);
+          tl.fromTo(layer, { autoAlpha: 0 }, { autoAlpha: 1, duration: FADE, ease: "power2.inOut" }, at - FADE / 2);
         }
       };
-      blend(second, 20); // 20–125
-      blend(third, 245); // 245–350
+      fade(second, 72); // 42–102
+      fade(third, 297); // 267–327
 
-      // The copy holds through hero-1 → hero-2. Landed on hero-2, it gives
-      // way to the approach copy (same copy space), which holds long enough
-      // to read, then fades as hero-3 crosses in. autoAlpha keeps hidden
-      // links out of reach.
-      if (copy) tl.to(copy, { autoAlpha: 0, y: -10, duration: 25, ease: "power1.in" }, 125);
+      // The copy changes with the photograph: the opening copy gives way in
+      // the first half of the hero-1 → hero-2 fade, the approach copy (same
+      // copy space) rises in over the second half, holds long enough to
+      // read, then fades as hero-3 comes in. autoAlpha keeps hidden links
+      // out of reach.
+      if (copy) tl.to(copy, { autoAlpha: 0, y: -10, duration: 25, ease: "power1.in" }, 45);
       if (approachCopy) {
         tl.fromTo(
           approachCopy,
           { autoAlpha: 0, y: 18 },
           { autoAlpha: 1, y: 0, duration: 30, ease: "power1.out" },
-          150,
+          72,
         ).to(approachCopy, { autoAlpha: 0, duration: 65, ease: "power1.inOut" }, 265);
       }
 
@@ -342,26 +408,42 @@ export function Hero() {
       }
       tl.set({}, {}, TRACK);
 
-      // Scalp dot → line → cards: timed, started 1.5 s after hero-3 is in.
+      // Each concern in turn, top to bottom: its scalp point, its leader
+      // line drawn out from the point, then its card at the line's end.
+      // Timed, started 1.5 s after hero-3 is in. Phones: no points or
+      // lines (hidden in CSS), so the cards simply come in.
       const reveal = gsap.timeline({ paused: true });
-      reveal
-        .fromTo(
-          ".hero-dot",
-          { autoAlpha: 0, scale: 0 },
-          { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(2.2)" },
-        )
-        .fromTo(
-          ".hero-line path",
-          { strokeDashoffset: 1, autoAlpha: 1 },
-          { strokeDashoffset: 0, duration: 0.75, ease: "power2.inOut" },
-          0.3,
-        )
-        .fromTo(
-          ".hero-concern",
-          { autoAlpha: 0, y: 16 },
-          { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.16, ease: "power2.out" },
-          0.85,
+      const dotEls = gsap.utils.toArray<HTMLElement>(".hero-concerns .hero-dot");
+      const pathEls = gsap.utils.toArray<SVGPathElement>(".hero-line path");
+      const cardEls = gsap.utils.toArray<HTMLElement>(".hero-concern");
+      // 01 → 02 → 03, starts REVEAL_STAGGER apart and overlapping: the dot
+      // fades in, the line draws towards the box, and the glass box fades
+      // in softly as the line reaches its edge.
+      cardEls.forEach((card, i) => {
+        const at = i * REVEAL_STAGGER;
+        if (dotEls[i]) {
+          reveal.fromTo(
+            dotEls[i],
+            { autoAlpha: 0 },
+            { autoAlpha: 1, duration: 0.3, ease: "sine.out" },
+            at,
+          );
+        }
+        if (pathEls[i]) {
+          reveal.fromTo(
+            pathEls[i],
+            { strokeDashoffset: 1, autoAlpha: 1 },
+            { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" },
+            at + 0.15,
+          );
+        }
+        reveal.fromTo(
+          card,
+          { autoAlpha: 0, y: 8 },
+          { autoAlpha: 1, y: 0, duration: 0.55, ease: "sine.out" },
+          at + 0.55,
         );
+      });
 
       // The steam waits for the concerns: scrolling down holds just before
       // the steam begins until all three cards are in, plus READ_MS to take
@@ -377,8 +459,26 @@ export function Hero() {
 
       let wait: gsap.core.Tween | null = null;
       let shown = false;
+      // hero-3 is a short looping film: it plays only while it is on screen
+      // (from the start of its fade until the steam has fully covered it).
+      const film = third instanceof HTMLVideoElement ? third : null;
+      let filmOn = false;
+      const syncFilm = () => {
+        if (!film) return;
+        const on = tl.time() > 267 && tl.time() < 765;
+        if (on === filmOn) return;
+        filmOn = on;
+        if (on) {
+          film.defaultPlaybackRate = film.playbackRate = FILM_RATE;
+          film.play().catch(() => {});
+        }
+        else film.pause();
+      };
       tl.eventCallback("onUpdate", () => {
-        const inThird = tl.time() >= THIRD_IN;
+        syncFilm();
+        // On hero-3 until the vapour reaches the concerns (640): leaving in
+        // either direction cancels a pending reveal.
+        const inThird = tl.time() >= THIRD_IN && tl.time() < 640;
         if (inThird === shown) return;
         shown = inThird;
         wait?.kill();
@@ -407,17 +507,31 @@ export function Hero() {
       // A few steps short of it, so not a wisp shows while the hold is on.
       const holdY = () =>
         trigger.start + ((STEAM_AT - 6) / TRACK) * (trigger.end - trigger.start);
-      const held = () => !ready && window.scrollY >= holdY() - 1;
+      // Jumps skip the hold: an in-page link (header menu, booking), a
+      // hash change, or any jump of more than a screen in one step (e.g.
+      // a treatment box entering Section 03). Back above the hold, it
+      // re-arms.
+      let skipped = false;
+      const held = () => !ready && !skipped && window.scrollY >= holdY() - 1;
       let lastY: number | null = null;
       const onScroll = () => {
         const y = window.scrollY;
         const limit = holdY();
+        if (skipped && y < limit - 2) skipped = false;
+        const jump = lastY !== null && Math.abs(y - lastY) > window.innerHeight * 1.5;
+        if (jump && y > limit) skipped = true;
         // Only a pass that crosses the hold from above is held (not a
         // reload or a link that lands further down).
-        if (!ready && lastY !== null && lastY <= limit + 2 && y > limit + 1) {
+        if (!ready && !skipped && lastY !== null && lastY <= limit + 2 && y > limit + 1) {
           window.scrollTo({ top: limit, behavior: "instant" });
         }
         lastY = window.scrollY;
+      };
+      const skip = () => {
+        skipped = true;
+      };
+      const onClick = (event: MouseEvent) => {
+        if ((event.target as Element | null)?.closest?.("a[href^='#']")) skip();
       };
       const onWheel = (event: WheelEvent) => {
         if (event.deltaY > 0 && held()) event.preventDefault();
@@ -439,6 +553,8 @@ export function Hero() {
       window.addEventListener("touchstart", onTouchStart, { passive: true });
       window.addEventListener("touchmove", onTouchMove, { passive: false });
       window.addEventListener("keydown", onKey);
+      window.addEventListener("hashchange", skip);
+      document.addEventListener("click", onClick, true);
       onScroll();
       return () => {
         readyTimer?.kill();
@@ -447,6 +563,8 @@ export function Hero() {
         window.removeEventListener("touchstart", onTouchStart);
         window.removeEventListener("touchmove", onTouchMove);
         window.removeEventListener("keydown", onKey);
+        window.removeEventListener("hashchange", skip);
+        document.removeEventListener("click", onClick, true);
       };
     }, section);
     return () => ctx.revert();
@@ -457,16 +575,24 @@ export function Hero() {
 
   const concernsBlock = (
     <div className="hero-concerns">
+      {/* Three angular leader lines, one per card, each from its own
+          point on her scalp (positioned in the photograph's own box). */}
       <svg className="hero-line" aria-hidden="true">
-        <path pathLength={1} />
+        {heroConcerns.cards.map((card) => (
+          <path key={card.title} pathLength={1} />
+        ))}
       </svg>
-      {/* On her scalp, positioned in the photograph's own box (see CSS). */}
-      <span className="hero-dot" aria-hidden="true" />
+      {heroConcerns.cards.map((card) => (
+        <span key={card.title} className="hero-dot" aria-hidden="true" />
+      ))}
       <div className="hero-concern-list">
         <p className="visually-hidden">{heroConcerns.label}</p>
         <ul>
           {heroConcerns.cards.map((card, index) => (
-            <li className="hero-concern" key={card.title}>
+            <li
+              className={`hero-concern${index === RIGHT_CARD ? " hero-concern-right" : ""}`}
+              key={card.title}
+            >
               <span className="hero-concern-index" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>
@@ -504,12 +630,15 @@ export function Hero() {
   const thirdScene = (
     <div className="hero-scene">
       <img
-        className="hero-photo"
+        className="hero-photo hero-photo-close"
         src={images.hero.third.src}
         alt={images.hero.third.alt}
         loading="lazy"
       />
       <span className="hero-dot-anchor" aria-hidden="true" />
+      <span className="hero-dot-anchor hero-dot-anchor-2" aria-hidden="true" />
+      <span className="hero-dot-anchor hero-dot-anchor-3" aria-hidden="true" />
+      <span className="hero-face-zone" aria-hidden="true" />
     </div>
   );
 
@@ -555,31 +684,28 @@ export function Hero() {
                   alt=""
                   aria-hidden="true"
                 />
-                <img
-                  className="hero-photo hero-photo-third"
-                  src={images.hero.third.src}
-                  alt={images.hero.third.alt}
+                {/* hero-3 as a short, silent, looping film; its first frame
+                    (the still) shows until it plays (Hero.tsx timeline). */}
+                <video
+                  className="hero-photo hero-photo-third hero-photo-close"
+                  src={images.hero.third.video}
+                  poster={images.hero.third.src}
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  role="img"
+                  aria-label={images.hero.third.alt}
                 />
               </div>
-              {/* The still parts of the scene, held from hero-1. */}
-              <img
-                className="hero-photo hero-persist"
-                src={images.hero.first.src}
-                alt=""
-                aria-hidden="true"
-              />
               <span className="hero-dot-anchor" aria-hidden="true" />
+      <span className="hero-dot-anchor hero-dot-anchor-2" aria-hidden="true" />
+      <span className="hero-dot-anchor hero-dot-anchor-3" aria-hidden="true" />
+      <span className="hero-face-zone" aria-hidden="true" />
             </>
           )}
         </div>
         <div className="hero-shade" aria-hidden="true" />
-        {still ? null : (
-          <svg className="hero-filters" aria-hidden="true" focusable="false">
-            <filter id="hero-soften" x="0" y="0" width="100%" height="100%">
-              <feGaussianBlur stdDeviation="0" edgeMode="duplicate" />
-            </filter>
-          </svg>
-        )}
         {still ? null : concernsBlock}
         <div className="hero-copy">
           <h1 className="hero-eyebrow" id="hero-heading">

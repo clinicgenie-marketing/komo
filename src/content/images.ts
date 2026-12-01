@@ -55,6 +55,10 @@ export const images = {
       src: "/images/placeholders/hero-3.png",
       alt: "The guest rests at the basin facing forward, eyes closed, as a sheet of water falls over her hairline",
       placeholder: false,
+      // The same frame as a short looping film (fixed camera; the water
+      // falls and the basin ripples). Played in the scrubbed hero only;
+      // reduced motion keeps the still.
+      video: "/videos/hero-3.mp4",
     },
   },
 

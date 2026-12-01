@@ -16,7 +16,7 @@ import {
   menuLinks,
 } from "@/content/header";
 import { Hero } from "@/sections/Hero";
-import { Concerns } from "@/sections/Concerns";
+// import { Concerns } from "@/sections/Concerns";
 // import { SessionsAndRange } from "@/sections/SessionsAndRange";
 // import { FirstVisitJourney } from "@/sections/FirstVisitJourney";
 // import { Outlets } from "@/sections/Outlets";
@@ -231,7 +231,7 @@ const HERO_TONES: Record<"desktop" | "mobile", Record<1 | 2 | 3, FrameTones>> = 
 };
 
 /** Matches the hero's phone crop breakpoint (index.css). */
-const HERO_MOBILE = "(max-width: 720px)";
+const HERO_MOBILE = "(max-width: 720px), (orientation: portrait) and (max-width: 1100px)";
 
 const visible = (element: Element | null, min = 0.5) =>
   !!element && Number(getComputedStyle(element).opacity) >= min;
@@ -621,8 +621,8 @@ export default function App() {
       {/* Sections are built one at a time; see docs/homepage/KOMO_HOMEPAGE_BASELINE.md. */}
       <main id="main">
         <Hero />
-        <Concerns />
         {/* Hidden for now (owner's request); restore when ready:
+        <Concerns />
         <SessionsAndRange />
         <FirstVisitJourney />
         <Outlets />
