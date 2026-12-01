@@ -43,11 +43,16 @@ export const images = {
     // and Section 01 reveals the water over it on the first scroll. Until
     // then the sequence holds on `first`.
     dry: null as ImageSlot | null,
-    // Supplied photograph: the guest facing the camera, eyes closed, as the
-    // waterfall runs over her hairline into the basin. (Previous frame,
-    // hero-2.png, is kept in the folder.)
+    // Supplied photographs: the same scene, the guest turning towards the
+    // camera. hero-1 profile, hero-2 three-quarter, hero-3 facing forward.
+    // Same camera, framing and light, so Section 01 can blend them in place.
     second: {
-      src: "/images/placeholders/hero-2-front.png",
+      src: "/images/placeholders/hero-2.png",
+      alt: "The guest turns slightly towards the camera, eyes closed, as water falls over her hair into the basin",
+      placeholder: false,
+    },
+    third: {
+      src: "/images/placeholders/hero-3.png",
       alt: "The guest rests at the basin facing forward, eyes closed, as a sheet of water falls over her hairline",
       placeholder: false,
     },

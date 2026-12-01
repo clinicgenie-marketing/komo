@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  type Variants,
+} from "motion/react";
 import { Arrow } from "@/components/Arrow";
-import { WaveCorner } from "@/components/WaveCorner";
 import { arrangeVisit } from "@/content/arrangeVisit";
 import {
   HEADER_CTA,
@@ -12,12 +17,6 @@ import {
 } from "@/content/header";
 import { Hero } from "@/sections/Hero";
 import { Concerns } from "@/sections/Concerns";
-import { Sessions } from "@/sections/Sessions";
-import { FirstVisit } from "@/sections/FirstVisit";
-import { ProductRange } from "@/sections/ProductRange";
-import { Outlets } from "@/sections/Outlets";
-import { Reviews } from "@/sections/Reviews";
-import { ArrangeVisit } from "@/sections/ArrangeVisit";
 import { SiteFooter } from "@/sections/Footer";
 
 /* ---------------------------------------------------------------------------
@@ -43,9 +42,10 @@ const bookingVariants: Variants = {
 // down, so the contour inside it never moves (design rule: lines stay still,
 // panels uncover them). Visibility is hidden once closed, so closed links
 // leave the tab order.
+// The compact glass panel slides down from the top edge of the page.
 const menuPanelVariants: Variants = {
-  open: { clipPath: "inset(0% 0% 0% 0%)", visibility: "visible" },
-  closed: { clipPath: "inset(0% 0% 100% 0%)", transitionEnd: { visibility: "hidden" } },
+  open: { y: "0%", visibility: "visible" },
+  closed: { y: "-110%", transitionEnd: { visibility: "hidden" } },
 };
 
 // The links follow, each dropping a short way into place.
@@ -188,6 +188,75 @@ function headerSurface(header: HTMLElement, y: number) {
   return toneBeneath(header, width / 2, y, true) === "light" ? "green" : "ivory";
 }
 
+/* ---- Header contrast over the hero's three frames ----
+ * Explicit per-frame settings for the left (Menu), centre (wordmark) and
+ * right (language + booking) groups, measured against the real crops with
+ * the hero's shade applied (WCAG contrast of each ink on the background
+ * behind the group; ≥ 4.5 for the 12–13px labels):
+ *
+ *   desktop  Menu   green 6.1 over the ivory veil (ivory 1.5) → green
+ *            mark   green 6.8–7.8 on all frames → green
+ *            right  green 4.4 / 5.1 / 5.6 → green, light scrim on 1 and 2
+ *   phones   all mid-tone (L 0.30–0.45): ivory 1.6–2.3, green 3.0–4.1
+ *            → green everywhere, light scrim behind Menu and the booking
+ *            group; the wordmark (a graphic, ≥ 3:1) goes without.
+ *
+ * Tones are the same either side of every crossfade, so they never flip
+ * mid-blend; only a scrim changes, and only once the next frame takes over
+ * (its layer passes half opacity).
+ */
+type Tone = "light" | "dark";
+type Scrim = "light" | "dark" | null;
+type GroupTone = { tone: Tone; scrim: Scrim };
+type FrameTones = { menu: GroupTone; mark: GroupTone; actions: GroupTone };
+
+const green: GroupTone = { tone: "dark", scrim: null };
+const greenLifted: GroupTone = { tone: "dark", scrim: "light" };
+
+const HERO_TONES: Record<"desktop" | "mobile", Record<1 | 2 | 3, FrameTones>> = {
+  desktop: {
+    1: { menu: green, mark: green, actions: greenLifted },
+    2: { menu: green, mark: green, actions: greenLifted },
+    3: { menu: green, mark: green, actions: green },
+  },
+  mobile: {
+    1: { menu: greenLifted, mark: green, actions: greenLifted },
+    2: { menu: greenLifted, mark: green, actions: greenLifted },
+    3: { menu: greenLifted, mark: green, actions: greenLifted },
+  },
+};
+
+/** Matches the hero's phone crop breakpoint (index.css). */
+const HERO_MOBILE = "(max-width: 720px)";
+
+const visible = (element: Element | null, min = 0.5) =>
+  !!element && Number(getComputedStyle(element).opacity) >= min;
+
+/** Which hero frame (1–3) is behind the header line, or null if none. */
+function heroFrameAt(y: number): 1 | 2 | 3 | null {
+  const hero = document.querySelector<HTMLElement>(".hero");
+  if (!hero) return null;
+  const within = (element: Element | null) => {
+    if (!element) return false;
+    const rect = element.getBoundingClientRect();
+    return rect.top <= y && rect.bottom > y;
+  };
+  if (hero.classList.contains("is-scrubbed")) {
+    const stage = hero.querySelector(".hero-stage");
+    // Once the mist reaches the header, the page's own tones take over.
+    if (!within(stage) || visible(hero.querySelector(".hero-fog"))) return null;
+    if (visible(hero.querySelector(".hero-photo-third"))) return 3;
+    if (visible(hero.querySelector(".hero-photo-second"))) return 2;
+    return 1;
+  }
+  // Reduced motion: the frames follow one another in flow.
+  if (within(hero.querySelector(".hero-stage"))) return 1;
+  const flow = hero.querySelectorAll(".hero-third");
+  if (within(flow[0])) return 2;
+  if (within(flow[1])) return 3;
+  return null;
+}
+
 function useHeaderTones(headerRef: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const header = headerRef.current;
@@ -195,13 +264,43 @@ function useHeaderTones(headerRef: React.RefObject<HTMLElement | null>) {
     const controls = Array.from(
       header.querySelectorAll<HTMLElement>(".menu-toggle, .wordmark, .header-lang, .header-cta"),
     );
+    const groups = {
+      menu: header.querySelector<HTMLElement>(".menu-toggle"),
+      mark: header.querySelector<HTMLElement>(".wordmark"),
+      actions: header.querySelector<HTMLElement>(".header-actions"),
+    };
+    const members = {
+      menu: [groups.menu],
+      mark: [groups.mark],
+      actions: [header.querySelector<HTMLElement>(".header-lang"), header.querySelector<HTMLElement>(".header-cta")],
+    };
+    const setScrim = (element: HTMLElement | null, scrim: Scrim) => {
+      if (!element) return;
+      if (scrim) element.dataset.scrim = scrim;
+      else delete element.dataset.scrim;
+    };
     let frame = 0;
     let until = 0;
     const update = () => {
       // An open dropdown (Radix) turns pointer events off on the page, which
       // hides everything from elementsFromPoint: hold the current tones.
       if (document.body.style.pointerEvents === "none") return;
-      const y = header.offsetHeight / 2;
+      // The floating bar carries its own ivory surface (index.css).
+      if (header.dataset.layout === "floating") return;
+      // The bar's own centre line (it sits --header-top below the edge).
+      const bar = header.getBoundingClientRect();
+      const y = bar.top + bar.height / 2;
+      const frame = heroFrameAt(y);
+      if (frame) {
+        const tones = HERO_TONES[window.matchMedia(HERO_MOBILE).matches ? "mobile" : "desktop"][frame];
+        if (header.dataset.surface !== "clear") header.dataset.surface = "clear";
+        for (const key of ["menu", "mark", "actions"] as const) {
+          setScrim(groups[key], tones[key].scrim);
+          for (const control of members[key]) if (control) control.dataset.tone = tones[key].tone;
+        }
+        return;
+      }
+      for (const group of Object.values(groups)) setScrim(group, null);
       const surface = headerSurface(header, y);
       if (header.dataset.surface !== surface) header.dataset.surface = surface;
       for (const control of controls) {
@@ -273,6 +372,13 @@ function LanguageSwitch({
 
 type Panel = "menu" | "booking" | null;
 
+/** Within this many px of the top, the header is the full-width bar. */
+const TOP_ZONE = 24;
+/** Downward travel (px) before the bar glides out. */
+const HIDE_AFTER = 16;
+/** Upward travel (px) before it returns as the floating bar. */
+const SHOW_AFTER = 10;
+
 function SiteHeader() {
   const [panel, setPanel] = useState<Panel>(null);
   // Toggle state only for now; the Chinese site is connected here later.
@@ -286,6 +392,55 @@ function SiteHeader() {
   const bookingOpen = panel === "booking";
 
   useHeaderTones(headerRef);
+
+  // Floating behaviour (motion reference: Aceternity Floating Navbar). Real
+  // page scroll in px, not the hero's timeline: full width at the top; away
+  // from it, the bar glides out on the way down and returns as a compact
+  // floating bar on the way up. Direction only counts once the page has
+  // travelled a few px one way, so trackpad jitter can't make it flicker.
+  const { scrollY } = useScroll();
+  const [mode, setMode] = useState<"top" | "hidden" | "floating">(() =>
+    window.scrollY < TOP_ZONE ? "top" : "floating",
+  );
+  const [layout, setLayout] = useState<"full" | "floating">(mode === "top" ? "full" : "floating");
+  const [focusWithin, setFocusWithin] = useState(false);
+  const travel = useRef({ last: window.scrollY, anchor: window.scrollY, dir: 0 });
+
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const t = travel.current;
+    const delta = y - t.last;
+    t.last = y;
+    if (y < TOP_ZONE) {
+      t.anchor = y;
+      t.dir = 0;
+      setMode("top");
+      return;
+    }
+    if (!delta) return;
+    const dir = Math.sign(delta);
+    if (dir !== t.dir) {
+      t.dir = dir;
+      t.anchor = y - delta;
+    }
+    const moved = Math.abs(y - t.anchor);
+    if (dir > 0 && moved > HIDE_AFTER) setMode("hidden");
+    else if (dir < 0 && moved > SHOW_AFTER) setMode("floating");
+  });
+
+  // Full width at the top; it becomes the compact bar only while it is out
+  // of sight, so it slides back in already floating (and the full-width
+  // header glides out as it is).
+  useEffect(() => {
+    if (mode === "top") return setLayout("full");
+    if (mode === "floating") return setLayout("floating");
+    const id = window.setTimeout(() => setLayout("floating"), reduceMotion ? 0 : 260);
+    return () => window.clearTimeout(id);
+  }, [mode, reduceMotion]);
+
+  // Never out of sight while a panel is open or a control has focus. The
+  // menu panel hangs from the full-width bar, so the menu opens full width.
+  const shown = mode !== "hidden" || panel !== null || focusWithin;
+  const barLayout = menuOpen ? "full" : layout;
 
   // Disclosure behaviour: Escape closes and returns focus to the control that
   // opened the panel; a pointer press outside the header closes without
@@ -313,15 +468,28 @@ function SiteHeader() {
     setPanel((current) => (current === next ? null : next));
 
   return (
-    <header
+    <motion.header
       className="site-header"
       ref={headerRef}
+      data-layout={barLayout}
+      data-shown={shown || undefined}
       data-menu-open={menuOpen || undefined}
       data-booking-open={bookingOpen || undefined}
+      initial={false}
+      // A short vertical slide and fade. At rest y is 0, which motion writes
+      // as `transform: none`, so the fixed menu scrim keeps the viewport as
+      // its containing block.
+      animate={shown ? { y: 0, opacity: 1 } : { y: -24, opacity: 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+      onFocus={(event) => {
+        // Keyboard focus only: a mouse click on a control shouldn't pin it.
+        if ((event.target as HTMLElement).matches(":focus-visible")) setFocusWithin(true);
+      }}
       // Tabbing out of the header closes any panel; clicks on empty panel
       // space (no relatedTarget) are left alone.
       onBlur={(event) => {
         const next = event.relatedTarget as Node | null;
+        if (!next || !event.currentTarget.contains(next)) setFocusWithin(false);
         if (panel && next && !event.currentTarget.contains(next)) setPanel(null);
       }}
     >
@@ -386,9 +554,6 @@ function SiteHeader() {
           {/* Narrow screens only: the bar has no room for it. */}
           <LanguageSwitch className="menu-lang" value={language} onChange={setLanguage} />
         </div>
-        <div className="menu-contour" aria-hidden="true">
-          <WaveCorner />
-        </div>
       </motion.div>
 
       <a className="wordmark" href="/" aria-label="KOMO Wellness, home" />
@@ -429,7 +594,7 @@ function SiteHeader() {
           </ul>
         </motion.div>
       </div>
-    </header>
+    </motion.header>
   );
 }
 
@@ -453,12 +618,6 @@ export default function App() {
       <main id="main">
         <Hero />
         <Concerns />
-        <Sessions />
-        <FirstVisit />
-        <ProductRange />
-        <Outlets />
-        <Reviews />
-        <ArrangeVisit />
       </main>
       <SiteFooter />
     </>

@@ -8,3 +8,16 @@ export const hero = {
   primary: { label: "Explore treatments", href: "/treatments/" },
   secondary: { label: "Request a visit", href: "/first-visit/#visit-form" },
 };
+
+/**
+ * 01c Scalp concerns: shown over hero-3, linked to a dot on her scalp.
+ * PLACEHOLDER copy, to be replaced with the approved concerns.
+ */
+export const heroConcerns = {
+  label: "What we look at along the scalp",
+  cards: [
+    { title: "Oily or itchy scalp", body: "Placeholder: a short line describing this concern." },
+    { title: "Dry, flaking scalp", body: "Placeholder: a short line describing this concern." },
+    { title: "Thinning along the parting", body: "Placeholder: a short line describing this concern." },
+  ],
+};

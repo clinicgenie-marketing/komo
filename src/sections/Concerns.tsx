@@ -2,11 +2,10 @@
  * 02 What brings you in? Three salon mirrors (storyboard 02.1–02.4).
  *
  * After Section 01's scroll sequence the section overlaps the hero's last
- * viewport (see `.hero.is-scrubbed + .concerns` in index.css). Its one <h2>
- * is sticky to the hero's copy line, so Section 01 can reveal it in the space
- * the hero copy held, in the hero's rising ivory mist; it then holds while
- * the mist runs on into the ivory section and settles at its top in normal
- * flow.
+ * stretch (see `.hero.is-scrubbed + .concerns` in index.css): its content
+ * (.concerns-stage) is held on screen, hidden, until Section 01's steam
+ * fully covers the screen, then shown beneath it and revealed as the steam
+ * clears. The hold ends exactly where the scroll lock below begins.
  *
  * Each mirror: the glass (.mirror-card: photograph, ivory veil, a hover
  * sweep and the inset outline, arched and notched) and, above it, the
@@ -265,7 +264,20 @@ function useScrollLock(sectionRef: React.RefObject<HTMLElement | null>) {
 
 export function Concerns() {
   const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   useScrollLock(sectionRef);
+
+  // The stage's height, so a stage taller than the screen (phones: the
+  // mirrors stack) is held by its top edge rather than its foot (index.css).
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const observer = new ResizeObserver(() => {
+      stage.style.setProperty("--stage-h", `${stage.offsetHeight}px`);
+    });
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
 
   const [still, setStill] = useState(() => window.matchMedia(REDUCED_MOTION).matches);
   useEffect(() => {
@@ -284,17 +296,23 @@ export function Concerns() {
       // The header stays a solid bar over the misted mirror photographs.
       data-header-solid
     >
-      <div className="concerns-ivory" aria-hidden="true" />
-      {/* Covers the hero's last viewport while the heading is revealed. */}
+      {/* After the hero's sequence: scroll room over the hero's last stretch,
+          while the stage below is held on screen beneath the steam. */}
       <div className="concerns-overlap" aria-hidden="true" />
-      <h2 className="concerns-heading" id={CONCERNS_HEADING_ID}>
-        {CONCERNS_HEADING}
-      </h2>
-      <ul className="mirrors">
-        {mirrors.map((mirror) => (
-          <MirrorCard key={mirror.id} mirror={mirror} still={still} />
-        ))}
-      </ul>
+      {/* The section's content. In normal flow this box has no effect
+          (display: contents); after the hero's sequence it is held on
+          screen and revealed through the steam (Hero.tsx, index.css). */}
+      <div className="concerns-stage" ref={stageRef}>
+        <div className="concerns-ivory" aria-hidden="true" />
+        <h2 className="concerns-heading" id={CONCERNS_HEADING_ID}>
+          {CONCERNS_HEADING}
+        </h2>
+        <ul className="mirrors">
+          {mirrors.map((mirror) => (
+            <MirrorCard key={mirror.id} mirror={mirror} still={still} />
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

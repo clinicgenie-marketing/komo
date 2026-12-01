@@ -41,6 +41,8 @@
   --cream: #f4f0e7;
   --pad: clamp(22px, 5vw, 76px);
   --header-h: 56px;
+  /* The full-width header sits this far below the top edge. */
+  --header-top: 2svh;
 }
 
 /* Dark sections. Inside .tone-dark the two role tokens swap: --ivory is the
@@ -65,7 +67,7 @@
   /* No CSS smooth scrolling: it fights ScrollTrigger snapping. In-page jumps
      that should glide use window.scrollTo({ behavior: "smooth" }). */
   html {
-    scroll-padding-top: var(--header-h);
+    scroll-padding-top: calc(var(--header-top) + var(--header-h));
   }
 
   /* Content starts below the opaque fixed header. */
@@ -140,7 +142,7 @@
   padding: 0 var(--pad);
   position: fixed;
   right: 0;
-  top: 0;
+  top: var(--header-top);
   z-index: 50;
 }
 
@@ -199,44 +201,55 @@
 
 .menu-scrim {
   background: rgb(52 70 58 / 0.14);
-  inset: var(--header-h) 0 0 0;
+  inset: 0;
   opacity: 0;
   position: fixed;
 }
 
-/* Frosted glass, dropping from the header (App.tsx); the contour sits at the
-   panel's outer edge. */
+/* Compact frosted glass panel at the top left, sliding down from the top
+   edge (App.tsx). Only as tall as its links; the close mark (the Menu
+   toggle, layered above it) sits in its top corner. */
 .menu-panel {
   -webkit-backdrop-filter: blur(22px) saturate(150%);
   backdrop-filter: blur(22px) saturate(150%);
   background: rgb(244 240 231 / 0.62);
-  border-right: 1px solid rgb(255 255 255 / 0.45);
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 18px 18px 36px 6px;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.5),
     0 24px 60px rgb(20 30 24 / 0.18);
-  display: grid;
-  grid-template-columns: 1fr minmax(120px, 38%);
-  height: calc(100dvh - var(--header-h));
-  left: 0;
-  position: absolute;
-  top: 100%;
+  left: 6px;
+  max-height: calc(100dvh - 12px);
+  overflow-y: auto;
+  padding: calc(var(--header-top) + var(--header-h) + clamp(6px, 1.6vh, 16px)) 0
+    clamp(56px, 14vh, 150px);
+  position: fixed;
+  top: 6px;
   visibility: hidden;
-  width: min(700px, 100vw);
+  width: min(380px, 84vw);
+  z-index: 1;
+}
+
+/* The close mark stays above the panel. */
+.site-header .menu-toggle {
+  position: relative;
+  z-index: 2;
 }
 
 .menu-links {
   display: flex;
   flex-direction: column;
-  gap: clamp(14px, 2.4vh, 22px);
+  gap: clamp(10px, 1.8vh, 16px);
   list-style: none;
   margin: 0;
-  padding: clamp(36px, 7vh, 72px) 24px clamp(36px, 7vh, 72px) var(--pad);
+  /* Lined up with the close mark above (the panel is inset 6px). */
+  padding: 0 24px 0 calc(var(--pad) - 6px);
 }
 
 .menu-link {
   display: inline-block;
   font-family: "Manrope", sans-serif;
-  font-size: clamp(26px, 2.4vw, 34px);
+  font-size: clamp(20px, 1.6vw, 24px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
   line-height: var(--leading-title);
@@ -248,23 +261,6 @@
 .menu-link[href]:hover,
 .menu-link:focus-visible {
   text-decoration-color: currentColor;
-}
-
-.menu-contour {
-  background: rgb(166 178 154 / 0.42);
-  border-left: 1px solid rgb(255 255 255 / 0.35);
-  color: rgb(244 240 231 / 0.7);
-  overflow: hidden;
-  position: relative;
-}
-
-/* Generous edge crop: the bend of the contour sits in the strip, still. */
-.menu-contour .wave-corner {
-  height: 70%;
-  left: -95%;
-  position: absolute;
-  top: 6%;
-  width: 260%;
 }
 
 /* Logos are single-colour SVG masks filled with currentColor, so each
@@ -388,8 +384,9 @@
 .menu-lang {
   display: none;
   font-size: 15px;
-  /* The first link's inner padding lines EN up with the menu links. */
-  padding: 0 24px clamp(24px, 5vh, 40px) calc(var(--pad) - 4px);
+  margin-top: clamp(20px, 3vh, 28px);
+  /* EN's inner padding (4px) lines it up with the links (panel inset 6px). */
+  padding: 0 24px 0 calc(var(--pad) - 10px);
 }
 
 .header-cta {
@@ -540,28 +537,124 @@
   outline-color: var(--sage);
 }
 
-/* With the menu open the bar joins the glass panel. The glass sits on a
-   pseudo-element: a backdrop-filter on the header itself would stop the
-   panel inside it from blurring the page. */
-.site-header[data-menu-open] {
-  background: transparent;
-  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.4);
+/* With the menu open the bar stays as it is; only the close mark, over the
+   ivory glass panel, takes the deep green. */
+.site-header[data-menu-open] .menu-toggle {
+  color: var(--green);
+  filter: none;
 }
 
-.site-header[data-menu-open]::before {
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
-  background: rgb(244 240 231 / 0.62);
+/* ---- Floating header (App.tsx: scroll direction, motion reference:
+   Aceternity Floating Navbar). Full width at the top; away from it the bar
+   glides out on the way down and returns on the way up as a compact
+   floating bar, a little below the top edge with side margins. The
+   wordmark stays at the exact centre: the margins are equal on both sides.
+   The layout properties ease, so returning to the top blends the bar back
+   into the full-width header. */
+.site-header {
+  border-radius: 0;
+  transition:
+    background 0.35s,
+    box-shadow 0.35s,
+    top 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Out of sight: no stray clicks (focus brings it back, App.tsx). */
+.site-header:not([data-shown]) {
+  pointer-events: none;
+}
+
+/* The floating surface: tinted sage glass. KOMO sage (--sage), lightened
+   and kept translucent, yet enough that the deep-green wordmark, links and
+   CTA border hold over any photograph or section passing beneath; the blur
+   carries the glass. A soft highlight along the top edge and a pale rim
+   catch the light. On a pseudo-element, as with the menu glass, so a
+   backdrop-filter never sits on the header itself. */
+.site-header::after {
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  background: linear-gradient(180deg, rgb(206 214 196 / 0.5), rgb(184 194 172 / 0.42));
+  border: 1px solid rgb(255 255 255 / 0.38);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 -1px 0 rgb(52 70 58 / 0.08),
+    0 10px 30px rgb(20 30 24 / 0.14);
   content: "";
   inset: 0;
+  opacity: 0;
   pointer-events: none;
   position: absolute;
+  transition: opacity 0.35s ease;
   z-index: -1;
 }
 
-.site-header[data-menu-open] [data-tone] {
-  color: var(--olive);
+.site-header[data-layout="floating"] {
+  --float-gap: clamp(8px, 1.4vw, 14px);
+  background: transparent;
+  border-radius: 999px;
+  box-shadow: none;
+  left: var(--float-gap);
+  padding: 0 clamp(14px, 2vw, 24px);
+  right: var(--float-gap);
+  top: var(--float-gap);
+}
+
+.site-header[data-layout="floating"]::after {
+  opacity: 1;
+}
+
+/* Deep green on the sage glass, whatever lies beneath. */
+.site-header[data-layout="floating"] [data-tone] {
+  color: var(--green);
   filter: none;
+}
+
+.site-header[data-layout="floating"] .header-cta:hover,
+.site-header[data-layout="floating"] .header-cta:focus-visible {
+  --sweep: var(--green);
+  border-color: var(--green);
+  color: var(--cream);
+}
+
+/* ---- Local scrims over the hero (App.tsx, HERO_TONES): a soft patch of
+   tone behind one group only, where the photograph is busy or mid-tone.
+   Background plus a blurred spread shadow of the same colour, so no
+   positioning changes for the group's own dropdowns. */
+.site-header :is(.menu-toggle, .header-actions) {
+  border-radius: 999px;
+  transition:
+    background 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.site-header [data-scrim="light"] {
+  background: rgb(244 240 231 / 0.42);
+  box-shadow: 0 0 14px 8px rgb(244 240 231 / 0.42);
+}
+
+.site-header [data-scrim="dark"] {
+  background: rgb(20 30 24 / 0.16);
+  box-shadow: 0 0 14px 8px rgb(20 30 24 / 0.16);
+}
+
+/* No scrims on a solid or floating surface, or over the open menu. */
+.site-header:is([data-layout="floating"], [data-surface="ivory"], [data-surface="green"], [data-menu-open]) [data-scrim] {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Reduced motion: visibility and layout change at once. */
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header::after,
+  .site-header :is(.menu-toggle, .header-actions) {
+    transition: none;
+  }
 }
 
 /* The language switch moves into the menu where the bar runs out of room. */
@@ -631,30 +724,19 @@
     min-width: min(280px, calc(100vw - 2 * var(--pad)));
   }
 
-  /* Full-width panel; the contour moves to the lower edge. */
-  .menu-panel {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr minmax(120px, 26vh);
-    border-right: 0;
-  }
-
-  .menu-contour .wave-corner {
-    height: 160%;
-    left: -10%;
-    top: -20%;
-    width: 120%;
-  }
 }
 
 /* ---------------------------------------------------------------------------
- * 01 Hero: two photographs, then mist. Sticky stage over a scroll track; the
- * sequence itself is one scrubbed timeline in src/sections/Hero.tsx.
+ * 01 Hero: three photographs blended in place, concerns, then steam into
+ * Section 02. Sticky stage over a scroll track; the sequence itself is one
+ * scrubbed timeline in src/sections/Hero.tsx.
  * ------------------------------------------------------------------------- */
 :root {
-  /* Scroll distance of the sequence, and how much of it Section 02 overlaps
-     so its heading is already in place when it is revealed. */
-  --hero-scroll: 420svh;
-  --hero-reveal: 90svh;
+  /* Scroll distance of the sequence. Keep in step with TRACK in Hero.tsx. */
+  --hero-scroll: 930svh;
+  /* How long Section 02's stage is held on screen over the hero's last
+     stretch (from before full steam cover until the steam has cleared). */
+  --steam-pin: 150svh;
   /* Lower edge of the hero copy; Section 02's heading settles on the same line. */
   --hero-copy-bottom: clamp(56px, 13svh, 150px);
 }
@@ -686,7 +768,7 @@
    with object-position (--fx, --fy). Overlays positioned in it
    so they stay on the hairline and basin for every crop. */
 .hero-scene {
-  --ratio: 2752 / 1536;
+  --ratio: 1670 / 941;
   --fx: 30%;
   --fy: 50%;
   aspect-ratio: var(--ratio);
@@ -694,7 +776,7 @@
   position: absolute;
   top: var(--fy);
   translate: calc(-1 * var(--fx)) calc(-1 * var(--fy));
-  width: max(100%, calc(100svh * 2752 / 1536));
+  width: max(100%, calc(100svh * 1670 / 941));
 }
 
 .hero-photo {
@@ -702,8 +784,6 @@
   inset: 0;
   object-fit: cover;
   position: absolute;
-  /* The scroll zoom moves towards the guest's face. */
-  transform-origin: 66% 42%;
   width: 100%;
 }
 
@@ -713,51 +793,217 @@
   mask-image: linear-gradient(#000 calc(var(--water) - 30%), transparent var(--water));
 }
 
-/* hero-2 morphs in over hero-1: revealed through a soft edge rising from the
-   bottom as the timeline raises --morph. Hidden until the timeline takes it
-   over. */
-.hero.is-scrubbed .hero-second {
-  --morph: 0%;
-  inset: 0;
-  mask-image: linear-gradient(to top, #000 calc(var(--morph) - 40%), transparent var(--morph));
-  overflow: hidden;
-  position: absolute;
+/* hero-2 and hero-3 fade in over hero-1, in the same box, so all three stay
+   registered. Hidden until the timeline takes them over. */
+.hero.is-scrubbed .hero-photo-second,
+.hero.is-scrubbed .hero-photo-third {
+  opacity: 0;
   visibility: hidden;
-  z-index: 1;
 }
 
-/* Reduced motion: the second photograph follows in normal flow. */
-.hero.is-still .hero-second {
+/* The blending photographs (hero-1 beneath, hero-2, hero-3). Softened by
+   the #hero-soften filter while two frames cross (Hero.tsx). */
+.hero-subject {
+  inset: 0;
+  position: absolute;
+}
+
+.hero-filters {
+  height: 0;
+  position: absolute;
+  width: 0;
+}
+
+/* The still parts of the scene, held from hero-1 over the blend: the leaves
+   upper left and the strip of wall and blurred plants down the left edge
+   (identical in all three frames, and clear of the basin and the guest). */
+.hero-persist {
+  mask-image:
+    linear-gradient(90deg, #000 0%, #000 9%, transparent 14%),
+    radial-gradient(ellipse 30% 24% at 14% 0%, #000 55%, transparent 100%);
+  pointer-events: none;
+}
+
+/* The scalp point on hero-3 (her hairline, under the water), in the
+   photograph's own coordinates so it holds for every crop. */
+.hero-dot-anchor {
+  height: 1px;
+  left: 76.5%;
+  position: absolute;
+  top: 26%;
+  width: 1px;
+}
+
+/* Reduced motion: hero-3 and the concerns follow in normal flow. */
+.hero.is-still .hero-third {
   height: 100svh;
   overflow: hidden;
   position: relative;
 }
 
-/* Warm ivory mist, rising from the basin into Section 02. Solid along the
-   bottom, so the stage's lower edge runs straight on into the ivory
-   section. The shadcn.io Fog background replaces this gradient once it is
-   installed. */
-.hero-fog {
-  background: linear-gradient(
-    to top,
-    var(--cream) 0%,
-    var(--cream) 40%,
-    rgb(244 240 231 / 0.86) 54%,
-    rgb(244 240 231 / 0.45) 70%,
-    rgb(244 240 231 / 0) 92%
-  );
+/* ---- 01c Scalp concerns over hero-3: dot, line, three cards ---- */
+.hero-concerns {
   inset: 0;
-  opacity: 0;
   pointer-events: none;
   position: absolute;
-  z-index: 3;
+  z-index: 2;
 }
 
-/* Keeps the copy readable over the left of the photograph. */
-.hero-shade {
+.hero-line {
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  position: absolute;
+  width: 100%;
+}
+
+.hero-line path {
+  fill: none;
+  stroke: var(--cream);
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 1px 2px rgb(20 28 22 / 0.45));
+}
+
+.hero-dot {
+  background: var(--cream);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 6px rgb(244 240 231 / 0.28),
+    0 0 0 14px rgb(244 240 231 / 0.12),
+    0 1px 6px rgb(20 28 22 / 0.4);
+  height: 12px;
+  position: absolute;
+  translate: -50% -50%;
+  width: 12px;
+}
+
+/* In the open space left of the guest, where the copy was. */
+.hero-concern-list {
+  left: var(--pad);
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: min(340px, 30vw);
+}
+
+.hero-concern-list ul {
+  display: grid;
+  gap: clamp(10px, 1.6vh, 16px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Frosted ivory glass: translucent, strongly blurred, a pale rim and a soft
+   top highlight, with only a faint shadow. */
+.hero-concern {
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  background: rgb(244 240 231 / 0.66);
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 12px 32px rgb(20 28 22 / 0.08);
+  color: var(--green);
+  overflow: hidden;
+  padding: clamp(16px, 2.2vh, 22px) clamp(18px, 1.8vw, 26px);
+  pointer-events: auto;
+  position: relative;
+  transition: background 0.4s ease;
+}
+
+/* Hover: one slight sweep of light across the glass. */
+.hero-concern::after {
+  background: linear-gradient(
+    105deg,
+    rgb(255 255 255 / 0) 30%,
+    rgb(255 255 255 / 0.38) 50%,
+    rgb(255 255 255 / 0) 70%
+  );
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  translate: -120% 0;
+}
+
+.hero-concern:hover {
+  background: rgb(244 240 231 / 0.74);
+}
+
+.hero-concern:hover::after {
+  transition: translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  translate: 120% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-concern::after {
+    display: none;
+  }
+}
+
+.hero-concern-index {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+}
+
+.hero-concern-title {
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.25;
+  margin-top: 4px;
+}
+
+.hero-concern-body {
+  font-size: 14px;
+  line-height: var(--leading-copy);
+  margin-top: 6px;
+  opacity: 0.8;
+}
+
+/* Hidden until the reveal plays them in (Hero.tsx). */
+.hero.is-scrubbed .hero-dot,
+.hero.is-scrubbed .hero-concern {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Steam into Section 02 (src/lib/steam.ts): a transparent overlay above
+   both sections and below the header, scroll-linked by the hero timeline.
+   Rendered at reduced resolution and stretched; never takes pointer
+   events. Hidden whenever there is no vapour. */
+.hero-steam {
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
+  visibility: hidden;
+  width: 100%;
+  z-index: 40;
+}
+
+/* No WebGL: a soft layered cream veil with the same scroll timing. */
+.hero-steam.is-fallback {
   background:
-    linear-gradient(90deg, rgb(20 30 24 / 0.62), rgb(20 30 24 / 0.34) 30%, rgb(20 30 24 / 0) 55%),
-    linear-gradient(0deg, rgb(20 30 24 / 0.32), rgb(20 30 24 / 0) 42%);
+    radial-gradient(60% 50% at 75% 85%, rgb(255 252 244 / 0.95), transparent 70%),
+    radial-gradient(70% 60% at 30% 40%, rgb(244 236 222 / 0.9), transparent 75%),
+    var(--cream);
+}
+
+/* Keeps the copy readable over the left of the photograph. No dark band:
+   a soft warm-ivory veil gathered behind the copy (lower left), fading out
+   well before the guest, under deep-green type (below). Phones keep their
+   own bottom shade (see the 720px query). */
+.hero-shade {
+  background: radial-gradient(
+    ellipse 60% 80% at 0% 66%,
+    rgb(244 240 231 / 0.62) 0%,
+    rgb(244 240 231 / 0.4) 42%,
+    rgb(244 240 231 / 0) 100%
+  );
   inset: 0;
   pointer-events: none;
   position: absolute;
@@ -925,6 +1171,49 @@
   outline-offset: 4px;
 }
 
+/* Desktop and tablet: deep-green copy on the ivory veil. The pill turns
+   green to keep its edge on the light ground. */
+@media (min-width: 721px) {
+  .hero-copy,
+  .hero-approach {
+    color: var(--green);
+  }
+
+  .hero-copy .hero-primary {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--cream);
+  }
+
+  .hero-copy .hero-primary:hover,
+  .hero-copy .hero-primary:focus-visible {
+    background: var(--cream);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .hero-copy :focus-visible,
+  .hero-approach-link:focus-visible {
+    outline-color: var(--green);
+  }
+}
+
+/* The line crosses the light veil on its way to the cards: deep green with
+   an ivory edge, and a green ring on the dot so it holds on her hair too. */
+@media (min-width: 721px) {
+  .hero-line path {
+    filter: drop-shadow(0 0 1.5px rgb(244 240 231 / 0.9));
+    stroke: var(--green);
+  }
+
+  .hero-dot {
+    box-shadow:
+      0 0 0 2px var(--green),
+      0 0 0 7px rgb(244 240 231 / 0.45),
+      0 1px 6px rgb(20 28 22 / 0.35);
+  }
+}
+
 /* Waterfall ambience toggle: a small glass pill, lower right of the hero. */
 .hero-sound {
   align-items: center;
@@ -986,10 +1275,34 @@
     --fx: 78%;
   }
 
-  /* hero-2 faces the camera: this crop centres her face on phones (78%
-     cuts off its left side). */
-  .hero-scene-second {
-    --fx: 72%;
+  /* Phones: the three concerns run in a row across the foot. */
+  .hero-concern-list {
+    bottom: clamp(20px, 4svh, 36px);
+    left: var(--pad);
+    right: var(--pad);
+    top: auto;
+    translate: none;
+    width: auto;
+  }
+
+  .hero-concern-list ul {
+    gap: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Over the darker basin on phones: denser glass keeps the type legible. */
+  .hero-concern {
+    background: rgb(244 240 231 / 0.8);
+    border-radius: 16px;
+    padding: 10px;
+  }
+
+  .hero-concern-title {
+    font-size: 14px;
+  }
+
+  .hero-concern-body {
+    display: none;
   }
 
   .hero-shade {
@@ -1041,10 +1354,6 @@
   z-index: 2;
 }
 
-/* In the hero's sequence the section also holds the overlap above it. */
-.hero.is-scrubbed + .concerns {
-  min-height: calc(100svh + 100svh + var(--hero-reveal));
-}
 
 /* The warm ivory field. A real element (not a gradient), so the header can
    read it as a solid surface. */
@@ -1063,6 +1372,12 @@
   display: none;
 }
 
+/* In normal flow the stage box has no effect: its children lay out as the
+   section's own. */
+.concerns-stage {
+  display: contents;
+}
+
 /* One line at every width: the size is capped by the line's own width
    (about 11.8 em for "What brings you in?"). */
 .concerns-heading {
@@ -1074,32 +1389,39 @@
   white-space: nowrap;
 }
 
-/* After the hero's sequence: overlap its last viewport, hold the heading on
-   the hero copy's line while the mist runs on into the ivory section, then
-   let it settle in flow. */
+/* After the hero's sequence (Hero.tsx, steam): the section overlaps the
+   hero's last stretch by one screen plus --steam-pin. Its stage (heading,
+   mirrors and ivory field, one screen tall) is sticky to the foot of the
+   screen, so it is held fully on screen for that whole stretch: hidden
+   until the steam covers everything, then revealed as the steam clears.
+   The hold ends as the section's foot reaches the screen's foot, exactly
+   where its scroll lock (Concerns.tsx) begins, and as the hero releases. */
 .hero.is-scrubbed + .concerns {
-  margin-top: calc(-1 * (100svh + var(--hero-reveal)));
+  display: block;
+  margin-top: calc(-1 * (100svh + var(--steam-pin)));
+  min-height: calc(100svh + var(--steam-pin));
+  padding: 0;
   pointer-events: none;
-}
-
-/* The ivory field takes pointer events too, so the header's surface check
-   (document.elementsFromPoint) can see it. */
-.hero.is-scrubbed + .concerns > :not(.concerns-overlap) {
-  pointer-events: auto;
 }
 
 .hero.is-scrubbed + .concerns .concerns-overlap {
   display: block;
-  height: calc(100svh + var(--hero-reveal));
+  height: var(--steam-pin);
 }
 
-.hero.is-scrubbed + .concerns .concerns-ivory {
-  top: calc(100svh + var(--hero-reveal));
-}
-
-.hero.is-scrubbed + .concerns .concerns-heading {
-  bottom: var(--hero-copy-bottom);
+.hero.is-scrubbed + .concerns .concerns-stage {
+  /* Held at the screen's foot; a stage taller than the screen is held by
+     its top edge instead (--stage-h, Concerns.tsx), so the heading shows
+     first and the mirrors follow in normal scroll. */
+  bottom: min(0px, calc(100svh - var(--stage-h, 100svh)));
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  opacity: 0;
+  padding: 0 var(--pad) clamp(24px, 5vh, 56px);
+  pointer-events: auto;
   position: sticky;
+  visibility: hidden;
 }
 
 /* Three upright salon mirrors: equal widths, one baseline, an arched top. */
@@ -2784,7 +3106,7 @@ h3.visit-copy {
 }
 
 /* Reduced motion: the same content in reading order. */
-.product-flow {
+.product≈-flow {
   padding: 0 var(--pad);
 }
 
