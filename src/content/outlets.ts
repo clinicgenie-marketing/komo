@@ -6,7 +6,7 @@
 import { images, type ImageSlot } from "@/content/images";
 import { VISIT_HREF } from "@/content/contact";
 
-export const OUTLETS_HEADING = "Visit KOMO";
+export const OUTLETS_HEADING = "Find your KOMO";
 
 export type OutletId = "orchard" | "greatWorld" | "hollandVillage";
 

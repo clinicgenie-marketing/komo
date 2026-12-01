@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------------
- * 06 Visit KOMO
+ * 06 Find your KOMO
  *
- * "Visit KOMO" centred above one full-width outlet photograph, with the
+ * "Find your KOMO" centred above one full-width outlet photograph, with the
  * location selector (Orchard, Great World, Holland Village) in one row on
  * warm ivory directly beneath it. Orchard is selected on arrival. A shallow
  * ivory curve rises from the selector into the photograph above the active
@@ -16,6 +16,7 @@
 import { useId, useRef, type CSSProperties, type KeyboardEvent } from "react";
 import { Arrow } from "@/components/Arrow";
 import { Motif } from "@/components/Motif";
+import { VISIT_ANCHOR } from "@/content/contact";
 import { OUTLETS_HEADING, outlets, type OutletId } from "@/content/outlets";
 import { setActiveOutlet, useActiveOutlet } from "@/lib/outletChoice";
 
@@ -50,6 +51,9 @@ export function Outlets() {
       aria-labelledby={`${id}-heading`}
       style={{ "--active": index, "--count": outlets.length } as CSSProperties}
     >
+      {/* The header's booking links land here: each outlet carries its own
+          booking or enquiry action. */}
+      <span id={VISIT_ANCHOR} className="outlets-anchor" aria-hidden="true" />
       <h2 id={`${id}-heading`} className="outlets-heading">
         {OUTLETS_HEADING}
         <Motif name="branch" className="motif-divider" />

@@ -1,18 +1,25 @@
 /* ---------------------------------------------------------------------------
- * 07 Google reviews
+ * 07 Google reviews — an auto-advancing carousel.
  *
- * On warm ivory, continuing Section 06: a centred heading, then up to three
- * reviews side by side as glass cards (one column on narrow screens). Each
- * card shows the reviewer, "Google review" with the Google mark, the stars
- * and the full review. "Read more reviews on Google" sits beneath.
+ * Simple, solid review cards in a native horizontal scroller (one card on
+ * phones, two side by side on wider screens). Each card shows the
+ * reviewer, "Google review" with the Google mark, the stars and the full
+ * review. "Read more reviews on Google" sits beneath.
  *
- * Content: src/content/reviews.ts. With no published review the section is
- * left out of production builds.
+ * Advances one card every ADVANCE_MS, wrapping to the first. Previous, Next
+ * and Pause / Play controls. It pauses while the pointer is over the
+ * carousel or focus is inside it, and stops for good after a manual move or
+ * the Pause button (Play resumes). Visitors who prefer reduced motion start
+ * paused. Changes are announced politely only while it is not auto-playing.
+ *
+ * Content: src/content/reviews.ts (approved reviews; development builds show
+ * labelled previews until they are supplied). With no published review the
+ * section is left out of production builds.
  * ------------------------------------------------------------------------- */
-import { useId } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { Arrow } from "@/components/Arrow";
 import { GoogleMark } from "@/components/GoogleMark";
-import { Motif } from "@/components/Motif";
 import { Stars } from "@/components/ui/glass-testimonial-swiper";
 import {
   GOOGLE_LINK_LABEL,
@@ -21,12 +28,8 @@ import {
   reviews,
 } from "@/content/reviews";
 
-// Initials on KOMO greens and stones (no stock faces for real reviewers).
-const AVATARS = [
-  "linear-gradient(135deg, #34463a, #5d7262)",
-  "linear-gradient(135deg, #8a9a7c, #a6b29a)",
-  "linear-gradient(135deg, #a8957c, #c9bcae)",
-];
+const ADVANCE_MS = 6000;
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 const initials = (name: string) =>
   name
@@ -38,41 +41,126 @@ const initials = (name: string) =>
 
 export function Reviews() {
   const id = useId();
+  const trackRef = useRef<HTMLUListElement>(null);
+  const reduced = () => window.matchMedia(REDUCED_MOTION).matches;
+  const [playing, setPlaying] = useState(() => !window.matchMedia(REDUCED_MOTION).matches);
+  const [held, setHeld] = useState({ hover: false, focus: false });
+  const [index, setIndex] = useState(0);
+
+  const go = useCallback((next: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const cards = Array.from(track.children) as HTMLElement[];
+    // The last position that still fills the view.
+    const lastStart = cards.findIndex(
+      (card) => card.offsetLeft + track.clientWidth >= track.scrollWidth - 2,
+    );
+    const max = lastStart < 0 ? cards.length - 1 : lastStart;
+    const target = next > max ? 0 : next < 0 ? max : next;
+    track.scrollTo({ left: cards[target].offsetLeft - cards[0].offsetLeft, behavior: reduced() ? "auto" : "smooth" });
+    setIndex(target);
+  }, []);
+
+  // Keep the index in step with swipes.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const cards = Array.from(track.children) as HTMLElement[];
+        const left = track.scrollLeft + cards[0].offsetLeft;
+        let nearest = 0;
+        cards.forEach((card, i) => {
+          if (Math.abs(card.offsetLeft - left) < Math.abs(cards[nearest].offsetLeft - left)) nearest = i;
+        });
+        setIndex(nearest);
+      });
+    };
+    track.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      track.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  const running = playing && !held.hover && !held.focus;
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setTimeout(() => go(index + 1), ADVANCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [running, index, go]);
+
   if (!reviews.length) return null;
+
+  const manual = (next: number) => {
+    setPlaying(false);
+    go(next);
+  };
 
   return (
     <section id="reviews" className="reviews" aria-labelledby={`${id}-heading`}>
       <h2 id={`${id}-heading`} className="reviews-heading">
-        <Motif name="sprig" className="motif-flank" flip />
-        <span>{REVIEWS_HEADING}</span>
-        <Motif name="sprig" className="motif-flank" />
+        {REVIEWS_HEADING}
       </h2>
-      <ul className="reviews-grid" aria-label="Google reviews">
-        {reviews.slice(0, 3).map((review, index) => (
-          <li key={review.id} className="review-card glass-effect backdrop-blur-xl">
-            <div className="mb-6 flex items-start justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <div
-                  className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl text-base font-semibold text-white"
-                  style={{ background: AVATARS[index % AVATARS.length] }}
-                  aria-hidden="true"
-                >
+      <div
+        className="reviews-carousel"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Google reviews"
+        onPointerEnter={() => setHeld((h) => ({ ...h, hover: true }))}
+        onPointerLeave={() => setHeld((h) => ({ ...h, hover: false }))}
+        onFocus={() => setHeld((h) => ({ ...h, focus: true }))}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setHeld((h) => ({ ...h, focus: false }));
+          }
+        }}
+        // A swipe on the cards counts as a manual move.
+        onTouchStart={() => setPlaying(false)}
+      >
+        <ul className="reviews-track" ref={trackRef} aria-live={running ? "off" : "polite"}>
+          {reviews.map((review, i) => (
+            <li
+              key={review.id}
+              className="review-card"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${reviews.length}`}
+            >
+              <div className="review-card-head">
+                <span className="review-avatar" aria-hidden="true">
                   {initials(review.name)}
-                </div>
+                </span>
                 <div>
-                  <h3 className="text-lg font-medium text-card-foreground">{review.name}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">Google review</p>
+                  <h3 className="review-name">{review.name}</h3>
+                  <p className="review-source">Google review</p>
                 </div>
+                <GoogleMark className="review-google" />
               </div>
-              <GoogleMark className="h-6 w-6 shrink-0" />
-            </div>
-            {review.rating ? <Stars rating={review.rating} /> : null}
-            <blockquote className="text-lg leading-relaxed text-card-foreground/90">
-              “{review.quote}”
-            </blockquote>
-          </li>
-        ))}
-      </ul>
+              {review.rating ? <Stars rating={review.rating} /> : null}
+              <blockquote className="review-quote">“{review.quote}”</blockquote>
+            </li>
+          ))}
+        </ul>
+        <div className="reviews-controls">
+          <button type="button" className="fv-control reviews-prev" onClick={() => manual(index - 1)} aria-label="Previous review">
+            <Arrow />
+          </button>
+          <button
+            type="button"
+            className="fv-control"
+            onClick={() => setPlaying(!playing)}
+            aria-label={playing ? "Pause reviews" : "Play reviews"}
+          >
+            {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+          </button>
+          <button type="button" className="fv-control" onClick={() => manual(index + 1)} aria-label="Next review">
+            <Arrow />
+          </button>
+        </div>
+      </div>
       {/* No verified listing URL yet: shown without a destination. */}
       <a
         className="session-detail-link reviews-google"
