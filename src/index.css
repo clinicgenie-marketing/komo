@@ -768,7 +768,7 @@
    with object-position (--fx, --fy). Overlays positioned in it
    so they stay on the hairline and basin for every crop. */
 .hero-scene {
-  --ratio: 1670 / 941;
+  --ratio: 16 / 9;
   --fx: 30%;
   --fy: 50%;
   aspect-ratio: var(--ratio);
@@ -776,7 +776,7 @@
   position: absolute;
   top: var(--fy);
   translate: calc(-1 * var(--fx)) calc(-1 * var(--fy));
-  width: max(100%, calc(100svh * 1670 / 941));
+  width: max(100%, calc(var(--scene-h, 100svh) * 16 / 9));
 }
 
 .hero-photo {
@@ -801,37 +801,53 @@
   visibility: hidden;
 }
 
-/* The blending photographs (hero-1 beneath, hero-2, hero-3). Softened by
-   the #hero-soften filter while two frames cross (Hero.tsx). */
+/* The photographs (hero-1 beneath, hero-2, hero-3), faded from one to the
+   next by scroll (Hero.tsx). */
 .hero-subject {
   inset: 0;
   position: absolute;
 }
 
-.hero-filters {
-  height: 0;
-  position: absolute;
-  width: 0;
+/* hero-3 is shot from further back than hero-1 and hero-2: enlarged so the
+   guest stays the same size as the frames turn. Scaled about the scalp dot
+   (.hero-dot-anchor), so the dot stays on her hairline. */
+.hero-photo-close {
+  scale: var(--hero-close, 1.2);
+  transform-origin: 68.3% 29.5%;
 }
 
-/* The still parts of the scene, held from hero-1 over the blend: the leaves
-   upper left and the strip of wall and blurred plants down the left edge
-   (identical in all three frames, and clear of the basin and the guest). */
-.hero-persist {
-  mask-image:
-    linear-gradient(90deg, #000 0%, #000 9%, transparent 14%),
-    radial-gradient(ellipse 30% 24% at 14% 0%, #000 55%, transparent 100%);
-  pointer-events: none;
-}
-
-/* The scalp point on hero-3 (her hairline, under the water), in the
-   photograph's own coordinates so it holds for every crop. */
+/* The first scalp point on hero-3 (the top of her head, under the water),
+   in the photograph's own coordinates so it holds for every crop. */
 .hero-dot-anchor {
   height: 1px;
-  left: 76.5%;
+  left: 68%;
   position: absolute;
-  top: 26%;
+  top: 26.2%;
   width: 1px;
+}
+
+/* The other two points, also on her scalp: the right side of the top of
+   her head (its card sits on the right) and the left side of the hairline
+   (so no line crosses her face). */
+.hero-dot-anchor-2 {
+  left: 73.3%;
+  top: 28.7%;
+}
+
+.hero-dot-anchor-3 {
+  left: 59.4%;
+  top: 31.3%;
+}
+
+/* Her face on hero-3, in the photograph's own coordinates: the callouts
+   are kept clear of it (Hero.tsx). Never shown. */
+.hero-face-zone {
+  height: 34%;
+  left: 59%;
+  pointer-events: none;
+  position: absolute;
+  top: 30%;
+  width: 19%;
 }
 
 /* Reduced motion: hero-3 and the concerns follow in normal flow. */
@@ -1086,6 +1102,29 @@
   visibility: hidden;
 }
 
+/* Desktop and tablet: the approach copy sits 10% higher than the opening
+   copy, on a subtle white glow that softens the photograph behind it.
+   (Phones keep it on the ivory beneath the photograph.) */
+@media (min-width: 721px) and (orientation: landscape), (min-width: 1101px) {
+  .hero-approach {
+    bottom: calc(var(--hero-copy-bottom) + 10svh);
+  }
+
+  .hero-approach::before {
+    background: radial-gradient(
+      closest-side,
+      rgb(255 255 255 / 0.75) 0%,
+      rgb(255 255 255 / 0.5) 55%,
+      rgb(255 255 255 / 0) 100%
+    );
+    content: "";
+    inset: -22% -28%;
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+  }
+}
+
 /* Eyebrow: small uppercase label. Also the hero's H1 ("Care in Harmony"),
    so the heading defaults (Manrope, title tracking) are reset here. */
 .hero-eyebrow {
@@ -1177,7 +1216,7 @@
 
 /* Desktop and tablet: deep-green copy on the ivory veil. The pill turns
    green to keep its edge on the light ground. */
-@media (min-width: 721px) {
+@media (min-width: 721px) and (orientation: landscape), (min-width: 1101px) {
   .hero-copy,
   .hero-approach {
     color: var(--green);
@@ -1202,12 +1241,16 @@
   }
 }
 
-/* The line crosses the light veil on its way to the cards: deep green with
-   an ivory edge, and a green ring on the dot so it holds on her hair too. */
-@media (min-width: 721px) {
+/* Desktop: the leader line is a thin, crisp angular rule (square ends,
+   sharp elbow) in deep green with a faint ivory edge, so it holds on the
+   light wall and on her hair alike. */
+@media (min-width: 721px) and (orientation: landscape), (min-width: 1101px) {
   .hero-line path {
-    filter: drop-shadow(0 0 1.5px rgb(244 240 231 / 0.9));
+    filter: drop-shadow(0 0 1px rgb(244 240 231 / 0.85));
     stroke: var(--green);
+    stroke-linecap: butt;
+    stroke-linejoin: miter;
+    stroke-width: 1.25;
   }
 
   .hero-dot {
@@ -1216,6 +1259,41 @@
       0 0 0 7px rgb(244 240 231 / 0.45),
       0 1px 6px rgb(20 28 22 / 0.35);
   }
+}
+
+/* Desktop: the second concern sits on the right, beside her head, its top
+   about halfway down 01 (placed in Hero.tsx); narrower than the others. */
+@media (min-width: 721px) and (orientation: landscape), (min-width: 1101px) {
+  .hero-concern-right {
+    position: absolute;
+    width: clamp(200px, 14.5vw, 300px);
+  }
+
+  /* Where it cannot sit beside her head (tablets), it rests above it,
+     title only (set in Hero.tsx). */
+  .hero-concern-right.is-compact {
+    width: max-content;
+  }
+
+  .hero-concern-right.is-compact .hero-concern-body {
+    display: none;
+  }
+
+  /* 03 sits lower and slightly inset from 01, with room to breathe. */
+  .hero-concern-list li:nth-child(3) {
+    margin-left: 32px;
+    margin-right: -32px;
+    margin-top: clamp(20px, 5svh, 48px);
+  }
+}
+
+/* The scalp points: a small white dot inside a slightly larger halo of
+   sage at 40%, light rather than bulky. */
+.hero-concerns .hero-dot {
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(166 178 154 / 0.4);
+  height: 8px;
+  width: 8px;
 }
 
 /* Waterfall ambience toggle: a small glass pill, lower right of the hero. */
@@ -1254,65 +1332,169 @@
   width: 17px;
 }
 
+/* Short phones: a shorter photograph and a smaller display line, so the
+   copy sits on the ivory rather than over her face. Declared after the
+   phone block below via higher specificity on :root. */
+@media (max-width: 720px) and (max-height: 760px) {
+  :root:root {
+    --hero-photo-h: 50svh;
+  }
+
+  .hero .hero-title {
+    font-size: clamp(30px, 8.6vw, 36px);
+  }
+
+  .hero .hero-lead {
+    font-size: 15px;
+    margin-top: 12px;
+  }
+}
+
 /* Phones: the copy spans the foot, so the toggle sits top right. */
-@media (max-width: 720px) {
+@media (max-width: 720px), (orientation: portrait) and (max-width: 1100px) {
   .hero-sound {
     bottom: auto;
     top: calc(var(--header-h) + 14px);
   }
 }
 
-/* Phones and portrait tablets: crop to the face and the water's contact
-   point; the copy sits low, over the basin and towel. */
-@media (max-width: 720px) {
+/* Phones and portrait tablets: the photograph fills the upper part of the
+   screen, cropped to the guest and the water, and dissolves into warm ivory;
+   the copy sits beneath it in deep green. */
+@media (max-width: 720px), (orientation: portrait) and (max-width: 1100px) {
   :root {
     --hero-copy-bottom: clamp(28px, 5svh, 44px);
+    /* Height of the photograph on phones. */
+    --hero-photo-h: 60svh;
+    /* One shared top line for the hero-1 copy, the hero-2 copy and the
+       hero-3 concern cards, just inside the photograph's faded foot. */
+    --hero-text-top: calc(var(--hero-photo-h) - 5svh);
+  }
+
+  .hero-copy,
+  .hero-approach {
+    bottom: auto;
+    top: var(--hero-text-top);
+  }
+
+  .hero-stage,
+  .hero.is-still .hero-third {
+    background: var(--cream);
+  }
+
+  .hero-scene {
+    --fx: 86%;
+    --scene-h: var(--hero-photo-h);
+    top: 0;
+    translate: calc(-1 * var(--fx)) 0;
   }
 
   /* Smaller and lower, clear of the copy above it. */
   .hero-scroll {
     bottom: 6px;
+    color: var(--green);
+    filter: none;
     height: 34px;
   }
 
-  .hero-scene {
-    --fx: 78%;
+  .hero-copy,
+  .hero-approach {
+    color: var(--green);
   }
 
-  /* Phones: the three concerns run in a row across the foot. */
+  .hero-copy .hero-primary {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--cream);
+  }
+
+  .hero-copy .hero-primary:hover,
+  .hero-copy .hero-primary:focus-visible {
+    background: var(--cream);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .hero-copy :focus-visible,
+  .hero-approach-link:focus-visible {
+    outline-color: var(--green);
+  }
+
+  .hero-line path {
+    filter: drop-shadow(0 0 1.5px rgb(244 240 231 / 0.9));
+    stroke: var(--green);
+  }
+
+  .hero-dot {
+    box-shadow:
+      0 0 0 2px var(--green),
+      0 0 0 7px rgb(244 240 231 / 0.45),
+      0 1px 6px rgb(20 28 22 / 0.35);
+  }
+
+  /* Phones: the three concerns stack from the photograph's faded foot,
+     with no connecting line or scalp dot. */
+  .hero-line,
+  .hero-concerns .hero-dot {
+    display: none;
+  }
+
   .hero-concern-list {
-    bottom: clamp(20px, 4svh, 36px);
+    bottom: auto;
     left: var(--pad);
     right: var(--pad);
-    top: auto;
+    top: var(--hero-text-top);
     translate: none;
     width: auto;
   }
 
   .hero-concern-list ul {
-    gap: 8px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Over the darker basin on phones: denser glass keeps the type legible. */
+  /* Reading order, with a small alternating inset. */
+  .hero-concern-list li:nth-child(odd) {
+    margin-right: 14px;
+  }
+
+  .hero-concern-list li:nth-child(even) {
+    margin-left: 14px;
+  }
+
+  /* On the ivory ground: soft sage cards with a fine edge. */
   .hero-concern {
-    background: rgb(244 240 231 / 0.8);
-    border-radius: 16px;
-    padding: 10px;
+    background: var(--sage-soft);
+    border-color: rgb(47 69 56 / 0.12);
+    box-shadow: 0 6px 18px rgb(20 28 22 / 0.06);
+    border-radius: 18px;
+    padding: 16px 20px;
   }
 
-  .hero-concern-title {
-    font-size: 14px;
-  }
-
-  .hero-concern-body {
+  .hero-concern-index {
     display: none;
   }
 
+  .hero-concern-title {
+    font-size: 19px;
+    margin-top: 0;
+  }
+
+  .hero-concern-body {
+    font-size: 14.5px;
+    margin-top: 4px;
+  }
+
+  /* The photograph's foot dissolves into the ivory beneath the copy. */
   .hero-shade {
-    background:
-      linear-gradient(0deg, rgb(20 30 24 / 0.74), rgb(20 30 24 / 0.46) 34%, rgb(20 30 24 / 0) 58%),
-      linear-gradient(180deg, rgb(20 30 24 / 0.22), rgb(20 30 24 / 0) 18%);
+    background: linear-gradient(
+      180deg,
+      rgb(244 240 231 / 0) 0%,
+      rgb(244 240 231 / 0) calc(var(--hero-photo-h) - 24svh),
+      rgb(244 240 231 / 0.55) calc(var(--hero-photo-h) - 12svh),
+      rgb(244 240 231 / 0.92) calc(var(--hero-photo-h) - 3svh),
+      var(--cream) var(--hero-photo-h)
+    );
   }
 
   .hero-copy {
@@ -1411,6 +1593,12 @@
 .hero.is-scrubbed + .concerns .concerns-overlap {
   display: block;
   height: var(--steam-pin);
+}
+
+/* Links to #concerns land past the steam hold, on the boxes themselves. */
+.hero.is-scrubbed + .concerns {
+  /* Also cancels the page's header offset (html scroll-padding-top). */
+  scroll-margin-top: calc(-1 * (var(--steam-pin) + var(--header-top) + var(--header-h)));
 }
 
 .hero.is-scrubbed + .concerns .concerns-stage {
