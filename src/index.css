@@ -4490,6 +4490,8 @@ h3.visit-copy {
    stage that Section 04 owns. */
 .journey.is-scrubbed {
   display: grid;
+  /* One column at the page width, never the photograph's own width. */
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .journey.is-scrubbed > * {
@@ -4668,6 +4670,13 @@ h3.visit-copy {
   z-index: 1;
 }
 
+/* The crop change scales this inner box, so the frame's own centring
+   (CSS translate) stays responsive. */
+.range-zoom {
+  inset: 0;
+  position: absolute;
+}
+
 .range-photo {
   display: block;
   height: 100%;
@@ -4835,6 +4844,19 @@ h3.visit-copy {
     width: 120px;
   }
 
+  /* The photograph is short on phones: the open panel sits centred
+     beneath it rather than beside its hotspot. */
+  .range-panel {
+    left: 50% !important;
+    top: 100% !important;
+    translate: -50% 14px;
+  }
+
+  .range-spot span {
+    height: 10px;
+    width: 10px;
+  }
+
   .sessions-panel {
     max-width: none;
   }
@@ -4871,9 +4893,15 @@ h3.visit-copy {
   --sage-soft: #e4e9de;
 }
 
-/* Solid soft sage, easing into the warm ivory of Section 06 at its foot. */
+/* Solid soft sage, eased in from the product list's warm ivory above and
+   back into the warm ivory of Section 06 at its foot. */
 .fv {
-  background: linear-gradient(var(--sage-soft) 0, var(--sage-soft) 82%, var(--warm-ivory) 100%);
+  background: linear-gradient(
+    var(--warm-ivory) 0,
+    var(--sage-soft) clamp(80px, 12vh, 140px),
+    var(--sage-soft) 82%,
+    var(--warm-ivory) 100%
+  );
   color: var(--green);
   padding: clamp(64px, 11vh, 128px) var(--pad) clamp(64px, 10vh, 120px);
 }
@@ -5073,6 +5101,8 @@ h3.visit-copy {
   border-radius: 20px;
   color: var(--green);
   padding: clamp(22px, 2.6vw, 32px);
+  /* Contains the stars' screen-reader text, so it never widens the page. */
+  position: relative;
   scroll-snap-align: start;
 }
 

@@ -17,10 +17,10 @@ import {
 } from "@/content/header";
 import { Hero } from "@/sections/Hero";
 import { Concerns } from "@/sections/Concerns";
-import { SessionsAndRange } from "@/sections/SessionsAndRange";
-import { FirstVisitJourney } from "@/sections/FirstVisitJourney";
-import { Outlets } from "@/sections/Outlets";
-import { Reviews } from "@/sections/Reviews";
+// import { SessionsAndRange } from "@/sections/SessionsAndRange";
+// import { FirstVisitJourney } from "@/sections/FirstVisitJourney";
+// import { Outlets } from "@/sections/Outlets";
+// import { Reviews } from "@/sections/Reviews";
 import { SiteFooter } from "@/sections/Footer";
 
 /* ---------------------------------------------------------------------------
@@ -622,10 +622,12 @@ export default function App() {
       <main id="main">
         <Hero />
         <Concerns />
+        {/* Hidden for now (owner's request); restore when ready:
         <SessionsAndRange />
         <FirstVisitJourney />
         <Outlets />
         <Reviews />
+        */}
       </main>
       <SiteFooter />
     </>

@@ -37,7 +37,8 @@ export type RangeProduct = {
   name: string;
   /** Approved short description, only where one exists. */
   description?: string;
-  /** Hotspot position as fractions of the photograph, where it has one. */
+  /** Hotspot position as fractions of the photograph, where it has one:
+      on a shoulder, cap or top edge, clear of the label. */
   spot?: { x: number; y: number };
   /** Name not fully legible on the label. */
   unconfirmed?: boolean;
@@ -49,23 +50,23 @@ const productHref = (slug: string) => `/products/${slug}/`;
 
 export const rangeProducts: RangeProduct[] = (
   [
-  { slug: "anti-dandruff-shampoo", name: "Anti-Dandruff Shampoo", spot: { x: 0.37, y: 0.5 } },
-  { slug: "soothing-shampoo", name: "Soothing Shampoo" },
-  { slug: "smooth-conditioner", name: "Smooth Conditioner", unconfirmed: true },
-  { slug: "scalp-cleansing-cream", name: "Scalp Cleansing Cream", spot: { x: 0.56, y: 0.56 } },
-  { slug: "oil-control-shampoo", name: "Oil Control Shampoo", spot: { x: 0.62, y: 0.45 } },
-  { slug: "colour-care-shampoo", name: "Colour Care Shampoo" },
-  { slug: "scalp-spa-cream", name: "Scalp Spa Cream", spot: { x: 0.465, y: 0.62 } },
-  { slug: "hydrating-scalp-and-hair-lotion", name: "Hydrating Scalp and Hair Lotion" },
-  {
-    slug: "scalp-oil-balancing-essence",
-    name: product.fullName,
-    // Approved copy (product.ts), its first two sentences unchanged.
-    description: product.body.split(". ").slice(0, 2).join(". ") + ".",
-    spot: { x: 0.515, y: 0.75 },
-  },
-  { slug: "scalp-hydrating-essence", name: "Scalp Hydrating Essence" },
-  { slug: "hair-repair-oil", name: "Hair Repair Oil", spot: { x: 0.725, y: 0.74 } },
-  { slug: "bounce-defining-cream", name: "Bounce Defining Cream" },
+    { slug: "anti-dandruff-shampoo", name: "Anti-Dandruff Shampoo", spot: { x: 0.375, y: 0.345 } },
+    { slug: "soothing-shampoo", name: "Soothing Shampoo" },
+    { slug: "smooth-conditioner", name: "Smooth Conditioner", unconfirmed: true },
+    { slug: "scalp-cleansing-cream", name: "Scalp Cleansing Cream", spot: { x: 0.56, y: 0.392 } },
+    { slug: "oil-control-shampoo", name: "Oil Control Shampoo", spot: { x: 0.622, y: 0.325 } },
+    { slug: "colour-care-shampoo", name: "Colour Care Shampoo" },
+    { slug: "scalp-spa-cream", name: "Scalp Spa Cream", spot: { x: 0.48, y: 0.556 } },
+    { slug: "hydrating-scalp-and-hair-lotion", name: "Hydrating Scalp and Hair Lotion" },
+    {
+      slug: "scalp-oil-balancing-essence",
+      name: product.fullName,
+      // Approved copy (product.ts), its first two sentences unchanged.
+      description: product.body.split(". ").slice(0, 2).join(". ") + ".",
+      spot: { x: 0.513, y: 0.662 },
+    },
+    { slug: "scalp-hydrating-essence", name: "Scalp Hydrating Essence" },
+    { slug: "hair-repair-oil", name: "Hair Repair Oil", spot: { x: 0.722, y: 0.66 } },
+    { slug: "bounce-defining-cream", name: "Bounce Defining Cream" },
   ] as Omit<RangeProduct, "href">[]
 ).map((item) => ({ ...item, href: productHref(item.slug) }));

@@ -57,7 +57,10 @@ export function Reviews() {
     );
     const max = lastStart < 0 ? cards.length - 1 : lastStart;
     const target = next > max ? 0 : next < 0 ? max : next;
-    track.scrollTo({ left: cards[target].offsetLeft - cards[0].offsetLeft, behavior: reduced() ? "auto" : "smooth" });
+    track.scrollTo({
+      left: cards[target].offsetLeft - cards[0].offsetLeft,
+      behavior: reduced() ? "auto" : "smooth",
+    });
     setIndex(target);
   }, []);
 
@@ -73,7 +76,8 @@ export function Reviews() {
         const left = track.scrollLeft + cards[0].offsetLeft;
         let nearest = 0;
         cards.forEach((card, i) => {
-          if (Math.abs(card.offsetLeft - left) < Math.abs(cards[nearest].offsetLeft - left)) nearest = i;
+          if (Math.abs(card.offsetLeft - left) < Math.abs(cards[nearest].offsetLeft - left))
+            nearest = i;
         });
         setIndex(nearest);
       });
@@ -145,7 +149,12 @@ export function Reviews() {
           ))}
         </ul>
         <div className="reviews-controls">
-          <button type="button" className="fv-control reviews-prev" onClick={() => manual(index - 1)} aria-label="Previous review">
+          <button
+            type="button"
+            className="fv-control reviews-prev"
+            onClick={() => manual(index - 1)}
+            aria-label="Previous review"
+          >
             <Arrow />
           </button>
           <button
@@ -156,7 +165,12 @@ export function Reviews() {
           >
             {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
           </button>
-          <button type="button" className="fv-control" onClick={() => manual(index + 1)} aria-label="Next review">
+          <button
+            type="button"
+            className="fv-control"
+            onClick={() => manual(index + 1)}
+            aria-label="Next review"
+          >
             <Arrow />
           </button>
         </div>
