@@ -77,7 +77,8 @@ function TreatmentBox({ treatment }: { treatment: Treatment }) {
         onClick={() => {
           const photo = ref.current?.querySelector<HTMLElement>(".treatment-arch");
           chooseTreatment(treatment.id);
-          if (!photo) return;
+          // Section 03 may be hidden (App.tsx): nothing to enter then.
+          if (!photo || !document.getElementById("sessions")) return;
           enterReflection({
             photo,
             src: treatment.image.src,

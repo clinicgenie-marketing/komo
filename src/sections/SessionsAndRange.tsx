@@ -35,11 +35,7 @@ import { VISIT_HREF } from "@/content/contact";
 import { images } from "@/content/images";
 import { productRange, rangeProducts } from "@/content/productRange";
 import { requestLabel } from "@/content/sessions";
-import {
-  BACK_TO_TREATMENTS,
-  SESSIONS_MISSING,
-  treatmentById,
-} from "@/content/treatments";
+import { BACK_TO_TREATMENTS, SESSIONS_MISSING, treatmentById } from "@/content/treatments";
 import { REFLECTION_ENTERED, leaveReflection } from "@/lib/reflection";
 import { useTreatment } from "@/lib/treatmentChoice";
 import { treatmentBox, treatmentPhoto, treatmentsScrollY } from "@/sections/Concerns";
@@ -92,13 +88,19 @@ export function SessionsAndRange() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "none" } });
       // 0.00–0.55  the photographs cross; the crop eases out to the full frame
-      tl.fromTo(".range-prev", { opacity: 1 }, { opacity: 0, duration: 0.55, ease: "sine.inOut" }, 0)
+      tl.fromTo(
+        ".range-prev",
+        { opacity: 1 },
+        { opacity: 0, duration: 0.55, ease: "sine.inOut" },
+        0,
+      )
         .fromTo(
           ".range-frame",
-          { opacity: 0, scale: 1.14 },
-          { opacity: 1, scale: 1, duration: 0.7, ease: "sine.out" },
+          { opacity: 0 },
+          { opacity: 1, duration: 0.5, ease: "sine.inOut" },
           0,
         )
+        .fromTo(".range-zoom", { scale: 1.14 }, { scale: 1, duration: 0.7, ease: "sine.out" }, 0)
         // 0.30–0.65  the foliage drifts in at the outer edge
         .fromTo(
           ".range-foliage",
@@ -254,52 +256,54 @@ export function SessionsAndRange() {
               />
             )}
             <div className="range-frame">
-              <img
-                className="range-photo"
-                src={productRange.image.src}
-                alt={productRange.image.alt}
-                width={productRange.image.width}
-                height={productRange.image.height}
-                loading="lazy"
-              />
-              <div className="range-spots">
-                {spotted.map((item) => (
-                  <button
-                    key={item.slug}
-                    type="button"
-                    className="range-spot"
-                    data-spot={item.slug}
-                    style={{ left: `${item.spot!.x * 100}%`, top: `${item.spot!.y * 100}%` }}
-                    aria-expanded={open === item.slug}
-                    aria-controls={`${id}-panel`}
-                    aria-label={item.name}
-                    onClick={() => setOpen(open === item.slug ? null : item.slug)}
-                  >
-                    <span aria-hidden="true" />
-                  </button>
-                ))}
-                {openProduct ? (
-                  <div
-                    id={`${id}-panel`}
-                    className="range-panel"
-                    role="group"
-                    aria-label={openProduct.name}
-                    data-side={openProduct.spot!.x > 0.6 ? "left" : "right"}
-                    data-vertical={openProduct.spot!.y > 0.6 ? "above" : "below"}
-                    style={{
-                      left: `${openProduct.spot!.x * 100}%`,
-                      top: `${openProduct.spot!.y * 100}%`,
-                    }}
-                  >
-                    <p className="range-panel-name">{openProduct.name}</p>
-                    {openProduct.description ? (
-                      <p className="range-panel-body">{openProduct.description}</p>
-                    ) : null}
-                    <a className="session-detail-link" href={openProduct.href}>
-                      View product <Arrow />
-                    </a>
-                  </div>
-                ) : null}
+              <div className="range-zoom">
+                <img
+                  className="range-photo"
+                  src={productRange.image.src}
+                  alt={productRange.image.alt}
+                  width={productRange.image.width}
+                  height={productRange.image.height}
+                  loading="lazy"
+                />
+                <div className="range-spots">
+                  {spotted.map((item) => (
+                    <button
+                      key={item.slug}
+                      type="button"
+                      className="range-spot"
+                      data-spot={item.slug}
+                      style={{ left: `${item.spot!.x * 100}%`, top: `${item.spot!.y * 100}%` }}
+                      aria-expanded={open === item.slug}
+                      aria-controls={`${id}-panel`}
+                      aria-label={item.name}
+                      onClick={() => setOpen(open === item.slug ? null : item.slug)}
+                    >
+                      <span aria-hidden="true" />
+                    </button>
+                  ))}
+                  {openProduct ? (
+                    <div
+                      id={`${id}-panel`}
+                      className="range-panel"
+                      role="group"
+                      aria-label={openProduct.name}
+                      data-side={openProduct.spot!.x > 0.6 ? "left" : "right"}
+                      data-vertical={openProduct.spot!.y > 0.6 ? "above" : "below"}
+                      style={{
+                        left: `${openProduct.spot!.x * 100}%`,
+                        top: `${openProduct.spot!.y * 100}%`,
+                      }}
+                    >
+                      <p className="range-panel-name">{openProduct.name}</p>
+                      {openProduct.description ? (
+                        <p className="range-panel-body">{openProduct.description}</p>
+                      ) : null}
+                      <a className="session-detail-link" href={openProduct.href}>
+                        View product <Arrow />
+                      </a>
+                    </div>
+                  ) : null}
+                </div>
               </div>
             </div>
             {/* Hero 1's foliage, softly blurred, at the outer upper-left edge. */}
