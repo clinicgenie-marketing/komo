@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+  <title>02.3 More hair in the brush</title>
+  <g id="brush" stroke-width="18">
+    <path id="brush-outline" d="M492 232 C516 226 542 239 540 258 C538 267 522 269 514 287 C490 339 505 439 526 517 C545 592 576 656 613 678 C624 684 637 677 638 674 C648 688 634 706 616 709 C674 815 720 920 732 989 C738 1023 738 1041 719 1051 C699 1061 673 1039 655 1010 C610 935 578 826 568 746 Q568 734 556 730 C461 690 400 590 386 482 C372 378 393 286 446 248 C460 238 476 233 492 232 Z"/>
+    <path id="brush-back" d="M492 232 C445 235 432 314 440 402 C449 509 497 628 562 684 C581 701 598 710 616 709"/>
+    <path id="bristles" d="M505 361 L640 317 M520 455 L669 412 M547 550 L701 504 M580 635 L722 596"/>
+    <g fill="#000" stroke="none">
+      <circle cx="640" cy="317" r="15"/><circle cx="669" cy="412" r="15"/>
+      <circle cx="701" cy="504" r="15"/><circle cx="722" cy="596" r="15"/>
+      <ellipse cx="690" cy="988" rx="16" ry="18" transform="rotate(-23 690 988)"/>
+    </g>
+  </g>
+  <path id="loose-hair" stroke-width="13" d="M754 454 C790 475 809 508 807 549 C806 594 777 634 776 676 C774 719 801 754 846 777"/>
+</svg>

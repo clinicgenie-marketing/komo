@@ -1,51 +1,65 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  type Variants,
+} from "motion/react";
 import { Arrow } from "@/components/Arrow";
-import { WaveCorner } from "@/components/WaveCorner";
-import { VISIT_HREF } from "@/content/contact";
+import { arrangeVisit } from "@/content/arrangeVisit";
+import {
+  HEADER_CTA,
+  type LanguageCode,
+  bookingChoices,
+  languages,
+  menuLinks,
+} from "@/content/header";
 import { Hero } from "@/sections/Hero";
-import { Sessions } from "@/sections/Sessions";
-import { FirstVisit } from "@/sections/FirstVisit";
-import { Product } from "@/sections/Product";
+import { Concerns } from "@/sections/Concerns";
+import { SessionsAndRange } from "@/sections/SessionsAndRange";
+import { FirstVisitJourney } from "@/sections/FirstVisitJourney";
 import { Outlets } from "@/sections/Outlets";
 import { Reviews } from "@/sections/Reviews";
-import { ArrangeVisit } from "@/sections/ArrangeVisit";
-import { Faq } from "@/sections/Faq";
 import { SiteFooter } from "@/sections/Footer";
 
 /* ---------------------------------------------------------------------------
- * 01 Header
- * Slim sticky ivory bar: Menu (disclosure) left, KOMO logo centred,
- * Request a Visit right. Copy and links: docs/content/KOMO_Homepage_Content.md.
- * The EN / 中文 switch is deferred by the owner; no placeholder control.
+ * 00 Header
+ * Full-width fixed bar in three zones: Menu (disclosure) left, the KOMO
+ * wordmark at the true viewport centre, EN / 中文 and the booking pill right.
+ * Clear over photography; a solid surface (ivory or green, following the
+ * section beneath) once the page turns text-led. Below 900px the language
+ * switch moves into the menu. Labels, links and choices: src/content/header.ts.
  * ------------------------------------------------------------------------- */
 
-// Existing routes are kept; "#concerns" is the homepage anchor for section 04
-// and resolves once that section is built.
-const menuLinks = [
-  { label: "Services", href: "/treatments/" },
-  { label: "Scalp & Hair Concerns", href: "#concerns" },
-  { label: "Your First Visit", href: "/first-visit/" },
-  { label: "About KOMO", href: "/about/" },
-  { label: "Locations", href: "/locations/" },
-];
+// The booking choices drop from the pill; same open/close as the menu panel.
+const bookingVariants: Variants = {
+  open: { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, visibility: "visible" },
+  closed: {
+    clipPath: "inset(0% 0% 100% 0%)",
+    opacity: 0,
+    transitionEnd: { visibility: "hidden" },
+  },
+};
 
-// Handover: switch to "#arrange-your-visit" (section 09) once it is built.
-// Until then keep the existing visit-request route.
-const REQUEST_VISIT_HREF = VISIT_HREF;
-
-// The panel is revealed by a clip from the Menu side; the contour inside it
-// never moves (design rule: lines stay still, panels uncover them).
-// Visibility is hidden once closed, so closed links leave the tab order.
+// The glass panel drops from the header: a clip uncovers it from the top
+// down, so the contour inside it never moves (design rule: lines stay still,
+// panels uncover them). Visibility is hidden once closed, so closed links
+// leave the tab order.
+// The compact glass panel slides down from the top edge of the page.
 const menuPanelVariants: Variants = {
-  open: { clipPath: "inset(0% 0% 0% 0%)", visibility: "visible" },
-  closed: { clipPath: "inset(0% 100% 0% 0%)", transitionEnd: { visibility: "hidden" } },
+  open: { y: "0%", visibility: "visible" },
+  closed: { y: "-110%", transitionEnd: { visibility: "hidden" } },
 };
 
+// The links follow, each dropping a short way into place.
 const menuLinkVariants: Variants = {
-  open: { opacity: 1, x: 0 },
-  closed: { opacity: 0, x: -16 },
+  open: { opacity: 1, y: 0 },
+  closed: { opacity: 0, y: -12 },
 };
+
+// A soft ease: starts gently, then settles slowly into place.
+const menuEase = [0.32, 0.72, 0, 1] as const;
 
 /**
  * The header is transparent, so each control (Menu, logo, Request a Visit)
@@ -102,15 +116,43 @@ function photoTone(img: HTMLImageElement, x: number, y: number): "light" | "dark
   return count && total / count > 0.55 ? "dark" : "light";
 }
 
-function toneBeneath(header: HTMLElement, x: number, y: number): "light" | "dark" {
+/**
+ * Mist layers (e.g. the hero's fog) let clicks through, so elementsFromPoint
+ * never returns them. An element with `data-header-mist="0.6"` counts as a
+ * light, solid surface over the lower 60% of its box while it is visible.
+ */
+function mistBeneath(x: number, y: number) {
+  for (const mist of document.querySelectorAll<HTMLElement>("[data-header-mist]")) {
+    const rect = mist.getBoundingClientRect();
+    if (x < rect.left || x > rect.right || y < rect.top || y > rect.bottom) continue;
+    if (Number(getComputedStyle(mist).opacity) < 0.5) continue;
+    if (y >= rect.bottom - rect.height * Number(mist.dataset.headerMist)) return true;
+  }
+  return false;
+}
+
+function toneBeneath(
+  header: HTMLElement,
+  x: number,
+  y: number,
+  /** Look through buttons and links (for the bar's surface: a control
+      passing under the header is not the page's colour). */
+  skipControls = false,
+): "light" | "dark" {
+  if (mistBeneath(x, y)) return "dark";
   // Walk down the stack beneath the point and use the first thing that is
   // actually painted there: a tagged area, a photograph or an opaque fill.
   // Transparent wrappers (sections, pin spacers) are looked through.
   for (const element of document.elementsFromPoint(x, y)) {
     if (header.contains(element)) continue;
+    if (skipControls && element.closest("a, button, input, textarea, select, [role=button]")) {
+      continue;
+    }
     const tagged = element.closest<HTMLElement>("[data-header-tone]");
     if (tagged) return tagged.dataset.headerTone === "light" ? "light" : "dark";
-    if (element instanceof HTMLImageElement) return photoTone(element, x, y);
+    if (element instanceof HTMLImageElement && !element.closest("[data-header-solid]")) {
+      return photoTone(element, x, y);
+    }
     const fill = getComputedStyle(element).backgroundColor;
     const match = fill.match(/[\d.]+/g);
     if (!match) continue;
@@ -124,17 +166,147 @@ function toneBeneath(header: HTMLElement, x: number, y: number): "light" | "dark
   return "light";
 }
 
+/** True when the first painted thing beneath the point is a photograph. */
+function photoBeneath(header: HTMLElement, x: number, y: number) {
+  if (mistBeneath(x, y)) return false;
+  for (const element of document.elementsFromPoint(x, y)) {
+    if (header.contains(element)) continue;
+    // Photographs inside a text-led section ([data-header-solid]) don't
+    // count: the bar stays solid over them.
+    if (element instanceof HTMLImageElement) return !element.closest("[data-header-solid]");
+    const match = getComputedStyle(element).backgroundColor.match(/[\d.]+/g);
+    if (match && Number(match[3] ?? "1") >= 0.5) return false;
+  }
+  return false;
+}
+
+/**
+ * Header surface: "clear" while any part of the bar sits over a photograph,
+ * otherwise a solid surface matching the section beneath ("ivory" over light
+ * fields, "green" over dark ones), so the controls always read.
+ */
+function headerSurface(header: HTMLElement, y: number) {
+  const width = header.clientWidth;
+  const xs = [0.04, 0.25, 0.5, 0.75, 0.96].map((f) => width * f);
+  if (xs.some((x) => photoBeneath(header, x, y))) return "clear";
+  return toneBeneath(header, width / 2, y, true) === "light" ? "green" : "ivory";
+}
+
+/* ---- Header contrast over the hero's three frames ----
+ * Explicit per-frame settings for the left (Menu), centre (wordmark) and
+ * right (language + booking) groups, measured against the real crops with
+ * the hero's shade applied (WCAG contrast of each ink on the background
+ * behind the group; ≥ 4.5 for the 12–13px labels):
+ *
+ *   desktop  Menu   green 6.1 over the ivory veil (ivory 1.5) → green
+ *            mark   green 6.8–7.8 on all frames → green
+ *            right  green 4.4 / 5.1 / 5.6 → green, light scrim on 1 and 2
+ *   phones   all mid-tone (L 0.30–0.45): ivory 1.6–2.3, green 3.0–4.1
+ *            → green everywhere, light scrim behind Menu and the booking
+ *            group; the wordmark (a graphic, ≥ 3:1) goes without.
+ *
+ * Tones are the same either side of every crossfade, so they never flip
+ * mid-blend; only a scrim changes, and only once the next frame takes over
+ * (its layer passes half opacity).
+ */
+type Tone = "light" | "dark";
+type Scrim = "light" | "dark" | null;
+type GroupTone = { tone: Tone; scrim: Scrim };
+type FrameTones = { menu: GroupTone; mark: GroupTone; actions: GroupTone };
+
+const green: GroupTone = { tone: "dark", scrim: null };
+const greenLifted: GroupTone = { tone: "dark", scrim: "light" };
+
+const HERO_TONES: Record<"desktop" | "mobile", Record<1 | 2 | 3, FrameTones>> = {
+  desktop: {
+    1: { menu: green, mark: green, actions: greenLifted },
+    2: { menu: green, mark: green, actions: greenLifted },
+    3: { menu: green, mark: green, actions: green },
+  },
+  mobile: {
+    1: { menu: greenLifted, mark: green, actions: greenLifted },
+    2: { menu: greenLifted, mark: green, actions: greenLifted },
+    3: { menu: greenLifted, mark: green, actions: greenLifted },
+  },
+};
+
+/** Matches the hero's phone crop breakpoint (index.css). */
+const HERO_MOBILE = "(max-width: 720px)";
+
+const visible = (element: Element | null, min = 0.5) =>
+  !!element && Number(getComputedStyle(element).opacity) >= min;
+
+/** Which hero frame (1–3) is behind the header line, or null if none. */
+function heroFrameAt(y: number): 1 | 2 | 3 | null {
+  const hero = document.querySelector<HTMLElement>(".hero");
+  if (!hero) return null;
+  const within = (element: Element | null) => {
+    if (!element) return false;
+    const rect = element.getBoundingClientRect();
+    return rect.top <= y && rect.bottom > y;
+  };
+  if (hero.classList.contains("is-scrubbed")) {
+    const stage = hero.querySelector(".hero-stage");
+    // Once the mist reaches the header, the page's own tones take over.
+    if (!within(stage) || visible(hero.querySelector(".hero-fog"))) return null;
+    if (visible(hero.querySelector(".hero-photo-third"))) return 3;
+    if (visible(hero.querySelector(".hero-photo-second"))) return 2;
+    return 1;
+  }
+  // Reduced motion: the frames follow one another in flow.
+  if (within(hero.querySelector(".hero-stage"))) return 1;
+  const flow = hero.querySelectorAll(".hero-third");
+  if (within(flow[0])) return 2;
+  if (within(flow[1])) return 3;
+  return null;
+}
+
 function useHeaderTones(headerRef: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return;
     const controls = Array.from(
-      header.querySelectorAll<HTMLElement>(".menu-toggle, .wordmark, .header-cta"),
+      header.querySelectorAll<HTMLElement>(".menu-toggle, .wordmark, .header-lang, .header-cta"),
     );
+    const groups = {
+      menu: header.querySelector<HTMLElement>(".menu-toggle"),
+      mark: header.querySelector<HTMLElement>(".wordmark"),
+      actions: header.querySelector<HTMLElement>(".header-actions"),
+    };
+    const members = {
+      menu: [groups.menu],
+      mark: [groups.mark],
+      actions: [header.querySelector<HTMLElement>(".header-lang"), header.querySelector<HTMLElement>(".header-cta")],
+    };
+    const setScrim = (element: HTMLElement | null, scrim: Scrim) => {
+      if (!element) return;
+      if (scrim) element.dataset.scrim = scrim;
+      else delete element.dataset.scrim;
+    };
     let frame = 0;
     let until = 0;
     const update = () => {
-      const y = header.offsetHeight / 2;
+      // An open dropdown (Radix) turns pointer events off on the page, which
+      // hides everything from elementsFromPoint: hold the current tones.
+      if (document.body.style.pointerEvents === "none") return;
+      // The floating bar carries its own ivory surface (index.css).
+      if (header.dataset.layout === "floating") return;
+      // The bar's own centre line (it sits --header-top below the edge).
+      const bar = header.getBoundingClientRect();
+      const y = bar.top + bar.height / 2;
+      const frame = heroFrameAt(y);
+      if (frame) {
+        const tones = HERO_TONES[window.matchMedia(HERO_MOBILE).matches ? "mobile" : "desktop"][frame];
+        if (header.dataset.surface !== "clear") header.dataset.surface = "clear";
+        for (const key of ["menu", "mark", "actions"] as const) {
+          setScrim(groups[key], tones[key].scrim);
+          for (const control of members[key]) if (control) control.dataset.tone = tones[key].tone;
+        }
+        return;
+      }
+      for (const group of Object.values(groups)) setScrim(group, null);
+      const surface = headerSurface(header, y);
+      if (header.dataset.surface !== surface) header.dataset.surface = surface;
       for (const control of controls) {
         // Left, centre and right: a control spanning two backgrounds (e.g. a
         // dark panel beside a bright photo) is marked "mixed".
@@ -174,26 +346,119 @@ function useHeaderTones(headerRef: React.RefObject<HTMLElement | null>) {
   }, [headerRef]);
 }
 
+/** EN / 中文 toggle. Both copies (bar and menu) share one state. */
+function LanguageSwitch({
+  className,
+  value,
+  onChange,
+}: {
+  className: string;
+  value: LanguageCode;
+  onChange: (code: LanguageCode) => void;
+}) {
+  return (
+    <div className={`lang-switch ${className}`} role="group" aria-label="Language">
+      {languages.map((language) => (
+        <button
+          key={language.code}
+          type="button"
+          lang={language.code}
+          aria-pressed={language.code === value}
+          aria-label={language.name}
+          onClick={() => onChange(language.code)}
+        >
+          {language.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+type Panel = "menu" | "booking" | null;
+
+/** Within this many px of the top, the header is the full-width bar. */
+const TOP_ZONE = 24;
+/** Downward travel (px) before the bar glides out. */
+const HIDE_AFTER = 16;
+/** Upward travel (px) before it returns as the floating bar. */
+const SHOW_AFTER = 10;
+
 function SiteHeader() {
-  const [open, setOpen] = useState(false);
+  const [panel, setPanel] = useState<Panel>(null);
+  // Toggle state only for now; the Chinese site is connected here later.
+  const [language, setLanguage] = useState<LanguageCode>("en");
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const bookingRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = useReducedMotion();
   const ease = [0.65, 0, 0.35, 1] as const;
+  const menuOpen = panel === "menu";
+  const bookingOpen = panel === "booking";
 
   useHeaderTones(headerRef);
 
-  // Disclosure behaviour: Escape closes and returns focus to Menu; a pointer
-  // press outside the header closes without moving focus.
+  // Floating behaviour (motion reference: Aceternity Floating Navbar). Real
+  // page scroll in px, not the hero's timeline: full width at the top; away
+  // from it, the bar glides out on the way down and returns as a compact
+  // floating bar on the way up. Direction only counts once the page has
+  // travelled a few px one way, so trackpad jitter can't make it flicker.
+  const { scrollY } = useScroll();
+  const [mode, setMode] = useState<"top" | "hidden" | "floating">(() =>
+    window.scrollY < TOP_ZONE ? "top" : "floating",
+  );
+  const [layout, setLayout] = useState<"full" | "floating">(mode === "top" ? "full" : "floating");
+  const [focusWithin, setFocusWithin] = useState(false);
+  const travel = useRef({ last: window.scrollY, anchor: window.scrollY, dir: 0 });
+
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const t = travel.current;
+    const delta = y - t.last;
+    t.last = y;
+    if (y < TOP_ZONE) {
+      t.anchor = y;
+      t.dir = 0;
+      setMode("top");
+      return;
+    }
+    if (!delta) return;
+    const dir = Math.sign(delta);
+    if (dir !== t.dir) {
+      t.dir = dir;
+      t.anchor = y - delta;
+    }
+    const moved = Math.abs(y - t.anchor);
+    if (dir > 0 && moved > HIDE_AFTER) setMode("hidden");
+    else if (dir < 0 && moved > SHOW_AFTER) setMode("floating");
+  });
+
+  // Full width at the top; it becomes the compact bar only while it is out
+  // of sight, so it slides back in already floating (and the full-width
+  // header glides out as it is).
   useEffect(() => {
-    if (!open) return;
+    if (mode === "top") return setLayout("full");
+    if (mode === "floating") return setLayout("floating");
+    const id = window.setTimeout(() => setLayout("floating"), reduceMotion ? 0 : 260);
+    return () => window.clearTimeout(id);
+  }, [mode, reduceMotion]);
+
+  // Never out of sight while a panel is open or a control has focus. The
+  // menu panel hangs from the full-width bar, so the menu opens full width.
+  const shown = mode !== "hidden" || panel !== null || focusWithin;
+  const barLayout = menuOpen ? "full" : layout;
+
+  // Disclosure behaviour: Escape closes and returns focus to the control that
+  // opened the panel; a pointer press outside the header closes without
+  // moving focus.
+  useEffect(() => {
+    if (!panel) return;
+    const opener = panel === "menu" ? toggleRef : bookingRef;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      setOpen(false);
-      toggleRef.current?.focus();
+      setPanel(null);
+      opener.current?.focus();
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (!headerRef.current?.contains(event.target as Node)) setOpen(false);
+      if (!headerRef.current?.contains(event.target as Node)) setPanel(null);
     };
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
@@ -201,27 +466,44 @@ function SiteHeader() {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [open]);
+  }, [panel]);
+
+  const toggle = (next: Exclude<Panel, null>) =>
+    setPanel((current) => (current === next ? null : next));
 
   return (
-    <header
+    <motion.header
       className="site-header"
       ref={headerRef}
-      data-menu-open={open || undefined}
-      // Tabbing out of the header closes the menu; clicks on empty panel
+      data-layout={barLayout}
+      data-shown={shown || undefined}
+      data-menu-open={menuOpen || undefined}
+      data-booking-open={bookingOpen || undefined}
+      initial={false}
+      // A short vertical slide and fade. At rest y is 0, which motion writes
+      // as `transform: none`, so the fixed menu scrim keeps the viewport as
+      // its containing block.
+      animate={shown ? { y: 0, opacity: 1 } : { y: -24, opacity: 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+      onFocus={(event) => {
+        // Keyboard focus only: a mouse click on a control shouldn't pin it.
+        if ((event.target as HTMLElement).matches(":focus-visible")) setFocusWithin(true);
+      }}
+      // Tabbing out of the header closes any panel; clicks on empty panel
       // space (no relatedTarget) are left alone.
       onBlur={(event) => {
         const next = event.relatedTarget as Node | null;
-        if (open && next && !event.currentTarget.contains(next)) setOpen(false);
+        if (!next || !event.currentTarget.contains(next)) setFocusWithin(false);
+        if (panel && next && !event.currentTarget.contains(next)) setPanel(null);
       }}
     >
       <button
         type="button"
         className="menu-toggle"
         ref={toggleRef}
-        aria-expanded={open}
+        aria-expanded={menuOpen}
         aria-controls="site-menu"
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => toggle("menu")}
       >
         <span className="menu-icon" aria-hidden="true" />
         Menu
@@ -231,54 +513,92 @@ function SiteHeader() {
         className="menu-scrim"
         aria-hidden="true"
         initial={false}
-        animate={{ opacity: open ? 1 : 0 }}
+        animate={{ opacity: menuOpen ? 1 : 0 }}
         transition={{ duration: reduceMotion ? 0 : 0.4 }}
-        style={{ pointerEvents: open ? "auto" : "none" }}
-        onClick={() => setOpen(false)}
+        style={{ pointerEvents: menuOpen ? "auto" : "none" }}
+        onClick={() => setPanel(null)}
       />
 
       <motion.div
         id="site-menu"
         className="menu-panel"
         initial={false}
-        animate={open ? "open" : "closed"}
+        animate={menuOpen ? "open" : "closed"}
         variants={menuPanelVariants}
-        transition={{ duration: reduceMotion ? 0 : 0.6, ease }}
+        transition={{ duration: reduceMotion ? 0 : 0.7, ease: menuEase }}
       >
-        <nav aria-label="Main">
-          <motion.ul
-            className="menu-links"
-            variants={{
-              open: {
-                transition: reduceMotion ? {} : { staggerChildren: 0.05, delayChildren: 0.15 },
-              },
-              closed: {},
-            }}
-          >
-            {menuLinks.map((link) => (
-              <motion.li
-                key={link.label}
-                variants={menuLinkVariants}
-                transition={{ duration: reduceMotion ? 0 : 0.45, ease }}
-              >
-                <a className="menu-link" href={link.href} onClick={() => setOpen(false)}>
-                  {link.label}
-                </a>
-              </motion.li>
-            ))}
-          </motion.ul>
-        </nav>
-        <div className="menu-contour" aria-hidden="true">
-          <WaveCorner />
+        <div className="menu-body">
+          <nav aria-label="Main">
+            <motion.ul
+              className="menu-links"
+              variants={{
+                open: {
+                  transition: reduceMotion ? {} : { staggerChildren: 0.06, delayChildren: 0.18 },
+                },
+                closed: {},
+              }}
+            >
+              {menuLinks.map((link) => (
+                <motion.li
+                  key={link.label}
+                  variants={menuLinkVariants}
+                  transition={{ duration: reduceMotion ? 0 : 0.55, ease: menuEase }}
+                >
+                  <a
+                    className="menu-link"
+                    href={link.href}
+                    onClick={link.href ? () => setPanel(null) : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </motion.li>
+              ))}
+            </motion.ul>
+          </nav>
+          {/* Narrow screens only: the bar has no room for it. */}
+          <LanguageSwitch className="menu-lang" value={language} onChange={setLanguage} />
         </div>
       </motion.div>
 
       <a className="wordmark" href="/" aria-label="KOMO Wellness, home" />
 
-      <a className="header-cta" href={REQUEST_VISIT_HREF}>
-        Request a Visit <Arrow />
-      </a>
-    </header>
+      <div className="header-actions">
+        <LanguageSwitch className="header-lang" value={language} onChange={setLanguage} />
+        <button
+          type="button"
+          className="header-cta"
+          ref={bookingRef}
+          aria-expanded={bookingOpen}
+          aria-controls="booking-choices"
+          onClick={() => toggle("booking")}
+        >
+          {HEADER_CTA}
+          <Arrow />
+        </button>
+        <motion.div
+          id="booking-choices"
+          className="booking-choices"
+          initial={false}
+          animate={bookingOpen ? "open" : "closed"}
+          variants={bookingVariants}
+          transition={{ duration: reduceMotion ? 0 : 0.35, ease }}
+        >
+          <p className="booking-choices-label" id="booking-choices-label">
+            {arrangeVisit.selectorLabel}
+          </p>
+          <ul aria-labelledby="booking-choices-label">
+            {bookingChoices.map((choice) => (
+              <li key={choice.label}>
+                <a className="booking-choice" href={choice.href} onClick={() => setPanel(null)}>
+                  {choice.label}
+                  <Arrow />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+      </div>
+    </motion.header>
   );
 }
 
@@ -301,14 +621,11 @@ export default function App() {
       {/* Sections are built one at a time; see docs/homepage/KOMO_HOMEPAGE_BASELINE.md. */}
       <main id="main">
         <Hero />
-        <Sessions />
-        {/* 04 What brings you in? is pending and will sit here. */}
-        <FirstVisit />
-        <Product />
+        <Concerns />
+        <SessionsAndRange />
+        <FirstVisitJourney />
         <Outlets />
         <Reviews />
-        <ArrangeVisit />
-        <Faq />
       </main>
       <SiteFooter />
     </>

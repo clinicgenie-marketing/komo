@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>Oval mirror</title>
+  <ellipse cx="24" cy="24" rx="12.8" ry="20.5"/>
+  <ellipse cx="24" cy="24" rx="9.9" ry="17.6"/>
+  <path d="M20 24.4 27.8 16 M21.8 29.2 27.6 23"/>
+</svg>
