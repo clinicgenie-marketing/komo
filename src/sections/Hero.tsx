@@ -33,6 +33,9 @@
  *            timeline, not the raw scroll), a 1.5 s delay, then the scalp
  *            dot, the connecting line and the three concern cards play in
  *            (timed, not scrubbed). Scrolling back before 350 reverses them.
+ *            Scrolling down stops at 505 until all three cards are in and
+ *            have been on screen for READ_MS, so the steam never starts
+ *            over cards still arriving.
  *
  * Steam into Section 02 (src/lib/steam.ts; a transparent WebGL overlay
  * above both sections). Transition 430–930, i.e. 0–100 % of its own range:
@@ -119,6 +122,11 @@ gsap.registerPlugin(ScrollTrigger);
 const TRACK = 930;
 /** Timeline point where hero-3 is fully in and sharp (end of its blend). */
 const THIRD_IN = 350;
+/** Timeline point where the steam begins; the scroll holds here until the
+    three concern cards are in (see the hold in the timeline effect). */
+const STEAM_AT = 505;
+/** Reading time after the last card lands, before the steam may begin. */
+const READ_MS = 900;
 /** Peak softness (SVG blur, px) of the subject while two frames cross. */
 const SOFT = 4.5;
 
@@ -355,6 +363,18 @@ export function Hero() {
           0.85,
         );
 
+      // The steam waits for the concerns: scrolling down holds just before
+      // the steam begins until all three cards are in, plus READ_MS to take
+      // them in. Scrolling up always works; above hero-3 the hold re-arms.
+      let ready = false;
+      let readyTimer: gsap.core.Tween | null = null;
+      reveal.eventCallback("onComplete", () => {
+        readyTimer?.kill();
+        readyTimer = gsap.delayedCall(READ_MS / 1000, () => {
+          ready = true;
+        });
+      });
+
       let wait: gsap.core.Tween | null = null;
       let shown = false;
       tl.eventCallback("onUpdate", () => {
@@ -367,11 +387,13 @@ export function Hero() {
             reveal.timeScale(1).play();
           });
         } else {
+          ready = false;
+          readyTimer?.kill();
           reveal.timeScale(2.5).reverse();
         }
       });
 
-      ScrollTrigger.create({
+      const trigger = ScrollTrigger.create({
         animation: tl,
         trigger: section,
         start: "top top",
@@ -380,6 +402,52 @@ export function Hero() {
         scrub: 0.9,
         invalidateOnRefresh: true,
       });
+
+      // Scroll position where the steam begins (timeline time STEAM_AT).
+      // A few steps short of it, so not a wisp shows while the hold is on.
+      const holdY = () =>
+        trigger.start + ((STEAM_AT - 6) / TRACK) * (trigger.end - trigger.start);
+      const held = () => !ready && window.scrollY >= holdY() - 1;
+      let lastY: number | null = null;
+      const onScroll = () => {
+        const y = window.scrollY;
+        const limit = holdY();
+        // Only a pass that crosses the hold from above is held (not a
+        // reload or a link that lands further down).
+        if (!ready && lastY !== null && lastY <= limit + 2 && y > limit + 1) {
+          window.scrollTo({ top: limit, behavior: "instant" });
+        }
+        lastY = window.scrollY;
+      };
+      const onWheel = (event: WheelEvent) => {
+        if (event.deltaY > 0 && held()) event.preventDefault();
+      };
+      let touchY = 0;
+      const onTouchStart = (event: TouchEvent) => {
+        touchY = event.touches[0]?.clientY ?? 0;
+      };
+      const onTouchMove = (event: TouchEvent) => {
+        // Finger moving up = page scrolling down.
+        if ((event.touches[0]?.clientY ?? 0) < touchY && held()) event.preventDefault();
+      };
+      const DOWN_KEYS = new Set(["ArrowDown", "PageDown", "End", " ", "Spacebar"]);
+      const onKey = (event: KeyboardEvent) => {
+        if (DOWN_KEYS.has(event.key) && !event.shiftKey && held()) event.preventDefault();
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("wheel", onWheel, { passive: false });
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: false });
+      window.addEventListener("keydown", onKey);
+      onScroll();
+      return () => {
+        readyTimer?.kill();
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("wheel", onWheel);
+        window.removeEventListener("touchstart", onTouchStart);
+        window.removeEventListener("touchmove", onTouchMove);
+        window.removeEventListener("keydown", onKey);
+      };
     }, section);
     return () => ctx.revert();
   }, [still]);
@@ -415,7 +483,12 @@ export function Hero() {
     <div className="hero-approach">
       <p className="hero-eyebrow">{approach.eyebrow}</p>
       <h2 className="hero-h2" id="approach-heading">
-        {approach.h2}
+        {/* Two lines, broken after the comma. */}
+        {approach.h2.split(/(?<=,)\s+/).map((line) => (
+          <span className="hero-h2-line" key={line}>
+            {line}
+          </span>
+        ))}
       </h2>
       {approach.body.map((paragraph) => (
         <p className="hero-approach-body" key={paragraph}>

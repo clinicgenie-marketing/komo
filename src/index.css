@@ -1102,8 +1102,12 @@
   font-size: clamp(32px, 3.2vw, 48px);
   line-height: var(--leading-display);
   margin-top: clamp(12px, 1.8vh, 18px);
-  max-width: 14ch;
-  text-wrap: balance;
+}
+
+/* "A little attention," / "beginning with you": one line each. */
+.hero-h2-line {
+  display: block;
+  white-space: nowrap;
 }
 
 .hero-approach-body {
