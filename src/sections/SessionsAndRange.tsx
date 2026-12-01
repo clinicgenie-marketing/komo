@@ -140,10 +140,11 @@ export function SessionsAndRange() {
     const onEntered = () => {
       const panel = sessionsRef.current?.querySelector(".sessions-panel");
       if (!panel) return;
+      // Opacity only: the title holds keyboard focus meanwhile.
       gsap.fromTo(
         panel.querySelectorAll(".sessions-back, .sessions-title, .session-choice"),
-        { autoAlpha: 0, y: 16 },
-        { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.08, delay: 0.25, ease: "power2.out" },
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, delay: 0.25, ease: "power2.out" },
       );
     };
     window.addEventListener(REFLECTION_ENTERED, onEntered);
