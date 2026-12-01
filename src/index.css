@@ -1341,11 +1341,10 @@
   }
 
   .hero .hero-title {
-    font-size: clamp(30px, 8.6vw, 36px);
+    font-size: min(8.6vw, 36px);
   }
 
   .hero .hero-lead {
-    font-size: 15px;
     margin-top: 12px;
   }
 }
@@ -1502,12 +1501,17 @@
     right: var(--pad);
   }
 
+  /* Two lines each: the display line, then P1, set to the width. */
   .hero-title {
-    font-size: clamp(32px, 10vw, 46px);
+    font-size: min(9vw, 46px);
+    max-width: none;
+    text-wrap: balance;
   }
 
   .hero-lead {
-    font-size: 16px;
+    font-size: clamp(13px, 3.55vw, 17px);
+    max-width: none;
+    text-wrap: balance;
   }
 
   .hero-approach {
