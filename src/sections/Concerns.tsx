@@ -116,7 +116,7 @@ function MirrorCard({ mirror, still }: { mirror: Mirror; still: boolean }) {
       </div>
 
       <div className="mirror-content">
-        <img className="mirror-icon" src={mirror.icon} alt="" width={36} height={36} />
+        <img className="mirror-icon" src={mirror.icon} alt="" width={43} height={43} />
         <h3 className="mirror-label">{mirror.label}</h3>
         {/* In the lower-right cut-out; before the details in tab order, so
             Tab goes button → links. */}

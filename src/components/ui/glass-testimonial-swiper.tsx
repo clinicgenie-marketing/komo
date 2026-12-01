@@ -39,7 +39,7 @@ export interface TestimonialStackProps {
   label?: string;
 }
 
-function Stars({ rating }: { rating: number }) {
+export function Stars({ rating }: { rating: number }) {
   const full = Math.round(Math.min(5, Math.max(0, rating)));
   return (
     <div className="mb-4 flex items-center gap-2">

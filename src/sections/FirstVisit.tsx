@@ -23,10 +23,11 @@
  * shows its title and description, over the bottom of its photograph.
  * Card 06 is the wide treatment still.
  * ------------------------------------------------------------------------- */
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Arrow } from "@/components/Arrow";
+import { WaveCorner } from "@/components/WaveCorner";
 import {
   FIRST_VISIT_HEADING,
   chapterOrder,
@@ -439,6 +440,10 @@ export function FirstVisit() {
       </div>
 
       <div className="first-visit-panel">
+        {/* KOMO contour rings, half shown, coming in from the left edge. */}
+        <div className="first-visit-contour" aria-hidden="true">
+          <WaveCorner />
+        </div>
         {/* Both headings share one cell, so a change never moves the
             carousel; only the settled card's chapter is shown. */}
         <div className="first-visit-copy" aria-live="polite">
@@ -448,6 +453,11 @@ export function FirstVisit() {
               className={`visit-copy${key === chapter ? " is-active" : ""}`}
               aria-hidden={key !== chapter}
             >
+              <span
+                className="visit-icon"
+                style={{ "--icon": `url("${chapters[key].icon}")` } as CSSProperties}
+                aria-hidden="true"
+              />
               {chapters[key].title}
             </h3>
           ))}

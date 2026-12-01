@@ -10,7 +10,7 @@
  * section is left out entirely while no published review exists.
  */
 
-export const REVIEWS_HEADING = "Google reviews";
+export const REVIEWS_HEADING = "Hear from our customers";
 
 export const GOOGLE_LINK_LABEL = "Read more reviews on Google";
 

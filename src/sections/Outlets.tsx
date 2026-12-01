@@ -15,6 +15,7 @@
  * ------------------------------------------------------------------------- */
 import { useId, useRef, type CSSProperties, type KeyboardEvent } from "react";
 import { Arrow } from "@/components/Arrow";
+import { Motif } from "@/components/Motif";
 import { OUTLETS_HEADING, outlets, type OutletId } from "@/content/outlets";
 import { setActiveOutlet, useActiveOutlet } from "@/lib/outletChoice";
 
@@ -51,6 +52,7 @@ export function Outlets() {
     >
       <h2 id={`${id}-heading`} className="outlets-heading">
         {OUTLETS_HEADING}
+        <Motif name="branch" className="motif-divider" />
       </h2>
 
       {/* One frame; every outlet's photograph (or field) sits in it and the

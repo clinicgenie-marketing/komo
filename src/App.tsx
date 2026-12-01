@@ -39,18 +39,23 @@ const bookingVariants: Variants = {
   },
 };
 
-// The panel is revealed by a clip from the Menu side; the contour inside it
-// never moves (design rule: lines stay still, panels uncover them).
-// Visibility is hidden once closed, so closed links leave the tab order.
+// The glass panel drops from the header: a clip uncovers it from the top
+// down, so the contour inside it never moves (design rule: lines stay still,
+// panels uncover them). Visibility is hidden once closed, so closed links
+// leave the tab order.
 const menuPanelVariants: Variants = {
   open: { clipPath: "inset(0% 0% 0% 0%)", visibility: "visible" },
-  closed: { clipPath: "inset(0% 100% 0% 0%)", transitionEnd: { visibility: "hidden" } },
+  closed: { clipPath: "inset(0% 0% 100% 0%)", transitionEnd: { visibility: "hidden" } },
 };
 
+// The links follow, each dropping a short way into place.
 const menuLinkVariants: Variants = {
-  open: { opacity: 1, x: 0 },
-  closed: { opacity: 0, x: -16 },
+  open: { opacity: 1, y: 0 },
+  closed: { opacity: 0, y: -12 },
 };
+
+// A soft ease: starts gently, then settles slowly into place.
+const menuEase = [0.32, 0.72, 0, 1] as const;
 
 /**
  * The header is transparent, so each control (Menu, logo, Request a Visit)
@@ -348,7 +353,7 @@ function SiteHeader() {
         initial={false}
         animate={menuOpen ? "open" : "closed"}
         variants={menuPanelVariants}
-        transition={{ duration: reduceMotion ? 0 : 0.6, ease }}
+        transition={{ duration: reduceMotion ? 0 : 0.7, ease: menuEase }}
       >
         <div className="menu-body">
           <nav aria-label="Main">
@@ -356,7 +361,7 @@ function SiteHeader() {
               className="menu-links"
               variants={{
                 open: {
-                  transition: reduceMotion ? {} : { staggerChildren: 0.05, delayChildren: 0.15 },
+                  transition: reduceMotion ? {} : { staggerChildren: 0.06, delayChildren: 0.18 },
                 },
                 closed: {},
               }}
@@ -365,7 +370,7 @@ function SiteHeader() {
                 <motion.li
                   key={link.label}
                   variants={menuLinkVariants}
-                  transition={{ duration: reduceMotion ? 0 : 0.45, ease }}
+                  transition={{ duration: reduceMotion ? 0 : 0.55, ease: menuEase }}
                 >
                   <a
                     className="menu-link"

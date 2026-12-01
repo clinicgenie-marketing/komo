@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Manrope:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Manrope:wght@200;300;400;500;600&display=swap");
 @import "tailwindcss";
 /* Proposed ivory-led palette, previewed with ?palette=ivory (rules are
    scoped to html[data-palette="ivory"], so order does not matter). */
@@ -24,6 +24,13 @@
 }
 
 :root {
+  /* Type rhythm, shared by every section. Titles are lightly tracked, not
+     pinched; display lines get room between them, copy is airy. */
+  --tracking-title: -0.01em;
+  --leading-display: 1.16;
+  --leading-title: 1.25;
+  --leading-copy: 1.65;
+
   --ivory: #f4f0e7;
   --olive: #34463a;
   --sage: #a6b29a;
@@ -88,7 +95,7 @@
   h3 {
     font-family: "Manrope", sans-serif;
     font-weight: 300;
-    letter-spacing: -0.045em;
+    letter-spacing: var(--tracking-title);
   }
 
   a {
@@ -191,16 +198,22 @@
 }
 
 .menu-scrim {
-  background: rgb(52 70 58 / 0.2);
+  background: rgb(52 70 58 / 0.14);
   inset: var(--header-h) 0 0 0;
   opacity: 0;
   position: fixed;
 }
 
-/* Opens from the Menu side; the contour sits at the panel's outer edge. */
+/* Frosted glass, dropping from the header (App.tsx); the contour sits at the
+   panel's outer edge. */
 .menu-panel {
-  background: var(--ivory);
-  border-right: 1px solid rgb(52 70 58 / 0.14);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  background: rgb(244 240 231 / 0.62);
+  border-right: 1px solid rgb(255 255 255 / 0.45);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 24px 60px rgb(20 30 24 / 0.18);
   display: grid;
   grid-template-columns: 1fr minmax(120px, 38%);
   height: calc(100dvh - var(--header-h));
@@ -225,8 +238,8 @@
   font-family: "Manrope", sans-serif;
   font-size: clamp(26px, 2.4vw, 34px);
   font-weight: 300;
-  letter-spacing: -0.035em;
-  line-height: 1.15;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
   text-decoration: underline 1px transparent;
   text-underline-offset: 6px;
   transition: text-decoration-color 0.25s ease;
@@ -238,7 +251,8 @@
 }
 
 .menu-contour {
-  background: var(--sage);
+  background: rgb(166 178 154 / 0.42);
+  border-left: 1px solid rgb(255 255 255 / 0.35);
   color: rgb(244 240 231 / 0.7);
   overflow: hidden;
   position: relative;
@@ -426,7 +440,7 @@
   font-weight: 300;
   gap: 16px;
   justify-content: space-between;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--tracking-title);
   min-height: 48px;
   padding: 0 20px;
   transition: background 0.25s;
@@ -526,10 +540,23 @@
   outline-color: var(--sage);
 }
 
-/* With the menu open the bar joins the ivory panel. */
+/* With the menu open the bar joins the glass panel. The glass sits on a
+   pseudo-element: a backdrop-filter on the header itself would stop the
+   panel inside it from blurring the page. */
 .site-header[data-menu-open] {
-  background: var(--ivory);
-  box-shadow: inset 0 -1px 0 rgb(52 70 58 / 0.14);
+  background: transparent;
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.4);
+}
+
+.site-header[data-menu-open]::before {
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  background: rgb(244 240 231 / 0.62);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
 }
 
 .site-header[data-menu-open] [data-tone] {
@@ -626,7 +653,7 @@
 :root {
   /* Scroll distance of the sequence, and how much of it Section 02 overlaps
      so its heading is already in place when it is revealed. */
-  --hero-scroll: 320svh;
+  --hero-scroll: 420svh;
   --hero-reveal: 90svh;
   /* Lower edge of the hero copy; Section 02's heading settles on the same line. */
   --hero-copy-bottom: clamp(56px, 13svh, 150px);
@@ -746,9 +773,42 @@
   z-index: 2;
 }
 
-.hero-h1 {
+/* Scroll cue: the KOMO leaves, tips down, centred at the foot of the first
+   photograph (the copy sits bottom-left, the sound toggle bottom-right).
+   Centred with auto margins, not a transform: GSAP owns its transform for
+   the bounce (Hero.tsx). */
+.hero-scroll {
+  bottom: clamp(16px, 3.5svh, 36px);
+  color: var(--cream);
+  filter: drop-shadow(0 1px 3px rgb(20 28 22 / 0.55)) drop-shadow(0 2px 12px rgb(20 28 22 / 0.35));
+  height: clamp(52px, 7.5svh, 72px);
+  left: 0;
+  margin: 0 auto;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  width: fit-content;
+  z-index: 2;
+}
+
+.hero-scroll-in {
+  height: 100%;
+}
+
+.hero-scroll-leaf {
+  height: 100%;
+  /* Tips down, like an arrow. */
+  rotate: 180deg;
+}
+
+/* The display line (the H1 is the eyebrow above it). */
+.hero-title {
+  font-family: "Manrope", sans-serif;
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  margin-top: clamp(12px, 1.8vh, 18px);
   font-size: clamp(40px, 5.2vw, 84px);
-  line-height: 1.02;
+  line-height: var(--leading-display);
   max-width: 11ch;
 }
 
@@ -759,9 +819,110 @@
 
 .hero-lead {
   font-size: clamp(16px, 1.3vw, 19px);
-  line-height: 1.55;
+  line-height: var(--leading-copy);
   margin-top: clamp(18px, 2.6vh, 28px);
   max-width: 32ch;
+}
+
+/* 01b The KOMO approach: over hero-2, in the same copy space as the H1.
+   Hidden until the scrubbed timeline brings it in (Hero.tsx). */
+.hero-approach {
+  bottom: var(--hero-copy-bottom);
+  color: var(--cream);
+  left: var(--pad);
+  max-width: min(560px, 42vw);
+  position: absolute;
+  z-index: 2;
+}
+
+.hero.is-scrubbed .hero-approach {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Eyebrow: small uppercase label. Also the hero's H1 ("Care in Harmony"),
+   so the heading defaults (Manrope, title tracking) are reset here. */
+.hero-eyebrow {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+  text-transform: uppercase;
+}
+
+/* Same scale as every other section H2. */
+.hero-h2 {
+  font-size: clamp(32px, 3.2vw, 48px);
+  line-height: var(--leading-display);
+  margin-top: clamp(12px, 1.8vh, 18px);
+  max-width: 14ch;
+  text-wrap: balance;
+}
+
+.hero-approach-body {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: var(--leading-copy);
+  max-width: 40ch;
+  text-wrap: pretty;
+}
+
+.hero-h2 + .hero-approach-body {
+  margin-top: clamp(16px, 2.4vh, 26px);
+}
+
+.hero-approach-body + .hero-approach-body {
+  margin-top: 0.8em;
+}
+
+/* Same text link as .session-detail-link. */
+.hero-approach-link {
+  align-items: center;
+  display: inline-flex;
+  font-size: 14px;
+  gap: 10px;
+  margin-top: clamp(14px, 2vh, 22px);
+  min-height: 44px;
+  text-decoration: underline 1px;
+  text-underline-offset: 6px;
+}
+
+.hero-approach-link:hover,
+.hero-approach-link:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+.hero-approach-link:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+/* Primary button and secondary link, below P1. Same pill and text link as
+   the rest of the site, inverted for the photograph. */
+.hero-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: clamp(20px, 3vh, 32px);
+}
+
+.hero-copy .hero-primary {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--green);
+}
+
+.hero-copy .hero-primary:hover,
+.hero-copy .hero-primary:focus-visible {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--cream);
+}
+
+.hero-copy :focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
 }
 
 /* Waterfall ambience toggle: a small glass pill, lower right of the hero. */
@@ -815,8 +976,20 @@
     --hero-copy-bottom: clamp(28px, 5svh, 44px);
   }
 
+  /* Smaller and lower, clear of the copy above it. */
+  .hero-scroll {
+    bottom: 6px;
+    height: 34px;
+  }
+
   .hero-scene {
     --fx: 78%;
+  }
+
+  /* hero-2 faces the camera: this crop centres her face on phones (78%
+     cuts off its left side). */
+  .hero-scene-second {
+    --fx: 72%;
   }
 
   .hero-shade {
@@ -830,12 +1003,25 @@
     right: var(--pad);
   }
 
-  .hero-h1 {
+  .hero-title {
     font-size: clamp(32px, 10vw, 46px);
   }
 
   .hero-lead {
     font-size: 16px;
+  }
+
+  .hero-approach {
+    max-width: none;
+    right: var(--pad);
+  }
+
+  .hero-h2 {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+
+  .hero-approach-body {
+    font-size: 15px;
   }
 }
 
@@ -881,7 +1067,7 @@
    (about 11.8 em for "What brings you in?"). */
 .concerns-heading {
   font-size: min(clamp(32px, 3.2vw, 48px), calc((100vw - 2 * var(--pad)) / 11.8));
-  line-height: 1.05;
+  line-height: var(--leading-display);
   margin: auto auto 0;
   padding-top: calc(var(--header-h) + var(--concerns-gap));
   text-align: center;
@@ -1062,20 +1248,20 @@
 .mirror-icon {
   display: block;
   flex: none;
-  height: 36px;
-  width: 36px;
+  height: 64px;
+  width: 64px;
 }
 
 .mirror-label {
   font-size: clamp(21px, 7.2cqw, 27px);
-  line-height: 1.15;
+  line-height: var(--leading-title);
   margin-top: 12px;
   text-wrap: balance;
 }
 
 .mirror-copy {
   font-size: 14.5px;
-  line-height: 1.55;
+  line-height: var(--leading-copy);
   margin-top: 14px;
   max-width: 34ch;
   text-wrap: pretty;
@@ -1317,7 +1503,7 @@
 
 .sessions-heading {
   font-size: clamp(32px, 3.2vw, 48px);
-  line-height: 1.05;
+  line-height: var(--leading-display);
   text-align: center;
   margin-bottom: clamp(28px, 5vh, 56px);
   padding-inline: var(--pad);
@@ -1406,7 +1592,7 @@
 
 .session-name {
   font-size: clamp(22px, 1.9vw, 30px);
-  line-height: 1.12;
+  line-height: var(--leading-title);
   overflow-wrap: break-word;
 }
 
@@ -1473,7 +1659,7 @@
 
 .session-body {
   font-size: 14px;
-  line-height: 1.55;
+  line-height: var(--leading-copy);
 }
 
 .session-time {
@@ -1604,9 +1790,164 @@
   position: absolute;
 }
 
+/* Problem → solution caption over the full-screen photograph; its
+   opacity is set on every update. */
+.handover-caption {
+  align-items: center;
+  background: radial-gradient(ellipse 60% 45% at 50% 50%, rgb(20 28 22 / 0.42), transparent 75%);
+  color: #fdfbf7;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.6vh, 18px);
+  inset: 0;
+  justify-content: center;
+  padding: 0 var(--pad, 16px);
+  pointer-events: none;
+  position: fixed;
+  text-align: center;
+  text-shadow: 0 1px 18px rgb(20 28 22 / 0.45);
+  visibility: hidden;
+  z-index: 41;
+}
+
+.handover-problem {
+  font-size: clamp(15px, 1.4vw, 19px);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  max-width: 44ch;
+  opacity: 0.92;
+  text-wrap: balance;
+}
+
+.handover-solution {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(44px, 7.5vw, 112px);
+  font-weight: 200;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+/* The "generating" beat (data-load on the caption): the solution's spot
+   holds the KOMO branch and "Finding your match" until it is ready. */
+.handover-result {
+  display: grid;
+  place-items: center;
+}
+
+.handover-result > * {
+  grid-area: 1 / 1;
+  transition: opacity 0.5s ease;
+}
+
+.handover-loader {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* The branch as a mask over an ivory fill. The mask is cropped to the
+   drawing (x 54–464, y 266–406 of its 512 canvas). The gradient is light
+   green on its left half and dim ivory on its right: at 100% the branch is
+   dim, and sliding to 0% sweeps the green through it from left to right. */
+.handover-branch {
+  /* Brand cream, solid, sweeping through a faint unfilled branch so the
+     fill stands out on the dark photograph. */
+  --branch-fill: var(--cream, #f4f0e7);
+  aspect-ratio: 410 / 140;
+  background: linear-gradient(90deg, var(--branch-fill) 0 45%, rgb(253 251 247 / 0.16) 55% 100%) 100% 0 / 220% 100%;
+  display: block;
+  -webkit-mask: url("/images/KOMO-Botanical-Vectors/branch.svg") 52.9% 71.5% / 124.9% auto no-repeat;
+  mask: url("/images/KOMO-Botanical-Vectors/branch.svg") 52.9% 71.5% / 124.9% auto no-repeat;
+  width: clamp(150px, 16vw, 240px);
+}
+
+/* A soft cream glow around the filled branch. It sits on a wrapper because
+   the branch's own mask would clip a glow away. */
+.handover-branch-glow {
+  filter: drop-shadow(0 0 12px rgb(244 240 231 / 0.6));
+}
+
+.handover-caption[data-load="loading"] .handover-branch,
+.handover-caption[data-load="ready"] .handover-branch {
+  background-position: 0 0;
+  /* LOAD_MS in MirrorHandover. */
+  transition: background-position 1.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.handover-loading {
+  font-size: clamp(13px, 1.1vw, 15px);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+
+.handover-caption:not([data-load="ready"]) .handover-solution,
+.handover-caption[data-load="ready"] .handover-loader {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * KOMO botanical motifs (src/components/Motif.tsx). Each is drawn in the
+ * current text colour, so a placement sets its size, colour and strength.
+ * ------------------------------------------------------------------------- */
+.motif {
+  background: currentColor;
+  display: block;
+  flex: none;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* The branch as a divider under a centred heading (05, 06). */
+.motif-divider {
+  margin: clamp(12px, 1.6vh, 18px) auto 0;
+  opacity: 0.6;
+  width: clamp(72px, 7vw, 104px);
+}
+
+/* Sprigs either side of "Hear from our customers" (07). */
+.reviews-heading {
+  align-items: center;
+  display: flex;
+  gap: clamp(12px, 1.6vw, 24px);
+  justify-content: center;
+}
+
+.motif-flank {
+  height: 1.5em;
+  opacity: 0.5;
+}
+
+/* A small bloom leading the single-visit quote heading (03). */
+.quote-heading {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.motif-bloom {
+  height: 1.5em;
+  opacity: 0.55;
+}
+
+/* The corner stem in the footer's lower right, sage on olive, behind the
+   footer content. */
+.motif-corner {
+  bottom: clamp(16px, 3vw, 40px);
+  color: var(--sage, #a6b29a);
+  opacity: 0.3;
+  position: absolute;
+  right: var(--pad, 16px);
+  width: clamp(120px, 14vw, 220px);
+}
+
 /* Scroll room for the zoom; the frame covers the screen meanwhile. */
 .handover-spacer {
-  height: 170svh;
+  /* 170svh, plus 120svh holding on the caption (HOLD_SVH in MirrorHandover). */
+  height: 290svh;
 }
 
 /* 03.6 Single visit quote: a soft outer container holding one separated
@@ -1633,13 +1974,13 @@
 
 .quote-row h3 {
   font-size: clamp(20px, 1.8vw, 26px);
-  line-height: 1.15;
+  line-height: var(--leading-title);
 }
 
 .quote-row p {
   color: var(--color-muted-foreground);
   font-size: 15px;
-  line-height: 1.55;
+  line-height: var(--leading-copy);
 }
 
 @media (max-width: 900px) {
@@ -1702,7 +2043,7 @@
 
   .session-body {
     font-size: 12.5px;
-    line-height: 1.5;
+    line-height: var(--leading-copy);
   }
 
   .session-award {
@@ -1728,9 +2069,48 @@
  * 04 What happens on a first visit? One six-card timeline, two chapters.
  * ------------------------------------------------------------------------- */
 .first-visit {
+  /* Own stacking context, so the contour can sit beneath all the content
+     (z-index -1) while staying above the section's background. */
+  isolation: isolate;
   overflow: hidden;
   padding: clamp(56px, 7vw, 96px) 0 clamp(56px, 7vw, 96px);
   position: relative;
+}
+
+/* KOMO contour rings, half shown: centred on the page's left edge (the
+   section clips the other half), level with the carousel, at their own
+   proportions (3:2, not stretched). Beneath all content (z-index -1 in the
+   section's own stacking context). */
+.first-visit-panel {
+  position: relative;
+}
+
+.first-visit-contour {
+  /* How far the rings' centre sits left of the page edge. */
+  --rings-shift: 10vw;
+  aspect-ratio: 3 / 2;
+  color: var(--sage, #a6b29a);
+  height: 140%;
+  left: calc(var(--rings-shift) * -1);
+  opacity: 0.3;
+  pointer-events: none;
+  position: absolute;
+  /* Centred a little below the carousel's middle. */
+  top: 95%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  /* The carousel fades its cards to transparent over the outer 12% of the
+     screen on each side (.arc-scroller's mask). The rings fade out over the
+     same bands, so they never show through a faded card. Inside this box
+     the page's left edge is at 50% + the shift, and its right edge 100vw
+     further on. */
+  mask-image: linear-gradient(
+    90deg,
+    transparent calc(50% + var(--rings-shift)),
+    #000 calc(50% + var(--rings-shift) + 12vw),
+    #000 calc(50% + var(--rings-shift) + 88vw),
+    transparent calc(50% + var(--rings-shift) + 100vw)
+  );
 }
 
 /* A copy of Section 05's basin-rim curve at this section's foot, shown while
@@ -1760,7 +2140,7 @@
 
 .first-visit h2 {
   font-size: clamp(32px, 3.2vw, 48px);
-  line-height: 1.05;
+  line-height: var(--leading-display);
   text-align: center;
 }
 
@@ -1794,8 +2174,25 @@
 }
 
 h3.visit-copy {
+  align-items: center;
+  display: flex;
   font-size: clamp(22px, 2vw, 28px);
-  line-height: 1.15;
+  gap: 0.45em;
+  justify-content: center;
+  line-height: var(--leading-title);
+}
+
+/* Each chapter's icon (KOMO-Mirror.svg, KOMO-Basin.svg) before its title,
+   as a mask over the heading's colour. Exactly one line tall, so the
+   heading (and the section, whose height sets where the pin lands) does
+   not grow. */
+.visit-icon {
+  background: currentColor;
+  flex: none;
+  height: 1.15em;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+  width: 1.15em;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1924,7 +2321,7 @@ h3.visit-copy {
 
 .arc-text p {
   font-size: 14px;
-  line-height: 1.5;
+  line-height: var(--leading-copy);
 }
 
 .arc-links {
@@ -2063,6 +2460,61 @@ h3.visit-copy {
   }
 }
 
+/* Short landscape screens (phones turned sideways): the width-based card
+   is taller than the screen, so the pinned carousel can't fit. Size the
+   card by the height left under the header, heading and controls instead,
+   and trim the room kept below for the dropped outer cards. */
+@media (max-height: 600px) and (orientation: landscape) {
+  .first-visit {
+    padding-block: 24px;
+  }
+
+  .first-visit h2 {
+    font-size: clamp(24px, 6svh, 32px);
+  }
+
+  h3.visit-copy {
+    font-size: clamp(17px, 4.5svh, 22px);
+  }
+
+  .first-visit-panel {
+    margin-top: 8px;
+  }
+
+  .arc {
+    margin-top: 4px;
+  }
+
+  .arc-scroller {
+    --slide-w: clamp(140px, calc((100svh - 190px) * 0.75), 320px);
+    padding-top: calc(var(--slide-w) * 0.08);
+    padding-bottom: calc(var(--slide-w) * 0.1 + 28px);
+  }
+
+  .arc-text {
+    padding: 10px 10px 12px;
+  }
+
+  .arc-text h4 {
+    font-size: 15px;
+  }
+
+  .arc-text p {
+    font-size: 12.5px;
+  }
+
+  .arc-step {
+    font-size: 12px;
+    height: 30px;
+    width: 30px;
+  }
+
+  .arc-button {
+    height: 44px;
+    width: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .arc-slide {
     animation: none;
@@ -2117,7 +2569,7 @@ h3.visit-copy {
 
 .range-head h2 {
   font-size: clamp(32px, 3.2vw, 48px);
-  line-height: 1.05;
+  line-height: var(--leading-display);
 }
 
 /* Full width at its own ratio: never cropped at the sides. The frame
@@ -2151,7 +2603,7 @@ h3.visit-copy {
 
 .product-heading {
   font-size: clamp(32px, 3.2vw, 48px);
-  line-height: 1.05;
+  line-height: var(--leading-display);
   text-align: center;
   padding: 0 var(--pad) clamp(24px, 4vw, 40px);
 }
@@ -2262,8 +2714,8 @@ h3.visit-copy {
   font-family: "Manrope", sans-serif;
   font-size: clamp(36px, 5.4cqw, 88px);
   font-weight: 300;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.1;
   white-space: nowrap;
 }
 
@@ -2297,7 +2749,7 @@ h3.visit-copy {
 
 .product-info p {
   font-size: 17px;
-  line-height: 1.6;
+  line-height: var(--leading-copy);
   max-width: 60ch;
 }
 
@@ -2395,7 +2847,8 @@ h3.visit-copy {
   }
 
   .header-cta {
-    font-size: 11px;
+    /* 12px minimum for text (ui-ux-pro-max, typography). */
+    font-size: 12px;
     padding: 0 10px;
   }
 }
@@ -2450,7 +2903,7 @@ h3.visit-copy {
 
 .outlets-heading {
   font-size: clamp(32px, 3.2vw, 48px);
-  line-height: 1.05;
+  line-height: var(--leading-display);
   margin-bottom: clamp(20px, 4vh, 40px);
   padding: 0 var(--pad);
   text-align: center;
@@ -2504,7 +2957,7 @@ h3.visit-copy {
   font-size: clamp(28px, 4vw, 56px);
   font-weight: 300;
   left: 0;
-  letter-spacing: -0.03em;
+  letter-spacing: var(--tracking-title);
   opacity: 0.85;
   position: absolute;
   right: 0;
@@ -2544,8 +2997,8 @@ h3.visit-copy {
   font-family: "Manrope", sans-serif;
   font-size: clamp(16px, 1.8vw, 26px);
   font-weight: 300;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
   min-height: 56px;
   opacity: 0.55;
   padding: 6px 8px 10px;
@@ -2610,7 +3063,7 @@ h3.visit-copy {
 
 .outlet-detail p {
   font-size: 16px;
-  line-height: 1.55;
+  line-height: var(--leading-copy);
 }
 
 .outlet-actions {
@@ -2666,41 +3119,32 @@ h3.visit-copy {
 
 .reviews-heading {
   font-size: clamp(32px, 3.2vw, 48px);
-  line-height: 1.05;
+  line-height: var(--leading-display);
   margin-bottom: clamp(20px, 4vh, 36px);
-  text-align: left;
+  text-align: center;
 }
 
-/* The glass card stack (src/components/ui/glass-testimonial-swiper.tsx).
-   All cards share one grid cell, so the stack is as tall as its tallest
-   card; the cards behind rise from the top. */
-.reviews-stack {
-  margin: clamp(28px, 5vh, 48px) auto 0;
-  max-width: 720px;
-}
-
-.testimonials-stack {
+/* Three reviews side by side, equal height; one column on narrow screens. */
+.reviews-grid {
   display: grid;
-  padding-top: 4rem;
+  gap: clamp(16px, 2vw, 28px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: clamp(28px, 5vh, 48px) auto 0;
+  max-width: 1200px;
+  padding: 0;
 }
 
-.testimonial-card {
+@media (max-width: 900px) {
+  .reviews-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 560px;
+  }
+}
+
+.review-card {
   border-radius: 1rem;
-  grid-area: 1 / 1;
-  transform-origin: top center;
-  transition:
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.5s ease;
-  user-select: none;
-}
-
-.testimonial-card[data-active] {
-  cursor: grab;
-}
-
-.testimonial-card.is-dragging {
-  cursor: grabbing;
-  transition: none;
+  padding: clamp(24px, 2.4vw, 32px);
 }
 
 /* Frosted glass on warm ivory. */
@@ -2713,42 +3157,10 @@ h3.visit-copy {
     0 0 0 1px rgb(52 70 58 / 0.08);
 }
 
-.pagination-dot {
-  background: rgb(52 70 58 / 0.25);
-  border-radius: 100px;
-  cursor: pointer;
-  height: 8px;
-  transition:
-    background 0.3s ease,
-    width 0.3s ease;
-  width: 8px;
-}
-
-/* A 44px tap target around each small dot. */
-.pagination-dot {
-  position: relative;
-}
-
-.pagination-dot::after {
-  content: "";
-  inset: -18px -6px;
-  position: absolute;
-}
-
-.pagination-dot.active {
-  background: var(--green);
-  width: 24px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .testimonial-card,
-  .pagination-dot {
-    transition: none;
-  }
-}
-
 .reviews-google {
-  margin-top: clamp(18px, 3vh, 28px);
+  display: flex;
+  margin: clamp(18px, 3vh, 28px) auto 0;
+  width: fit-content;
 }
 
 .reviews-google:not([href]) {
@@ -2775,12 +3187,15 @@ h3.visit-copy {
   padding: clamp(40px, 7vh, 80px) var(--pad) clamp(56px, 10vh, 112px);
   position: relative;
   z-index: 1;
+  /* Depth of the curved foot; shared by ::after and .arrange-fronds. */
+  --rim-depth: clamp(36px, 6vw, 84px);
 }
 
 /* Section 04's basin-rim curve, flipped: the ivory hangs down into the
    footer as an upside-down dome. Same shape and depth as .range.has-rim. */
 .arrange::after {
-  --rim-depth: clamp(36px, 6vw, 84px);
+  /* Behind the leaves (and all content), above the section's background. */
+  z-index: -1;
   background: var(--warm-ivory);
   border-radius: 0 0 50% 50% / 0 0 100% 100%;
   bottom: calc(var(--rim-depth) * -1);
@@ -2792,15 +3207,79 @@ h3.visit-copy {
   right: -12%;
 }
 
+/* A monstera leaf (decorative), growing up out of the curved foot. The wrapper
+   is the section plus its dome: same width (-12% each side), the same
+   bottom corner radii, and the same depth below the section, so it clips
+   the leaf exactly at the curve's edge. The image is a whole leaf whose
+   stem leaves the image's left edge at 83% of its height (the 17% below is
+   empty); the stem rises from the curve on the left, under the quote link. */
+.arrange-fronds {
+  border-radius: 0 0 50% 50% / 0 0 calc(var(--rim-depth) * 2) calc(var(--rim-depth) * 2);
+  bottom: calc(var(--rim-depth) * -1);
+  left: -12%;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: -12%;
+  top: 0;
+  user-select: none;
+  z-index: 0;
+}
+
+/* KOMO contour rings in the top-right corner, half shown: centred on the
+   page's right edge (9.68% in from this wrapper's), so the section's
+   sideways clip cuts them exactly in half. Sized and placed so the whole
+   half sits below the section's top, nothing cut there. Behind the form,
+   which sits above the wrapper. */
+.arrange-contour {
+  aspect-ratio: 3 / 2;
+  color: var(--sage, #a6b29a);
+  height: 90%;
+  opacity: 0.4;
+  pointer-events: none;
+  position: absolute;
+  right: 4%;
+  top: 40%;
+  transform: translate(50%, -50%);
+}
+
+.arrange-fronds img {
+  /* Oversized: a big leaf cropped by the page edge and the curve. Its tip
+     still stops short of the form column at desktop widths. */
+  --leaf-w: clamp(560px, 64vw, 1040px);
+  /* Tilt around the stem's end. Negative lifts the leaf; tune here. */
+  --leaf-tilt: -4deg;
+  /* The empty 17% below the stem (0.172 × the 1120:746 height) drops below
+     the curve, so the stem's end sits just under the curve's edge. */
+  /* The extra 0.08 × width sinks more of the leaf below the curve. */
+  bottom: calc(var(--rim-depth) * -0.3 - var(--leaf-w) * 0.1146 - var(--leaf-w) * 0.08);
+  height: auto;
+  /* 12/124 of the wrapper is the page's left edge. */
+  left: calc(3% - 6vw);
+  position: absolute;
+  transform: rotate(var(--leaf-tilt));
+  transform-origin: 0 90%;
+  width: var(--leaf-w);
+  /* A soft green shadow lifts the leaf off the ivory. */
+  filter: drop-shadow(0 24px 36px rgb(52 70 58 / 0.18));
+}
+
+.arrange-invite,
+.arrange-controls,
+.arrange-aside {
+  position: relative;
+  z-index: 1;
+}
+
 .arrange-heading {
   font-size: clamp(32px, 3.2vw, 48px);
-  line-height: 1.05;
+  line-height: var(--leading-display);
   text-align: left;
 }
 
 .arrange-intro {
   font-size: clamp(16px, 1.3vw, 19px);
-  line-height: 1.55;
+  line-height: var(--leading-copy);
   margin-top: 16px;
   max-width: 34ch;
 }
@@ -2813,7 +3292,9 @@ h3.visit-copy {
 }
 
 .arrange-aside {
-  align-self: end;
+  /* Right below the description. */
+  align-self: start;
+  margin-top: clamp(24px, 4vh, 36px);
   display: grid;
   gap: 16px;
   grid-column: 1;
@@ -2915,7 +3396,7 @@ h3.visit-copy {
 
 .arrange-field textarea.arrange-control {
   font-size: 15px;
-  line-height: 1.55;
+  line-height: var(--leading-copy);
   min-height: 120px;
   padding: 14px 18px;
   resize: vertical;
@@ -3047,7 +3528,7 @@ h3.visit-copy {
 
 .arrange-outlet p {
   font-size: 16px;
-  line-height: 1.55;
+  line-height: var(--leading-copy);
 }
 
 .arrange-actions {
@@ -3076,6 +3557,17 @@ h3.visit-copy {
 
   .arrange-aside {
     justify-items: stretch;
+    margin-top: 0;
+  }
+
+  /* Stacked: smaller and mirrored, the stem rising on the right of the
+     curve. The pivot is centred horizontally so the flip stays in place. */
+  .arrange-fronds img {
+    --leaf-w: 320px;
+    left: auto;
+    right: calc(9.68% - 4vw);
+    transform: scaleX(-1) rotate(var(--leaf-tilt));
+    transform-origin: 50% 82.8%;
   }
 
   .arrange-button {
@@ -3107,7 +3599,7 @@ h3.visit-copy {
 .faq h2 {
   font-size: clamp(32px, 3.2vw, 48px);
   grid-column: 1 / -1;
-  line-height: 1.05;
+  line-height: var(--leading-display);
   margin: 0 auto clamp(28px, 5vh, 48px);
   text-align: center;
 }
@@ -3204,7 +3696,7 @@ h3.visit-copy {
 
 .faq-answer p {
   font-size: 16px;
-  line-height: 1.6;
+  line-height: var(--leading-copy);
   max-width: 60ch;
   padding: 0 22px 22px;
 }

@@ -46,14 +46,14 @@ export type Mirror = {
   icon: string;
 };
 
-const icon = (file: string) => `/images/icons/concerns/${file}`;
+const icon = (file: string) => `/images/icons/${file}`;
 
 // Storyboard references 02.2–02.4, in order. Only the sentences are shown.
 export const mirrors: Mirror[] = [
   {
     id: "oily-roots",
     reflects: sessionName("Signature"),
-    icon: icon("oily-roots.png"),
+    icon: icon("KOMO-02-2-Oily-Roots.svg"),
     label: "My roots feel oily, but my ends feel dry.",
     body: "Those are two different parts of your hair routine. Start with Signature Scalp Care for a scalp cleanse. If it’s your lengths that feel rough when you comb them, explore conditioning and hair care.",
     actions: [
@@ -64,7 +64,7 @@ export const mirrors: Mirror[] = [
   {
     id: "hair-in-brush",
     reflects: sessionName("Advanced"),
-    icon: icon("hair-in-brush.png"),
+    icon: icon("KOMO-02-3-Brush.svg"),
     label: "I’m seeing more hair in my brush.",
     body: "You can look at the area that concerns you with a KOMO consultant and discuss how you care for your scalp. Finding the cause of hair loss calls for a medical assessment.",
     // Information only: leads to Section 03 with all four in full colour.

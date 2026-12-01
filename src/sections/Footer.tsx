@@ -17,6 +17,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Motif } from "@/components/Motif";
 import { FOOTER_NAME, FOOTER_PLACE, footerGroups, legalLinks } from "@/content/footer";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -52,6 +53,7 @@ export function SiteFooter() {
 
   return (
     <footer className="site-footer" ref={footerRef}>
+      <Motif name="corner" className="motif-corner" />
       <div className="footer-inner" ref={innerRef}>
         <a className="footer-brand" href="/" aria-label={`${FOOTER_NAME}, home`}>
           <span className="wordmark footer-wordmark" aria-hidden="true" />

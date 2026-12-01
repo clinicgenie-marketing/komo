@@ -28,10 +28,11 @@ export const FIRST_VISIT_HEADING = "What happens on a first visit?";
 const SCALP_IMAGING_HREF = "/about/scalp-imaging/";
 const STRAITS_TIMES_FEATURE_URL: string | null = null;
 
-/** Chapter headings, centred above the carousel. */
-export const chapters: Record<VisitChapter, { title: string }> = {
-  mirror: { title: "At the mirror" },
-  basin: { title: "At the basin" },
+/** Chapter headings, centred above the carousel, each led by its icon
+ *  (decorative; single-colour line art drawn in the heading's colour). */
+export const chapters: Record<VisitChapter, { title: string; icon: string }> = {
+  mirror: { title: "At the mirror", icon: "/images/icons/KOMO-Mirror.svg" },
+  basin: { title: "At the basin", icon: "/images/icons/KOMO-Basin.svg" },
 };
 
 export const chapterOrder: VisitChapter[] = ["mirror", "basin"];
@@ -46,7 +47,7 @@ export const chapterOrder: VisitChapter[] = ["mirror", "basin"];
 export const visitPhotos: VisitPhoto[] = [
   {
     ...images.mirror.parting,
-    caption: "Parting",
+    caption: "Scanning",
     body: "Part your hair where you’ve noticed a change. It’s easier to show your consultant the spot than to find the right words for it.",
     chapter: "mirror",
   },

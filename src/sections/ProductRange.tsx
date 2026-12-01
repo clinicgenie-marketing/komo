@@ -25,6 +25,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Arrow } from "@/components/Arrow";
+import { Motif } from "@/components/Motif";
 import { productRange } from "@/content/productRange";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -109,7 +110,10 @@ export function ProductRange() {
       style={{ "--range-bg": backdrop } as CSSProperties}
     >
       <div className="range-head">
-        <h2 id={`${id}-heading`}>{heading}</h2>
+        <h2 id={`${id}-heading`}>
+          {heading}
+          <Motif name="branch" className="motif-divider" />
+        </h2>
         <a className="session-detail-link" href={link.href}>
           {link.label} <Arrow />
         </a>

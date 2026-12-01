@@ -21,6 +21,23 @@
  *   0.40–0.52  hold on the full-screen photograph
  *   0.52–0.95  the whole screen fades from the photograph into Section 03,
  *              which scrolls into place beneath it (no shrinking)
+ * Over the full-screen photograph (≈0.30–0.70) a caption answers the
+ * visitor's problem with its solution: the concern they chose, then
+ * "Scalp Care" or "Scalp Spa" in the middle of the screen. The caption holds
+ * at full strength for an extra HOLD_SVH of scroll: the spacer is that much
+ * taller, and `stretchHold` maps that room onto a pause at HOLD_AT, so the
+ * zoom and fade keep their pace. On the way down it also lingers there for
+ * LINGER_MS, enough time to read it however fast the visitor scrolls:
+ * scrolling further down waits until then (up always works). Then the page
+ * carries on to Section 03 by itself (AUTO_MS, eased), playing the fade on
+ * the way; scrolling up during either cancels it. Each downward pass
+ * lingers once; going back above the hold arms it again.
+ * "Generating" beat: until the answer is ready, the solution's place holds
+ * the KOMO branch (dim) with "Finding your match". When a downward pass
+ * reaches the hold, the branch fills with ivory left to right over LOAD_MS,
+ * then the solution replaces it; the linger is extended by LOAD_MS so the
+ * reading time is unchanged. Arriving any other way (scrolling back up from
+ * Section 03, or a reload inside the hold) shows the solution directly.
  * Route: scalp cleansing → Signature; head massage → Waterfall; anything
  * else (no choice, information-only) → the centre mirror into Advanced, a
  * visual default only. Reduced motion: none of this; the strip is in flow.
@@ -30,10 +47,35 @@ import { createPortal } from "react-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { mirrors } from "@/content/concerns";
-import { sessions } from "@/content/sessions";
+import { type SessionCategory, sessions } from "@/content/sessions";
 import { getSessionMatches, subscribeSessionMatches } from "@/lib/sessionMatch";
 
 gsap.registerPlugin(ScrollTrigger);
+
+/** Extra scroll (in viewport heights) spent holding on the caption. */
+const HOLD_SVH = 1.2;
+/** The "generating" beat: the branch fills before the solution appears. */
+const LOAD_MS = 1600;
+/** Loading plus reading time on the caption before scrolling on is allowed. */
+const LINGER_MS = LOAD_MS + 1000;
+/** Duration of the automatic scroll from the caption into Section 03. */
+const AUTO_MS = 1600;
+/** Where the hold sits: the caption fully shown, the photograph full screen. */
+const HOLD_AT = 0.46;
+
+/**
+ * Raw scroll progress → sequence progress, pausing at HOLD_AT for the
+ * `extra` share of the range (the spacer's added height).
+ */
+function stretchHold(p: number, extra: number) {
+  const before = HOLD_AT * (1 - extra);
+  if (p < before) return p / (1 - extra);
+  if (p < before + extra) return HOLD_AT;
+  return (p - extra) / (1 - extra);
+}
+
+/** The solution named in the middle of the screen, by session category. */
+const SOLUTION: Record<SessionCategory, string> = { scalp: "Scalp Care", spa: "Scalp Spa" };
 
 type Box = { l: number; t: number; w: number; h: number; rx: number; ry: number; rb: number };
 
@@ -70,20 +112,27 @@ export function MirrorHandover({ still }: { still: boolean }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const veilRef = useRef<HTMLDivElement>(null);
+  const captionRef = useRef<HTMLDivElement>(null);
+  const problemRef = useRef<HTMLParagraphElement>(null);
+  const solutionRef = useRef<HTMLParagraphElement>(null);
 
   useLayoutEffect(() => {
     const frame = frameRef.current;
     const img = imgRef.current;
     const veil = veilRef.current;
+    const caption = captionRef.current;
+    const problem = problemRef.current;
+    const solution = solutionRef.current;
     const mirrorList = document.querySelector<HTMLElement>(".mirrors");
     const strip = document.querySelector<HTMLElement>(".sessions-strip");
-    if (still || !frame || !img || !veil || !mirrorList || !strip) return;
+    if (still || !frame || !img || !veil || !caption || !problem || !solution || !mirrorList || !strip) return;
 
     const mirrorEls = () => Array.from(document.querySelectorAll<HTMLElement>(".mirror"));
     const panelEls = () => Array.from(document.querySelectorAll<HTMLElement>(".session-panel"));
 
     const reset = () => {
       frame.style.visibility = "hidden";
+      caption.style.visibility = "hidden";
       for (const el of [...mirrorEls(), ...panelEls()]) {
         el.style.opacity = "";
         el.style.translate = "";
@@ -182,6 +231,10 @@ export function MirrorHandover({ still }: { still: boolean }) {
       );
 
       frame.style.visibility = "visible";
+      // Until it has faded in, let the pointer through: at Section 02's
+      // scroll lock p is just above 0, and the near-invisible frame would
+      // otherwise sit over the mirror beneath it and block its hover.
+      frame.style.pointerEvents = p < 0.06 ? "none" : "";
       // In over the mirror; out, whole screen, over the session strip.
       frame.style.opacity = String(Math.min(clamp(p / 0.06), 1 - ease(clamp((p - 0.52) / 0.43))));
       frame.style.left = `${clip.l}px`;
@@ -195,6 +248,19 @@ export function MirrorHandover({ still }: { still: boolean }) {
       img.style.top = `${py - fy * ih * scale - clip.t}px`;
       veil.style.opacity = String(veilOpacity);
 
+      // Problem → solution, centred on the full-screen photograph.
+      const chosen = getSessionMatches() !== null;
+      const problemText = chosen ? `“${mirror.label}”` : "Your solution";
+      if (problem.textContent !== problemText) problem.textContent = problemText;
+      const solutionText = SOLUTION[session.category];
+      if (solution.textContent !== solutionText) solution.textContent = solutionText;
+      const captionIn = ease(clamp((p - 0.28) / 0.12));
+      const captionOut = ease(clamp((p - 0.56) / 0.14));
+      const captionOpacity = Math.min(captionIn, 1 - captionOut);
+      caption.style.visibility = captionOpacity > 0 ? "visible" : "hidden";
+      caption.style.opacity = String(captionOpacity);
+      caption.style.translate = `0 ${(1 - captionIn) * 16 - captionOut * 16}px`;
+
       // The other mirrors fall away; the chosen one hides under the frame.
       mirrorEls().forEach((el, i) => {
         const fall = clamp((p - 0.06) / 0.24);
@@ -205,6 +271,119 @@ export function MirrorHandover({ still }: { still: boolean }) {
       // for the frame to land.
       // The strip stays as it is: the photograph fades away over it.
     };
+
+    const holdExtra = (self: ScrollTrigger) => {
+      const range = self.end - self.start;
+      return range > 0 ? Math.min(4, (HOLD_SVH * window.innerHeight) / range) : 0;
+    };
+    const sequenceProgress = (self: ScrollTrigger) =>
+      stretchHold(self.progress, holdExtra(self));
+
+    // Linger: once per downward pass, hold the page inside the caption's
+    // hold for LINGER_MS before it may scroll on.
+    let lingerArmed = true;
+    let lingerUntil = 0;
+    let lingerY = 0;
+    let advanceTimer = 0;
+    let advanceFrame = 0;
+    let advancing = false;
+    const lingering = () => performance.now() < lingerUntil;
+    const cancelAdvance = () => {
+      window.clearTimeout(advanceTimer);
+      window.cancelAnimationFrame(advanceFrame);
+      advancing = false;
+      lingerUntil = 0;
+    };
+    // After the linger: scroll on to Section 03 (the strip at the top).
+    const autoAdvance = () => {
+      const from = window.scrollY;
+      const to = trigger.end;
+      if (to <= from + 1) return;
+      advancing = true;
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const t = clamp((now - t0) / AUTO_MS);
+        window.scrollTo({ top: from + (to - from) * ease(t), behavior: "instant" });
+        if (t < 1 && advancing) advanceFrame = window.requestAnimationFrame(step);
+        else advancing = false;
+      };
+      advanceFrame = window.requestAnimationFrame(step);
+    };
+    const holdBounds = (self: ScrollTrigger) => {
+      const range = self.end - self.start;
+      const extra = holdExtra(self);
+      const holdStart = self.start + HOLD_AT * (1 - extra) * range;
+      return [holdStart, holdStart + extra * range] as const;
+    };
+
+    // The caption's "generating" state: idle (dim branch), loading (the
+    // branch filling), ready (the solution shown).
+    let loadTimer = 0;
+    const setLoad = (state: "idle" | "loading" | "ready") => {
+      if (caption.dataset.load !== state) caption.dataset.load = state;
+    };
+    const resetLoad = () => {
+      window.clearTimeout(loadTimer);
+      setLoad("idle");
+    };
+    // Not on a fresh downward pass (back up from Section 03, a reload or a
+    // jump into the hold): the solution is shown without loading.
+    const settleLoad = (self: ScrollTrigger) => {
+      const [holdStart] = holdBounds(self);
+      if (window.scrollY >= holdStart && caption.dataset.load === "idle") setLoad("ready");
+    };
+
+    const updateLinger = (self: ScrollTrigger) => {
+      const [holdStart, holdEnd] = holdBounds(self);
+      const y = window.scrollY;
+      if (y < holdStart - 2) {
+        lingerArmed = true;
+        resetLoad();
+        if (!advancing) cancelAdvance();
+        return;
+      }
+      if (lingerArmed && self.direction > 0 && y >= holdStart) {
+        lingerArmed = false;
+        setLoad("loading");
+        window.clearTimeout(loadTimer);
+        loadTimer = window.setTimeout(() => setLoad("ready"), LOAD_MS);
+        lingerUntil = performance.now() + LINGER_MS;
+        // Wait in the middle of the hold, where the caption is centred.
+        lingerY = Math.min(y, (holdStart + holdEnd) / 2);
+        window.clearTimeout(advanceTimer);
+        advanceTimer = window.setTimeout(autoAdvance, LINGER_MS);
+      }
+      if (lingering() && y > lingerY + 1) {
+        window.scrollTo({ top: lingerY, behavior: "instant" });
+      }
+      settleLoad(self);
+    };
+    // Down is held while lingering or advancing; up cancels and hands back.
+    const holding = () => lingering() || advancing;
+    const onWheel = (event: WheelEvent) => {
+      if (event.deltaY < 0 && holding()) cancelAdvance();
+      else if (event.deltaY > 0 && holding()) event.preventDefault();
+    };
+    let touchY = 0;
+    const onTouchStart = (event: TouchEvent) => {
+      touchY = event.touches[0]?.clientY ?? 0;
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      const y = event.touches[0]?.clientY ?? 0;
+      // Finger moving up = page scrolling down.
+      if (y > touchY && holding()) cancelAdvance();
+      else if (y < touchY && holding()) event.preventDefault();
+    };
+    const DOWN_KEYS = new Set(["ArrowDown", "PageDown", "End", " ", "Spacebar"]);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!holding()) return;
+      if (DOWN_KEYS.has(event.key) && !event.shiftKey) event.preventDefault();
+      else if (["ArrowUp", "PageUp", "Home"].includes(event.key) || event.shiftKey) cancelAdvance();
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("keydown", onKeyDown);
 
     const trigger = ScrollTrigger.create({
       // Starts exactly where Section 02's scroll lock holds (the section's
@@ -217,11 +396,13 @@ export function MirrorHandover({ still }: { still: boolean }) {
       invalidateOnRefresh: true,
       onUpdate: (self) => {
         startScroll = self.start;
-        render(self.progress);
+        updateLinger(self);
+        render(sequenceProgress(self));
       },
       onRefresh: (self) => {
         startScroll = self.start;
-        render(self.progress);
+        settleLoad(self);
+        render(sequenceProgress(self));
       },
     });
     const onResize = () => render(progress);
@@ -230,7 +411,13 @@ export function MirrorHandover({ still }: { still: boolean }) {
 
     return () => {
       trigger.kill();
+      cancelAdvance();
+      window.clearTimeout(loadTimer);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKeyDown);
       unsubscribe();
       reset();
     };
@@ -242,10 +429,25 @@ export function MirrorHandover({ still }: { still: boolean }) {
   // on while it is visible, so the header can read the photograph beneath
   // it; it covers the screen then anyway.
   return createPortal(
-    <div className="handover" ref={frameRef} aria-hidden="true">
-      <img ref={imgRef} alt="" />
-      <div className="mirror-veil" ref={veilRef} />
-    </div>,
+    <>
+      <div className="handover" ref={frameRef} aria-hidden="true">
+        <img ref={imgRef} alt="" />
+        <div className="mirror-veil" ref={veilRef} />
+      </div>
+      <div className="handover-caption" ref={captionRef} data-load="idle" aria-hidden="true">
+        <p className="handover-problem" ref={problemRef} />
+        {/* The loader and the solution share one spot; one fades for the other. */}
+        <div className="handover-result">
+          <div className="handover-loader">
+            <span className="handover-branch-glow">
+              <span className="handover-branch" />
+            </span>
+            <p className="handover-loading">Finding your match</p>
+          </div>
+          <p className="handover-solution" ref={solutionRef} />
+        </div>
+      </div>
+    </>,
     document.body,
   );
 }

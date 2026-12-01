@@ -28,6 +28,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { WhatsAppMark } from "@/components/WhatsAppMark";
 import { Arrow } from "@/components/Arrow";
+import { WaveCorner } from "@/components/WaveCorner";
 import {
   Select,
   SelectContent,
@@ -167,6 +168,24 @@ export function ArrangeVisit() {
       className="arrange"
       aria-labelledby={`${id}-heading`}
     >
+      {/* Decorative: a monstera leaf growing up out of the section's curved foot.
+          The wrapper has the same dome shape as the curve and clips the
+          stems at its edge. */}
+      <div className="arrange-fronds" aria-hidden="true">
+        {/* KOMO contour rings in the top-right corner, half shown: centred on
+            the page's right edge, which cuts them in half. */}
+        <div className="arrange-contour">
+          <WaveCorner />
+        </div>
+        <img
+          src="/images/monstera-leaf.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          width={1120}
+          height={746}
+        />
+      </div>
       <div className="arrange-invite">
         <h2 id={`${id}-heading`} className="arrange-heading">
           {copy.heading}

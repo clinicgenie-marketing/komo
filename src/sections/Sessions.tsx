@@ -27,6 +27,7 @@ import { gsap } from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Arrow } from "@/components/Arrow";
+import { Motif } from "@/components/Motif";
 import { quoteMessage } from "@/content/arrangeVisit";
 import { VISIT_HREF, orchardWhatsAppHref } from "@/content/contact";
 import {
@@ -224,7 +225,10 @@ export function Sessions() {
           short line and the quote action in one row. */}
       <aside className="sessions-quote" aria-labelledby="sessions-quote-heading">
         <div className="quote-row">
-          <h3 id="sessions-quote-heading">{quotePanel.heading}</h3>
+          <h3 id="sessions-quote-heading" className="quote-heading">
+            <Motif name="bloom" className="motif-bloom" />
+            {quotePanel.heading}
+          </h3>
           <p>{quotePanel.body}</p>
           <a
             className="arrange-button arrange-button--outline"
