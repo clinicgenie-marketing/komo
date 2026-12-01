@@ -265,6 +265,45 @@ function useLineGeometry(sectionRef: React.RefObject<HTMLElement | null>) {
   });
 }
 
+/**
+ * Phones: the scroll cue sits centred in the space left beneath the opening
+ * copy's actions, as large as fits (up to 58px), and is hidden if there is
+ * no room. Laid out from offsets, so the copy's own motion is ignored.
+ * Desktop keeps the CSS position.
+ */
+function useCuePlacement(sectionRef: React.RefObject<HTMLElement | null>) {
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const stage = section?.querySelector<HTMLElement>(".hero-stage");
+    const copy = stage?.querySelector<HTMLElement>(".hero-copy");
+    const actions = copy?.querySelector<HTMLElement>(".hero-actions");
+    const cue = stage?.querySelector<HTMLElement>(".hero-scroll");
+    if (!stage || !copy || !actions || !cue) return;
+    const layout = () => {
+      if (!window.matchMedia(HERO_PHONE).matches) {
+        cue.style.top = cue.style.bottom = cue.style.height = cue.style.display = "";
+        return;
+      }
+      const below = copy.offsetTop + actions.offsetTop + actions.offsetHeight;
+      const space = stage.clientHeight - below;
+      const h = Math.min(58, space - 28);
+      if (h < 28) {
+        cue.style.display = "none";
+        return;
+      }
+      cue.style.display = "";
+      cue.style.bottom = "auto";
+      cue.style.height = `${h}px`;
+      cue.style.top = `${below + (space - h) / 2}px`;
+    };
+    layout();
+    const observer = new ResizeObserver(layout);
+    observer.observe(stage);
+    observer.observe(copy);
+    return () => observer.disconnect();
+  }, [sectionRef]);
+}
+
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 function useReducedMotionQuery() {
@@ -572,6 +611,7 @@ export function Hero() {
 
   // 01.3 The connecting line, from the scalp dot to the concern cards.
   useLineGeometry(sectionRef);
+  useCuePlacement(sectionRef);
 
   const concernsBlock = (
     <div className="hero-concerns">

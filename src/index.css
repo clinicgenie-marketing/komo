@@ -1106,6 +1106,11 @@
    copy, on a subtle white glow that softens the photograph behind it.
    (Phones keep it on the ivory beneath the photograph.) */
 @media (min-width: 721px) and (orientation: landscape), (min-width: 1101px) {
+  /* The opening copy sits 3% higher than the base copy line. */
+  .hero-copy {
+    bottom: calc(var(--hero-copy-bottom) + 3svh);
+  }
+
   .hero-approach {
     bottom: calc(var(--hero-copy-bottom) + 10svh);
   }
@@ -1347,6 +1352,10 @@
   .hero .hero-lead {
     margin-top: 12px;
   }
+
+  .hero .hero-concern {
+    padding: 13px 18px;
+  }
 }
 
 /* Phones: the copy spans the foot, so the toggle sits top right. */
@@ -1367,7 +1376,7 @@
     --hero-photo-h: 60svh;
     /* One shared top line for the hero-1 copy, the hero-2 copy and the
        hero-3 concern cards, just inside the photograph's faded foot. */
-    --hero-text-top: calc(var(--hero-photo-h) - 5svh);
+    --hero-text-top: calc(var(--hero-photo-h) - 2svh);
   }
 
   .hero-copy,
@@ -1388,12 +1397,13 @@
     translate: calc(-1 * var(--fx)) 0;
   }
 
-  /* Smaller and lower, clear of the copy above it. */
+  /* Centred in the space beneath the copy, large enough to read as a
+     cue. */
   .hero-scroll {
-    bottom: 6px;
+    bottom: clamp(18px, 4.5svh, 44px);
     color: var(--green);
     filter: none;
-    height: 34px;
+    height: clamp(44px, 6.5svh, 58px);
   }
 
   .hero-copy,
