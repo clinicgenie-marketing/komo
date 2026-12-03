@@ -1,72 +1,176 @@
 /**
- * 04 The KOMO product range — one wide still, hotspots on selected
- * products, and every product listed beneath with its own link.
+ * 04 The KOMO product range — one wide still, hotspots on the products it
+ * shows, and the product categories listed beneath.
  *
- * Product names are read from the labels in the photograph itself
- * (KOMO-series.png). Only the Scalp Oil Balancing Essence has approved
- * description copy (product.ts); the others show their name and link only.
+ * Products, categories, sizes, prices and descriptions follow KOMO's
+ * product price list (KOMO PRODUCT PRICE LIST, Products sheet). Hotspots
+ * sit only on the bottles in the photograph that are on that list.
  *
  * MISSING / UNCONFIRMED:
- * - Approved short descriptions for every product except the essence.
  * - Product pages: none exist in this project. Links follow one pattern,
  *   /products/<slug>/, under the existing "Products & Ingredients" route;
  *   all are unconfirmed.
- * - The smaller vials, droppers and ampoules in the photograph have no
- *   legible names and are not listed.
- * - The dark green bottle's label is only partly legible ("…Smooth
- *   …tioner"); listed as unconfirmed.
+ * - The photograph also shows items that are not on the price list (scalp
+ *   cleansing and spa creams, sachets, lotions, oils, ampoules); they have
+ *   no hotspot.
  */
-import { product } from "@/content/product";
 
 export const productRange = {
   heading: "A closer look at the products",
   link: { label: "Explore KOMO products", href: "/products-and-ingredients/" },
   image: {
-    src: "/images/KOMO-series.png",
-    width: 2533,
-    height: 1424,
+    src: "/images/KOMO-series-expand.png",
+    width: 2560,
+    height: 1440,
     alt: "The KOMO range arranged on pale stone with eucalyptus and dried flowers: shampoos, scalp cleansing cream, scalp spa cream sachets, essences and serums",
   },
   /** The photograph's warm backdrop (sampled along its top edge). */
   backdrop: "#f0e5d6",
-  listLabel: "Every product in the range",
+  listLabel: "Product categories",
 };
+
+export type RangeCategory = "wash" | "care" | "nourish";
 
 export type RangeProduct = {
   slug: string;
   name: string;
-  /** Approved short description, only where one exists. */
-  description?: string;
-  /** Hotspot position as fractions of the photograph, where it has one:
-      on a shoulder, cap or top edge, clear of the label. */
+  category: RangeCategory;
+  /** Size and price, from the price list. */
+  size: string;
+  price: string;
+  /** Short description, from the price list. */
+  description: string;
+  /** Hotspot position as fractions of the photograph, where the product
+      appears in it: on a shoulder or cap, clear of the label. */
   spot?: { x: number; y: number };
-  /** Name not fully legible on the label. */
-  unconfirmed?: boolean;
   /** Its page (unconfirmed route, see above). */
   href: string;
 };
 
 const productHref = (slug: string) => `/products/${slug}/`;
 
+/** Every product, as in KOMO's product price list (KOMO PRODUCT PRICE LIST,
+    Products sheet): category, name, size, price and description. */
 export const rangeProducts: RangeProduct[] = (
   [
-    { slug: "anti-dandruff-shampoo", name: "Anti-Dandruff Shampoo", spot: { x: 0.375, y: 0.345 } },
-    { slug: "soothing-shampoo", name: "Soothing Shampoo" },
-    { slug: "smooth-conditioner", name: "Smooth Conditioner", unconfirmed: true },
-    { slug: "scalp-cleansing-cream", name: "Scalp Cleansing Cream", spot: { x: 0.56, y: 0.392 } },
-    { slug: "oil-control-shampoo", name: "Oil Control Shampoo", spot: { x: 0.622, y: 0.325 } },
-    { slug: "colour-care-shampoo", name: "Colour Care Shampoo" },
-    { slug: "scalp-spa-cream", name: "Scalp Spa Cream", spot: { x: 0.48, y: 0.556 } },
-    { slug: "hydrating-scalp-and-hair-lotion", name: "Hydrating Scalp and Hair Lotion" },
+    {
+      slug: "anti-dandruff-shampoo",
+      name: "Anti-Dandruff Shampoo",
+      category: "wash",
+      size: "280 ml",
+      price: "S$65.00",
+      description:
+        "Anti-Dandruff and Soothing Care. Silicone-free formula; deeply cleanses scalp and hair to reduce visible dandruff and scalp discomfort.",
+      spot: { x: 0.392, y: 0.41 },
+    },
+    {
+      slug: "strengthening-shampoo",
+      name: "Strengthening Shampoo",
+      category: "wash",
+      size: "280 ml",
+      price: "S$65.00",
+      description: "Root Strengthening and Hair Loss Control.",
+    },
+    {
+      slug: "soothing-shampoo",
+      name: "Soothing Shampoo",
+      category: "wash",
+      size: "280 ml",
+      price: "S$65.00",
+      description:
+        "Hydration and Scalp Balance. Silicone-free formula; deeply cleanses scalp, helps restore hair moisture and soothe dryness.",
+      spot: { x: 0.434, y: 0.445 },
+    },
+    {
+      slug: "colour-care-shampoo",
+      name: "Colour Care Shampoo",
+      category: "wash",
+      size: "280 ml",
+      price: "S$65.00",
+      description: "Vibrant and Colour Care.",
+      spot: { x: 0.616, y: 0.434 },
+    },
+    {
+      slug: "oil-control-shampoo",
+      name: "Oil Control Shampoo",
+      category: "wash",
+      size: "280 ml",
+      price: "S$65.00",
+      description:
+        "Refreshing Scalp and Voluminous Hair. Silicone-free formula; deeply cleanses scalp and hair to remove excess oil and buildup, supporting scalp freshness.",
+      spot: { x: 0.568, y: 0.388 },
+    },
+    {
+      slug: "silky-smooth-conditioner",
+      name: "Silky Smooth Conditioner",
+      category: "care",
+      size: "280 ml",
+      price: "S$65.00",
+      description: "Silky Hydration and Smooth Hair.",
+      spot: { x: 0.4885, y: 0.465 },
+    },
+    {
+      slug: "scalp-soothing-essence",
+      name: "Scalp Soothing Essence",
+      category: "nourish",
+      size: "100 ml",
+      price: "S$160.00",
+      description: "Soothing Repair and Nourishing Care.",
+    },
+    {
+      slug: "scalp-purifying-essence",
+      name: "Scalp Purifying Essence",
+      category: "nourish",
+      size: "100 ml",
+      price: "S$160.00",
+      description: "Dandruff Control and Refreshing Comfort.",
+    },
     {
       slug: "scalp-oil-balancing-essence",
-      name: product.fullName,
-      // Approved copy (product.ts), its first two sentences unchanged.
-      description: product.body.split(". ").slice(0, 2).join(". ") + ".",
-      spot: { x: 0.513, y: 0.662 },
+      name: "Scalp Oil Balancing Essence",
+      category: "nourish",
+      size: "100 ml",
+      price: "S$160.00",
+      description:
+        "Oil Balancing and Lasting Freshness. Nourishes and helps control excess oil and buildup, supporting scalp clarity and comfort.",
+      spot: { x: 0.493, y: 0.625 },
     },
-    { slug: "scalp-hydrating-essence", name: "Scalp Hydrating Essence" },
-    { slug: "hair-repair-oil", name: "Hair Repair Oil", spot: { x: 0.722, y: 0.66 } },
-    { slug: "bounce-defining-cream", name: "Bounce Defining Cream" },
+    {
+      slug: "scalp-hydrating-essence",
+      name: "Scalp Hydrating Essence",
+      category: "nourish",
+      size: "100 ml",
+      price: "S$160.00",
+      description: "Deep Hydration and Scalp Nourishment.",
+      spot: { x: 0.517, y: 0.625 },
+    },
+    {
+      slug: "scalp-refreshing-essence",
+      name: "Scalp Refreshing Essence",
+      category: "nourish",
+      size: "100 ml",
+      price: "S$160.00",
+      description: "Soothing Repair and Comfort Care.",
+    },
+    {
+      slug: "strengthening-essence",
+      name: "Strengthening Essence",
+      category: "nourish",
+      size: "100 ml",
+      price: "S$160.00",
+      description: "Strengthening and Hair Loss Control.",
+    },
   ] as Omit<RangeProduct, "href">[]
 ).map((item) => ({ ...item, href: productHref(item.slug) }));
+
+/**
+ * Product categories, listed beneath the photograph in place of every
+ * product. From KOMO's product price list (Category column): Wash (the
+ * shampoos), Care (the conditioner) and Nourish (the scalp essences). Their
+ * links (anchors on the Products & Ingredients page) are UNCONFIRMED.
+ */
+export const rangeCategories = [
+  { id: "wash", name: "Wash", href: "/products-and-ingredients/#wash" },
+  { id: "care", name: "Care", href: "/products-and-ingredients/#care" },
+  { id: "nourish", name: "Nourish", href: "/products-and-ingredients/#nourish" },
+];

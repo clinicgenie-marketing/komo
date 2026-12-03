@@ -16,6 +16,7 @@
 import { useId, useRef, type CSSProperties, type KeyboardEvent } from "react";
 import { Arrow } from "@/components/Arrow";
 import { Motif } from "@/components/Motif";
+import { SIZES, mediaColor, responsive } from "@/lib/media";
 import { VISIT_ANCHOR } from "@/content/contact";
 import { OUTLETS_HEADING, outlets, type OutletId } from "@/content/outlets";
 import { setActiveOutlet, useActiveOutlet } from "@/lib/outletChoice";
@@ -71,9 +72,12 @@ export function Outlets() {
           >
             {outlet.photo ? (
               <img
-                src={outlet.photo.src}
+                {...responsive(outlet.photo.src, SIZES.full)}
                 alt={outlet.photo.alt}
-                loading={outlet.id === "orchard" ? undefined : "lazy"}
+                loading="lazy"
+                decoding="async"
+                // Its own tone while it loads (no white flash in the frame).
+                style={{ backgroundColor: mediaColor(outlet.photo.src) }}
               />
             ) : (
               <span className="outlet-view-name">{outlet.name}</span>

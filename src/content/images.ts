@@ -56,9 +56,11 @@ export const images = {
       alt: "The guest rests at the basin facing forward, eyes closed, as a sheet of water falls over her hairline",
       placeholder: false,
       // The same frame as a short looping film (fixed camera; the water
-      // falls and the basin ripples). Played in the scrubbed hero only;
-      // reduced motion keeps the still.
-      video: "/videos/hero-3.mp4",
+      // falls and the basin ripples): public/videos/hero-3.mp4. Switched
+      // off for now: hero-3 shows the still above. To play the film again,
+      // set this back to "/videos/hero-3.mp4" (scrubbed hero only; reduced
+      // motion and slow connections keep the still).
+      video: null as string | null,
     },
   },
 
@@ -68,10 +70,10 @@ export const images = {
       "Treatment Scalp Care.png",
       "A KOMO therapist misting a guest's scalp as she rests with her eyes closed",
     ),
-    advanced: pexels(
-      "session-advanced",
-      28994390,
-      "A dropper applying scalp essence along a parting",
+    // Also the Deep Scalp Care treatment (Section 02).
+    advanced: komo(
+      "Deep scalp care.png",
+      "A KOMO therapist applies scalp essence along a guest's parting with a fine airbrush",
     ),
     // Water meeting the scalp: the supplied hero photograph, cropped close.
     waterfall: komo(
@@ -100,7 +102,11 @@ export const images = {
     ),
   },
   basin: {
-    basin: pexels("basin-basin", 3993449, "A guest's hair cleansed at the basin"),
+    // Supplied photograph (replaces the Pexels stand-in basin-basin.jpg).
+    basin: komo(
+      "placeholders/basin-basin.png",
+      "A therapist lathers a guest's hair at the basin as she rests, eyes closed",
+    ),
     massage: komo(
       "Luxury KOMO Head Massage.png",
       "A KOMO therapist massages a guest's hairline as she rests under a KOMO eye pillow",
@@ -136,8 +142,8 @@ export const images = {
   // 07 Visit KOMO
   outlets: {
     orchard: komo(
-      "KOMO-landmark.png",
-      "The KOMO Orchard storefront, with its lit sign above the reception desk",
+      "KOMO-orchard.jpg",
+      "The KOMO Orchard storefront: the lit KOMO sign above the entrance, the reception desk and arched product shelves on the right, a display screen and planter on the left",
     ),
     greatWorld: pexels("outlet-great-world", 11774389, "A softly lit treatment room"),
     hollandVillage: pexels(

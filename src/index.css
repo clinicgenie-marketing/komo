@@ -1,7 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Manrope:wght@200;300;400;500;600&display=swap");
+/* Fonts (DM Sans, Manrope) are self-hosted: imported in src/main.tsx. */
 @import "tailwindcss";
-/* Proposed ivory-led palette, previewed with ?palette=ivory (rules are
-   scoped to html[data-palette="ivory"], so order does not matter). */
+/* The site's palette, Botanical Harmony (rules scoped to
+   html[data-palette="ivory"], set in index.html, so order does not matter).
+   The :root tokens below are the earlier palette (?palette=classic). */
 @import "./styles/palette-ivory.css";
 
 /* shadcn-style colour tokens for ui components (the review swiper etc.), mapped
@@ -300,13 +301,6 @@
   white-space: nowrap;
 }
 
-.header-cta:hover,
-.header-cta:focus-visible {
-  --sweep: var(--olive);
-  border-color: var(--olive);
-  color: var(--ivory);
-}
-
 .site-header .menu-toggle,
 .site-header .wordmark,
 .site-header .header-lang,
@@ -484,13 +478,6 @@
   filter: drop-shadow(0 0 1px rgb(20 30 24 / 0.7)) drop-shadow(0 1px 6px rgb(20 30 24 / 0.5));
 }
 
-.site-header .header-cta[data-tone="light"]:hover,
-.site-header .header-cta[data-tone="light"]:focus-visible {
-  --sweep: var(--ivory);
-  border-color: var(--ivory);
-  color: var(--olive);
-}
-
 /* Solid surfaces over text-led sections: every control takes the
    surface's ink, whatever its own sample said. */
 .site-header[data-surface="ivory"] {
@@ -513,28 +500,15 @@
   filter: none;
 }
 
-.site-header[data-surface="ivory"] .header-cta:hover,
-.site-header[data-surface="ivory"] .header-cta:focus-visible {
-  --sweep: var(--green);
-  border-color: var(--green);
-  color: var(--cream);
-}
-
-.site-header[data-surface="green"] .header-cta:hover,
-.site-header[data-surface="green"] .header-cta:focus-visible {
-  --sweep: var(--cream);
-  border-color: var(--cream);
-  color: var(--green);
-}
-
 /* Visible focus on every surface: the ring follows each control's ink. */
 .site-header :is(a, button):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
+/* The header button's ring follows its own (contrasting) ink. */
 .site-header .header-cta:focus-visible {
-  outline-color: var(--sage);
+  outline-color: currentColor;
 }
 
 /* With the menu open the bar stays as it is; only the close mark, over the
@@ -612,13 +586,6 @@
 .site-header[data-layout="floating"] [data-tone] {
   color: var(--green);
   filter: none;
-}
-
-.site-header[data-layout="floating"] .header-cta:hover,
-.site-header[data-layout="floating"] .header-cta:focus-visible {
-  --sweep: var(--green);
-  border-color: var(--green);
-  color: var(--cream);
 }
 
 /* ---- Local scrims over the hero (App.tsx, HERO_TONES): a soft patch of
@@ -809,45 +776,12 @@
 }
 
 /* hero-3 is shot from further back than hero-1 and hero-2: enlarged so the
-   guest stays the same size as the frames turn. Scaled about the scalp dot
-   (.hero-dot-anchor), so the dot stays on her hairline. */
+   guest stays the same size as the frames turn, scaled about her hairline.
+   (The concerns' scalp dot is placed from this photograph as drawn, scale
+   included: HeroConcerns.tsx.) */
 .hero-photo-close {
   scale: var(--hero-close, 1.2);
   transform-origin: 68.3% 29.5%;
-}
-
-/* The first scalp point on hero-3 (the top of her head, under the water),
-   in the photograph's own coordinates so it holds for every crop. */
-.hero-dot-anchor {
-  height: 1px;
-  left: 68%;
-  position: absolute;
-  top: 26.2%;
-  width: 1px;
-}
-
-/* The other two points, also on her scalp: the right side of the top of
-   her head (its card sits on the right) and the left side of the hairline
-   (so no line crosses her face). */
-.hero-dot-anchor-2 {
-  left: 73.3%;
-  top: 28.7%;
-}
-
-.hero-dot-anchor-3 {
-  left: 59.4%;
-  top: 31.3%;
-}
-
-/* Her face on hero-3, in the photograph's own coordinates: the callouts
-   are kept clear of it (Hero.tsx). Never shown. */
-.hero-face-zone {
-  height: 34%;
-  left: 59%;
-  pointer-events: none;
-  position: absolute;
-  top: 30%;
-  width: 19%;
 }
 
 /* Reduced motion: hero-3 and the concerns follow in normal flow. */
@@ -857,7 +791,9 @@
   position: relative;
 }
 
-/* ---- 01c Scalp concerns over hero-3: dot, line, three cards ---- */
+/* ---- 01c "Understand your scalp" over hero-3 (HeroConcerns.tsx): the
+   heading and three stacked cards on the left, a scalp dot with a fine
+   line to the cards, and a side preview of the hovered photograph ---- */
 .hero-concerns {
   inset: 0;
   pointer-events: none;
@@ -865,48 +801,34 @@
   z-index: 2;
 }
 
-.hero-line {
-  height: 100%;
-  inset: 0;
-  overflow: visible;
-  position: absolute;
-  width: 100%;
-}
-
-.hero-line path {
-  fill: none;
-  stroke: var(--cream);
-  stroke-dasharray: 1;
-  stroke-linecap: round;
-  stroke-width: 1.5;
-  filter: drop-shadow(0 1px 2px rgb(20 28 22 / 0.45));
-}
-
-.hero-dot {
-  background: var(--cream);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 6px rgb(244 240 231 / 0.28),
-    0 0 0 14px rgb(244 240 231 / 0.12),
-    0 1px 6px rgb(20 28 22 / 0.4);
-  height: 12px;
-  position: absolute;
-  translate: -50% -50%;
-  width: 12px;
-}
-
-/* In the open space left of the guest, where the copy was. */
+/* In the open space left of the guest, where the copy was: the heading,
+   then the three cards, all on one left edge. Card 320-420px wide,
+   photograph up to 96px square (smaller on short screens). */
 .hero-concern-list {
+  --thumb: clamp(60px, min(6.6vw, 11svh), 96px);
+  /* The cards' inner padding: 18-20px on a full-height screen. */
+  --concern-pad: clamp(10px, 2svh, 20px);
   left: var(--pad);
   position: absolute;
   top: 50%;
   translate: 0 -50%;
-  width: min(340px, 30vw);
+  width: clamp(320px, 30vw, 420px);
 }
 
+/* Sentence case, in the KOMO heading face (Manrope 300, from the base h2). */
+.hero-concern-heading {
+  color: var(--green);
+  font-size: clamp(24px, 2.2vw, 34px);
+  line-height: var(--leading-title);
+  margin-bottom: clamp(12px, 2.2svh, 22px);
+  text-wrap: balance;
+}
+
+/* Each card as tall as its own content: a longer description wraps and
+   only that card grows. */
 .hero-concern-list ul {
   display: grid;
-  gap: clamp(10px, 1.6vh, 16px);
+  gap: 12px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -924,11 +846,192 @@
     inset 0 1px 0 rgb(255 255 255 / 0.55),
     0 12px 32px rgb(20 28 22 / 0.08);
   color: var(--green);
+  /* Photograph left; title and description right, on one shared edge. */
+  align-items: center;
+  display: grid;
+  gap: clamp(14px, 1.3vw, 18px);
+  grid-template-columns: var(--thumb) minmax(0, 1fr);
   overflow: hidden;
-  padding: clamp(16px, 2.2vh, 22px) clamp(18px, 1.8vw, 26px);
+  padding: var(--concern-pad);
   pointer-events: auto;
   position: relative;
-  transition: background 0.4s ease;
+  transition:
+    background 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* The entrance (Hero.tsx): the card stays where it is and is uncovered
+   from its right edge by a softly feathered mask, --reveal running 0 to 1,
+   so the thumbnail on the left resolves last. The mask is dropped once the
+   card is in (data-revealed). */
+.hero.is-scrubbed .hero-concern:not([data-revealed]) {
+  --reveal: 0;
+  -webkit-mask-image: linear-gradient(
+    to left,
+    #000 calc(var(--reveal) * 140% - 40%),
+    transparent calc(var(--reveal) * 140%)
+  );
+  mask-image: linear-gradient(
+    to left,
+    #000 calc(var(--reveal) * 140% - 40%),
+    transparent calc(var(--reveal) * 140%)
+  );
+}
+
+/* The square close-up, clipped to its own rounded frame: a button that
+   opens the larger photograph. */
+.hero-concern-thumb {
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, var(--sage-soft), var(--sunlit-sand, #dfd3bd));
+  border-radius: 14px;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+  width: var(--thumb);
+}
+
+button.hero-concern-thumb {
+  -webkit-tap-highlight-color: transparent;
+  cursor: zoom-in;
+}
+
+.hero-concern-thumb:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.hero-concern-thumb img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 100%;
+}
+
+/* A discreet expand mark on the thumbnail: wherever the photograph opens
+   by tap (phones, touch screens, no room for the side preview), and on
+   keyboard focus everywhere. */
+.hero-concern-expand {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  align-items: center;
+  background: rgb(250 245 235 / 0.84);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 50%;
+  bottom: 5px;
+  color: var(--green);
+  display: flex;
+  height: 22px;
+  justify-content: center;
+  opacity: 0;
+  position: absolute;
+  right: 5px;
+  transition: opacity 0.25s ease;
+  width: 22px;
+}
+
+.hero-concern-expand svg {
+  height: 11px;
+  stroke-width: 1.8;
+  width: 11px;
+}
+
+.hero-concerns[data-preview="tap"] .hero-concern-expand,
+.hero-concern-thumb:focus-visible .hero-concern-expand {
+  opacity: 1;
+}
+
+/* ---- Living image: a slow, organic camera drift inside each thumbnail ----
+   The thumbnail is the stationary clipping frame (overflow hidden, its own
+   radius); only the photograph's transform moves. Never below 1.06, so a
+   0.7deg turn and a 1.5% drift never expose an edge. Each photograph has its
+   own duration and phase, so the three never swell together. Runs only once
+   its card has finished revealing (data-living, Hero.tsx) and while hero-3's
+   concerns are on screen (data-active); paused otherwise. Hover: the drift
+   pauses where it is (no reset) and the photograph settles a touch larger
+   (the separate scale property), resuming smoothly on leaving. */
+@keyframes komo-living-image {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-0.5deg) scale(1.06);
+  }
+  25% {
+    transform: translate(1.2%, -0.8%) rotate(0.7deg) scale(1.13);
+  }
+  50% {
+    transform: translate(-1.2%, 0.8%) rotate(0deg) scale(1.18);
+  }
+  75% {
+    transform: translate(-1%, -0.8%) rotate(-0.7deg) scale(1.11);
+  }
+}
+
+.hero-concern-thumb img {
+  animation: komo-living-image var(--living-duration, 8s) ease-in-out var(--living-phase, 0s) infinite
+    paused;
+  transform-origin: center;
+}
+
+.hero-concern-item:nth-child(1) .hero-concern-thumb {
+  --living-duration: 7s;
+  --living-phase: 0s;
+}
+
+.hero-concern-item:nth-child(2) .hero-concern-thumb {
+  --living-duration: 8.5s;
+  --living-phase: -3.4s;
+}
+
+.hero-concern-item:nth-child(3) .hero-concern-thumb {
+  --living-duration: 9s;
+  --living-phase: -6.1s;
+}
+
+.hero-concerns[data-active] .hero-concern[data-living] .hero-concern-thumb img {
+  animation-play-state: running;
+}
+
+@media (hover: hover) {
+  .hero-concerns[data-active] .hero-concern[data-living]:hover .hero-concern-thumb img {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-concern-thumb img {
+    animation: none;
+  }
+}
+
+/* Placeholder (no photograph yet): a quiet botanical sprig and a small
+   label, so it reads as reserved, not broken. */
+.hero-concern-thumb-motif {
+  background-color: currentColor;
+  color: var(--green);
+  left: 50%;
+  opacity: 0.22;
+  position: absolute;
+  top: 44%;
+  translate: -50% -50%;
+  width: 22%;
+}
+
+.hero-concern-thumb-label {
+  bottom: 9%;
+  color: var(--green);
+  font-size: 8.5px;
+  left: 0;
+  letter-spacing: 0.14em;
+  opacity: 0.6;
+  position: absolute;
+  right: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.hero-concern-text {
+  min-width: 0;
 }
 
 /* Hover: one slight sweep of light across the glass. */
@@ -946,8 +1049,24 @@
   translate: -120% 0;
 }
 
-.hero-concern:hover {
+/* Hover (and while its side preview is open, data-active): a restrained
+   glass highlight and the photograph easing from 1 to 1.04 within its
+   frame. The card, its text and its neighbours stay where they are. */
+.hero-concern:is(:hover, [data-active]) {
   background: rgb(244 240 231 / 0.74);
+}
+
+@media (hover: hover) {
+  .hero-concern:is(:hover, [data-active]) {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.7),
+      inset 0 0 0 1px rgb(255 255 255 / 0.35),
+      0 12px 32px rgb(20 28 22 / 0.1);
+  }
+
+  .hero-concern:hover .hero-concern-thumb img {
+    scale: 1.04;
+  }
 }
 
 .hero-concern:hover::after {
@@ -961,30 +1080,282 @@
   }
 }
 
-.hero-concern-index {
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  opacity: 0.7;
-}
-
 .hero-concern-title {
-  font-size: clamp(17px, 1.35vw, 20px);
+  font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.25;
-  margin-top: 4px;
 }
 
 .hero-concern-body {
-  font-size: 14px;
-  line-height: var(--leading-copy);
-  margin-top: 6px;
-  opacity: 0.8;
+  font-size: clamp(14px, 1vw, 15px);
+  line-height: 1.45;
+  margin-top: 4px;
+  opacity: 0.9;
 }
 
-/* Hidden until the reveal plays them in (Hero.tsx). */
-.hero.is-scrubbed .hero-dot,
-.hero.is-scrubbed .hero-concern {
+/* ---- The scalp dot and its line (decorative; clicks pass through) ----
+   Drawn in the block's own pixels: the dot at --dot-x / --dot-y, worked out
+   from the photograph as drawn, and the paths from the rendered card edges
+   (HeroConcerns.tsx). Shown only where the geometry holds (data-connector)
+   and never on phones. */
+.hero-connector {
+  display: none;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.hero-concerns[data-connector="on"] .hero-connector {
+  display: block;
+}
+
+.hero-connector svg {
+  display: block;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  position: absolute;
+  width: 100%;
+}
+
+.hero-connector path {
+  fill: none;
+  stroke: var(--green);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1;
+}
+
+/* Each path is one unit long (pathLength), so it can be drawn in: --draw
+   runs 0 to 1 (Hero.tsx). */
+.hero-connector-rest path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--draw, 1));
+}
+
+/* The hovered card's branch, gently firmer over the softened line. */
+.hero-connector-live path {
+  opacity: 0;
+  stroke-width: 1.5;
+  transition: opacity 0.3s ease;
+}
+
+.hero-concerns[data-branch="0"] .hero-connector-live path:nth-child(1),
+.hero-concerns[data-branch="1"] .hero-connector-live path:nth-child(2),
+.hero-concerns[data-branch="2"] .hero-connector-live path:nth-child(3) {
+  opacity: 0.9;
+}
+
+/* A small botanical-green dot with a linen rim, so it reads on her dark
+   hair as well as on the wall. */
+.hero-connector-dot {
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px rgb(250 245 235 / 0.92),
+    0 0 0 7px rgb(250 245 235 / 0.26),
+    0 1px 6px rgb(20 28 22 / 0.3);
+  height: 8px;
+  left: var(--dot-x, 0);
+  position: absolute;
+  top: var(--dot-y, 0);
+  translate: -50% -50%;
+  width: 8px;
+}
+
+/* ---- The side preview: a copy of the hovered card's photograph, grown
+   from its thumbnail into the space beside the stack (HeroConcerns.tsx
+   sizes and places it, clear of her head) ---- */
+.hero-concern-previews {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.hero-concern-preview {
+  border-radius: 16px;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  visibility: hidden;
+}
+
+/* Open: it takes the pointer, and an unseen bridge spans the gap back to
+   the cards, so crossing from the card onto the preview keeps it open. */
+.hero-concern-preview[data-open] {
+  pointer-events: auto;
+}
+
+.hero-concern-preview[data-open]::before {
+  bottom: 0;
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 0;
+  width: 44px;
+}
+
+/* Only this inner frame leans towards the pointer. */
+.hero-concern-preview-inner {
+  background: var(--sunlit-sand, #dfd3bd);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 18px 44px rgb(48 59 49 / 0.24);
+  inset: 0;
+  overflow: hidden;
+  position: absolute;
+}
+
+.hero-concern-preview-inner img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Hidden until the entrance plays them in (Hero.tsx). */
+.hero.is-scrubbed .hero-concern-heading,
+.hero.is-scrubbed .hero-concern,
+.hero.is-scrubbed .hero-connector-dot {
   opacity: 0;
   visibility: hidden;
+}
+
+.hero.is-scrubbed .hero-connector-rest path {
+  --draw: 0;
+}
+
+/* Reduced motion: the finished layout, the line already softened. */
+.hero.is-still .hero-connector-rest {
+  opacity: 0.5;
+}
+
+/* ---- The larger photograph, in a dialog (tap, click, Enter or Space on a
+   thumbnail; Escape or Close to leave) ---- */
+.concern-viewer-scrim {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  background: rgb(48 59 49 / 0.5);
+  inset: 0;
+  position: fixed;
+  z-index: 80;
+}
+
+.concern-viewer {
+  background: var(--soft-cream, var(--cream));
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgb(20 28 22 / 0.3);
+  color: var(--green);
+  left: 50%;
+  max-height: calc(100svh - 32px);
+  overflow: auto;
+  padding: 12px;
+  position: fixed;
+  top: 50%;
+  translate: -50% -50%;
+  /* As large as the screen allows, the square photograph and the title
+     beneath it both in view. */
+  width: min(560px, calc(100vw - 32px), calc(100svh - 150px));
+  z-index: 81;
+}
+
+.concern-viewer:focus {
+  outline: none;
+}
+
+.concern-viewer-photo {
+  aspect-ratio: 1;
+  background: var(--sunlit-sand, #dfd3bd);
+  border-radius: 14px;
+  display: block;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+
+.concern-viewer-foot {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 12px 6px 2px 8px;
+}
+
+.concern-viewer-title {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(18px, 4.6vw, 22px);
+  font-weight: 400;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+  min-width: 0;
+}
+
+.concern-viewer-close {
+  align-items: center;
+  border: 1px solid var(--functional-line, rgb(52 70 58 / 0.4));
+  border-radius: 999px;
+  color: var(--green);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  font-size: 14px;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  transition: background-color 0.3s ease;
+}
+
+.concern-viewer-close svg {
+  height: 16px;
+  width: 16px;
+}
+
+.concern-viewer-close:hover {
+  background-color: rgb(52 70 58 / 0.08);
+}
+
+.concern-viewer-close:focus-visible {
+  outline: 2px solid var(--focus-bronze, var(--green));
+  outline-offset: 3px;
+}
+
+@keyframes concern-viewer-scrim-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes concern-viewer-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes concern-viewer-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.concern-viewer-scrim[data-state="open"] {
+  animation: concern-viewer-scrim-in 0.25s ease both;
+}
+
+.concern-viewer[data-state="open"] {
+  animation: concern-viewer-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:is(.concern-viewer, .concern-viewer-scrim)[data-state="closed"] {
+  animation: concern-viewer-out 0.18s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.concern-viewer, .concern-viewer-scrim)[data-state] {
+    animation: none;
+  }
 }
 
 /* Steam into Section 02 (src/lib/steam.ts): a transparent overlay above
@@ -1069,7 +1440,9 @@
   font-weight: 300;
   letter-spacing: var(--tracking-title);
   margin-top: clamp(12px, 1.8vh, 18px);
-  font-size: clamp(40px, 5.2vw, 84px);
+  /* Width-led, capped by the height so short windows keep the copy clear
+     of the header (no change at 1280x720, 1366x768, 1440x900 or wider). */
+  font-size: clamp(32px, min(5.2vw, 10svh), 84px);
   line-height: var(--leading-display);
   max-width: 11ch;
 }
@@ -1105,7 +1478,7 @@
 /* Desktop and tablet: the approach copy sits 10% higher than the opening
    copy, on a subtle white glow that softens the photograph behind it.
    (Phones keep it on the ivory beneath the photograph.) */
-@media (min-width: 721px) and (orientation: landscape), (min-width: 1101px) {
+@media (orientation: landscape), (min-width: 1101px) {
   /* The opening copy sits 3% higher than the base copy line. */
   .hero-copy {
     bottom: calc(var(--hero-copy-bottom) + 3svh);
@@ -1177,13 +1550,6 @@
   gap: 10px;
   margin-top: clamp(14px, 2vh, 22px);
   min-height: 44px;
-  text-decoration: underline 1px;
-  text-underline-offset: 6px;
-}
-
-.hero-approach-link:hover,
-.hero-approach-link:focus-visible {
-  text-decoration-thickness: 2px;
 }
 
 .hero-approach-link:focus-visible {
@@ -1201,19 +1567,6 @@
   margin-top: clamp(20px, 3vh, 32px);
 }
 
-.hero-copy .hero-primary {
-  background: var(--cream);
-  border-color: var(--cream);
-  color: var(--green);
-}
-
-.hero-copy .hero-primary:hover,
-.hero-copy .hero-primary:focus-visible {
-  background: var(--green);
-  border-color: var(--green);
-  color: var(--cream);
-}
-
 .hero-copy :focus-visible {
   outline: 2px solid var(--cream);
   outline-offset: 4px;
@@ -1221,22 +1574,9 @@
 
 /* Desktop and tablet: deep-green copy on the ivory veil. The pill turns
    green to keep its edge on the light ground. */
-@media (min-width: 721px) and (orientation: landscape), (min-width: 1101px) {
+@media (orientation: landscape), (min-width: 1101px) {
   .hero-copy,
   .hero-approach {
-    color: var(--green);
-  }
-
-  .hero-copy .hero-primary {
-    background: var(--green);
-    border-color: var(--green);
-    color: var(--cream);
-  }
-
-  .hero-copy .hero-primary:hover,
-  .hero-copy .hero-primary:focus-visible {
-    background: var(--cream);
-    border-color: var(--green);
     color: var(--green);
   }
 
@@ -1246,59 +1586,10 @@
   }
 }
 
-/* Desktop: the leader line is a thin, crisp angular rule (square ends,
-   sharp elbow) in deep green with a faint ivory edge, so it holds on the
-   light wall and on her hair alike. */
-@media (min-width: 721px) and (orientation: landscape), (min-width: 1101px) {
-  .hero-line path {
-    filter: drop-shadow(0 0 1px rgb(244 240 231 / 0.85));
-    stroke: var(--green);
-    stroke-linecap: butt;
-    stroke-linejoin: miter;
-    stroke-width: 1.25;
+@media (prefers-reduced-motion: reduce) {
+  .hero-concern-thumb img {
+    transition: none;
   }
-
-  .hero-dot {
-    box-shadow:
-      0 0 0 2px var(--green),
-      0 0 0 7px rgb(244 240 231 / 0.45),
-      0 1px 6px rgb(20 28 22 / 0.35);
-  }
-}
-
-/* Desktop: the second concern sits on the right, beside her head, its top
-   about halfway down 01 (placed in Hero.tsx); narrower than the others. */
-@media (min-width: 721px) and (orientation: landscape), (min-width: 1101px) {
-  .hero-concern-right {
-    position: absolute;
-    width: clamp(200px, 14.5vw, 300px);
-  }
-
-  /* Where it cannot sit beside her head (tablets), it rests above it,
-     title only (set in Hero.tsx). */
-  .hero-concern-right.is-compact {
-    width: max-content;
-  }
-
-  .hero-concern-right.is-compact .hero-concern-body {
-    display: none;
-  }
-
-  /* 03 sits lower and slightly inset from 01, with room to breathe. */
-  .hero-concern-list li:nth-child(3) {
-    margin-left: 32px;
-    margin-right: -32px;
-    margin-top: clamp(20px, 5svh, 48px);
-  }
-}
-
-/* The scalp points: a small white dot inside a slightly larger halo of
-   sage at 40%, light rather than bulky. */
-.hero-concerns .hero-dot {
-  background: #fff;
-  box-shadow: 0 0 0 4px rgb(166 178 154 / 0.4);
-  height: 8px;
-  width: 8px;
 }
 
 /* Waterfall ambience toggle: a small glass pill, lower right of the hero. */
@@ -1337,10 +1628,108 @@
   width: 17px;
 }
 
+/* Short landscape screens (phones turned sideways, short windows): the same
+   copy beside the guest, sized to the height so the eyebrow, display line,
+   P1 and actions (or the approach copy and its link) fit between the header
+   and the foot of the photograph instead of running up under the header. */
+@media (orientation: landscape) and (max-height: 580px),
+  (orientation: landscape) and (max-width: 900px) and (max-height: 640px) {
+  :root {
+    --hero-copy-bottom: clamp(12px, 4svh, 28px);
+  }
+
+  .hero-copy {
+    bottom: var(--hero-copy-bottom);
+    max-width: max(300px, 44vw);
+  }
+
+  .hero-approach {
+    bottom: var(--hero-copy-bottom);
+    max-width: max(320px, 46vw);
+  }
+
+  .hero-title {
+    font-size: clamp(22px, 7.5svh, 40px);
+    margin-top: 6px;
+    max-width: 19ch;
+  }
+
+  .hero-lead {
+    font-size: 14px;
+    line-height: 1.55;
+    margin-top: 8px;
+  }
+
+  .hero-actions {
+    gap: 8px 20px;
+    margin-top: 10px;
+  }
+
+  .hero-h2 {
+    font-size: clamp(22px, 7svh, 32px);
+    margin-top: 6px;
+  }
+
+  .hero-approach-body {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .hero-h2 + .hero-approach-body {
+    margin-top: 10px;
+  }
+
+  .hero-approach-link {
+    margin-top: 4px;
+  }
+
+  /* hero-3: the heading and three compact cards fit between the header
+     and the foot. */
+  .hero-concern-list {
+    --thumb: 52px;
+    --concern-pad: 6px;
+    width: min(400px, 46vw);
+  }
+
+  .hero-concern-heading {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .hero-concern-list ul {
+    gap: 6px;
+  }
+
+  .hero-concern {
+    border-radius: 16px;
+    gap: 10px;
+    padding-right: 12px;
+  }
+
+  .hero-concern-thumb {
+    border-radius: 10px;
+  }
+
+  .hero-concern-thumb-label {
+    display: none;
+  }
+
+  .hero-concern-title {
+    font-size: 14px;
+    margin-top: 0;
+  }
+
+  .hero-concern-body {
+    font-size: 12px;
+    line-height: 1.3;
+    margin-top: 1px;
+  }
+}
+
 /* Short phones: a shorter photograph and a smaller display line, so the
    copy sits on the ivory rather than over her face. Declared after the
    phone block below via higher specificity on :root. */
-@media (max-width: 720px) and (max-height: 760px) {
+@media (orientation: portrait) and (max-width: 720px) and (max-height: 760px) {
   :root:root {
     --hero-photo-h: 50svh;
   }
@@ -1352,14 +1741,12 @@
   .hero .hero-lead {
     margin-top: 12px;
   }
-
-  .hero .hero-concern {
-    padding: 13px 18px;
-  }
 }
 
-/* Phones: the copy spans the foot, so the toggle sits top right. */
-@media (max-width: 720px), (orientation: portrait) and (max-width: 1100px) {
+/* Phones: the copy spans the foot, so the toggle sits top right. It stays
+   put when the concerns scroll (--hero-flow, Hero.tsx), so it is always
+   within reach. */
+@media (orientation: portrait) and (max-width: 1100px) {
   .hero-sound {
     bottom: auto;
     top: calc(var(--header-h) + 14px);
@@ -1369,7 +1756,7 @@
 /* Phones and portrait tablets: the photograph fills the upper part of the
    screen, cropped to the guest and the water, and dissolves into warm ivory;
    the copy sits beneath it in deep green. */
-@media (max-width: 720px), (orientation: portrait) and (max-width: 1100px) {
+@media (orientation: portrait) and (max-width: 1100px) {
   :root {
     --hero-copy-bottom: clamp(28px, 5svh, 44px);
     /* Height of the photograph on phones. */
@@ -1390,11 +1777,14 @@
     background: var(--cream);
   }
 
+  /* --hero-flow (Hero.tsx): on hero-3, when the heading and cards run
+     past the foot of the screen, the photograph, its shade and the cards
+     move up together with the scroll. 0 otherwise. */
   .hero-scene {
     --fx: 86%;
     --scene-h: var(--hero-photo-h);
     top: 0;
-    translate: calc(-1 * var(--fx)) 0;
+    translate: calc(-1 * var(--fx)) var(--hero-flow, 0px);
   }
 
   /* Centred in the space beneath the copy, large enough to read as a
@@ -1411,91 +1801,93 @@
     color: var(--green);
   }
 
-  .hero-copy .hero-primary {
-    background: var(--green);
-    border-color: var(--green);
-    color: var(--cream);
-  }
-
-  .hero-copy .hero-primary:hover,
-  .hero-copy .hero-primary:focus-visible {
-    background: var(--cream);
-    border-color: var(--green);
-    color: var(--green);
-  }
-
   .hero-copy :focus-visible,
   .hero-approach-link:focus-visible {
     outline-color: var(--green);
   }
 
-  .hero-line path {
-    filter: drop-shadow(0 0 1.5px rgb(244 240 231 / 0.9));
-    stroke: var(--green);
-  }
-
-  .hero-dot {
-    box-shadow:
-      0 0 0 2px var(--green),
-      0 0 0 7px rgb(244 240 231 / 0.45),
-      0 1px 6px rgb(20 28 22 / 0.35);
-  }
-
-  /* Phones: the three concerns stack from the photograph's faded foot,
-     with no connecting line or scalp dot. */
-  .hero-line,
-  .hero-concerns .hero-dot {
-    display: none;
-  }
-
+  /* 01c beneath the photograph: the heading, then the three cards the
+     full width between the gutters. No scalp dot, line or side preview;
+     each thumbnail opens its photograph (HeroConcerns.tsx). */
   .hero-concern-list {
+    --thumb: 68px;
+    --concern-pad: 14px;
     bottom: auto;
-    left: var(--pad);
-    right: var(--pad);
+    /* About 20px side gutters, also where the page's own drop to 16px. */
+    left: max(20px, var(--pad));
+    right: max(20px, var(--pad));
     top: var(--hero-text-top);
-    translate: none;
+    translate: 0 var(--hero-flow, 0px);
     width: auto;
   }
 
+  .hero-concern-heading {
+    font-size: clamp(24px, 6.6vw, 30px);
+    margin-bottom: 14px;
+  }
+
   .hero-concern-list ul {
-    gap: 10px;
+    gap: 12px;
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Reading order, with a small alternating inset. */
-  .hero-concern-list li:nth-child(odd) {
-    margin-right: 14px;
-  }
-
-  .hero-concern-list li:nth-child(even) {
-    margin-left: 14px;
-  }
-
-  /* On the ivory ground: soft sage cards with a fine edge. */
+  /* On the ivory ground: sage cards with a fine edge. */
   .hero-concern {
     background: var(--sage-soft);
     border-color: rgb(47 69 56 / 0.12);
     box-shadow: 0 6px 18px rgb(20 28 22 / 0.06);
     border-radius: 18px;
-    padding: 16px 20px;
+    gap: 14px;
+    padding-right: 16px;
   }
 
-  .hero-concern-index {
-    display: none;
+  .hero-concern-thumb {
+    border-radius: 12px;
   }
 
+  .hero-concern-thumb-label {
+    font-size: 7px;
+  }
+
+  /* The longest title ("Thinning along the parting") wraps. */
   .hero-concern-title {
-    font-size: 19px;
-    margin-top: 0;
+    font-size: 18px;
+    text-wrap: balance;
   }
 
   .hero-concern-body {
-    font-size: 14.5px;
-    margin-top: 4px;
+    font-size: 16px;
+    line-height: 1.45;
+    margin-top: 3px;
+  }
+
+  .hero-concerns .hero-connector,
+  .hero-concern-previews {
+    display: none;
+  }
+
+  /* Reduced motion: hero-3 and the concerns in normal flow, as tall as
+     they need. */
+  .hero.is-still .hero-third:has(.hero-concerns) {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .hero.is-still .hero-concerns {
+    inset: auto;
+    padding: var(--hero-text-top) max(20px, var(--pad)) 32px;
+    position: relative;
+  }
+
+  .hero.is-still .hero-concern-list {
+    left: auto;
+    position: static;
+    right: auto;
   }
 
   /* The photograph's foot dissolves into the ivory beneath the copy. */
   .hero-shade {
+    translate: 0 var(--hero-flow, 0px);
     background: linear-gradient(
       180deg,
       rgb(244 240 231 / 0) 0%,
@@ -1559,6 +1951,7 @@
    read it as a solid surface. */
 .concerns-ivory {
   background: var(--cream);
+  overflow: hidden;
   /* 2px past the bottom: no sub-pixel seam above Section 03. */
   bottom: -2px;
   left: 0;
@@ -1587,6 +1980,18 @@
   padding-top: calc(var(--header-h) + var(--concerns-gap));
   text-align: center;
   white-space: nowrap;
+}
+
+/* The sub-description beneath the heading, centred. */
+.concerns-lead {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: var(--leading-copy);
+  margin: clamp(10px, 1.6vh, 16px) auto 0;
+  /* One line on desktop; it wraps, balanced, on narrow screens. */
+  max-width: 42em;
+  opacity: 0.9;
+  text-align: center;
+  text-wrap: balance;
 }
 
 /* After the hero's sequence (Hero.tsx, steam): the section overlaps the
@@ -2266,41 +2671,28 @@
   cursor: default;
 }
 
+/* Primary button (Water Ritual; its colours and motion are set with the
+   shared button system, "KOMO buttons" below). */
 .session-request {
   align-items: center;
-  background: var(--olive);
-  border: 1px solid var(--olive);
+  border: 1px solid transparent;
   border-radius: 100px;
-  color: var(--ivory);
   display: inline-flex;
   font-size: 14px;
+  font-weight: 500;
   gap: 14px;
   min-height: 44px;
   padding: 0 20px;
-  transition:
-    background 0.3s,
-    color 0.3s;
 }
 
-.session-request:hover,
-.session-request:focus-visible {
-  --sweep: var(--warm-ivory, var(--ivory));
-  color: var(--olive);
-}
-
+/* Tertiary link (editorial): its underline and arrow motion come from the
+   shared button system, "KOMO buttons" below. */
 .session-detail-link {
   align-items: center;
   display: inline-flex;
   font-size: 14px;
   gap: 10px;
   min-height: 44px;
-  text-decoration: underline 1px;
-  text-underline-offset: 6px;
-}
-
-.session-detail-link:hover,
-.session-detail-link:focus-visible {
-  text-decoration-thickness: 2px;
 }
 
 /* Section 02 → 03 handover (MirrorHandover.tsx): one fixed frame that
@@ -3605,6 +3997,26 @@ h3.visit-copy {
   padding: 0;
 }
 
+/* Wider screens: the address and its actions on one line, so the
+   photograph above gains the height a second line took. */
+@media (min-width: 900px) {
+  .outlet-details {
+    max-width: min(1100px, calc(100% - 2 * var(--pad)));
+  }
+
+  .outlet-detail {
+    align-items: center;
+    display: flex;
+    gap: 12px 32px;
+    justify-content: center;
+  }
+
+  .outlet-actions {
+    flex-wrap: nowrap;
+    margin: 0;
+  }
+}
+
 @media (max-width: 720px) {
   .outlet-tab {
     font-size: 15px;
@@ -4263,44 +4675,49 @@ h3.visit-copy {
   position: relative;
 }
 
+/* Centred: the wordmark, a fine rule, the three groups as centred
+   columns, the legal links beneath. The green runs full width; the
+   content stays together in the middle. */
 .footer-inner {
-  align-items: start;
-  column-gap: clamp(32px, 5vw, 96px);
-  display: grid;
-  grid-template-areas:
-    "brand nav"
-    "legal legal";
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-  /* Extra top room for the ivory curve hanging over the footer. */
-  padding: calc(clamp(56px, 9vh, 104px) + clamp(36px, 6vw, 84px)) var(--pad) 28px;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  margin-inline: auto;
+  max-width: 1120px;
+  /* One whole with The Final Ritual above: a modest top gap only. */
+  padding: clamp(24px, 4svh, 48px) var(--pad) 28px;
   position: relative;
+  text-align: center;
 }
 
 /* Brand: the wordmark with "Singapore" beneath it. */
 .footer-brand {
-  align-items: flex-start;
+  align-items: center;
   display: inline-flex;
   flex-direction: column;
-  gap: 10px;
-  grid-area: brand;
-  justify-self: start;
+  gap: 12px;
 }
 
 .footer-wordmark {
-  width: clamp(140px, 12vw, 190px);
+  width: clamp(150px, 13vw, 210px);
 }
 
 .footer-place {
   font-size: 14px;
   letter-spacing: 0.28em;
+  /* Balances the tracking after the last letter, so it centres truly. */
+  margin-right: -0.28em;
   text-transform: uppercase;
 }
 
 .footer-nav {
+  border-top: 1px solid rgb(244 240 231 / 0.18);
   display: grid;
   gap: 32px;
-  grid-area: nav;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(36px, 6svh, 56px);
+  padding-top: clamp(32px, 5svh, 48px);
+  width: min(880px, 100%);
 }
 
 .footer-group h2 {
@@ -4322,17 +4739,19 @@ h3.visit-copy {
 .footer-legal a {
   align-items: center;
   display: inline-flex;
-  font-size: 15px;
+  /* Every footer link at 14px, group and legal alike. */
+  font-size: 14px;
   line-height: 1.35;
   min-height: 40px;
-  text-decoration: underline transparent 1px;
-  text-underline-offset: 5px;
-  transition: text-decoration-color 0.2s;
+  text-decoration: none;
+  transition: color 0.3s ease;
 }
 
+/* Hover: no underline; the link warms to Natural Sand (about 7.7:1 on the
+   forest charcoal footer). Keyboard focus keeps its ring. */
 .footer-group a:hover,
 .footer-legal a:hover {
-  text-decoration-color: currentColor;
+  color: var(--sunlit-sand, #dfd3bd);
 }
 
 .site-footer :focus-visible {
@@ -4343,34 +4762,31 @@ h3.visit-copy {
 
 /* Legal links: one row beneath the groups, wrapping when space runs out. */
 .footer-legal {
-  border-top: 1px solid rgb(244 240 231 / 0.25);
+  border-top: 1px solid rgb(244 240 231 / 0.18);
   display: flex;
   flex-wrap: wrap;
   gap: 0 28px;
-  grid-area: legal;
-  margin-top: clamp(40px, 7vh, 80px);
+  justify-content: center;
+  margin-top: clamp(32px, 5svh, 56px);
   padding-top: 14px;
+  width: min(880px, 100%);
 }
 
-.footer-legal a {
-  font-size: 13px;
-}
-
-/* Mobile: the wordmark above the groups; each group stays open. */
+/* Mobile: still centred; two groups across, Visit beneath them. */
 @media (max-width: 760px) {
   .footer-inner {
-    grid-template-areas:
-      "brand"
-      "nav"
-      "legal";
-    grid-template-columns: minmax(0, 1fr);
     padding-bottom: 120px;
   }
 
   .footer-nav {
     gap: 28px 24px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 40px;
+    margin-top: 32px;
+    padding-top: 28px;
+  }
+
+  .footer-group:last-child {
+    grid-column: 1 / -1;
   }
 
   .footer-group a {
@@ -4422,150 +4838,589 @@ h3.visit-copy {
 }
 
 /* ---------------------------------------------------------------------------
- * Button animation, shared by every pill and circle button: on hover or
- * keyboard focus a fill (each button's --sweep, set by its hover rule)
- * sweeps in from the left behind the label while the text colour follows;
- * on leaving it sweeps out to the right. The arrow nudges in its own
- * direction and the button presses in slightly on click.
- * Reduced motion: the colours change at once, nothing moves.
+ * KOMO buttons: Water Ritual (instructions/brand/KOMO_COLOUR_STYLE_GUIDE.md
+ * §8). One system for every call to action:
+ *
+ *   Primary   .session-request, .arrange-button
+ *             Deep botanical green pill, soft-linen label and arrow, a faint
+ *             internal highlight along its top edge. On hover or keyboard
+ *             focus water rises calmly from below the button (1s), its
+ *             surface a soft wave (one crest, one trough) gliding across as
+ *             it climbs, until the pill is filled with the water colour;
+ *             then everything is still. Leaving, the water recedes the same
+ *             way (700ms). The arrow eases 3px forward.
+ *   Secondary .header-cta, .arrange-button--outline
+ *             Thin outline in the control's own ink, no fill. The same rise
+ *             in solid colour (green, or linen for light-ink header pills);
+ *             the label and outline take the contrasting colour as it rises.
+ *   Tertiary  .session-detail-link, .hero-approach-link, .treatments-skip
+ *             Text with a fine underline and thin arrow: on hover the line
+ *             withdraws and draws itself in again; the arrow eases forward.
+ *
+ * The water is one layer (::before) parked just below the button, its top
+ * edge a wave drawn by a mask, moved only with transform and translate and
+ * clipped by the pill's own shape. Label and arrow sit above it (isolation
+ * + z-index).
+ * Utility controls (menu, sound, language, carousel arrows, chips, hotspots)
+ * are not part of it. Hover effects apply only where a pointer can hover; a
+ * tap gets a brief press. Reduced motion: a plain colour change.
  * ------------------------------------------------------------------------- */
-:is(.session-request, .arrange-button, .arrange-chip, .header-cta, .arc-button) {
+:root {
+  --btn-fill: var(--green);
+  --btn-water: var(--water-ritual, #586b4d);
+  --btn-ink: var(--soft-cream, #faf5eb);
+  --btn-reflect: rgb(250 245 235 / 0.15);
+  --btn-focus: var(--functional-line, #796a55);
+  --btn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The water rises calmly, easing in and out (about a quarter by 300ms,
+     half by 450ms, still by 1s); the wave glides across a little longer, easing in and
+     out, so the surface is the last thing to come to rest. It recedes in
+     700ms. The arrow uses --btn-ease. */
+  --btn-rise-ease: cubic-bezier(0.45, 0, 0.25, 1);
+  --btn-rise: 1s;
+  --btn-glide-ease: cubic-bezier(0.45, 0.05, 0.25, 1);
+  --btn-glide: 1.3s;
+  --btn-recede: 0.7s;
+}
+
+/* The header's own transition rule is more specific; keep the press. */
+.site-header .header-cta {
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    scale 0.3s var(--btn-ease);
+}
+
+.site-header .header-cta:active {
+  transition-duration: 0.3s, 0.3s, 0.3s, 0.12s;
+}
+
+/* Primary: colours. */
+:is(.session-request, .arrange-button:not(.arrange-button--outline)) {
+  background: var(--btn-fill);
+  border-color: transparent;
+  box-shadow: inset 0 1px 0 var(--btn-reflect);
+  color: var(--btn-ink);
+  --water: var(--btn-water);
+}
+
+/* Secondary: outline in its own ink; the water is a faint tint of it. */
+:is(.header-cta, .arrange-button--outline) {
+  background: transparent;
+  /* Solid water (no tint): botanical green filling under a green outline,
+     the label turning linen as it rises. Light-ink header pills (over
+     photographs and dark fields) fill with linen, the label turning green. */
+  --water: var(--green);
+  --btn-ink-filled: var(--cream);
+}
+
+.site-header:not([data-layout="floating"], [data-surface="ivory"]) .header-cta:is([data-tone="light"], [data-tone="mixed"]),
+.site-header[data-surface="green"]:not([data-layout="floating"]) .header-cta {
+  --water: var(--cream);
+  --btn-ink-filled: var(--green);
+}
+
+/* The label and outline take the filled colours just after the water
+   starts to rise (and return as it drains). */
+.site-header .header-cta[data-tone]:focus-visible,
+.arrange-button--outline:focus-visible {
+  border-color: var(--water);
+  color: var(--btn-ink-filled);
+  filter: none;
+}
+
+@media (hover: hover) {
+  .site-header .header-cta[data-tone]:hover,
+  .arrange-button--outline:hover {
+    border-color: var(--water);
+    color: var(--btn-ink-filled);
+    filter: none;
+  }
+}
+
+.site-header .header-cta:is(:hover, :focus-visible),
+.arrange-button--outline:is(:hover, :focus-visible) {
+  transition:
+    scale 0.3s var(--btn-ease),
+    color 0.35s ease 0.25s,
+    border-color 0.35s ease 0.25s;
+}
+
+/* Shared mechanics. */
+:is(.session-request, .arrange-button, .header-cta) {
+  -webkit-tap-highlight-color: transparent;
   isolation: isolate;
   overflow: hidden;
   position: relative;
-  /* The text colour runs on the fill's own curve, so they cross together. */
   transition:
-    color 0.45s cubic-bezier(0.65, 0, 0.35, 1),
-    border-color 0.45s cubic-bezier(0.65, 0, 0.35, 1),
-    scale 0.15s ease,
-    opacity 0.3s ease;
+    scale 0.3s var(--btn-ease),
+    opacity 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
 }
 
-/* The header's own rule sets its transitions; give it the same curve. */
-.site-header .header-cta {
-  transition:
-    color 0.45s cubic-bezier(0.65, 0, 0.35, 1),
-    border-color 0.45s cubic-bezier(0.65, 0, 0.35, 1),
-    scale 0.15s ease;
+:is(.session-request, .arrange-button, .header-cta) {
+  /* Height of the wave band on the water's surface. */
+  --wave-h: 18px;
 }
 
-:is(.session-request, .arrange-button, .arrange-chip, .header-cta, .arc-button)::before {
-  background: var(--sweep, transparent);
-  border-radius: inherit;
+/* The water: a layer twice the button's width, parked just below it, whose
+   top edge is a wave (one crest and one trough per button width, drawn by a
+   mask). Rising, it climbs past the top edge while sliding half a wave-length
+   sideways, so the wave travels across the button as it fills; then it is
+   still. Transform (rise) and translate (travel) move on their own curves. */
+:is(.session-request, .arrange-button, .header-cta)::before {
+  background: var(--water);
   content: "";
-  inset: 0;
+  height: calc(100% + var(--wave-h));
+  left: 0;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q25 -4 50 10 T100 10 V20 H0Z'/%3E%3C/svg%3E"), linear-gradient(#000 0 0);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q25 -4 50 10 T100 10 V20 H0Z'/%3E%3C/svg%3E"), linear-gradient(#000 0 0);
+  -webkit-mask-position: 0 0, 0 calc(var(--wave-h) - 1px);
+  mask-position: 0 0, 0 calc(var(--wave-h) - 1px);
+  -webkit-mask-repeat: repeat-x, no-repeat;
+  mask-repeat: repeat-x, no-repeat;
+  -webkit-mask-size: 50% var(--wave-h), 100% 100%;
+  mask-size: 50% var(--wave-h), 100% 100%;
   pointer-events: none;
   position: absolute;
-  scale: 0 1;
-  transform-origin: right center;
-  transition: scale 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  top: 100%;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform var(--btn-recede) var(--btn-glide-ease),
+    translate var(--btn-recede) var(--btn-glide-ease);
+  translate: 0 0;
+  width: 200%;
   z-index: -1;
 }
 
-:is(.session-request, .arrange-button, .arrange-chip, .header-cta, .arc-button):is(
-    :hover,
-    :focus-visible
-  ):not([aria-disabled="true"])::before {
-  scale: 1 1;
-  transform-origin: left center;
+/* Risen: the whole layer above the bottom edge, the wave just above the
+   top edge (the pill is filled), half a wave-length further along. */
+:is(.session-request, .arrange-button, .header-cta):focus-visible::before {
+  transform: translate3d(0, -100%, 0);
+  transition:
+    transform var(--btn-rise) var(--btn-rise-ease),
+    translate var(--btn-glide) var(--btn-glide-ease);
+  translate: -25% 0;
 }
 
-:is(.session-request, .arrange-button, .arrange-chip, .header-cta, .arc-button):active:not(
-    [aria-disabled="true"]
-  ) {
-  scale: 0.97;
+@media (hover: hover) {
+  :is(.session-request, .arrange-button, .header-cta):hover:not([aria-disabled="true"])::before {
+    transform: translate3d(0, -100%, 0);
+    transition:
+      transform var(--btn-rise) var(--btn-rise-ease),
+      translate var(--btn-glide) var(--btn-glide-ease);
+    translate: -25% 0;
+  }
 }
 
-/* The arrow leads: forward buttons nudge right, the header's ↓ nudges down,
-   Previous nudges left. */
-:is(.session-request, .arrange-button, .arc-button) .arrow {
-  transition: translate 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+/* Touch: no lasting hover; a tap fills the button briefly while pressed. */
+@media (hover: none) {
+  :is(.session-request, .arrange-button, .header-cta):active::before {
+    transform: translate3d(0, -100%, 0);
+    transition:
+      transform 0.3s var(--btn-ease),
+      translate 0.3s var(--btn-ease);
+    translate: -25% 0;
+  }
 }
 
-:is(.session-request, .arrange-button, .arc-button):is(:hover, :focus-visible):not(
-    [aria-disabled="true"]
-  )
-  .arrow {
-  translate: 4px 0;
+/* Pressed: a slight compression, released smoothly. */
+:is(.session-request, .arrange-button, .header-cta):active:not([aria-disabled="true"]) {
+  scale: 0.98;
+  transition-duration: 0.12s;
 }
 
-.arc-prev:is(:hover, :focus-visible):not([aria-disabled="true"]) .arrow {
-  translate: -4px 0;
+/* Keyboard focus: a clear ring (primary: the functional line colour; the
+   header's ring follows its own ink, set with the header). */
+:is(.session-request, .arrange-button):focus-visible {
+  outline: 2px solid var(--btn-focus);
+  outline-offset: 3px;
 }
 
-.header-cta .arrow {
+/* The arrow leads: forward buttons ease 3px right, the header's ↓ eases
+   down. */
+:is(.session-request, .arrange-button, .header-cta) .arrow {
   transition:
     rotate 0.3s ease,
-    translate 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+    translate 0.6s var(--btn-ease);
 }
 
-.header-cta:is(:hover, :focus-visible) .arrow {
-  translate: 0 2px;
+/* Entering, the arrow moves with the water. */
+:is(.session-request, .arrange-button, .header-cta):is(:hover, :focus-visible) .arrow {
+  transition:
+    rotate 0.3s ease,
+    translate 0.8s var(--btn-ease) 0.1s;
 }
 
+:is(.session-request, .arrange-button):focus-visible .arrow {
+  translate: 3px 0;
+}
+
+.header-cta:focus-visible .arrow {
+  translate: 0 3px;
+}
+
+@media (hover: hover) {
+  :is(.session-request, .arrange-button):hover:not([aria-disabled="true"]) .arrow {
+    translate: 3px 0;
+  }
+
+  .header-cta:hover .arrow {
+    translate: 0 3px;
+  }
+}
+
+/* Tertiary: the editorial link. Its fine underline is two 1px lines drawn
+   under the label only (not the arrow): at rest the first; on hover it
+   withdraws to the right and the second draws in from the left. */
+:is(.session-detail-link, .hero-approach-link, .treatments-skip) {
+  /* The arrow's width plus the gap before it. */
+  --link-arrow: 27px;
+  --link-pad: 0px;
+  /* The underline sits 6px under the text, as the old underline did. */
+  --link-y: calc(50% + 0.8em);
+  --link-line: currentColor;
+  --link-w: calc(100% - var(--link-arrow) - 2 * var(--link-pad));
+  background-image:
+    linear-gradient(var(--link-line), var(--link-line)),
+    linear-gradient(var(--link-line), var(--link-line));
+  background-position:
+    calc(100% - var(--link-arrow) - var(--link-pad)) var(--link-y),
+    var(--link-pad) var(--link-y);
+  background-repeat: no-repeat;
+  background-size:
+    var(--link-w) 1px,
+    0 1px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.treatments-skip {
+  --link-arrow: 25px;
+  --link-pad: 4px;
+  --link-line: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+@keyframes komo-link-draw {
+  0% {
+    background-size:
+      var(--link-w) 1px,
+      0 1px;
+  }
+
+  45% {
+    background-size:
+      0 1px,
+      0 1px;
+  }
+
+  100% {
+    background-size:
+      0 1px,
+      var(--link-w) 1px;
+  }
+}
+
+:is(.session-detail-link, .hero-approach-link, .treatments-skip):focus-visible {
+  animation: komo-link-draw 0.8s var(--btn-ease) both;
+}
+
+:is(.session-detail-link, .hero-approach-link, .treatments-skip) .arrow {
+  transition: translate 0.7s var(--btn-ease);
+}
+
+:is(.session-detail-link, .hero-approach-link):focus-visible .arrow {
+  translate: 3px 0;
+}
+
+.treatments-skip:focus-visible .arrow {
+  translate: 0 3px;
+}
+
+@media (hover: hover) {
+  :is(.session-detail-link, .hero-approach-link, .treatments-skip):hover {
+    animation: komo-link-draw 0.8s var(--btn-ease) both;
+  }
+
+  :is(.session-detail-link, .hero-approach-link):hover .arrow {
+    translate: 3px 0;
+  }
+
+  .treatments-skip:hover .arrow {
+    translate: 0 3px;
+  }
+}
+
+/* Utility controls on the earlier pages (carousel circles, chips): a plain
+   colour change, no water. */
+:is(.arrange-chip, .arc-button) {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+:is(.arrange-chip, .arc-button):is(:hover, :focus-visible):not([aria-disabled="true"]) {
+  background-color: var(--sweep, transparent);
+}
+
+/* Reduced motion: no rising water and nothing moves; hover and focus are a
+   simple colour change (primary: the water colour; secondary: its tint). */
 @media (prefers-reduced-motion: reduce) {
-  :is(.session-request, .arrange-button, .arrange-chip, .header-cta, .arc-button),
-  :is(.session-request, .arrange-button, .arrange-chip, .header-cta, .arc-button)::before,
-  :is(.session-request, .arrange-button, .arc-button, .header-cta) .arrow {
+  :is(.session-request, .arrange-button, .header-cta)::before {
+    display: none;
+  }
+
+  :is(.session-request, .arrange-button, .header-cta),
+  :is(.session-request, .arrange-button, .header-cta) .arrow,
+  :is(.session-detail-link, .hero-approach-link, .treatments-skip) .arrow {
     transition: none;
   }
 
-  :is(.session-request, .arrange-button, .arrange-chip, .header-cta, .arc-button):active {
+  :is(.session-request, .arrange-button, .header-cta):is(:hover, :focus-visible) {
+    background-color: var(--water);
+  }
+
+  :is(.session-request, .arrange-button, .header-cta, .session-detail-link, .hero-approach-link, .treatments-skip):is(:hover, :focus-visible)
+    .arrow {
+    translate: none;
+  }
+
+  :is(.session-detail-link, .hero-approach-link, .treatments-skip):is(:hover, :focus-visible) {
+    animation: none;
+  }
+
+  :is(.session-request, .arrange-button, .header-cta):active {
     scale: none;
   }
 }
 
 /* ===========================================================================
- * 02 Four treatments (Concerns.tsx): arched boxes, glass title, reflection
+ * 02 Four treatments (Concerns.tsx): a treatment menu beside one arched
+ * salon mirror (from 960px); one menu of rows with arched thumbnails below
+ * that. The rows are the navigation; the mirror previews.
  * ======================================================================== */
-.treatments {
-  --gap: clamp(14px, 2vw, 28px);
+.treatment-menu {
+  /* The mirror arch: a true semicircle over a 5 : 6 photograph, square at
+     the foot where it meets the ledge. Percentages, so the zoom's copy
+     (reflection.ts) eases the arch out in proportion as it grows. */
+  --treatment-arch: 50% 50% 3px 3px / 41.667% 41.667% 3px 3px;
+  /* Quiet taupe dividers; the active row's line is drawn in olive. */
+  --treatment-rule: color-mix(in srgb, var(--taupe, #b5a28b) 75%, transparent);
   display: grid;
-  gap: var(--gap);
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(28px, 4vh, 44px) clamp(40px, 5vw, 96px);
+  grid-template-columns: minmax(0, 1fr);
+  margin: auto;
+  max-width: 560px;
+  padding-top: calc(var(--header-h) + var(--concerns-gap));
+  width: 100%;
+}
+
+/* Heading, copy, rows and the skip link share one left edge. */
+.treatment-menu-copy {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The heading on one line where the column allows ("What brings you in?"
+   is about 11.8 em), wrapping, balanced, where it does not. */
+.treatment-menu .concerns-heading {
+  font-size: clamp(22px, 8.2cqi, 34px);
+  margin: 0;
+  padding-top: 0;
+  text-align: left;
+  text-wrap: balance;
+  white-space: normal;
+}
+
+.treatment-menu .concerns-lead {
+  margin: clamp(10px, 1.6vh, 16px) 0 0;
+  max-width: 36em;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.treatments {
   list-style: none;
-  margin: calc(1.5 * var(--concerns-gap)) auto auto;
-  /* Four across, never taller than the screen allows. */
-  max-width: min(1280px, calc((100svh - var(--header-h) - 230px) * 5 / 7 * 4 + 3 * var(--gap)));
+  margin: clamp(20px, 3.6vh, 40px) 0 0;
   padding: 0;
-  width: 100%;
 }
 
-.treatment {
-  cursor: pointer;
-  display: block;
-  width: 100%;
-}
-
-/* The mirror silhouette: an arched top, softly squared foot. */
-.treatment-arch {
-  aspect-ratio: 5 / 7;
-  border-radius: 50% 50% 18px 18px / 36% 36% 18px 18px;
-  display: block;
-  isolation: isolate;
-  overflow: hidden;
+.treatment-item {
+  border-top: 1px solid var(--treatment-rule);
   position: relative;
+}
+
+.treatment-item:last-child {
+  border-bottom: 1px solid var(--treatment-rule);
+}
+
+/* One row, one button: thumbnail, name, arrow. The name wraps and the row
+   grows with larger text. */
+.treatment-row {
+  -webkit-tap-highlight-color: transparent;
+  align-items: center;
+  color: var(--green);
+  cursor: pointer;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 80px minmax(0, 1fr) auto;
+  min-height: 48px;
+  padding: 12px 4px 12px 0;
+  text-align: left;
   width: 100%;
 }
 
-.treatment-photo {
+/* The active row's line, drawn in from the left over the divider. */
+.treatment-row::after {
+  background: currentColor;
+  bottom: -1px;
+  content: "";
+  height: 1px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  scale: 0 1;
+  transform-origin: left center;
+  transition: scale 0.7s var(--btn-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.treatment-row-name {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(18px, 0.95rem + 0.8vw, 22px);
+  font-weight: 400;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+  /* Colour, not opacity, for the resting state: the zoom (reflection.ts)
+     fades these with opacity, which a CSS transition would hold back. */
+  transition:
+    translate 0.7s var(--btn-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    color 0.4s ease;
+}
+
+.treatment-row .arrow {
+  color: color-mix(in srgb, var(--green) 75%, transparent);
+  height: 15px;
+  transition:
+    translate 0.7s var(--btn-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    color 0.4s ease;
+  width: 15px;
+}
+
+.treatment-row:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* The small arched photograph (one-column menu): the mirror's own arch,
+   with a fine rim. */
+.treatment-thumb {
+  aspect-ratio: 5 / 6;
+  background: var(--sunlit-sand, #dfd3bd);
+  border-radius: var(--treatment-arch);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--taupe, #b5a28b) 80%, transparent);
+  display: block;
+  overflow: hidden;
+  width: 80px;
+}
+
+.treatment-thumb img {
   display: block;
   height: 100%;
   object-fit: cover;
-  transition: scale 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   width: 100%;
 }
 
-/* Thin inset outline, following the arch. */
-.treatment-outline {
-  border: 1px solid rgb(255 255 255 / 0.7);
-  border-radius: inherit;
-  inset: 9px;
-  pointer-events: none;
-  position: absolute;
+/* The skip link's text aligns with the menu's left edge (the link carries
+   4px of padding around its underline). */
+.treatment-menu .treatments-skip {
+  align-self: flex-start;
+  margin: clamp(14px, 2.6svh, 28px) 0 0 -4px;
 }
 
-/* A restrained reflection crossing the glass on hover or keyboard focus. */
+/* The mirror: two-column layout only. */
+.treatment-mirror {
+  display: none;
+}
+
+/* A fine brass-toned rim (taupe and amber, catching the light at the
+   shoulders) around the glass. */
+.treatment-mirror-frame {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--soft-cream, #faf5eb) 55%, var(--accent-amber, #b98658)) 0%,
+    var(--accent-amber, #b98658) 28%,
+    var(--taupe, #b5a28b) 55%,
+    color-mix(in srgb, var(--soft-cream, #faf5eb) 45%, var(--accent-amber, #b98658)) 78%,
+    var(--accent-amber, #b98658) 100%
+  );
+  /* A semicircle at any size (radii larger than the box resolve to half
+     its width), concentric with the glass's arch. */
+  border-radius: 999px 999px 4px 4px;
+  box-shadow:
+    inset 0 0 0 1px rgb(250 245 235 / 0.35),
+    0 34px 60px -40px rgb(48 59 49 / 0.5);
+  padding: clamp(4px, 0.38vw, 6px);
+  position: relative;
+  z-index: 1;
+}
+
+/* The glass: the photograph fills it. This is what grows into Section 03. */
+.treatment-mirror-glass {
+  aspect-ratio: 5 / 6;
+  background: var(--sunlit-sand, #dfd3bd);
+  border-radius: var(--treatment-arch);
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+
+/* The glass's inner bevel: a hairline and a faint depth at the edge. */
+.treatment-mirror-glass::after {
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgb(48 59 49 / 0.22),
+    inset 0 0 28px rgb(48 59 49 / 0.12);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 3;
+}
+
+/* All four photographs stacked; the previewed one fades in over the last,
+   which is only hidden once it is covered. */
+.treatment-mirror-photo {
+  display: block;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  opacity: 0;
+  position: absolute;
+  transition: opacity 0s linear 0.6s;
+  width: 100%;
+  z-index: 0;
+}
+
+.treatment-mirror-photo[data-active] {
+  opacity: 1;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+/* A treatment being opened, or the way back: the chosen photograph
+   outright. */
+.treatment-mirror[data-instant] .treatment-mirror-photo {
+  transition: none;
+}
+
+/* The mirror's restrained light sweep, played once per preview. */
 .treatment-sweep {
   background: linear-gradient(
     115deg,
@@ -4577,47 +5432,247 @@ h3.visit-copy {
   pointer-events: none;
   position: absolute;
   translate: -130% 0;
+  z-index: 2;
 }
 
-.treatment:hover .treatment-sweep,
-.treatment:focus-visible .treatment-sweep {
-  transition: translate 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-  translate: 130% 0;
+.treatment-sweep[data-play] {
+  animation: treatment-sweep 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.treatment:hover .treatment-photo,
-.treatment:focus-visible .treatment-photo {
-  scale: 1.03;
+@keyframes treatment-sweep {
+  from {
+    translate: -130% 0;
+  }
+
+  to {
+    translate: 130% 0;
+  }
 }
 
-/* The name on a light glass band at the foot of the arch. */
-.treatment-title {
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
-  background: rgb(244 240 231 / 0.66);
-  border: 1px solid rgb(255 255 255 / 0.55);
-  border-radius: 14px;
-  bottom: 18px;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+/* The linen ledge the mirror stands on, with a quiet caption. */
+.treatment-mirror-ledge {
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  backdrop-filter: blur(12px) saturate(130%);
+  background: linear-gradient(rgb(250 245 235 / 0.82), rgb(245 237 225 / 0.6));
+  border-radius: 0 0 6px 6px;
+  border-top: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow: 0 22px 34px -26px rgb(48 59 49 / 0.4);
+  display: flex;
+  justify-content: center;
+  padding: clamp(10px, 1.5vh, 16px) 16px;
+}
+
+.treatment-mirror-explore {
+  align-items: center;
   color: var(--green);
+  cursor: pointer;
+  display: inline-flex;
   font-family: "Manrope", sans-serif;
-  font-size: clamp(16px, 1.35vw, 21px);
-  left: 18px;
+  font-size: clamp(15px, 1.2vw, 18px);
+  gap: 10px;
   letter-spacing: var(--tracking-title);
-  line-height: 1.2;
-  padding: 12px 14px;
+  line-height: 1.4;
+}
+
+.treatment-mirror-explore .arrow {
+  height: 15px;
+  transition: translate 0.7s var(--btn-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  width: 15px;
+}
+
+@media (hover: hover) {
+  .treatment-mirror-explore:hover .arrow {
+    translate: 3px 0;
+  }
+}
+
+/* Two columns: the menu (about 45%) beside the mirror (about 55%). */
+@media (min-width: 960px) {
+  .treatment-menu {
+    align-items: center;
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    max-width: 1280px;
+  }
+
+  .treatment-menu .concerns-heading {
+    font-size: clamp(30px, 8.2cqi, 48px);
+  }
+
+  .treatment-thumb {
+    display: none;
+  }
+
+  .treatment-row {
+    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: clamp(14px, 2.3vh, 24px);
+  }
+
+  .treatment-row-name {
+    font-size: clamp(20px, 1.7vw, 28px);
+  }
+
+  /* Active (previewed) row: full strength, nudged in, its arrow forward
+     and its line drawn; the others rest a little quieter (still above
+     4.5 : 1 on the ivory field). */
+  .treatment-row:not([data-active]) .treatment-row-name {
+    color: color-mix(in srgb, var(--green) 80%, transparent);
+  }
+
+  .treatment-row[data-active] .treatment-row-name {
+    font-weight: 500;
+    translate: 6px 0;
+  }
+
+  .treatment-row[data-active] .arrow {
+    color: var(--green);
+    translate: 4px 0;
+  }
+
+  .treatment-row[data-active]::after {
+    scale: 1 1;
+  }
+
+  /* As large as the column allows, the whole mirror and its ledge within
+     the screen beneath the header. */
+  .treatment-mirror {
+    --ledge-h: 60px;
+    display: block;
+    justify-self: center;
+    width: min(
+      100%,
+      calc(
+        (100svh - var(--header-h) - var(--concerns-gap) - clamp(24px, 5vh, 56px) - 24px - var(--ledge-h)) *
+          5 / 6
+      )
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .treatment-sweep {
+    display: none;
+  }
+
+  .treatment-mirror-photo,
+  .treatment-mirror-photo[data-active],
+  .treatment-row::after,
+  .treatment-row-name,
+  .treatment-row .arrow,
+  .treatment-mirror-explore .arrow {
+    transition: none;
+  }
+}
+
+/* KOMO line icons (TreatmentIcon.tsx): drawn in the colour of the text
+   they sit with. */
+.komo-icon {
+  color: inherit;
+  flex: none;
+  height: 84px;
+  width: 84px;
+}
+
+.komo-icon svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+/* Phones only: the pictured products as small buttons beneath the
+   photograph. */
+.range-chips {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  left: var(--pad);
   position: absolute;
-  right: 18px;
-  text-align: center;
+  right: var(--pad);
+  top: calc(var(--range-top) + (var(--range-avail) - var(--fw) * 1440 / 2560) / 2 + var(--fw) * 1440 / 2560 + 14px);
+  z-index: 3;
 }
 
-.treatment:focus-visible {
-  outline: none;
+.range-chip {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  background: rgb(244 240 231 / 0.75);
+  border: 1px solid rgb(52 70 58 / 0.2);
+  border-radius: 999px;
+  color: var(--green);
+  cursor: pointer;
+  font-size: 13px;
+  min-height: 36px;
+  padding: 6px 14px;
+  transition:
+    background 0.25s,
+    color 0.25s;
 }
 
-.treatment:focus-visible .treatment-arch {
+.range-chip[aria-expanded="true"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--cream);
+}
+
+.range-chip:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* Section 02's discreet way past the hold: a quiet text link beneath
+   the treatment rows. */
+.treatments-skip {
+  align-items: center;
+  align-self: center;
+  color: var(--green);
+  display: inline-flex;
+  font-size: 14px;
+  gap: 8px;
+  letter-spacing: 0.02em;
+  margin: clamp(18px, 3.2svh, 32px) auto 0;
+  opacity: 0.78;
+  padding: 10px 4px;
+  position: relative;
+  transition: opacity 0.3s ease;
+  width: fit-content;
+  z-index: 1;
+}
+
+.treatments-skip:hover,
+.treatments-skip:focus-visible {
+  opacity: 1;
+}
+
+.treatments-skip:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 4px;
+}
+
+.treatments-skip .arrow {
+  rotate: 90deg;
+}
+
+/* Section 02's background film: the wall, leaf shadows and maidenhair,
+   full-bleed, under a faint ivory veil so the heading and titles keep
+   their contrast. */
+.concerns-video {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  width: 100%;
+}
+
+.concerns-ivory::after {
+  /* A slight frosted layer in front of the film (about 10%). */
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  /* White tint. */
+  background: rgb(255 255 255 / 0.4);
+  content: "";
+  inset: 0;
+  position: absolute;
 }
 
 /* A cropped sprig of Hero 1's foliage at the upper-left edge. */
@@ -4637,35 +5692,8 @@ h3.visit-copy {
 }
 
 @media (max-width: 900px) {
-  .treatments {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: min(560px, calc((100svh - var(--header-h) - 200px) / 2 * 5 / 7 * 2 + var(--gap)));
-  }
-
-  .treatment-title {
-    bottom: 10px;
-    font-size: 14px;
-    left: 10px;
-    padding: 8px 8px;
-    right: 10px;
-  }
-
-  .treatment-outline {
-    inset: 6px;
-  }
-
   .treatments-sprig {
     width: 84px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .treatment-sweep {
-    display: none;
-  }
-
-  .treatment-photo {
-    transition: none;
   }
 }
 
@@ -4783,10 +5811,12 @@ h3.visit-copy {
   line-height: 1.25;
 }
 
-.session-choice-summary {
-  font-size: 15px;
+/* Quiet duration label beneath the name. */
+.session-choice-time {
+  font-size: 13px;
+  letter-spacing: 0.04em;
   margin-top: 4px;
-  opacity: 0.8;
+  opacity: 0.75;
 }
 
 .session-choice-body {
@@ -4795,19 +5825,33 @@ h3.visit-copy {
   margin-top: 8px;
 }
 
-.session-choice-time {
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  margin-top: 8px;
-  opacity: 0.75;
+/* "Choose one": the options as a list, two columns where they fit. */
+.session-options {
+  column-gap: 24px;
+  columns: 2 180px;
+  font-size: 15px;
+  line-height: var(--leading-copy);
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
 }
 
-.session-choice-actions {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 22px;
-  margin-top: 14px;
+.session-options li {
+  break-inside: avoid;
+  padding: 2px 0 2px 16px;
+  position: relative;
+}
+
+.session-options li::before {
+  background: currentColor;
+  border-radius: 50%;
+  content: "";
+  height: 4px;
+  left: 2px;
+  opacity: 0.55;
+  position: absolute;
+  top: calc(2px + 0.5lh - 2px);
+  width: 4px;
 }
 
 .session-choice-missing {
@@ -4859,21 +5903,71 @@ h3.visit-copy {
   height: 100%;
   inset: 0;
   object-fit: cover;
+  /* Lifted away once the range is in: never in the way of the hotspots. */
+  pointer-events: none;
   position: absolute;
   width: 100%;
+  z-index: 3;
+}
+
+/* Parallax lift (SessionsAndRange.tsx): a soft shadow cast on the products
+   scene just under the treatment photograph's rising edge. It starts at
+   the foot of the screen and travels with the edge. */
+.range-seam {
+  background: linear-gradient(rgb(48 59 49 / 0.22), rgb(48 59 49 / 0));
+  height: 18svh;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
   z-index: 2;
 }
 
 /* The photograph's own ratio, sized like object-fit: cover (phones: the
    whole width, so every product stays in frame). Hotspots are placed in it. */
+/* The photograph runs the full width. Its products occupy the band from
+   PROD_TOP to PROD_BOTTOM of its height (the rest is plain backdrop and
+   floor); that band is centred in the space beneath the heading, so the
+   heading only ever sits over the plain backdrop. Only where the screen is
+   too short for the band at full width does the photograph narrow.
+   --range-top is the heading's foot (SessionsAndRange.tsx). */
+.range-stage {
+  --range-top: calc(var(--header-top) + var(--header-h) + 140px);
+  --range-bottom: clamp(16px, 4svh, 40px);
+  --range-avail: calc(100svh - var(--range-top) - var(--range-bottom));
+  /* KOMO-series-expand.png (2560 x 1440): PROD_TOP 0.28, PROD_BOTTOM 0.77,
+     so the band is 0.49 of the height; the plain backdrop above and below
+     gives the room for taller and shorter screens. */
+  --fw: min(100vw, calc(var(--range-avail) / 0.49 * 2560 / 1440));
+  --fh: calc(var(--fw) * 1440 / 2560);
+  /* Where the photograph's frame starts (also places the category row). */
+  --frame-top: calc(
+    var(--range-top) + (var(--range-avail) - var(--fh) * 0.49) / 2 - var(--fh) * 0.28
+  );
+}
+
 .range-frame {
-  aspect-ratio: 2533 / 1424;
+  aspect-ratio: 2560 / 1440;
   left: 50%;
   position: absolute;
-  top: 50%;
-  translate: -50% -50%;
-  width: max(100%, calc(100svh * 2533 / 1424));
+  top: var(--frame-top);
+  translate: -50% 0;
+  width: var(--fw);
   z-index: 1;
+}
+
+/* The photograph's edges feather into the stage, so it never reads as a
+   hard-edged rectangle. */
+.range-photo {
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent),
+    linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent),
+    linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
 }
 
 /* The crop change scales this inner box, so the frame's own centring
@@ -4935,40 +6029,85 @@ h3.visit-copy {
   --dy: 14px;
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
-  background: rgb(244 240 231 / 0.86);
-  border: 1px solid rgb(255 255 255 / 0.6);
-  border-radius: 18px;
-  box-shadow: 0 14px 36px rgb(20 28 22 / 0.16);
-  padding: 16px 18px;
+  /* A gradual, subtle push out from its circle: it grows from the side
+     nearest the circle, overshoots a touch and settles. */
+  animation: range-panel-in 0.55s cubic-bezier(0.25, 0.8, 0.3, 1);
+  transform-origin: 0 0;
+  /* Near-solid, so the bottles behind never show through the text. */
+  background: rgb(244 240 231 / 0.97);
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 24px;
+  box-shadow: 0 18px 50px rgb(20 28 22 / 0.14);
+  color: var(--green);
+  padding: clamp(22px, 2.4vw, 32px);
   position: absolute;
   translate: var(--dx) var(--dy);
-  width: min(280px, 72vw);
-  z-index: 2;
+  width: min(380px, 80vw);
+  z-index: 4;
+}
+
+@keyframes range-panel-in {
+  0% {
+    opacity: 0;
+    scale: 0.92;
+  }
+  55% {
+    opacity: 1;
+    scale: 1.015;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .range-panel {
+    animation: none;
+  }
 }
 
 .range-panel[data-side="left"] {
   --dx: calc(-100% - 26px);
+  transform-origin: 100% 0;
 }
 
 .range-panel[data-vertical="above"] {
   --dy: calc(-100% - 14px);
+  transform-origin: 0 100%;
+}
+
+.range-panel[data-side="left"][data-vertical="above"] {
+  transform-origin: 100% 100%;
 }
 
 .range-panel-name {
   font-family: "Manrope", sans-serif;
-  font-size: 18px;
-  line-height: 1.25;
+  font-size: clamp(24px, 2.1vw, 32px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.15;
+}
+
+.range-panel-meta {
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  margin-top: 8px;
+  opacity: 0.72;
 }
 
 .range-panel-body {
-  font-size: 14px;
-  line-height: 1.55;
-  margin-top: 6px;
+  font-size: 15px;
+  line-height: var(--leading-copy);
+  margin-top: 12px;
 }
 
-.range-panel .session-detail-link {
-  font-size: 14px;
-  margin-top: 10px;
+.range-panel-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 20px;
 }
 
 /* Hero 1's foliage, softly blurred, at the outer upper-left edge. */
@@ -5010,18 +6149,33 @@ h3.visit-copy {
   line-height: var(--leading-display);
 }
 
-/* Every product, linked, beneath the photograph. */
+/* The product categories in one row over the plain floor at the foot of
+   the photograph, inside its frame so the row travels with it. Inset 28px
+   from the photograph's foot, or from the foot of the screen where the
+   photograph runs past it. */
 .range-list {
-  padding: clamp(24px, 4vh, 44px) var(--pad) clamp(56px, 9vh, 104px);
+  bottom: max(28px, calc(var(--frame-top) + var(--fh) - 100svh + 28px));
+  left: 50%;
+  position: absolute;
+  translate: -50% 0;
+  width: min(1200px, 100vw - 2 * var(--pad), var(--fw) * 0.9);
+  z-index: 2;
+}
+
+/* An open product panel that reaches the row takes its place meanwhile. */
+.range-list[data-covered] {
+  /* Over the scroll animation's inline opacity and visibility. */
+  opacity: 0 !important;
+  pointer-events: none;
+  visibility: hidden !important;
 }
 
 .range-list ul {
   display: grid;
   gap: 2px 28px;
-  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   list-style: none;
-  margin: 0 auto;
-  max-width: 1200px;
+  margin: 0;
   padding: 0;
 }
 
@@ -5041,26 +6195,88 @@ h3.visit-copy {
 }
 
 @media (max-width: 720px) {
-  /* The whole range across the width; the backdrop fills above and below. */
-  .range-frame {
-    width: 100%;
+  /* The whole arrangement across the width, beneath the heading. The
+     photograph is drawn wider than the screen so the arrangement (0.155 to
+     0.79 of its width) spans 92% of it; only plain backdrop at the sides
+     is cut, and the arrangement is centred on screen (its middle is at
+     0.4725 of the photograph's width). */
+  .range-stage {
+    --fw: calc(100vw * 0.92 / 0.635);
   }
 
   .range-foliage {
     width: 120px;
   }
 
-  /* The photograph is short on phones: the open panel sits centred
-     beneath it rather than beside its hotspot. */
+  /* The photograph is short on phones: the open panel sits centred on the
+     screen beneath it rather than beside its hotspot. */
   .range-panel {
-    left: 50% !important;
-    top: 100% !important;
+    left: calc(50% - var(--fw) * 0.0275) !important;
+    top: 77% !important;
     translate: -50% 14px;
+  }
+
+  /* The dots are too close together to tap here: the chips below take
+     their place. */
+  .range-spots .range-spot {
+    pointer-events: none;
   }
 
   .range-spot span {
     height: 10px;
     width: 10px;
+  }
+
+  /* The arrangement straight beneath the heading (its band starts at 0.28
+     of the photograph's height), then one swipeable row of product
+     buttons, then the open panel. */
+  .range-stage {
+    --frame-top: calc(var(--range-top) - var(--fh) * 0.28);
+  }
+
+  .range-frame {
+    left: calc(50% + var(--fw) * 0.0275);
+  }
+
+  /* Too little floor is left beneath the products here, so the categories
+     sit directly beneath the photograph's arrangement and its product
+     buttons, on the same backdrop: still one row of three. The open panel
+     follows beneath. */
+  .range-list {
+    bottom: auto;
+    left: calc(50% - var(--fw) * 0.0275);
+    top: calc(77% + var(--chips-h, 60px) + 2px);
+    width: calc(100vw - 2 * var(--pad));
+  }
+
+  .range-list ul {
+    gap: 2px 14px;
+  }
+
+  .range-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    left: 0;
+    overflow-x: auto;
+    padding: 2px var(--pad);
+    right: 0;
+    scrollbar-width: none;
+    top: calc(var(--range-top) + var(--fh) * 0.49 + 10px);
+  }
+
+  .range-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .range-chip {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .range-panel {
+    top: calc(77% + var(--chips-h, 60px) + 58px) !important;
+    width: calc(100vw - 2 * var(--pad));
   }
 
   .sessions-panel {
@@ -5082,6 +6298,23 @@ h3.visit-copy {
   width: 100%;
 }
 
+.journey.is-still .range-list {
+  bottom: 28px;
+  width: min(1200px, 100% - 2 * var(--pad));
+}
+
+@media (max-width: 720px) {
+  .journey.is-still .range-frame {
+    margin-bottom: 76px;
+  }
+
+  .journey.is-still .range-list {
+    bottom: auto;
+    left: 50%;
+    top: calc(100% + 12px);
+  }
+}
+
 .journey.is-still .range-head {
   padding: calc(var(--header-h) + 24px) var(--pad) 24px;
   position: relative;
@@ -5093,120 +6326,720 @@ h3.visit-copy {
 }
 
 /* ===========================================================================
- * 05 Your first visit starts with a conversation (FirstVisitJourney.tsx)
+ * Soft sage (shared token; Section 05 "Your first visit starts with a
+ * conversation" has been replaced by 08 The Final Ritual below).
  * ======================================================================== */
 :root {
   --sage-soft: #e4e9de;
+  /* The reviews-to-ritual dawn: one smoothstep curve from the reviews'
+     ivory to a soft muted green. Its first 60% (still pale) runs from the
+     middle of Google Reviews to its foot; the rest across the top of The
+     Final Ritual, whose share (--ritual-dawn) FinalRitual.tsx sizes to the
+     same rate from the reviews' height. This is the fallback. */
+  --ritual-dawn: clamp(160px, 24svh, 240px);
+  --ritual-dawn-to: color-mix(in oklab, var(--sage-soft) 26%, var(--green));
 }
 
-/* Solid soft sage, eased in from the product list's warm ivory above and
-   back into the warm ivory of Section 06 at its foot. */
-.fv {
+/* ===========================================================================
+ * 08 The Final Ritual (FinalRitual.tsx; design lock V1.0)
+ *
+ * Layers, back to front: the botanical green field, the veil (ivory easing
+ * into green at the top, a soft glow of water-ritual green behind the
+ * words, the footer's colour at the foot), the botanical framing, the copy.
+ * ======================================================================== */
+.ritual {
+  /* The footer's surface, so the section's foot blends into it (the
+     palette sets forest charcoal). */
+  --ritual-foot: var(--warm-ivory);
+  /* The ivory CTA on the deep green (Water Ritual, inverse). */
+  --btn-fill: var(--cream);
+  --btn-ink: var(--green);
+  --btn-water: var(--sage-soft);
+  --btn-reflect: rgb(255 255 255 / 0.55);
+  --btn-focus: var(--cream);
+  --ritual-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  align-items: center;
+  /* Stage 01, continued: the dawn picks up exactly where the reviews'
+     share of it ends (:root, --ritual-dawn) and eases into a soft muted
+     green; then the green deepens slowly to the footer's own colour, so
+     ritual and footer read as one. Mixed in oklab, many stops. */
   background: linear-gradient(
-    var(--warm-ivory) 0,
-    var(--sage-soft) clamp(80px, 12vh, 140px),
-    var(--sage-soft) 82%,
-    var(--warm-ivory) 100%
+      color-mix(in oklab, var(--ritual-dawn-to) 64.8%, var(--warm-ivory)) 0,
+      color-mix(in oklab, var(--ritual-dawn-to) 71.8%, var(--warm-ivory)) calc(var(--ritual-dawn) * 0.125),
+      color-mix(in oklab, var(--ritual-dawn-to) 78.4%, var(--warm-ivory)) calc(var(--ritual-dawn) * 0.250),
+      color-mix(in oklab, var(--ritual-dawn-to) 84.4%, var(--warm-ivory)) calc(var(--ritual-dawn) * 0.375),
+      color-mix(in oklab, var(--ritual-dawn-to) 89.6%, var(--warm-ivory)) calc(var(--ritual-dawn) * 0.500),
+      color-mix(in oklab, var(--ritual-dawn-to) 93.9%, var(--warm-ivory)) calc(var(--ritual-dawn) * 0.625),
+      color-mix(in oklab, var(--ritual-dawn-to) 97.2%, var(--warm-ivory)) calc(var(--ritual-dawn) * 0.750),
+      color-mix(in oklab, var(--ritual-dawn-to) 99.3%, var(--warm-ivory)) calc(var(--ritual-dawn) * 0.875),
+      var(--ritual-dawn-to) var(--ritual-dawn),
+      color-mix(in oklab, var(--sage-soft) 17%, var(--green)) 50%,
+      color-mix(in oklab, var(--sage-soft) 7%, var(--green)) 66%,
+      var(--green) 78%,
+      color-mix(in oklab, var(--green) 45%, var(--ritual-foot)) 86%,
+      var(--ritual-foot) 94%
+    );
+  color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  justify-content: flex-start;
+  /* Overlaps the reviews' last pixel and paints over it (z-index), with
+     the same colour the reviews end on, so a fractional edge can never
+     show as a line. */
+  margin-top: -1px;
+  /* Likewise 1px into the footer (the same colour there), so the page's
+     ivory never shows through a fractional edge between the two. */
+  margin-bottom: -1px;
+  z-index: 1;
+  overflow: hidden;
+  /* The copy starts in the last third of the dawn, where the green is
+     already all but settled (linen keeps its contrast there). */
+  padding: calc(var(--ritual-dawn) * 0.7 + clamp(12px, 2svh, 28px)) var(--pad) clamp(72px, 10svh, 128px);
+  position: relative;
+  text-align: center;
+}
+
+.ritual-veil {
+  /* Soft light washes over the green (no hard shapes): one from the upper
+     right, a fainter one at the left, and a gentle glow behind the words. */
+  background:
+    radial-gradient(
+      ellipse 42% 58% at 88% 36%,
+      color-mix(in srgb, var(--sage-soft) 20%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 34% 62% at 4% 64%,
+      color-mix(in srgb, var(--sage-soft) 11%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 50% 44% at 50% 56%,
+      color-mix(in srgb, var(--water-ritual, #586b4d) 40%, transparent),
+      transparent 100%
+    );
+  /* The washes fade in only once the dawn has turned green (never tinting
+     the ivory at the top) and fade out well before the foot, so nothing
+     lighter than the footer's own colour reaches that join either. */
+  -webkit-mask-image: linear-gradient(
+    transparent 0,
+    transparent calc(var(--ritual-dawn) * 0.6),
+    #000 calc(var(--ritual-dawn) * 1.2),
+    #000 52%,
+    transparent 82%
+  );
+  mask-image: linear-gradient(
+    transparent 0,
+    transparent calc(var(--ritual-dawn) * 0.6),
+    #000 calc(var(--ritual-dawn) * 1.2),
+    #000 52%,
+    transparent 82%
+  );
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -2;
+}
+
+/* Interactive water ripples (src/lib/waterRipple.ts): a coarse grid drawn
+   onto this canvas and stretched over the section with smoothing, so the
+   rings stay soft. Transparent where the water is still; never takes the
+   pointer (the section listens). */
+.ritual-water {
+  height: 100%;
+  inset: 0;
+  /* The water lives in the green only: it fades in below the ivory dawn
+     and out well before the foot, so no ring is ever cut off at the
+     footer (or reaches into the reviews' colours). */
+  -webkit-mask-image: linear-gradient(
+    transparent 0,
+    transparent calc(var(--ritual-dawn) * 0.5),
+    #000 calc(var(--ritual-dawn) * 1.1),
+    #000 72%,
+    transparent 92%
+  );
+  mask-image: linear-gradient(
+    transparent 0,
+    transparent calc(var(--ritual-dawn) * 0.5),
+    #000 calc(var(--ritual-dawn) * 1.1),
+    #000 72%,
+    transparent 92%
+  );
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ritual-water {
+    display: none;
+  }
+}
+
+/* Botanical framing at the outer edges (decorative). */
+.ritual-leaf {
+  background-color: currentColor;
+  color: var(--cream);
+  opacity: 0.16;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 1.6s ease-out 0.3s;
+  z-index: -1;
+}
+
+.ritual-leaf-start {
+  bottom: 30%;
+  left: calc(var(--pad) * -0.4);
+  rotate: -14deg;
+  width: clamp(90px, 9vw, 170px);
+}
+
+/* Upper right, mirroring the stem at lower left. */
+.ritual-leaf-end {
+  right: calc(var(--pad) * -0.3);
+  rotate: 18deg;
+  top: calc(var(--ritual-dawn) + 4svh);
+  width: clamp(80px, 7vw, 130px);
+}
+
+.ritual-copy {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  max-width: 760px;
+}
+
+.ritual-eyebrow {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.ritual-heading {
+  color: var(--cream);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(36px, min(5.4vw, 9svh), 84px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+  margin-top: clamp(14px, 2.2svh, 24px);
+  text-wrap: balance;
+}
+
+/* Two lines on wider screens; natural wrapping on phones. */
+.ritual-line {
+  display: block;
+}
+
+.ritual-lead {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: var(--leading-copy);
+  margin-top: clamp(18px, 3svh, 32px);
+}
+
+.ritual-action {
+  display: inline-grid;
+  margin-top: clamp(28px, 5svh, 48px);
+  position: relative;
+}
+
+.ritual-cta {
+  /* The strongest action on the page's close: a little larger than the
+     standard pill, same shape and system. */
+  font-size: 15px;
+  min-height: 52px;
+  padding: 0 28px;
+}
+
+.ritual-micro {
+  font-size: 14px;
+  margin-top: 22px;
+}
+
+/* Stage 05: rings spread from the pill like a disturbance on still water,
+   while the button stays where it is. */
+.ritual-ripples {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.ritual-ripples span {
+  border: 1px solid color-mix(in srgb, var(--cream) 70%, transparent);
+  border-radius: 100px;
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+}
+
+@keyframes ritual-ripple {
+  0% {
+    opacity: 0;
+    transform: scale(1, 1);
+  }
+  14% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    /* Wider than tall in proportion, so the rings spread about the same
+       distance all round the pill. */
+    transform: scale(1.28, 1.75);
+  }
+}
+
+/* Each ring follows the one before by 400ms; once through, then still. */
+.ritual-ripples span:nth-child(2) {
+  --ripple-delay: 0.4s;
+}
+
+.ritual-ripples span:nth-child(3) {
+  --ripple-delay: 0.8s;
+}
+
+.ritual-action:has(.ritual-cta:focus-visible) .ritual-ripples span {
+  animation: ritual-ripple 2.2s cubic-bezier(0.25, 0.6, 0.3, 1) var(--ripple-delay, 0s) both;
+}
+
+@media (hover: hover) {
+  .ritual-action:has(.ritual-cta:hover) .ritual-ripples span {
+    animation: ritual-ripple 2.2s cubic-bezier(0.25, 0.6, 0.3, 1) var(--ripple-delay, 0s) both;
+  }
+}
+
+/* Entrance (Stages 02-04). The hidden state applies only once the script
+   has armed it, so the copy is always visible without JavaScript. */
+.ritual-step,
+.ritual-cta-step,
+.ritual-micro-step {
+  transition:
+    opacity var(--ritual-in, 0.8s) ease-out var(--ritual-delay, 0s),
+    translate var(--ritual-in, 0.8s) var(--ritual-ease) var(--ritual-delay, 0s);
+}
+
+/* Eyebrow, then each headline line, then the copy: 150ms apart, starting
+   shortly after the photograph begins. */
+.ritual-step {
+  --ritual-delay: calc(0.25s + var(--step) * 0.15s);
+}
+
+/* The CTA as the copy settles, the microcopy just after (600ms each). */
+.ritual-cta-step {
+  --ritual-in: 0.6s;
+  --ritual-delay: 1.15s;
+}
+
+.ritual-micro-step {
+  --ritual-in: 0.6s;
+  --ritual-delay: 1.3s;
+}
+
+/* Hidden at once when armed (no fade-out); the transitions above play
+   only on the way in. */
+.ritual[data-reveal="armed"] .ritual-leaf {
+  opacity: 0;
+  transition: none;
+}
+
+.ritual[data-reveal="armed"] :is(.ritual-step, .ritual-cta-step, .ritual-micro-step) {
+  opacity: 0;
+  transition: none;
+  translate: 0 16px;
+}
+
+/* Portrait phones and small tablets: a shorter dawn, content-led height. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .ritual {
+    min-height: 70svh;
+    padding-bottom: clamp(88px, 14svh, 128px);
+  }
+
+  /* Small, in the corners, clear of the words. */
+  .ritual-leaf-start {
+    bottom: 4%;
+    left: -6px;
+    width: 48px;
+  }
+
+  .ritual-leaf-end {
+    right: -6px;
+    top: calc(var(--ritual-dawn) + 2svh);
+    width: 44px;
+  }
+
+  .ritual-line {
+    display: inline;
+  }
+}
+
+/* Short landscape screens (phones turned sideways): the content sets the
+   height, the dawn is shorter. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .ritual {
+    min-height: 0;
+    padding-bottom: 64px;
+    padding-top: calc(var(--ritual-dawn) * 0.7 + 12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ritual-ripples {
+    display: none;
+  }
+
+  .ritual-leaf,
+  .ritual-step,
+  .ritual-cta-step,
+  .ritual-micro-step {
+    transition: none;
+  }
+}
+
+/* ===========================================================================
+ * 05 Your KOMO Care Journey (CareJourney.tsx): floating botanical glass
+ * ======================================================================== */
+.care {
+  --care-gap: clamp(16px, 1.8vw, 24px);
+  /* The colours of its neighbours: the products' backdrop above, Visit
+     KOMO beneath (the palette sets #f0e5d6 and soft linen). */
+  --care-top: var(--warm-ivory);
+  --care-foot: var(--warm-ivory);
+  /* How far the carousel reaches past the content column to the screen
+     edges (the column is centred, up to 1200px wide). */
+  --care-bleed: max(var(--pad), calc((100vw - 1200px) / 2));
+  --care-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Warm ivory (the product list above) easing into botanical mist and
+     back into ivory for Visit KOMO beneath: no hard edges. */
+  background: linear-gradient(
+    var(--care-top) 0,
+    color-mix(in oklab, var(--sage-soft) 55%, var(--care-top)) 14%,
+    var(--sage-soft) 32%,
+    var(--sage-soft) 62%,
+    color-mix(in oklab, var(--sage-soft) 45%, var(--care-foot)) 84%,
+    var(--care-foot) 100%
   );
   color: var(--green);
-  padding: clamp(64px, 11vh, 128px) var(--pad) clamp(64px, 10vh, 120px);
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(64px, 11vh, 120px) var(--pad) clamp(64px, 10vh, 112px);
+  position: relative;
 }
 
-.fv-lead {
-  align-items: center;
-  display: grid;
-  gap: clamp(24px, 4vw, 64px);
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+/* KOMO botanical line drawings at the outer edges, behind the cards (the
+   glass lets part of them show through). Static, decorative. */
+.care-leaf {
+  background-color: currentColor;
+  color: var(--accent-botanical, #919677);
+  opacity: 0.32;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.care-leaf-start {
+  bottom: 6%;
+  left: calc(var(--pad) * -0.6);
+  rotate: -12deg;
+  width: clamp(150px, 16vw, 280px);
+}
+
+.care-leaf-end {
+  right: calc(var(--pad) * -0.8);
+  rotate: 8deg;
+  top: 16%;
+  width: clamp(240px, 30vw, 520px);
+}
+
+.care-inner {
   margin: 0 auto;
   max-width: 1200px;
 }
 
-.fv-lead-photo {
-  aspect-ratio: 3 / 2;
-  border-radius: 24px;
-  display: block;
-  object-fit: cover;
-  width: 100%;
+.care-head {
+  margin-bottom: clamp(32px, 5vh, 52px);
 }
 
-.fv-heading {
+.care-eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  opacity: 0.85;
+  text-transform: uppercase;
+}
+
+.care-heading {
   font-family: "Manrope", sans-serif;
   font-size: clamp(32px, 3.6vw, 56px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
   line-height: var(--leading-display);
+  margin-top: 10px;
   text-wrap: balance;
 }
 
-.fv-carousel {
-  margin: clamp(40px, 7vh, 72px) auto 0;
-  max-width: 1200px;
+.care-lead {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: var(--leading-copy);
+  margin-top: 10px;
 }
 
-.fv-track {
+/* About three and a quarter cards across, so the next one always peeks in;
+   one and a fraction on phones. */
+.care-track {
+  cursor: grab;
   display: grid;
-  gap: clamp(16px, 2vw, 24px);
-  grid-auto-columns: min(340px, 78vw);
+  gap: var(--care-gap);
+  grid-auto-columns: calc((100% - 3 * var(--care-gap)) / 3.25);
   grid-auto-flow: column;
   list-style: none;
-  margin: 0;
+  margin: 0 calc(-1 * var(--care-bleed));
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  padding: 0 0 8px;
+  /* Room for the hover lift, shadow and glow (a scroller clips both ways,
+     so they need space to fade out, given back below); the track reaches
+     the screen edges while the first card lines up with the heading. */
+  margin-bottom: -56px;
+  padding: 8px var(--care-bleed) 84px;
+  scroll-padding-inline: var(--care-bleed);
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
 
-.fv-track::-webkit-scrollbar {
+.care-track::-webkit-scrollbar {
   display: none;
 }
 
-.fv-step {
+.care-track[data-dragging] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.care-step {
+  display: flex;
+  flex-direction: column;
   scroll-snap-align: start;
 }
 
-/* The step's label, above its card. */
-.fv-label {
+/* The step's number and title, above its glass card. */
+.care-label {
   align-items: baseline;
   display: flex;
-  font-size: 15px;
-  gap: 10px;
-  margin-bottom: 12px;
+  font-size: clamp(16px, 1.25vw, 19px);
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
-.fv-number {
-  font-size: 12px;
+.care-number {
+  font-size: 13px;
   letter-spacing: 0.12em;
   opacity: 0.65;
 }
 
-.fv-card {
-  background: var(--cream);
-  border-radius: 20px;
+/* One frosted linen card holding the photograph and its description. The
+   glass is a layer behind the content (::before), so the hover glow
+   (::after) can sit behind the glass. */
+.care-card {
+  border-radius: 24px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  isolation: isolate;
+  padding: 10px;
+  position: relative;
+  transition: translate 0.5s var(--care-ease);
+}
+
+.care-card::before,
+.care-card::after,
+.care-light,
+.care-sheen {
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* A clipping frame for the sheen, so it stays inside the rounded card. */
+.care-sheen-clip {
+  border-radius: inherit;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+/* The glass: warm linen at about 40%, a restrained blur, a thin white rim
+   and a soft diffused shadow. The blur never sits over the photograph. */
+.care-card::before {
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  backdrop-filter: blur(10px) saturate(130%);
+  background: rgb(250 245 235 / 0.42);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 14px 36px rgb(48 59 49 / 0.08);
+  z-index: -1;
+}
+
+/* No backdrop blur available: a more opaque linen instead. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .care-card::before {
+    background: rgb(250 245 235 / 0.82);
+  }
+}
+
+/* Hover glow: a soft botanical green behind the card. */
+.care-card::after {
+  box-shadow: 0 18px 56px 6px color-mix(in srgb, var(--green) 26%, transparent);
+  inset: 8% 6% 4%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: -2;
+}
+
+/* Hover luminosity: a little more light in the glass. */
+.care-light {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.12));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: -1;
+}
+
+/* One restrained reflection along the glass on hover. */
+.care-sheen {
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.28) 50%,
+    transparent 65%
+  );
+  opacity: 0;
+  translate: -100% 0;
+}
+
+/* The photograph, inset in the glass, sharp and unaltered. */
+.care-photo-frame {
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
   overflow: hidden;
 }
 
-.fv-photo {
-  aspect-ratio: 4 / 3;
+.care-photo {
   display: block;
+  height: 100%;
   object-fit: cover;
+  transition: scale 0.6s var(--care-ease);
   width: 100%;
 }
 
-.fv-card-body {
+.care-body {
   font-size: 15px;
   line-height: var(--leading-copy);
-  padding: 18px 20px 22px;
+  padding: 16px 10px 8px;
 }
 
-.fv-links {
+.care-links {
   list-style: none;
   margin: 10px 0 0;
   padding: 0;
 }
 
-.fv-links .session-detail-link {
+.care-links .session-detail-link {
   font-size: 14px;
+}
+
+@media (hover: hover) {
+  .care-track:not([data-dragging]) .care-card:hover {
+    translate: 0 -3px;
+  }
+
+  .care-track:not([data-dragging]) .care-card:hover::after,
+  .care-track:not([data-dragging]) .care-card:hover .care-light {
+    opacity: 1;
+  }
+
+  .care-track:not([data-dragging]) .care-card:hover .care-sheen {
+    opacity: 1;
+    transition:
+      translate 0.9s var(--care-ease),
+      opacity 0.3s ease;
+    translate: 100% 0;
+  }
+
+  .care-track:not([data-dragging]) .care-card:hover .care-photo {
+    scale: 1.02;
+  }
+}
+
+/* Progress: a thin line, its filled part the cards in view. */
+.care-foot {
+  align-items: center;
+  display: flex;
+  gap: 24px;
+  margin-top: 4px;
+  position: relative;
+}
+
+.care-progress {
+  background: color-mix(in srgb, var(--green) 16%, transparent);
+  border-radius: 2px;
+  flex: 1;
+  height: 2px;
+  overflow: hidden;
+}
+
+.care-progress-fill {
+  background: var(--green);
+  border-radius: 2px;
+  display: block;
+  height: 100%;
+  transition: transform 0.15s linear;
+  width: 30%;
+}
+
+.care-controls {
+  flex: none;
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .care-track {
+    grid-auto-columns: 82%;
+  }
+
+  .care-leaf-end {
+    top: 6%;
+    width: 220px;
+  }
+
+  .care-leaf-start {
+    width: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .care-card,
+  .care-photo,
+  .care-progress-fill {
+    transition: none;
+  }
+
+  .care-sheen {
+    display: none;
+  }
+
+  .care-track:not([data-dragging]) .care-card:hover {
+    translate: none;
+  }
+
+  .care-track:not([data-dragging]) .care-card:hover .care-photo {
+    scale: none;
+  }
 }
 
 .fv-controls,
@@ -5252,9 +7085,15 @@ h3.visit-copy {
   opacity: 0.35;
 }
 
+/* Phones: the photograph above the copy. */
 @media (max-width: 760px) {
   .fv-lead {
+    gap: 28px;
     grid-template-columns: 1fr;
+  }
+
+  .fv-copy {
+    max-width: none;
   }
 }
 
@@ -5286,12 +7125,18 @@ h3.visit-copy {
 .reviews-track {
   display: grid;
   gap: 24px;
-  grid-auto-columns: calc(50% - 12px);
+  /* Three in a row on desktop, two on tablets, one on phones. */
+  grid-auto-columns: calc((100% - 48px) / 3);
   grid-auto-flow: column;
   list-style: none;
-  margin: 0;
   overflow-x: auto;
-  padding: 0;
+  /* Room for the glass panels' shadow inside the scroller (the scroller
+     clips it), offset by negative margins so the cards keep their place. */
+  margin: -20px -28px -36px;
+  padding: 20px 28px 48px;
+  scroll-padding-inline: 28px;
+  /* Cards gliding past fade out at the row's edges instead of clipping. */
+  mask-image: linear-gradient(90deg, transparent 0, #000 26px, #000 calc(100% - 26px), transparent);
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
@@ -5300,16 +7145,41 @@ h3.visit-copy {
   display: none;
 }
 
-/* Simple, solid cards with readable text. */
+/* Frosted glass panels, as in Section 03: translucent ivory, strongly
+   blurred, a pale rim and a soft shadow, over the section's soft wash. */
 .review-card {
-  background: var(--cream);
-  border: 1px solid rgb(52 70 58 / 0.1);
-  border-radius: 20px;
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  background: rgb(244 240 231 / 0.62);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 12px 28px rgb(20 28 22 / 0.08);
   color: var(--green);
   padding: clamp(22px, 2.6vw, 32px);
   /* Contains the stars' screen-reader text, so it never widens the page. */
   position: relative;
   scroll-snap-align: start;
+}
+
+/* A soft wash of sage and warm light behind the panels, so the glass has
+   something to frost. */
+.reviews {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.reviews::before {
+  background:
+    radial-gradient(ellipse 34% 46% at 22% 58%, rgb(166 178 154 / 0.55), transparent 70%),
+    radial-gradient(ellipse 30% 42% at 78% 46%, rgb(214 190 160 / 0.6), transparent 70%),
+    radial-gradient(ellipse 26% 36% at 52% 74%, rgb(166 178 154 / 0.35), transparent 70%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
 }
 
 .review-card-head {
@@ -5357,11 +7227,61 @@ h3.visit-copy {
   justify-content: center;
 }
 
+.reviews-controls[hidden] {
+  display: none;
+}
+
+/* Into The Final Ritual: the dawn begins at the middle of this section.
+   The washes fade out above it, and the lower half carries the first, pale
+   60% of the ivory-to-green curve, which the ritual continues without a
+   seam. Behind the cards and link (they keep their own surfaces). */
+.reviews:has(+ .ritual) {
+  box-shadow: none;
+}
+
+.reviews:has(+ .ritual)::before {
+  -webkit-mask-image: linear-gradient(#000 30%, transparent 58%);
+  mask-image: linear-gradient(#000 30%, transparent 58%);
+}
+
+/* From the middle of the section to its foot. */
+.reviews:has(+ .ritual)::after {
+  background: linear-gradient(
+    var(--warm-ivory) 0,
+    color-mix(in oklab, var(--ritual-dawn-to) 0.7%, var(--warm-ivory)) 8.33%,
+    color-mix(in oklab, var(--ritual-dawn-to) 2.8%, var(--warm-ivory)) 16.67%,
+    color-mix(in oklab, var(--ritual-dawn-to) 6.1%, var(--warm-ivory)) 25.00%,
+    color-mix(in oklab, var(--ritual-dawn-to) 10.4%, var(--warm-ivory)) 33.33%,
+    color-mix(in oklab, var(--ritual-dawn-to) 15.6%, var(--warm-ivory)) 41.67%,
+    color-mix(in oklab, var(--ritual-dawn-to) 21.6%, var(--warm-ivory)) 50.00%,
+    color-mix(in oklab, var(--ritual-dawn-to) 28.2%, var(--warm-ivory)) 58.33%,
+    color-mix(in oklab, var(--ritual-dawn-to) 35.2%, var(--warm-ivory)) 66.67%,
+    color-mix(in oklab, var(--ritual-dawn-to) 42.5%, var(--warm-ivory)) 75.00%,
+    color-mix(in oklab, var(--ritual-dawn-to) 50.0%, var(--warm-ivory)) 83.33%,
+    color-mix(in oklab, var(--ritual-dawn-to) 57.5%, var(--warm-ivory)) 91.67%,
+    color-mix(in oklab, var(--ritual-dawn-to) 64.8%, var(--warm-ivory)) 100%
+  );
+  bottom: 0;
+  content: "";
+  height: 50%;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  z-index: -1;
+}
+
 .reviews .reviews-google {
   display: flex;
   justify-content: center;
   margin: 24px auto 0;
   width: fit-content;
+}
+
+@media (max-width: 1024px) {
+  .reviews-track {
+    grid-auto-columns: calc(50% - 12px);
+  }
 }
 
 @media (max-width: 760px) {
@@ -5386,15 +7306,7 @@ h3.visit-copy {
   padding-bottom: clamp(56px, 9vh, 104px);
 }
 
-/* Section 02's heading and boxes centred together in the held stage. */
+/* Section 02's menu and mirror centred together in the held stage. */
 .hero.is-scrubbed + .concerns .concerns-stage {
   justify-content: center;
-}
-
-.concerns-stage .concerns-heading {
-  margin: 0 auto;
-}
-
-.concerns-stage .treatments {
-  margin-bottom: 0;
 }

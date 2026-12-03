@@ -1,8 +1,9 @@
 /**
  * 00 Header — labels, menu items, languages and booking choices.
  *
- * Only the homepage is being built, so menu items carry no links yet; add an
- * `href` to an item when its destination exists.
+ * Menu items carry their destinations (docs/content/CTA_Destination_Map.csv).
+ * One whose page is not built yet is shown but not clickable until its path
+ * is added to src/content/routes.ts.
  *
  * Languages: the EN / 中文 toggle is in place; the Chinese site is added
  * later and wired to `onLanguageChange` in SiteHeader.
@@ -10,12 +11,12 @@
 import { VISIT_HREF } from "@/content/contact";
 import { sessions } from "@/content/sessions";
 
-export const menuLinks: { label: string; href?: string }[] = [
-  { label: "Services" },
-  { label: "Scalp & Hair Concerns" },
-  { label: "Your First Visit" },
-  { label: "About KOMO" },
-  { label: "Locations" },
+export const menuLinks: { label: string; href: string }[] = [
+  { label: "Services", href: "/treatments/" },
+  { label: "Scalp & Hair Concerns", href: "#concerns" }, // homepage Section 02
+  { label: "Your First Visit", href: "/first-visit/" },
+  { label: "About KOMO", href: "/about/" },
+  { label: "Locations", href: "/locations/" },
 ];
 
 export const languages = [

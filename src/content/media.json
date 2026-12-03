@@ -1,0 +1,389 @@
+{
+  "/images/placeholders/hero-1.png": {
+    "width": 2752,
+    "height": 1536,
+    "color": "#d8b8a8",
+    "hash": "5a599a93",
+    "webp": [
+      [
+        768,
+        "/media/hero-1-768.5a599a93.webp"
+      ],
+      [
+        1024,
+        "/media/hero-1-1024.5a599a93.webp"
+      ],
+      [
+        1440,
+        "/media/hero-1-1440.5a599a93.webp"
+      ],
+      [
+        1920,
+        "/media/hero-1-1920.5a599a93.webp"
+      ],
+      [
+        2560,
+        "/media/hero-1-2560.5a599a93.webp"
+      ]
+    ],
+    "preload": {
+      "sizes": "(orientation: portrait) and (max-width: 1100px) 107vh, (max-aspect-ratio: 16/9) 178vh, 100vw"
+    }
+  },
+  "/images/placeholders/hero-2.png": {
+    "width": 2560,
+    "height": 1440,
+    "color": "#b8a888",
+    "hash": "fd740723",
+    "webp": [
+      [
+        768,
+        "/media/hero-2-768.fd740723.webp"
+      ],
+      [
+        1024,
+        "/media/hero-2-1024.fd740723.webp"
+      ],
+      [
+        1440,
+        "/media/hero-2-1440.fd740723.webp"
+      ],
+      [
+        1920,
+        "/media/hero-2-1920.fd740723.webp"
+      ],
+      [
+        2560,
+        "/media/hero-2-2560.fd740723.webp"
+      ]
+    ]
+  },
+  "/images/placeholders/hero-3.png": {
+    "width": 2560,
+    "height": 1440,
+    "color": "#d8b8a8",
+    "hash": "715f7bfe",
+    "webp": [
+      [
+        768,
+        "/media/hero-3-768.715f7bfe.webp"
+      ],
+      [
+        1024,
+        "/media/hero-3-1024.715f7bfe.webp"
+      ],
+      [
+        1440,
+        "/media/hero-3-1440.715f7bfe.webp"
+      ],
+      [
+        1920,
+        "/media/hero-3-1920.715f7bfe.webp"
+      ],
+      [
+        2560,
+        "/media/hero-3-2560.715f7bfe.webp"
+      ]
+    ]
+  },
+  "/images/Treatment Scalp Care.png": {
+    "width": 1828,
+    "height": 2285,
+    "color": "#281818",
+    "hash": "e0182aaf",
+    "webp": [
+      [
+        480,
+        "/media/treatment-scalp-care-480.e0182aaf.webp"
+      ],
+      [
+        768,
+        "/media/treatment-scalp-care-768.e0182aaf.webp"
+      ],
+      [
+        1024,
+        "/media/treatment-scalp-care-1024.e0182aaf.webp"
+      ],
+      [
+        1440,
+        "/media/treatment-scalp-care-1440.e0182aaf.webp"
+      ],
+      [
+        1828,
+        "/media/treatment-scalp-care-1828.e0182aaf.webp"
+      ]
+    ]
+  },
+  "/images/Deep scalp care.png": {
+    "width": 1728,
+    "height": 2304,
+    "color": "#d8c8b8",
+    "hash": "e0841e73",
+    "webp": [
+      [
+        480,
+        "/media/deep-scalp-care-480.e0841e73.webp"
+      ],
+      [
+        768,
+        "/media/deep-scalp-care-768.e0841e73.webp"
+      ],
+      [
+        1024,
+        "/media/deep-scalp-care-1024.e0841e73.webp"
+      ],
+      [
+        1440,
+        "/media/deep-scalp-care-1440.e0841e73.webp"
+      ],
+      [
+        1728,
+        "/media/deep-scalp-care-1728.e0841e73.webp"
+      ]
+    ]
+  },
+  "/images/Luxury KOMO Head Massage.png": {
+    "width": 1536,
+    "height": 1024,
+    "color": "#a88868",
+    "hash": "5bf6a19b",
+    "webp": [
+      [
+        480,
+        "/media/luxury-komo-head-massage-480.5bf6a19b.webp"
+      ],
+      [
+        768,
+        "/media/luxury-komo-head-massage-768.5bf6a19b.webp"
+      ],
+      [
+        1024,
+        "/media/luxury-komo-head-massage-1024.5bf6a19b.webp"
+      ],
+      [
+        1440,
+        "/media/luxury-komo-head-massage-1440.5bf6a19b.webp"
+      ],
+      [
+        1536,
+        "/media/luxury-komo-head-massage-1536.5bf6a19b.webp"
+      ]
+    ]
+  },
+  "/videos/treatments-wall.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "color": "#c8b898",
+    "hash": "0d974f21",
+    "webp": [
+      [
+        480,
+        "/media/treatments-wall-480.0d974f21.webp"
+      ],
+      [
+        768,
+        "/media/treatments-wall-768.0d974f21.webp"
+      ],
+      [
+        1024,
+        "/media/treatments-wall-1024.0d974f21.webp"
+      ],
+      [
+        1440,
+        "/media/treatments-wall-1440.0d974f21.webp"
+      ],
+      [
+        1920,
+        "/media/treatments-wall-1920.0d974f21.webp"
+      ]
+    ]
+  },
+  "/images/KOMO-series-expand.png": {
+    "width": 2560,
+    "height": 1440,
+    "color": "#f8e8d8",
+    "hash": "55cb21c2",
+    "webp": [
+      [
+        768,
+        "/media/komo-series-expand-768.55cb21c2.webp"
+      ],
+      [
+        1024,
+        "/media/komo-series-expand-1024.55cb21c2.webp"
+      ],
+      [
+        1440,
+        "/media/komo-series-expand-1440.55cb21c2.webp"
+      ],
+      [
+        1920,
+        "/media/komo-series-expand-1920.55cb21c2.webp"
+      ],
+      [
+        2560,
+        "/media/komo-series-expand-2560.55cb21c2.webp"
+      ]
+    ]
+  },
+  "/images/Luxury KOMO Spa Consultation.png": {
+    "width": 1672,
+    "height": 941,
+    "color": "#d8b898",
+    "hash": "4439406c",
+    "webp": [
+      [
+        480,
+        "/media/luxury-komo-spa-consultation-480.4439406c.webp"
+      ],
+      [
+        768,
+        "/media/luxury-komo-spa-consultation-768.4439406c.webp"
+      ],
+      [
+        1024,
+        "/media/luxury-komo-spa-consultation-1024.4439406c.webp"
+      ],
+      [
+        1440,
+        "/media/luxury-komo-spa-consultation-1440.4439406c.webp"
+      ]
+    ]
+  },
+  "/images/concerns/oily-itchy-scalp.png": {
+    "width": 1254,
+    "height": 1254,
+    "color": "#180808",
+    "hash": "72c87f07",
+    "webp": [
+      [
+        128,
+        "/media/oily-itchy-scalp-128.72c87f07.webp"
+      ],
+      [
+        224,
+        "/media/oily-itchy-scalp-224.72c87f07.webp"
+      ],
+      [
+        336,
+        "/media/oily-itchy-scalp-336.72c87f07.webp"
+      ],
+      [
+        560,
+        "/media/oily-itchy-scalp-560.72c87f07.webp"
+      ],
+      [
+        880,
+        "/media/oily-itchy-scalp-880.72c87f07.webp"
+      ]
+    ]
+  },
+  "/images/concerns/dry-flaking-scalp.png": {
+    "width": 1254,
+    "height": 1254,
+    "color": "#382818",
+    "hash": "ead6efb1",
+    "webp": [
+      [
+        128,
+        "/media/dry-flaking-scalp-128.ead6efb1.webp"
+      ],
+      [
+        224,
+        "/media/dry-flaking-scalp-224.ead6efb1.webp"
+      ],
+      [
+        336,
+        "/media/dry-flaking-scalp-336.ead6efb1.webp"
+      ],
+      [
+        560,
+        "/media/dry-flaking-scalp-560.ead6efb1.webp"
+      ],
+      [
+        880,
+        "/media/dry-flaking-scalp-880.ead6efb1.webp"
+      ]
+    ]
+  },
+  "/images/concerns/thinning-parting.png": {
+    "width": 1254,
+    "height": 1254,
+    "color": "#180808",
+    "hash": "01f3b04e",
+    "webp": [
+      [
+        128,
+        "/media/thinning-parting-128.01f3b04e.webp"
+      ],
+      [
+        224,
+        "/media/thinning-parting-224.01f3b04e.webp"
+      ],
+      [
+        336,
+        "/media/thinning-parting-336.01f3b04e.webp"
+      ],
+      [
+        560,
+        "/media/thinning-parting-560.01f3b04e.webp"
+      ],
+      [
+        880,
+        "/media/thinning-parting-880.01f3b04e.webp"
+      ]
+    ]
+  },
+  "/images/placeholders/basin-basin.png": {
+    "width": 2560,
+    "height": 1440,
+    "color": "#c8a898",
+    "hash": "0ce9fd98",
+    "webp": [
+      [
+        480,
+        "/media/basin-basin-480.0ce9fd98.webp"
+      ],
+      [
+        768,
+        "/media/basin-basin-768.0ce9fd98.webp"
+      ],
+      [
+        1024,
+        "/media/basin-basin-1024.0ce9fd98.webp"
+      ],
+      [
+        1440,
+        "/media/basin-basin-1440.0ce9fd98.webp"
+      ]
+    ]
+  },
+  "/images/KOMO-orchard.jpg": {
+    "width": 2048,
+    "height": 1143,
+    "color": "#c8a888",
+    "hash": "b0d3e54c",
+    "webp": [
+      [
+        480,
+        "/media/komo-orchard-480.b0d3e54c.webp"
+      ],
+      [
+        768,
+        "/media/komo-orchard-768.b0d3e54c.webp"
+      ],
+      [
+        1024,
+        "/media/komo-orchard-1024.b0d3e54c.webp"
+      ],
+      [
+        1440,
+        "/media/komo-orchard-1440.b0d3e54c.webp"
+      ],
+      [
+        1920,
+        "/media/komo-orchard-1920.b0d3e54c.webp"
+      ]
+    ]
+  }
+}

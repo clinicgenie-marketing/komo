@@ -60,8 +60,13 @@ const previewReviews: GoogleReview[] = [
   },
 ];
 
+/** Preview content (placeholder reviews) shows in development and in the
+    reviewer export (`pnpm export:offline`, built with VITE_PREVIEW_CONTENT),
+    never in a production build for the live site. */
+const showPreviews = import.meta.env.DEV || import.meta.env.VITE_PREVIEW_CONTENT === "true";
+
 export const reviews: GoogleReview[] = publishedReviews.length
   ? publishedReviews
-  : import.meta.env.DEV
+  : showPreviews
     ? previewReviews
     : [];
