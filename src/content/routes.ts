@@ -8,7 +8,7 @@
  *
  * Destinations: docs/content/CTA_Destination_Map.csv.
  */
-const BUILT = new Set(["/"]);
+const BUILT = new Set(["/", "/treatments/"]);
 
 /** True when `href` leads to a page in this build (query and anchor ignored). */
 export function isBuilt(href: string) {

@@ -1,0 +1,127 @@
+page_id,language,action_role,label,destination,release_condition
+P001,en,primary,Request a visit,/first-visit/#visit-form,F04 and F05 resolved; source and target pages approved
+P001,en,context,Explore treatments,/treatments/,Target approved and published; otherwise omit link in public build
+P001,en,context,Explore Signature Scalp Care,/treatments/signature-scalp-care/,Target approved and published; otherwise omit link in public build
+P001,en,context,Explore the Waterfall Head Spa,/treatments/waterfall-head-spa/,Target approved and published; otherwise omit link in public build
+P001,en,context,Explore Moisturising Hair Care,/treatments/moisturising-hair-care/,Target approved and published; otherwise omit link in public build
+P001,en,context,Plan your first visit,/first-visit/,Target approved and published; otherwise omit link in public build
+P001,en,context,About KOMO,/about/,Target approved and published; otherwise omit link in public build
+P001,en,context,View locations,/locations/,Target approved and published; otherwise omit link in public build
+P001,en,contact,WhatsApp us,https://wa.me/6580877376,F04 confirms recipient coverage; use controlled encoded message from G07
+P002,en,primary,Request a visit,/first-visit/#visit-form,F04 and F05 resolved; source and target pages approved
+P002,en,context,Compare treatments,/treatments/,Target approved and published; otherwise omit link in public build
+P002,en,context,Explore treatments,/treatments/,Target approved and published; otherwise omit link in public build
+P002,en,context,Find an outlet,/locations/,Target approved and published; otherwise omit link in public build
+P002,en,context,Request a visit,/first-visit/,Target approved and published; otherwise omit link in public build
+P003,en,primary,Request a visit,/first-visit/#visit-form,F04 and F05 resolved; source and target pages approved
+P003,en,context,Explore Signature Scalp Care,/treatments/signature-scalp-care/,Target approved and published; otherwise omit link in public build
+P003,en,context,Explore the Waterfall Head Spa,/treatments/waterfall-head-spa/,Target approved and published; otherwise omit link in public build
+P003,en,context,Explore Moisturising Hair Care,/treatments/moisturising-hair-care/,Target approved and published; otherwise omit link in public build
+P003,en,context,Help me choose,/first-visit/?service=help#visit-form,Target approved and published; otherwise omit link in public build
+P003,en,context,Plan your first visit,/first-visit/,Target approved and published; otherwise omit link in public build
+P003,en,context,Find an outlet,/locations/,Target approved and published; otherwise omit link in public build
+P004,en,primary,Request Signature Scalp Care,/first-visit/?service=signature#visit-form,F04 and F05 resolved; source and target pages approved
+P004,en,context,Waterfall Head Spa,/treatments/waterfall-head-spa/,Target approved and published; otherwise omit link in public build
+P004,en,context,Moisturising Hair Care,/treatments/moisturising-hair-care/,Target approved and published; otherwise omit link in public build
+P004,en,context,Plan your first visit,/first-visit/,Target approved and published; otherwise omit link in public build
+P005,en,primary,Request a Waterfall Head Spa,/first-visit/?service=waterfall#visit-form,F04 and F05 resolved; source and target pages approved
+P005,en,context,Compare Signature Scalp Care,/treatments/signature-scalp-care/,Target approved and published; otherwise omit link in public build
+P005,en,context,Plan your first visit,/first-visit/,Target approved and published; otherwise omit link in public build
+P006,en,primary,Request Moisturising Hair Care,/first-visit/?service=moisturising#visit-form,F04 and F05 resolved; source and target pages approved
+P006,en,context,Signature Scalp Care,/treatments/signature-scalp-care/,Target approved and published; otherwise omit link in public build
+P006,en,context,Waterfall Head Spa,/treatments/waterfall-head-spa/,Target approved and published; otherwise omit link in public build
+P006,en,context,Plan your first visit,/first-visit/,Target approved and published; otherwise omit link in public build
+P016,en,primary,Request a visit,/first-visit/#visit-form,F04 and F05 resolved; source and target pages approved
+P016,en,context,Compare treatments,/treatments/,Target approved and published; otherwise omit link in public build
+P016,en,context,Read booking and trial information,/booking-terms/,Target approved and published; otherwise omit link in public build
+P016,en,context,Privacy Policy,/privacy/,Target approved and published; otherwise omit link in public build
+P016,en,context,Find an outlet,/locations/,Target approved and published; otherwise omit link in public build
+P016,en,context,Find an outlet to call,/locations/,Target approved and published; otherwise omit link in public build
+P016,en,contact,WhatsApp us,https://wa.me/6580877376,F04 confirms recipient coverage; use controlled encoded message from G07
+P017,en,primary,Request a visit,/first-visit/#visit-form,F04 and F05 resolved; source and target pages approved
+P017,en,context,View Wheelock Place,/locations/wheelock-place/,Target approved and published; otherwise omit link in public build
+P017,en,context,View Holland Village,/locations/holland-village/,Target approved and published; otherwise omit link in public build
+P017,en,context,View Great World,/locations/great-world/,Target approved and published; otherwise omit link in public build
+P017,en,context,Request a visit,/first-visit/,Target approved and published; otherwise omit link in public build
+P017,en,context,Plan your first visit,/first-visit/,Target approved and published; otherwise omit link in public build
+P018,en,primary,Request a Wheelock Place visit,/first-visit/?outlet=wheelock#visit-form,F04 and F05 resolved; source and target pages approved
+P018,en,context,Compare treatments,/treatments/,Target approved and published; otherwise omit link in public build
+P018,en,context,Signature Scalp Care,/treatments/signature-scalp-care/,Target approved and published; otherwise omit link in public build
+P018,en,context,Aromatic Waterfall Relaxing Scalp Spa,/treatments/waterfall-head-spa/,Target approved and published; otherwise omit link in public build
+P018,en,context,Moisturising Cuticle Hair Care,/treatments/moisturising-hair-care/,Target approved and published; otherwise omit link in public build
+P018,en,context,Your first visit,/first-visit/,Target approved and published; otherwise omit link in public build
+P018,en,context,Request a Wheelock Place visit,/first-visit/,Target approved and published; otherwise omit link in public build
+P018,en,context,View all locations,/locations/,Target approved and published; otherwise omit link in public build
+P018,en,contact,WhatsApp us,https://wa.me/6580877376,F04 confirms recipient coverage; use controlled encoded message from G07
+P018,en,telephone,Call Wheelock Place,tel:+6562245497,F03 and F04 confirm telephone assignment
+P018,en,directions,Get directions,,F03: approved map destination required; no active public control until resolved
+P019,en,primary,Request a Holland Village visit,/first-visit/?outlet=holland#visit-form,F04 and F05 resolved; source and target pages approved
+P019,en,context,Compare treatments,/treatments/,Target approved and published; otherwise omit link in public build
+P019,en,context,Signature Scalp Care,/treatments/signature-scalp-care/,Target approved and published; otherwise omit link in public build
+P019,en,context,Aromatic Waterfall Relaxing Scalp Spa,/treatments/waterfall-head-spa/,Target approved and published; otherwise omit link in public build
+P019,en,context,Moisturising Cuticle Hair Care,/treatments/moisturising-hair-care/,Target approved and published; otherwise omit link in public build
+P019,en,context,Request a Holland Village visit,/first-visit/,Target approved and published; otherwise omit link in public build
+P019,en,context,View all locations,/locations/,Target approved and published; otherwise omit link in public build
+P019,en,context,Your first visit,/first-visit/,Target approved and published; otherwise omit link in public build
+P020,en,primary,Request a Great World visit,/first-visit/?outlet=great-world#visit-form,F04 and F05 resolved; source and target pages approved
+P020,en,context,Compare treatments,/treatments/,Target approved and published; otherwise omit link in public build
+P020,en,context,Signature Scalp Care,/treatments/signature-scalp-care/,Target approved and published; otherwise omit link in public build
+P020,en,context,Aromatic Waterfall Relaxing Scalp Spa,/treatments/waterfall-head-spa/,Target approved and published; otherwise omit link in public build
+P020,en,context,Moisturising Cuticle Hair Care,/treatments/moisturising-hair-care/,Target approved and published; otherwise omit link in public build
+P020,en,context,Request a Great World visit,/first-visit/,Target approved and published; otherwise omit link in public build
+P020,en,context,View all locations,/locations/,Target approved and published; otherwise omit link in public build
+P020,en,context,Your first visit,/first-visit/,Target approved and published; otherwise omit link in public build
+P022,en,primary,Request a visit,/first-visit/#visit-form,F04 and F05 resolved; source and target pages approved
+P022,en,context,Visit enquiry,/first-visit/,Target approved and published; otherwise omit link in public build
+P022,en,context,Website Terms,/website-terms/,Target approved and published; otherwise omit link in public build
+P022,en,contact,WhatsApp us,https://wa.me/6580877376,F04 confirms recipient coverage; use controlled encoded message from G07
+P023,en,primary,Request a visit,/first-visit/#visit-form,F04 and F05 resolved; source and target pages approved
+P023,en,context,Read booking and trial information,/booking-terms/,Target approved and published; otherwise omit link in public build
+P023,en,context,Privacy Policy,/privacy/,Target approved and published; otherwise omit link in public build
+P023,en,context,Visit enquiries,/first-visit/,Target approved and published; otherwise omit link in public build
+P023,en,contact,WhatsApp us,https://wa.me/6580877376,F04 confirms recipient coverage; use controlled encoded message from G07
+P024,en,primary,Request a visit,/first-visit/#visit-form,F04 and F05 resolved; source and target pages approved
+P024,en,context,Contact an outlet,/locations/,Target approved and published; otherwise omit link in public build
+P024,en,context,Request a visit,/first-visit/,Target approved and published; otherwise omit link in public build
+P024,en,context,Privacy Policy,/privacy/,Target approved and published; otherwise omit link in public build
+P024,en,context,Website Terms,/website-terms/,Target approved and published; otherwise omit link in public build
+P001_ZH,zh,primary,咨询到店安排,/zh/first-visit/#visit-form,F04 and F05 resolved; source and target pages approved
+P001_ZH,zh,context,了解护理项目,/zh/treatments/,Target approved and published; otherwise omit link in public build
+P001_ZH,zh,context,了解 Signature Scalp Care（英文）,/treatments/signature-scalp-care/,Target approved and published; otherwise omit link in public build
+P001_ZH,zh,context,了解瀑布头部水疗（英文）,/treatments/waterfall-head-spa/,Target approved and published; otherwise omit link in public build
+P001_ZH,zh,context,了解滋润护发（英文）,/treatments/moisturising-hair-care/,Target approved and published; otherwise omit link in public build
+P001_ZH,zh,context,首次到店指南,/zh/first-visit/,Target approved and published; otherwise omit link in public build
+P001_ZH,zh,context,关于 KOMO（英文）,/about/,Target approved and published; otherwise omit link in public build
+P001_ZH,zh,context,查看门店（英文目录）,/locations/,Target approved and published; otherwise omit link in public build
+P001_ZH,zh,contact,WhatsApp 咨询,https://wa.me/6580877376,F04 confirms recipient coverage; use controlled encoded message from G07
+P003_ZH,zh,primary,咨询到店安排,/zh/first-visit/#visit-form,F04 and F05 resolved; source and target pages approved
+P003_ZH,zh,context,了解 Signature Scalp Care（英文）,/treatments/signature-scalp-care/,Target approved and published; otherwise omit link in public build
+P003_ZH,zh,context,了解瀑布头部水疗（英文）,/treatments/waterfall-head-spa/,Target approved and published; otherwise omit link in public build
+P003_ZH,zh,context,了解滋润护发（英文）,/treatments/moisturising-hair-care/,Target approved and published; otherwise omit link in public build
+P003_ZH,zh,context,请帮我选择,/zh/first-visit/?service=help#visit-form,Target approved and published; otherwise omit link in public build
+P003_ZH,zh,context,首次到店指南,/zh/first-visit/,Target approved and published; otherwise omit link in public build
+P003_ZH,zh,context,查看门店（英文目录）,/locations/,Target approved and published; otherwise omit link in public build
+P016_ZH,zh,primary,咨询到店安排,/zh/first-visit/#visit-form,F04 and F05 resolved; source and target pages approved
+P016_ZH,zh,context,比较护理项目,/zh/treatments/,Target approved and published; otherwise omit link in public build
+P016_ZH,zh,context,查看预约与体验说明（英文）,/booking-terms/,Target approved and published; otherwise omit link in public build
+P016_ZH,zh,context,隐私政策（英文）,/privacy/,Target approved and published; otherwise omit link in public build
+P016_ZH,zh,context,选择门店并致电（英文目录）,/locations/,Target approved and published; otherwise omit link in public build
+P016_ZH,zh,contact,WhatsApp 咨询,https://wa.me/6580877376,F04 confirms recipient coverage; use controlled encoded message from G07
+P018_ZH,zh,primary,咨询 Wheelock Place 到店安排,/zh/first-visit/?outlet=wheelock#visit-form,F04 and F05 resolved; source and target pages approved
+P018_ZH,zh,context,比较护理项目,/zh/treatments/,Target approved and published; otherwise omit link in public build
+P018_ZH,zh,context,首次到店指南,/zh/first-visit/,Target approved and published; otherwise omit link in public build
+P018_ZH,zh,context,提交 Wheelock Place 到店咨询,/zh/first-visit/,Target approved and published; otherwise omit link in public build
+P018_ZH,zh,context,查看全部门店（英文目录）,/locations/,Target approved and published; otherwise omit link in public build
+P018_ZH,zh,contact,WhatsApp 咨询,https://wa.me/6580877376,F04 confirms recipient coverage; use controlled encoded message from G07
+P018_ZH,zh,telephone,致电 Wheelock Place,tel:+6562245497,F03 and F04 confirm telephone assignment
+P018_ZH,zh,directions,查看路线,,F03: approved map destination required; no active public control until resolved
+P019_ZH,zh,primary,咨询 Holland Village 到店安排,/zh/first-visit/?outlet=holland#visit-form,F04 and F05 resolved; source and target pages approved
+P019_ZH,zh,context,比较护理项目,/zh/treatments/,Target approved and published; otherwise omit link in public build
+P019_ZH,zh,context,提交 Holland Village 到店咨询,/zh/first-visit/,Target approved and published; otherwise omit link in public build
+P019_ZH,zh,context,查看全部门店（英文目录）,/locations/,Target approved and published; otherwise omit link in public build
+P019_ZH,zh,context,首次到店指南,/zh/first-visit/,Target approved and published; otherwise omit link in public build
+P020_ZH,zh,primary,咨询 Great World 到店安排,/zh/first-visit/?outlet=great-world#visit-form,F04 and F05 resolved; source and target pages approved
+P020_ZH,zh,context,比较护理项目,/zh/treatments/,Target approved and published; otherwise omit link in public build
+P020_ZH,zh,context,提交 Great World 到店咨询,/zh/first-visit/,Target approved and published; otherwise omit link in public build
+P020_ZH,zh,context,查看全部门店（英文目录）,/locations/,Target approved and published; otherwise omit link in public build
+P020_ZH,zh,context,首次到店指南,/zh/first-visit/,Target approved and published; otherwise omit link in public build
