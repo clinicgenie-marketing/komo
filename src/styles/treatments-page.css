@@ -352,3 +352,15 @@
     max-width: none;
   }
 }
+
+/* The category links, on their own beneath the page hero. */
+.tp-intro.tp-jump {
+  display: block;
+  padding-block: clamp(20px, 4vh, 40px) clamp(8px, 2vh, 20px);
+}
+
+/* Each category's link to its own page, beneath its sessions. */
+.tp .tp-category-link {
+  font-weight: 600;
+  margin-top: 14px;
+}

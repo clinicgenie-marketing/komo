@@ -73,7 +73,7 @@ export const visitPhotos: VisitPhoto[] = [
   },
   {
     ...images.basin.basin,
-    caption: "Basin",
+    caption: "Cleansing",
     body: "For a scalp care visit, the conversation turns to cleansing and the product selected for your scalp.",
     chapter: "basin",
   },

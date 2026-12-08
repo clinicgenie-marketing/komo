@@ -1,57 +1,297 @@
 /* ---------------------------------------------------------------------------
- * 06 Find your KOMO
+ * 06 Find your KOMO: the KOMO Viewfinder.
  *
- * "Find your KOMO" centred above one full-width outlet photograph, with the
- * location selector (Orchard, Great World, Holland Village) in one row on
- * warm ivory directly beneath it. Orchard is selected on arrival. A shallow
- * ivory curve rises from the selector into the photograph above the active
- * outlet; selecting another outlet moves the curve to it and crossfades to
- * that outlet's photograph inside the same frame, while the details and
- * actions below update together. The frame and the selector have fixed
- * sizes, so nothing on the page moves.
+ * "Find your KOMO", the outlets as text tabs, then one large photograph of
+ * the selected outlet. The section's ground dips into the photograph's top
+ * edge in a shallow curve beneath the selected outlet's name (which settles
+ * a little towards it, over a fine underline); choosing another outlet
+ * sends the curve flowing along the edge to it. A small frosted glass dock
+ * of the outlet's photographs hangs from the photograph's bottom edge (a
+ * quarter of it over the photograph); beneath it, the address and actions.
  *
- * The section scrolls normally (no pinning). Keyboard: APG tabs, with arrow
- * keys, Home and End. Reduced motion: every change is immediate.
+ * The photographs show themselves: the selected outlet's gallery plays on
+ * its own, crossfading in place, with a fine line under the dock's current
+ * thumbnail filling as each photograph's time runs. The line IS the timer
+ * (a CSS animation, its end moves the gallery on), so what it shows is
+ * always the truth, waiting or playing.
+ *
+ * States, kept apart:
+ *   - the selected outlet (src/lib/outletChoice.ts): never changes by itself;
+ *   - `committed`: the photograph the gallery is on (autoplay, a click, a
+ *     swipe, the full-screen gallery);
+ *   - `preview`: a thumbnail the pointer rests on. It shows in the frame but
+ *     commits nothing; leaving the dock goes back to `committed`;
+ * There is no play / pause control: the gallery always plays, and a
+ * photograph the visitor picks is simply where it carries on from.
+ * The autoplay waits while the pointer is in the dock, while a control
+ * has keyboard focus, while the section or the tab is out of sight, and
+ * while the full-screen gallery is open. It never moves to a photograph that
+ * has not loaded.
+ *
+ * The section scrolls normally (no pinning). Outlets: APG tabs, with arrow
+ * keys, Home and End. Reduced motion: no autoplay, no magnification, and
+ * every change is immediate.
  * ------------------------------------------------------------------------- */
-import { useId, useRef, type CSSProperties, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
+import { Maximize2, X } from "lucide-react";
 import { Arrow } from "@/components/Arrow";
 import { Motif } from "@/components/Motif";
-import { SIZES, mediaColor, responsive } from "@/lib/media";
+import { SIZES, mediaColor, mediaEntry, responsive } from "@/lib/media";
+import { crossfadeTo, stopCrossfade } from "@/lib/crossfade";
 import { VISIT_ANCHOR } from "@/content/contact";
-import { OUTLETS_HEADING, outlets, type OutletId } from "@/content/outlets";
+import { OUTLETS_HEADING, outletGallery, outlets, type OutletId } from "@/content/outlets";
 import { setActiveOutlet, useActiveOutlet } from "@/lib/outletChoice";
+
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+/** Seconds a photograph stays: the outlet's lead one, then the others. */
+const LEAD_S = 6;
+const STAY_S = 5.5;
+/** Seconds: the crossfade between photographs. */
+const FADE_S = 0.9;
+/** Milliseconds: a pointer must rest on a thumbnail this long to preview it. */
+const HOVER_MS = 150;
+
+/** Drawn width of the main photograph, and of a dock thumbnail (css px). */
+const PHOTO_SIZES = "(min-width: 1500px) 1400px, 94vw";
+const THUMB_SIZES = "(max-width: 639px) 18vw, 132px";
+
+/** "Great World · Coming soon" → the name, and its quieter note. */
+const nameParts = (name: string) => name.split(" · ") as [string, string?];
+
+/** A mostly horizontal swipe: -1 (to the next), 1 (to the previous) or 0. */
+function swipeOf(from: { x: number; y: number }, event: ReactPointerEvent) {
+  const dx = event.clientX - from.x;
+  const dy = event.clientY - from.y;
+  if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.4) return 0;
+  return dx < 0 ? -1 : 1;
+}
 
 export function Outlets() {
   const id = useId();
   const panelId = `${id}-panel`;
+  const sectionRef = useRef<HTMLElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const lightboxRef = useRef<HTMLDialogElement>(null);
   // Shared with Section 08, which shows the selected outlet's own action.
   const selected = useActiveOutlet();
-  const setSelected = setActiveOutlet;
   const tabRefs = useRef<Partial<Record<OutletId, HTMLButtonElement | null>>>({});
   const index = outlets.findIndex((outlet) => outlet.id === selected);
+  const outlet = outlets[index];
+  const gallery = outletGallery(outlet);
+  const count = gallery.length;
+  const labelOf = (at: number) => outlet.labels?.[at] ?? `Photograph ${at + 1}`;
+
+  const [still, setStill] = useState(() => window.matchMedia(REDUCED_MOTION).matches);
+  // The photograph the gallery is on, and one the pointer rests on.
+  const [committed, setCommitted] = useState(0);
+  const [preview, setPreview] = useState<number | null>(null);
+  // What makes it wait: the pointer in the dock, keyboard focus on a
+  // control, the section or tab out of sight, the full-screen gallery.
+  const [inDock, setInDock] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [full, setFull] = useState(false);
+  // Photographs that have loaded (or failed), by source.
+  const [loaded, setLoaded] = useState<ReadonlySet<string>>(() => new Set());
+  const [failed, setFailed] = useState<ReadonlySet<string>>(() => new Set());
+  // The photograph in the frame: the wanted one, once it has loaded.
+  const [shown, setShown] = useState(0);
+  // The line under the current thumbnail has run out: time to move on.
+  const [due, setDue] = useState(false);
+  // Restarts the line from empty (after the visitor's own choice).
+  const [run, setRun] = useState(0);
+  // Photographs reached so far stay mounted, so going back is immediate.
+  const seen = useRef(new Set<string>());
+  const level = useRef(1);
+  const hoverTimer = useRef(0);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+
+  const wanted = Math.min(preview ?? committed, Math.max(0, count - 1));
+  const next = (() => {
+    // The next photograph that has not failed (itself, if none other).
+    for (let by = 1; by <= count; by += 1) {
+      const at = (committed + by) % count;
+      if (!failed.has(gallery[at].src)) return at;
+    }
+    return committed;
+  })();
+
+  useEffect(() => {
+    const query = window.matchMedia(REDUCED_MOTION);
+    const onChange = () => setStill(query.matches);
+    query.addEventListener("change", onChange);
+    return () => {
+      query.removeEventListener("change", onChange);
+      window.clearTimeout(hoverTimer.current);
+    };
+  }, []);
+
+  // Another outlet: its lead photograph, nothing previewed, and the gallery
+  // playing from the start.
+  const selectOutlet = (outletId: OutletId) => {
+    if (outletId === selected) return;
+    window.clearTimeout(hoverTimer.current);
+    setCommitted(0);
+    setShown(0);
+    setPreview(null);
+    setDue(false);
+    setActiveOutlet(outletId);
+  };
+
+  /** The visitor picks a photograph: the autoplay carries on from it, its
+      line starting again from empty. */
+  const pick = (at: number) => {
+    window.clearTimeout(hoverTimer.current);
+    setPreview(null);
+    setDue(false);
+    setRun((value) => value + 1);
+    setCommitted(((at % count) + count) % count);
+  };
+
+  // The frame shows the wanted photograph as soon as it has loaded; until
+  // then it keeps the one it has (never an empty frame).
+  useEffect(() => {
+    const src = gallery[wanted]?.src;
+    if (src && loaded.has(src)) setShown(wanted);
+  }, [wanted, loaded, gallery]);
+
+  useLayoutEffect(() => {
+    const view = frameRef.current?.querySelector<HTMLElement>(".outlet-view[data-active]");
+    if (!view) return;
+    const shots = Array.from(view.querySelectorAll<HTMLElement>(".outlet-slide"));
+    const target = shots.find((shot) => shot.dataset.at === String(shown));
+    if (!target) return;
+    const first = shots.every((shot) => !shot.style.opacity);
+    crossfadeTo(shots, target, level, { seconds: FADE_S, instant: still || first });
+  }, [shown, selected, still]);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    return () => {
+      if (frame) stopCrossfade(frame.querySelectorAll(".outlet-slide"));
+    };
+  }, []);
+
+  // In sight: enough of the photograph on screen, and the tab showing.
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    let inView = false;
+    const sync = () => setVisible(inView && !document.hidden);
+    const watch = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0.4 },
+    );
+    watch.observe(frame);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      watch.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  // Autoplay. `counting`: the line under the current thumbnail is a timer
+  // (otherwise it is simply drawn full). `playing`: the timer is running.
+  const counting = !still && count > 1;
+  const playing =
+    counting &&
+    !inDock &&
+    !focused &&
+    !full &&
+    visible &&
+    preview === null &&
+    loaded.has(gallery[committed]?.src ?? "");
+
+  // The line has run out: move on, once the next photograph has loaded.
+  useEffect(() => {
+    if (!due || !playing || next === committed) return;
+    if (!loaded.has(gallery[next].src)) return;
+    setDue(false);
+    setCommitted(next);
+  }, [due, playing, next, committed, loaded, gallery]);
+
+  // The underline beneath the selected outlet's name: measured, so it
+  // slides between names of any length.
+  useLayoutEffect(() => {
+    const tabs = tabsRef.current;
+    if (!tabs) return;
+    const place = () => {
+      const tab = tabRefs.current[selected];
+      const name = tab?.querySelector<HTMLElement>(".outlet-tab-name");
+      const stage = stageRef.current;
+      if (!tab || !name || !stage) return;
+      // Layout positions (offsets), so the name's own descent towards the
+      // curve, mid-transition or not, never skews the measurement.
+      const centre = tab.offsetLeft + name.offsetLeft + name.offsetWidth / 2;
+      tabs.style.setProperty("--line-x", `${centre}px`);
+      tabs.style.setProperty("--line-y", `${tab.offsetTop + name.offsetTop + name.offsetHeight}px`);
+      // The curve dips into the photograph beneath the selected name.
+      const offset = tabs.getBoundingClientRect().left - stage.getBoundingClientRect().left;
+      stage.style.setProperty("--curve-x", `${centre + offset}px`);
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(tabs);
+    document.fonts?.ready.then(place).catch(() => {});
+    return () => observer.disconnect();
+  }, [selected]);
+
+  // The full-screen gallery: a modal dialog (the browser holds the focus in
+  // it, closes it on Escape and returns the focus to the button that opened
+  // it).
+  useEffect(() => {
+    const dialog = lightboxRef.current;
+    if (!dialog) return;
+    if (full && !dialog.open) dialog.showModal();
+    if (!full && dialog.open) dialog.close();
+  }, [full]);
 
   // APG tabs (horizontal): arrows, Home and End move and select.
   const onTabKey = (event: KeyboardEvent<HTMLButtonElement>) => {
     const last = outlets.length - 1;
-    let next: number | null = null;
-    if (event.key === "ArrowRight") next = index === last ? 0 : index + 1;
-    if (event.key === "ArrowLeft") next = index === 0 ? last : index - 1;
-    if (event.key === "Home") next = 0;
-    if (event.key === "End") next = last;
-    if (next === null) return;
+    let to: number | null = null;
+    if (event.key === "ArrowRight") to = index === last ? 0 : index + 1;
+    if (event.key === "ArrowLeft") to = index === 0 ? last : index - 1;
+    if (event.key === "Home") to = 0;
+    if (event.key === "End") to = last;
+    if (to === null) return;
     event.preventDefault();
-    const outletId = outlets[next].id;
-    setSelected(outletId);
+    const outletId = outlets[to].id;
+    selectOutlet(outletId);
     tabRefs.current[outletId]?.focus();
   };
 
+  const markLoaded = (src: string) =>
+    setLoaded((current) => (current.has(src) ? current : new Set(current).add(src)));
+  const markFailed = (src: string) =>
+    setFailed((current) => (current.has(src) ? current : new Set(current).add(src)));
+
+  /** Which of the selected outlet's photographs are in the page: the lead
+      one, those on show or wanted, the next in line, and any already seen. */
+  const mounted = (outletId: OutletId, at: number, src: string) => {
+    if (at === 0) return true;
+    if (outletId !== selected) return seen.current.has(src);
+    if (at === shown || at === wanted || at === committed || at === next) seen.current.add(src);
+    return seen.current.has(src);
+  };
+
   return (
-    <section
-      id="visit"
-      className="outlets"
-      aria-labelledby={`${id}-heading`}
-      style={{ "--active": index, "--count": outlets.length } as CSSProperties}
-    >
+    <section id="visit" className="outlets" ref={sectionRef} aria-labelledby={`${id}-heading`}>
       {/* The header's booking links land here: each outlet carries its own
           booking or enquiry action. */}
       <span id={VISIT_ANCHOR} className="outlets-anchor" aria-hidden="true" />
@@ -60,89 +300,343 @@ export function Outlets() {
         <Motif name="branch" className="motif-divider" />
       </h2>
 
-      {/* One frame; every outlet's photograph (or field) sits in it and the
-          selected one fades in over the others. */}
-      <div className="outlet-frame">
-        {outlets.map((outlet) => (
-          <div
-            key={outlet.id}
-            className={`outlet-view outlet-view--${outlet.id}`}
-            data-active={outlet.id === selected || undefined}
-            aria-hidden={outlet.id !== selected}
-          >
-            {outlet.photo ? (
-              <img
-                {...responsive(outlet.photo.src, SIZES.full)}
-                alt={outlet.photo.alt}
-                loading="lazy"
-                decoding="async"
-                // Its own tone while it loads (no white flash in the frame).
-                style={{ backgroundColor: mediaColor(outlet.photo.src) }}
-              />
-            ) : (
-              <span className="outlet-view-name">{outlet.name}</span>
-            )}
-          </div>
-        ))}
-        {/* The shallow curve rising into the photograph above the active
-            outlet. */}
-        <span className="outlet-rim" aria-hidden="true" />
+      <div className="outlet-tabs" role="tablist" aria-label="Outlets" ref={tabsRef}>
+        {outlets.map((item) => {
+          const [name, note] = nameParts(item.name);
+          return (
+            <button
+              key={item.id}
+              ref={(node) => {
+                tabRefs.current[item.id] = node;
+              }}
+              type="button"
+              role="tab"
+              id={`${id}-tab-${item.id}`}
+              className="outlet-tab"
+              data-soon={note ? "" : undefined}
+              aria-selected={selected === item.id}
+              aria-controls={panelId}
+              tabIndex={selected === item.id ? 0 : -1}
+              onClick={() => selectOutlet(item.id)}
+              onKeyDown={onTabKey}
+            >
+              <span className="outlet-tab-name">{name}</span>
+              {note ? <span className="outlet-tab-note">{note}</span> : null}
+            </button>
+          );
+        })}
+        <span className="outlet-tab-line" aria-hidden="true" />
       </div>
 
-      <div className="outlet-tabs" role="tablist" aria-label="Outlets">
-        {outlets.map((outlet) => (
-          <button
-            key={outlet.id}
-            ref={(node) => {
-              tabRefs.current[outlet.id] = node;
+      <div
+        className="outlet-stage"
+        ref={stageRef}
+        // Keyboard focus on a gallery control holds the autoplay (a mouse
+        // click's focus does not).
+        onFocus={(event) => {
+          const target = event.target as HTMLElement;
+          setFocused(target.matches(":focus-visible"));
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+        }}
+      >
+        {/* One frame; every outlet's photographs (or its field) lie in it.
+            The selected outlet fades in over the others, and within it the
+            photograph on show crossfades in place. */}
+        <div
+          className="outlet-frame"
+          ref={frameRef}
+          onPointerDown={(event) => {
+            if (event.pointerType === "mouse" || count < 2) return;
+            swipe.current = { x: event.clientX, y: event.clientY };
+          }}
+          onPointerUp={(event) => {
+            const from = swipe.current;
+            swipe.current = null;
+            const by = from ? swipeOf(from, event) : 0;
+            if (by) pick(committed - by);
+          }}
+          onPointerCancel={() => {
+            swipe.current = null;
+          }}
+        >
+          {outlets.map((item) => {
+            const active = item.id === selected;
+            const photos = outletGallery(item);
+            return (
+              <div
+                key={item.id}
+                className={`outlet-view outlet-view--${item.id}`}
+                data-active={active || undefined}
+                aria-hidden={!active}
+              >
+                {photos.length ? (
+                  photos.map((photo, at) => {
+                    if (!mounted(item.id, at, photo.src)) return null;
+                    const current = active && at === shown;
+                    const entry = mediaEntry(photo.src);
+                    return (
+                      <img
+                        key={photo.src}
+                        className="outlet-slide"
+                        data-at={at}
+                        {...responsive(photo.src, PHOTO_SIZES)}
+                        width={entry?.width}
+                        height={entry?.height}
+                        alt={current ? photo.alt : ""}
+                        aria-hidden={!current || undefined}
+                        // The selected outlet's photographs are fetched ahead
+                        // of their turn; another outlet's only when needed.
+                        loading={active ? "eager" : "lazy"}
+                        decoding="async"
+                        draggable={false}
+                        ref={(node) => {
+                          if (node?.complete && node.naturalWidth) markLoaded(photo.src);
+                        }}
+                        onLoad={() => markLoaded(photo.src)}
+                        onError={() => markFailed(photo.src)}
+                        style={
+                          {
+                            // Its own tone while it loads (no white flash).
+                            backgroundColor: mediaColor(photo.src),
+                            // Where this photograph's crop is centred.
+                            "--focus": item.focus?.[at]?.wide,
+                            "--focus-tall": item.focus?.[at]?.tall,
+                          } as CSSProperties
+                        }
+                      />
+                    );
+                  })
+                ) : (
+                  <span className="outlet-view-name">
+                    {nameParts(item.name)[0]}
+                    <small>{nameParts(item.name)[1]}</small>
+                  </span>
+                )}
+              </div>
+            );
+          })}
+
+          {count ? (
+            <>
+              <button
+                type="button"
+                className="outlet-expand"
+                aria-label={`View ${outlet.name} photographs full screen`}
+                onClick={() => {
+                  setPreview(null);
+                  setFull(true);
+                }}
+              >
+                <Maximize2 aria-hidden="true" />
+              </button>
+            </>
+          ) : null}
+        </div>
+
+        {/* The organic curve: the section's ground dipping into the top of
+            the photograph beneath the selected outlet's name. It belongs to
+            the outlet, not the photograph: it travels, as one shape, only
+            when the outlet changes. */}
+        <span className="outlet-curve" aria-hidden="true" />
+
+        {/* The dock: the selected outlet's photographs, directly. Resting
+            on one previews it; choosing one keeps it. */}
+        {count > 1 ? (
+          <div
+            key={selected}
+            className="outlet-dock"
+            role="group"
+            aria-label={`${outlet.name} photographs`}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") setInDock(true);
             }}
-            type="button"
-            role="tab"
-            id={`${id}-tab-${outlet.id}`}
-            className="outlet-tab"
-            aria-selected={selected === outlet.id}
-            aria-controls={panelId}
-            tabIndex={selected === outlet.id ? 0 : -1}
-            onClick={() => setSelected(outlet.id)}
-            onKeyDown={onTabKey}
+            onPointerLeave={(event) => {
+              if (event.pointerType !== "mouse") return;
+              window.clearTimeout(hoverTimer.current);
+              setInDock(false);
+              setPreview(null);
+            }}
           >
-            {outlet.name}
-          </button>
-        ))}
+            <ul className="outlet-thumbs">
+              {gallery.map((photo, at) => {
+                const current = at === committed;
+                return (
+                  <li key={photo.src}>
+                    <button
+                      type="button"
+                      className="outlet-thumb"
+                      data-shown={at === wanted || undefined}
+                      aria-current={current ? "true" : undefined}
+                      aria-label={`${labelOf(at)}, photograph ${at + 1} of ${count}`}
+                      onPointerEnter={(event) => {
+                        if (event.pointerType !== "mouse") return;
+                        window.clearTimeout(hoverTimer.current);
+                        hoverTimer.current = window.setTimeout(
+                          () => setPreview(at === committed ? null : at),
+                          HOVER_MS,
+                        );
+                      }}
+                      onClick={() => pick(at)}
+                    >
+                      <span className="outlet-thumb-photo">
+                        <img
+                          {...responsive(photo.src, THUMB_SIZES)}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          draggable={false}
+                          style={{ backgroundColor: mediaColor(photo.src) }}
+                        />
+                      </span>
+                      <span className="outlet-thumb-label" aria-hidden="true">
+                        {labelOf(at)}
+                      </span>
+                      {/* The fine line: this photograph's time, running out
+                          (autoplay), or simply drawn (the visitor's choice). */}
+                      {current ? (
+                        <span className="outlet-thumb-line" aria-hidden="true">
+                          <span
+                            key={`${selected}:${at}:${run}:${counting}`}
+                            data-counting={counting || undefined}
+                            style={
+                              counting
+                                ? ({
+                                    animationDuration: `${at === 0 ? LEAD_S : STAY_S}s`,
+                                    animationPlayState: playing ? "running" : "paused",
+                                  } as CSSProperties)
+                                : undefined
+                            }
+                            onAnimationEnd={() => setDue(true)}
+                          />
+                        </span>
+                      ) : null}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ) : null}
       </div>
 
       {/* All three share one cell sized by the tallest, so a change never
           moves the page; only the selected one is shown and exposed. */}
       <div className="outlet-details">
-        {outlets.map((outlet) => {
-          const active = outlet.id === selected;
+        {outlets.map((item) => {
+          const active = item.id === selected;
           return (
             <div
-              key={outlet.id}
+              key={item.id}
               className="outlet-detail"
               data-active={active || undefined}
               {...(active
-                ? { id: panelId, role: "tabpanel", "aria-labelledby": `${id}-tab-${outlet.id}` }
+                ? { id: panelId, role: "tabpanel", "aria-labelledby": `${id}-tab-${item.id}` }
                 : { "aria-hidden": true, inert: true })}
             >
-              <p>{outlet.text}</p>
-              <ul className="outlet-actions">
-                {outlet.actions.map((action) => (
-                  <li key={action.label}>
-                    <a
-                      className={action.primary ? "session-request" : "session-detail-link"}
-                      href={action.href}
-                      {...(action.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    >
-                      {action.label} <Arrow />
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <p>{item.text}</p>
+              {item.actions.length ? (
+                <ul className="outlet-actions">
+                  {item.actions.map((action) => (
+                    <li key={action.label}>
+                      <a
+                        className={action.primary ? "session-request" : "session-detail-link"}
+                        href={action.href}
+                        {...(action.external
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                      >
+                        {action.label} <Arrow />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
           );
         })}
       </div>
+
+      {/* Full screen: the same outlet's photographs, large. Arrow keys and a
+          swipe step through them; Escape or Close returns. */}
+      <dialog
+        className="outlet-lightbox"
+        ref={lightboxRef}
+        aria-label={`${outlet.name} photographs`}
+        onClose={() => setFull(false)}
+        onKeyDown={(event) => {
+          if (count < 2) return;
+          if (event.key === "ArrowRight") pick(committed + 1);
+          if (event.key === "ArrowLeft") pick(committed - 1);
+        }}
+      >
+        {full && count ? (
+          <>
+            <button
+              type="button"
+              className="outlet-lightbox-close"
+              aria-label="Close full screen photographs"
+              onClick={() => setFull(false)}
+            >
+              <X aria-hidden="true" />
+            </button>
+            <figure
+              className="outlet-lightbox-figure"
+              onPointerDown={(event) => {
+                if (event.pointerType === "mouse" || count < 2) return;
+                swipe.current = { x: event.clientX, y: event.clientY };
+              }}
+              onPointerUp={(event) => {
+                const from = swipe.current;
+                swipe.current = null;
+                const by = from ? swipeOf(from, event) : 0;
+                if (by) pick(committed - by);
+              }}
+              onPointerCancel={() => {
+                swipe.current = null;
+              }}
+            >
+              <img
+                key={gallery[committed].src}
+                {...responsive(gallery[committed].src, SIZES.full)}
+                alt={gallery[committed].alt}
+                decoding="async"
+                draggable={false}
+              />
+              <figcaption>
+                {labelOf(committed)}
+                {count > 1 ? (
+                  <span>
+                    {committed + 1} of {count}
+                  </span>
+                ) : null}
+              </figcaption>
+            </figure>
+            {count > 1 ? (
+              <ul className="outlet-lightbox-thumbs">
+                {gallery.map((photo, at) => (
+                  <li key={photo.src}>
+                    <button
+                      type="button"
+                      aria-current={at === committed ? "true" : undefined}
+                      aria-label={`${labelOf(at)}, photograph ${at + 1} of ${count}`}
+                      onClick={() => pick(at)}
+                    >
+                      <img
+                        {...responsive(photo.src, THUMB_SIZES)}
+                        alt=""
+                        decoding="async"
+                        draggable={false}
+                      />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </>
+        ) : null}
+      </dialog>
     </section>
   );
 }

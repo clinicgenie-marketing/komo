@@ -6,10 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:all": "VITE_SHOW_ALL_PAGES=true vite build",
     "preview": "vite preview",
     "format": "oxfmt",
     "media": "node scripts/optimize-media.mjs",
-    "export:offline": "VITE_PREVIEW_CONTENT=true vite build --outDir dist-offline && node scripts/export-offline.mjs dist-offline"
+    "export:offline": "KOMO_OFFLINE=true VITE_PREVIEW_CONTENT=true vite build --outDir dist-offline && node scripts/export-offline.mjs dist-offline"
   },
   "dependencies": {
     "@fontsource/dm-sans": "5.2.8",

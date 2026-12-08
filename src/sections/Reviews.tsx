@@ -3,8 +3,8 @@
  *
  * Simple, solid review cards in a native horizontal scroller (one card on
  * phones, two side by side on wider screens). Each card shows the
- * reviewer, "Google review" with the Google mark, the stars and the full
- * review. "Read more reviews on Google" sits beneath.
+ * reviewer, "Google review" with the Google mark, the stars and the
+ * review's first paragraph.
  *
  * Advances one card every ADVANCE_MS, wrapping to the first. Previous, Next
  * and Pause / Play controls. It pauses while the pointer is over the
@@ -22,15 +22,17 @@ import { gsap } from "gsap";
 import { Arrow } from "@/components/Arrow";
 import { GoogleMark } from "@/components/GoogleMark";
 import { Stars } from "@/components/ui/glass-testimonial-swiper";
-import {
-  GOOGLE_LINK_LABEL,
-  ORCHARD_GOOGLE_REVIEWS_URL,
-  REVIEWS_HEADING,
-  reviews,
-} from "@/content/reviews";
+import { REVIEWS_EYEBROW, REVIEWS_HEADING, reviews } from "@/content/reviews";
 
 const ADVANCE_MS = 6000;
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+/** A review's first paragraph only, so the cards stay compact. Where later
+    paragraphs are left out, an ellipsis says so; the words are never changed. */
+const firstParagraph = (quote: string) => {
+  const [first, ...rest] = quote.split(/\n\s*\n/);
+  return rest.length ? `${first.trim()} …` : first;
+};
 
 const initials = (name: string) =>
   name
@@ -160,6 +162,7 @@ export function Reviews() {
 
   return (
     <section id="reviews" className="reviews" aria-labelledby={`${id}-heading`}>
+      <p className="reviews-eyebrow">{REVIEWS_EYEBROW}</p>
       <h2 id={`${id}-heading`} className="reviews-heading">
         {REVIEWS_HEADING}
       </h2>
@@ -199,7 +202,7 @@ export function Reviews() {
                 <GoogleMark className="review-google" />
               </div>
               {review.rating ? <Stars rating={review.rating} /> : null}
-              <blockquote className="review-quote">“{review.quote}”</blockquote>
+              <blockquote className="review-quote">“{firstParagraph(review.quote)}”</blockquote>
             </li>
           ))}
         </ul>
@@ -230,14 +233,6 @@ export function Reviews() {
           </button>
         </div>
       </div>
-      {/* No verified listing URL yet: shown without a destination. */}
-      <a
-        className="session-detail-link reviews-google"
-        href={ORCHARD_GOOGLE_REVIEWS_URL ?? undefined}
-        {...(ORCHARD_GOOGLE_REVIEWS_URL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      >
-        {GOOGLE_LINK_LABEL} <Arrow />
-      </a>
     </section>
   );
 }

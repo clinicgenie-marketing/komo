@@ -6,7 +6,7 @@ import { SessionsAndRange } from "@/sections/SessionsAndRange";
 import { CareJourney } from "@/sections/CareJourney";
 import { Outlets } from "@/sections/Outlets";
 import { Reviews } from "@/sections/Reviews";
-import { FinalRitual } from "@/sections/FinalRitual";
+import { OrchardTrials } from "@/sections/OrchardTrials";
 import { SiteFooter } from "@/sections/Footer";
 // 00 Header: shared with the other pages (src/sections/SiteHeader.tsx).
 import { SiteHeader } from "@/sections/SiteHeader";
@@ -48,7 +48,9 @@ export default function App() {
         <CareJourney />
         <Outlets />
         <Reviews />
-        <FinalRitual />
+        {/* The page's close. It replaces The Final Ritual
+            (src/sections/FinalRitual.tsx, kept but no longer mounted). */}
+        <OrchardTrials />
       </main>
       <SiteFooter />
     </LazyMotion>

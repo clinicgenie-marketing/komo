@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * KOMO media pipeline (see KOMO_MEDIA_OPTIMISATION.md).
+ * KOMO media pipeline (see docs/reports/KOMO_MEDIA_OPTIMISATION.md).
  *
  *   pnpm media            generate missing/changed derivatives, update manifest
  *   pnpm media --force    regenerate everything

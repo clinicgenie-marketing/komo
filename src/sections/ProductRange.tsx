@@ -21,6 +21,7 @@
  * The previous single-bottle scene is preserved, unmounted, for the
  * individual product page: src/sections/product-detail/.
  * ------------------------------------------------------------------------- */
+import { linkProps } from "@/content/routes";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -114,7 +115,7 @@ export function ProductRange() {
           {heading}
           <Motif name="branch" className="motif-divider" />
         </h2>
-        <a className="session-detail-link" href={link.href}>
+        <a className="session-detail-link" {...linkProps(link.href)}>
           {link.label} <Arrow />
         </a>
       </div>

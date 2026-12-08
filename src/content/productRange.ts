@@ -16,10 +16,12 @@
  */
 
 export const productRange = {
-  heading: "A closer look at the products",
+  heading: "What goes on your scalp and your ends?",
+  intro:
+    "Oily roots and dry ends can belong to the same head of hair. Start with where you want to use the product.",
   link: { label: "Explore KOMO products", href: "/products-and-ingredients/" },
   image: {
-    src: "/images/KOMO-series-expand.png",
+    src: "/images/product/komo-series-expand.png",
     width: 2560,
     height: 1440,
     alt: "The KOMO range arranged on pale stone with eucalyptus and dried flowers: shampoos, scalp cleansing cream, scalp spa cream sachets, essences and serums",
@@ -61,7 +63,7 @@ export const rangeProducts: RangeProduct[] = (
       price: "S$65.00",
       description:
         "Anti-Dandruff and Soothing Care. Silicone-free formula; deeply cleanses scalp and hair to reduce visible dandruff and scalp discomfort.",
-      spot: { x: 0.392, y: 0.41 },
+      spot: { x: 0.3916, y: 0.4147 },
     },
     {
       slug: "strengthening-shampoo",
@@ -79,7 +81,7 @@ export const rangeProducts: RangeProduct[] = (
       price: "S$65.00",
       description:
         "Hydration and Scalp Balance. Silicone-free formula; deeply cleanses scalp, helps restore hair moisture and soothe dryness.",
-      spot: { x: 0.434, y: 0.445 },
+      spot: { x: 0.4363, y: 0.5011 },
     },
     {
       slug: "colour-care-shampoo",
@@ -88,7 +90,7 @@ export const rangeProducts: RangeProduct[] = (
       size: "280 ml",
       price: "S$65.00",
       description: "Vibrant and Colour Care.",
-      spot: { x: 0.616, y: 0.434 },
+      spot: { x: 0.6247, y: 0.4635 },
     },
     {
       slug: "oil-control-shampoo",
@@ -98,7 +100,7 @@ export const rangeProducts: RangeProduct[] = (
       price: "S$65.00",
       description:
         "Refreshing Scalp and Voluminous Hair. Silicone-free formula; deeply cleanses scalp and hair to remove excess oil and buildup, supporting scalp freshness.",
-      spot: { x: 0.568, y: 0.388 },
+      spot: { x: 0.5795, y: 0.4156 },
     },
     {
       slug: "silky-smooth-conditioner",
@@ -107,7 +109,7 @@ export const rangeProducts: RangeProduct[] = (
       size: "280 ml",
       price: "S$65.00",
       description: "Silky Hydration and Smooth Hair.",
-      spot: { x: 0.4885, y: 0.465 },
+      spot: { x: 0.491, y: 0.4823 },
     },
     {
       slug: "scalp-soothing-essence",
@@ -133,7 +135,7 @@ export const rangeProducts: RangeProduct[] = (
       price: "S$160.00",
       description:
         "Oil Balancing and Lasting Freshness. Nourishes and helps control excess oil and buildup, supporting scalp clarity and comfort.",
-      spot: { x: 0.493, y: 0.625 },
+      spot: { x: 0.4935, y: 0.6566 },
     },
     {
       slug: "scalp-hydrating-essence",
@@ -142,7 +144,7 @@ export const rangeProducts: RangeProduct[] = (
       size: "100 ml",
       price: "S$160.00",
       description: "Deep Hydration and Scalp Nourishment.",
-      spot: { x: 0.517, y: 0.625 },
+      spot: { x: 0.5204, y: 0.6822 },
     },
     {
       slug: "scalp-refreshing-essence",

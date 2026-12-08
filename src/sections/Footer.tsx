@@ -12,13 +12,23 @@
  *
  * Destinations: src/content/footer.ts.
  * ------------------------------------------------------------------------- */
+import { BackToTop } from "@/components/BackToTop";
 import { Motif } from "@/components/Motif";
 import { sharedLinkProps } from "@/content/routes";
-import { FOOTER_NAME, FOOTER_PLACE, footerGroups, legalLinks } from "@/content/footer";
+import {
+  FOOTER_COPYRIGHT_HOLDER,
+  FOOTER_MAKER,
+  FOOTER_NAME,
+  FOOTER_PLACE,
+  FOOTER_RIGHTS,
+  footerGroups,
+  legalLinks,
+} from "@/content/footer";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
+      <Motif name="leaves" className="motif-corner motif-corner-left" />
       <Motif name="corner" className="motif-corner" />
       <div className="footer-inner">
         <a className="footer-brand" href="/" aria-label={`${FOOTER_NAME}, home`}>
@@ -43,14 +53,29 @@ export function SiteFooter() {
           ))}
         </nav>
 
-        <ul className="footer-legal" aria-label="Legal">
-          {legalLinks.map((link) => (
-            <li key={link.label}>
-              <a {...sharedLinkProps(link.href)}>{link.label}</a>
-            </li>
-          ))}
-        </ul>
+        {legalLinks.length > 0 && (
+          <ul className="footer-legal" aria-label="Legal">
+            {legalLinks.map((link) => (
+              <li key={link.label}>
+                <a {...sharedLinkProps(link.href)}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <p className="footer-copyright">
+          <span>
+            © {new Date().getFullYear()} {FOOTER_COPYRIGHT_HOLDER}. {FOOTER_RIGHTS}
+          </span>
+          <span>
+            {FOOTER_MAKER.lead}{" "}
+            <a href={FOOTER_MAKER.href} target="_blank" rel="noopener">
+              {FOOTER_MAKER.name}
+            </a>
+          </span>
+        </p>
       </div>
+      <BackToTop />
     </footer>
   );
 }

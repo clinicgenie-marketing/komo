@@ -13,14 +13,18 @@
  * ------------------------------------------------------------------------- */
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
+import { LeafGround } from "@/components/LeafGround";
 import { linkProps } from "@/content/routes";
 import type { MenuSession, Treatment } from "@/content/treatments";
 import {
   treatmentCategories,
+  treatmentCategoryLinks,
   treatmentDetailLinks,
   treatmentsPage as page,
 } from "@/content/treatmentsPage";
 import { mediaColor, responsive } from "@/lib/media";
+import { PageHero } from "@/components/PageHero";
+import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
 
@@ -56,6 +60,7 @@ function Entry({ session }: { session: MenuSession }) {
 }
 
 function Category({ category, flip }: { category: Treatment; flip: boolean }) {
+  const more = treatmentCategoryLinks[category.id];
   return (
     <section
       id={category.id}
@@ -81,6 +86,11 @@ function Category({ category, flip }: { category: Treatment; flip: boolean }) {
             <Entry key={session.name} session={session} />
           ))}
         </ul>
+        {more ? (
+          <a className="session-detail-link tp-category-link" {...linkProps(more.href)}>
+            {more.label} <Arrow />
+          </a>
+        ) : null}
       </div>
     </section>
   );
@@ -92,31 +102,22 @@ export function TreatmentsPage() {
       <SiteHeader />
       <main id="main" className="tp">
         {/* A. Introduction */}
-        <section className="tp-intro" aria-labelledby="tp-h1">
-          <div className="tp-intro-text">
-            <h1 className="tp-h1" id="tp-h1">
-              {page.h1}
-            </h1>
-            <h2 className="tp-intro-heading">{page.intro.heading}</h2>
-            <p className="tp-lead">{page.intro.body}</p>
-            <a className="session-detail-link" {...linkProps(page.intro.help.href)}>
-              {page.intro.help.label} <Arrow />
-            </a>
-          </div>
-          <div
-            className="tp-photo tp-intro-photo"
-            style={{ backgroundColor: mediaColor(page.intro.image.src) }}
-          >
-            <img
-              {...responsive(page.intro.image.src, PHOTO_SIZES)}
-              alt={page.intro.image.alt}
-              style={{ objectPosition: page.intro.focus }}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </div>
-          {/* B. Category navigation: beside the introduction, so the four
-              categories are in view early (phones: before the photograph). */}
+        <PageHero
+          id="tp-h1"
+          eyebrow={page.intro.heading}
+          title={page.h1}
+          lead={page.intro.body}
+          image={page.intro.image}
+          focus={page.intro.focus}
+        >
+          <a className="session-detail-link" {...linkProps(page.intro.help.href)}>
+            {page.intro.help.label} <Arrow />
+          </a>
+        </PageHero>
+
+        <div className="tp-intro tp-jump">
+          {/* B. Category navigation: straight after the opening, so the four
+              categories are in view early. */}
           <nav className="tp-nav" aria-label={page.navLabel}>
             <ul>
               {treatmentCategories.map((category) => (
@@ -128,7 +129,7 @@ export function TreatmentsPage() {
               ))}
             </ul>
           </nav>
-        </section>
+        </div>
 
         {/* C. The four categories */}
         <div className="tp-categories">
@@ -139,7 +140,8 @@ export function TreatmentsPage() {
         </div>
 
         {/* D. Help choosing */}
-        <section className="tp-deciding" aria-labelledby="tp-deciding-heading">
+        <section className="tp-deciding has-leaf-ground" aria-labelledby="tp-deciding-heading">
+          <LeafGround image={7} />
           <div className="tp-deciding-inner">
             <h2 className="tp-section-title" id="tp-deciding-heading">
               {page.deciding.heading}
@@ -170,6 +172,9 @@ export function TreatmentsPage() {
             </ul>
           </div>
         </section>
+        {/* The homepage's closing invitation; with the footer beneath it,
+            one continuous botanical ground (FinalRitual.tsx). */}
+        <FinalRitual />
       </main>
       <SiteFooter />
     </LazyMotion>

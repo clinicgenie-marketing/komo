@@ -1,48 +1,86 @@
 /* ---------------------------------------------------------------------------
- * 02 Four treatments: Scalp Care, Deep Scalp Care, Hair Care, Scalp SPA.
+ * 02 Problems & Concerns: KOMO Concern Discovery ("What brings you to
+ * KOMO?"), on the Botanical Veil ground.
  *
- * A treatment menu. From 960px: an editorial two-column layout, the heading,
- * copy and four stacked treatment rows on the left (about 45%), one large
- * arched salon mirror on the right (about 55%) on a linen ledge. The mirror
- * shows the selected treatment (Scalp Care by default); hovering or
- * focusing a row previews its photograph in the stationary arch, marks the
- * row active and plays the mirror's light sweep once. Hover and focus only
- * preview. Below 960px: one vertical menu, each row a small arched
- * photograph, the name and an arrow.
+ * Three zones on a light botanical ground: the eyebrow, heading and
+ * supporting line, centred; five concerns on one straight line (tabs); and
+ * beneath them the selected concern.
  *
- * Each row is one button: a click, tap or Enter opens that treatment's
- * sessions in Section 03 at once, growing the photograph into the
- * full-screen scene (src/lib/reflection.ts): from the large mirror on
- * desktop, from the tapped row's own thumbnail in the one-column menu.
- * "Back to treatments" in Section 03 reverses it into the same place and
- * returns focus to the same row.
+ *   - Concerns 01–04 share the standard layout: one large photograph with a
+ *     point on it, a fine straight line and a scalp close-up; beside it the
+ *     concern in the visitor's words, a question, the explanation, the care
+ *     to explore and a link to that care's page. Below 1024px the
+ *     photograph comes first and the words follow.
+ *   - The fifth, Relaxation, is a showcase of two Scalp SPA services with a
+ *     layout of its own (concerns/RelaxationShowcase.tsx).
+ *
+ * THE GROUND. Two flat, pre-frosted pictures lie in the section, always
+ * mounted: leaf-ground-08 (concerns 01–04) and leaf-ground-03 over it,
+ * which fades in for Relaxation and out again (CSS opacity, about 1s), with
+ * a faint, still water-light. Between concerns 01–04 the ground does not
+ * change. On a mouse the ground drifts a few pixels towards the pointer, as
+ * one plane.
+ *
+ * SELECTING. Nothing changes by itself: no rotation, no hover preview. A
+ * concern is selected by its tab (click, tap, arrow keys, Home, End) or a
+ * sideways swipe on the photograph. The dot on the line slides to it; the
+ * photograph clears from frost over the one before; the point, line,
+ * close-up and words follow (CSS, overlapping, never blocking a click).
+ *
+ * THE CARE TO EXPLORE commits that care's treatment category
+ * (src/lib/treatmentChoice.ts) and grows the concern's photograph into
+ * Section 03's full-screen scene (src/lib/reflection.ts), exactly as
+ * "Explore" did before; "Back to treatments" there returns to the concern
+ * it was opened from.
  *
  * After Section 01's scroll sequence the section overlaps the hero's last
  * stretch (see `.hero.is-scrubbed + .concerns` in index.css): its content
  * (.concerns-stage) is held on screen, hidden, until Section 01's steam
- * fully covers the screen, then shown beneath it and revealed as the steam
- * clears, over a calm looping film of the wall and maidenhair.
- * Scrolling stays native throughout.
+ * fully covers the screen, then shown beneath it. As the steam clears the
+ * entrance plays.
  *
- * Reduced motion: no overlap and no steam; the menu sits in normal flow,
- * previews switch without a crossfade or sweep, and choosing a treatment
- * moves to Section 03 at once.
+ * Reduced motion: no overlap, steam, entrance or drift; a change switches
+ * at once.
  * ------------------------------------------------------------------------- */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
 import { CONCERNS_HEADING_ID } from "@/content/concerns";
 import {
-  TREATMENTS_HEADING,
-  TREATMENTS_LEAD,
-  treatmentById,
-  treatments,
-  type Treatment,
-  type TreatmentId,
-} from "@/content/treatments";
-import { chooseTreatment, getTreatment } from "@/lib/treatmentChoice";
-import { REFLECTION_ENTERED, enterReflection } from "@/lib/reflection";
+  CONCERN_DISCOVERY,
+  DEFAULT_CONCERN,
+  concerns,
+  type Concern,
+  type Relaxation,
+} from "@/content/concernDiscovery";
+import type { TreatmentId } from "@/content/treatments";
+import { chooseTreatment } from "@/lib/treatmentChoice";
+import { REFLECTION_CANCELLED, REFLECTION_ENTERED, enterReflection } from "@/lib/reflection";
 import { Arrow } from "@/components/Arrow";
-import { SIZES, mediaUrl, responsive } from "@/lib/media";
+import { TreatmentIcon } from "@/components/TreatmentIcon";
+import { SIZES, mediaColor, mediaEntry, responsive } from "@/lib/media";
+import { RelaxationShowcase } from "@/sections/concerns/RelaxationShowcase";
+
+/** The Botanical Veil grounds (public/images/backgrounds), used as they are. */
+const GROUND = "/images/backgrounds/leaf-ground-08.png";
+const GROUND_RELAXATION = "/images/backgrounds/leaf-ground-03.png";
+
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+const standard = concerns.filter((item): item is Concern => item.kind === "concern");
+const relaxation = concerns.find((item): item is Relaxation => item.kind === "relaxation")!;
+const COUNT = concerns.length;
+
+/** The concern the care to explore was last opened from, so the way back
+    from Section 03 lands on the same photograph and tab. */
+let lastOpened = DEFAULT_CONCERN;
+
+/** A treatment category's concern: the one it was opened from, else the
+    first that recommends it. */
+function concernOf(id: string) {
+  const opened = concerns[lastOpened];
+  if (opened.kind === "concern" && opened.care.treatment === id) return lastOpened;
+  return concerns.findIndex((item) => item.kind === "concern" && item.care.treatment === id);
+}
 
 /** Scroll position of Section 03's scene (the top of the sessions/range journey). */
 export function sessionsScrollY() {
@@ -51,8 +89,8 @@ export function sessionsScrollY() {
 }
 
 /**
- * Scroll position where Section 02's boxes are in place: its stage at rest,
- * just after the steam hold.
+ * Scroll position where Section 02 is in place: its stage at rest, just
+ * after the steam hold.
  */
 export function treatmentsScrollY() {
   const section = document.getElementById("concerns");
@@ -62,88 +100,37 @@ export function treatmentsScrollY() {
   return section.getBoundingClientRect().top + window.scrollY + hold;
 }
 
-/** Section 02's heading, copy, the other rows and the chosen row's name
-    and arrow (everything but the photograph that grows), plus the mirror's
-    ledge: faded while the chosen photograph grows (and restored on the way
-    back). */
-export function treatmentsRest(id: string) {
+/** Everything in Section 02 but the photograph that grows: faded while the
+    photograph opens Section 03 (and restored on the way back). */
+export function treatmentsRest(_id: string) {
   const section = document.getElementById("concerns");
   if (!section) return [];
   return Array.from(
     section.querySelectorAll<HTMLElement>(
-      [
-        ".concerns-heading",
-        ".concerns-lead",
-        ".treatments-skip",
-        ".treatment-mirror-ledge",
-        `.treatment-item:not(:has([data-treatment="${id}"]))`,
-        `.treatment-row[data-treatment="${id}"] > :not(.treatment-thumb)`,
-      ].join(", "),
+      ".concerns-grounds, .tshow-head, .tshow-nav, .cshow-info, .cshow-closeup, .cshow-note",
     ),
   );
 }
 
-/**
- * Section 02 holds here: the scroll position where its whole stage is on
- * screen (on phones, where the boxes stack taller than the screen, the
- * point that shows the last row).
- */
-export function treatmentsLockY() {
-  const stage = document.querySelector<HTMLElement>(".concerns-stage");
-  const extra = stage ? Math.max(0, stage.offsetHeight - window.innerHeight) : 0;
-  return treatmentsScrollY() + extra;
-}
-
-/** Releases Section 02's hold once (choosing a box or skipping). */
-let releaseLock: () => void = () => {};
-
-/** Starts the safety timeout that ends an opening (set by the component). */
-let armFallback: () => void = () => {};
-
-/** Scroll position where Section 04's range photograph has settled. */
-function productsScrollY() {
-  // The range's crossfade runs from Section 03's foot at 66% of the
-  // screen over 1.5 screens of scroll (SessionsAndRange.tsx); land just
-  // past its end, with the heading and hotspots in.
-  const sessions = document.getElementById("sessions");
-  const products = document.getElementById("products");
-  if (!sessions || !products) return window.scrollY;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return products.getBoundingClientRect().top + window.scrollY;
-  }
-  const foot = sessions.getBoundingClientRect().bottom + window.scrollY;
-  return foot - window.innerHeight * 0.66 + window.innerHeight * 1.6;
-}
-
-/** A treatment's row in the menu (the button; focus returns here). */
+/** A treatment's concern tab (focus returns here from Section 03). */
 export function treatmentBox(id: string) {
-  return document.querySelector<HTMLButtonElement>(`.treatment-row[data-treatment="${id}"]`);
+  const index = Math.max(0, concernOf(id));
+  return document.querySelectorAll<HTMLButtonElement>("#concerns .cnav-item")[index] ?? null;
 }
 
-const shown = (element: HTMLElement | null | undefined) =>
-  element && element.getClientRects().length ? element : null;
+/** The photograph's frame (one for the four standard concerns). */
+const photoFrame = () => document.querySelector<HTMLElement>(".tshow-photo");
 
-/**
- * The visible photograph a treatment's zoom starts from (and lands back
- * on): the large mirror's glass in the two-column layout, the row's own
- * arched thumbnail in the one-column menu (the other is display: none).
- */
-function treatmentSource(id: string) {
-  return (
-    shown(document.querySelector<HTMLElement>(".treatment-mirror-glass")) ??
-    shown(treatmentBox(id)?.querySelector<HTMLElement>(".treatment-thumb"))
-  );
-}
+/** Selects a treatment's concern at once, without the transition (set by
+    the component while it is mounted). */
+let showAtOnce: (index: number) => void = () => {};
 
-/** Puts a treatment's photograph in the mirror at once, without the
-    crossfade (set by the component while it is mounted). */
-let showInMirror: (id: TreatmentId) => void = () => {};
-
-/** The treatment's visible photograph, showing that treatment, brought into
-    view first if it is off screen (the one-column menu on short screens). */
+/** The frame, showing the treatment's concern photograph, brought into view
+    first if it is off screen (short screens, phones). */
 export function treatmentPhoto(id: TreatmentId) {
-  showInMirror(id);
-  const photo = treatmentSource(id);
+  const index = concernOf(id);
+  if (index >= 0) showAtOnce(index);
+  const photo = photoFrame();
   if (!photo) return null;
   const rect = photo.getBoundingClientRect();
   const top = 80;
@@ -159,10 +146,8 @@ export function treatmentPhoto(id: TreatmentId) {
 /** Full-screen copies already requested (one prefetch per photograph). */
 const prefetched = new Set<string>();
 
-/**
- * On hover or focus, fetch the full-screen size of a box's photograph, so
- * the zoom into Section 03 (reflection.ts) lands on a loaded picture.
- */
+/** Fetch the full-screen size of a photograph ahead of its zoom into
+    Section 03 (reflection.ts), so it lands on a loaded picture. */
 function prefetchFull(src: string) {
   if (prefetched.has(src)) return;
   prefetched.add(src);
@@ -174,323 +159,259 @@ function prefetchFull(src: string) {
   img.decode().catch(() => {});
 }
 
-/**
- * One treatment row: the whole row is one button. Hover (mouse or pen) and
- * keyboard focus preview it in the mirror; a click, tap or Enter opens it.
- */
-function TreatmentRow({
-  treatment,
-  active,
-  onPreview,
-  onOpen,
-}: {
-  treatment: Treatment;
-  active: boolean;
-  onPreview: (id: TreatmentId) => void;
-  onOpen: (id: TreatmentId) => void;
-}) {
-  return (
-    <li className="treatment-item">
-      <button
-        type="button"
-        className="treatment-row"
-        data-treatment={treatment.id}
-        data-active={active || undefined}
-        aria-controls="sessions"
-        onPointerEnter={(event) => {
-          // A touch has no hover: the tap itself opens the treatment.
-          if (event.pointerType === "touch") return;
-          onPreview(treatment.id);
-        }}
-        onFocus={() => onPreview(treatment.id)}
-        onTouchStart={() => prefetchFull(treatment.image.src)}
-        onClick={() => onOpen(treatment.id)}
-      >
-        {/* One-column menu only: the treatment's own arched photograph,
-            where its zoom starts. */}
-        <span className="treatment-thumb">
-          <img
-            {...responsive(treatment.image.src, SIZES.thumb)}
-            alt=""
-            style={{ objectPosition: treatment.focus }}
-            loading="lazy"
-            decoding="async"
-          />
-        </span>
-        <span className="treatment-row-name">{treatment.name}</span>
-        <Arrow />
-      </button>
-    </li>
-  );
-}
+/** Milliseconds: the photographs' frost-to-clarity change (index.css). */
+const CLEAR_MS = 1100;
+/** Milliseconds: the entrance, start to finish (index.css `tshow-in`). */
+const ENTRANCE_MS = 1700;
+
+/** Drawn width of the photograph (css px). */
+const PHOTO_SIZES = "(max-width: 1023px) 92vw, min(52vw, 660px)";
+/** Drawn width of a close-up (css px). */
+const CLOSEUP_SIZES = "(max-width: 1023px) 27vw, 190px";
+
+/** The frame's shape at every width (index.css `.tshow-photo`). */
+const FRAME_ASPECT = 5 / 4;
+/** The close-up's centre in the frame, per cent (index.css `.cshow-inset`):
+    where the line from the point ends. */
+const INSET_AT = { x: 18, y: 92.5 };
+
+/** The ground's drift towards the pointer, px each way from rest: one plane
+    (the pictures are flat), well inside their 16px overscan (index.css). */
+const DRIFT_PX = 7;
 
 /**
- * The large arched salon mirror (two-column layout only). All four
- * photographs stay mounted, stacked in the glass; the previewed one fades
- * in over the last. `instant` skips the crossfade (a treatment being
- * opened, or the way back), so the photograph that grows is always the one
- * chosen. Decorative: the rows carry the names and the navigation; the
- * caption on the ledge is a second way in for pointer users.
+ * Where a point on a photograph falls in the cropped frame, per cent. The
+ * frame shows the photograph as CSS `object-fit: cover` does, centred on
+ * `focus` (object-position).
  */
-function TreatmentMirror({
-  preview,
-  instant,
-  sweep,
-  onOpen,
-}: {
-  preview: TreatmentId;
-  instant: boolean;
-  sweep: number;
-  onOpen: (id: TreatmentId) => void;
-}) {
-  const current = treatmentById(preview);
-  return (
-    <div className="treatment-mirror" data-instant={instant || undefined}>
-      <div className="treatment-mirror-frame" aria-hidden="true">
-        <div className="treatment-mirror-glass">
-          {treatments.map((treatment) => (
-            <img
-              key={treatment.id}
-              className="treatment-mirror-photo"
-              data-treatment={treatment.id}
-              data-active={treatment.id === preview || undefined}
-              {...responsive(treatment.image.src, SIZES.mirror)}
-              alt=""
-              style={{ objectPosition: treatment.focus }}
-              loading="lazy"
-              decoding="async"
-            />
-          ))}
-          {/* The light sweep: re-mounted (key) to play once per preview. */}
-          <span key={sweep} className="treatment-sweep" data-play={sweep > 0 || undefined} />
-        </div>
-      </div>
-      <div className="treatment-mirror-ledge">
-        <button
-          type="button"
-          className="treatment-mirror-explore"
-          aria-controls="sessions"
-          // The rows already give keyboard and screen-reader access.
-          tabIndex={-1}
-          aria-hidden="true"
-          onClick={() => onOpen(preview)}
-        >
-          Explore {current.name}
-          <Arrow />
-        </button>
-      </div>
-    </div>
-  );
+function spotInFrame(src: string, focus: string, spot: { x: number; y: number }) {
+  const entry = mediaEntry(src);
+  const [fx, fy] = focus.split(" ").map((value) => parseFloat(value) / 100);
+  const aspect = entry ? entry.width / entry.height : FRAME_ASPECT;
+  if (aspect < FRAME_ASPECT) {
+    // Taller than the frame: cropped above and below.
+    const shown = aspect / FRAME_ASPECT;
+    return { x: spot.x * 100, y: ((spot.y - (1 - shown) * fy) / shown) * 100 };
+  }
+  const shown = FRAME_ASPECT / aspect;
+  return { x: ((spot.x - (1 - shown) * fx) / shown) * 100, y: spot.y * 100 };
 }
-
-const TREATMENTS_VIDEO = "/videos/treatments-wall.mp4";
-const TREATMENTS_POSTER = "/videos/treatments-wall.jpg";
 
 export function Concerns() {
+  const id = useId();
+  const tabId = (index: number) => `${id}-tab-${index}`;
+  const panelId = `${id}-panel`;
   const stageRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  // The treatment shown in the mirror and marked active: the one already
-  // selected (Scalp Care by default), then whichever row was last hovered
-  // or focused.
-  const [preview, setPreview] = useState<TreatmentId>(getTreatment);
-  // No crossfade: the mirror shows `preview` outright.
+  const photoRef = useRef<HTMLDivElement>(null);
+  const groundRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const [still, setStill] = useState(() => window.matchMedia(REDUCED_MOTION).matches);
+  // The selected concern, and the standard concern whose photograph and
+  // words were last on show (kept under Relaxation, so coming back to the
+  // standard layout never shows an empty frame).
+  const [active, setActive] = useState(DEFAULT_CONCERN);
+  const [shown, setShown] = useState(DEFAULT_CONCERN);
+  // The photograph beneath the one clearing in, until that one covers it.
+  const [under, setUnder] = useState<number | null>(null);
+  // A change made at once (the way back from Section 03).
   const [instant, setInstant] = useState(false);
-  // Counts previews; each one replays the mirror's light sweep.
-  const [sweep, setSweep] = useState(0);
-  // True from a treatment being opened until Section 03 has taken over:
-  // further previews and clicks are ignored, so nothing can swap the
-  // photograph mid-zoom.
+  const [seen, setSeen] = useState(false);
+  const underTimer = useRef(0);
+  // True from the care to explore until Section 03 has taken over: nothing
+  // may change the photograph mid-zoom.
   const opening = useRef(false);
 
+  const isRelaxation = concerns[active].kind === "relaxation";
+
+  useEffect(() => {
+    const query = window.matchMedia(REDUCED_MOTION);
+    const onChange = () => setStill(query.matches);
+    query.addEventListener("change", onChange);
+    return () => {
+      query.removeEventListener("change", onChange);
+      window.clearTimeout(underTimer.current);
+    };
+  }, []);
+
+  /** Select a concern. `atOnce`: no transition. */
+  const select = (index: number, atOnce = false) => {
+    if (opening.current && !atOnce) return;
+    const next = ((index % COUNT) + COUNT) % COUNT;
+    window.clearTimeout(underTimer.current);
+    setInstant(atOnce);
+    setActive(next);
+    if (concerns[next].kind !== "concern") return;
+    // The photograph before stays beneath the new one until it is clear.
+    const keep = !atOnce && !still && shown !== next;
+    setUnder(keep ? shown : null);
+    setShown(next);
+    if (keep) underTimer.current = window.setTimeout(() => setUnder(null), CLEAR_MS);
+  };
+
+  // The zoom into Section 03 and back (reflection.ts).
   useEffect(() => {
     let fallback = 0;
-    showInMirror = (id) => {
-      flushSync(() => {
-        setPreview(id);
-        setInstant(true);
-      });
-    };
+    showAtOnce = (index) => flushSync(() => select(index, true));
     const settled = () => {
       opening.current = false;
       window.clearTimeout(fallback);
     };
-    window.addEventListener(REFLECTION_ENTERED, settled);
-    // Exposed for open() below: a safety net if the zoom never reports in.
     armFallback = () => {
       window.clearTimeout(fallback);
       fallback = window.setTimeout(settled, 4000);
     };
+    window.addEventListener(REFLECTION_ENTERED, settled);
+    window.addEventListener(REFLECTION_CANCELLED, settled);
     return () => {
-      showInMirror = () => {};
+      showAtOnce = () => {};
       armFallback = () => {};
       window.clearTimeout(fallback);
       window.removeEventListener(REFLECTION_ENTERED, settled);
+      window.removeEventListener(REFLECTION_CANCELLED, settled);
     };
+    // `select` reads only state setters and refs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const previewTreatment = (id: TreatmentId) => {
-    if (opening.current) return;
-    prefetchFull(treatmentById(id).image.src);
-    setPreview(id);
-    setInstant(false);
-    setSweep((count) => count + 1);
-  };
-
-  const openTreatment = (id: TreatmentId) => {
-    if (opening.current) return;
-    const treatment = treatmentById(id);
-    // Commit the choice to the screen first: the mirror shows this
-    // treatment outright (even mid-crossfade from a rapid change of row),
-    // so the photograph that grows and the destination always match.
-    flushSync(() => {
-      setPreview(id);
-      setInstant(true);
-    });
-    const photo = treatmentSource(id);
-    chooseTreatment(id);
-    // Section 03 may be hidden (App.tsx): nothing to enter then.
+  /** The care to explore: commit its treatment category, then enter the
+      concern's photograph (Section 03). */
+  const openCare = (index: number) => {
+    const concern = concerns[index];
+    if (opening.current || concern.kind !== "concern") return;
+    lastOpened = index;
+    // The photograph that grows is the one on show: finish any change.
+    showAtOnce(index);
+    // Section 03 is put into the page now, before anything moves.
+    flushSync(() => chooseTreatment(concern.care.treatment));
+    const photo = photoRef.current;
     if (!photo || !document.getElementById("sessions")) return;
     opening.current = true;
     armFallback();
-    releaseLock();
-    // The zoom starts from the pixels already on screen when they are
-    // sharp enough (the mirror), so its first frame matches exactly.
-    const img =
-      photo.querySelector<HTMLImageElement>(`img[data-treatment="${id}"]`) ??
-      photo.querySelector<HTMLImageElement>("img");
+    const img = photo.querySelector<HTMLImageElement>(`.tshow-shot[data-concern="${concern.id}"]`);
     const poster = img && img.complete && img.naturalWidth >= 480 ? img.currentSrc : undefined;
     enterReflection({
       photo,
-      src: treatment.image.src,
-      focus: treatment.focus,
+      src: concern.image.src,
+      focus: concern.focus,
       poster,
-      fade: treatmentsRest(id),
+      fade: treatmentsRest(concern.care.treatment),
       targetY: sessionsScrollY,
       focusTarget: () => document.getElementById("sessions-heading"),
     });
   };
 
-  // Lock on arrival: scrolling down stops where the grid has settled, until
-  // a treatment is chosen or "Skip to products" is used. Scrolling up is
-  // never held; back above the lock it re-arms. Jumps (in-page links, the
-  // header's anchors, the zoom into Section 03) pass straight through.
+  // What can be seen: the section on screen, the stage revealed (it waits
+  // hidden under the hero's steam until Hero.tsx fades it in) and the tab
+  // visible. Drives the ground's drift and, as the steam clears, the
+  // entrance (index.css, `data-enter`).
   useEffect(() => {
-    let armed = true;
-    let lastY: number | null = null;
-    const limit = () => treatmentsLockY();
-    const held = () => armed && window.scrollY >= limit() - 1;
-    // A release holds for the length of the zoom: the sessions below change
-    // height as a treatment is chosen, which fires a scroll event while the
-    // page is still above the lock and would otherwise re-arm it.
-    let releasedAt = -Infinity;
-    releaseLock = () => {
-      armed = false;
-      releasedAt = performance.now();
-    };
-    const onScroll = () => {
-      const y = window.scrollY;
-      const at = limit();
-      if (!armed && y < at - 2 && performance.now() - releasedAt > 2000) armed = true;
-      const jump = lastY !== null && Math.abs(y - lastY) > window.innerHeight * 1.5;
-      if (jump && y > at) armed = false;
-      if (armed && lastY !== null && lastY <= at + 2 && y > at + 1) {
-        window.scrollTo({ top: at, behavior: "instant" });
-      }
-      lastY = window.scrollY;
-    };
-    const onWheel = (event: WheelEvent) => {
-      if (event.deltaY > 0 && held()) event.preventDefault();
-    };
-    let touchY = 0;
-    const onTouchStart = (event: TouchEvent) => {
-      touchY = event.touches[0]?.clientY ?? 0;
-    };
-    const onTouchMove = (event: TouchEvent) => {
-      if ((event.touches[0]?.clientY ?? 0) < touchY && held()) event.preventDefault();
-    };
-    const DOWN_KEYS = new Set(["ArrowDown", "PageDown", "End", " ", "Spacebar"]);
-    const onKey = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      // Space and Enter on a box or link belong to it.
-      if (event.key === " " && target?.closest("button, a, input, textarea")) return;
-      if (DOWN_KEYS.has(event.key) && !event.shiftKey && held()) event.preventDefault();
-    };
-    const onClick = (event: MouseEvent) => {
-      const link = (event.target as Element | null)?.closest?.("a[href^='#']");
-      if (link) armed = false;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
-    window.addEventListener("keydown", onKey);
-    document.addEventListener("click", onClick, true);
-    onScroll();
-    return () => {
-      releaseLock = () => {};
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
-      window.removeEventListener("keydown", onKey);
-      document.removeEventListener("click", onClick, true);
-    };
-  }, []);
-
-  const skip = (event: React.MouseEvent) => {
-    if (!document.getElementById("products")) return;
-    event.preventDefault();
-    releaseLock();
-    window.scrollTo({
-      top: productsScrollY(),
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    });
-  };
-
-  // The background film plays only while it can be seen: on screen, the
-  // stage revealed (it waits hidden under the hero's steam until Hero.tsx
-  // fades it in) and the tab visible. Not at all for visitors who prefer
-  // reduced motion (they see its still). It starts buffering a screen
-  // before it is reached; until then, or if it fails, the poster shows.
-  useEffect(() => {
-    const video = videoRef.current;
     const stage = stageRef.current;
-    if (!video || !stage) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!stage) return;
     let inView = false;
-    const sync = () => {
-      const show =
-        inView && !document.hidden && getComputedStyle(stage).visibility !== "hidden";
-      if (show && video.paused) video.play().catch(() => {});
-      else if (!show && !video.paused) video.pause();
-    };
-    const near = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && video.preload !== "auto") video.preload = "auto";
-      },
-      { rootMargin: "100% 0px" },
-    );
-    const seen = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      sync();
-    });
-    // GSAP reveals the stage through its inline style.
-    const revealed = new MutationObserver(sync);
-    near.observe(video);
-    seen.observe(video);
-    revealed.observe(stage, { attributes: true, attributeFilter: ["style"] });
-    document.addEventListener("visibilitychange", sync);
-    return () => {
-      near.disconnect();
-      seen.disconnect();
-      revealed.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-      video.pause();
-    };
-  }, []);
+    let entered = 0;
+    let revealedBefore: boolean | null = null;
 
-  // The stage's height, so a stage taller than the screen (phones: the
-  // boxes stack) is held by its top edge rather than its foot (index.css).
+    const revealed = () => getComputedStyle(stage).visibility !== "hidden";
+
+    /** The ground, the heading and its lines, the line of concerns, the
+        photograph, then the words. */
+    const playEntrance = () => {
+      window.clearTimeout(entered);
+      delete stage.dataset.enter;
+      void stage.offsetWidth;
+      stage.dataset.enter = "";
+      entered = window.setTimeout(() => delete stage.dataset.enter, ENTRANCE_MS + 100);
+    };
+
+    const sync = () => {
+      const isRevealed = revealed();
+      if (!still && revealedBefore === false && isRevealed) playEntrance();
+      revealedBefore = isRevealed;
+      setSeen(inView && isRevealed && !document.hidden);
+    };
+
+    const watch = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0.15 },
+    );
+    watch.observe(stage.querySelector(".cshow-main") ?? stage);
+    // GSAP reveals the stage through its inline style.
+    const reveal = new MutationObserver(sync);
+    reveal.observe(stage, { attributes: true, attributeFilter: ["style"] });
+    document.addEventListener("visibilitychange", sync);
+    sync();
+    return () => {
+      watch.disconnect();
+      reveal.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      window.clearTimeout(entered);
+      delete stage.dataset.enter;
+    };
+  }, [still]);
+
+  // The ground drifts a few pixels towards a mouse pointer and eases back
+  // to rest when it leaves (about 1.8s). One frame loop, running only while
+  // there is something to move; no React state. Not on touch, not with
+  // reduced motion, not while the section is out of sight.
+  useEffect(() => {
+    const stage = stageRef.current;
+    const ground = groundRef.current;
+    if (!stage || !ground || still || !seen) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    let toX = 0;
+    let toY = 0;
+    // Share of the remaining distance covered each frame: following, and
+    // (slower) returning.
+    let ease = 0.06;
+    const step = () => {
+      x += (toX - x) * ease;
+      y += (toY - y) * ease;
+      if (Math.abs(toX - x) < 0.02 && Math.abs(toY - y) < 0.02) {
+        x = toX;
+        y = toY;
+        frame = 0;
+      } else {
+        frame = requestAnimationFrame(step);
+      }
+      ground.style.transform = x || y ? `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)` : "";
+    };
+    const run = () => {
+      if (!frame) frame = requestAnimationFrame(step);
+    };
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const rect = stage.getBoundingClientRect();
+      // Away from the pointer, as something far behind glass would.
+      toX = -((event.clientX - rect.left) / rect.width - 0.5) * 2 * DRIFT_PX;
+      toY = -((event.clientY - rect.top) / rect.height - 0.5) * 2 * DRIFT_PX;
+      ease = 0.06;
+      run();
+    };
+    const onLeave = () => {
+      toX = 0;
+      toY = 0;
+      ease = 0.035;
+      run();
+    };
+    stage.addEventListener("pointermove", onMove, { passive: true });
+    stage.addEventListener("pointerleave", onLeave);
+    return () => {
+      stage.removeEventListener("pointermove", onMove);
+      stage.removeEventListener("pointerleave", onLeave);
+      cancelAnimationFrame(frame);
+      ground.style.transform = "";
+    };
+  }, [still, seen]);
+
+  // The stage's height, so a stage taller than the screen (phones) is held
+  // by its top edge rather than its foot (index.css).
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
@@ -501,12 +422,33 @@ export function Concerns() {
     return () => observer.disconnect();
   }, []);
 
+  // Tabs (horizontal): arrows, Home and End move the focus and select.
+  const onTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let next: number | null = null;
+    if (event.key === "ArrowRight") next = index === COUNT - 1 ? 0 : index + 1;
+    if (event.key === "ArrowLeft") next = index === 0 ? COUNT - 1 : index - 1;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = COUNT - 1;
+    if (next === null) return;
+    event.preventDefault();
+    select(next);
+    tabRefs.current[next]?.focus();
+  };
+
+  // Touch: a mostly horizontal swipe on the photograph selects the next or
+  // previous concern. Vertical movement stays the page's (touch-action:
+  // pan-y in index.css).
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+
+  const ground = responsive(GROUND, SIZES.full);
+  const groundRelaxation = responsive(GROUND_RELAXATION, SIZES.full);
+
   return (
     <section
       id="concerns"
       className="concerns"
       aria-labelledby={CONCERNS_HEADING_ID}
-      // The header stays a solid bar over the box photographs.
+      // The header stays a solid bar over the section.
       data-header-solid
     >
       {/* After the hero's sequence: scroll room over the hero's last stretch,
@@ -515,52 +457,228 @@ export function Concerns() {
       {/* The section's content. In normal flow this box has no effect
           (display: contents); after the hero's sequence it is held on
           screen and revealed through the steam (Hero.tsx, index.css). */}
-      <div className="concerns-stage" ref={stageRef}>
+      <div
+        className="concerns-stage"
+        ref={stageRef}
+        data-ground={isRelaxation ? "relaxation" : "standard"}
+        data-instant={instant || undefined}
+      >
+        {/* The Botanical Veil: warm ivory, the two flat botanical pictures
+            (both always in the page, so neither loads at the moment it is
+            wanted) and a faint water-light for Relaxation (index.css). */}
         <div className="concerns-ivory" aria-hidden="true">
-          {/* A calm, looping film of the wall, leaf shadows and maidenhair
-              (the hero's own light), playing only while on screen. Reduced
-              motion: its still frame. */}
-          <video
-            className="concerns-video"
-            ref={videoRef}
-            src={TREATMENTS_VIDEO}
-            poster={mediaUrl(TREATMENTS_POSTER, window.innerWidth)}
-            muted
-            loop
-            playsInline
-            preload="none"
-          />
-        </div>
-        <div className="treatment-menu">
-          <div className="treatment-menu-copy">
-            <h2 className="concerns-heading" id={CONCERNS_HEADING_ID}>
-              {TREATMENTS_HEADING}
-            </h2>
-            <p className="concerns-lead">{TREATMENTS_LEAD}</p>
-            <ul className="treatments">
-              {treatments.map((treatment) => (
-                <TreatmentRow
-                  key={treatment.id}
-                  treatment={treatment}
-                  active={treatment.id === preview}
-                  onPreview={previewTreatment}
-                  onOpen={openTreatment}
-                />
-              ))}
-            </ul>
-            {/* The hold's way out: straight on to the product range. */}
-            <a className="treatments-skip" href="#products" onClick={skip}>
-              Skip to products <Arrow />
-            </a>
+          <div className="concerns-grounds" ref={groundRef}>
+            <img
+              {...ground}
+              className="concerns-botanical"
+              alt=""
+              decoding="async"
+              draggable={false}
+            />
+            <img
+              {...groundRelaxation}
+              className="concerns-botanical concerns-botanical--relaxation"
+              alt=""
+              decoding="async"
+              draggable={false}
+            />
           </div>
-          <TreatmentMirror
-            preview={preview}
-            instant={instant}
-            sweep={sweep}
-            onOpen={openTreatment}
-          />
+          <span className="concerns-water" />
+        </div>
+
+        <div className="tshow cshow">
+          {/* Zone A: heading and supporting line. */}
+          <header className="tshow-head">
+            <h2 className="concerns-heading" id={CONCERNS_HEADING_ID}>
+              {CONCERN_DISCOVERY.heading}
+            </h2>
+            <p className="concerns-lead">{CONCERN_DISCOVERY.lead}</p>
+          </header>
+
+          {/* Zone B: the five concerns on one straight line. The dot is one
+              element: it slides along the line to the selected concern. */}
+          <div className="tshow-nav">
+            <div
+              className="cnav"
+              role="tablist"
+              aria-labelledby={CONCERNS_HEADING_ID}
+              style={{ "--at": active } as CSSProperties}
+            >
+              <span className="cnav-line" aria-hidden="true" />
+              <span className="cnav-marker" aria-hidden="true" />
+              {concerns.map((concern, index) => (
+                <button
+                  key={concern.id}
+                  type="button"
+                  role="tab"
+                  id={tabId(index)}
+                  className="cnav-item"
+                  aria-selected={index === active}
+                  aria-controls={panelId}
+                  tabIndex={index === active ? 0 : -1}
+                  ref={(node) => {
+                    tabRefs.current[index] = node;
+                  }}
+                  onClick={() => select(index)}
+                  onKeyDown={(event) => onTabKey(event, index)}
+                >
+                  <span className="cnav-dot" aria-hidden="true" />
+                  <span className="cnav-name">{concern.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Zone C: the selected concern. The standard layout and the
+              Relaxation showcase are separate; only the selected one can be
+              seen or reached. */}
+          <div className="cshow-main" role="tabpanel" id={panelId} aria-labelledby={tabId(active)}>
+            <div
+              className="cshow-standard"
+              data-active={!isRelaxation || undefined}
+              inert={isRelaxation}
+            >
+              <div className="cshow-figure">
+                <div className="cshow-frame">
+                  {/* One frame for the four photographs. It never moves or
+                    changes size; the selected photograph clears from frost
+                    over the one before (index.css). */}
+                  <div
+                    className="tshow-photo"
+                    ref={photoRef}
+                    style={{ backgroundColor: mediaColor(standard[0].image.src) }}
+                    onPointerDown={(event) => {
+                      if (event.pointerType === "mouse") return;
+                      swipe.current = { x: event.clientX, y: event.clientY };
+                    }}
+                    onPointerUp={(event) => {
+                      const from = swipe.current;
+                      swipe.current = null;
+                      if (!from) return;
+                      const dx = event.clientX - from.x;
+                      const dy = event.clientY - from.y;
+                      if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+                      select(active + (dx < 0 ? 1 : -1));
+                    }}
+                    onPointerCancel={() => {
+                      swipe.current = null;
+                    }}
+                  >
+                    {standard.map((concern, index) => {
+                      const entry = mediaEntry(concern.image.src);
+                      return (
+                        <img
+                          key={concern.id}
+                          {...responsive(concern.image.src, PHOTO_SIZES)}
+                          className="tshow-shot"
+                          data-concern={concern.id}
+                          data-state={
+                            index === shown ? "on" : index === under ? "under" : undefined
+                          }
+                          width={entry?.width}
+                          height={entry?.height}
+                          alt={concern.image.alt}
+                          aria-hidden={index === shown ? undefined : true}
+                          style={{ objectPosition: concern.focus }}
+                          // The first photograph is wanted at once; the rest
+                          // are fetched behind it, ready before their turn.
+                          fetchPriority={index === 0 ? "high" : "low"}
+                          decoding="async"
+                          draggable={false}
+                        />
+                      );
+                    })}
+                  </div>
+
+                  {/* The point on the photograph, the fine straight line and
+                    the close-up it leads to: the selected concern's only,
+                    drawn afresh each time (keyed). */}
+                  {standard.map((concern, index) => {
+                    if (index !== shown || !concern.closeUp) return null;
+                    const at = spotInFrame(concern.image.src, concern.focus, concern.closeUp.spot);
+                    // The line, from the point to the close-up's centre: its
+                    // length (per cent of the frame's width) and its angle.
+                    const dx = INSET_AT.x - at.x;
+                    const dy = (INSET_AT.y - at.y) / FRAME_ASPECT;
+                    return (
+                      <div key={concern.id} className="cshow-closeup" aria-hidden="true">
+                        <span
+                          className="cshow-link"
+                          style={{
+                            left: `${at.x}%`,
+                            top: `${at.y}%`,
+                            width: `${Math.hypot(dx, dy)}%`,
+                            rotate: `${Math.atan2(dy, dx)}rad`,
+                          }}
+                        />
+                        <span
+                          className="cshow-spot"
+                          style={{ left: `${at.x}%`, top: `${at.y}%` }}
+                        />
+                        <span className="cshow-inset">
+                          <img
+                            {...responsive(concern.closeUp.image.src, CLOSEUP_SIZES)}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            draggable={false}
+                          />
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+                {/* The AI illustration note, beside the close-up it is
+                    about. The room is kept for a concern without one, so
+                    nothing moves. */}
+                <p className="cshow-note" key={standard[shown].id}>
+                  {/* The close-up note is not shown (text kept in
+                      concernDiscovery.ts, CLOSE_UP_NOTE). */}
+                </p>
+              </div>
+
+              {/* The words. All four lie in one cell, so the tallest sets
+                  the height and nothing moves as they change. Only the one
+                  on show can be reached. */}
+              <div className="cshow-info">
+                {standard.map((concern, index) => (
+                  <div
+                    key={concern.id}
+                    className="cshow-panel"
+                    data-active={index === shown || undefined}
+                    inert={index !== shown}
+                  >
+                    <h3 className="cshow-title">{concern.heading}</h3>
+                    {concern.question ? <p className="cshow-question">{concern.question}</p> : null}
+                    <div className="cshow-body">
+                      {concern.body.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      className="session-request cshow-care"
+                      onPointerEnter={() => prefetchFull(concern.image.src)}
+                      onClick={() => openCare(index)}
+                    >
+                      <TreatmentIcon id={concern.care.treatment} />
+                      <span className="cshow-care-words">
+                        <span className="cshow-care-name">{concern.care.label}</span>
+                      </span>
+                      <Arrow down />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <RelaxationShowcase relaxation={relaxation} active={isRelaxation} />
+          </div>
         </div>
       </div>
     </section>
   );
 }
+
+/** Starts the safety timeout that ends an opening (set by the component). */
+let armFallback: () => void = () => {};

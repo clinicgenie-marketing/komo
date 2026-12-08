@@ -41,8 +41,19 @@ export type MenuSession = {
 export const TREATMENTS_HEADING = "What brings you in?";
 /** DRAFT sub-description beneath the heading (no approved copy yet in
     docs/content/KOMO_Homepage_Content.md); confirm or replace. */
-export const TREATMENTS_LEAD = "Choose the area you’d like to focus on, and see the care that suits it.";
+export const TREATMENTS_LEAD =
+  "Choose the area you’d like to focus on, and see the care that suits it.";
 export const BACK_TO_TREATMENTS = "Back to treatments";
+/** Section 03: the link from a treatment's sessions to its own page. */
+export const LEARN_MORE = "Learn more";
+/** Each treatment's page (src/content/treatmentSubpages.ts); Featured
+    Treatment has none yet, so it shows no link. */
+export const TREATMENT_PAGES: Partial<Record<TreatmentId, string>> = {
+  "scalp-care": "/treatments/scalp-care/",
+  "deep-scalp-care": "/treatments/deep-scalp-care/",
+  "hair-care": "/treatments/hair-care/",
+  "scalp-spa": "/treatments/scalp-spa/",
+};
 /** Shown in Section 03 for a treatment with no approved sessions yet. */
 export const SESSIONS_MISSING = "Sessions for this treatment will be listed here soon.";
 
@@ -172,7 +183,39 @@ export const treatments: Treatment[] = [
   },
 ];
 
-/** Section 03 opens this one for a visitor who scrolls on without choosing. */
-export const DEFAULT_TREATMENT: TreatmentId = "scalp-care";
+/**
+ * Short introductions for the five categories (Section 02's right-hand
+ * column). DRAFT: written from the treatment menu (what each category's
+ * treatments are for and include), not yet approved copy; confirm or
+ * replace. A category without one shows a plain summary of its menu.
+ */
+export const categoryIntros: Partial<Record<TreatmentId, string>> = {
+  "scalp-care":
+    "Care chosen for how your scalp feels today, from hydrating and soothing to oil balancing, dandruff and itch relief, and hair thinning control.",
+  "deep-scalp-care":
+    "Longer, more intensive treatments for hair loss, greying and scalp ageing, each with time to ease scalp tightness and stress.",
+  "hair-care":
+    "Care for the hair itself: frizz and dryness, dullness and breakage, and hair left fragile by perming, colouring or heat styling.",
+  "scalp-spa":
+    "Time to unwind at the basin, with aromatherapy, waterfall hydro-massage and warm steaming, or meridian head massage and scalp gua sha.",
+  "featured-treatment":
+    "Focused treatments to add to your visit: a pre-cleanse or exfoliating cleanse for build-up and oiliness, and tension relief for the neck and shoulders.",
+};
+
+const COUNT_WORDS = ["", "One treatment", "Two treatments", "Three treatments", "Four treatments"];
+
+export function categoryIntro(treatment: Treatment) {
+  return categoryIntros[treatment.id] ?? categorySummary(treatment);
+}
+
+/** A category's menu in a line: "Two treatments, 45 to 60 minutes." */
+export function categorySummary(treatment: Treatment) {
+  const count = COUNT_WORDS[treatment.sessions.length] ?? `${treatment.sessions.length} treatments`;
+  const minutes = treatment.sessions.map((session) => session.minutes);
+  if (!minutes.length || minutes.some((value) => value === null)) return `${count}.`;
+  const low = Math.min(...(minutes as number[]));
+  const high = Math.max(...(minutes as number[]));
+  return low === high ? `${count}, ${low} minutes.` : `${count}, ${low} to ${high} minutes.`;
+}
 
 export const treatmentById = (id: TreatmentId) => treatments.find((item) => item.id === id)!;

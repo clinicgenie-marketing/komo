@@ -25,14 +25,14 @@
  *   102–265  hold on hero-2 with the approach copy, long enough to read
  *   245–350  fading to hero-3 over 267–327; the approach copy fades out (265–330)
  *   350–505  hold on hero-3. Once hero-3 is fully in (by the scrubbed
- *            timeline, not the raw scroll), the heading "Understand your
- *            scalp" fades in; 1.5 s later the scalp concern showcase
- *            (HeroConcerns.tsx) plays in ONCE (timed, not scrubbed): a dot
- *            on her scalp, a fine line drawn left from it to the first
- *            card, then down beside the stack, each card revealed from
- *            right to left, in place, as its branch arrives; all readable
- *            by about 850ms, then the line softens. Phones: no dot or
- *            line; the cards reveal top to bottom the same way.
+ *            timeline, not the raw scroll), the photograph is left alone
+ *            for a moment; the eyebrow and "Understand your scalp" rise in
+ *            from about 1 s, and from 1.5 s the scalp concern showcase
+ *            (HeroConcerns.tsx) plays in ONCE (timed, not scrubbed), one
+ *            concern every 0.8 s: its point appears on her scalp, its own
+ *            curved line is drawn to its close-up, the close-up is
+ *            unmasked and its words rise in. Phones: no points or lines;
+ *            the rows arrive top to bottom.
  *            Scrolling back before 350 fades the block out; returning
  *            shows the finished layout at once. Scrolling down stops at
  *            505 until all three cards are in and have been on screen for
@@ -57,6 +57,7 @@
  * copy, then hero-3 with the concerns, in normal flow; no steam. Section
  * 02 follows in flow.
  * ------------------------------------------------------------------------- */
+import { linkProps } from "@/content/routes";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { gsap } from "gsap";
@@ -144,8 +145,8 @@ const CONCERNS_OUT = 640;
     screen moves up with the scroll (photograph and cards together). */
 const FLOW_AT = 375;
 
-/** The concern line's opacity once the entrance has settled. */
-const LINE_REST = 0.5;
+/** Seconds between one concern's entrance beginning and the next's. */
+const CONCERN_EVERY = 0.8;
 
 /** hero-3's film plays slowed, so the water falls calmly. */
 const FILM_RATE = 0.5;
@@ -244,7 +245,10 @@ function prefersLightMedia() {
   const connection = (
     navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
   ).connection;
-  return !!connection && (connection.saveData === true || /(^|-)(2g|3g)$/.test(connection.effectiveType ?? ""));
+  return (
+    !!connection &&
+    (connection.saveData === true || /(^|-)(2g|3g)$/.test(connection.effectiveType ?? ""))
+  );
 }
 
 /* -------------------------------- Section -------------------------------- */
@@ -265,8 +269,7 @@ export function Hero() {
     const canvas = steamCanvasRef.current;
     if (still || !canvas) return;
     const input = steamInputRef.current;
-    steamRef.current =
-      createSteam(canvas, input) ??
+    steamRef.current = createSteam(canvas, input) ??
       // No WebGL: a soft layered cream veil, same scroll timing.
       {
         wake: () => {
@@ -342,7 +345,12 @@ export function Hero() {
       // nothing shows through), eased in and out, centred on 72 and 297.
       const fade = (layer: HTMLElement | null, at: number) => {
         if (layer) {
-          tl.fromTo(layer, { autoAlpha: 0 }, { autoAlpha: 1, duration: FADE, ease: "power2.inOut" }, at - FADE / 2);
+          tl.fromTo(
+            layer,
+            { autoAlpha: 0 },
+            { autoAlpha: 1, duration: FADE, ease: "power2.inOut" },
+            at - FADE / 2,
+          );
         }
       };
       fade(second, 72); // 42–102
@@ -373,7 +381,8 @@ export function Hero() {
         .to(steamInput, { clear: 1, duration: 150, ease: "sine.inOut", onUpdate: wakeSteam }, 780);
 
       // The concerns, line and dot fade as the vapour passes over them.
-      if (concerns) tl.to(concerns, { autoAlpha: 0, duration: 60, ease: "sine.inOut" }, CONCERNS_OUT);
+      if (concerns)
+        tl.to(concerns, { autoAlpha: 0, duration: 60, ease: "sine.inOut" }, CONCERNS_OUT);
 
       // At full cover, Section 02 takes the screen beneath the steam.
       if (nextStage) {
@@ -382,101 +391,108 @@ export function Hero() {
       tl.set({}, {}, TRACK);
 
       // 01c The showcase (HeroConcerns.tsx): timed, not scrubbed, and played
-      // ONCE. Its cue is hero-3 settling (THIRD_IN) plus 1.5 s; the heading
-      // is readable before it. From the cue, on wide screens:
-      //   0–150ms    a dot fades in on her scalp
-      //   100–400ms  a fine line is drawn left from it to the first card
-      //   400ms      card 1 is revealed right to left, in place (250ms)
-      //   400–600ms  the line runs down beside the stack; card 2 at 500ms
-      //              and card 3 at 600ms, as their branches arrive
-      //   850ms      all three readable; the line softens
-      // Phones: no dot or line; the cards reveal top to bottom the same way.
+      // ONCE. From hero-3 settling (THIRD_IN):
+      //   0–1.5 s    the photograph alone
+      //   0.95 s     the eyebrow and heading rise in (0.7 s), overlapping
+      //   1.5 s      concern 1, then 2 at 2.3 s and 3 at 3.1 s. Each, from
+      //              its own cue: its scalp point appears and its ring
+      //              opens; its line is drawn from the scalp to the
+      //              close-up; the close-up is unmasked; its words rise in.
+      // Phones: no points or lines; each row's close-up and words the same.
       const block = concerns;
-      const heading = block?.querySelector<HTMLElement>(".hero-concern-heading") ?? null;
-      const cardEls = gsap.utils.toArray<HTMLElement>(".hero-concerns .hero-concern");
-      const dot = block?.querySelector<HTMLElement>(".hero-connector-dot") ?? null;
-      const lineGroup = block?.querySelector<SVGGElement>(".hero-connector-rest") ?? null;
-      const [stem, branch2, branch3] = Array.from(
-        lineGroup?.querySelectorAll<SVGPathElement>("path") ?? [],
-      );
-      const lines = [stem, branch2, branch3].filter(Boolean);
-      // Everything of the block's that comes and goes with hero-3 (the
-      // block itself belongs to the steam's fade below).
-      const presence = block
+      const headEls = block
         ? Array.from(
-            block.querySelectorAll<HTMLElement>(
-              ".hero-concern-list, .hero-connector, .hero-concern-previews",
-            ),
+            block.querySelectorAll<HTMLElement>(".hero-concern-eyebrow, .hero-concern-heading"),
           )
         : [];
+      const cardEls = gsap.utils.toArray<HTMLElement>(".hero-concerns .hero-concern");
+      const pick = <T extends Element>(selector: string) =>
+        Array.from(block?.querySelectorAll<T>(selector) ?? []);
+      const textEls = pick<HTMLElement>(".hero-concern-text");
+      const thumbEls = pick<HTMLElement>(".hero-concern-thumb");
+      const spotEls = pick<HTMLElement>(".hero-hotspot");
+      const tipEls = pick<HTMLElement>(".hero-line-end");
+      const lineEls = pick<SVGPathElement>(".hero-line");
+      // Everything of the block's that comes and goes with hero-3 (the
+      // block itself belongs to the steam's fade below).
+      const presence = pick<HTMLElement>(".hero-concern-list, .hero-connector");
 
-      const markRevealed = (card: HTMLElement) => {
-        // The mask is dropped (index.css) and the living image may begin.
-        card.dataset.revealed = "";
-        card.dataset.living = "";
-      };
       /** Before the entrance: nothing of it shows. */
       const resetReveal = () => {
-        if (heading) gsap.set(heading, { autoAlpha: 0, y: 6 });
-        gsap.set(cardEls, { autoAlpha: 0, "--reveal": 0 });
-        for (const card of cardEls) {
-          delete card.dataset.revealed;
-          delete card.dataset.living;
-        }
-        if (dot) gsap.set(dot, { autoAlpha: 0, scale: 0.4 });
-        gsap.set(lines, { "--draw": 0 });
-        if (lineGroup) gsap.set(lineGroup, { opacity: 1 });
+        gsap.set(headEls, { autoAlpha: 0, y: 12 });
+        gsap.set(textEls, { autoAlpha: 0, y: 10 });
+        gsap.set(thumbEls, { autoAlpha: 0, "--reveal": 0 });
+        gsap.set(spotEls, { autoAlpha: 0, scale: 0.4, "--ring": 0 });
+        gsap.set(tipEls, { autoAlpha: 0 });
+        gsap.set(lineEls, { "--draw": 0 });
+        for (const card of cardEls) delete card.dataset.revealed;
       };
       /** The finished layout, at once. */
       const settleReveal = () => {
-        if (heading) gsap.set(heading, { autoAlpha: 1, y: 0 });
-        gsap.set(cardEls, { autoAlpha: 1, "--reveal": 1 });
-        cardEls.forEach(markRevealed);
-        if (dot) gsap.set(dot, { autoAlpha: 1, scale: 1 });
-        gsap.set(lines, { "--draw": 1 });
-        if (lineGroup) gsap.set(lineGroup, { opacity: LINE_REST });
+        gsap.set(headEls, { autoAlpha: 1, y: 0 });
+        gsap.set(textEls, { autoAlpha: 1, y: 0 });
+        gsap.set(thumbEls, { autoAlpha: 1, "--reveal": 1 });
+        gsap.set(spotEls, { autoAlpha: 1, scale: 1, "--ring": 1 });
+        gsap.set(tipEls, { autoAlpha: 1 });
+        gsap.set(lineEls, { "--draw": 1 });
+        for (const card of cardEls) card.dataset.revealed = "";
       };
       const buildReveal = () => {
         const phone = window.matchMedia(HERO_PHONE).matches;
         const timeline = gsap.timeline({ paused: true });
+        // One easing for the whole sequence: a long, soft settle.
+        const ease = "power3.out";
         if (phone) {
-          // The line is not shown on phones; it is left finished, in case
-          // the screen is turned later.
-          if (dot) timeline.set(dot, { autoAlpha: 1, scale: 1 }, 0);
-          timeline.set(lines, { "--draw": 1 }, 0);
-          if (lineGroup) timeline.set(lineGroup, { opacity: LINE_REST }, 0);
-        } else {
-          if (dot) {
-            timeline.to(dot, { autoAlpha: 1, scale: 1, duration: 0.15, ease: "sine.out" }, 0);
-          }
-          if (stem) {
-            timeline.to(stem, { "--draw": 1, duration: 0.3, ease: "power1.inOut" }, 0.1);
-          }
-          if (branch2) {
-            timeline.to(branch2, { "--draw": 1, duration: 0.1, ease: "none" }, 0.4);
-          }
-          if (branch3) {
-            timeline.to(branch3, { "--draw": 1, duration: 0.1, ease: "none" }, 0.5);
-          }
-          if (lineGroup) {
-            timeline.to(lineGroup, { opacity: LINE_REST, duration: 0.6, ease: "sine.inOut" }, 0.85);
-          }
+          // Points and lines are not shown on phones; they are left
+          // finished, in case the screen is turned later.
+          timeline.set(spotEls, { autoAlpha: 1, scale: 1, "--ring": 1 }, 0);
+          timeline.set(tipEls, { autoAlpha: 1 }, 0);
+          timeline.set(lineEls, { "--draw": 1 }, 0);
         }
         cardEls.forEach((card, i) => {
-          const at = phone ? i * 0.15 : 0.4 + i * 0.1;
-          // In place: a feathered mask opens from the right edge (--reveal,
-          // index.css) under a gentle fade, so the thumbnail resolves last.
-          timeline.to(card, { autoAlpha: 1, duration: 0.18, ease: "sine.out" }, at);
-          timeline.to(
-            card,
-            {
-              "--reveal": 1,
-              duration: 0.25,
-              ease: "power1.out",
-              onComplete: () => markRevealed(card),
-            },
-            at,
-          );
+          // Phones have no line to wait for.
+          const at = i * (phone ? 0.35 : CONCERN_EVERY);
+          let photoAt = at;
+          if (!phone) {
+            const spot = spotEls[i];
+            if (spot) {
+              timeline.to(spot, { autoAlpha: 1, scale: 1, duration: 0.45, ease }, at);
+              timeline.to(spot, { "--ring": 1, duration: 0.8, ease }, at + 0.1);
+            }
+            if (lineEls[i]) {
+              timeline.to(
+                lineEls[i],
+                { "--draw": 1, duration: 0.75, ease: "power2.inOut" },
+                at + 0.2,
+              );
+            }
+            if (tipEls[i]) {
+              timeline.to(tipEls[i], { autoAlpha: 1, duration: 0.3, ease: "sine.out" }, at + 0.8);
+            }
+            photoAt = at + 0.7;
+          }
+          // The close-up: a feathered mask opens from the side its line
+          // arrives at (--reveal, index.css), under a gentle fade.
+          if (thumbEls[i]) {
+            timeline.to(thumbEls[i], { autoAlpha: 1, duration: 0.3, ease: "sine.out" }, photoAt);
+            timeline.to(thumbEls[i], { "--reveal": 1, duration: 0.7, ease: "power2.out" }, photoAt);
+          }
+          if (textEls[i]) {
+            timeline.to(
+              textEls[i],
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.7,
+                ease,
+                onComplete: () => {
+                  // The mask is dropped (index.css).
+                  card.dataset.revealed = "";
+                },
+              },
+              photoAt + 0.2,
+            );
+          }
         });
         return timeline;
       };
@@ -523,8 +539,7 @@ export function Hero() {
         if (on) {
           film.defaultPlaybackRate = film.playbackRate = FILM_RATE;
           film.play().catch(() => {});
-        }
-        else film.pause();
+        } else film.pause();
       };
       // The living images run only while hero-3's concerns are on screen
       // (from hero-3 settling until the vapour has covered them).
@@ -571,16 +586,17 @@ export function Hero() {
             // Returning: the completed layout, at once.
             presenceFade = gsap.to(presence, { autoAlpha: 1, duration: 0.3, ease: "sine.out" });
           } else {
-            // First arrival: the heading, then the entrance on its cue.
+            // First arrival: the photograph alone, then the heading, then
+            // the entrance on its cue.
             gsap.set(presence, { autoAlpha: 1 });
-            if (heading) {
-              presenceFade = gsap.to(heading, {
-                autoAlpha: 1,
-                y: 0,
-                duration: 0.5,
-                ease: "sine.out",
-              });
-            }
+            presenceFade = gsap.to(headEls, {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.7,
+              delay: 0.95,
+              stagger: 0.1,
+              ease: "power3.out",
+            });
             wait = gsap.delayedCall(1.5, () => {
               if (tl.time() < CONCERNS_OUT) playReveal();
             });
@@ -614,8 +630,7 @@ export function Hero() {
 
       // Scroll position where the steam begins (timeline time STEAM_AT).
       // A few steps short of it, so not a wisp shows while the hold is on.
-      const holdY = () =>
-        trigger.start + ((STEAM_AT - 6) / TRACK) * (trigger.end - trigger.start);
+      const holdY = () => trigger.start + ((STEAM_AT - 6) / TRACK) * (trigger.end - trigger.start);
       // Jumps skip the hold: an in-page link (header menu, booking), a
       // hash change, or any jump of more than a screen in one step (e.g.
       // a treatment box entering Section 03). Back above the hold, it
@@ -706,10 +721,7 @@ export function Hero() {
         readyTimer?.kill();
         flowObserver.disconnect();
         stage?.style.removeProperty("--hero-flow");
-        for (const card of cardEls) {
-          delete card.dataset.revealed;
-          delete card.dataset.living;
-        }
+        for (const card of cardEls) delete card.dataset.revealed;
         window.removeEventListener("scroll", onScroll);
         window.removeEventListener("wheel", onWheel);
         window.removeEventListener("touchstart", onTouchStart);
@@ -744,7 +756,7 @@ export function Hero() {
           {paragraph}
         </p>
       ))}
-      <a className="hero-approach-link" href={approach.link.href}>
+      <a className="hero-approach-link" {...linkProps(approach.link.href)}>
         {approach.link.label} <Arrow />
       </a>
     </div>
@@ -828,7 +840,9 @@ export function Hero() {
                   <video
                     className="hero-photo hero-photo-third hero-photo-close"
                     src={images.hero.third.video ?? undefined}
-                    poster={later ? mediaUrl(images.hero.third.src, window.innerWidth * 1.2) : undefined}
+                    poster={
+                      later ? mediaUrl(images.hero.third.src, window.innerWidth * 1.2) : undefined
+                    }
                     muted
                     loop
                     playsInline
@@ -850,10 +864,10 @@ export function Hero() {
           <p className="hero-title">{hero.title}</p>
           <p className="hero-lead">{hero.lead}</p>
           <div className="hero-actions">
-            <a className="session-request hero-primary" href={hero.primary.href}>
+            <a className="session-request hero-primary" {...linkProps(hero.primary.href)}>
               {hero.primary.label} <Arrow />
             </a>
-            <a className="session-detail-link hero-secondary" href={hero.secondary.href}>
+            <a className="session-detail-link hero-secondary" {...linkProps(hero.secondary.href)}>
               {hero.secondary.label} <Arrow />
             </a>
           </div>

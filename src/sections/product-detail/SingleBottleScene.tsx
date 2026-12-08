@@ -1,4 +1,5 @@
-/* PRESERVED for the individual Scalp Oil Balancing Essence page (a later
+/* Mounted on /products-and-ingredients/ (src/pages/ProductsAndIngredients.tsx),
+ * and PRESERVED for the individual Scalp Oil Balancing Essence page (a later
  * build). Not mounted on the homepage since Section 05 became the product
  * range still (src/sections/ProductRange.tsx). Its styles stay in index.css
  * (".product…", ".bottle…", ".name-line…", ".ingredient…"), its assets in
@@ -23,12 +24,14 @@
  * paragraph and links in reading order, with no pinning.
  * The product name is exposed to screen readers once, in full.
  * ------------------------------------------------------------------------- */
+import { linkProps } from "@/content/routes";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Arrow } from "@/components/Arrow";
 import { WaveCorner } from "@/components/WaveCorner";
 import { PLACEHOLDER_LABEL, bottle, product } from "@/content/product";
+import { SIZES, responsive } from "@/lib/media";
 import { headerHeight } from "@/lib/stage";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -61,7 +64,7 @@ function PlaceholderBottle({ viewBox = "0 0 200 520" }: { viewBox?: string }) {
           <stop offset="0.32" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
         <mask id={`${id}-wordmark`} style={{ maskType: "alpha" }}>
-          <image href="/images/komo-wordmark.svg" x="56" y="214" width="88" height="21.4" />
+          <image href="/images/brand/komo-wordmark.svg" x="56" y="214" width="88" height="21.4" />
         </mask>
       </defs>
       <rect x="72" y="0" width="56" height="52" rx="7" fill="#26352c" />
@@ -210,14 +213,14 @@ function Ingredients() {
   ));
 }
 
-function ProductInfo() {
+function ProductInfo({ links }: { links: boolean }) {
   return (
     <div className="product-info">
       <p>{product.body}</p>
-      <ul className="visit-links">
+      <ul className="visit-links" hidden={!links}>
         {product.links.map((link) => (
           <li key={link.label}>
-            <a className="session-detail-link" href={link.href}>
+            <a className="session-detail-link" {...linkProps(link.href)}>
               {link.label} <Arrow />
             </a>
           </li>
@@ -395,6 +398,15 @@ function ProductScene() {
 
   return (
     <div className="product-stage" ref={stageRef}>
+      {/* Soft leaf ground: decoration only, toned to the brand greens and
+          faded into the page at its edges (index.css .product-ground). */}
+      <img
+        className="product-ground"
+        {...responsive("/images/product/ivory-botanical-leaf-ground.png", SIZES.full)}
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+      />
       <div className="product-contour" aria-hidden="true">
         <WaveCorner />
       </div>
@@ -411,7 +423,9 @@ function ProductScene() {
 
 /* --------------------------------- Section -------------------------------- */
 
-export function SingleBottleProduct() {
+/** `links`: the two links beneath the paragraph. Both lead to
+    /products-and-ingredients/, so that page itself leaves them out. */
+export function SingleBottleProduct({ links = true }: { links?: boolean }) {
   const [scene, setScene] = useState(() => window.matchMedia(SCENE_QUERY).matches);
   const id = useId();
 
@@ -454,7 +468,7 @@ export function SingleBottleProduct() {
           </div>
         </div>
       )}
-      <ProductInfo />
+      <ProductInfo links={links} />
     </section>
   );
 }

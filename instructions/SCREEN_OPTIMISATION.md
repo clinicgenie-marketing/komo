@@ -232,7 +232,7 @@ All dimensions below are **CSS viewport pixels**, not physical display panel res
 | Extended | 1536 x 864 | Larger laptop-sized viewport |
 | Extended | 1680 x 1050 | 16:10 desktop |
 | Core | 1920 x 1080 | Full HD-sized viewport |
-| Extended | 2560 x 1440 | High-resolution desktop |
+| Core | 2560 x 1440 | Large monitor (27-inch 2K / QHD at 100% scaling); a screen the prototype is reviewed on |
 | Core | 3440 x 1440 | Ultrawide viewport |
 | Extended | 3840 x 2160 | Very wide desktop stress test |
 | Extended | 600 x 900 | Split-window / intermediate width |
@@ -277,6 +277,7 @@ const viewports = [
   { width: 1440, height: 900 },
   { width: 1440, height: 700 },
   { width: 1920, height: 1080 },
+  { width: 2560, height: 1440 },
   { width: 3440, height: 1440 },
 ];
 

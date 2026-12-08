@@ -8,10 +8,10 @@ import {
 } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { isBuilt, menuLinkProps, sharedLinkProps } from "@/content/routes";
-import { arrangeVisit } from "@/content/arrangeVisit";
 import {
   HEADER_CTA,
   type LanguageCode,
+  BOOKING_LABEL,
   bookingChoices,
   languages,
   menuLinks,
@@ -283,11 +283,20 @@ function useHeaderTones(headerRef: React.RefObject<HTMLElement | null>) {
       // An open dropdown (Radix) turns pointer events off on the page, which
       // hides everything from elementsFromPoint: hold the current tones.
       if (document.body.style.pointerEvents === "none") return;
-      // The floating bar carries its own ivory surface (index.css).
-      if (header.dataset.layout === "floating") return;
       // The bar's own centre line (it sits --header-top below the edge).
       const bar = header.getBoundingClientRect();
       const y = bar.top + bar.height / 2;
+      // Over a dark ground ([data-header-ground="dark"]) the bar's glass
+      // deepens and its controls turn to linen (index.css).
+      const dark = document
+        .elementsFromPoint(window.innerWidth / 2, y)
+        .some((element) => element.matches('[data-header-ground="dark"]'));
+      if ((header.dataset.ground === "dark") !== dark) {
+        if (dark) header.dataset.ground = "dark";
+        else delete header.dataset.ground;
+      }
+      // The floating bar carries its own ivory surface (index.css).
+      if (header.dataset.layout === "floating") return;
       const frame = heroFrameAt(y);
       if (frame) {
         const tones = HERO_TONES[window.matchMedia(HERO_MOBILE).matches ? "mobile" : "desktop"][frame];
@@ -578,12 +587,15 @@ export function SiteHeader() {
           transition={{ duration: reduceMotion ? 0 : 0.35, ease }}
         >
           <p className="booking-choices-label" id="booking-choices-label">
-            {arrangeVisit.selectorLabel}
+            {BOOKING_LABEL}
           </p>
           <ul aria-labelledby="booking-choices-label">
             {bookingChoices.map((choice) => (
               <li key={choice.label}>
-                <a className="booking-choice" {...sharedLinkProps(choice.href)} onClick={() => setPanel(null)}>
+                <a
+                  className="booking-choice"
+                  {...sharedLinkProps(window.location.pathname === "/" ? choice.href : choice.pageHref)}
+                  onClick={() => setPanel(null)}>
                   {choice.label}
                   <Arrow />
                 </a>

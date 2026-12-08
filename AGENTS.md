@@ -13,6 +13,7 @@ This is the canonical project structure. Start with task-relevant files below. O
 - `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
 - `src/App.tsx` - Header and page composition; the homepage sections live in `src/sections/`
 - `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
+- `src/content/launch.ts` - Launch visibility: the list of pages and the phase each opens in. It decides the build's pages, every link and `sitemap.xml`. Open a page here; do not edit `vite.config.ts` inputs
 - `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
 - `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
 - `vite.config.ts` - Vite configuration with React and Tailwind CSS v4 plugins plus the `@` alias for `src`

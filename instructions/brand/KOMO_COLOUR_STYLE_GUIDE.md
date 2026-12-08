@@ -11,7 +11,7 @@ The website should feel like an extension of KOMO's physical spa environment and
 
 Reference hierarchy:
 
-1. `KOMO-series-expand.png`: official KOMO product range as supplied, including packaging and botanical material cues. Reference for the brand's secondary colour family.
+1. `product/komo-series-expand.png`: official KOMO product range as supplied, including packaging and botanical material cues. Reference for the brand's secondary colour family.
 2. `Screenshot 2026-12-02 at 10.59.49.png`: waterfall hero, natural light, basin, towel and foliage. Reference for atmospheric warmth and neutral surfaces.
 3. `palette-ivory.css` and `palette-ivory-botanical-warmth.css`: existing preview implementation and prior colour direction. Reference for integration, not the final palette.
 

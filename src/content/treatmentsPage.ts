@@ -55,10 +55,6 @@ export const treatmentCategories = CATEGORY_ORDER.map((id) =>
  * the treatment's name in the menu.
  */
 export const treatmentDetailLinks: Record<string, { label: string; href: string }> = {
-  "Signature Scalp Care": {
-    label: "Explore Signature Scalp Care",
-    href: "/treatments/signature-scalp-care/",
-  },
   "Aromatic Waterfall Relaxing Scalp SPA": {
     label: "Explore the Waterfall Head Spa",
     href: "/treatments/waterfall-head-spa/",
@@ -67,4 +63,16 @@ export const treatmentDetailLinks: Record<string, { label: string; href: string 
     label: "Explore Moisturising Hair Care",
     href: "/treatments/moisturising-hair-care/",
   },
+};
+
+/**
+ * The category subpages (src/content/treatmentSubpages.ts), keyed by the
+ * category's id. Featured Treatment has none yet. Labels are provisional:
+ * P003's brief supplies no wording for these links.
+ */
+export const treatmentCategoryLinks: Record<string, { label: string; href: string }> = {
+  "scalp-care": { label: "Explore Scalp Care", href: "/treatments/scalp-care/" },
+  "deep-scalp-care": { label: "Explore Deep Scalp Care", href: "/treatments/deep-scalp-care/" },
+  "hair-care": { label: "Explore Hair Care", href: "/treatments/hair-care/" },
+  "scalp-spa": { label: "Explore Scalp SPA", href: "/treatments/scalp-spa/" },
 };

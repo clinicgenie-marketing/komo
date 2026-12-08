@@ -1,13 +1,24 @@
 /**
  * Shared contact destinations for the homepage.
  *
- * UNCONFIRMED: no Orchard WhatsApp number or legal-page URLs exist in the
- * project yet. Set `ORCHARD_WHATSAPP` (international format, digits only,
- * e.g. "6512345678") before publication. Until then WhatsApp links open
- * WhatsApp's own "send to…" picker with the prepared message, so nothing is
- * sent to a guessed number.
+ * WhatsApp numbers as supplied in the contact sheet (6 Dec 2026), in
+ * international format, digits only. Orchard's primary number matches the
+ * official Linktree link (https://wa.me/6580877376) and is live. The sheet
+ * marks the rest "Check": they are recorded here but not linked anywhere
+ * until each is confirmed active and monitored.
+ *
+ * UNCONFIRMED: the legal-page URLs below.
  */
-export const ORCHARD_WHATSAPP: string | null = null;
+export const ORCHARD_WHATSAPP: string | null = "6580877376";
+
+/** Supplied, awaiting confirmation: do not link until verified. */
+export const UNVERIFIED_WHATSAPP = {
+  /** Orchard's second number. */
+  orchardSecondary: "6590514555",
+  /** One Holland Village (the sheet has SMS configured: sms:+6582759988). */
+  hollandVillage: "6582759988",
+  greatWorld: "6582596681",
+} as const;
 
 /** WhatsApp link to Orchard carrying `message` (decoded by WhatsApp, editable there). */
 export function orchardWhatsAppHref(message: string) {

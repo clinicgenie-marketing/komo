@@ -67,12 +67,12 @@ export const images = {
   // 03 Choose your session (Signature, Advanced, Waterfall, Meridian)
   sessions: {
     signature: komo(
-      "Treatment Scalp Care.png",
+      "scenes/scalp-care-treatment.png",
       "A KOMO therapist misting a guest's scalp as she rests with her eyes closed",
     ),
     // Also the Deep Scalp Care treatment (Section 02).
     advanced: komo(
-      "Deep scalp care.png",
+      "scenes/deep-scalp-care.png",
       "A KOMO therapist applies scalp essence along a guest's parting with a fine airbrush",
     ),
     // Water meeting the scalp: the supplied hero photograph, cropped close.
@@ -81,40 +81,40 @@ export const images = {
       "Water falls onto a guest's hairline as she rests at the basin",
     ),
     meridian: komo(
-      "placeholders/meridian-hydro-restoring-scalp-spa.png",
-      "A KOMO therapist working along a guest's scalp during the Meridian Hydro Restoring Scalp Spa",
+      "scenes/meridian-gua-sha.jpg",
+      "A KOMO therapist draws a gua sha tool along a guest's hairline as she rests under a KOMO eye pillow",
     ),
   },
 
   // 05 Your first visit
   mirror: {
     parting: komo(
-      "KOMO Scalp Consultation in Warm Spa Clinic.png",
+      "scenes/scalp-consultation.jpg",
       "A KOMO consultant holds a scalp camera to a guest's parting, the close-up shown on a screen beside them",
     ),
     imaging: komo(
-      "KOMO Scalp Analysis Workstation.png",
+      "scenes/scalp-analysis-workstation.png",
       "KOMO's scalp analysis screen, showing a magnified scalp image beside its findings",
     ),
     discussion: komo(
-      "Luxury KOMO Spa Consultation.png",
-      "A KOMO consultant talking through notes with a guest",
+      "scenes/spa-consultation.jpg",
+      "A KOMO consultant sits with a guest as she writes on a tablet, among green plants",
     ),
   },
   basin: {
-    // Supplied photograph (replaces the Pexels stand-in basin-basin.jpg).
+    // Supplied photograph.
     basin: komo(
-      "placeholders/basin-basin.png",
+      "scenes/basin-shampoo.jpg",
       "A therapist lathers a guest's hair at the basin as she rests, eyes closed",
     ),
     massage: komo(
-      "Luxury KOMO Head Massage.png",
+      "scenes/head-massage.jpg",
       "A KOMO therapist massages a guest's hairline as she rests under a KOMO eye pillow",
     ),
     care: pexels("basin-care", 3865570, "A rounded gua sha tool used with gentle pressure"),
     // Card 06 and the start of the bottle handover into Section 05.
     treatment: komo(
-      "Treatment Scalp Care.png",
+      "scenes/scalp-care-treatment.png",
       "A KOMO therapist mists a guest's scalp with Scalp Balancing Essence as she rests",
     ),
   },
@@ -134,22 +134,77 @@ export const images = {
   // veil (decorative there, so the section gives it empty alt text).
   arrange: {
     procedure: komo(
-      "Treatment Scalp Care.png",
+      "scenes/scalp-care-treatment.png",
       "A KOMO therapist misting a guest's scalp as she rests with her eyes closed",
+    ),
+  },
+
+  // Brand details.
+  brand: {
+    // Cropped from brand/komo-folder-cover-original.png (the folder only).
+    folder: komo(
+      "brand/komo-folder-cover.png",
+      "A dark green KOMO folder on an oak table, with “KOMO Scalp & Hair Wellness” in gold lettering",
     ),
   },
 
   // 07 Visit KOMO
   outlets: {
     orchard: komo(
-      "KOMO-orchard.jpg",
+      "location/orchard/komo-orchard-storefront.jpg",
       "The KOMO Orchard storefront: the lit KOMO sign above the entrance, the reception desk and arched product shelves on the right, a display screen and planter on the left",
     ),
-    greatWorld: pexels("outlet-great-world", 11774389, "A softly lit treatment room"),
-    hollandVillage: pexels(
-      "outlet-holland-village",
-      6899549,
-      "A bright treatment room with a single bed",
+    // The rest of the Orchard gallery (Section 06), in order.
+    orchardGallery: [
+      komo(
+        "location/orchard/komo-orchard-styling-floor.png",
+        "The styling floor at KOMO Orchard: cream styling chairs facing round backlit mirrors, with white curtains between the oak stations",
+      ),
+      komo(
+        "location/orchard/komo-orchard-basin-room.png",
+        "The basin room at KOMO Orchard: cream reclining basin beds with rolled grey towels, shelves of white towels and an arched doorway beyond",
+      ),
+      komo(
+        "location/orchard/komo-orchard-private-room.jpg",
+        "A private room at KOMO Orchard: a cream reclining chair with a white towel over its back and a round stool, beside a potted plant and an oak vanity beneath a round backlit mirror",
+      ),
+      komo(
+        "location/orchard/komo-orchard-building-exterior.png",
+        "The building that houses KOMO Orchard, seen from the street: a stone and green glass facade above planted borders",
+      ),
+      komo(
+        "location/orchard/komo-orchard-vanity.png",
+        "A vanity at KOMO Orchard: a round backlit mirror above an oak counter, a cream chair and a vase of eucalyptus",
+      ),
+    ],
+    // Supplied photograph of the building (the outlet is not yet open).
+    greatWorld: komo(
+      "location/great-world/komo-great-world-building-exterior.png",
+      "Great World seen from the street: the mall’s name on a timber and stone facade above a glass canopy and clipped hedges",
     ),
+    // Supplied photograph of the outlet itself (public/images/location/).
+    hollandVillage: komo(
+      "location/holland-village/komo-holland-village-storefront.jpg",
+      "The KOMO Holland Village storefront: sage green frames, the lit KOMO sign above glass doors, a product display in the window and a screen beside the entrance",
+    ),
+    // The rest of the Holland Village gallery (Section 06), in order.
+    hollandVillageGallery: [
+      komo(
+        "location/holland-village/komo-holland-village-reception.png",
+        "The reception at KOMO Holland Village: a rounded stone desk beneath the lit KOMO sign, beside arched alcoves holding a screen and KOMO products",
+      ),
+      komo(
+        "location/holland-village/komo-holland-village-basin-room.png",
+        "The basin room at KOMO Holland Village: cream reclining basin beds with rolled grey towels, and the styling floor beyond",
+      ),
+      komo(
+        "location/holland-village/komo-holland-village-vanity.png",
+        "A vanity at KOMO Holland Village: a round backlit mirror above an oak counter, a cream chair and a vase of eucalyptus",
+      ),
+      komo(
+        "location/holland-village/komo-holland-village-building-exterior.png",
+        "One Holland Village seen from above its courtyard: white terraces with planted edges and a coloured canopy",
+      ),
+    ],
   },
 } as const;

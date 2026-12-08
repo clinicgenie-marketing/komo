@@ -24,6 +24,32 @@ const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const reduced = () => window.matchMedia(REDUCED_MOTION).matches;
 
 export const REFLECTION_ENTERED = "reflection:entered";
+/** The visitor scrolled during the zoom: it was let go, the page left alone. */
+export const REFLECTION_CANCELLED = "reflection:cancelled";
+
+/**
+ * The zoom never holds the page. While it runs, the visitor's own scrolling
+ * (wheel, touch, scroll keys) cancels it: `cancel` is called once and the
+ * page stays wherever they take it. Returns the function that stops
+ * listening.
+ */
+function untilScrolled(cancel: () => void) {
+  const keys = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "]);
+  const onKey = (event: KeyboardEvent) => {
+    if (keys.has(event.key)) stop(true);
+  };
+  const onScroll = () => stop(true);
+  const stop = (cancelled = false) => {
+    window.removeEventListener("wheel", onScroll);
+    window.removeEventListener("touchmove", onScroll);
+    window.removeEventListener("keydown", onKey);
+    if (cancelled) cancel();
+  };
+  window.addEventListener("wheel", onScroll, { passive: true });
+  window.addEventListener("touchmove", onScroll, { passive: true });
+  window.addEventListener("keydown", onKey);
+  return () => stop();
+}
 
 /** Length of the zoom into (and out of) the chosen photograph, seconds. */
 const ENTER_S = 1.1;
@@ -143,12 +169,23 @@ export function enterReflection(options: {
   const frame = overlay(options.src, options.focus, options.label, options.poster);
   const label = frame.querySelector(".reflection-label");
   gsap.set(frame, boxOf(options.photo));
-  active = gsap.timeline({ onComplete: () => frame.remove() });
+  const timeline = gsap.timeline({ onComplete: () => frame.remove() });
+  active = timeline;
+  // Scrolling during the zoom lets it go: the copy fades where it is, the
+  // gallery comes back, and the page stays with the visitor.
+  const release = untilScrolled(() => {
+    timeline.kill();
+    if (active === timeline) active = null;
+    gsap.to(rest, { opacity: 1, duration: 0.3, ease: "sine.out", clearProps: "opacity" });
+    gsap.to(frame, { opacity: 0, duration: 0.3, ease: "sine.out", onComplete: () => frame.remove() });
+    window.dispatchEvent(new Event(REFLECTION_CANCELLED));
+  });
   if (label) active.to(label, { opacity: 0, duration: 0.3, ease: "sine.out" }, 0);
   if (rest.length) active.to(rest, { opacity: 0, duration: 0.45, ease: "sine.out" }, 0);
   active
     .to(frame, { ...fullScreen(), duration: ENTER_S, ease: "power2.inOut" }, 0)
     .add(() => {
+      release();
       jumpTo(options.targetY());
       // Section 02 is off screen now: put it back as it was.
       gsap.set(rest, { clearProps: "opacity" });

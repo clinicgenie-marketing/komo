@@ -1,5 +1,5 @@
 /**
- * Responsive photographs (see KOMO_MEDIA_OPTIMISATION.md).
+ * Responsive photographs (see docs/reports/KOMO_MEDIA_OPTIMISATION.md).
  *
  * `pnpm media` writes WebP derivatives of the site's photographs to
  * public/media/ and lists them in src/content/media.json, keyed by the

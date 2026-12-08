@@ -3,7 +3,7 @@
 // Stroke and colour (currentColor) are defined in the file. To use the
 // original KOMO artwork, replace the file and keep the viewBox and the
 // `lines` group id.
-const CONTOUR_SRC = "/images/komo-contour.svg#lines";
+const CONTOUR_SRC = "/images/brand/komo-contour.svg#lines";
 
 export function WaveCorner() {
   return (

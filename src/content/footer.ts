@@ -7,6 +7,7 @@
  * project; they follow the same /section/page/ pattern and need checking.
  */
 import { BOOKING_TERMS_HREF, PRIVACY_POLICY_HREF } from "@/content/contact";
+import { POLICY_PREVIEW, publicLinks } from "@/content/routes";
 
 export const FOOTER_NAME = "KOMO Wellness Singapore";
 /** Set beneath the wordmark. */
@@ -15,12 +16,11 @@ export const FOOTER_PLACE = "Singapore";
 export type FooterLink = { label: string; href: string };
 export type FooterGroup = { title: string; links: FooterLink[] };
 
-export const footerGroups: FooterGroup[] = [
+const allFooterGroups: FooterGroup[] = [
   {
     title: "Explore",
     links: [
-      { label: "All Services", href: "/treatments/" }, // header menu "Services"
-      { label: "Scalp & Hair Concerns", href: "#concerns" }, // homepage Section 02
+      { label: "All Services", href: "/treatments/" }, // header menu "Treatments"
       { label: "Products & Ingredients", href: "/products-and-ingredients/" }, // as Section 05
       { label: "Guides", href: "/guides/" }, // UNCONFIRMED
     ],
@@ -28,26 +28,53 @@ export const footerGroups: FooterGroup[] = [
   {
     title: "About",
     links: [
+      { label: "About KOMO", href: "/about/" }, // header menu
       { label: "Our Team", href: "/about/our-team/" }, // UNCONFIRMED
       { label: "Scalp Imaging", href: "/about/scalp-imaging/" }, // as Section 04 (unconfirmed)
-      { label: "Press & Recognition", href: "/about/press-and-recognition/" }, // UNCONFIRMED
-      { label: "KOMO Around the World", href: "/about/komo-around-the-world/" }, // UNCONFIRMED
     ],
   },
   {
     title: "Visit",
     links: [
       { label: "Your First Visit", href: "/first-visit/" }, // header menu
-      { label: "Orchard", href: "/locations/orchard/" }, // UNCONFIRMED (under /locations/)
-      { label: "Great World", href: "/locations/great-world/" }, // UNCONFIRMED
-      { label: "Holland Village", href: "/locations/holland-village/" }, // UNCONFIRMED
+      { label: "Location", href: "/locations/" }, // the outlet directory
       { label: "Contact", href: "/contact/" }, // UNCONFIRMED
     ],
   },
 ];
 
-export const legalLinks: FooterLink[] = [
+/** The columns as shown: links to pages that are not public in this launch
+    phase are left out (src/content/launch.ts), and so is a column with
+    none left. */
+export const footerGroups: FooterGroup[] = allFooterGroups
+  .map((group) => ({ ...group, links: publicLinks(group.links) }))
+  .filter((group) => group.links.length > 0);
+
+/** The live site's legal links: unchanged while the policy pages are held. */
+const publishedLegalLinks: FooterLink[] = [
   { label: "Privacy Policy", href: PRIVACY_POLICY_HREF }, // as Section 08 (unconfirmed)
   { label: "Website Terms", href: "/website-terms/" }, // UNCONFIRMED
   { label: "Booking and Trial Terms", href: BOOKING_TERMS_HREF }, // as Section 08 (unconfirmed)
 ];
+
+/** Private preview only (POLICY_PREVIEW, local development): the same three
+    labels, pointing at the Phase 03 draft pages on their intended routes. */
+const previewLegalLinks: FooterLink[] = [
+  { label: "Privacy Policy", href: "/privacy/" },
+  { label: "Website Terms", href: "/website-terms/" },
+  { label: "Booking and Trial Terms", href: "/booking-terms/" },
+];
+
+export const legalLinks: FooterLink[] = publicLinks(
+  POLICY_PREVIEW ? previewLegalLinks : publishedLegalLinks,
+);
+
+/** The closing line: "© <year> <holder>. All rights reserved." then the
+    site's maker, linked. */
+export const FOOTER_COPYRIGHT_HOLDER = FOOTER_NAME;
+export const FOOTER_RIGHTS = "All rights reserved.";
+export const FOOTER_MAKER = {
+  lead: "Powered by",
+  name: "Clinic Genie",
+  href: "https://www.clinic-genie.com/",
+};

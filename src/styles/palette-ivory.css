@@ -25,6 +25,8 @@ html[data-palette="ivory"] {
   --soft-cream: #faf5eb;
   --olive: #35463a;
   --charcoal: #303b31;
+  /* Footer only: a darker green than the body text's forest charcoal. */
+  --footer-green: #1f2a22;
   --sage: #d8dfd0;
   --sunlit-sand: #dfd3bd;
 
@@ -120,11 +122,6 @@ html[data-palette="ivory"] .site-header::after {
     0 10px 30px rgb(48 59 49 / 0.14);
 }
 
-html[data-palette="ivory"] .site-header [data-scrim="light"] {
-  background: rgb(245 237 225 / 0.42);
-  box-shadow: 0 0 14px 8px rgb(245 237 225 / 0.42);
-}
-
 /* The mist default would vanish on the light bar: the focus ring follows
    the control's own (contrasting) text colour instead. */
 html[data-palette="ivory"] .site-header .header-cta:focus-visible {
@@ -180,73 +177,78 @@ html[data-palette="ivory"] :is(.hero-lead, .hero-approach-body) {
   color: var(--charcoal);
 }
 
-html[data-palette="ivory"] .hero-concern {
-  background: rgb(250 245 235 / 0.66);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.55),
-    0 12px 32px rgb(48 59 49 / 0.08);
+/* 00 Header over a dark ground (02 What brings you in?): the floating bar's
+   glass deepens to botanical green and its controls turn to linen. */
+html[data-palette="ivory"] .site-header[data-layout="floating"][data-ground="dark"]::after {
+  background: rgb(53 70 58 / 0.6);
+  border-color: rgb(255 255 255 / 0.22);
 }
 
-html[data-palette="ivory"] .hero-concern:is(:hover, [data-active]) {
-  background: rgb(250 245 235 / 0.74);
+html[data-palette="ivory"] .site-header[data-layout="floating"][data-ground="dark"] [data-tone] {
+  color: var(--soft-cream);
 }
 
-/* Hover: a restrained glass highlight (a brighter rim), the card itself
-   unmoved. */
-@media (hover: hover) {
-  html[data-palette="ivory"] .hero-concern:is(:hover, [data-active]) {
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.75),
-      inset 0 0 0 1px rgb(255 255 255 / 0.4),
-      0 12px 32px rgb(48 59 49 / 0.1);
-  }
-}
-
-/* Phones: the cards sit on the ivory ground as botanical mist. */
-@media (orientation: portrait) and (max-width: 1100px) {
-  html[data-palette="ivory"] .hero-concern,
-  html[data-palette="ivory"] .hero-concern:is(:hover, [data-active]) {
-    background: var(--sage);
-    box-shadow: 0 6px 18px rgb(48 59 49 / 0.06);
-  }
-}
-
-/* 02 What brings you in? Ivory canvas. */
+/* 02 Problems & Concerns (Botanical Veil): Soft Linen ground under the
+   botanical pictures; Deep Botanical Green headings, labels and controls;
+   Forest Charcoal body copy (set above); Water Ritual green for the small
+   eyebrows (5.6:1 on linen); Botanical Mist for the line and the halo;
+   linen glass for the care to explore. Existing tokens only. */
 html[data-palette="ivory"] .concerns-ivory {
-  background: var(--ivory);
+  /* The section's foot eases into the products section's backdrop beneath
+     (.range, below: the same value, not a new colour). */
+  --concerns-foot: #f0e5d6;
+  background: var(--soft-cream);
+}
+
+html[data-palette="ivory"] .concerns :is(.concerns-heading, .cshow-title, .cshow-question, .relax-name),
+html[data-palette="ivory"] .concerns :is(.cnav-item, .cshow-page) {
+  color: var(--olive);
+}
+
+html[data-palette="ivory"] .concerns :is(.cshow-eyebrow, .cshow-care-eyebrow, .relax-ritual) {
+  color: var(--water-ritual);
+}
+
+/* The line: thin, muted sage. The points: muted green outlines on the
+   ground's own linen. The selected dot: deep green in a sage halo. */
+html[data-palette="ivory"] .concerns .cnav-line {
+  background: color-mix(in srgb, var(--accent-eucalyptus) 55%, var(--sage));
+}
+
+html[data-palette="ivory"] .concerns .cnav-dot::before {
+  background: var(--soft-cream);
+  border-color: var(--accent-eucalyptus);
+}
+
+html[data-palette="ivory"] .concerns .cnav-item:is(:hover, :focus-visible) .cnav-dot::before {
+  border-color: var(--olive);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--sage) 70%, transparent);
+}
+
+html[data-palette="ivory"] .concerns .cnav-marker::before {
+  background: var(--olive);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--sage) 85%, transparent);
+}
+
+/* On the photograph: the point, the line and the close-up's edge in linen. */
+html[data-palette="ivory"] .concerns .cshow-spot {
+  background: var(--soft-cream);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--soft-cream) 38%, transparent);
+}
+
+html[data-palette="ivory"] .concerns .cshow-link {
+  background: var(--soft-cream);
+}
+
+html[data-palette="ivory"] .concerns .cshow-inset {
+  border-color: var(--soft-cream);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--charcoal) 14%, transparent);
 }
 
 /* 03 Sessions: linen glass panel over the treatment photograph. */
 html[data-palette="ivory"] .sessions-panel {
   background: rgb(250 245 235 / 0.84);
   box-shadow: 0 18px 50px rgb(48 59 49 / 0.12);
-}
-
-/* 04 Products: linen glass hotspot panel and chips. The chip
-   edge is a control boundary, so it takes the functional line. */
-html[data-palette="ivory"] .range-panel {
-  background: rgb(250 245 235 / 0.97);
-  box-shadow: 0 18px 50px rgb(48 59 49 / 0.14);
-  color: var(--olive);
-}
-
-html[data-palette="ivory"] .range-chip {
-  background: rgb(250 245 235 / 0.75);
-  border-color: var(--functional-line);
-  color: var(--olive);
-}
-
-html[data-palette="ivory"] .range-chip[aria-expanded="true"] {
-  background: var(--olive);
-  border-color: var(--olive);
-  color: var(--soft-cream);
-}
-
-html[data-palette="ivory"] .range-spot span {
-  box-shadow:
-    0 0 0 2px var(--olive),
-    0 0 0 8px rgb(250 245 235 / 0.45),
-    0 2px 8px rgb(48 59 49 / 0.3);
 }
 
 /* The range photograph carries its own backdrop (#f0e5d6, the `backdrop`
@@ -273,7 +275,7 @@ html[data-palette="ivory"] .fv {
    field in their own colour (Great World natural sand, Holland Village
    mist; Orchard mist behind its photograph while it loads). */
 html[data-palette="ivory"] .outlets,
-html[data-palette="ivory"] .outlet-rim {
+html[data-palette="ivory"] .outlet-curve {
   background: var(--soft-cream);
 }
 
@@ -317,17 +319,16 @@ html[data-palette="ivory"] .reviews::before {
     radial-gradient(ellipse 26% 36% at 52% 74%, rgb(216 223 208 / 0.35), transparent 70%);
 }
 
+/* The product cards' glass (.range-card in src/index.css). */
 html[data-palette="ivory"] .review-card {
-  background: rgb(250 245 235 / 0.62);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.55),
-    0 12px 28px rgb(48 59 49 / 0.08);
+  background: rgb(250 245 235 / 0.58);
+  box-shadow: 0 10px 28px rgb(48 59 49 / 0.07);
 }
 
-/* 09 Footer: forest charcoal with soft linen type, taupe details and a
-   linen focus ring. */
+/* 09 Footer: deep green (darker than forest charcoal) with soft linen type,
+   taupe details and a linen focus ring. */
 html[data-palette="ivory"] .site-footer {
-  background: var(--charcoal);
+  background: var(--footer-green);
   color: var(--soft-cream);
 }
 
@@ -494,16 +495,37 @@ html[data-palette="ivory"] .menu-contour {
   color: var(--taupe);
 }
 
-/* 08 The Final Ritual: its foot blends into the forest charcoal footer. */
+/* 08 The Final Ritual: its foot blends into the footer's deep green. */
 html[data-palette="ivory"] .ritual {
-  --ritual-foot: var(--charcoal);
+  --ritual-foot: var(--footer-green);
 }
 
-html[data-palette="ivory"] .reviews:has(+ .ritual) {
+html[data-palette="ivory"] .reviews:has(+ :is(.ritual, .trials)) {
   box-shadow: none;
 }
 
 /* Linen on the deep green, not the olive of headings on light sections. */
 html[data-palette="ivory"] .ritual .ritual-heading {
   color: var(--soft-cream);
+}
+
+/* ---------------------------------------------------------------------------
+ * Linen glass: every container (cards, panels, dropdown lists) shares the
+ * review cards' frosted soft-linen surface, so what lies behind shows
+ * through softly. A container that opens over photographs or text is
+ * tinted more strongly, so its own words stay easy to read.
+ * ------------------------------------------------------------------------- */
+html[data-palette="ivory"]
+  :is(.range-callout, .range-panel, .booking-choices, .arrange-menu, .loc-card, .fvp-form, .fvp-sent) {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  background: rgb(250 245 235 / 0.62);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 12px 28px rgb(48 59 49 / 0.08);
+}
+
+html[data-palette="ivory"] :is(.range-panel, .booking-choices, .arrange-menu) {
+  background: rgb(250 245 235 / 0.8);
 }

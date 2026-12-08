@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="64" height="64" viewBox="0 0 64 64"
+     fill="none" stroke="#3A3F2F" stroke-width="1.9"
+     stroke-linecap="round" stroke-linejoin="round"
+     role="img" aria-labelledby="komo-deep-scalp-care-title">
+  <title id="komo-deep-scalp-care-title">Deep Scalp Care</title>
+  <g id="scan">
+    <path d="M18.3 6.67H11.78C7.98 6.67 4.83 9.75 4.83 13.56V19.22"/>
+    <path d="M46.56 6.67H52C55.74 6.67 58.78 9.71 58.78 13.44V19.22"/>
+    <path d="M4.83 44.78V50.33C4.83 54.22 7.94 57.33 11.78 57.33H17.67"/>
+    <path d="M58.56 44.67V50.11C58.56 54.03 55.44 57.22 51.56 57.22H46"/>
+  </g>
+  <g id="oil-drop">
+    <path d="M32 13.67
+             C28.33 23.11 18.67 31.78 18.67 39.33
+             C18.67 46.22 24.33 51.67 31.33 51.67
+             C38.67 51.67 44.56 46 44.56 38.67
+             C44.56 31.22 35.89 23.22 32 13.67Z"/>
+    <path stroke-width="1.6" d="M40.33 38.89C40 42.22 38.11 45 35.11 46.22"/>
+  </g>
+</svg>

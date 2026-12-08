@@ -1,0 +1,189 @@
+/* ===========================================================================
+ * Policy pages (src/pages/Policy.tsx): /privacy/, /website-terms/ and
+ * /booking-terms/. Everything here is scoped to .pol; colours, type and
+ * buttons are the homepage's (index.css, palette-ivory.css).
+ * ======================================================================== */
+.pol {
+  background: var(--warm-ivory);
+  color: var(--charcoal);
+  padding-top: calc(var(--header-top) + var(--header-h));
+}
+
+/* One reading column, about 68 characters of body text to a line (measured
+   in the body face: 32em; the "ch" unit runs a third wider than that). */
+.pol-article {
+  font-size: 17px;
+  line-height: var(--leading-copy);
+  margin-inline: auto;
+  max-width: calc(32em + 2 * var(--pad));
+  padding: clamp(36px, 7vh, 80px) var(--pad) clamp(56px, 10vh, 112px);
+}
+
+.pol :is(h1, h2, h3) {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  /* Long headings wrap wherever they need to. */
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.pol-h1 {
+  font-size: clamp(32px, 4.4vw, 56px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+}
+
+.pol-section {
+  margin-top: clamp(32px, 5vh, 52px);
+}
+
+.pol-section h2 {
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 400;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.25;
+}
+
+.pol-section p {
+  margin-top: 0.85em;
+  text-wrap: pretty;
+}
+
+/* Text links: underlined, with the site's arrow. */
+.pol-link {
+  align-items: center;
+  color: var(--green);
+  display: inline-flex;
+  font-size: 16px;
+  font-weight: 500;
+  gap: 10px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.pol-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.pol-article :is(.pol-link, .session-request):focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+.pol-section .pol-link-line {
+  margin-top: 0.3em;
+}
+
+.pol-section p + .pol-link-line {
+  margin-top: 0.6em;
+}
+
+/* After the copy: the primary action and the related pages. */
+.pol-closing {
+  align-items: center;
+  border-top: 1px solid rgb(52 70 58 / 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: clamp(36px, 6vh, 60px);
+  padding-top: clamp(20px, 3vh, 32px);
+}
+
+.pol-closing ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* The internal review frame (private preview only): set apart from the
+   customer-facing copy by its own ground, a dashed outline and a label. */
+.pol-review {
+  background: var(--sage-soft);
+  border: 1.5px dashed var(--green);
+  border-radius: 14px;
+  color: var(--charcoal);
+  font-size: 15px;
+  line-height: 1.55;
+  margin-top: clamp(24px, 4vh, 40px);
+  padding: clamp(18px, 2.4vw, 28px);
+}
+
+.pol-review-label {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pol-review .pol-review-heading {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-top: 6px;
+}
+
+.pol-review h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 18px;
+}
+
+.pol-review p {
+  margin-top: 8px;
+}
+
+.pol-review ul {
+  list-style: disc;
+  margin: 6px 0 0;
+  padding-left: 1.2em;
+}
+
+.pol-review li + li {
+  margin-top: 3px;
+}
+
+.pol-review dl {
+  margin: 6px 0 0;
+}
+
+.pol-review dl div {
+  display: grid;
+  gap: 2px 14px;
+  grid-template-columns: 9.5em minmax(0, 1fr);
+  padding-block: 3px;
+}
+
+.pol-review dt {
+  font-weight: 600;
+}
+
+.pol-review dd {
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .pol-article {
+    font-size: 16px;
+  }
+
+  .pol-review dl div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pol-closing {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pol-closing ul {
+    flex-direction: column;
+  }
+}
