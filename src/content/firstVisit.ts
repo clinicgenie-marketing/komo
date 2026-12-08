@@ -46,13 +46,13 @@ export const chapterOrder: VisitChapter[] = ["mirror", "basin"];
  */
 export const visitPhotos: VisitPhoto[] = [
   {
-    ...images.mirror.parting,
+    ...images.journey.scanning,
     caption: "Scanning",
     body: "Part your hair where you’ve noticed a change. It’s easier to show your consultant the spot than to find the right words for it.",
     chapter: "mirror",
   },
   {
-    ...images.mirror.imaging,
+    ...images.journey.imaging,
     caption: "Imaging",
     body: "Scalp imaging gives you both a close view of that area.",
     links: [
@@ -66,19 +66,19 @@ export const visitPhotos: VisitPhoto[] = [
     chapter: "mirror",
   },
   {
-    ...images.mirror.discussion,
+    ...images.journey.discussion,
     caption: "Discussion",
     body: "Look at that area together while you talk through cosmetic care.",
     chapter: "mirror",
   },
   {
-    ...images.basin.basin,
+    ...images.journey.cleansing,
     caption: "Cleansing",
     body: "For a scalp care visit, the conversation turns to cleansing and the product selected for your scalp.",
     chapter: "basin",
   },
   {
-    ...images.basin.massage,
+    ...images.journey.massage,
     caption: "Massage",
     body: "For Meridian, that means massage and gua sha.",
     chapter: "basin",

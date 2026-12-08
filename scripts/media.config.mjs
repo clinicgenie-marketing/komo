@@ -116,8 +116,15 @@ export const sources = [
   { src: "/images/scenes/concern-oil-balance.jpg", profile: "scene" },
   { src: "/images/scenes/concern-hair-changes.jpg", profile: "scene" },
   { src: "/images/scenes/concern-relaxation-waterfall.jpg", profile: "scene" },
+  // The Orchard trial collection: Moisturising Cuticle Hair Care.
+  { src: "/images/scenes/trial-moisturising-cuticle.jpg", profile: "scene" },
 
-  // 05 Care Journey: the Care step.
+  // 05 Care Journey: its six steps (wide photographs of its own).
+  { src: "/images/scenes/journey-scanning.jpg", profile: "scene" },
+  { src: "/images/scenes/journey-imaging.jpg", profile: "scene" },
+  { src: "/images/scenes/journey-discussion.jpg", profile: "scene" },
+  { src: "/images/scenes/journey-cleansing.jpg", profile: "scene" },
+  { src: "/images/scenes/journey-massage.jpg", profile: "scene" },
   { src: "/images/scenes/journey-care.jpg", profile: "scene" },
 
   // 05 Care Journey: the Basin step. Also /first-visit/'s hero (temporary),
@@ -149,6 +156,10 @@ export const sources = [
     profile: "scene",
   },
   { src: "/images/location/holland-village/komo-holland-village-reception.png", profile: "scene" },
+  {
+    src: "/images/location/holland-village/komo-holland-village-waiting-lounge.jpg",
+    profile: "scene",
+  },
   {
     src: "/images/location/holland-village/komo-holland-village-styling-floor.jpg",
     profile: "scene",

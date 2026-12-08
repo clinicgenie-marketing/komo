@@ -69,19 +69,22 @@ const DWELL = 6.5;
  */
 type Focus = { wide: string; clear?: number; stacked: string };
 
+// The photographs (scenes/journey-*.jpg) are wide banners, 2400 × 861:
+// wider than the desktop frame, so they fill its height and the crop is
+// sideways. `wide` then sets the sideways crop (its first value).
 const FOCUS: Record<string, Focus> = {
-  // The consultant's face.
-  Scanning: { wide: "50% 24%", clear: 0.28, stacked: "34% 40%" },
+  // The consultant and the guest; the screen beside them on the right.
+  Scanning: { wide: "30% 50%", clear: 0.36, stacked: "50% 50%" },
   // The close-up on the screen.
-  Imaging: { wide: "50% 36%", clear: 0.32, stacked: "42% 40%" },
-  // The consultant, with the visitor whole on the right.
-  Discussion: { wide: "50% 30%", clear: 0.31, stacked: "50% 40%" },
-  // The visitor's face, in profile.
-  Cleansing: { wide: "50% 34%", clear: 0.29, stacked: "62% 30%" },
-  // The therapist's hands and the visitor.
-  Massage: { wide: "50% 40%", clear: 0.34, stacked: "56% 40%" },
-  // The hand on the bottle.
-  Care: { wide: "50% 14%", clear: 0.4, stacked: "50% 30%" },
+  Imaging: { wide: "50% 50%", clear: 0.32, stacked: "60% 50%" },
+  // The consultant's face just clear of the pane, the guest whole.
+  Discussion: { wide: "50% 50%", clear: 0.31, stacked: "56% 50%" },
+  // The guest's face at the basin and the therapist's hands.
+  Cleansing: { wide: "50% 50%", clear: 0.36, stacked: "54% 50%" },
+  // The therapist's hands and the guest under the eye pillow.
+  Massage: { wide: "50% 50%", clear: 0.34, stacked: "65% 50%" },
+  // The bottle and the guest's face.
+  Care: { wide: "50% 50%", clear: 0.4, stacked: "60% 50%" },
 };
 const DEFAULT_FOCUS: Focus = { wide: "50% 50%", stacked: "50% 50%" };
 

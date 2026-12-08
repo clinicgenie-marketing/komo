@@ -18,7 +18,19 @@
   text-wrap: balance;
 }
 
-.loc :is(.loc-intro, .loc-cards, .loc-travel) {
+.loc /* The soft leaf ground behind the cards, eased in at its top so its edge
+   never shows under the opening photograph. */
+.loc-ground {
+  padding-top: clamp(24px, 4vh, 48px);
+}
+
+.loc-ground .leaf-ground {
+  height: min(100%, 900px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 55%, transparent 100%);
+}
+
+.loc-cards {
   margin-inline: auto;
   max-width: calc(var(--loc-max) + 2 * var(--pad));
   padding-inline: var(--pad);
@@ -174,13 +186,30 @@
   margin-top: 12px;
 }
 
-/* "Coming soon": a quiet label, not a button. */
+/* The status ("Accepting visit requests", "Coming soon"): part of the H2,
+   set as a quiet label beneath the name, not a button. The outlet that
+   accepts visits has a small filled dot before it; the words carry the
+   meaning, the dot only repeats it. */
 .loc-status {
+  align-items: center;
+  display: flex;
+  font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 600;
+  gap: 8px;
   letter-spacing: 0.08em;
+  line-height: 1.4;
   margin-top: 10px;
   text-transform: uppercase;
+}
+
+.loc-status[data-open]::before {
+  background: var(--green);
+  border-radius: 50%;
+  content: "";
+  flex: none;
+  height: 7px;
+  width: 7px;
 }
 
 .loc-address-note {
@@ -289,7 +318,7 @@
   margin-top: auto;
 }
 
-.loc-card-body > .session-detail-link:last-of-type {
+.loc-card-body > .loc-card-action {
   margin-bottom: 16px;
 }
 
@@ -328,68 +357,9 @@
   width: 4px;
 }
 
-/* ---- C. Help choosing an outlet ---- */
-.loc-help {
-  background: var(--sage-soft);
-  padding: clamp(48px, 9vh, 96px) var(--pad);
-}
-
-.loc-help-inner {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  margin-inline: auto;
-  max-width: 640px;
-  text-align: center;
-}
-
-.loc-help .session-request {
-  margin-top: 26px;
-}
-
-/* ---- D. Before you travel ---- */
-.loc-travel {
-  display: grid;
-  gap: 16px var(--loc-gap);
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  padding-block: clamp(48px, 9vh, 96px);
-}
-
-.loc-travel-body {
-  max-width: 40em;
-}
-
-.loc-checks {
-  list-style: none;
-  margin: 0 0 10px;
-  padding: 0;
-}
-
-.loc-checks li {
-  border-top: 1px solid var(--loc-line);
-  font-size: clamp(16px, 1.2vw, 18px);
-  line-height: var(--leading-copy);
-  padding: 12px 0 12px 28px;
-  position: relative;
-}
-
-.loc-checks li::before {
-  border-bottom: 1.5px solid var(--green);
-  border-left: 1.5px solid var(--green);
-  content: "";
-  height: 5px;
-  left: 4px;
-  position: absolute;
-  rotate: -45deg;
-  top: 1.2em;
-  width: 10px;
-}
-
 /* ---- Narrow screens: one column, same order ---- */
 @media (max-width: 860px) {
-  .loc-intro,
-  .loc-cards,
-  .loc-travel {
+  .loc-cards {
     grid-template-columns: minmax(0, 1fr);
   }
 

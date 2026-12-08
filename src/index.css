@@ -1242,7 +1242,7 @@
   }
 }
 
-/* Waterfall ambience toggle: a small glass pill, lower right of the hero. */
+/* Hero music toggle: a small glass pill, lower right of the hero. */
 .hero-sound {
   align-items: center;
   backdrop-filter: blur(8px);

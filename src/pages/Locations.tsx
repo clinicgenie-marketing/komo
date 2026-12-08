@@ -1,15 +1,15 @@
 /* ---------------------------------------------------------------------------
- * /locations/ — the outlet directory (P017, Phase 02).
+ * /locations/ — the outlet directory (P1-06, Phase 1).
  *
- * A short introduction, then the three outlets as matching cards (LANDMARK
- * Orchard, One Holland Village, Great World) led by their photographs, a "Need
- * help choosing an outlet?" panel into the visit form, and the practical
- * note. Header and footer are the homepage's.
+ * 06.01 the page's opening (H1 and its paragraph over a photograph of the
+ * Orchard outlet), then 06.02 to 06.04 as three matching cards (LANDMARK
+ * Orchard, One Holland Village, Great World City) led by their photographs:
+ * name and status, address and first-visit line, "Getting here" (MRT and
+ * bus), "Get directions" and the card's own action. Header, closing
+ * invitation and footer are the homepage's.
  *
- * The cards are informational in this pass: each outlet's own page is
- * Phase 03, so "View …" keeps its destination and renders as plain text
- * (src/content/routes.ts). Unverified details are shown as labelled review
- * notes, not as facts.
+ * Unverified details (opening hours, telephone) are labelled review notes,
+ * shown in development and private builds only, never on the public site.
  *
  * Copy, outlets and links: src/content/locationsPage.ts.
  * Styles: src/styles/locations-page.css.
@@ -24,7 +24,7 @@ import {
   locationOutlets,
   locationsPage as page,
 } from "@/content/locationsPage";
-import { linkProps } from "@/content/routes";
+import { SHOW_ALL_PAGES, linkProps } from "@/content/routes";
 import { mediaColor, responsive } from "@/lib/media";
 import { PageHero } from "@/components/PageHero";
 import { FinalRitual } from "@/sections/FinalRitual";
@@ -57,53 +57,30 @@ function OutletCard({ outlet }: { outlet: LocationOutlet }) {
         )}
 
         <div className="loc-card-body">
+          {/* H2: "LANDMARK Orchard · Accepting visit requests". The status
+              is part of the heading, set as a quiet label beneath the name. */}
           <h2 className="loc-card-name" id={headingId}>
             {outlet.name}
+            <span className="visually-hidden"> · </span>
+            <span className="loc-status" data-open={outlet.status === "Coming soon" ? undefined : ""}>
+              {outlet.status}
+            </span>
           </h2>
-          <p className="loc-card-title">{outlet.title}</p>
-          {outlet.status ? <p className="loc-status">{outlet.status}</p> : null}
-          <p className="loc-card-intro">{outlet.intro}</p>
 
-          {outlet.address.length ? (
-            <address className="loc-address">
-              <span className="loc-label">{page.card.address}</span>
-              {outlet.address.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-              {outlet.addressNote ? (
-                <span className="loc-address-note">{outlet.addressNote}</span>
-              ) : null}
-            </address>
-          ) : null}
-
-          {outlet.whatsapp ? (
-            <address className="loc-address">
-              <span className="loc-label">{page.card.whatsapp}</span>
-              <a
-                className="loc-contact-link"
-                href={outlet.whatsapp.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {outlet.whatsapp.display}
-              </a>
-            </address>
-          ) : null}
+          <p className="loc-card-intro">{outlet.text}</p>
 
           {/* Getting here: closed until asked for, so the cards stay level. */}
-          {outlet.routes.length ? (
-            <details className="loc-routes">
-              <summary>{page.card.gettingHere}</summary>
-              <dl>
-                {outlet.routes.map((route) => (
-                  <div key={route.by}>
-                    <dt>{route.by}</dt>
-                    <dd>{route.text}</dd>
-                  </div>
-                ))}
-              </dl>
-            </details>
-          ) : null}
+          <details className="loc-routes">
+            <summary>{page.card.gettingHere}</summary>
+            <dl>
+              {outlet.routes.map((route) => (
+                <div key={route.by}>
+                  <dt>{route.by}</dt>
+                  <dd>{route.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
 
           {outlet.directions ? (
             <a
@@ -116,20 +93,22 @@ function OutletCard({ outlet }: { outlet: LocationOutlet }) {
             </a>
           ) : null}
 
-          <a className="session-detail-link" {...linkProps(outlet.detail.href)}>
-            {outlet.detail.label} <Arrow />
+          <a className="session-detail-link loc-card-action" {...linkProps(outlet.action.href)}>
+            {outlet.action.label} <Arrow />
           </a>
 
-          {/* Internal review note: what is still to be confirmed. */}
-          <div className="loc-review">
-            {outlet.approved ? null : <p className="loc-review-tag">{page.card.held}</p>}
-            <p className="loc-label">{page.card.awaiting}</p>
-            <ul>
-              {outlet.awaiting.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
+          {/* Internal review note (review builds only): what is still to be
+              confirmed. */}
+          {SHOW_ALL_PAGES && outlet.awaiting.length ? (
+            <div className="loc-review">
+              <p className="loc-label">{page.card.awaiting}</p>
+              <ul>
+                {outlet.awaiting.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </div>
       </article>
     </li>
@@ -137,9 +116,10 @@ function OutletCard({ outlet }: { outlet: LocationOutlet }) {
 }
 
 export function LocationsPage() {
-  // Arriving at /locations/#loc-<outlet> (P002's "See Orchard MRT and bus
-  // directions"): the card does not exist until the page has rendered, so
-  // the browser's own jump finds nothing. Go to it, its "Getting here" open.
+  // Arriving at /locations/#loc-<outlet> (/first-visit/'s "See Orchard MRT
+  // and bus directions"): the card does not exist until the page has
+  // rendered, so the browser's own jump finds nothing. Go to it, its
+  // "Getting here" open.
   useEffect(() => {
     const target = decodeURIComponent(window.location.hash.slice(1));
     const heading = target ? document.getElementById(target) : null;
@@ -153,53 +133,26 @@ export function LocationsPage() {
     <LazyMotion features={domAnimation} strict>
       <SiteHeader />
       <main id="main" className="loc">
-        {/* A. Introduce the directory */}
+        {/* 06.01 */}
         <PageHero
           id="loc-h1"
-          eyebrow={page.intro.heading}
           title={page.h1}
           lead={page.intro.body}
           image={page.intro.image}
           focus={page.intro.focus}
         />
 
-        {/* B. The three outlets */}
-        <ul className="loc-cards" aria-label={page.outletsLabel}>
-          {locationOutlets.map((outlet) => (
-            <OutletCard key={outlet.id} outlet={outlet} />
-          ))}
-        </ul>
+        {/* 06.02 to 06.04: the three outlets, under the soft leaf ground
+            (the homepage's Botanical Veil; the outlet pages' Getting here). */}
+        <div className="loc-ground has-leaf-ground">
+          <LeafGround image={8} />
+          <ul className="loc-cards" aria-label={page.outletsLabel}>
+            {locationOutlets.map((outlet) => (
+              <OutletCard key={outlet.id} outlet={outlet} />
+            ))}
+          </ul>
+        </div>
 
-        {/* C. Help choosing an outlet */}
-        <section className="loc-help has-leaf-ground" aria-labelledby="loc-help-heading">
-          <LeafGround image={7} />
-          <div className="loc-help-inner">
-            <h2 className="loc-title" id="loc-help-heading">
-              {page.help.heading}
-            </h2>
-            <p className="loc-lead">{page.help.body}</p>
-            <a className="session-request" {...linkProps(page.help.action.href)}>
-              {page.help.action.label} <Arrow />
-            </a>
-          </div>
-        </section>
-
-        {/* D. Before you travel */}
-        <section className="loc-travel" aria-labelledby="loc-travel-heading">
-          <h2 className="loc-title" id="loc-travel-heading">
-            {page.travel.heading}
-          </h2>
-          <div className="loc-travel-body">
-            <ul className="loc-checks">
-              {page.travel.checks.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <a className="session-detail-link" {...linkProps(page.travel.link.href)}>
-              {page.travel.link.label} <Arrow />
-            </a>
-          </div>
-        </section>
         {/* The homepage's closing invitation; with the footer beneath it,
             one continuous botanical ground (FinalRitual.tsx). */}
         <FinalRitual />

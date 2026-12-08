@@ -81,6 +81,12 @@ export const images = {
       "placeholders/hero-1.jpg",
       "Water falls onto a guest's hairline as she rests at the basin",
     ),
+    // The Orchard trial collection's Moisturising Cuticle Hair Care
+    // (src/content/orchardTrials.ts).
+    moisturisingCuticle: komo(
+      "scenes/trial-moisturising-cuticle.jpg",
+      "A KOMO therapist works treatment through a guest's damp curls at the basin as she rests, eyes closed, wrapped in a white towel",
+    ),
     meridian: komo(
       "scenes/meridian-gua-sha.jpg",
       "A KOMO therapist draws a gua sha tool along a guest's hairline as she rests under a KOMO eye pillow",
@@ -102,6 +108,32 @@ export const images = {
       "A KOMO consultant sits with a guest as she writes on a tablet, among green plants",
     ),
   },
+  // The Care Journey's first five steps (Section 05, "From the first look to
+  // the finishing touch"): wide photographs of its own (public/images/
+  // scenes/journey-*.jpg), so the pages sharing the mirror and basin
+  // photographs above keep theirs. The Care step is basin.care.
+  journey: {
+    scanning: komo(
+      "scenes/journey-scanning.jpg",
+      "A KOMO consultant holds a scalp scanner to a seated guest's hair, a magnified scalp image on the screen beside them and a chart of scalp concerns on the wall",
+    ),
+    imaging: komo(
+      "scenes/journey-imaging.jpg",
+      "KOMO's scalp analysis screen on a desk, showing magnified hair follicles beside its findings, with a follicle structure chart beside it",
+    ),
+    discussion: komo(
+      "scenes/journey-discussion.jpg",
+      "A KOMO consultant sits beside a guest as she writes on a tablet, among green plants and white flowers",
+    ),
+    cleansing: komo(
+      "scenes/journey-cleansing.jpg",
+      "A KOMO therapist lathers a guest's hair at the basin as she reclines, eyes closed, against an oak wall",
+    ),
+    massage: komo(
+      "scenes/journey-massage.jpg",
+      "A KOMO therapist massages a guest's head as she rests under a KOMO eye pillow",
+    ),
+  },
   basin: {
     // Supplied photograph.
     basin: komo(
@@ -115,7 +147,7 @@ export const images = {
     // The Care Journey's Care step (Section 05).
     care: komo(
       "scenes/journey-care.jpg",
-      "A KOMO therapist mists Scalp Balancing Essence onto a guest's scalp as she reclines, eyes closed",
+      "A KOMO therapist mists scalp essence from a green KOMO bottle onto a guest's hair as she reclines, eyes closed",
     ),
     // The start of the bottle handover into Section 05.
     treatment: komo(
@@ -218,7 +250,7 @@ export const images = {
       ),
       komo(
         "location/orchard/komo-orchard-vanity.png",
-        "A vanity at KOMO Orchard: a round backlit mirror above an oak counter, a cream chair and a vase of eucalyptus",
+        "A private room at KOMO Orchard: a cream styling chair before a round backlit mirror and oak counter, beside a reclining basin bed on a softly lit oak platform",
       ),
     ],
     // Supplied photograph of the building (the outlet is not yet open).
@@ -251,11 +283,15 @@ export const images = {
     hollandVillageGallery: [
       komo(
         "location/holland-village/komo-holland-village-building-exterior.jpg",
-        "One Holland Village seen from above its courtyard: white terraces with planted edges and a coloured canopy",
+        "One Holland Village: the open courtyard beneath the HOLLAND VILLAGE sign, terraces of shops and restaurants on either side and planted balconies above",
       ),
       komo(
         "location/holland-village/komo-holland-village-reception.png",
         "The reception at KOMO Holland Village: a rounded stone desk beneath the lit KOMO sign, beside arched alcoves holding a screen and KOMO products",
+      ),
+      komo(
+        "location/holland-village/komo-holland-village-waiting-lounge.jpg",
+        "The waiting lounge at KOMO Holland Village: cream and olive armchairs and a round white table with flowers, beside lit oak shelves of KOMO products and the KOMO name on a white wall",
       ),
       komo(
         "location/holland-village/komo-holland-village-styling-floor.jpg",

@@ -1,9 +1,11 @@
 /**
- * Waterfall ambience for the hero: the recording "Mountain Audio - Garden
- * Waterfall" (bundled by Vite from this folder), looped through one volume
- * control that follows the hero's scroll.
+ * The hero's sound: the music "Electroanimals - Soft Ambient" (2:26, bundled
+ * by Vite from this folder; a 160 kbps web copy of the owner's file), looped
+ * through one volume control that follows the hero's scroll.
  *
- * Set WATERFALL_SRC to null to fall back to the synthesised version, made in
+ * The earlier waterfall recording ("Mountain Audio - Garden Waterfall") is
+ * kept in this folder: import it and point WATERFALL_SRC back at it to swap.
+ * Set WATERFALL_SRC to null to fall back to the synthesised waterfall, made in
  * the browser with the Web Audio API: filtered noise in two layers, a bright
  * rush and a low rumble, with a slow random surge so it never sounds like a
  * loop.
@@ -11,12 +13,14 @@
  * Nothing plays until start() is called from a click (browsers require a
  * user gesture for sound).
  */
-import gardenWaterfall from "./Mountain Audio - Garden Waterfall.mp3";
+import softAmbient from "./Electroanimals - Soft Ambient.mp3";
 
-export const WATERFALL_SRC: string | null = gardenWaterfall;
+export const WATERFALL_SRC: string | null = softAmbient;
 
-/** Full loudness: the recording is mastered, the synthesised noise is hot. */
-const MAX_GAIN = WATERFALL_SRC ? 0.6 : 0.32;
+/** Full loudness. The music is mastered about 18 dB hotter than the waterfall
+    recording (which played at 0.6), so it sits at 0.35: a calm bed. The
+    synthesised noise is hot. */
+const MAX_GAIN = WATERFALL_SRC ? 0.35 : 0.32;
 
 type Graph = { ctx: AudioContext; master: GainNode; stop: () => void };
 

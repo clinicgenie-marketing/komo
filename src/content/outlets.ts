@@ -98,9 +98,9 @@ export const outlets: Outlet[] = [
       // The desk, the screen and the chart above it.
       { wide: "50% 40%" },
       {},
-      // An upright photograph in a wide frame: the round mirror and the
-      // eucalyptus (the counter beneath falls outside the crop).
-      { wide: "50% 26%" },
+      // A wide photograph: the round mirror and chair on the left, the
+      // basin bed on the right; framed high so the mirror stays whole.
+      { wide: "50% 18%" },
     ],
     actions: [
       { label: "Get directions", href: ORCHARD_MAP_URL, external: true, pin: true },
@@ -145,6 +145,7 @@ export const outlets: Outlet[] = [
       "The building",
       "Storefront",
       "Reception",
+      "Waiting lounge",
       "Styling floor",
       "Basin room",
       "Private room",
@@ -155,6 +156,8 @@ export const outlets: Outlet[] = [
       { wide: "50% 6%", tall: "50% 50%" },
       // The desk and the sign above it; on phones, the desk.
       { wide: "50% 52%", tall: "38% 50%" },
+      // The KOMO name on the wall and the armchairs beneath it.
+      { wide: "50% 40%" },
       {},
       {},
       {},

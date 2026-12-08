@@ -74,7 +74,7 @@ import { setWaterfallLevel, startWaterfall, stopWaterfall } from "@/lib/waterfal
 import { createSteam, type Steam, type SteamInput } from "@/lib/steam";
 
 /**
- * Opt-in waterfall ambience (src/lib/waterfallSound.ts). Off until the
+ * Opt-in hero music (src/lib/waterfallSound.ts). Off until the
  * visitor turns it on; once on, it is loudest in the hero and fades out as
  * the hero scrolls away (and back in on return).
  */
@@ -118,7 +118,7 @@ function SoundToggle({ sectionRef }: { sectionRef: React.RefObject<HTMLElement |
     >
       {on ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}
       <span>{on ? "Sound on" : "Sound off"}</span>
-      <span className="visually-hidden">: waterfall ambience</span>
+      <span className="visually-hidden">: background music</span>
     </button>
   );
 }

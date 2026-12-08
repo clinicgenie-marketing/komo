@@ -706,31 +706,199 @@
       ]
     ]
   },
-  "/images/scenes/journey-care.jpg": {
-    "width": 2856,
-    "height": 1728,
-    "color": "#d8c8b8",
-    "hash": "4bbc1708",
+  "/images/scenes/trial-moisturising-cuticle.jpg": {
+    "width": 2496,
+    "height": 1664,
+    "color": "#c8c8c8",
+    "hash": "758d73c4",
     "webp": [
       [
         480,
-        "/media/journey-care-480.4bbc1708.webp"
+        "/media/trial-moisturising-cuticle-480.758d73c4.webp"
       ],
       [
         768,
-        "/media/journey-care-768.4bbc1708.webp"
+        "/media/trial-moisturising-cuticle-768.758d73c4.webp"
       ],
       [
         1024,
-        "/media/journey-care-1024.4bbc1708.webp"
+        "/media/trial-moisturising-cuticle-1024.758d73c4.webp"
       ],
       [
         1440,
-        "/media/journey-care-1440.4bbc1708.webp"
+        "/media/trial-moisturising-cuticle-1440.758d73c4.webp"
       ],
       [
         1920,
-        "/media/journey-care-1920.4bbc1708.webp"
+        "/media/trial-moisturising-cuticle-1920.758d73c4.webp"
+      ]
+    ]
+  },
+  "/images/scenes/journey-scanning.jpg": {
+    "width": 2400,
+    "height": 861,
+    "color": "#d8c8c8",
+    "hash": "c76bda61",
+    "webp": [
+      [
+        480,
+        "/media/journey-scanning-480.c76bda61.webp"
+      ],
+      [
+        768,
+        "/media/journey-scanning-768.c76bda61.webp"
+      ],
+      [
+        1024,
+        "/media/journey-scanning-1024.c76bda61.webp"
+      ],
+      [
+        1440,
+        "/media/journey-scanning-1440.c76bda61.webp"
+      ],
+      [
+        1920,
+        "/media/journey-scanning-1920.c76bda61.webp"
+      ]
+    ]
+  },
+  "/images/scenes/journey-imaging.jpg": {
+    "width": 2400,
+    "height": 861,
+    "color": "#d8d8d8",
+    "hash": "4023cf08",
+    "webp": [
+      [
+        480,
+        "/media/journey-imaging-480.4023cf08.webp"
+      ],
+      [
+        768,
+        "/media/journey-imaging-768.4023cf08.webp"
+      ],
+      [
+        1024,
+        "/media/journey-imaging-1024.4023cf08.webp"
+      ],
+      [
+        1440,
+        "/media/journey-imaging-1440.4023cf08.webp"
+      ],
+      [
+        1920,
+        "/media/journey-imaging-1920.4023cf08.webp"
+      ]
+    ]
+  },
+  "/images/scenes/journey-discussion.jpg": {
+    "width": 2400,
+    "height": 861,
+    "color": "#c8d8d8",
+    "hash": "a081f903",
+    "webp": [
+      [
+        480,
+        "/media/journey-discussion-480.a081f903.webp"
+      ],
+      [
+        768,
+        "/media/journey-discussion-768.a081f903.webp"
+      ],
+      [
+        1024,
+        "/media/journey-discussion-1024.a081f903.webp"
+      ],
+      [
+        1440,
+        "/media/journey-discussion-1440.a081f903.webp"
+      ],
+      [
+        1920,
+        "/media/journey-discussion-1920.a081f903.webp"
+      ]
+    ]
+  },
+  "/images/scenes/journey-cleansing.jpg": {
+    "width": 2400,
+    "height": 861,
+    "color": "#d8d8d8",
+    "hash": "bf4676b4",
+    "webp": [
+      [
+        480,
+        "/media/journey-cleansing-480.bf4676b4.webp"
+      ],
+      [
+        768,
+        "/media/journey-cleansing-768.bf4676b4.webp"
+      ],
+      [
+        1024,
+        "/media/journey-cleansing-1024.bf4676b4.webp"
+      ],
+      [
+        1440,
+        "/media/journey-cleansing-1440.bf4676b4.webp"
+      ],
+      [
+        1920,
+        "/media/journey-cleansing-1920.bf4676b4.webp"
+      ]
+    ]
+  },
+  "/images/scenes/journey-massage.jpg": {
+    "width": 2400,
+    "height": 861,
+    "color": "#989878",
+    "hash": "4a4c4a8f",
+    "webp": [
+      [
+        480,
+        "/media/journey-massage-480.4a4c4a8f.webp"
+      ],
+      [
+        768,
+        "/media/journey-massage-768.4a4c4a8f.webp"
+      ],
+      [
+        1024,
+        "/media/journey-massage-1024.4a4c4a8f.webp"
+      ],
+      [
+        1440,
+        "/media/journey-massage-1440.4a4c4a8f.webp"
+      ],
+      [
+        1920,
+        "/media/journey-massage-1920.4a4c4a8f.webp"
+      ]
+    ]
+  },
+  "/images/scenes/journey-care.jpg": {
+    "width": 2400,
+    "height": 861,
+    "color": "#686858",
+    "hash": "9c61c0f5",
+    "webp": [
+      [
+        480,
+        "/media/journey-care-480.9c61c0f5.webp"
+      ],
+      [
+        768,
+        "/media/journey-care-768.9c61c0f5.webp"
+      ],
+      [
+        1024,
+        "/media/journey-care-1024.9c61c0f5.webp"
+      ],
+      [
+        1440,
+        "/media/journey-care-1440.9c61c0f5.webp"
+      ],
+      [
+        1920,
+        "/media/journey-care-1920.9c61c0f5.webp"
       ]
     ]
   },
@@ -951,22 +1119,30 @@
     ]
   },
   "/images/location/orchard/komo-orchard-vanity.png": {
-    "width": 1024,
-    "height": 1536,
-    "color": "#d8d8d8",
-    "hash": "fbb25ddc",
+    "width": 1536,
+    "height": 1024,
+    "color": "#d8c8b8",
+    "hash": "2c59885b",
     "webp": [
       [
         480,
-        "/media/komo-orchard-vanity-480.fbb25ddc.webp"
+        "/media/komo-orchard-vanity-480.2c59885b.webp"
       ],
       [
         768,
-        "/media/komo-orchard-vanity-768.fbb25ddc.webp"
+        "/media/komo-orchard-vanity-768.2c59885b.webp"
       ],
       [
         1024,
-        "/media/komo-orchard-vanity-1024.fbb25ddc.webp"
+        "/media/komo-orchard-vanity-1024.2c59885b.webp"
+      ],
+      [
+        1440,
+        "/media/komo-orchard-vanity-1440.2c59885b.webp"
+      ],
+      [
+        1536,
+        "/media/komo-orchard-vanity-1536.2c59885b.webp"
       ]
     ]
   },
@@ -1083,30 +1259,30 @@
     ]
   },
   "/images/location/holland-village/komo-holland-village-building-exterior.jpg": {
-    "width": 1672,
-    "height": 941,
-    "color": "#d8d8d8",
-    "hash": "8f3007c4",
+    "width": 1777,
+    "height": 885,
+    "color": "#b8a898",
+    "hash": "1d545b89",
     "webp": [
       [
         480,
-        "/media/komo-holland-village-building-exterior-480.8f3007c4.webp"
+        "/media/komo-holland-village-building-exterior-480.1d545b89.webp"
       ],
       [
         768,
-        "/media/komo-holland-village-building-exterior-768.8f3007c4.webp"
+        "/media/komo-holland-village-building-exterior-768.1d545b89.webp"
       ],
       [
         1024,
-        "/media/komo-holland-village-building-exterior-1024.8f3007c4.webp"
+        "/media/komo-holland-village-building-exterior-1024.1d545b89.webp"
       ],
       [
         1440,
-        "/media/komo-holland-village-building-exterior-1440.8f3007c4.webp"
+        "/media/komo-holland-village-building-exterior-1440.1d545b89.webp"
       ],
       [
-        1672,
-        "/media/komo-holland-village-building-exterior-1672.8f3007c4.webp"
+        1777,
+        "/media/komo-holland-village-building-exterior-1777.1d545b89.webp"
       ]
     ]
   },
@@ -1134,31 +1310,59 @@
       ]
     ]
   },
-  "/images/location/holland-village/komo-holland-village-styling-floor.jpg": {
-    "width": 3072,
-    "height": 1990,
+  "/images/location/holland-village/komo-holland-village-waiting-lounge.jpg": {
+    "width": 1536,
+    "height": 1024,
     "color": "#c8c8c8",
-    "hash": "ef33c10e",
+    "hash": "baeb6b50",
     "webp": [
       [
         480,
-        "/media/komo-holland-village-styling-floor-480.ef33c10e.webp"
+        "/media/komo-holland-village-waiting-lounge-480.baeb6b50.webp"
       ],
       [
         768,
-        "/media/komo-holland-village-styling-floor-768.ef33c10e.webp"
+        "/media/komo-holland-village-waiting-lounge-768.baeb6b50.webp"
       ],
       [
         1024,
-        "/media/komo-holland-village-styling-floor-1024.ef33c10e.webp"
+        "/media/komo-holland-village-waiting-lounge-1024.baeb6b50.webp"
       ],
       [
         1440,
-        "/media/komo-holland-village-styling-floor-1440.ef33c10e.webp"
+        "/media/komo-holland-village-waiting-lounge-1440.baeb6b50.webp"
+      ],
+      [
+        1536,
+        "/media/komo-holland-village-waiting-lounge-1536.baeb6b50.webp"
+      ]
+    ]
+  },
+  "/images/location/holland-village/komo-holland-village-styling-floor.jpg": {
+    "width": 3200,
+    "height": 2073,
+    "color": "#c8c8c8",
+    "hash": "0b640554",
+    "webp": [
+      [
+        480,
+        "/media/komo-holland-village-styling-floor-480.0b640554.webp"
+      ],
+      [
+        768,
+        "/media/komo-holland-village-styling-floor-768.0b640554.webp"
+      ],
+      [
+        1024,
+        "/media/komo-holland-village-styling-floor-1024.0b640554.webp"
+      ],
+      [
+        1440,
+        "/media/komo-holland-village-styling-floor-1440.0b640554.webp"
       ],
       [
         1920,
-        "/media/komo-holland-village-styling-floor-1920.ef33c10e.webp"
+        "/media/komo-holland-village-styling-floor-1920.0b640554.webp"
       ]
     ]
   },

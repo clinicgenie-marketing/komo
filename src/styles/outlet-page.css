@@ -1,0 +1,345 @@
+/* ===========================================================================
+ * The outlet pages: /locations/landmark-orchard/ and
+ * /locations/one-holland-village/ (src/pages/OutletPage.tsx).
+ *
+ * Built on the directory's styles (locations-page.css: .loc, .loc-title,
+ * .loc-lead, the links) and scoped to .op. Colours, type and buttons are
+ * the homepage's (index.css, palette-ivory.css): no new colours.
+ * ======================================================================== */
+.op {
+  --op-radius: 24px;
+}
+
+/* ---- Section grounds: the homepage's tonal bands (palette-ivory.css, .fv),
+   each eased in from the ivory canvas and back out, so no join shows.
+   Orchard's sessions on natural sand (the first-visit colour), Holland
+   Village's "Where" on linen, the closing sections on botanical mist (the
+   Arrange your visit colour). Getting here keeps the ivory, under the soft
+   leaf ground (.op-ground, LeafGround: one per page). ---- */
+.op-band {
+  --op-band: var(--soft-cream);
+  --op-ease: clamp(80px, 12vh, 140px);
+  background: linear-gradient(
+    var(--ivory) 0,
+    var(--op-band) var(--op-ease),
+    var(--op-band) calc(100% - var(--op-ease)),
+    var(--ivory) 100%
+  );
+}
+
+.op-band[data-tone="sand"] {
+  --op-band: var(--sunlit-sand);
+}
+
+.op-band[data-tone="mist"] {
+  --op-band: var(--sage);
+}
+
+/* Eased in at the top as well, so its edge never shows against the band
+   above. */
+.op-ground .leaf-ground {
+  height: min(100%, 900px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 55%, transparent 100%);
+}
+
+.op-section {
+  margin-inline: auto;
+  max-width: calc(var(--loc-max) + 2 * var(--pad));
+  padding: clamp(48px, 9vh, 96px) var(--pad);
+}
+
+/* Words on one side, a photograph or the street map on the other. A
+   section with words only keeps a reading width. */
+.op-split {
+  align-items: center;
+  display: grid;
+  gap: 28px var(--loc-gap);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.op-split:not([data-photo]):not(:has(.op-map)) {
+  grid-template-columns: minmax(0, 46em);
+}
+
+.op-copy .loc-lead {
+  margin-top: 14px;
+}
+
+.op-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin-top: 28px;
+}
+
+.op .session-detail-link .pin {
+  height: 18px;
+  width: 18px;
+}
+
+/* Photographs and the map: the directory cards' rounded frame. */
+.op-side-photo,
+.op-map-photo,
+.op-gallery-photo {
+  border-radius: var(--op-radius);
+  overflow: hidden;
+}
+
+.op-side-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.op-map {
+  margin: 0;
+}
+
+/* The street maps are drawn at 4:3; shown whole. */
+.op-map-photo {
+  aspect-ratio: 1448 / 1086;
+  box-shadow: 0 18px 50px rgb(20 28 22 / 0.08);
+}
+
+/* Under the map: the building in a circle, overlapping the map's foot,
+   and the address beside it. */
+.op-map-place {
+  --op-overlap: 52px;
+  align-items: flex-start;
+  display: flex;
+  gap: 18px;
+  margin-top: calc(-1 * var(--op-overlap));
+  padding-inline: clamp(18px, 2vw, 28px);
+  position: relative;
+}
+
+.op-map-building {
+  border: 5px solid var(--soft-cream);
+  border-radius: 50%;
+  box-shadow: 0 12px 30px rgb(20 28 22 / 0.14);
+  flex: none;
+  height: 128px;
+  overflow: hidden;
+  width: 128px;
+}
+
+.op-map-address {
+  color: var(--charcoal);
+  display: grid;
+  font-size: clamp(15px, 1.1vw, 17px);
+  gap: 4px;
+  line-height: 1.4;
+  /* Starts just below the map's foot, whatever its length. */
+  padding-top: calc(var(--op-overlap) + 12px);
+}
+
+.op-map-address strong {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.op :is(.op-side-photo, .op-map-photo, .op-gallery-photo, .op-map-building) img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* ---- 2. The outlet's photographs: one row, scrolled sideways, its first
+   photograph in line with the page's content. ---- */
+.op-gallery {
+  padding-top: clamp(36px, 7vh, 72px);
+}
+
+.op-gallery-row {
+  --op-inset: max(var(--pad), calc((100% - var(--loc-max)) / 2));
+  display: flex;
+  gap: clamp(14px, 1.6vw, 22px);
+  list-style: none;
+  margin: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0 var(--op-inset) 14px;
+  scroll-padding-inline: var(--op-inset);
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--stone, #b5a28b) transparent;
+  scrollbar-width: thin;
+}
+
+.op-gallery-row li {
+  flex: 0 0 min(78vw, 420px);
+  scroll-snap-align: start;
+}
+
+.op-gallery-row figure {
+  margin: 0;
+}
+
+.op-gallery-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.op-gallery-row figcaption {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-top: 12px;
+  text-transform: uppercase;
+}
+
+/* ---- 3. Orchard's sessions: the trial collection on the page's ivory,
+   coloured as /first-visit/ sets it (first-visit-page.css,
+   .fvp-selector). ---- */
+.op-sessions {
+  --trials-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --trials-gap: clamp(20px, 3vw, 48px);
+  --trials-ink: var(--green);
+  --trials-quiet: var(--charcoal);
+  --trials-line: var(--accent-eucalyptus);
+  max-width: calc(1240px + 2 * var(--pad));
+}
+
+.op-center {
+  margin-bottom: clamp(28px, 5vh, 52px);
+  text-align: center;
+}
+
+/* ---- 4. Getting here: one card per mode of travel. The icon in a sage
+   circle, the mode small, the key point large, short facts as tags, then
+   one sentence. Two by two beside Orchard's map; four in a row on Holland
+   Village (no map in this section). ---- */
+.op-getting-here.op-split {
+  align-items: start;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+}
+
+.op-getting-here.op-split > .op-map {
+  margin-top: clamp(60px, 7vw, 100px);
+  position: sticky;
+  top: 96px;
+}
+
+.op-ways {
+  display: grid;
+  gap: clamp(14px, 1.4vw, 20px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: clamp(24px, 3vh, 34px) 0 0;
+  padding: 0;
+}
+
+.op-ways[data-cols="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.op-way {
+  background: var(--soft-cream);
+  border: 1px solid var(--loc-line);
+  border-radius: 20px;
+  box-shadow: 0 14px 40px rgb(20 28 22 / 0.06);
+  color: var(--charcoal);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 1.8vw, 26px);
+}
+
+.op-way-icon {
+  align-items: center;
+  background: var(--sage);
+  border-radius: 50%;
+  color: var(--green);
+  display: inline-flex;
+  height: 64px;
+  justify-content: center;
+  width: 64px;
+}
+
+.travel-icon {
+  fill: none;
+  flex: none;
+  height: 40px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1;
+  width: 40px;
+}
+
+.op-way-by {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin: 18px 0 0;
+  text-transform: uppercase;
+}
+
+.op-way-key {
+  color: var(--green);
+  font-size: clamp(20px, 1.6vw, 23px);
+  font-weight: 400;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.25;
+  margin: 8px 0 0;
+}
+
+.op-way-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.op-way-tags li {
+  border: 1px solid var(--accent-eucalyptus);
+  border-radius: 999px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 6px 10px;
+}
+
+.op-way-text {
+  font-size: 15px;
+  line-height: var(--leading-copy);
+  margin: 14px 0 0;
+}
+
+/* Holland Village's four cards: two by two where four would be cramped. */
+@media (max-width: 1100px) {
+  .op-ways[data-cols="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- Narrow screens: one column; the words first, then the picture. ---- */
+@media (max-width: 860px) {
+  .op-split,
+  .op-split:not([data-photo]):not(:has(.op-map)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .op-getting-here.op-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .op-getting-here.op-split > .op-map {
+    margin-top: 0;
+    position: static;
+  }
+}
+
+/* Phones: one card under another. */
+@media (max-width: 560px) {
+  .op-ways,
+  .op-ways[data-cols="4"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

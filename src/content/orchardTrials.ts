@@ -57,8 +57,10 @@ export const orchardTrials: OrchardTrial[] = [
       "One of six options: Hydrating, Oil Balancing, Soothing, Refreshing, Purifying or Strengthening.",
     trialPrice: "S$58 trial",
     usualPrice: "Usual S$198",
-    image: images.sessions.signature,
-    focus: "55% 40%",
+    // The therapist misting the guest's scalp (also "What brings you to
+    // KOMO?", Oil balance).
+    image: images.concerns.oilBalance,
+    focus: "35% 50%",
     cta: { label: "Choose Signature", href: orchardTrialRequest("scalp-care", "Signature Scalp Care") },
   },
   {
@@ -69,8 +71,10 @@ export const orchardTrials: OrchardTrial[] = [
     description: "Aromatherapy, waterfall scalp massage and warm steam.",
     trialPrice: "S$58 trial",
     usualPrice: "Usual S$198",
-    image: images.sessions.waterfall,
-    focus: "66% 50%",
+    // The guest under the rain shower head (also "What brings you to
+    // KOMO?", Relaxation).
+    image: images.concerns.relaxationWaterfall,
+    focus: "65% 50%",
     cta: {
       label: "Choose Waterfall",
       href: orchardTrialRequest("scalp-spa", "Aromatic Waterfall Relaxing Scalp Spa"),
@@ -84,10 +88,9 @@ export const orchardTrials: OrchardTrial[] = [
     description: "Care for dry, frizzy lengths.",
     trialPrice: "S$88 trial",
     usualPrice: "Usual S$288",
-    // The Hair Care category's photograph (src/content/treatments.ts): no
-    // dedicated Moisturising Cuticle photograph is in the project yet.
-    image: images.basin.massage,
-    focus: "50% 50%",
+    // The therapist working treatment through the guest's curls.
+    image: images.sessions.moisturisingCuticle,
+    focus: "55% 50%",
     cta: {
       label: "Choose Moisturising Cuticle",
       href: orchardTrialRequest("hair-care", "Moisturising Cuticle Hair Care"),
