@@ -3,27 +3,27 @@
  * /locations/one-holland-village/ (P1-08), one layout for both.
  *
  *   1. The opening (PageHero): status, H1, paragraph, address, action.
- *   2. The outlet's photographs: the homepage gallery's, in a row that
- *      scrolls sideways, each with its label.
- *   3. Orchard: "Which sessions can I request here?", the homepage's trial
- *      collection, on natural sand.
- *      Holland Village: "Where is KOMO Holland Village?", beside the street
- *      map, on linen.
- *   4. Getting here, on ivory under the soft leaf ground (the homepage's
- *      Botanical Veil): one card per mode of travel, and "Get directions"
- *      (Orchard: beside the street map).
- *   5. The closing sections, on botanical mist (Arrange your visit's
- *      colour): Before you travel; Holland Village also "Which outlet can I
- *      visit today?".
- *   The street map always carries the building in a circle and the address.
- *   The bands ease into one another (the homepage's tonal transitions,
- *   KOMO_COLOUR_STYLE_GUIDE.md section 6).
- *   Then the homepage's closing invitation and footer.
+ *   2. The outlet's photographs: the homepage's viewer (src/sections/
+ *      Outlets.tsx, `only`), without the outlet names, curve or address.
+ *      Under the soft leaf ground (the homepage's Botanical Veil, the
+ *      page's only one).
+ *   3. Orchard only: "Which sessions can I request here?", the homepage's
+ *      trial collection, on natural sand.
+ *   4. Getting here, one section on the ivory: the building in a circle
+ *      before the heading, the address and "Get directions", then one card
+ *      per mode of travel beside the street map.
+ *   5. Holland Village: "Which outlet can I visit today?", on the ivory:
+ *      LANDMARK Orchard large, three photographs inside it beneath.
+ *   6. Before you travel, in the homepage's closing invitation (the green,
+ *      FinalRitual) in place of its own words.
+ *   Section grounds are flat colours: no gradients (the owner, 8 December
+ *   2026); the leaves are the only soft edge.
+ *   Then the footer.
  *
  * Copy: src/content/outletPages.ts. Styles: src/styles/outlet-page.css
  * (with the directory's, locations-page.css).
  * ------------------------------------------------------------------------- */
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { LeafGround } from "@/components/LeafGround";
@@ -42,11 +42,12 @@ import { linkProps } from "@/content/routes";
 import { mediaColor, responsive } from "@/lib/media";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
+import { Outlets } from "@/sections/Outlets";
 import { SiteHeader } from "@/sections/SiteHeader";
 
 /** Drawn widths (outlet-page.css). */
-const GALLERY_SIZES = "(max-width: 860px) 78vw, 420px";
 const SIDE_SIZES = "(max-width: 860px) 100vw, 50vw";
+const THUMB_SIZES = "(max-width: 860px) 33vw, 17vw";
 const TRIAL_SIZES = "(max-width: 860px) 280px, (max-width: 1280px) 28vw, 340px";
 
 function Photo({
@@ -73,6 +74,63 @@ function Photo({
   );
 }
 
+/** A main photograph with smaller ones beneath. Choosing a small one swaps
+    it with the main one, so every photograph can be seen large and the row
+    always holds the rest. `focus` frames the first main photograph only. */
+function SideGallery({
+  photo,
+  focus,
+  photos,
+}: {
+  photo: ImageSlot;
+  focus?: string;
+  photos: ImageSlot[];
+}) {
+  const [order, setOrder] = useState<ImageSlot[]>(() => [photo, ...photos]);
+  // Once a photograph has been chosen, the section's entrance never replays
+  // on the swapped photographs (outlet-page.css).
+  const [touched, setTouched] = useState(false);
+  const [main, ...rest] = order;
+  const show = (image: ImageSlot) => {
+    setTouched(true);
+    setOrder((current) => {
+      const i = current.indexOf(image);
+      const next = [...current];
+      [next[0], next[i]] = [next[i], next[0]];
+      return next;
+    });
+  };
+  return (
+    <div className="op-side-gallery" data-touched={touched ? "" : undefined}>
+      <Photo
+        key={main.src}
+        image={main}
+        sizes={SIDE_SIZES}
+        focus={main === photo ? focus : undefined}
+        className="op-side-photo op-side-main"
+      />
+      <div className="op-side-thumbs">
+        {rest.map((image) => (
+          <button
+            type="button"
+            key={image.src}
+            className="op-side-choice"
+            onClick={() => show(image)}
+            aria-label={`Show larger: ${image.alt}`}
+          >
+            <Photo
+              image={image}
+              sizes={THUMB_SIZES}
+              focus={image === photo ? focus : undefined}
+              className="op-side-thumb"
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** A section's actions: the first filled, the rest as text links. */
 function Actions({ actions }: { actions: Cta[] }) {
   return (
@@ -94,14 +152,21 @@ function TextSection({
   section,
   photo,
   focus,
+  photos,
 }: {
   section: OutletSection;
   photo?: ImageSlot;
   focus?: string;
+  photos?: ImageSlot[];
 }) {
   const headingId = `op-${section.id}-heading`;
+  // Entrance, once (outlet-page.css): the words rise in turn, the
+  // photographs settle beside them.
+  const sectionRef = useRef<HTMLElement>(null);
+  useTrialReveal(sectionRef);
   return (
     <section
+      ref={sectionRef}
       className="op-section op-split"
       id={section.id}
       aria-labelledby={headingId}
@@ -116,9 +181,25 @@ function TextSection({
             {text}
           </p>
         ))}
+        {section.offers?.length ? (
+          <ul className="loc-offers">
+            {section.offers.map((offer) => (
+              <li key={offer.label}>
+                <a className="loc-offer" {...linkProps(offer.href)}>
+                  <span className="loc-offer-price">{offer.price}</span>
+                  <span className="loc-offer-label">
+                    {offer.label} <Arrow />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         {section.actions ? <Actions actions={section.actions} /> : null}
       </div>
-      {photo ? (
+      {photo && photos?.length ? (
+        <SideGallery photo={photo} focus={focus} photos={photos} />
+      ) : photo ? (
         <Photo image={photo} sizes={SIDE_SIZES} focus={focus} className="op-side-photo" />
       ) : null}
     </section>
@@ -169,31 +250,24 @@ function Sessions() {
 }
 
 export function OutletPage({ page }: { page: OutletPageCopy }) {
-  const { hero, gallery, where, gettingHere } = page;
+  const { hero, gettingHere } = page;
+  const hollandVillage = page.outletId === "hollandVillage";
+  // Before you travel closes the page in the green invitation; any other
+  // closing section keeps its place on the mist.
+  const travel = page.closing.find((section) => section.id === "before-you-travel");
+  const others = page.closing.filter((section) => section !== travel);
+  // Getting here enters in two beats as it comes into view (once; never
+  // with reduced motion): the heading, address and map, then the four
+  // travel cards in turn (outlet-page.css).
+  const gettingTopRef = useRef<HTMLDivElement>(null);
+  const waysRef = useRef<HTMLUListElement>(null);
+  useTrialReveal(gettingTopRef);
+  useTrialReveal(waysRef);
   const directions = (
     <a className="session-detail-link" href={page.directions.href} target="_blank" rel="noreferrer">
       <Pin />
       {page.directions.label} <Arrow />
     </a>
-  );
-  // The street map; under it the building in a circle, overlapping the
-  // map's foot, and the address beside it.
-  const map = (
-    <figure className="op-map">
-      <Photo image={page.map} sizes={SIDE_SIZES} className="op-map-photo" />
-      <figcaption className="op-map-place">
-        <Photo
-          image={page.building.image}
-          sizes="140px"
-          focus={page.building.focus}
-          className="op-map-building"
-        />
-        <span className="op-map-address">
-          <strong>{page.address.name}</strong>
-          {page.address.line}
-        </span>
-      </figcaption>
-    </figure>
   );
 
   return (
@@ -215,59 +289,65 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
           </a>
         </PageHero>
 
-        {/* 2. The outlet's photographs */}
-        <section className="op-gallery" aria-label={gallery.label}>
-          <ul className="op-gallery-row">
-            {gallery.photos.map(({ image, caption }) => (
-              <li key={image.src}>
-                <figure>
-                  <Photo image={image} sizes={GALLERY_SIZES} className="op-gallery-photo" />
-                  {caption ? <figcaption>{caption}</figcaption> : null}
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </section>
+        {/* 2. The outlet's photographs, under the soft leaf ground (the
+            page's one): the homepage's viewer (Find your KOMO) for this
+            outlet alone, just the photographs: one large photograph playing
+            on its own, the glass dock of thumbnails beneath, full screen from
+            the corner button. */}
+        {/* Orchard: on natural sand, running into the sessions below.
+            Holland Village: on the ivory under the soft leaves (leaf-ground-08,
+            fronds from the top left). */}
+        <div
+          className={hollandVillage ? "op-ground has-leaf-ground" : "op-band op-ground"}
+          data-tone={hollandVillage ? undefined : "sand"}
+        >
+          {hollandVillage ? <LeafGround image={8} /> : null}
+          <Outlets only={page.outletId} />
+        </div>
 
-        {/* 3. Orchard: the sessions. Holland Village: where it will be. */}
-        {where ? (
-          <div className="op-band" data-tone="linen">
-          <section className="op-section op-split" id={where.id} aria-labelledby="op-where-heading">
-            <div className="op-copy">
-              <h2 className="loc-title" id="op-where-heading">
-                {where.heading}
-              </h2>
-              {where.paragraphs.map((text) => (
-                <p className="loc-lead" key={text}>
-                  {text}
-                </p>
-              ))}
-              <div className="op-actions">{directions}</div>
-            </div>
-            {map}
-          </section>
-          </div>
-        ) : (
+        {/* 3. Orchard: the sessions, on natural sand. */}
+        {page.outletId === "orchard" ? (
           <div className="op-band" data-tone="sand">
             <Sessions />
           </div>
-        )}
+        ) : null}
 
-        {/* 4. Getting here: one card per mode of travel. Orchard keeps its
-            street map beside the cards (two by two); Holland Village shows
-            its map under "Where", so its four cards share one row. */}
-        <div className="op-ground has-leaf-ground">
-        <LeafGround image={8} />
-        <section
-          className={where ? "op-section op-getting-here" : "op-section op-split op-getting-here"}
-          id={gettingHere.id}
-          aria-labelledby="op-getting-here-heading"
+        {/* 4. Getting here, one section: the building in a circle before the
+            heading, the address and the directions link, with the street map
+            beside them, then one card per mode of travel. */}
+        <div
+          className="op-getting-ground has-leaf-ground"
+          // Holland Village: the top left leaves are the photographs' above,
+          // so here only the bottom right fronds show.
+          data-leaves={hollandVillage ? "bottom" : undefined}
         >
-          <div className="op-copy">
-            <h2 className="loc-title" id="op-getting-here-heading">
-              {gettingHere.heading}
-            </h2>
-            <ul className="op-ways" data-cols={where ? 4 : 2}>
+          <LeafGround image={3} />
+          <section
+            className="op-section op-getting-here"
+            id={gettingHere.id}
+            aria-labelledby="op-getting-here-heading"
+          >
+            <div className="op-getting-top" ref={gettingTopRef}>
+              <div className="op-getting-intro">
+                <div className="op-getting-head">
+                  <Photo
+                    image={page.building.image}
+                    sizes="120px"
+                    focus={page.building.focus}
+                    className="op-head-building"
+                  />
+                  <h2 className="loc-title" id="op-getting-here-heading">
+                    {gettingHere.heading}
+                  </h2>
+                </div>
+                <p className="loc-lead op-getting-lead">{gettingHere.lead}</p>
+                <div className="op-actions op-getting-actions">{directions}</div>
+              </div>
+              <figure className="op-map">
+                <Photo image={page.map} sizes={SIDE_SIZES} className="op-map-photo" />
+              </figure>
+            </div>
+            <ul className="op-ways" ref={waysRef}>
               {gettingHere.routes.map((route) => (
                 <li className="op-way" key={route.by}>
                   <span className="op-way-icon">
@@ -286,22 +366,36 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
                 </li>
               ))}
             </ul>
-            {where ? null : <div className="op-actions">{directions}</div>}
-          </div>
-          {where ? null : map}
-        </section>
+          </section>
         </div>
 
-        {/* 5. The closing sections */}
-        <div className="op-band" data-tone="mist">
-          {page.closing.map((section) => (
-            <TextSection key={section.id} section={section} photo={section.photo} focus={section.focus} />
-          ))}
-        </div>
+        {/* 5. Holland Village: "Which outlet can I visit today?", on the
+            plain ivory of the homepage. */}
+        {others.map((section) => (
+          <TextSection
+            key={section.id}
+            section={section}
+            photo={section.photo}
+            focus={section.focus}
+            photos={section.photos}
+          />
+        ))}
 
-        {/* The homepage's closing invitation; with the footer beneath it,
-            one continuous botanical ground (FinalRitual.tsx). */}
-        <FinalRitual />
+        {/* 6. Before you travel, as the homepage's closing invitation (its
+            words in place of "Let everything else wait a little"); with the
+            footer beneath it, one continuous botanical ground
+            (FinalRitual.tsx). */}
+        <FinalRitual
+          invitation={
+            travel
+              ? {
+                  heading: [travel.heading],
+                  lead: travel.paragraphs,
+                  actions: travel.actions ?? [],
+                }
+              : undefined
+          }
+        />
       </main>
       <SiteFooter />
     </LazyMotion>

@@ -26,7 +26,7 @@
  * No pinning, no scroll listeners, no animation loops.
 
  * ------------------------------------------------------------------------- */
-import { useEffect, useId, useRef } from "react";
+import { Fragment, useEffect, useId, useRef } from "react";
 import { Arrow } from "@/components/Arrow";
 import { Motif } from "@/components/Motif";
 import { mediaUrl } from "@/lib/media";
@@ -36,7 +36,30 @@ import { createWaterRipple } from "@/lib/waterRipple";
     (public/images/home), served from its optimised copy. */
 const GROUND = "/images/home/treatment-bg-3.png";
 
-export function FinalRitual() {
+type RitualLink = { label: string; href: string };
+
+/** A page's own words for the invitation, in place of the homepage's (the
+    outlet pages' Before you travel). The first action is the pill; a second
+    is a quiet text link beneath it. */
+export type RitualInvitation = {
+  eyebrow?: string;
+  heading: string[];
+  lead: string[];
+  actions: RitualLink[];
+};
+
+const HOMEPAGE: RitualInvitation = {
+  eyebrow: "A moment for you",
+  heading: ["Let everything else", "wait a little."],
+  lead: ["Warm water. Gentle touch. Thoughtful care.", "A moment that belongs entirely to you."],
+  actions: [{ label: "Request a visit", href: "/contact/#visit-form" }],
+};
+
+export function FinalRitual({ invitation }: { invitation?: RitualInvitation } = {}) {
+  const words = invitation ?? HOMEPAGE;
+  const [action, link] = words.actions;
+  // The steps after the eyebrow move up one when there is none.
+  const first = words.eyebrow ? 1 : 0;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const rippleRef = useRef<HTMLCanvasElement>(null);
@@ -141,20 +164,31 @@ export function FinalRitual() {
       <canvas className="ritual-water" ref={rippleRef} aria-hidden="true" />
 
       <div className="ritual-copy">
-        <p className="ritual-eyebrow ritual-step" style={{ "--step": 0 } as React.CSSProperties}>
-          A moment for you
-        </p>
+        {words.eyebrow ? (
+          <p className="ritual-eyebrow ritual-step" style={{ "--step": 0 } as React.CSSProperties}>
+            {words.eyebrow}
+          </p>
+        ) : null}
         <h2 className="ritual-heading" id={`${id}-heading`}>
-          <span className="ritual-line ritual-step" style={{ "--step": 1 } as React.CSSProperties}>
-            Let everything else
-          </span>{" "}
-          <span className="ritual-line ritual-step" style={{ "--step": 2 } as React.CSSProperties}>
-            wait a little.
-          </span>
+          {words.heading.map((line, i) => (
+            <Fragment key={line}>
+              {i > 0 ? " " : null}
+              <span
+                className="ritual-line ritual-step"
+                style={{ "--step": first + i } as React.CSSProperties}
+              >
+                {line}
+              </span>
+            </Fragment>
+          ))}
         </h2>
-        <div className="ritual-lead ritual-step" style={{ "--step": 3 } as React.CSSProperties}>
-          <p>Warm water. Gentle touch. Thoughtful care.</p>
-          <p>A moment that belongs entirely to you.</p>
+        <div
+          className="ritual-lead ritual-step"
+          style={{ "--step": first + words.heading.length } as React.CSSProperties}
+        >
+          {words.lead.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
         </div>
         <div className="ritual-action ritual-cta-step">
           <span className="ritual-ripples" aria-hidden="true">
@@ -162,13 +196,19 @@ export function FinalRitual() {
             <span />
             <span />
           </span>
-          <a className="session-request ritual-cta" href="/contact/#visit-form">
-            Request a visit <Arrow />
+          <a className="session-request ritual-cta" href={action.href}>
+            {action.label} <Arrow />
           </a>
         </div>
-        <p className="ritual-micro ritual-micro-step">
-          Visiting for the first time? We’ll guide you.
-        </p>
+        {link ? (
+          <a className="ritual-link ritual-micro-step" href={link.href}>
+            <span>{link.label}</span> <Arrow />
+          </a>
+        ) : invitation ? null : (
+          <p className="ritual-micro ritual-micro-step">
+            Visiting for the first time? We’ll guide you.
+          </p>
+        )}
         <Motif name="branch" className="ritual-branch ritual-micro-step" />
       </div>
     </section>

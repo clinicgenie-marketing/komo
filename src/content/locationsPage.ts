@@ -30,8 +30,12 @@ export type LocationOutlet = {
   name: string;
   /** Shown beside the name ("Accepting visit requests", "Coming soon"). */
   status: string;
-  /** The outlet's first paragraph (P1). */
-  text: string;
+  /** The outlet's first paragraph (P1), set out in short labelled lines so
+      it reads at a glance: the address (one line each), where to find the
+      outlet, and any first visit prices as small outlined tags. */
+  address: string[];
+  findUs: string;
+  prices?: { price: string; label: string }[];
   /** The outlet's "Getting here" directions (P2), by mode of travel. */
   routes: readonly { by: string; text: string }[];
   /** A photograph of this outlet; `null` shows a neutral placeholder. */
@@ -51,11 +55,16 @@ export const locationOutlets: LocationOutlet[] = [
     id: "landmark-orchard",
     name: "LANDMARK Orchard",
     status: "Accepting visit requests",
-    text: "501 Orchard Road, #03-03A, Singapore 238880. Formerly Wheelock Place. Go to Level 3. Choose Signature Scalp Care or Waterfall from S$58, or Moisturising Cuticle Hair Care at S$88 for a first visit.",
+    address: ["501 Orchard Road, #03-03A", "Singapore 238880"],
+    findUs: "Level 3",
+    prices: [
+      { price: "S$58", label: "Signature or Waterfall trial" },
+      { price: "S$88", label: "Moisturising Cuticle trial" },
+    ],
     routes: [
       {
         by: "By MRT",
-        text: "Alight at Orchard (NS22/TE14) and follow signs towards Exit 11 for Wheelock Place.",
+        text: "Alight at Orchard (NS22/TE14) and follow signs towards Exit 11 for LANDMARK Orchard.",
       },
       {
         by: "By bus",
@@ -72,7 +81,8 @@ export const locationOutlets: LocationOutlet[] = [
     id: "one-holland-village",
     name: "One Holland Village",
     status: "Accepting visit requests",
-    text: "7 Holland Village Way, #03-11, Singapore 275748. Go to Level 3, in the heart of the Holland Village neighbourhood.",
+    address: ["7 Holland Village Way, #03-11", "Singapore 275748"],
+    findUs: "Level 3, in the heart of Holland Village",
     routes: [
       {
         by: "By MRT",
@@ -93,7 +103,8 @@ export const locationOutlets: LocationOutlet[] = [
     id: "great-world",
     name: "Great World City",
     status: "Coming soon",
-    text: "Great World, 1 Kim Seng Promenade, Singapore 237994. Directions below are to the mall.",
+    address: ["Great World, 1 Kim Seng Promenade", "Singapore 237994"],
+    findUs: "Directions below lead to the mall",
     routes: [
       {
         by: "By MRT",

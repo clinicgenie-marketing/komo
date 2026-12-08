@@ -180,7 +180,7 @@ export const firstVisitPage = {
       {
         question: "Where can I use my voucher?",
         answer:
-          "At LANDMARK Orchard, 501 Orchard Road, #03-03A, Singapore 238880. Holland Village and Great World City are coming soon. If you know Orchard Road from the days of Wheelock Place, it’s the same building.",
+          "At LANDMARK Orchard, 501 Orchard Road, #03-03A, Singapore 238880. KOMO One Holland Village is now open too, and Great World City is coming soon.",
         // The Orchard card on /locations/, its "Getting here" opened.
         link: {
           label: "See Orchard MRT and bus directions",

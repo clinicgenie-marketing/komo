@@ -29,7 +29,7 @@ export const aboutPage = {
   opening: {
     // From P002's page description (no separate introduction is supplied).
     intro: "Get to know KOMO’s approach to scalp care, hair care and head spa experiences.",
-    // The Orchard storefront at Wheelock Place: the project's one photograph
+    // The Orchard storefront at LANDMARK Orchard: the project's one photograph
     // of an identifiable KOMO outlet.
     photo: images.outlets.orchard,
     caption: "KOMO at LANDMARK Orchard, Orchard Road.",

@@ -2,28 +2,28 @@
   "/images/placeholders/hero-1.jpg": {
     "width": 2048,
     "height": 1152,
-    "color": "#c8b8a8",
-    "hash": "d0e113ec",
+    "color": "#c8a888",
+    "hash": "bb1340b1",
     "webp": [
       [
         768,
-        "/media/hero-1-768.d0e113ec.webp"
+        "/media/hero-1-768.bb1340b1.webp"
       ],
       [
         1024,
-        "/media/hero-1-1024.d0e113ec.webp"
+        "/media/hero-1-1024.bb1340b1.webp"
       ],
       [
         1440,
-        "/media/hero-1-1440.d0e113ec.webp"
+        "/media/hero-1-1440.bb1340b1.webp"
       ],
       [
         1920,
-        "/media/hero-1-1920.d0e113ec.webp"
+        "/media/hero-1-1920.bb1340b1.webp"
       ],
       [
         2048,
-        "/media/hero-1-2048.d0e113ec.webp"
+        "/media/hero-1-2048.bb1340b1.webp"
       ]
     ],
     "preload": {

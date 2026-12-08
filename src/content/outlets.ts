@@ -55,7 +55,7 @@ export type Outlet = {
 };
 
 const ORCHARD_ADDRESS =
-  "501 Orchard Road, #03-03A, LANDMARK Orchard, Singapore 238880. Formerly Wheelock Place.";
+  "501 Orchard Road, #03-03A, LANDMARK Orchard, Singapore 238880.";
 const HOLLAND_VILLAGE_ADDRESS =
   "7 Holland Village Way, #03-11, One Holland Village, Singapore 275748.";
 
@@ -113,7 +113,7 @@ export const outlets: Outlet[] = [
       {
         by: "By MRT",
         summary: "Orchard MRT · Exit 11 · 2–3 min walk.",
-        text: "Orchard MRT Station (NS22 / TE14), North-South Line and Thomson-East Coast Line. Recommended exit: Exit 11. Approximately 2–3 minutes’ walk to the mall. Follow the signs towards LANDMARK Orchard (formerly Wheelock Place) and proceed to Level 3.",
+        text: "Orchard MRT Station (NS22 / TE14), North-South Line and Thomson-East Coast Line. Recommended exit: Exit 11. Approximately 2–3 minutes’ walk to the mall. Follow the signs towards LANDMARK Orchard and proceed to Level 3.",
       },
       {
         by: "By Bus",

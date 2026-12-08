@@ -8007,6 +8007,10 @@ html[data-closing] .site-footer.site-footer {
   font-size: clamp(16px, 1.3vw, 19px);
   line-height: var(--leading-copy);
   margin-top: clamp(18px, 3svh, 32px);
+  /* A comfortable measure for a longer invitation (the outlet pages'
+     Before you travel); the homepage's two short lines are unchanged. */
+  max-width: 34em;
+  text-wrap: pretty;
 }
 
 .ritual-action {
@@ -8026,6 +8030,27 @@ html[data-closing] .site-footer.site-footer {
 .ritual-micro {
   font-size: 14px;
   margin-top: 22px;
+}
+
+/* A page's second action (the outlet pages: Compare all first visit
+   offers), quiet beneath the pill: cream text on a fine underline. */
+.ritual-link {
+  align-items: center;
+  color: var(--cream);
+  display: inline-flex;
+  font-size: 15px;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.ritual-link span {
+  border-bottom: 1px solid color-mix(in srgb, var(--cream) 55%, transparent);
+  padding-bottom: 2px;
+  transition: border-color 0.3s ease;
+}
+
+.ritual-link:is(:hover, :focus-visible) span {
+  border-color: var(--cream);
 }
 
 /* The branch motif closing the invitation, beneath the microcopy (linen,

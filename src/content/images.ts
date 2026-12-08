@@ -35,7 +35,7 @@ export const images = {
     // Supplied photograph: water falling on a guest's scalp at the basin.
     first: {
       src: "/images/placeholders/hero-1.jpg",
-      alt: "Water falls onto a guest's hair as she rests, eyes closed, at the basin",
+      alt: "Water falls onto a guest's hair as she rests, eyes closed, her hair spilling into a round white basin",
       placeholder: false,
     },
     // MISSING ASSET: the same frame before the water falls (same camera,

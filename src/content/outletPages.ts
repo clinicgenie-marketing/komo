@@ -35,12 +35,18 @@ export type OutletSection = {
   id: string;
   heading: string;
   paragraphs: string[];
+  /** Prices to pick out, each an outlined button: the price large, the
+      session beneath. */
+  offers?: { price: string; label: string; href: string }[];
   actions?: Cta[];
 };
 
 export type OutletPageCopy = {
   /** For the photographs' alt texts and the gallery's label. */
   name: string;
+  /** The homepage outlet whose photographs the page's viewer shows
+      (src/content/outlets.ts). */
+  outletId: "orchard" | "hollandVillage";
   hero: {
     /** The status, set small above the H1. */
     eyebrow: string;
@@ -54,17 +60,15 @@ export type OutletPageCopy = {
   };
   /** The outlet's photographs (the homepage gallery), with their labels. */
   gallery: { label: string; photos: { image: ImageSlot; caption: string }[] };
-  /** Where it is: H2, paragraph, the street map and the directions link. */
-  where?: OutletSection;
   map: ImageSlot;
-  /** Under the street map: the building in a circle, then the address. */
+  /** The building in a circle, before Getting here's heading. */
   building: { image: ImageSlot; focus: string };
-  address: { name: string; line: string };
   directions: { label: string; href: string };
-  /** Getting here: H2 and one card per mode of travel. */
-  gettingHere: { id: string; heading: string; routes: TravelRoute[] };
+  /** Getting here: H2, the address paragraph, one card per mode of travel. */
+  gettingHere: { id: string; heading: string; lead: string; routes: TravelRoute[] };
   /** The remaining sections, in order, after Getting here. */
-  closing: (OutletSection & { photo?: ImageSlot; focus?: string })[];
+  /** `photos`: smaller photographs in a row beneath the main one. */
+  closing: (OutletSection & { photo?: ImageSlot; focus?: string; photos?: ImageSlot[] })[];
 };
 
 /** One "Getting here" card. */
@@ -118,10 +122,11 @@ export const orchardSessions = {
 
 export const orchardPage: OutletPageCopy = {
   name: "LANDMARK Orchard",
+  outletId: "orchard",
   hero: {
     eyebrow: "LANDMARK Orchard · Accepting visit requests",
     h1: "KOMO Wellness at LANDMARK Orchard",
-    lead: "Come up to Level 3 at the building many Singaporeans still know as Wheelock Place. Inside, you can take a closer look at your scalp with a consultant or settle into the basin for a waterfall head spa.",
+    lead: "Come up to Level 3 at LANDMARK Orchard on Orchard Road. Inside, you can take a closer look at your scalp with a consultant or settle into the basin for a waterfall head spa.",
     note: "501 Orchard Road, #03-03A, LANDMARK Orchard, Singapore 238880.",
     // The storefront: the reception and corridor, cropped beneath the lit
     // sign (which would sit behind the header's wordmark).
@@ -133,20 +138,17 @@ export const orchardPage: OutletPageCopy = {
   map: images.outlets.maps.orchard,
   // The building's name on its facade, at the photograph's right.
   building: { image: images.outlets.orchardGallery[0], focus: "92% 50%" },
-  address: {
-    name: "LANDMARK Orchard",
-    line: "501 Orchard Road, #03-03A, Singapore 238880",
-  },
   directions: { label: DIRECTIONS, href: ORCHARD_MAP_URL },
   gettingHere: {
     id: "getting-here",
     heading: "Getting to KOMO Orchard",
+    lead: "501 Orchard Road, #03-03A, LANDMARK Orchard, Singapore 238880. KOMO is on Level 3.",
     routes: [
       {
         by: "By MRT",
         key: "Orchard MRT, Exit 11",
         tags: ["NS22 / TE14", "2–3 min walk"],
-        text: "Follow the signs for Wheelock Place, then go up to Level 3.",
+        text: "Follow the signs for LANDMARK Orchard, then go up to Level 3.",
       },
       {
         by: "By bus",
@@ -190,6 +192,7 @@ export const orchardPage: OutletPageCopy = {
 
 export const hollandVillagePage: OutletPageCopy = {
   name: "One Holland Village",
+  outletId: "hollandVillage",
   hero: {
     eyebrow: "One Holland Village · Accepting visit requests",
     h1: "KOMO Wellness at One Holland Village",
@@ -200,24 +203,14 @@ export const hollandVillagePage: OutletPageCopy = {
     primary: { label: "Request my Holland Village visit", href: HOLLAND_VILLAGE_VISIT },
   },
   gallery: { label: "Inside KOMO One Holland Village", photos: galleryOf("hollandVillage") },
-  where: {
-    id: "where",
-    heading: "Where is KOMO Holland Village?",
-    paragraphs: [
-      "7 Holland Village Way, #03-11, One Holland Village, Singapore 275748. Use Holland Village Way for the mall entrance. The outlet is on Level 3.",
-    ],
-  },
   map: images.outlets.maps.hollandVillage,
   // The HOLLAND VILLAGE sign above the courtyard.
   building: { image: images.outlets.hollandVillageGallery[0], focus: "50% 40%" },
-  address: {
-    name: "One Holland Village",
-    line: "7 Holland Village Way, #03-11, Singapore 275748",
-  },
   directions: { label: DIRECTIONS, href: HOLLAND_VILLAGE_MAP_URL },
   gettingHere: {
     id: "getting-here",
     heading: "Getting to One Holland Village",
+    lead: "7 Holland Village Way, #03-11, One Holland Village, Singapore 275748. Use Holland Village Way for the mall entrance. The outlet is on Level 3.",
     routes: [
       {
         by: "By MRT",
@@ -261,15 +254,25 @@ export const hollandVillagePage: OutletPageCopy = {
       id: "visit-today",
       heading: "Which outlet can I visit today?",
       paragraphs: [
-        "Both KOMO outlets are open. KOMO One Holland Village is at 7 Holland Village Way, #03-11, on Level 3. KOMO Orchard is at 501 Orchard Road, #03-03A, formerly Wheelock Place, where you can compare the S$58 Signature and Waterfall trials or the S$88 Moisturising Cuticle trial.",
+        "Both KOMO outlets are open. KOMO One Holland Village is at 7 Holland Village Way, #03-11, on Level 3. KOMO Orchard is at 501 Orchard Road, #03-03A, LANDMARK Orchard, where you can compare first visit trials.",
+      ],
+      offers: [
+        { price: "S$58", label: "Signature or Waterfall trial", href: FIRST_VISIT_TRIALS },
+        { price: "S$88", label: "Moisturising Cuticle trial", href: FIRST_VISIT_TRIALS },
       ],
       actions: [
         { label: "Compare Orchard first visits", href: FIRST_VISIT_TRIALS },
         { label: "View all KOMO locations", href: "/locations/" },
       ],
-      // The Orchard storefront: the outlet open today.
-      photo: images.outlets.orchard,
-      focus: "50% 30%",
+      // LANDMARK Orchard, then inside: the storefront, the styling floor
+      // and a private room.
+      photo: images.outlets.orchardGallery[0],
+      focus: "60% 50%",
+      photos: [
+        images.outlets.orchard,
+        images.outlets.orchardGallery[2],
+        images.outlets.orchardGallery[5],
+      ],
     },
   ],
 };

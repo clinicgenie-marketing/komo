@@ -14,12 +14,13 @@
  * Copy, outlets and links: src/content/locationsPage.ts.
  * Styles: src/styles/locations-page.css.
  * ------------------------------------------------------------------------- */
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { LeafGround } from "@/components/LeafGround";
 import { Motif } from "@/components/Motif";
 import {
+  FIRST_VISIT_TRIALS,
   type LocationOutlet,
   locationOutlets,
   locationsPage as page,
@@ -27,6 +28,7 @@ import {
 import { SHOW_ALL_PAGES, linkProps } from "@/content/routes";
 import { mediaColor, responsive } from "@/lib/media";
 import { PageHero } from "@/components/PageHero";
+import { useTrialReveal } from "@/components/TrialCollection";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
@@ -67,7 +69,40 @@ function OutletCard({ outlet }: { outlet: LocationOutlet }) {
             </span>
           </h2>
 
-          <p className="loc-card-intro">{outlet.text}</p>
+          {/* The outlet at a glance: short labelled lines. */}
+          <dl className="loc-facts">
+            <div>
+              <dt>Address</dt>
+              <dd>
+                {outlet.address.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </dd>
+            </div>
+            <div>
+              <dt>Find us</dt>
+              <dd>{outlet.findUs}</dd>
+            </div>
+            {outlet.prices?.length ? (
+              <div>
+                <dt>First visit</dt>
+                <dd>
+                  <ul className="loc-offers">
+                    {outlet.prices.map((item) => (
+                      <li key={item.label}>
+                        <a className="loc-offer" {...linkProps(FIRST_VISIT_TRIALS)}>
+                          <span className="loc-offer-price">{item.price}</span>
+                          <span className="loc-offer-label">
+                            {item.label} <Arrow />
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ) : null}
+          </dl>
 
           {/* Getting here: closed until asked for, so the cards stay level. */}
           <details className="loc-routes">
@@ -116,6 +151,11 @@ function OutletCard({ outlet }: { outlet: LocationOutlet }) {
 }
 
 export function LocationsPage() {
+  // The three cards rise in turn as they come into view (once; never with
+  // reduced motion or when already on screen): locations-page.css.
+  const cardsRef = useRef<HTMLUListElement>(null);
+  useTrialReveal(cardsRef);
+
   // Arriving at /locations/#loc-<outlet> (/first-visit/'s "See Orchard MRT
   // and bus directions"): the card does not exist until the page has
   // rendered, so the browser's own jump finds nothing. Go to it, its
@@ -146,7 +186,7 @@ export function LocationsPage() {
             (the homepage's Botanical Veil; the outlet pages' Getting here). */}
         <div className="loc-ground has-leaf-ground">
           <LeafGround image={8} />
-          <ul className="loc-cards" aria-label={page.outletsLabel}>
+          <ul className="loc-cards" ref={cardsRef} aria-label={page.outletsLabel}>
             {locationOutlets.map((outlet) => (
               <OutletCard key={outlet.id} outlet={outlet} />
             ))}
