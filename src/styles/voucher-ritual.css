@@ -17,8 +17,6 @@
   /* The two sheets. */
   --fvv-sage-paper: color-mix(in srgb, var(--accent-eucalyptus) 38%, var(--sage));
   --fvv-ivory-paper: var(--soft-cream);
-  /* The ground behind the voucher card's notches (first-visit-page.css). */
-  --voucher-ground: color-mix(in srgb, var(--sage) 36%, var(--warm-ivory));
   isolation: isolate;
   position: relative;
 }
@@ -107,9 +105,18 @@
   width: 100%;
 }
 
-/* The visitor's own voucher, in the artwork's place. */
-.fvv-slot .fvp-voucher-card {
-  width: min(100%, 460px);
+/* ---- The visitor's own voucher, in the artwork's place: The Ritual
+   Ticket (first-visit-page.css), on the two papers' colours set above.
+   Room around it for the backing ticket's turn. ---- */
+.fvv-slot .fvp-voucher {
+  margin-block: 16px;
+  width: min(100%, 720px);
+}
+
+@media (max-width: 600px) {
+  .fvv-slot .fvp-voucher {
+    width: calc(100% - 8px);
+  }
 }
 
 /* ---- The artwork: two sheets of paper. Its box is the room they turn and
@@ -308,7 +315,7 @@
 }
 
 .fvv-steps {
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
   display: grid;
   font-size: 15px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -380,7 +387,15 @@
 }
 
 .fvv[data-reveal="wait"]
-  :is(.fvv-light, .fvv-head, .fvv-copy > *, .fvv-paper, .fvv-slot > .fvp-voucher-card, .fvv-dot, .fvv-step) {
+  :is(
+    .fvv-light,
+    .fvv-head,
+    .fvv-copy > *,
+    .fvv-paper,
+    .fvv-slot > .fvp-voucher,
+    .fvv-dot,
+    .fvv-step
+  ) {
   opacity: 0;
 }
 

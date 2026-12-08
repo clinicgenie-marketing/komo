@@ -3,7 +3,7 @@
  *
  * Two columns on the page's warm cream. Left (sticky on desktop, where the
  * questions are the taller column): the eyebrow, "Before you choose" and a
- * fine organic curve ending in a dot. Right: the site's FAQ accordion
+ * photograph of a consultant talking a guest through two KOMO shampoos. Right: the site's FAQ accordion
  * (src/components/FaqAccordion.tsx), one icon for each question.
  *
  * Behaviour: question 01 starts open; one open at a time; choosing the open
@@ -19,7 +19,7 @@
  * A link inside an answer is its own control and never toggles it.
  *
  * Entrance (once, on first sight; useTrialReveal): eyebrow and heading,
- * the curve draws, its dot, the rows with their rules, then the open
+ * the photograph clears, the rows with their rules, then the open
  * answer. Reduced motion: no entrance, and opening is immediate.
  *
  * Copy: src/content/firstVisitPage.ts (`before`), P002 word for word.
@@ -30,11 +30,17 @@ import { MapPin, ReceiptText, ShoppingBag, Clock } from "lucide-react";
 import { FaqAccordion, type FaqItem } from "@/components/FaqAccordion";
 import { useTrialReveal } from "@/components/TrialCollection";
 import { firstVisitPage as page } from "@/content/firstVisitPage";
+import { images } from "@/content/images";
+import { mediaColor, responsive } from "@/lib/media";
 import "@/styles/considered-care.css";
 
 /** One icon per question, in P002's order: the price, home care, time,
     where. */
 const ICONS = [ReceiptText, ShoppingBag, Clock, MapPin];
+
+/** Drawn width: the heading column on desktop (about 31% of the content),
+    the content's full width below 861px. */
+const PHOTO_SIZES = "(max-width: 860px) 100vw, 30vw";
 
 export function ConsideredCare() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -50,15 +56,17 @@ export function ConsideredCare() {
           <h2 className="fvp-title fvc-title" id="fvp-before-heading">
             {before.heading}
           </h2>
-          {/* The local organic curve and its endpoint dot. */}
-          <svg className="fvc-curve" viewBox="0 0 240 48" aria-hidden="true" focusable="false">
-            <path
-              className="fvc-curve-line"
-              d="M1 30 C 46 6, 88 6, 128 24 S 200 44, 228 20"
-              pathLength={1}
+          <figure
+            className="fvc-photo"
+            style={{ backgroundColor: mediaColor(images.sessions.consideredCare.src) }}
+          >
+            <img
+              {...responsive(images.sessions.consideredCare.src, PHOTO_SIZES)}
+              alt={images.sessions.consideredCare.alt}
+              loading="lazy"
+              decoding="async"
             />
-            <circle className="fvc-curve-dot" cx="228" cy="20" r="3.5" />
-          </svg>
+          </figure>
         </div>
 
         {/* Question 01 open at first. The first choice ends the entrance's

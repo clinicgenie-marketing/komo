@@ -13,7 +13,7 @@
   --harmony-line: var(--accent-eucalyptus, var(--green));
   --harmony-dot: var(--water-ritual, var(--green));
   background: var(--warm-ivory);
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
   padding: clamp(56px, 10vh, 120px) var(--pad);
 }
 

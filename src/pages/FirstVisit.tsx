@@ -32,23 +32,25 @@
  * that are not built yet render as plain text (src/content/routes.ts).
  * Styles: src/styles/first-visit-page.css.
  * ------------------------------------------------------------------------- */
-import { useEffect, useRef, useState, type Ref } from "react";
+import { Fragment, useEffect, useRef, useState, type Ref } from "react";
 import { Check } from "lucide-react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
-import { Motif } from "@/components/Motif";
 import { TrialCollection, useTrialReveal } from "@/components/TrialCollection";
 import {
   SELECTOR_ID,
   firstVisitPage as page,
+  selectorTrials,
   trials,
   type FirstVisitTrial,
 } from "@/content/firstVisitPage";
 import { linkProps } from "@/content/routes";
+import { mediaUrl } from "@/lib/media";
+import { CareJourney } from "@/sections/CareJourney";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { ConsideredCare } from "@/sections/first-visit/ConsideredCare";
 import { FirstInvitation } from "@/sections/first-visit/FirstInvitation";
-import { RitualAwaits } from "@/sections/first-visit/RitualAwaits";
+import { RITUAL_AWAITS_HEADING, RitualAwaits } from "@/sections/first-visit/RitualAwaits";
 import { VoucherRitual } from "@/sections/first-visit/VoucherRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
@@ -75,7 +77,25 @@ function TrialBody({ trial }: { trial: FirstVisitTrial }) {
   );
 }
 
-/** The voucher for the chosen trial (a preview: no reference is issued). */
+/** The maidenhair ground the ticket's botanical detail is cut from (the
+    lens section's: fronds down its right edge). */
+const TICKET_FERN = "/images/backgrounds/leaf-ground-07.png";
+
+/**
+ * The Ritual Ticket V1.0: the voucher for the chosen trial (a preview: no
+ * reference is issued), drawn as a printed ticket (first-visit-page.css,
+ * "The Ritual Ticket").
+ *
+ *   back   a sage ticket turned behind it, the same silhouette
+ *   main   brand and status, eyebrow, the treatment, the first visit price,
+ *          the usual price and length; maidenhair down its right edge
+ *   stub   under the perforation: the outlet and address, the reference
+ *   then, beneath the ticket and not printed on it, the request
+ *
+ * The ticket is two pieces of paper meeting at the perforation; each is
+ * masked with a quarter circle at its two seam corners, so the notches are
+ * real cut-outs, wherever the perforation falls.
+ */
 function Voucher({
   trial,
   headingRef,
@@ -84,33 +104,76 @@ function Voucher({
   headingRef: Ref<HTMLHeadingElement>;
 }) {
   const card = page.voucher.card;
+  // "LANDMARK Orchard, 501 Orchard Road, …": the outlet, then its address.
+  const comma = card.at.indexOf(", ");
+  const outlet = comma < 0 ? card.at : card.at.slice(0, comma);
+  const address = comma < 0 ? "" : card.at.slice(comma + 2);
   return (
-    <article className="fvp-voucher-card" aria-labelledby="fvp-voucher-name">
-      <Motif name="sprig" className="fvp-voucher-motif" />
-      <p className="fvp-preview-tag">{card.tag}</p>
-      <p className="fvp-voucher-eyebrow">{card.eyebrow}</p>
-      <h3 className="fvp-voucher-name" id="fvp-voucher-name" ref={headingRef} tabIndex={-1}>
-        {trial.name}
-      </h3>
-      {/* "S$58 first visit": the amount large, the words beside it. */}
-      <p className="fvp-voucher-price">
-        <span className="fvp-voucher-amount">{trial.price.split(" ")[0]}</span>{" "}
-        {trial.price.split(" ").slice(1).join(" ")}
-      </p>
-      <p className="fvp-voucher-usual">
-        {trial.usual} · {trial.duration}
-      </p>
-      <p className="fvp-voucher-at">{card.at}</p>
-      {/* The stub: the reference, once a real voucher issues one. */}
-      <dl className="fvp-voucher-stub">
-        <dt>{card.referenceLabel}</dt>
-        <dd>{card.reference}</dd>
-      </dl>
-      <p className="fvp-voucher-note">{card.note}</p>
-      <a className="session-request" {...linkProps(trial.request)}>
+    <div className="fvp-voucher">
+      <div className="fvp-ticket">
+        <div className="fvp-voucher-back" aria-hidden="true">
+          <span className="fvp-ticket-main" />
+          <span className="fvp-ticket-stub" />
+        </div>
+        <article className="fvp-voucher-card" aria-labelledby="fvp-voucher-name">
+          <div className="fvp-ticket-main">
+            <span
+              className="fvp-ticket-fern"
+              aria-hidden="true"
+              style={{ backgroundImage: `url("${mediaUrl(TICKET_FERN, 1672, 1)}")` }}
+            />
+            <div className="fvp-ticket-top">
+              <span className="wordmark fvp-voucher-mark" aria-hidden="true" />
+              <p className="fvp-preview-tag">{card.tag}</p>
+            </div>
+            <p className="fvp-voucher-eyebrow">{card.eyebrow}</p>
+            <h3 className="fvp-voucher-name" id="fvp-voucher-name" ref={headingRef} tabIndex={-1}>
+              {trial.name}
+            </h3>
+            {/* "S$58 first visit": the amount large, the words beside it. */}
+            <p className="fvp-voucher-price">
+              <span className="fvp-voucher-amount">{trial.price.split(" ")[0]}</span>{" "}
+              {trial.price.split(" ").slice(1).join(" ")}
+            </p>
+            <p className="fvp-voucher-usual">
+              {trial.usual} · {trial.duration}
+            </p>
+          </div>
+          {/* The stub: the outlet, and the reference once a real voucher
+              issues one. */}
+          <div className="fvp-ticket-stub">
+            <p className="fvp-voucher-at">
+              <strong>{outlet}</strong>
+              {/* Each part of the address keeps to one line ("#03-03A"
+                  never breaks); lines turn at the commas. */}
+              {address ? (
+                <span>
+                  {address.split(", ").map((part, index, parts) => (
+                    <Fragment key={part}>
+                      <span className="fvp-voucher-at-part">
+                        {part}
+                        {index < parts.length - 1 ? "," : ""}
+                      </span>{" "}
+                    </Fragment>
+                  ))}
+                </span>
+              ) : null}
+            </p>
+            <div className="fvp-voucher-ref">
+              <dl className="fvp-voucher-stub">
+                <dt>{card.referenceLabel}</dt>
+                <dd>{card.reference}</dd>
+              </dl>
+              <p className="fvp-voucher-note">{card.note}</p>
+            </div>
+          </div>
+        </article>
+      </div>
+      {/* The next step, on the page: not printed on the ticket. */}
+      <a className="session-request fvp-voucher-request" {...linkProps(trial.request)}>
         {card.request} <Arrow />
       </a>
-    </article>
+    </div>
   );
 }
 
@@ -182,9 +245,15 @@ export function FirstVisitPage() {
         {/* 02.01 The First Invitation */}
         <FirstInvitation />
 
-        {/* 02.02 The Ritual Selector: P002's line "45 minutes · S$58 first
-            visit · Usual S$198" is set as the duration above each heading
-            and the two prices beneath its description. */}
+        {/* The homepage's "The KOMO experience" (src/sections/CareJourney.tsx),
+            the six steps of a first visit, as it is there. */}
+        <CareJourney />
+
+        {/* 02.02 The Ritual Selector, set as the homepage's Orchard trials
+            (src/sections/OrchardTrials.tsx): P002's line "45 minutes · S$58
+            first visit · Usual S$198" becomes the trial price large with
+            "first visit" beside it, then the usual price and the length
+            beneath. */}
         <section
           className="fvp-section fvp-selector trials-host"
           id={SELECTOR_ID}
@@ -194,18 +263,26 @@ export function FirstVisitPage() {
           <h2 className="fvp-title" id="fvp-selector-heading">
             {page.selector.heading}
           </h2>
-          <TrialCollection items={trials} sizes={TRIAL_PHOTO_SIZES} chosen={chosen}>
+          <TrialCollection items={selectorTrials} sizes={TRIAL_PHOTO_SIZES} chosen={chosen}>
             {(item) => {
               const on = item.id === chosen;
               return (
                 <>
-                  <p className="trials-duration">{item.duration}</p>
-                  <h3 className="trials-name">{item.heading}</h3>
+                  <h3 className="trials-name">
+                    {item.headingLines[0]}
+                    <br />
+                    {item.headingLines[1]}
+                  </h3>
                   <TrialBody trial={item} />
-                  <p className="trials-price">
-                    <strong>{item.price}</strong>
-                    <span>{item.usual}</span>
-                  </p>
+                  <div className="trials-price trials-offer">
+                    <p className="trials-offer-main">
+                      <strong>{item.price.split(" ")[0]}</strong>
+                      <span>{item.price.split(" ").slice(1).join(" ")}</span>
+                    </p>
+                    <p className="trials-offer-usual">
+                      {item.usual} · {item.duration}
+                    </p>
+                  </div>
                   <div className="trials-action">
                     <button
                       type="button"
@@ -237,13 +314,13 @@ export function FirstVisitPage() {
         {/* 02.04 Considered Care */}
         <ConsideredCare />
 
-        {/* 02.05 Your Ritual Awaits: the same choice, carried into the
-            visit request. */}
-        <RitualAwaits value={chosen} onChange={choose} />
-
-        {/* 02.06 The Final Ritual: the homepage's closing invitation; with
+        {/* 02.05 Your Ritual Awaits in 02.06 The Final Ritual: the choice,
+            carried into the visit request, is this page's closing content
+            on the Final Ritual's ground (in place of its invitation); with
             the footer beneath it, one continuous botanical ground. */}
-        <FinalRitual />
+        <FinalRitual labelledBy={RITUAL_AWAITS_HEADING}>
+          <RitualAwaits value={chosen} onChange={choose} />
+        </FinalRitual>
       </main>
       <SiteFooter />
     </LazyMotion>

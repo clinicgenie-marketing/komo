@@ -12,7 +12,7 @@ Your answer tells us something a scalp image alone cannot. KOMO’s AI assisted 
 
 If oily roots are your priority, Oil Balancing is one of six Signature Scalp Care options. Ask to see the formula and hear why your consultant suggests it.
 
-**See Signature Scalp Care · 45 min · S$58**
+**See Signature Scalp Care**
 
 ## I notice flakes, itching or tightness
 
@@ -20,7 +20,7 @@ If oily roots are your priority, Oil Balancing is one of six Signature Scalp Car
 
 Flakes on a dark collar are easy to point out. Tightness after washing is something only you can describe. Tell your consultant which bothers you most, then ask them to walk you through the Purifying, Soothing and Hydrating options.
 
-**Explore the six Signature options**
+**Explore the Six Signature Options**
 
 ## My parting looks different
 
@@ -28,7 +28,7 @@ Flakes on a dark collar are easy to point out. Tightness after washing is someth
 
 If you’re concerned about hair loss or a change in fullness, show us where you first noticed it. You can look at a close image of that area together and discuss what cosmetic scalp care can offer. You’re also welcome to ask about greying.
 
-**See what the Signature visit includes**
+**See What the Signature Visit Includes**
 
 ## My lengths feel dry through the ends
 

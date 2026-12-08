@@ -27,8 +27,10 @@ export type FirstVisitTrial = {
   /** Its treatment category: the KOMO treatment icon it is drawn with
       (src/components/TreatmentIcon.tsx) and the request's service. */
   category: TreatmentId;
-  /** P002's question for it, the selector's heading. */
+  /** P002's question for it, the selector's heading … */
   heading: string;
+  /** … set on these two lines (the words of `heading`, broken). */
+  headingLines: [string, string];
   body: string;
   duration: string;
   price: string;
@@ -67,6 +69,7 @@ export const trials: FirstVisitTrial[] = [
   trial("signature", "scalp-care", {
     short: "Signature",
     heading: "I want to talk about my scalp",
+    headingLines: ["I want to talk", "about my scalp"],
     body: "Choose Signature Scalp Care. Tell your consultant what you notice between washes, then discuss one of six care options. A useful starting point if your roots feel oily, your scalp feels tight or you’re unsure which formula to choose.",
     duration: "45 minutes",
     price: "S$58 first visit",
@@ -76,6 +79,7 @@ export const trials: FirstVisitTrial[] = [
   trial("waterfall", "scalp-spa", {
     short: "Waterfall",
     heading: "I’d like a warm waterfall head massage",
+    headingLines: ["I’d like a warm waterfall", "head massage"],
     body: "Choose Aromatic Waterfall Relaxing Scalp Spa. Aromatherapy, waterfall massage and warm steam make this the choice for time at the basin.",
     duration: "50 minutes",
     price: "S$58 first visit",
@@ -85,6 +89,7 @@ export const trials: FirstVisitTrial[] = [
   trial("moisturising-cuticle", "hair-care", {
     short: "Moisturising Cuticle",
     heading: "My hair feels rough through the ends",
+    headingLines: ["My hair feels rough", "through the ends"],
     body: "Choose Moisturising Cuticle Hair Care for dryness and frizz along the lengths. Show us where your hair starts to catch when you run your fingers through it.",
     duration: "65 minutes",
     price: "S$88 first visit",
@@ -92,6 +97,14 @@ export const trials: FirstVisitTrial[] = [
     choose: "Choose Moisturising Hair Care",
   }),
 ];
+
+/** The selector's order (02.02): Signature in the middle, between
+    Waterfall and hair care. Elsewhere the trials keep the order above. */
+export const selectorTrials: FirstVisitTrial[] = [
+  "waterfall",
+  "signature",
+  "moisturising-cuticle",
+].map((id) => trials.find((item) => item.id === id)!);
 
 /** In-page anchors. */
 export const SELECTOR_ID = "trials";

@@ -26,9 +26,10 @@
  * No pinning, no scroll listeners, no animation loops.
 
  * ------------------------------------------------------------------------- */
-import { useEffect, useId, useRef } from "react";
+import { Fragment, useEffect, useId, useRef, type ReactNode } from "react";
 import { Arrow } from "@/components/Arrow";
 import { Motif } from "@/components/Motif";
+import { linkProps } from "@/content/routes";
 import { mediaUrl } from "@/lib/media";
 import { createWaterRipple } from "@/lib/waterRipple";
 
@@ -36,7 +37,48 @@ import { createWaterRipple } from "@/lib/waterRipple";
     (public/images/home), served from its optimised copy. */
 const GROUND = "/images/home/treatment-bg-3.png";
 
-export function FinalRitual() {
+/** A page's own words for the invitation, in its own markup and motion. */
+export type FinalRitualInvitation = {
+  /** Shown only where approved copy supplies one. */
+  eyebrow?: string;
+  /** One or more lines, each its own line on wider screens. */
+  heading: string[];
+  body: string[];
+  cta: { label: string; href: string };
+  /** A second action, a quiet text link beneath the pill (the outlet
+      pages: Compare all first visit offers). */
+  link?: { label: string; href: string };
+  /** Shown only where approved copy supplies one. */
+  micro?: string;
+};
+
+/** The homepage's invitation (the default). */
+const DEFAULT_INVITATION: FinalRitualInvitation = {
+  eyebrow: "A moment for you",
+  heading: ["Let everything else", "wait a little."],
+  body: ["Warm water. Gentle touch. Thoughtful care.", "A moment that belongs entirely to you."],
+  cta: { label: "Request a visit", href: "/contact/#visit-form" },
+  micro: "Visiting for the first time? We’ll guide you.",
+};
+
+/**
+ * `invitation`: a page's own words in the invitation's place (the
+ * individual treatment pages): same markup, type, CTA, water and motion.
+ *
+ * `children`: a page's own closing content, in place of the invitation
+ * (eyebrow, headline, copy, "Request a visit", microcopy and branch), on
+ * the same ground, curve and water. `labelledBy` then names its heading.
+ * Without them (every page but /first-visit/) the section is unchanged.
+ */
+export function FinalRitual({
+  children,
+  labelledBy,
+  invitation = DEFAULT_INVITATION,
+}: {
+  children?: ReactNode;
+  labelledBy?: string;
+  invitation?: FinalRitualInvitation;
+} = {}) {
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const rippleRef = useRef<HTMLCanvasElement>(null);
@@ -134,43 +176,66 @@ export function FinalRitual() {
     <section
       ref={sectionRef}
       className="ritual"
-      aria-labelledby={`${id}-heading`}
+      aria-labelledby={labelledBy ?? `${id}-heading`}
       // Light header controls over the green.
       data-header-tone="light"
     >
       <canvas className="ritual-water" ref={rippleRef} aria-hidden="true" />
 
-      <div className="ritual-copy">
-        <p className="ritual-eyebrow ritual-step" style={{ "--step": 0 } as React.CSSProperties}>
-          A moment for you
-        </p>
-        <h2 className="ritual-heading" id={`${id}-heading`}>
-          <span className="ritual-line ritual-step" style={{ "--step": 1 } as React.CSSProperties}>
-            Let everything else
-          </span>{" "}
-          <span className="ritual-line ritual-step" style={{ "--step": 2 } as React.CSSProperties}>
-            wait a little.
-          </span>
-        </h2>
-        <div className="ritual-lead ritual-step" style={{ "--step": 3 } as React.CSSProperties}>
-          <p>Warm water. Gentle touch. Thoughtful care.</p>
-          <p>A moment that belongs entirely to you.</p>
+      {children ? (
+        <div className="ritual-copy ritual-copy--page">{children}</div>
+      ) : (
+        <div className="ritual-copy">
+          {invitation.eyebrow ? (
+            <p
+              className="ritual-eyebrow ritual-step"
+              style={{ "--step": 0 } as React.CSSProperties}
+            >
+              {invitation.eyebrow}
+            </p>
+          ) : null}
+          <h2 className="ritual-heading" id={`${id}-heading`}>
+            {invitation.heading.map((line, index) => (
+              <Fragment key={line}>
+                {index ? " " : null}
+                <span
+                  className="ritual-line ritual-step"
+                  style={{ "--step": index + 1 } as React.CSSProperties}
+                >
+                  {line}
+                </span>
+              </Fragment>
+            ))}
+          </h2>
+          <div
+            className="ritual-lead ritual-step"
+            style={{ "--step": invitation.heading.length + 1 } as React.CSSProperties}
+          >
+            {invitation.body.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
+          <div className="ritual-action ritual-cta-step">
+            <span className="ritual-ripples" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <a className="session-request ritual-cta" {...linkProps(invitation.cta.href)}>
+              {invitation.cta.label} <Arrow />
+            </a>
+          </div>
+          {invitation.link ? (
+            <a className="ritual-link ritual-micro-step" {...linkProps(invitation.link.href)}>
+              <span>{invitation.link.label}</span> <Arrow />
+            </a>
+          ) : null}
+          {invitation.micro ? (
+            <p className="ritual-micro ritual-micro-step">{invitation.micro}</p>
+          ) : null}
+          <Motif name="branch" className="ritual-branch ritual-micro-step" />
         </div>
-        <div className="ritual-action ritual-cta-step">
-          <span className="ritual-ripples" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-          <a className="session-request ritual-cta" href="/contact/#visit-form">
-            Request a visit <Arrow />
-          </a>
-        </div>
-        <p className="ritual-micro ritual-micro-step">
-          Visiting for the first time? We’ll guide you.
-        </p>
-        <Motif name="branch" className="ritual-branch ritual-micro-step" />
-      </div>
+      )}
     </section>
   );
 }

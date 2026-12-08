@@ -46,9 +46,9 @@ export const sessions: Session[] = [
     category: "scalp",
     summary: "Scalp cleansing and product guidance.",
     body: "Start with how your scalp feels between washes. Oil Balancing, Hydrating and Soothing are among the care options described for Signature.",
-    explore: { label: "Explore Signature", href: "/treatments/signature-scalp-care/" },
+    explore: { label: "Explore Signature", href: "/treatments/scalp-care/signature/" },
     image: images.sessions.signature,
-    focus: "55% 40%",
+    focus: "60% 40%",
   },
   {
     name: "Advanced Scalp Care",
@@ -73,10 +73,10 @@ export const sessions: Session[] = [
       label: "Read the Award Feature",
       href: AWARD_FEATURE_URL,
     },
-    explore: { label: "Explore Waterfall", href: "/treatments/aromatic-waterfall-scalp-spa/" },
+    explore: { label: "Explore Waterfall", href: "/treatments/head-spa/waterfall/" },
     image: images.sessions.waterfall,
-    // Water meeting the scalp: the contact point on the hairline.
-    focus: "62% 30%",
+    // The shower over her hair, her face beside it.
+    focus: "52% 38%",
   },
   {
     name: "Meridian Hydro Restoring Scalp Spa",

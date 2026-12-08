@@ -24,7 +24,7 @@
  *            space (72–102), as hero-2 settles
  *   102–265  hold on hero-2 with the approach copy, long enough to read
  *   245–350  fading to hero-3 over 267–327; the approach copy fades out (265–330)
- *   350–505  hold on hero-3. Once hero-3 is fully in (by the scrubbed
+ *   320–505  hold on hero-3. Once hero-3 is fully in (by the scrubbed
  *            timeline, not the raw scroll), the photograph is left alone
  *            for a moment; the eyebrow and "Understand your scalp" rise in
  *            from about 1 s, and from 1.5 s the scalp concern showcase
@@ -33,7 +33,7 @@
  *            curved line is drawn to its close-up, the close-up is
  *            unmasked and its words rise in. Phones: no points or lines;
  *            the rows arrive top to bottom.
- *            Scrolling back before 350 fades the block out; returning
+ *            Scrolling back before 320 fades the block out; returning
  *            shows the finished layout at once. Scrolling down stops at
  *            505 until all three cards are in and have been on screen for
  *            READ_MS, so the steam never starts over cards arriving.
@@ -127,8 +127,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 /** Scroll length of the sequence in svh; keep in step with --hero-scroll. */
 const TRACK = 930;
-/** Timeline point where hero-3 counts as settled (the concerns may begin). */
-const THIRD_IN = 350;
+/** Timeline point where hero-3 counts as settled (the concerns may begin):
+    as its fade (267–327) completes, so the entrance plays by itself where
+    the visitor stops on hero-3, without asking for more scroll. */
+const THIRD_IN = 320;
 /** Timeline point where the steam begins; the scroll holds here until the
     three concern cards are in (see the hold in the timeline effect). */
 const STEAM_AT = 505;

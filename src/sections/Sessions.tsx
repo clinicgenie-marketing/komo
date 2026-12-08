@@ -29,6 +29,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Arrow } from "@/components/Arrow";
 import { Motif } from "@/components/Motif";
 import { quoteMessage } from "@/content/arrangeVisit";
+import { linkProps } from "@/content/routes";
 import { VISIT_HREF, orchardWhatsAppHref } from "@/content/contact";
 import {
   SESSIONS_HEADING,
@@ -138,8 +139,13 @@ function SessionPanel({
               <a className="session-request" href={VISIT_HREF} data-session={session.name}>
                 {requestLabel(session)}
               </a>
-              {/* Detail pages are not part of this build: shown without a link. */}
-              <a className="session-detail-link">{session.explore.label}</a>
+              {/* The treatment's own page, where it is in the build. */}
+              <a
+                className="session-detail-link"
+                {...(session.explore.href ? linkProps(session.explore.href) : {})}
+              >
+                {session.explore.label}
+              </a>
             </div>
           </div>
         </div>

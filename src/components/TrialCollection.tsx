@@ -101,7 +101,13 @@ export function archFor(width: number, centres: number[]): Arch {
  * reduced motion or without IntersectionObserver: the finished composition
  * is the default state.
  */
-export function useTrialReveal(sectionRef: RefObject<HTMLElement | null>) {
+export function useTrialReveal(
+  sectionRef: RefObject<HTMLElement | null>,
+  /** Play the entrance every time the section comes into view, not once:
+      once it is wholly off screen it is set back to "wait", out of sight
+      (the individual treatment pages, the owner, 8 December 2026). */
+  { repeat = false }: { repeat?: boolean } = {},
+) {
   useLayoutEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -109,22 +115,32 @@ export function useTrialReveal(sectionRef: RefObject<HTMLElement | null>) {
     // Already on screen (a reload part-way down): no entrance, so nothing
     // visible ever disappears.
     const rect = section.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.84 && rect.bottom > 0) return;
-    section.dataset.reveal = "wait";
+    if (!(rect.top < window.innerHeight * 0.84 && rect.bottom > 0)) section.dataset.reveal = "wait";
+    else if (!repeat) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
+        if (section.dataset.reveal !== "wait") return;
         section.dataset.reveal = "in";
-        observer.disconnect();
+        if (!repeat) observer.disconnect();
       },
       { rootMargin: "0px 0px -16% 0px", threshold: 0 },
     );
     observer.observe(section);
+    // Repeat: wholly off screen, it waits again for its next entrance.
+    const away = repeat
+      ? new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) return;
+          section.dataset.reveal = "wait";
+        })
+      : null;
+    away?.observe(section);
     return () => {
       observer.disconnect();
+      away?.disconnect();
       delete section.dataset.reveal;
     };
-  }, [sectionRef]);
+  }, [sectionRef, repeat]);
 }
 
 export type TrialCollectionItem = {
@@ -152,6 +168,9 @@ export function TrialCollection<Item extends TrialCollectionItem>({
 }) {
   const gridRef = useRef<HTMLUListElement>(null);
   const [arch, setArch] = useState<Arch | null>(null);
+  /** The arch runs the full width of the page, edge to edge, its dots
+      still under the photographs: how far it reaches left of the grid. */
+  const [reach, setReach] = useState(0);
   /** The trial under the pointer or holding focus: its dot and its stretch
       of the line answer. */
   const [active, setActive] = useState<number | null>(null);
@@ -167,19 +186,27 @@ export function TrialCollection<Item extends TrialCollectionItem>({
       if (!cards.length || !box.width) return;
       const rects = cards.map((card) => card.getBoundingClientRect());
       const stacked = rects.length > 1 && rects[1].left < rects[0].right;
+      // The arch's own span: the page, edge to edge (scrollbar aside).
+      const width = document.documentElement.clientWidth;
+      setReach(box.left);
       setArch(
         stacked
           ? null
           : archFor(
-              box.width,
-              rects.map((rect) => rect.left + rect.width / 2 - box.left),
+              width,
+              rects.map((rect) => rect.left + rect.width / 2),
             ),
       );
     };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(grid);
-    return () => observer.disconnect();
+    // The page can widen while the grid (at its max width) does not.
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, []);
 
   return (
@@ -218,7 +245,12 @@ export function TrialCollection<Item extends TrialCollectionItem>({
       {/* The Shallow Harmony Arch: decoration, hidden from assistive
           technology. */}
       {arch ? (
-        <li className="trials-arch" aria-hidden="true" role="presentation">
+        <li
+          className="trials-arch"
+          aria-hidden="true"
+          role="presentation"
+          style={{ marginLeft: -reach, width: arch.width }}
+        >
           <svg
             viewBox={`0 0 ${arch.width} ${arch.height}`}
             width={arch.width}

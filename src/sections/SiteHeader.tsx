@@ -1,16 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  m,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  type Variants,
-} from "motion/react";
+import { m, useMotionValueEvent, useReducedMotion, useScroll, type Variants } from "motion/react";
+import { Phone } from "lucide-react";
 import { Arrow } from "@/components/Arrow";
+import { WhatsAppMark } from "@/components/WhatsAppMark";
 import { isBuilt, menuLinkProps, sharedLinkProps } from "@/content/routes";
 import {
+  HEADER_CALL,
   HEADER_CTA,
   HEADER_CTA_HREF,
+  HEADER_WHATSAPP,
   type LanguageCode,
   languages,
   menuLinks,
@@ -18,12 +16,15 @@ import {
 
 /* ---------------------------------------------------------------------------
  * 00 Header
- * Full-width fixed bar in three zones: Menu (disclosure) left, the KOMO
- * wordmark at the true viewport centre, EN / 中文 and the Request a Visit
- * pill right (a link to the Contact page).
+ * Full-width fixed bar in three zones: Menu (disclosure) and EN / 中文
+ * left, the KOMO wordmark at the true viewport centre, and right the
+ * WhatsApp and call links (icon only) before the Book Now pill (a link to
+ * the Contact page).
  * Clear over photography; a solid surface (ivory or green, following the
  * section beneath) once the page turns text-led. Below 900px the language
- * switch moves into the menu. Labels, links and choices: src/content/header.ts.
+ * switch moves into the menu, and at 720px and below the two icon links join it
+ * there (the bar has room for Book Now alone beside the wordmark).
+ * Labels, links and choices: src/content/header.ts.
  * ------------------------------------------------------------------------- */
 
 // The glass panel drops from the header: a clip uncovers it from the top
@@ -46,7 +47,7 @@ const menuLinkVariants: Variants = {
 const menuEase = [0.32, 0.72, 0, 1] as const;
 
 /**
- * The header is transparent, so each control (Menu, logo, Request a Visit)
+ * The header is transparent, so each control (Menu, logo, Book Now)
  * reads what lies directly beneath it and takes ivory over photographs and
  * dark fields, olive over light ones. An ancestor's `data-header-tone`
  * ("light" = ivory text, "dark" = olive text) overrides the measurement.
@@ -155,6 +156,9 @@ function photoBeneath(header: HTMLElement, x: number, y: number) {
   if (mistBeneath(x, y)) return false;
   for (const element of document.elementsFromPoint(x, y)) {
     if (header.contains(element)) continue;
+    // A page that opens without a photograph can keep the clear bar of the
+    // other pages' tops ([data-header-clear]).
+    if (element.closest("[data-header-clear]")) return true;
     // Photographs inside a text-led section ([data-header-solid]) don't
     // count: the bar stays solid over them.
     if (element instanceof HTMLImageElement) return !element.closest("[data-header-solid]");
@@ -165,7 +169,8 @@ function photoBeneath(header: HTMLElement, x: number, y: number) {
 }
 
 /**
- * Header surface: "clear" while any part of the bar sits over a photograph,
+ * Header surface: "clear" while any part of the bar sits over a photograph
+ * (or an area marked [data-header-clear]),
  * otherwise a solid surface matching the section beneath ("ivory" over light
  * fields, "green" over dark ones), so the controls always read.
  */
@@ -250,7 +255,10 @@ function useHeaderTones(headerRef: React.RefObject<HTMLElement | null>) {
     const header = headerRef.current;
     if (!header) return;
     const controls = Array.from(
-      header.querySelectorAll<HTMLElement>(".menu-toggle, .wordmark, .header-lang, .header-cta"),
+      header.querySelectorAll<HTMLElement>(
+        // WhatsApp keeps its own green on every surface, so it takes no tone.
+        ".menu-toggle, .wordmark, .header-lang, .header-contact .header-icon:not(.header-icon--whatsapp), .header-cta",
+      ),
     );
     const groups = {
       menu: header.querySelector<HTMLElement>(".menu-toggle"),
@@ -258,9 +266,14 @@ function useHeaderTones(headerRef: React.RefObject<HTMLElement | null>) {
       actions: header.querySelector<HTMLElement>(".header-actions"),
     };
     const members = {
-      menu: [groups.menu],
+      menu: [groups.menu, header.querySelector<HTMLElement>(".header-lang")],
       mark: [groups.mark],
-      actions: [header.querySelector<HTMLElement>(".header-lang"), header.querySelector<HTMLElement>(".header-cta")],
+      actions: [
+        ...header.querySelectorAll<HTMLElement>(
+          ".header-contact .header-icon:not(.header-icon--whatsapp)",
+        ),
+        header.querySelector<HTMLElement>(".header-cta"),
+      ],
     };
     const setScrim = (element: HTMLElement | null, scrim: Scrim) => {
       if (!element) return;
@@ -289,7 +302,8 @@ function useHeaderTones(headerRef: React.RefObject<HTMLElement | null>) {
       if (header.dataset.layout === "floating") return;
       const frame = heroFrameAt(y);
       if (frame) {
-        const tones = HERO_TONES[window.matchMedia(HERO_MOBILE).matches ? "mobile" : "desktop"][frame];
+        const tones =
+          HERO_TONES[window.matchMedia(HERO_MOBILE).matches ? "mobile" : "desktop"][frame];
         if (header.dataset.surface !== "clear") header.dataset.surface = "clear";
         for (const key of ["menu", "mark", "actions"] as const) {
           setScrim(groups[key], tones[key].scrim);
@@ -363,6 +377,39 @@ function LanguageSwitch({
           {language.label}
         </button>
       ))}
+    </div>
+  );
+}
+
+const external = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+/** WhatsApp and call, icon only. In the bar (right, before Book Now) and,
+    on phones, at the foot of the menu. */
+function ContactIcons({ className }: { className: string }) {
+  if (!HEADER_WHATSAPP && !HEADER_CALL) return null;
+  return (
+    <div className={`header-icons ${className}`}>
+      {HEADER_WHATSAPP ? (
+        <a
+          className="header-icon header-icon--whatsapp"
+          href={HEADER_WHATSAPP.href}
+          aria-label={HEADER_WHATSAPP.label}
+          title={HEADER_WHATSAPP.label}
+          {...external}
+        >
+          <WhatsAppMark />
+        </a>
+      ) : null}
+      {HEADER_CALL ? (
+        <a
+          className="header-icon"
+          href={HEADER_CALL.href}
+          aria-label={HEADER_CALL.label}
+          title={HEADER_CALL.label}
+        >
+          <Phone strokeWidth={1.4} aria-hidden="true" />
+        </a>
+      ) : null}
     </div>
   );
 }
@@ -499,6 +546,9 @@ export function SiteHeader() {
         Menu
       </button>
 
+      {/* Left, beside Menu. Below 900px it is in the menu instead. */}
+      <LanguageSwitch className="header-lang" value={language} onChange={setLanguage} />
+
       <m.div
         className="menu-scrim"
         aria-hidden="true"
@@ -545,15 +595,18 @@ export function SiteHeader() {
               ))}
             </m.ul>
           </nav>
-          {/* Narrow screens only: the bar has no room for it. */}
-          <LanguageSwitch className="menu-lang" value={language} onChange={setLanguage} />
+          {/* Narrow screens only: the bar has no room for them. */}
+          <div className="menu-foot">
+            <LanguageSwitch className="menu-lang" value={language} onChange={setLanguage} />
+            <ContactIcons className="menu-contact" />
+          </div>
         </div>
       </m.div>
 
       <a className="wordmark" href="/" aria-label="KOMO Wellness, home" />
 
       <div className="header-actions">
-        <LanguageSwitch className="header-lang" value={language} onChange={setLanguage} />
+        <ContactIcons className="header-contact" />
         <a className="header-cta" {...sharedLinkProps(HEADER_CTA_HREF)}>
           {HEADER_CTA}
           <Arrow />

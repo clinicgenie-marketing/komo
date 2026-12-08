@@ -32,28 +32,25 @@
   margin-top: 12px;
 }
 
-.fvc-curve {
+/* The photograph under the heading, in place of the curve: the site's
+   rounded photo frame, landscape, the consultant and guest across it. */
+.fvc-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  margin: clamp(22px, 3.4vh, 34px) 0 0;
+  overflow: hidden;
+}
+
+.fvc-photo img {
   display: block;
-  margin-top: clamp(18px, 2.6vh, 26px);
-  overflow: visible;
-  width: clamp(150px, 15vw, 220px);
-}
-
-.fvc-curve-line {
-  fill: none;
-  stroke: var(--accent-eucalyptus);
-  stroke-dasharray: 1;
-  stroke-linecap: round;
-  stroke-width: 1.2;
-  vector-effect: non-scaling-stroke;
-}
-
-.fvc-curve-dot {
-  fill: var(--green);
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  width: 100%;
 }
 
 /* ---- Entrance, once (useTrialReveal sets data-reveal on the section):
-   eyebrow and heading, the curve draws, its dot, the rows and rules, then
+   eyebrow and heading, the photograph clears, the rows and rules, then
    the open answer. Animations hold only their start, so they never delay
    a click and leave nothing behind. ---- */
 @keyframes fvc-rise {
@@ -69,20 +66,15 @@
   }
 }
 
-@keyframes fvc-draw {
+@keyframes fvc-clear {
   from {
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes fvc-dot {
-  from {
+    filter: saturate(0.6) brightness(1.08);
     opacity: 0;
-    scale: 0.4;
+    scale: 1.04;
   }
 }
 
-.fvc[data-reveal="wait"] :is(.fvc-eyebrow, .fvc-title, .fvc-curve, .faqa-item) {
+.fvc[data-reveal="wait"] :is(.fvc-eyebrow, .fvc-title, .fvc-photo, .faqa-item) {
   opacity: 0;
 }
 
@@ -94,14 +86,12 @@
   animation: fvc-rise 0.8s var(--fvc-ease) 0.08s backwards;
 }
 
-.fvc[data-reveal="in"] .fvc-curve-line {
-  animation: fvc-draw 1.1s ease-in-out 0.35s backwards;
+.fvc[data-reveal="in"] .fvc-photo {
+  animation: fvc-in 0.8s var(--fvc-ease) 0.25s backwards;
 }
 
-.fvc[data-reveal="in"] .fvc-curve-dot {
-  animation: fvc-dot 0.4s var(--fvc-ease) 1.35s backwards;
-  transform-box: fill-box;
-  transform-origin: center;
+.fvc[data-reveal="in"] .fvc-photo img {
+  animation: fvc-clear 1.4s var(--fvc-ease) 0.25s backwards;
 }
 
 .fvc[data-reveal="in"] .faqa-item {

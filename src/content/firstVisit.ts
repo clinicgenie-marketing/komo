@@ -46,15 +46,15 @@ export const chapterOrder: VisitChapter[] = ["mirror", "basin"];
  */
 export const visitPhotos: VisitPhoto[] = [
   {
-    ...images.mirror.parting,
+    ...images.journey.scanning,
     caption: "Scanning",
-    body: "Part your hair where you’ve noticed a change. It’s easier to show your consultant the spot than to find the right words for it.",
+    body: "Show us what’s changed. Your scalp check starts there.",
     chapter: "mirror",
   },
   {
-    ...images.mirror.imaging,
+    ...images.journey.imaging,
     caption: "Imaging",
-    body: "Scalp imaging gives you both a close view of that area.",
+    body: "A close scalp analysis lets us see that spot together.",
     links: [
       { label: "How Scalp Imaging Works", href: SCALP_IMAGING_HREF },
       {
@@ -66,28 +66,28 @@ export const visitPhotos: VisitPhoto[] = [
     chapter: "mirror",
   },
   {
-    ...images.mirror.discussion,
+    ...images.journey.discussion,
     caption: "Discussion",
-    body: "Look at that area together while you talk through cosmetic care.",
+    body: "We talk it through slowly, with time for every question.",
     chapter: "mirror",
   },
   {
-    ...images.basin.basin,
+    ...images.journey.cleansing,
     caption: "Cleansing",
-    body: "For a scalp care visit, the conversation turns to cleansing and the product selected for your scalp.",
+    body: "Warm water and gentle scalp cleansing, chosen for you.",
     chapter: "basin",
   },
   {
-    ...images.basin.massage,
+    ...images.journey.massage,
     caption: "Massage",
-    body: "For Meridian, that means massage and gua sha.",
+    body: "A slow head massage, with scalp gua sha for Meridian.",
     chapter: "basin",
   },
   // The therapist mists Scalp Balancing Essence onto the guest's scalp.
   {
-    ...images.basin.care,
+    ...images.journey.care,
     caption: "Care",
-    body: "If you have an ingredient in mind, this is a good moment to see the bottle.",
+    body: "Gentle scalp care to finish. The bottle is yours to see.",
     chapter: "basin",
   },
 ];

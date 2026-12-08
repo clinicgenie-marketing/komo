@@ -5,6 +5,8 @@
  * One continuous composition on the page's warm ivory: the copy in the left
  * 40–45%, the photograph filling the right and running to the screen's
  * edge, eased into the ivory by gradients alone (no panel, card or seam).
+ * The photograph's foot is not eased: it ends on a clean edge (the owner,
+ * 8 December 2026; on phones it still eases into the copy beneath).
  * Type, button and colours are the site's (index.css, palette-ivory.css);
  * everything here is scoped to .fvi.
  * ======================================================================== */
@@ -58,8 +60,8 @@
 
 /* The ivory it eases into. Left: from solid where the frame begins to clear
    by the middle of the screen, in even steps, so no edge shows. Top: a pale
-   wash, so the header's olive controls read. Foot: back into the page's
-   ivory, where 02.02 takes over. */
+   wash, so the header's olive controls read. No fade at the foot: the
+   photograph ends on a clean edge. */
 .fvi-blend {
   background:
     linear-gradient(
@@ -67,14 +69,6 @@
       rgb(from var(--fvi-ivory) r g b / 0.66) 0,
       rgb(from var(--fvi-ivory) r g b / 0.3) 9%,
       rgb(from var(--fvi-ivory) r g b / 0) 20%
-    ),
-    linear-gradient(
-      0deg,
-      var(--fvi-ivory) 0,
-      rgb(from var(--fvi-ivory) r g b / 0.86) 5%,
-      rgb(from var(--fvi-ivory) r g b / 0.5) 11%,
-      rgb(from var(--fvi-ivory) r g b / 0.16) 17%,
-      rgb(from var(--fvi-ivory) r g b / 0) 23%
     ),
     linear-gradient(
       90deg,
@@ -175,7 +169,7 @@
 }
 
 .fvi-lead {
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
   font-size: clamp(16px, 1.3vw, 19px);
   line-height: var(--leading-copy);
   margin-top: clamp(18px, 2.6vh, 28px);
@@ -185,47 +179,6 @@
 
 .fvi-action {
   margin-top: clamp(22px, 3.4vh, 36px);
-}
-
-/* ---- The foot: this section's half of the transition into 02.02. A fine
-   organic line from the page's edge comes to rest on a dot at the page's
-   centre. It takes no pointer. ---- */
-.fvi-foot {
-  bottom: clamp(18px, 3.2svh, 34px);
-  height: clamp(40px, 7.5svh, 80px);
-  left: 0;
-  pointer-events: none;
-  position: absolute;
-  width: 50%;
-}
-
-.fvi-foot svg {
-  display: block;
-  height: 100%;
-  overflow: visible;
-  width: 100%;
-}
-
-/* The box is stretched to the section's width, so the stroke is kept at
-   its own weight (non-scaling, set on the path). */
-.fvi-foot path {
-  fill: none;
-  stroke: var(--accent-eucalyptus, var(--green));
-  stroke-linecap: round;
-  stroke-opacity: 0.7;
-  stroke-width: 1.2;
-}
-
-/* On the line's end (the path ends at 100, 92 of its box). */
-.fvi-dot {
-  background: var(--green);
-  border-radius: 50%;
-  box-shadow: 0 0 0 5px rgb(from var(--sage) r g b / 0.55);
-  height: 7px;
-  position: absolute;
-  right: -3.5px;
-  top: calc(92% - 3.5px);
-  width: 7px;
 }
 
 /* ---- Entrance, once. The copy's sequence is CSS alone and fills
@@ -252,38 +205,12 @@
     animation-delay: 1s;
     animation-duration: 0.6s;
   }
-
-  /* The line is uncovered from the page's edge towards its dot. */
-  .fvi-foot svg {
-    animation: fvi-draw 1.1s cubic-bezier(0.45, 0, 0.3, 1) 1.3s backwards;
-  }
-
-  .fvi-dot {
-    animation: fvi-dot 0.5s var(--fvi-ease) 2.2s backwards;
-  }
 }
 
 @keyframes fvi-rise {
   from {
     opacity: 0;
     translate: 0 14px;
-  }
-}
-
-@keyframes fvi-draw {
-  from {
-    clip-path: inset(-8px 100% -8px 0);
-  }
-
-  to {
-    clip-path: inset(-8px 0 -8px 0);
-  }
-}
-
-@keyframes fvi-dot {
-  from {
-    opacity: 0;
-    scale: 0.4;
   }
 }
 
@@ -387,12 +314,5 @@
 
   .fvi-title {
     max-width: 16ch;
-  }
-
-  .fvi-foot {
-    bottom: auto;
-    height: clamp(40px, 7svh, 56px);
-    margin-top: clamp(20px, 4svh, 32px);
-    position: relative;
   }
 }

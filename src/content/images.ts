@@ -65,21 +65,41 @@ export const images = {
     },
   },
 
-  // 03 Choose your session (Signature, Advanced, Waterfall, Meridian)
+  // 03 Choose your session (Signature, Advanced, Waterfall, Meridian).
+  // The treatment photographs: one per treatment, read wherever that
+  // treatment is pictured (the homepage sessions and Orchard trials,
+  // /treatments/, /first-visit/, the trial and treatment pages, About and
+  // the Relaxation tab). Change a treatment's photograph here only.
   sessions: {
     signature: komo(
-      "scenes/scalp-care-treatment.png",
-      "A KOMO therapist misting a guest's scalp as she rests with her eyes closed",
+      "scenes/concern-oil-balance.jpg",
+      "A KOMO therapist mists a male guest's scalp as he rests at the basin, eyes closed",
     ),
     // Also the Deep Scalp Care treatment (Section 02).
     advanced: komo(
       "scenes/deep-scalp-care.png",
       "A KOMO therapist applies scalp essence along a guest's parting with a fine airbrush",
     ),
-    // Water meeting the scalp: the supplied hero photograph, cropped close.
+    // The Signature treatment page's hero: the male guest, essence misted.
+    signatureHero: komo(
+      "scenes/signature-hero.jpg",
+      "A KOMO therapist mists Scalp Balancing Essence onto a male guest's hair as he reclines, eyes closed",
+    ),
+    // /first-visit/ Considered Care, under "Before you choose".
+    consideredCare: komo(
+      "scenes/considered-care-products.jpg",
+      "A KOMO consultant talks a guest through two KOMO shampoos on the table between them",
+    ),
+    // Every Waterfall photograph on the site, the Waterfall page's hero
+    // included (the owner, 8 December 2026).
     waterfall: komo(
-      "placeholders/hero-1.jpg",
-      "Water falls onto a guest's hairline as she rests at the basin",
+      "scenes/waterfall-hero.png",
+      "Warm water falls from a shower head onto a guest's dark curly hair as she rests at the basin in a white robe, eyes closed",
+    ),
+    // The basin wash without lather: hands working through damp curls.
+    moisturisingCuticle: komo(
+      "scenes/trial-moisturising-cuticle.jpg",
+      "A KOMO therapist works treatment through a guest's damp curls at the basin as she rests, eyes closed, wrapped in a white towel",
     ),
     meridian: komo(
       "scenes/meridian-gua-sha.jpg",
@@ -89,6 +109,11 @@ export const images = {
 
   // 05 Your first visit
   mirror: {
+    // The same scene with the male guest: the Signature page only.
+    partingMale: komo(
+      "scenes/scalp-consultation-male.jpg",
+      "A KOMO consultant holds a scalp camera to a seated male guest's hair, the magnified scalp image on a screen beside them",
+    ),
     parting: komo(
       "scenes/scalp-consultation.png",
       "A KOMO consultant holds a scalp camera to a guest's parting, the close-up shown on a screen beside them",
@@ -124,38 +149,58 @@ export const images = {
     ),
   },
 
+  // 05 Your KOMO Care Journey: one wide photograph per stage, made for the
+  // full-screen slideshow (the other sections keep their own crops).
+  journey: {
+    scanning: komo(
+      "scenes/first-look-scanning.jpg",
+      "A KOMO consultant holds a scalp camera to a seated guest's hair, the close-up on a screen beside them under a lit chart of scalp concerns",
+    ),
+    imaging: komo(
+      "scenes/first-look-imaging.jpg",
+      "A KOMO consultant shows a seated guest a magnified image of her scalp on a tablet, beside a tall palm",
+    ),
+    discussion: komo(
+      "scenes/first-look-discussion.jpg",
+      "A KOMO consultant leans in beside a guest as she writes on a tablet, among green plants and white flowers",
+    ),
+    cleansing: komo(
+      "scenes/first-look-cleansing.jpg",
+      "A KOMO therapist lathers a guest's hair at the basin as she rests in a white robe, eyes closed",
+    ),
+    massage: komo(
+      "scenes/first-look-massage.jpg",
+      "A KOMO therapist draws a gua sha tool through a guest's hair as she rests under a KOMO eye pillow",
+    ),
+    care: komo(
+      "scenes/first-look-care.jpg",
+      "A KOMO therapist mists Scalp Balancing Essence onto a guest's scalp as she reclines, eyes closed",
+    ),
+  },
+
   // 02 What brings you to KOMO?: photographs of this section's own.
   concerns: {
     // The problem each of the first four tabs opens on (public/images/
     // ALL NEW IMAGES/conditions).
     problemOily: komo(
       "scenes/problem-oily-roots.jpg",
-      "A woman in an office lanyard touches her roots outdoors at lunchtime, frowning at how oily her hair feels",
+      "A woman in a green blouse and office lanyard pushes back her limp, oily roots outdoors, frowning",
     ),
     problemFlaky: komo(
       "scenes/problem-flaky-scalp.jpg",
-      "A man in an office looks down at flakes on the shoulder of his black shirt",
+      "A man looks down at white flakes on the shoulder of his black shirt",
     ),
     problemParting: komo(
       "scenes/problem-parting.jpg",
-      "A woman at the bathroom mirror parts her hair with both hands, worried by how her parting looks",
+      "A woman in sage pyjamas parts her hair at the bathroom mirror with both hands, worried by how wide her parting looks",
     ),
     problemDryEnds: komo(
       "scenes/problem-dry-ends.jpg",
-      "A woman in a bathrobe holds the dry, frizzy ends of her long hair between her fingers",
-    ),
-    oilBalance: komo(
-      "scenes/concern-oil-balance.jpg",
-      "A KOMO therapist mists a male guest's scalp as he rests at the basin, eyes closed",
+      "A woman in a bathrobe, her hair still wet from the shower, frowns at the dry ends between her fingers",
     ),
     hairChanges: komo(
       "scenes/concern-hair-changes.jpg",
       "A KOMO therapist applies scalp essence along a guest's parting with a fine airbrush",
-    ),
-    // The Waterfall service on the Relaxation tab.
-    relaxationWaterfall: komo(
-      "scenes/concern-relaxation-waterfall.jpg",
-      "Warm water from a rain shower head falls over a guest's curly hair as she rests at the basin, eyes closed",
     ),
   },
 
@@ -218,7 +263,7 @@ export const images = {
       ),
       komo(
         "location/orchard/komo-orchard-vanity.png",
-        "A vanity at KOMO Orchard: a round backlit mirror above an oak counter, a cream chair and a vase of eucalyptus",
+        "A private room at KOMO Orchard: a cream styling chair before a round backlit mirror and oak counter, beside a reclining basin bed on a softly lit oak platform",
       ),
     ],
     // Supplied photograph of the building (the outlet is not yet open).
@@ -251,11 +296,15 @@ export const images = {
     hollandVillageGallery: [
       komo(
         "location/holland-village/komo-holland-village-building-exterior.jpg",
-        "One Holland Village seen from above its courtyard: white terraces with planted edges and a coloured canopy",
+        "One Holland Village: the open courtyard beneath the HOLLAND VILLAGE sign, terraces of shops and restaurants on either side and planted balconies above",
       ),
       komo(
         "location/holland-village/komo-holland-village-reception.png",
         "The reception at KOMO Holland Village: a rounded stone desk beneath the lit KOMO sign, beside arched alcoves holding a screen and KOMO products",
+      ),
+      komo(
+        "location/holland-village/komo-holland-village-waiting-lounge.jpg",
+        "The waiting lounge at KOMO Holland Village: cream and olive armchairs and a round white table with flowers, beside lit oak shelves of KOMO products and the KOMO name on a white wall",
       ),
       komo(
         "location/holland-village/komo-holland-village-styling-floor.jpg",

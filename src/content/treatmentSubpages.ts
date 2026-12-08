@@ -203,7 +203,7 @@ export const treatmentSubpages: Record<
     h1: "Hair Care",
     intro:
       "How do your lengths and ends feel between washes? Roughness when you run your fingers through your hair, ends that snap as you brush, or a change in texture after colouring can each point you towards a different session. All three include a double cleanse, warm steam and a gentle blow-dry.",
-    image: images.basin.massage,
+    image: images.sessions.moisturisingCuticle,
     glance: {
       heading: "Sessions at a glance",
       columns: ["Session", "Duration", "What brings you in"],

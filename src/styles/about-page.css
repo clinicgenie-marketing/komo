@@ -8,7 +8,7 @@
   --abt-gap: clamp(28px, 5vw, 72px);
   --abt-line: rgb(52 70 58 / 0.16);
   background: var(--warm-ivory);
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
   padding-top: calc(var(--header-top) + var(--header-h));
 }
 

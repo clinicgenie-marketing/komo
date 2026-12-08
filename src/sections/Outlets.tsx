@@ -30,6 +30,10 @@
  * while the full-screen gallery is open. It never moves to a photograph that
  * has not loaded.
  *
+ * `only` (the outlet pages, /locations/<outlet>/): one outlet's viewer by
+ * itself, just the photographs: no heading, no outlet names or curve, no
+ * address beneath (the page has its own). The homepage passes nothing.
+ *
  * The section scrolls normally (no pinning). Outlets: APG tabs, with arrow
  * keys, Home and End. Reduced motion: no autoplay, no magnification, and
  * every change is immediate.
@@ -51,6 +55,7 @@ import { Motif } from "@/components/Motif";
 import { SIZES, mediaColor, mediaEntry, responsive } from "@/lib/media";
 import { crossfadeTo, stopCrossfade } from "@/lib/crossfade";
 import { VISIT_ANCHOR } from "@/content/contact";
+import { linkProps } from "@/content/routes";
 import { OUTLETS_HEADING, outletGallery, outlets, type OutletId } from "@/content/outlets";
 import type { ImageSlot } from "@/content/images";
 import { setActiveOutlet, useActiveOutlet } from "@/lib/outletChoice";
@@ -117,7 +122,7 @@ function OutletMap({ map, name, href }: { map: ImageSlot; name: string; href?: s
   );
 }
 
-export function Outlets() {
+export function Outlets({ only }: { only?: OutletId } = {}) {
   const id = useId();
   const panelId = `${id}-panel`;
   const sectionRef = useRef<HTMLElement>(null);
@@ -126,7 +131,10 @@ export function Outlets() {
   const frameRef = useRef<HTMLDivElement>(null);
   const lightboxRef = useRef<HTMLDialogElement>(null);
   // Shared with Section 08, which shows the selected outlet's own action.
-  const selected = useActiveOutlet();
+  const shared = useActiveOutlet();
+  const selected = only ?? shared;
+  // The outlets in the frame: all three, or the one page's outlet.
+  const shownOutlets = only ? outlets.filter((item) => item.id === only) : outlets;
   const tabRefs = useRef<Partial<Record<OutletId, HTMLButtonElement | null>>>({});
   const index = outlets.findIndex((outlet) => outlet.id === selected);
   const outlet = outlets[index];
@@ -332,42 +340,53 @@ export function Outlets() {
   };
 
   return (
-    <section id="visit" className="outlets" ref={sectionRef} aria-labelledby={`${id}-heading`}>
-      {/* The header's booking links land here: each outlet carries its own
+    <section
+      id={only ? undefined : "visit"}
+      className={only ? "outlets outlets--single" : "outlets"}
+      ref={sectionRef}
+      {...(only
+        ? { "aria-label": `${nameParts(outlet.name)[0]} photographs` }
+        : { "aria-labelledby": `${id}-heading` })}
+    >
+      {only ? null : (
+        <>
+          {/* The header's booking links land here: each outlet carries its own
           booking or enquiry action. */}
-      <span id={VISIT_ANCHOR} className="outlets-anchor" aria-hidden="true" />
-      <h2 id={`${id}-heading`} className="outlets-heading">
-        {OUTLETS_HEADING}
-        <Motif name="branch" className="motif-divider" />
-      </h2>
+          <span id={VISIT_ANCHOR} className="outlets-anchor" aria-hidden="true" />
+          <h2 id={`${id}-heading`} className="outlets-heading">
+            {OUTLETS_HEADING}
+            <Motif name="branch" className="motif-divider" />
+          </h2>
 
-      <div className="outlet-tabs" role="tablist" aria-label="Outlets" ref={tabsRef}>
-        {outlets.map((item) => {
-          const [name, note] = nameParts(item.name);
-          return (
-            <button
-              key={item.id}
-              ref={(node) => {
-                tabRefs.current[item.id] = node;
-              }}
-              type="button"
-              role="tab"
-              id={`${id}-tab-${item.id}`}
-              className="outlet-tab"
-              data-soon={note ? "" : undefined}
-              aria-selected={selected === item.id}
-              aria-controls={panelId}
-              tabIndex={selected === item.id ? 0 : -1}
-              onClick={() => selectOutlet(item.id)}
-              onKeyDown={onTabKey}
-            >
-              <span className="outlet-tab-name">{name}</span>
-              {note ? <span className="outlet-tab-note">{note}</span> : null}
-            </button>
-          );
-        })}
-        <span className="outlet-tab-line" aria-hidden="true" />
-      </div>
+          <div className="outlet-tabs" role="tablist" aria-label="Outlets" ref={tabsRef}>
+            {outlets.map((item) => {
+              const [name, note] = nameParts(item.name);
+              return (
+                <button
+                  key={item.id}
+                  ref={(node) => {
+                    tabRefs.current[item.id] = node;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`${id}-tab-${item.id}`}
+                  className="outlet-tab"
+                  data-soon={note ? "" : undefined}
+                  aria-selected={selected === item.id}
+                  aria-controls={panelId}
+                  tabIndex={selected === item.id ? 0 : -1}
+                  onClick={() => selectOutlet(item.id)}
+                  onKeyDown={onTabKey}
+                >
+                  <span className="outlet-tab-name">{name}</span>
+                  {note ? <span className="outlet-tab-note">{note}</span> : null}
+                </button>
+              );
+            })}
+            <span className="outlet-tab-line" aria-hidden="true" />
+          </div>
+        </>
+      )}
 
       <div
         className="outlet-stage"
@@ -405,7 +424,7 @@ export function Outlets() {
             swipe.current = null;
           }}
         >
-          {outlets.map((item) => {
+          {shownOutlets.map((item) => {
             const active = item.id === selected;
             const photos = outletGallery(item);
             return (
@@ -483,7 +502,7 @@ export function Outlets() {
             the photograph beneath the selected outlet's name. It belongs to
             the outlet, not the photograph: it travels, as one shape, only
             when the outlet changes. */}
-        <span className="outlet-curve" aria-hidden="true" />
+        {only ? null : <span className="outlet-curve" aria-hidden="true" />}
 
         {/* The dock: the selected outlet's photographs, directly. Resting
             on one previews it; choosing one keeps it. */}
@@ -567,57 +586,58 @@ export function Outlets() {
 
       {/* All three share one cell sized by the tallest, so a change never
           moves the page; only the selected one is shown and exposed. */}
-      <div className="outlet-details">
-        {outlets.map((item) => {
-          const active = item.id === selected;
-          return (
-            <div
-              key={item.id}
-              className="outlet-detail"
-              data-active={active || undefined}
-              {...(active
-                ? { id: panelId, role: "tabpanel", "aria-labelledby": `${id}-tab-${item.id}` }
-                : { "aria-hidden": true, inert: true })}
-            >
-              {/* The outlet's street map: a small card beside the address.
+      {only ? null : (
+        <div className="outlet-details">
+          {outlets.map((item) => {
+            const active = item.id === selected;
+            return (
+              <div
+                key={item.id}
+                className="outlet-detail"
+                data-active={active || undefined}
+                {...(active
+                  ? { id: panelId, role: "tabpanel", "aria-labelledby": `${id}-tab-${item.id}` }
+                  : { "aria-hidden": true, inert: true })}
+              >
+                {/* The outlet's street map: a small card beside the address.
                   Where there are directions, it opens them too. */}
-              {item.map ? (
-                <OutletMap
-                  map={item.map}
-                  name={nameParts(item.name)[0]}
-                  href={item.actions.find((action) => action.pin)?.href}
-                />
-              ) : null}
-              <div className="outlet-where">
-                <p className="outlet-address">{item.text}</p>
-                {item.routes[0]?.summary ? (
-                  <p className="outlet-route">
-                    <span>{item.routes[0].by}</span> {item.routes[0].summary}
-                  </p>
+                {item.map ? (
+                  <OutletMap
+                    map={item.map}
+                    name={nameParts(item.name)[0]}
+                    href={item.actions.find((action) => action.pin)?.href}
+                  />
                 ) : null}
-                {item.actions.length ? (
-                  <ul className="outlet-actions">
-                    {item.actions.map((action) => (
-                      <li key={action.label}>
-                        <a
-                          className={action.primary ? "session-request" : "session-detail-link"}
-                          href={action.href}
-                          {...(action.external
-                            ? { target: "_blank", rel: "noopener noreferrer" }
-                            : {})}
-                        >
-                          {action.pin ? <Pin /> : null}
-                          {action.label} <Arrow />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
+                <div className="outlet-where">
+                  <p className="outlet-address">{item.text}</p>
+                  {item.routes[0]?.summary ? (
+                    <p className="outlet-route">
+                      <span>{item.routes[0].by}</span> {item.routes[0].summary}
+                    </p>
+                  ) : null}
+                  {item.actions.length ? (
+                    <ul className="outlet-actions">
+                      {item.actions.map((action) => (
+                        <li key={action.label}>
+                          <a
+                            className={action.primary ? "session-request" : "session-detail-link"}
+                            {...(action.external
+                              ? { href: action.href, target: "_blank", rel: "noopener noreferrer" }
+                              : linkProps(action.href))}
+                          >
+                            {action.pin ? <Pin /> : null}
+                            {action.label} <Arrow />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      )}
 
       {/* Full screen: the same outlet's photographs, large. Arrow keys and a
           swipe step through them; Escape or Close returns. */}

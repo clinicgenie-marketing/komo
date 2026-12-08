@@ -5,7 +5,7 @@
  * ======================================================================== */
 .pol {
   background: var(--warm-ivory);
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
   padding-top: calc(var(--header-top) + var(--header-h));
 }
 
@@ -108,7 +108,7 @@
   background: var(--sage-soft);
   border: 1.5px dashed var(--green);
   border-radius: 14px;
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
   font-size: 15px;
   line-height: 1.55;
   margin-top: clamp(24px, 4vh, 40px);

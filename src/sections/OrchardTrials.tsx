@@ -9,8 +9,7 @@
  * Composition (src/components/HarmonyComposition.tsx, About KOMO): a centred
  * heading and introduction, three equal photographs, one fine line with a
  * dot for each, and under each dot the trial's duration, name, description,
- * prices and its own action; then one general action and the voucher notes,
- * in full.
+ * prices and its own action.
  *
  * The photographs, the arch and the shared rows are the trial collection
  * (src/components/TrialCollection.tsx), which /first-visit/ 02.02 also
@@ -23,9 +22,9 @@
  * ------------------------------------------------------------------------- */
 import { useEffect, useId, useRef } from "react";
 import { Arrow } from "@/components/Arrow";
-import { Motif } from "@/components/Motif";
 import { TrialCollection, useTrialReveal } from "@/components/TrialCollection";
 import { ORCHARD_TRIALS, orchardTrials } from "@/content/orchardTrials";
+import { linkProps } from "@/content/routes";
 import { mediaUrl } from "@/lib/media";
 import { createWaterRipple } from "@/lib/waterRipple";
 import "@/styles/orchard-trials.css";
@@ -104,27 +103,38 @@ export function OrchardTrials() {
           <h2 className="trials-heading" id={`${id}-heading`}>
             {ORCHARD_TRIALS.heading}
           </h2>
-          <p className="trials-intro">{ORCHARD_TRIALS.intro}</p>
+          <p className="trials-intro">
+            {ORCHARD_TRIALS.intro[0]}
+            <br />
+            {ORCHARD_TRIALS.intro[1]}
+          </p>
         </header>
 
         <TrialCollection items={orchardTrials} sizes={PHOTO_SIZES}>
           {(trial) => (
             <>
-              <p className="trials-duration">{trial.duration}</p>
               <h3 className="trials-name">
                 {trial.nameLines[0]}
                 <br />
                 {trial.nameLines[1]}
               </h3>
               <p className="trials-description">{trial.description}</p>
-              <p className="trials-price">
-                <strong>{trial.trialPrice}</strong>
-                <span>{trial.usualPrice}</span>
-              </p>
+              {/* The offer: the trial price large, "first visit" beside
+                  it; the usual price and the length beneath. */}
+              <div className="trials-price trials-offer">
+                <p className="trials-offer-main">
+                  <strong>{trial.trialPrice.replace(/\s*trial$/, "")}</strong>
+                  <span>first visit</span>
+                </p>
+                <p className="trials-offer-usual">
+                  {trial.usualPrice} · {trial.duration.replace(/\bmin$/, "minutes")}
+                </p>
+              </div>
               <div className="trials-action">
+                {/* To the treatment's own page. */}
                 <a
                   className="arrange-button arrange-button--outline trials-choose"
-                  href={trial.cta.href}
+                  {...linkProps(trial.page)}
                 >
                   {trial.cta.label}
                   <Arrow />
@@ -133,26 +143,6 @@ export function OrchardTrials() {
             </>
           )}
         </TrialCollection>
-
-        <div className="trials-closing">
-          {/* The first note as the pane's heading, the rest beneath it,
-              then the action at the foot. */}
-          <Motif name="leaves" className="trials-motif" />
-          <div className="trials-notes">
-            {ORCHARD_TRIALS.notes.map((note, index) =>
-              index === 0 ? (
-                <h3 key={note} className="trials-note-title">
-                  {note}
-                </h3>
-              ) : (
-                <p key={note}>{note}</p>
-              ),
-            )}
-          </div>
-          <a className="session-request trials-cta" href={ORCHARD_TRIALS.cta.href}>
-            {ORCHARD_TRIALS.cta.label} <Arrow />
-          </a>
-        </div>
       </div>
     </section>
   );

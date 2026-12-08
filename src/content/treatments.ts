@@ -69,7 +69,7 @@ export const treatments: Treatment[] = [
     id: "scalp-care",
     name: "Scalp Care",
     image: images.sessions.signature,
-    focus: "55% 38%",
+    focus: "60% 40%",
     sessions: [
       {
         name: "Signature Scalp Care",
@@ -129,8 +129,8 @@ export const treatments: Treatment[] = [
   {
     id: "hair-care",
     name: "Hair Care",
-    image: images.basin.massage,
-    focus: "48% 40%",
+    image: images.sessions.moisturisingCuticle,
+    focus: "45% 45%",
     sessions: [
       { name: "Moisturising Cuticle Hair Care", minutes: 65, focus: "Frizz and dryness." },
       {
@@ -149,7 +149,7 @@ export const treatments: Treatment[] = [
     id: "scalp-spa",
     name: "Scalp SPA",
     image: images.sessions.waterfall,
-    focus: "68% 40%",
+    focus: "50% 40%",
     sessions: [
       {
         name: "Aromatic Waterfall Relaxing Scalp SPA",

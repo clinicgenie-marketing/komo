@@ -8,10 +8,11 @@
  * showcase of two Scalp SPA services, with its own layout
  * (src/sections/concerns/RelaxationShowcase.tsx).
  *
- * COPY: docs/content/KOMO_What_Brings_You_to_KOMO.md, word for word (the
- * heading, supporting line, each concern's heading, question, paragraphs,
- * AI illustration note and action label, and both Relaxation paragraphs
- * and actions). The eyebrow, the five navigation labels, "Care to explore"
+ * COPY: each concern's heading, paragraph, action label and image
+ * description, and both Relaxation paragraphs, from "KOMO Homepage Concern
+ * Blocks Copy" (8 December 2026), word for word. The section heading,
+ * supporting line and the Relaxation actions from
+ * docs/content/KOMO_What_Brings_You_to_KOMO.md. The eyebrow, the five navigation labels, "Care to explore"
  * and the two ritual names are from the Problems & Concerns brief.
  */
 import { images, type ImageSlot } from "@/content/images";
@@ -64,21 +65,20 @@ export type Concern = {
 
 export type RelaxationService = {
   id: "waterfall" | "meridian";
+  /** Its side of the toggle. */
+  toggle: string;
   /** The ritual's name, set small above the service's own name. */
   ritual: string;
   /** Service name, as the section's copy spells it. */
   name: string;
-  /** Duration and price as data, for the future showcase layout (not
-      shown separately now: the paragraph states both). The two prices are
-      different kinds, a first-visit price and an à la carte price: never
-      present them as equivalent offers. */
+  /** Shown above the name. No price is shown on this tab. */
   minutes: number;
-  price: string;
   /** The service's paragraph, complete. */
   body: string;
+  cta: { label: string; href: string };
+  /** Its photograph, in the tab's frame while it is chosen. */
   image: ImageSlot;
   focus: string;
-  cta: { label: string; href: string };
 };
 
 export type Relaxation = {
@@ -89,6 +89,7 @@ export type Relaxation = {
   /** PROPOSED, NOT SHOWN: the experiential heading and line for the future
       "Two Expressions of Relaxation" showcase. Awaiting visual approval. */
   proposed: { heading: string; line: string };
+  /** The toggle's two sides, in order; the first is chosen to begin. */
   services: [RelaxationService, RelaxationService];
 };
 
@@ -107,16 +108,17 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
     kind: "concern",
     id: "oil-balance",
     label: "Oil balance",
-    heading: "My roots feel oily by lunchtime",
-    question: "How soon after washing does the oil return?",
+    heading: "My scalp feels oily by lunchtime",
     body: [
-      "Your answer tells us something a scalp image alone cannot. KOMO’s AI assisted scalp analysis assesses features including oil balance, hydration and buildup. Your consultant looks at the findings with you and asks how they compare with what you notice between washes.",
-      "If oily roots are your priority, Oil Balancing is one of six Signature Scalp Care options. Ask to see the formula and hear why your consultant suggests it.",
+      "Washed this morning, heavy again by lunch. We know how tiring that feels. Tell us how soon the oil returns, and Oil Balancing, our gentle oily scalp treatment, can meet you there.",
     ],
-    image: images.concerns.problemOily,
+    image: {
+      ...images.concerns.problemOily,
+      alt: "Office worker touching oily hair roots outdoors in the CBD at lunch",
+    },
     focus: "55% 30%",
     care: {
-      label: "See Signature Scalp Care · 45 min · S$58",
+      label: "See Signature Scalp Care",
       treatment: "scalp-care",
       href: TREATMENT_PAGES["scalp-care"]!,
     },
@@ -126,14 +128,17 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
     kind: "concern",
     id: "scalp-comfort",
     label: "Scalp comfort",
-    heading: "I notice flakes, itching or tightness",
+    heading: "My scalp feels itchy, dry and flaky",
     body: [
-      "Flakes on a dark collar are easy to point out. Tightness after washing is something only you can describe. Tell your consultant which bothers you most, then ask them to walk you through the Purifying, Soothing and Hydrating options.",
+      "Some days it’s flakes on a dark collar. Other days, it’s an itch or a tightness after washing that no one else notices. Tell us which bothers you most, and we’ll take it gently from there.",
     ],
-    image: images.concerns.problemFlaky,
+    image: {
+      ...images.concerns.problemFlaky,
+      alt: "Man noticing dandruff flakes on a dark shirt collar at work",
+    },
     focus: "55% 40%",
     care: {
-      label: "Explore the six Signature options",
+      label: "Explore the Six Signature Options",
       treatment: "scalp-care",
       href: TREATMENT_PAGES["scalp-care"]!,
     },
@@ -151,14 +156,17 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
     kind: "concern",
     id: "hair-changes",
     label: "Hair changes",
-    heading: "My parting looks different",
+    heading: "I’m worried about hair loss at my parting",
     body: [
-      "If you’re concerned about hair loss or a change in fullness, show us where you first noticed it. You can look at a close image of that area together and discuss what cosmetic scalp care can offer. You’re also welcome to ask about greying.",
+      "That moment in the mirror can stay with you. Show us where you first noticed the change, and we’ll look closely together and talk through cosmetic scalp care. Grey hairs are welcome too.",
     ],
-    image: images.concerns.problemParting,
+    image: {
+      ...images.concerns.problemParting,
+      alt: "Woman checking her hair parting in the bathroom mirror",
+    },
     focus: "50% 30%",
     care: {
-      label: "See what the Signature visit includes",
+      label: "See What the Signature Visit Includes",
       treatment: "scalp-care",
       href: TREATMENT_PAGES["scalp-care"]!,
     },
@@ -170,12 +178,14 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
     kind: "concern",
     id: "dry-lengths",
     label: "Dry lengths",
-    heading: "My lengths feel dry through the ends",
+    heading: "My hair feels dry and frizzy at the ends",
     body: [
-      "If your roots feel comfortable but your ends feel rough, start where you feel the difference. Moisturising Cuticle Hair Care focuses on dryness and frizz through the lengths.",
+      "Your roots feel fine, but the ends feel rough. That’s alright, we’ll begin right where you feel it, with Moisturising Cuticle Hair Care, our gentle frizzy hair treatment for dry lengths.",
     ],
-    // No dedicated Hair Care photograph yet (as in src/content/treatments.ts).
-    image: images.concerns.problemDryEnds,
+    image: {
+      ...images.concerns.problemDryEnds,
+      alt: "Woman checking dry, frizzy ends of her long hair",
+    },
     focus: "55% 40%",
     // The copy gives this concern no close-up: no hotspot, inset or note.
     care: {
@@ -197,32 +207,32 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
     services: [
       {
         id: "meridian",
+        toggle: "Gua sha",
         ritual: "The Touch Ritual",
         name: "Meridian Hydro Restoring Scalp Spa",
         minutes: 60,
-        price: "S$368 à la carte",
-        body: "Choose Meridian Hydro Restoring Scalp Spa if you’re coming for the therapist’s hands and the gua sha technique. It combines meridian head massage, hydrating micro mist and scalp gua sha.",
-        image: images.sessions.meridian,
-        focus: "45% 45%",
+        body: "An hour that is fully yours. A meridian head massage, hydrating micro mist and gentle gua sha, from your temples to your crown.",
         cta: {
           label: "Request Meridian Scalp Gua Sha",
           href: requestHref("Meridian Hydro Restoring Scalp Spa"),
         },
+        image: images.sessions.meridian,
+        focus: "50% 45%",
       },
       {
         id: "waterfall",
+        toggle: "Waterfall",
         ritual: "The Water Ritual",
         name: "Aromatic Waterfall Relaxing Scalp Spa",
         minutes: 50,
-        price: "S$58 first visit",
-        body: "Choose Aromatic Waterfall Relaxing Scalp Spa if you want warm water moving through your hair, aromatic scalp massage and steam.",
-        image: images.concerns.relaxationWaterfall,
-        // Her face and the falling water, in the landscape frame.
-        focus: "30% 50%",
+        body: "Warm water flowing through your hair, an aromatic scalp massage and soft steam. A head spa moment that asks only that you rest.",
         cta: {
           label: "Request Waterfall Scalp Spa",
           href: requestHref("Aromatic Waterfall Relaxing Scalp Spa"),
         },
+        // Her face and the falling water.
+        image: images.sessions.waterfall,
+        focus: "30% 50%",
       },
     ],
   },

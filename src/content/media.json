@@ -1,29 +1,29 @@
 {
   "/images/placeholders/hero-1.jpg": {
-    "width": 2048,
-    "height": 1152,
-    "color": "#c8b8a8",
-    "hash": "d0e113ec",
+    "width": 2752,
+    "height": 1536,
+    "color": "#c8a888",
+    "hash": "ad5e2526",
     "webp": [
       [
         768,
-        "/media/hero-1-768.d0e113ec.webp"
+        "/media/hero-1-768.ad5e2526.webp"
       ],
       [
         1024,
-        "/media/hero-1-1024.d0e113ec.webp"
+        "/media/hero-1-1024.ad5e2526.webp"
       ],
       [
         1440,
-        "/media/hero-1-1440.d0e113ec.webp"
+        "/media/hero-1-1440.ad5e2526.webp"
       ],
       [
         1920,
-        "/media/hero-1-1920.d0e113ec.webp"
+        "/media/hero-1-1920.ad5e2526.webp"
       ],
       [
-        2048,
-        "/media/hero-1-2048.d0e113ec.webp"
+        2560,
+        "/media/hero-1-2560.ad5e2526.webp"
       ]
     ],
     "preload": {
@@ -486,6 +486,34 @@
       ]
     ]
   },
+  "/images/scenes/scalp-consultation-male.jpg": {
+    "width": 3168,
+    "height": 1344,
+    "color": "#d8c8c8",
+    "hash": "41f4861b",
+    "webp": [
+      [
+        480,
+        "/media/scalp-consultation-male-480.41f4861b.webp"
+      ],
+      [
+        768,
+        "/media/scalp-consultation-male-768.41f4861b.webp"
+      ],
+      [
+        1024,
+        "/media/scalp-consultation-male-1024.41f4861b.webp"
+      ],
+      [
+        1440,
+        "/media/scalp-consultation-male-1440.41f4861b.webp"
+      ],
+      [
+        1920,
+        "/media/scalp-consultation-male-1920.41f4861b.webp"
+      ]
+    ]
+  },
   "/images/scenes/scalp-analysis-workstation.png": {
     "width": 1728,
     "height": 941,
@@ -511,114 +539,114 @@
     ]
   },
   "/images/scenes/problem-oily-roots.jpg": {
-    "width": 1448,
-    "height": 1086,
-    "color": "#181818",
-    "hash": "1046bb41",
+    "width": 2400,
+    "height": 1792,
+    "color": "#c8b898",
+    "hash": "b6349c86",
     "webp": [
       [
         480,
-        "/media/problem-oily-roots-480.1046bb41.webp"
+        "/media/problem-oily-roots-480.b6349c86.webp"
       ],
       [
         768,
-        "/media/problem-oily-roots-768.1046bb41.webp"
+        "/media/problem-oily-roots-768.b6349c86.webp"
       ],
       [
         1024,
-        "/media/problem-oily-roots-1024.1046bb41.webp"
+        "/media/problem-oily-roots-1024.b6349c86.webp"
       ],
       [
         1440,
-        "/media/problem-oily-roots-1440.1046bb41.webp"
+        "/media/problem-oily-roots-1440.b6349c86.webp"
       ],
       [
-        1448,
-        "/media/problem-oily-roots-1448.1046bb41.webp"
+        1920,
+        "/media/problem-oily-roots-1920.b6349c86.webp"
       ]
     ]
   },
   "/images/scenes/problem-flaky-scalp.jpg": {
     "width": 1448,
     "height": 1086,
-    "color": "#080808",
-    "hash": "cae0f14c",
+    "color": "#c8b8a8",
+    "hash": "ffd5a003",
     "webp": [
       [
         480,
-        "/media/problem-flaky-scalp-480.cae0f14c.webp"
+        "/media/problem-flaky-scalp-480.ffd5a003.webp"
       ],
       [
         768,
-        "/media/problem-flaky-scalp-768.cae0f14c.webp"
+        "/media/problem-flaky-scalp-768.ffd5a003.webp"
       ],
       [
         1024,
-        "/media/problem-flaky-scalp-1024.cae0f14c.webp"
+        "/media/problem-flaky-scalp-1024.ffd5a003.webp"
       ],
       [
         1440,
-        "/media/problem-flaky-scalp-1440.cae0f14c.webp"
+        "/media/problem-flaky-scalp-1440.ffd5a003.webp"
       ],
       [
         1448,
-        "/media/problem-flaky-scalp-1448.cae0f14c.webp"
+        "/media/problem-flaky-scalp-1448.ffd5a003.webp"
       ]
     ]
   },
   "/images/scenes/problem-parting.jpg": {
-    "width": 1448,
-    "height": 1086,
-    "color": "#888888",
-    "hash": "aa6cafe3",
+    "width": 2304,
+    "height": 1728,
+    "color": "#a89888",
+    "hash": "a804b0b0",
     "webp": [
       [
         480,
-        "/media/problem-parting-480.aa6cafe3.webp"
+        "/media/problem-parting-480.a804b0b0.webp"
       ],
       [
         768,
-        "/media/problem-parting-768.aa6cafe3.webp"
+        "/media/problem-parting-768.a804b0b0.webp"
       ],
       [
         1024,
-        "/media/problem-parting-1024.aa6cafe3.webp"
+        "/media/problem-parting-1024.a804b0b0.webp"
       ],
       [
         1440,
-        "/media/problem-parting-1440.aa6cafe3.webp"
+        "/media/problem-parting-1440.a804b0b0.webp"
       ],
       [
-        1448,
-        "/media/problem-parting-1448.aa6cafe3.webp"
+        1920,
+        "/media/problem-parting-1920.a804b0b0.webp"
       ]
     ]
   },
   "/images/scenes/problem-dry-ends.jpg": {
-    "width": 1448,
-    "height": 1086,
-    "color": "#a89888",
-    "hash": "c0b67bb8",
+    "width": 2400,
+    "height": 1792,
+    "color": "#e8e8e8",
+    "hash": "6a24aa77",
     "webp": [
       [
         480,
-        "/media/problem-dry-ends-480.c0b67bb8.webp"
+        "/media/problem-dry-ends-480.6a24aa77.webp"
       ],
       [
         768,
-        "/media/problem-dry-ends-768.c0b67bb8.webp"
+        "/media/problem-dry-ends-768.6a24aa77.webp"
       ],
       [
         1024,
-        "/media/problem-dry-ends-1024.c0b67bb8.webp"
+        "/media/problem-dry-ends-1024.6a24aa77.webp"
       ],
       [
         1440,
-        "/media/problem-dry-ends-1440.c0b67bb8.webp"
+        "/media/problem-dry-ends-1440.6a24aa77.webp"
       ],
       [
-        1448,
-        "/media/problem-dry-ends-1448.c0b67bb8.webp"
+        1920,
+        "/media/problem-dry-ends-1920.6a24aa77.webp"
       ]
     ]
   },
@@ -731,6 +759,282 @@
       [
         1920,
         "/media/journey-care-1920.4bbc1708.webp"
+      ]
+    ]
+  },
+  "/images/scenes/considered-care-products.jpg": {
+    "width": 2752,
+    "height": 1536,
+    "color": "#c8a888",
+    "hash": "9db8afc2",
+    "webp": [
+      [
+        480,
+        "/media/considered-care-products-480.9db8afc2.webp"
+      ],
+      [
+        768,
+        "/media/considered-care-products-768.9db8afc2.webp"
+      ],
+      [
+        1024,
+        "/media/considered-care-products-1024.9db8afc2.webp"
+      ],
+      [
+        1440,
+        "/media/considered-care-products-1440.9db8afc2.webp"
+      ],
+      [
+        1920,
+        "/media/considered-care-products-1920.9db8afc2.webp"
+      ]
+    ]
+  },
+  "/images/scenes/signature-hero.jpg": {
+    "width": 3201,
+    "height": 1792,
+    "color": "#d8d8c8",
+    "hash": "87fbfe49",
+    "webp": [
+      [
+        768,
+        "/media/signature-hero-768.87fbfe49.webp"
+      ],
+      [
+        1024,
+        "/media/signature-hero-1024.87fbfe49.webp"
+      ],
+      [
+        1440,
+        "/media/signature-hero-1440.87fbfe49.webp"
+      ],
+      [
+        1920,
+        "/media/signature-hero-1920.87fbfe49.webp"
+      ],
+      [
+        2560,
+        "/media/signature-hero-2560.87fbfe49.webp"
+      ]
+    ]
+  },
+  "/images/scenes/waterfall-hero.png": {
+    "width": 1536,
+    "height": 1024,
+    "color": "#b8b8a8",
+    "hash": "bb9c9c00",
+    "webp": [
+      [
+        768,
+        "/media/waterfall-hero-768.bb9c9c00.webp"
+      ],
+      [
+        1024,
+        "/media/waterfall-hero-1024.bb9c9c00.webp"
+      ],
+      [
+        1440,
+        "/media/waterfall-hero-1440.bb9c9c00.webp"
+      ],
+      [
+        1536,
+        "/media/waterfall-hero-1536.bb9c9c00.webp"
+      ]
+    ]
+  },
+  "/images/scenes/first-look-scanning.jpg": {
+    "width": 2400,
+    "height": 1095,
+    "color": "#d8c8c8",
+    "hash": "fb520a0d",
+    "webp": [
+      [
+        768,
+        "/media/first-look-scanning-768.fb520a0d.webp"
+      ],
+      [
+        1024,
+        "/media/first-look-scanning-1024.fb520a0d.webp"
+      ],
+      [
+        1440,
+        "/media/first-look-scanning-1440.fb520a0d.webp"
+      ],
+      [
+        1920,
+        "/media/first-look-scanning-1920.fb520a0d.webp"
+      ],
+      [
+        2400,
+        "/media/first-look-scanning-2400.fb520a0d.webp"
+      ]
+    ]
+  },
+  "/images/scenes/first-look-imaging.jpg": {
+    "width": 2752,
+    "height": 1536,
+    "color": "#e8e8e8",
+    "hash": "739bd902",
+    "webp": [
+      [
+        768,
+        "/media/first-look-imaging-768.739bd902.webp"
+      ],
+      [
+        1024,
+        "/media/first-look-imaging-1024.739bd902.webp"
+      ],
+      [
+        1440,
+        "/media/first-look-imaging-1440.739bd902.webp"
+      ],
+      [
+        1920,
+        "/media/first-look-imaging-1920.739bd902.webp"
+      ],
+      [
+        2560,
+        "/media/first-look-imaging-2560.739bd902.webp"
+      ]
+    ]
+  },
+  "/images/scenes/trial-moisturising-cuticle.jpg": {
+    "width": 2496,
+    "height": 1664,
+    "color": "#c8c8c8",
+    "hash": "758d73c4",
+    "webp": [
+      [
+        480,
+        "/media/trial-moisturising-cuticle-480.758d73c4.webp"
+      ],
+      [
+        768,
+        "/media/trial-moisturising-cuticle-768.758d73c4.webp"
+      ],
+      [
+        1024,
+        "/media/trial-moisturising-cuticle-1024.758d73c4.webp"
+      ],
+      [
+        1440,
+        "/media/trial-moisturising-cuticle-1440.758d73c4.webp"
+      ],
+      [
+        1920,
+        "/media/trial-moisturising-cuticle-1920.758d73c4.webp"
+      ]
+    ]
+  },
+  "/images/scenes/first-look-discussion.jpg": {
+    "width": 3168,
+    "height": 1479,
+    "color": "#d8d8c8",
+    "hash": "40cb0a93",
+    "webp": [
+      [
+        768,
+        "/media/first-look-discussion-768.40cb0a93.webp"
+      ],
+      [
+        1024,
+        "/media/first-look-discussion-1024.40cb0a93.webp"
+      ],
+      [
+        1440,
+        "/media/first-look-discussion-1440.40cb0a93.webp"
+      ],
+      [
+        1920,
+        "/media/first-look-discussion-1920.40cb0a93.webp"
+      ],
+      [
+        2560,
+        "/media/first-look-discussion-2560.40cb0a93.webp"
+      ]
+    ]
+  },
+  "/images/scenes/first-look-cleansing.jpg": {
+    "width": 2400,
+    "height": 1095,
+    "color": "#d8d8d8",
+    "hash": "0796c8f6",
+    "webp": [
+      [
+        768,
+        "/media/first-look-cleansing-768.0796c8f6.webp"
+      ],
+      [
+        1024,
+        "/media/first-look-cleansing-1024.0796c8f6.webp"
+      ],
+      [
+        1440,
+        "/media/first-look-cleansing-1440.0796c8f6.webp"
+      ],
+      [
+        1920,
+        "/media/first-look-cleansing-1920.0796c8f6.webp"
+      ],
+      [
+        2400,
+        "/media/first-look-cleansing-2400.0796c8f6.webp"
+      ]
+    ]
+  },
+  "/images/scenes/first-look-massage.jpg": {
+    "width": 2400,
+    "height": 1095,
+    "color": "#a89888",
+    "hash": "5ea22ab4",
+    "webp": [
+      [
+        768,
+        "/media/first-look-massage-768.5ea22ab4.webp"
+      ],
+      [
+        1024,
+        "/media/first-look-massage-1024.5ea22ab4.webp"
+      ],
+      [
+        1440,
+        "/media/first-look-massage-1440.5ea22ab4.webp"
+      ],
+      [
+        1920,
+        "/media/first-look-massage-1920.5ea22ab4.webp"
+      ],
+      [
+        2400,
+        "/media/first-look-massage-2400.5ea22ab4.webp"
+      ]
+    ]
+  },
+  "/images/scenes/first-look-care.jpg": {
+    "width": 2400,
+    "height": 1095,
+    "color": "#988868",
+    "hash": "5ea475dd",
+    "webp": [
+      [
+        768,
+        "/media/first-look-care-768.5ea475dd.webp"
+      ],
+      [
+        1024,
+        "/media/first-look-care-1024.5ea475dd.webp"
+      ],
+      [
+        1440,
+        "/media/first-look-care-1440.5ea475dd.webp"
+      ],
+      [
+        1920,
+        "/media/first-look-care-1920.5ea475dd.webp"
+      ],
+      [
+        2400,
+        "/media/first-look-care-2400.5ea475dd.webp"
       ]
     ]
   },
@@ -951,22 +1255,30 @@
     ]
   },
   "/images/location/orchard/komo-orchard-vanity.png": {
-    "width": 1024,
-    "height": 1536,
-    "color": "#d8d8d8",
-    "hash": "fbb25ddc",
+    "width": 1536,
+    "height": 1024,
+    "color": "#d8c8b8",
+    "hash": "2c59885b",
     "webp": [
       [
         480,
-        "/media/komo-orchard-vanity-480.fbb25ddc.webp"
+        "/media/komo-orchard-vanity-480.2c59885b.webp"
       ],
       [
         768,
-        "/media/komo-orchard-vanity-768.fbb25ddc.webp"
+        "/media/komo-orchard-vanity-768.2c59885b.webp"
       ],
       [
         1024,
-        "/media/komo-orchard-vanity-1024.fbb25ddc.webp"
+        "/media/komo-orchard-vanity-1024.2c59885b.webp"
+      ],
+      [
+        1440,
+        "/media/komo-orchard-vanity-1440.2c59885b.webp"
+      ],
+      [
+        1536,
+        "/media/komo-orchard-vanity-1536.2c59885b.webp"
       ]
     ]
   },
@@ -1055,58 +1367,58 @@
     ]
   },
   "/images/location/holland-village/komo-holland-village-storefront.jpg": {
-    "width": 2968,
+    "width": 3727,
     "height": 2016,
     "color": "#c8b8b8",
-    "hash": "8e71eff0",
+    "hash": "09c90866",
     "webp": [
       [
         480,
-        "/media/komo-holland-village-storefront-480.8e71eff0.webp"
+        "/media/komo-holland-village-storefront-480.09c90866.webp"
       ],
       [
         768,
-        "/media/komo-holland-village-storefront-768.8e71eff0.webp"
+        "/media/komo-holland-village-storefront-768.09c90866.webp"
       ],
       [
         1024,
-        "/media/komo-holland-village-storefront-1024.8e71eff0.webp"
+        "/media/komo-holland-village-storefront-1024.09c90866.webp"
       ],
       [
         1440,
-        "/media/komo-holland-village-storefront-1440.8e71eff0.webp"
+        "/media/komo-holland-village-storefront-1440.09c90866.webp"
       ],
       [
         1920,
-        "/media/komo-holland-village-storefront-1920.8e71eff0.webp"
+        "/media/komo-holland-village-storefront-1920.09c90866.webp"
       ]
     ]
   },
   "/images/location/holland-village/komo-holland-village-building-exterior.jpg": {
-    "width": 1672,
-    "height": 941,
-    "color": "#d8d8d8",
-    "hash": "8f3007c4",
+    "width": 1777,
+    "height": 885,
+    "color": "#b8a898",
+    "hash": "1d545b89",
     "webp": [
       [
         480,
-        "/media/komo-holland-village-building-exterior-480.8f3007c4.webp"
+        "/media/komo-holland-village-building-exterior-480.1d545b89.webp"
       ],
       [
         768,
-        "/media/komo-holland-village-building-exterior-768.8f3007c4.webp"
+        "/media/komo-holland-village-building-exterior-768.1d545b89.webp"
       ],
       [
         1024,
-        "/media/komo-holland-village-building-exterior-1024.8f3007c4.webp"
+        "/media/komo-holland-village-building-exterior-1024.1d545b89.webp"
       ],
       [
         1440,
-        "/media/komo-holland-village-building-exterior-1440.8f3007c4.webp"
+        "/media/komo-holland-village-building-exterior-1440.1d545b89.webp"
       ],
       [
-        1672,
-        "/media/komo-holland-village-building-exterior-1672.8f3007c4.webp"
+        1777,
+        "/media/komo-holland-village-building-exterior-1777.1d545b89.webp"
       ]
     ]
   },
@@ -1134,31 +1446,59 @@
       ]
     ]
   },
-  "/images/location/holland-village/komo-holland-village-styling-floor.jpg": {
-    "width": 3072,
-    "height": 1990,
+  "/images/location/holland-village/komo-holland-village-waiting-lounge.jpg": {
+    "width": 1536,
+    "height": 1024,
     "color": "#c8c8c8",
-    "hash": "ef33c10e",
+    "hash": "baeb6b50",
     "webp": [
       [
         480,
-        "/media/komo-holland-village-styling-floor-480.ef33c10e.webp"
+        "/media/komo-holland-village-waiting-lounge-480.baeb6b50.webp"
       ],
       [
         768,
-        "/media/komo-holland-village-styling-floor-768.ef33c10e.webp"
+        "/media/komo-holland-village-waiting-lounge-768.baeb6b50.webp"
       ],
       [
         1024,
-        "/media/komo-holland-village-styling-floor-1024.ef33c10e.webp"
+        "/media/komo-holland-village-waiting-lounge-1024.baeb6b50.webp"
       ],
       [
         1440,
-        "/media/komo-holland-village-styling-floor-1440.ef33c10e.webp"
+        "/media/komo-holland-village-waiting-lounge-1440.baeb6b50.webp"
+      ],
+      [
+        1536,
+        "/media/komo-holland-village-waiting-lounge-1536.baeb6b50.webp"
+      ]
+    ]
+  },
+  "/images/location/holland-village/komo-holland-village-styling-floor.jpg": {
+    "width": 3200,
+    "height": 2073,
+    "color": "#c8c8c8",
+    "hash": "0b640554",
+    "webp": [
+      [
+        480,
+        "/media/komo-holland-village-styling-floor-480.0b640554.webp"
+      ],
+      [
+        768,
+        "/media/komo-holland-village-styling-floor-768.0b640554.webp"
+      ],
+      [
+        1024,
+        "/media/komo-holland-village-styling-floor-1024.0b640554.webp"
+      ],
+      [
+        1440,
+        "/media/komo-holland-village-styling-floor-1440.0b640554.webp"
       ],
       [
         1920,
-        "/media/komo-holland-village-styling-floor-1920.ef33c10e.webp"
+        "/media/komo-holland-village-styling-floor-1920.0b640554.webp"
       ]
     ]
   },

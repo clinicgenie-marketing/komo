@@ -1,156 +1,153 @@
 /**
- * /locations/ (P017, Phase 02): the outlet directory.
+ * /locations/ (P1-06, Phase 1): the outlet directory.
  *
- * PAGE COPY (heading, introduction, help and travel panels) is provisional,
- * from docs/content/phase 02/P017_Locations_r1.1.md.
+ * COPY: KOMO_Phase_1_Website_Copy.pdf (Website copybook, 7 December 2026),
+ * website page 06, sections 06.01 to 06.04, word for word. Status and
+ * address lead each outlet; the MRT and bus directions sit under "Getting
+ * here" (the copybook's own audit note for this page).
  *
- * OUTLET FACTS follow "KOMO Wellness Singapore: Outlet Locations & Getting
- * Here | Website Content" (supplied 6 Dec 2026): names, introductions,
- * addresses, "Getting here" rows and Google Maps links, shared with the
- * homepage through src/content/outlets.ts. That document supersedes P017's
- * outlet naming ("Wheelock Place" is now LANDMARK Orchard) and lists Great
- * World as coming soon.
+ * Photographs and the Google Maps links are the homepage's
+ * (src/content/images.ts, src/content/outlets.ts). Each outlet's own page:
+ * src/content/outletPages.ts.
  *
- * Orchard's WhatsApp number is from the contact sheet (6 Dec 2026, matching
- * the official Linktree link). The sheet's other numbers are marked "Check"
- * and appear only in the review notes (src/content/contact.ts). No opening
- * hours or telephone numbers are in the project: they stay under `awaiting`,
- * shown as review notes, never as invented details.
+ * No opening hours or telephone numbers are in the project: they stay under
+ * `awaiting`, shown as review notes in development and private builds only
+ * (never on the public site), not as invented details.
  */
-import { ORCHARD_WHATSAPP } from "@/content/contact";
 import { images, type ImageSlot } from "@/content/images";
-import { HOLLAND_VILLAGE_MAP_URL, ORCHARD_MAP_URL, outletById } from "@/content/outlets";
+import { HOLLAND_VILLAGE_MAP_URL, ORCHARD_MAP_URL } from "@/content/outlets";
 
-const orchard = outletById("orchard");
-const hollandVillage = outletById("hollandVillage");
-const greatWorld = outletById("greatWorld");
+/** The outlet pages (P1-07, P1-08: src/content/launch.ts). */
+export const ORCHARD_PAGE = "/locations/landmark-orchard/";
+export const HOLLAND_VILLAGE_PAGE = "/locations/one-holland-village/";
+
+/** /first-visit/'s trial selector (SELECTOR_ID, src/content/firstVisitPage.ts). */
+export const FIRST_VISIT_TRIALS = "/first-visit/#trials";
+
+/** The first visit prices, on every outlet's card (the owner, 8 December
+    2026: Orchard's, added to Holland Village and Great World). */
+const FIRST_VISIT_PRICES = [
+  { price: "S$58", label: "Signature or Waterfall trial" },
+  { price: "S$88", label: "Moisturising Cuticle trial" },
+];
 
 export type LocationOutlet = {
+  /** Also the card heading's id: /locations/#loc-<id> opens that card. */
   id: string;
   name: string;
-  /** "KOMO Wellness – …", as the location document heads each outlet. */
-  title: string;
-  /** Shown beside the name: "Coming soon". */
-  status?: string;
-  /** The outlet's supplied introduction. */
-  intro: string;
-  /** Address lines as supplied; none until an address is. */
+  /** Shown beside the name ("Accepting visit requests", "Coming soon"). */
+  status: string;
+  /** The outlet's first paragraph (P1), set out in short labelled lines so
+      it reads at a glance: the address (one line each), where to find the
+      outlet, and any first visit prices as small outlined tags. */
   address: string[];
-  /** A supplied note beneath the address. */
-  addressNote?: string;
-  /** Supplied "Getting here" rows; none until supplied. */
+  findUs: string;
+  prices?: { price: string; label: string }[];
+  /** The outlet's "Getting here" directions (P2), by mode of travel. */
   routes: readonly { by: string; text: string }[];
-  /** A photograph that shows this outlet itself; `null` shows a neutral
-      placeholder until one is supplied. */
+  /** A photograph of this outlet; `null` shows a neutral placeholder. */
   photo: ImageSlot | null;
   /** Crop of the photograph in the card's frame (CSS object-position). */
   focus?: string;
-  /** P017's operating flag: approved for a public listing. */
-  approved: boolean;
-  /** A verified, monitored WhatsApp number: shown and linked on the card. */
-  whatsapp?: { display: string; href: string };
-  /** Details still to be confirmed (shown as a review note in the preview). */
-  awaiting: string[];
   /** The supplied Google Maps link. */
   directions: string | null;
-  /** The outlet's own page (Phase 03). */
-  detail: { label: string; href: string };
+  /** The card's action (CTA). */
+  action: { label: string; href: string };
+  /** Details still to be confirmed (review builds only). */
+  awaiting: string[];
 };
 
 export const locationOutlets: LocationOutlet[] = [
   {
     id: "landmark-orchard",
     name: "LANDMARK Orchard",
-    title: "KOMO Wellness – LANDMARK Orchard",
-    intro: orchard.intro,
-    address: ["501 Orchard Road, #03-03A", "LANDMARK Orchard, Singapore 238880"],
-    addressNote: "Formerly known as Wheelock Place.",
-    photo: images.outlets.orchard,
-    focus: "50% 45%",
-    approved: true,
-    whatsapp: { display: "+65 8087 7376", href: `https://wa.me/${ORCHARD_WHATSAPP}` },
-    routes: orchard.routes,
-    awaiting: [
-      "Opening hours",
-      "Telephone",
-      "Second WhatsApp number supplied (9051 4555): confirm before listing",
+    status: "Accepting visit requests",
+    address: ["501 Orchard Road, #03-03A", "Singapore 238880"],
+    findUs: "Level 3",
+    prices: FIRST_VISIT_PRICES,
+    routes: [
+      {
+        by: "By MRT",
+        text: "Alight at Orchard (NS22/TE14) and follow signs towards Exit 11 for LANDMARK Orchard.",
+      },
+      {
+        by: "By bus",
+        text: "Services 7, 36, 77, 105, 106 and 111 stop at Royal Thai Embassy, stop 09179, on Orchard Road. Walk towards Paterson Road for the mall entrance.",
+      },
     ],
+    photo: images.outlets.orchardGallery[0],
+    focus: "50% 48%",
     directions: ORCHARD_MAP_URL,
-    // Destination kept from the CTA map until the outlet pages (Phase 03)
-    // settle their addresses.
-    detail: { label: "View LANDMARK Orchard", href: "/locations/wheelock-place/" },
+    action: { label: "Visit the Orchard page", href: ORCHARD_PAGE },
+    awaiting: ["Opening hours", "Telephone"],
   },
   {
     id: "one-holland-village",
     name: "One Holland Village",
-    title: "KOMO Wellness – One Holland Village",
-    intro: hollandVillage.intro,
-    address: ["7 Holland Village Way, #03-11", "One Holland Village, Singapore 275748"],
-    photo: images.outlets.hollandVillage,
-    focus: "50% 55%",
-    approved: true,
-    routes: hollandVillage.routes,
-    awaiting: [
-      "Opening hours",
-      "Telephone",
-      "WhatsApp supplied (8275 9988): confirm it is active and monitored",
+    status: "Accepting visit requests",
+    address: ["7 Holland Village Way, #03-11", "Singapore 275748"],
+    findUs: "Level 3, in the heart of Holland Village",
+    prices: FIRST_VISIT_PRICES,
+    routes: [
+      {
+        by: "By MRT",
+        text: "Alight at Holland Village (CC21) and use Exit B towards Lorong Liput and Holland Village Way.",
+      },
+      {
+        by: "By bus",
+        text: "Services 7, 61, 75, 77, 165 and 970 serve Holland Village, stop 11261, and Opp Holland Village, stop 11269. From Holland Avenue, services 48, 61, 106 and 970 stop at Holland Village Station Exit A, stop 11419.",
+      },
     ],
+    photo: images.outlets.hollandVillageGallery[0],
+    focus: "50% 50%",
     directions: HOLLAND_VILLAGE_MAP_URL,
-    detail: { label: "View One Holland Village", href: "/locations/holland-village/" },
+    action: { label: "Visit the Holland Village page", href: HOLLAND_VILLAGE_PAGE },
+    awaiting: ["Opening hours", "Telephone"],
   },
   {
     id: "great-world",
-    name: "Great World",
-    title: "KOMO Wellness – Great World",
+    name: "Great World City",
     status: "Coming soon",
-    intro: greatWorld.intro,
-    address: [],
+    address: ["Great World, 1 Kim Seng Promenade", "Singapore 237994"],
+    findUs: "Directions below lead to the mall",
+    prices: FIRST_VISIT_PRICES,
+    routes: [
+      {
+        by: "By MRT",
+        text: "Alight at Great World (TE15). Exit 6 leads directly into Basement 2. Exit 3 connects to Level 2 by overhead link.",
+      },
+      {
+        by: "By bus",
+        text: "Services 5, 16, 75, 175, 195 and 970 serve Kim Seng Road, stop 13119, and Zion Road, stop 13121.",
+      },
+    ],
     // The building: the outlet itself is not yet open.
     photo: images.outlets.greatWorld,
-    approved: true,
-    routes: [],
-    awaiting: [
-      "Opening date",
-      "Address",
-      "WhatsApp supplied (8259 6681): confirm it is active and monitored",
-    ],
     directions: null,
-    detail: { label: "View Great World", href: "/locations/great-world/" },
+    action: { label: "Choose an available Orchard trial", href: FIRST_VISIT_TRIALS },
+    awaiting: ["Opening date", "Unit number"],
   },
 ];
 
 export const locationsPage = {
-  h1: "Find your KOMO outlet",
+  h1: "Find a KOMO Wellness outlet in Singapore",
   intro: {
-    heading: "Choose where you would like to visit",
-    body: "Select an outlet to view its address and visit information. Check that your preferred service and appointment time are available before travelling.",
-    /** The opening photograph: the Holland Village styling floor. */
-    image: images.outlets.hollandVillage,
-    focus: "50% 58%",
+    body: "Visit KOMO at LANDMARK Orchard or One Holland Village. KOMO at Great World City is coming soon.",
+    /** The opening photograph: the Holland Village styling floor (the
+        owner's choice, 8 December 2026). */
+    image: images.outlets.hollandVillageGallery[3],
+    focus: "50% 60%",
   },
   outletsLabel: "KOMO outlets",
   card: {
-    address: "Address",
-    whatsapp: "WhatsApp",
     gettingHere: "Getting here",
     directions: "Get directions",
+    /** Read after "Get directions" where the outlet has no map link yet
+        (shown, not clickable). */
+    directionsSoon: "(available when the outlet opens)",
     /** Placeholder frame, where no photograph of the outlet exists yet. */
     photoMissing: "Outlet photograph to be supplied",
-    /** Internal review labels: never public copy. */
-    held: "Held for review, not for public listing",
+    /** Internal review label: never public copy. */
     awaiting: "Awaiting confirmation",
-  },
-  help: {
-    heading: "Need help choosing an outlet?",
-    body: "Use the visit form and select “Help me choose”. Tell us the service you are interested in and the area that would be convenient for you.",
-    action: { label: "Request a visit", href: "/contact/#visit-form" },
-  },
-  travel: {
-    heading: "Before you travel",
-    checks: [
-      "The outlet has confirmed your appointment: the date, time and service.",
-      "If you need information about step free access or other arrangements, ask before your visit.",
-    ],
-    link: { label: "Plan your first visit", href: "/first-visit/" },
   },
 };

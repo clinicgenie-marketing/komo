@@ -24,7 +24,8 @@ export function ProductsAndIngredientsPage() {
   return (
     <LazyMotion features={domAnimation} strict>
       <SiteHeader />
-      <main id="main" className="prd">
+      {/* Clear at the top, as every other page's header over its hero. */}
+      <main id="main" className="prd" data-header-clear="">
         <h1 className="visually-hidden">Products &amp; Ingredients</h1>
         {/* The scene's own links lead to this page, so they are left out. */}
         <SingleBottleProduct links={false} />

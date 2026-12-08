@@ -10,7 +10,7 @@
   /* Anchored headings land clear of the floating header. */
   --tc-anchor: calc(var(--header-top) + var(--header-h) + 28px);
   background: var(--warm-ivory);
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
   padding-top: calc(var(--header-top) + var(--header-h));
 }
 
@@ -193,6 +193,11 @@
   border-top: 1px solid var(--tc-line);
   break-inside: avoid;
   padding-block: 9px;
+}
+
+/* The link to the treatment's own page. */
+.tc-detail-link {
+  margin-top: 1.4em;
 }
 
 /* 4. Plan your visit. */

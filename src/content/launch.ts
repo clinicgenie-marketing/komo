@@ -62,12 +62,14 @@ export const SITE_PAGES: SitePage[] = [
     key: "contact",
     launch: 1,
   },
-  // PENDING (not built): set `entry` when each page exists.
+  // The three Orchard trial pages: the Individual Treatment template
+  // (src/pages/IndividualTreatment.tsx, copy in
+  // src/content/individualTreatments.ts).
   {
     code: "P1-03",
     name: "Signature Scalp Care",
     path: "/treatments/scalp-care/signature/",
-    entry: null,
+    entry: "treatments/scalp-care/signature/index.html",
     key: "trialSignature",
     launch: 1,
   },
@@ -75,7 +77,7 @@ export const SITE_PAGES: SitePage[] = [
     code: "P1-04",
     name: "Aromatic Waterfall Relaxing Scalp SPA",
     path: "/treatments/head-spa/waterfall/",
-    entry: null,
+    entry: "treatments/head-spa/waterfall/index.html",
     key: "trialWaterfall",
     launch: 1,
   },
@@ -83,7 +85,7 @@ export const SITE_PAGES: SitePage[] = [
     code: "P1-05",
     name: "Moisturising Cuticle Hair Care",
     path: "/treatments/hair-care/moisturising-cuticle/",
-    entry: null,
+    entry: "treatments/hair-care/moisturising-cuticle/index.html",
     key: "trialMoisturisingCuticle",
     launch: 1,
   },
@@ -99,7 +101,7 @@ export const SITE_PAGES: SitePage[] = [
     code: "P1-07",
     name: "LANDMARK Orchard",
     path: "/locations/landmark-orchard/",
-    entry: null,
+    entry: "locations/landmark-orchard/index.html",
     key: "locationLandmarkOrchard",
     launch: 1,
   },
@@ -107,7 +109,7 @@ export const SITE_PAGES: SitePage[] = [
     code: "P1-08",
     name: "One Holland Village",
     path: "/locations/one-holland-village/",
-    entry: null,
+    entry: "locations/one-holland-village/index.html",
     key: "locationOneHollandVillage",
     launch: 1,
   },

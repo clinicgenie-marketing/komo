@@ -10,7 +10,8 @@
  *   Soft Linen            #FAF5EB  panels, cards, glass, text on dark
  *   Natural Sand          #DFD3BD  first-visit section, warm surfaces
  *   Botanical Mist        #D8DFD0  selected botanical surfaces
- *   Forest Charcoal       #303B31  body text and footer
+ *   Forest Charcoal       #303B31  (formerly body text)
+ *   Water Ritual          #586B4D  body and supporting text (--body-text)
  *
  * Colour only: no layout, size, motion or content changes. Alpha colours keep
  * their existing opacity with the new channels:
@@ -25,6 +26,40 @@ html[data-palette="ivory"] {
   --soft-cream: #faf5eb;
   --olive: #35463a;
   --charcoal: #303b31;
+  /* Body and supporting text, site-wide: dark sage (Water Ritual green,
+     about 5:1 on ivory). Headings, controls and the footer keep their own. */
+  /* Tuned 8 December 2026 for contrast and harmony, the hues kept:
+     paragraphs a step deeper than the h2s' dark sage (5.9:1 on ivory, AA
+     on Botanical Mist and Natural Sand too), so headings and text read as
+     two levels. */
+  --body-text: #4e5f44;
+  /* Selected states (the chosen category, tab, option and its dot):
+     Eucalyptus, a lighter green that reads apart from the deep green
+     controls and the dark sage text. */
+  --selected-ink: var(--leaf-lime);
+  /* A selected item's words: the darkest leaf green (the h4 colour), as the
+     lime itself is too light for text (1.7:1). */
+  --selected-text: var(--h4-ink);
+  /* Leaf lime: sampled from the ginkgo leaves in the homepage hero
+     photograph (median of the leaf pixels). The secondary buttons' hover
+     fill, with a deep green label (5.1:1). Added at the client's request,
+     8 December 2026. */
+  --leaf-lime: #c6bb66;
+  /* Every h3 (card, step and question titles): golden brown, the darkest
+     warm shadow of the homepage hero photograph (hero 3, #876F48), tuned a
+     touch deeper so the small eyebrows and titles pass AA: 4.6:1 on ivory
+     (#6C593A on the sage sections, below). 8 December 2026. */
+  --h3-ink: #7d6743;
+  /* Every h4: the darkest leaf green of the homepage hero photographs
+     (hero 2's foliage, #596415), its saturation brought down to the golden
+     brown's so the two sit together: 5.5:1 on ivory. 8 December 2026. */
+  --h4-ink: #5d6336;
+  /* Every h2, and the homepage hero's title: the paragraph dark sage
+     (#586B4D, Water Ritual). 8 December 2026. */
+  --h2-ink: var(--water-ritual);
+  /* Every eyebrow (the small uppercase line above a heading): the h3
+     golden brown (#876F48). 8 December 2026. */
+  --eyebrow-ink: var(--h3-ink);
   /* Footer only: a darker green than the body text's forest charcoal. */
   --footer-green: #1f2a22;
   --sage: #d8dfd0;
@@ -64,7 +99,7 @@ html[data-palette="ivory"] {
 /* Ivory is the dominant background; body text in forest charcoal. */
 html[data-palette="ivory"] body {
   background: var(--ivory);
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
 }
 
 html[data-palette="ivory"].has-footer-reveal main {
@@ -94,7 +129,7 @@ html[data-palette="ivory"] .hero-flow-copy .hero-cta {
 /* Body copy in charcoal on the light sections; headings stay olive (above)
    and controls keep their own olive. */
 html[data-palette="ivory"] :is(.concerns, .sessions-scene, .range, .fv, .care, .outlets, .reviews) {
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
 }
 
 /* Visible bronze focus on the light sections and panels (outline colour
@@ -169,7 +204,15 @@ html[data-palette="ivory"] .hero-shade {
 }
 
 html[data-palette="ivory"] :is(.hero-lead, .hero-approach-body) {
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
+}
+
+/* 01b: the approach's opening line ("Some visits begin with a scalp
+   concern...") in the lighter Eucalyptus green, a step softer than the
+   copy beneath it (the owner, 8 December 2026). */
+html[data-palette="ivory"] .hero-h2 + .hero-approach-body {
+  color: var(--accent-eucalyptus);
+  font-weight: 700;
 }
 
 /* 00 Header over a dark ground (02 What brings you in?): the floating bar's
@@ -202,7 +245,7 @@ html[data-palette="ivory"] .concerns :is(.cnav-item, .cshow-page) {
   color: var(--olive);
 }
 
-html[data-palette="ivory"] .concerns :is(.cshow-eyebrow, .cshow-care-eyebrow, .relax-ritual) {
+html[data-palette="ivory"] .concerns :is(.cshow-eyebrow, .cshow-care-eyebrow, .relax-time) {
   color: var(--water-ritual);
 }
 
@@ -351,12 +394,12 @@ html[data-palette="ivory"] .tone-dark {
   --ivory: #f5ede1;
   --olive: #35463a;
   background: var(--ivory);
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
 }
 
 html[data-palette="ivory"] .tone-light {
   background: var(--ivory);
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
 }
 
 html[data-palette="ivory"] .tone-dark :focus-visible {
@@ -382,7 +425,7 @@ html[data-palette="ivory"] .reviews-contour {
 
 html[data-palette="ivory"] .hero-flow-copy .hero-lead,
 html[data-palette="ivory"] .hero-flow-copy .hero-support {
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
 }
 
 html[data-palette="ivory"] .sessions-left {
@@ -395,7 +438,7 @@ html[data-palette="ivory"] .first-visit {
 
 html[data-palette="ivory"] .arc-card figcaption {
   background: rgb(250 245 235 / 0.94);
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
 }
 
 html[data-palette="ivory"] .ingredient img {
@@ -409,7 +452,7 @@ html[data-palette="ivory"] .outlets-view {
 html[data-palette="ivory"] .outlet-field,
 html[data-palette="ivory"] .outlets-heading {
   background: var(--soft-cream);
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
 }
 
 html[data-palette="ivory"] .outlet-panel--orchard {
@@ -431,7 +474,7 @@ html[data-palette="ivory"] .review-portrait {
 html[data-palette="ivory"] .review-portrait--google {
   background: var(--soft-cream);
   border: 1px solid var(--taupe);
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
 }
 
 html[data-palette="ivory"] .review-initial {
@@ -449,7 +492,7 @@ html[data-palette="ivory"] .reviews-controls .arc-button {
 
 html[data-palette="ivory"] .arrange {
   background: var(--sage);
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
 }
 
 html[data-palette="ivory"] .arrange-veil {
@@ -475,7 +518,7 @@ html[data-palette="ivory"] .arrange-sessions label {
 
 html[data-palette="ivory"] .faq {
   background: var(--ivory);
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
 }
 
 html[data-palette="ivory"] .footer-contour {
@@ -507,8 +550,7 @@ html[data-palette="ivory"] .ritual .ritual-heading {
  * through softly. A container that opens over photographs or text is
  * tinted more strongly, so its own words stay easy to read.
  * ------------------------------------------------------------------------- */
-html[data-palette="ivory"]
-  :is(.range-callout, .range-panel, .arrange-menu, .loc-card, .fvp-form, .fvp-sent) {
+html[data-palette="ivory"] :is(.range-callout, .range-panel, .arrange-menu, .fvp-form, .fvp-sent) {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
   background: rgb(250 245 235 / 0.62);
@@ -520,4 +562,241 @@ html[data-palette="ivory"]
 
 html[data-palette="ivory"] :is(.range-panel, .arrange-menu) {
   background: rgb(250 245 235 / 0.8);
+}
+
+/* Every paragraph in the body-text sage (--body-text), the sage
+   leaf-ground sections included (AA there too), and the paragraphs that set
+   their own deep green. */
+html[data-palette="ivory"]
+  :is(.cshow-body p, .hero-concern-body, .relax-experience, .review-quote) {
+  color: var(--body-text);
+}
+
+/* Inline text links: Deep Botanical Green, semibold, so they stand apart
+   from the dark sage body text around them. (The standalone arrow links are
+   secondary pills: index.css, "KOMO buttons".) */
+html[data-palette="ivory"]
+  :is(.faqa-link, .pol-link, .fvp-inline-link, .loc-contact-link, .harmony-card-link) {
+  color: var(--olive);
+  font-weight: 600;
+}
+
+html[data-palette="ivory"] .range-card-go {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------------------
+ * Selected states, site-wide: the hero 3 dot's leaf lime (--selected-ink)
+ * for marks (dots, lines, icons, rings), the darkest leaf green
+ * (--selected-text) for words. The selected item
+ * keeps its other cues (full opacity, firmer weight, its marker), so the
+ * colour is never the only signal.
+ * ------------------------------------------------------------------------- */
+
+/* Homepage product range: the chosen category and the dot beneath it. */
+html[data-palette="ivory"] .range-category[aria-pressed="true"] {
+  color: var(--selected-text);
+}
+
+html[data-palette="ivory"] .range-category[aria-pressed="true"] svg {
+  color: var(--selected-ink);
+}
+
+html[data-palette="ivory"] .range-dock-flow i {
+  background: var(--selected-ink);
+}
+
+/* Homepage concerns: the selected concern and its marker. */
+html[data-palette="ivory"] .concerns .cnav-item[aria-selected="true"] {
+  color: var(--selected-text);
+}
+
+html[data-palette="ivory"] .concerns .cnav-marker::before {
+  background: var(--selected-ink);
+  box-shadow: 0 0 0 6px rgb(from var(--selected-ink) r g b / 0.2);
+}
+
+/* Locations: the selected outlet. */
+html[data-palette="ivory"] .outlet-tab[aria-selected="true"] {
+  color: var(--selected-text);
+}
+
+/* First Visit, the ritual dock: the chosen option, its dot and its ring. */
+html[data-palette="ivory"] .fvr-option:has(.fvr-input:checked) .fvr-icon {
+  color: var(--selected-ink);
+}
+
+html[data-palette="ivory"] .fvr-option:has(.fvr-input:checked) .fvr-name {
+  color: var(--selected-text);
+}
+
+html[data-palette="ivory"] .fvr-dot {
+  background: var(--selected-ink);
+  box-shadow: 0 0 0 3px rgb(from var(--selected-ink) r g b / 0.22);
+}
+
+html[data-palette="ivory"] .fvr-input:checked ~ .fvr-ring {
+  border-color: var(--selected-ink);
+}
+
+html[data-palette="ivory"] .fvr-ring::after {
+  background: var(--selected-ink);
+}
+
+/* First Visit, the chosen trial: its photograph's ring and its arch dot. */
+html[data-palette="ivory"] .fvp-selector .trials-card[data-chosen] .trials-photo {
+  box-shadow:
+    0 0 0 5px var(--warm-ivory),
+    0 0 0 6.5px var(--selected-ink);
+}
+
+html[data-palette="ivory"] .fvp-selector .trials-arch g[data-chosen] .trials-arch-dot {
+  fill: var(--selected-ink);
+}
+
+/* The language switch: the current language. */
+html[data-palette="ivory"] .lang-switch button[aria-pressed="true"] {
+  color: var(--selected-text);
+}
+
+/* The ritual dock's icons rest in the deep green (they were Eucalyptus, the
+   selected colour now), so the chosen one reads apart. */
+html[data-palette="ivory"] .fvr-option:not(:has(.fvr-input:checked)) .fvr-icon {
+  color: var(--green);
+}
+
+/* The unselected neighbours of a selected item: deep green at nearly full
+   strength (they were faded towards the same light tone as Eucalyptus). */
+html[data-palette="ivory"] :is(.range-category, .outlet-tab) {
+  opacity: 0.92;
+}
+
+html[data-palette="ivory"]
+  :is(.range-category, .outlet-tab):is(
+    [aria-pressed="true"],
+    [aria-selected="true"],
+    :hover,
+    :focus-visible
+  ) {
+  opacity: 1;
+}
+
+/* The selected name a little firmer, so its lighter green carries. */
+html[data-palette="ivory"] .range-category[aria-pressed="true"] .range-category-name {
+  font-weight: 600;
+}
+
+html[data-palette="ivory"] .outlet-tab[aria-selected="true"] {
+  font-weight: 500;
+}
+
+html[data-palette="ivory"] .outlet-tab-line {
+  background: var(--selected-ink);
+}
+
+/* ---------------------------------------------------------------------------
+ * Hotspot circles, site-wide (hero, product range, concerns photograph,
+ * treatment pages): the concern navigator's selected dot ("What brings you
+ * to KOMO?"): a solid Eucalyptus point in a soft Eucalyptus halo, a fine
+ * linen rim so it still reads on dark hair.
+ * ------------------------------------------------------------------------- */
+html[data-palette="ivory"] :is(.hero-hotspot, .range-spot span, .tt-spot span) {
+  background: var(--selected-ink);
+  box-shadow:
+    0 0 0 1.5px rgb(from var(--soft-cream) r g b / 0.9),
+    0 1px 6px rgb(20 28 22 / 0.28);
+  height: 10px;
+  width: 10px;
+}
+
+html[data-palette="ivory"] :is(.hero-hotspot, .range-spot span, .tt-spot span)::after {
+  background: rgb(from var(--selected-ink) r g b / 0.24);
+  border-color: rgb(from var(--selected-ink) r g b / 0.5);
+}
+
+/* Active (its row, product or box open): the halo a little fuller. */
+html[data-palette="ivory"]
+  :is(
+    .hero-concerns[data-hot="0"] .hero-hotspot[data-at="0"],
+    .hero-concerns[data-hot="1"] .hero-hotspot[data-at="1"],
+    .hero-concerns[data-hot="2"] .hero-hotspot[data-at="2"],
+    .range-spot:is([data-on], [data-in]) span,
+    .tt-spot[data-on] span
+  )::after {
+  background: rgb(from var(--selected-ink) r g b / 0.38);
+}
+
+html[data-palette="ivory"] .concerns .cshow-spot {
+  background: var(--selected-ink);
+  box-shadow:
+    0 0 0 1.5px rgb(from var(--soft-cream) r g b / 0.9),
+    0 0 0 7px rgb(from var(--selected-ink) r g b / 0.3);
+}
+
+/* Every h3 in golden brown (--h3-ink), on the light surfaces, above each
+   component's own heading colour (hence the :not(#_) weight). The homepage
+   trials sit on deep green: their names keep their linen. */
+html[data-palette="ivory"] h3:not(.trials *, .ritual *, .site-footer *, #_) {
+  color: var(--h3-ink);
+}
+
+/* Hero 03's points on her scalp: the leaf lime of the hero's own leaves
+   (--leaf-lime) instead of Eucalyptus, with its halo. */
+html[data-palette="ivory"] .hero .hero-hotspot {
+  background: var(--leaf-lime);
+}
+
+html[data-palette="ivory"] .hero .hero-hotspot::after {
+  background: rgb(from var(--leaf-lime) r g b / 0.26);
+  border-color: rgb(from var(--leaf-lime) r g b / 0.6);
+}
+
+html[data-palette="ivory"]
+  :is(
+    .hero-concerns[data-hot="0"] .hero-hotspot[data-at="0"],
+    .hero-concerns[data-hot="1"] .hero-hotspot[data-at="1"],
+    .hero-concerns[data-hot="2"] .hero-hotspot[data-at="2"]
+  )::after {
+  background: rgb(from var(--leaf-lime) r g b / 0.42);
+}
+
+/* Every h4 in the hero's darkest leaf green (--h4-ink), on light surfaces. */
+html[data-palette="ivory"] h4:not(.trials *, .ritual *, .site-footer *, #_) {
+  color: var(--h4-ink);
+}
+
+/* Product cards (homepage range, hotspot cards and the stacked list): the
+   name in the h3 golden brown, the description in the paragraph dark sage. */
+html[data-palette="ivory"] .range-card .range-card-name {
+  color: var(--h3-ink);
+}
+
+html[data-palette="ivory"] .range-card .range-card-body {
+  color: var(--body-text);
+}
+
+/* Every h2, and "A closer look at your scalp" (the homepage hero's title),
+   in dark sage (--h2-ink), on light surfaces. */
+html[data-palette="ivory"]
+  :is(h2, .hero .hero-title):not(.trials *, .ritual *, .site-footer *, #_) {
+  color: var(--h2-ink);
+}
+
+/* Every eyebrow in golden brown (--eyebrow-ink), on light surfaces. */
+html[data-palette="ivory"]
+  :is([class*="eyebrow"], .relax-time):not(.trials *, .ritual *, .site-footer *, #_) {
+  color: var(--eyebrow-ink);
+}
+
+/* On Botanical Mist (the sage leaf-ground sections) the h2 sage and the
+   golden brown each take their deeper step, keeping AA (5.1:1, 4.9:1). */
+html[data-palette="ivory"] .has-leaf-ground {
+  --h2-ink: var(--body-text);
+  --h3-ink: #6c593a;
+}
+
+/* The product cards' warmer linen: their names in the deeper golden brown
+   (4.5:1 and above). */
+html[data-palette="ivory"] .range-card {
+  --h3-ink: #6c593a;
 }

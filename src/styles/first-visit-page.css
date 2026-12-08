@@ -11,7 +11,7 @@
   --fvp-gap: clamp(28px, 5vw, 72px);
   --fvp-line: rgb(52 70 58 / 0.16);
   background: var(--warm-ivory);
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
   padding-top: calc(var(--header-top) + var(--header-h));
 }
 
@@ -228,7 +228,7 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
 }
 
 .fvp-request .arrange-control::placeholder {
-  color: rgb(from var(--charcoal) r g b / 0.62);
+  color: rgb(from var(--body-text, var(--charcoal)) r g b / 0.62);
   opacity: 1;
 }
 
@@ -516,7 +516,7 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
 .fvp-preview-tag {
   background: var(--sunlit-sand);
   border-radius: 100px;
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
   display: inline-block;
   font-size: 12px;
   font-weight: 600;
@@ -583,13 +583,25 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
    ivory, continuous with the hero above and the voucher section below.
    Here only what differs on cream: the colours, P002's longer words and
    the chosen trial. ---- */
+
+/* The homepage's "The KOMO experience" (index.css, .care) on this page's
+   warm ivory, top to foot. Its homepage colours (palette-ivory.css: beige
+   into Visit KOMO's linen) would show as a band where its scroll hold
+   overlaps the selector beneath (the hold's negative margin), and as a
+   change of ground on phones. */
+html[data-palette] .fvp .care,
+.fvp .care {
+  --care-top: var(--warm-ivory);
+  --care-foot: var(--warm-ivory);
+}
+
 .fvp-selector {
   --trials-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --trials-gap: clamp(20px, 3vw, 48px);
   /* Headings, prices and dots: deep botanical green. Copy: the page's
      dark neutral. The line: the muted sage of the hero's own line. */
   --trials-ink: var(--green);
-  --trials-quiet: var(--charcoal);
+  --trials-quiet: var(--body-text, var(--charcoal));
   --trials-line: var(--accent-eucalyptus);
   isolation: isolate;
   position: relative;
@@ -618,10 +630,7 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
   margin-top: clamp(30px, 5.5vh, 56px);
 }
 
-/* The duration: the site's eyebrow green. */
-.fvp .fvp-selector .trials-duration {
-  color: var(--water-ritual);
-}
+/* The name's place and each trial's offer: trial-collection.css. */
 
 /* The concern, in the visitor's words: the heading of each trial. Longer
    than the homepage's names, so it wraps, in balanced lines. */
@@ -730,12 +739,12 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
     display: none;
   }
 
-  /* The stem and the dot. */
-  .fvp .fvp-selector .trials-duration {
+  /* The stem and the dot, above the heading. */
+  .fvp .fvp-selector .trials-grid .trials-name {
     margin-top: 0;
   }
 
-  .fvp-selector .trials-duration::before {
+  .fvp-selector .trials-name::before {
     background:
       radial-gradient(circle at 50% calc(100% - 3.5px), var(--green) 3px, transparent 3.6px),
       linear-gradient(var(--trials-line), var(--trials-line)) 50% 0 / 1.2px calc(100% - 8px)
@@ -766,20 +775,107 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
 }
 
 /* ---- 02.03 The Voucher Ritual: the section is VoucherRitual.tsx
-   (voucher-ritual.css). Here, the voucher card it shows once a trial is
-   chosen: the existing preview (FirstVisit.tsx, <Voucher>). ---- */
-.fvp-voucher-card {
-  --voucher-pad: clamp(24px, 3vw, 40px);
-  animation: fvp-voucher-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  background: var(--soft-cream);
-  border-radius: 24px;
-  box-shadow:
-    0 30px 80px rgb(from var(--green) r g b / 0.12),
-    0 4px 14px rgb(from var(--green) r g b / 0.05);
-  /* Clips the stub's notches to half-moons cut into the card. */
-  overflow: clip;
-  padding: var(--voucher-pad);
+   (voucher-ritual.css). Here, the voucher it shows once a trial is chosen
+   (FirstVisit.tsx, <Voucher>):
+
+   The Ritual Ticket V1.0. A printed ticket on warm ivory paper with a sage
+   one turned behind it; the request sits beneath, on the page. The ticket
+   is two pieces meeting at the perforation (.fvp-ticket-main above,
+   .fvp-ticket-stub below). Each is masked with a quarter circle at its two
+   seam corners, so the pair leaves a half-moon cut out of each side: real
+   transparency, wherever the perforation falls, whatever is behind. With
+   no mask support the ticket is simply rounded. Existing tokens only. ---- */
+.fvp-voucher {
+  --ticket-radius: 24px;
+  --ticket-notch: 14px;
+  /* Sizes follow the ticket's own width (cqw: .fvp-ticket is the
+     container), not the screen's. */
+  --ticket-pad: clamp(22px, 6cqw, 38px);
+  --ticket-paper: var(--fvv-ivory-paper, var(--soft-cream));
+  --ticket-backing: var(--fvv-sage-paper, var(--sage));
+  --ticket-line: rgb(from var(--accent-eucalyptus) r g b / 0.8);
+  /* A quarter circle cut from a seam corner (the gradient's centre is set
+     where it is used); a hair of feather keeps the edge clean. */
+  --ticket-cut: transparent calc(var(--ticket-notch) - 0.5px), #000 var(--ticket-notch);
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* The ticket: one cell holding the backing ticket and the ticket itself,
+   over two rows (main, stub) that both follow through subgrid. */
+.fvp-ticket {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
   position: relative;
+  width: 100%;
+}
+
+.fvp-voucher-back,
+.fvp-voucher-card {
+  display: grid;
+  grid-column: 1;
+  grid-row: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  /* Without subgrid: about where the perforation falls. */
+  grid-template-rows: 64% 36%;
+  grid-template-rows: subgrid;
+}
+
+/* The two pieces of paper. */
+.fvp-ticket-main,
+.fvp-ticket-stub {
+  background: var(--ticket-paper);
+  display: block;
+  position: relative;
+}
+
+.fvp-ticket-main {
+  border-radius: var(--ticket-radius) var(--ticket-radius) 0 0;
+  grid-row: 1;
+  -webkit-mask:
+    radial-gradient(circle at 0 100%, var(--ticket-cut)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 100%, var(--ticket-cut)) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 0 100%, var(--ticket-cut)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 100%, var(--ticket-cut)) right / 51% 100% no-repeat;
+}
+
+.fvp-ticket-stub {
+  border-radius: 0 0 var(--ticket-radius) var(--ticket-radius);
+  grid-row: 2;
+  -webkit-mask:
+    radial-gradient(circle at 0 0, var(--ticket-cut)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 0, var(--ticket-cut)) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 0 0, var(--ticket-cut)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 0, var(--ticket-cut)) right / 51% 100% no-repeat;
+}
+
+/* The backing ticket: muted sage, turned a little, mostly hidden. */
+/* Turned about its centre, its left side drops and its right side lifts;
+   raised a little so its lower corner stays clear of the request. */
+.fvp-voucher-back {
+  rotate: -3deg;
+  translate: -10px -4px;
+}
+
+.fvp-voucher-back :is(.fvp-ticket-main, .fvp-ticket-stub) {
+  background: var(--ticket-backing);
+}
+
+/* The ticket itself, square to the page. Its shadow is a drop shadow, so
+   it follows the silhouette, notches included. */
+.fvp-voucher-card {
+  animation: fvp-voucher-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  color: var(--green);
+  filter: drop-shadow(0 18px 20px rgb(from var(--green) r g b / 0.08))
+    drop-shadow(0 4px 6px rgb(from var(--green) r g b / 0.05));
+  position: relative;
+  text-align: left;
 }
 
 @keyframes fvp-voucher-in {
@@ -789,33 +885,94 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
   }
 }
 
-.fvp-voucher-motif {
-  color: var(--accent-eucalyptus);
-  opacity: 0.5;
-  position: absolute;
-  right: var(--voucher-pad, 0);
-  top: var(--voucher-pad, 0);
-  width: clamp(34px, 3.4vw, 44px);
+.fvp-voucher-card .fvp-ticket-main {
+  /* Clear of the notch at the foot. */
+  padding: var(--ticket-pad) var(--ticket-pad) calc(var(--ticket-pad) - 4px);
 }
 
-/* The eyebrow and the name keep clear of the sprig in the top corner. */
-.fvp-voucher-card :is(.fvp-voucher-eyebrow, .fvp-voucher-name) {
-  padding-right: clamp(44px, 4.4vw, 60px);
+.fvp-voucher-card .fvp-ticket-stub {
+  column-gap: clamp(20px, 6cqw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* Closes any hairline between the two pieces. */
+  margin-top: -1px;
+  padding: calc(var(--ticket-pad) - 6px) var(--ticket-pad) calc(var(--ticket-pad) - 4px);
+}
+
+/* The perforation: a fine dashed line from notch to notch. */
+.fvp-voucher-card .fvp-ticket-stub::before {
+  border-top: 1px dashed var(--ticket-line);
+  content: "";
+  left: calc(var(--ticket-notch) + 8px);
+  position: absolute;
+  right: calc(var(--ticket-notch) + 8px);
+  top: 0;
+}
+
+/* The botanical detail: maidenhair down the ticket's right edge, a quiet
+   tonal watermark fading towards the words. Decoration. */
+.fvp-ticket-fern {
+  background-position: 100% 0;
+  background-repeat: no-repeat;
+  background-size: auto 150%;
+  border-radius: inherit;
+  filter: saturate(0.45);
+  inset: 0 0 0 auto;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 62%);
+  mask: linear-gradient(90deg, transparent, #000 62%);
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  pointer-events: none;
+  position: absolute;
+  width: 46%;
+}
+
+.fvp-ticket-main > :not(.fvp-ticket-fern) {
+  position: relative;
+}
+
+/* Brand and status: the wordmark, and the preview label opposite it. */
+.fvp-ticket-top {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.fvp-voucher-mark {
+  width: clamp(84px, 17cqw, 108px);
+}
+
+/* A restrained outlined label, not a badge. */
+.fvp-voucher .fvp-preview-tag {
+  background: none;
+  border: 1px solid var(--ticket-line);
+  color: var(--green);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  padding: 4px 11px;
+  white-space: nowrap;
 }
 
 .fvp-voucher-eyebrow {
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  margin-top: 16px;
+  color: var(--water-ritual, var(--green));
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  margin-top: clamp(20px, 5cqw, 32px);
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .fvp-voucher-name {
-  font-size: clamp(24px, 2.2vw, 32px);
+  font-size: clamp(26px, 5.6cqw, 36px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
-  line-height: 1.2;
-  margin-top: 6px;
+  line-height: 1.18;
+  margin-top: 10px;
+  /* Beside the maidenhair, not over it. */
+  max-width: 72%;
+  text-wrap: balance;
 }
 
 .fvp-voucher-name:focus:not(:focus-visible) {
@@ -823,85 +980,129 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
 }
 
 .fvp-voucher-price {
+  align-items: baseline;
   color: var(--green);
+  display: flex;
+  flex-wrap: wrap;
   font-size: 16px;
-  margin-top: 16px;
+  font-weight: 500;
+  gap: 0 0.5em;
+  margin-top: clamp(14px, 3.4cqw, 22px);
 }
 
 .fvp-voucher-amount {
   font-family: "Manrope", sans-serif;
-  font-size: clamp(38px, 3.6vw, 52px);
-  font-weight: 200;
-  letter-spacing: var(--tracking-title);
+  font-size: clamp(46px, 11cqw, 72px);
+  font-weight: 300;
+  letter-spacing: -0.01em;
   line-height: 1;
 }
 
 .fvp-voucher-usual {
+  color: var(--body-text, var(--green));
   font-size: 15px;
-  margin-top: 4px;
-  opacity: 0.85;
+  margin-top: 8px;
 }
 
+/* The stub: the outlet and its address; the reference. No boxes. */
 .fvp-voucher-at {
-  font-size: 15px;
-  line-height: var(--leading-copy);
-  margin-top: 14px;
+  font-size: 14.5px;
+  line-height: 1.55;
 }
 
-/* The stub: a perforated line with a notch at each edge, cut in the
-   section's own ground. */
-.fvp-voucher-stub {
-  align-items: baseline;
-  border-top: 1.5px dashed var(--taupe);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  justify-content: space-between;
-  margin: 22px calc(-1 * var(--voucher-pad)) 0;
-  padding: 18px var(--voucher-pad) 0;
-  position: relative;
+.fvp-voucher-at strong {
+  display: block;
+  font-weight: 600;
 }
 
-.fvp-voucher-stub::before,
-.fvp-voucher-stub::after {
-  /* The ground behind the card (voucher-ritual.css). */
-  background: var(--voucher-ground, var(--warm-ivory));
-  border-radius: 50%;
-  content: "";
-  height: 22px;
-  position: absolute;
-  top: -12px;
-  width: 22px;
+.fvp-voucher-at > span {
+  color: var(--body-text, var(--green));
+  display: block;
+  max-width: 26ch;
+  text-wrap: balance;
 }
 
-.fvp-voucher-stub::before {
-  left: -11px;
-}
-
-.fvp-voucher-stub::after {
-  right: -11px;
+/* One part of the address: it moves to the next line whole, and breaks
+   inside only when it is wider than the stub (very large text). */
+.fvp-voucher-at-part {
+  display: inline-block;
+  max-width: 100%;
 }
 
 .fvp-voucher-stub dt {
-  font-size: 12px;
+  color: var(--water-ritual, var(--green));
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.16em;
+  line-height: 1.55;
   text-transform: uppercase;
+  /* On the outlet's first line. */
+  padding-block: 2px;
 }
 
+/* A real reference may be long: it wraps, and never widens the ticket. */
 .fvp-voucher-stub dd {
-  font-size: 15px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .fvp-voucher-note {
-  font-size: 13px;
+  color: var(--body-text, var(--green));
+  font-size: 12.5px;
   font-style: italic;
-  margin-top: 6px;
-  opacity: 0.85;
+  line-height: 1.5;
+  margin-top: 4px;
 }
 
-.fvp-voucher-card .session-request {
-  margin-top: 22px;
+/* A narrow ticket (phones): taller than wide. The stub in one column, the
+   eyebrow on one line where it fits, the maidenhair a little quieter. */
+@container (max-width: 420px) {
+  .fvp-voucher-card .fvp-ticket-stub {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+  }
+
+  .fvp-voucher-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .fvp-ticket-fern {
+    opacity: 0.45;
+    width: 52%;
+  }
+
+  .fvp-voucher-name {
+    max-width: 82%;
+  }
+
+  .fvp-voucher-at > span {
+    max-width: none;
+  }
+}
+
+/* Phones: the same silhouette with smaller notches, the backing ticket
+   turned less, the request full width. */
+@media (max-width: 600px) {
+  .fvp-voucher {
+    --ticket-radius: 20px;
+    --ticket-notch: 10px;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .fvp-voucher-back {
+    rotate: -2deg;
+    translate: -5px -2px;
+  }
+
+  .fvp-voucher-request {
+    justify-content: center;
+    text-align: center;
+    text-wrap: balance;
+  }
 }
 
 /* The action row (02.03). */

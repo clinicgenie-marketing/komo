@@ -7,7 +7,7 @@
   --tp-max: 1200px;
   --tp-gap: clamp(28px, 5vw, 72px);
   background: var(--warm-ivory);
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
   padding-top: calc(var(--header-top) + var(--header-h));
 }
 

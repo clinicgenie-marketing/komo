@@ -1,0 +1,568 @@
+/* ===========================================================================
+ * The outlet pages: /locations/landmark-orchard/ and
+ * /locations/one-holland-village/ (src/pages/OutletPage.tsx).
+ *
+ * Built on the directory's styles (locations-page.css: .loc, .loc-title,
+ * .loc-lead, the links) and scoped to .op. Colours, type and buttons are
+ * the homepage's (index.css, palette-ivory.css): no new colours.
+ * ======================================================================== */
+.op {
+  --op-radius: 24px;
+}
+
+/* ---- Section grounds: flat colours, no gradients (the owner, 8 December
+   2026). Orchard's sessions on the light cream (soft cream), the
+   closing sections on botanical mist (the Arrange your visit colour); the
+   rest on the ivory canvas. On Orchard the photographs just after the
+   opening sit on the same light cream (.op-ground), so they and the
+   sessions read as one band; the soft leaves (LeafGround) begin after it,
+   behind Getting here. ---- */
+/* Orchard's photographs and sessions: the light cream (lighter than the
+   ivory canvas). */
+.op-band[data-tone="cream"] {
+  background: var(--soft-cream);
+}
+
+.op-band[data-tone="mist"] {
+  background: var(--sage);
+}
+
+.op-section {
+  margin-inline: auto;
+  max-width: calc(var(--loc-max) + 2 * var(--pad));
+  padding: clamp(48px, 9vh, 96px) var(--pad);
+}
+
+/* Words on one side, a photograph on the other. A section with words only
+   keeps a reading width. */
+.op-split {
+  align-items: center;
+  display: grid;
+  gap: 28px var(--loc-gap);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.op-split:not([data-photo]) {
+  grid-template-columns: minmax(0, 46em);
+}
+
+.op-copy .loc-lead {
+  margin-top: 18px;
+}
+
+/* First visit prices beside the words: two outlined buttons of one width. */
+.op-copy .loc-offers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 480px;
+}
+
+.op-copy .loc-offer {
+  min-width: 0;
+}
+
+.op-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin-top: 28px;
+}
+
+.op .session-detail-link .pin {
+  height: 18px;
+  width: 18px;
+}
+
+/* Photographs and the map: the directory cards' rounded frame. */
+.op-side-photo,
+.op-map-photo {
+  border-radius: var(--op-radius);
+  overflow: hidden;
+}
+
+/* A main photograph with smaller ones in a row beneath it ("Which outlet
+   can I visit today?": LANDMARK Orchard, then its storefront, styling floor
+   and a private room). */
+.op-side-gallery {
+  display: grid;
+  gap: clamp(10px, 1vw, 14px);
+}
+
+.op-side-thumbs {
+  display: grid;
+  gap: clamp(10px, 1vw, 14px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.op-side-thumb {
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Each small photograph is a button: choosing it shows it large. */
+.op-side-choice {
+  background: none;
+  border: 0;
+  border-radius: 16px;
+  cursor: pointer;
+  display: block;
+  padding: 0;
+  transition:
+    translate 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.op-side-choice:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .op-side-choice:hover {
+    box-shadow: 0 12px 28px rgb(20 28 22 / 0.14);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .op-side-choice:hover {
+    translate: 0 -3px;
+  }
+}
+
+/* The newly chosen photograph fades in where the last one was. */
+@media (prefers-reduced-motion: no-preference) {
+  .op-side-main img {
+    animation: op-side-in 0.5s ease both;
+  }
+}
+
+@keyframes op-side-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.op-side-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.op-map {
+  margin: 0;
+}
+
+/* The street maps are drawn at 4:3; shown whole. */
+.op-map-photo {
+  aspect-ratio: 1448 / 1086;
+  box-shadow: 0 18px 50px rgb(20 28 22 / 0.08);
+}
+
+.op :is(.op-side-photo, .op-side-thumb, .op-map-photo, .op-head-building) img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* ---- 2. The outlet's photographs: the homepage viewer for this outlet
+   alone (Outlets.tsx, `only`; index.css, .outlet-*): no outlet names, so
+   no curve and no room for it; over the leaves, as wide as the page's
+   content. ---- */
+/* (Stronger than palette-ivory.css's linen for the homepage section, so the
+   leaves show through.) */
+.op .outlets.outlets--single {
+  background: transparent;
+  padding: clamp(72px, 12vh, 128px) 0 clamp(16px, 3vh, 32px);
+}
+
+.outlets--single .outlet-stage {
+  --curve-d: 0px;
+  margin-top: 0;
+  max-width: var(--loc-max);
+}
+
+/* ---- 3. Orchard's sessions: the trial collection, coloured as
+   /first-visit/ sets it (first-visit-page.css, .fvp-selector). ---- */
+.op-sessions {
+  --trials-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --trials-gap: clamp(20px, 3vw, 48px);
+  --trials-ink: var(--green);
+  --trials-quiet: var(--charcoal);
+  --trials-line: var(--accent-eucalyptus);
+  max-width: calc(1240px + 2 * var(--pad));
+}
+
+.op-center {
+  margin-bottom: clamp(28px, 5vh, 52px);
+  text-align: center;
+}
+
+/* ---- 4. Getting here: the building in a circle before the heading, the
+   address and "Get directions", then the cards (two by two) beside the
+   street map. ---- */
+.op-getting-head {
+  align-items: center;
+  display: flex;
+  gap: clamp(16px, 2vw, 26px);
+}
+
+.op-head-building {
+  aspect-ratio: 1;
+  border: 4px solid var(--soft-cream);
+  border-radius: 50%;
+  box-shadow: 0 10px 26px rgb(20 28 22 / 0.12);
+  flex: none;
+  overflow: hidden;
+  width: clamp(72px, 7vw, 104px);
+}
+
+.op-getting-lead {
+  margin-top: clamp(16px, 2vh, 22px);
+  max-width: 46em;
+}
+
+.op-getting-actions {
+  margin-top: 18px;
+}
+
+/* Behind Getting here, the homepage's Relaxation ground (Concerns.tsx,
+   leaf-ground-03: fronds at the top left and bottom right) as it is there:
+   no tint, at half strength over the ivory; its edges eased so it meets
+   the sand above and the mist below softly. */
+.op-getting-ground .leaf-ground {
+  filter: none;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0,
+    #000 80px,
+    #000 calc(100% - 40px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0,
+    #000 80px,
+    #000 calc(100% - 40px),
+    transparent 100%
+  );
+  mix-blend-mode: normal;
+  object-position: 50% 50%;
+  opacity: 0.5;
+}
+
+/* Holland Village: the upper half masked away, so only the bottom right
+   fronds show (the photographs above carry the top left ones). */
+.op-getting-ground[data-leaves="bottom"] .leaf-ground {
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0,
+    transparent 48%,
+    #000 72%,
+    #000 calc(100% - 40px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0,
+    transparent 48%,
+    #000 72%,
+    #000 calc(100% - 40px),
+    transparent 100%
+  );
+}
+
+/* Holland Village's photographs on the ivory under leaf-ground-08, its
+   fronds from the top left; eased in at the top so no edge shows under the
+   opening photograph. */
+.op-ground .leaf-ground {
+  height: 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 70px, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 70px, #000 78%, transparent 100%);
+  opacity: 0.85;
+}
+
+/* The heading, address and directions link beside the street map; the
+   four cards in one row beneath. */
+.op-getting-top {
+  align-items: center;
+  display: grid;
+  gap: clamp(24px, 3vw, 40px) var(--loc-gap);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+/* One card per mode of travel: the icon in a sage circle, the mode small,
+   the key point large, short facts as tags, then one sentence. */
+.op-ways {
+  display: grid;
+  gap: clamp(14px, 1.4vw, 20px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: clamp(32px, 4.5vh, 56px) 0 0;
+  padding: 0;
+}
+
+/* The site's container for an icon with words: the FAQ accordion's open
+   row (src/styles/faq-accordion.css), value for value. Its glass (blur,
+   the cream to sage wash, the pale rim, the inner highlights and the soft
+   green shadow), its corner and padding, its icon circle, its question type
+   for the key point and its answer type for the sentence. The leaves behind
+   Getting here show softly through. */
+.op-way {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  background: linear-gradient(
+    160deg,
+    rgb(from var(--soft-cream) r g b / 0.78),
+    rgb(from var(--soft-cream) r g b / 0.42) 60%,
+    rgb(from var(--sage) r g b / 0.3)
+  );
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    inset 0 -1px 0 rgb(from var(--accent-eucalyptus) r g b / 0.12),
+    0 18px 44px -18px rgb(from var(--green) r g b / 0.22);
+  color: var(--body-text, var(--charcoal));
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.4vh, 26px) clamp(14px, 1.6vw, 22px);
+}
+
+/* The icon in its soft sage leaf (.faqa-tile, --leaf-shape in index.css). */
+.op-way-icon {
+  align-items: center;
+  background: rgb(from var(--sage) r g b / 0.7);
+  border-radius: var(--leaf-shape);
+  color: var(--green);
+  display: inline-flex;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+}
+
+.travel-icon {
+  fill: none;
+  flex: none;
+  /* The accordion's icons are 18px with a 1.4 stroke, drawn to the edge of
+     their box. These drawings are finer and sit inside theirs, so the box
+     is 24px and the stroke 1.05: the same drawn size and the same line
+     weight on screen (1.05px). */
+  height: 24px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.05;
+  width: 24px;
+}
+
+/* Roll-over, on pointers that hover: the card rises a little on a softer,
+   deeper shadow, its edge warms to eucalyptus, and the icon's leaf fills,
+   swells slightly while the icon lifts within it. Slow and eased; with
+   reduced motion only the shadow and edge change. */
+.op-way,
+.op-way-icon,
+.op-way-icon .travel-icon {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.45s ease,
+    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .op-way:hover {
+    border-color: color-mix(in srgb, var(--accent-eucalyptus) 45%, rgb(255 255 255 / 0.7));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.8),
+      inset 0 -1px 0 rgb(from var(--accent-eucalyptus) r g b / 0.12),
+      0 24px 52px -18px rgb(from var(--green) r g b / 0.3);
+  }
+
+  /* As a row of the accordion under the pointer: the leaf fills. */
+  .op-way:hover .op-way-icon {
+    background: var(--sage);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .op-way:hover {
+    translate: 0 -4px;
+  }
+
+  .op-way:hover .op-way-icon {
+    scale: 1.06;
+  }
+
+  .op-way:hover .op-way-icon .travel-icon {
+    translate: 0 -1px;
+  }
+}
+
+/* The mode: the Locations cards' small label (.loc-facts dt). */
+.op-way-by {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  margin: 16px 0 0;
+}
+
+/* The key point: the accordion's question (.faqa-question-text). */
+.op-way-key {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(17px, 1.35vw, 20px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  margin: 6px 0 0;
+  text-wrap: pretty;
+}
+
+.op-way-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.op-way-tags li {
+  border: 1px solid var(--accent-eucalyptus);
+  border-radius: 999px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 6px 10px;
+}
+
+/* The sentence: the accordion's answer (.faqa-answer p). */
+.op-way-text {
+  color: var(--body-text, var(--charcoal));
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: var(--leading-copy);
+  margin: 14px 0 0;
+  text-wrap: pretty;
+}
+
+/* ---- Narrow screens: one column; the words first, then the picture. ---- */
+/* Tablets: two cards a row. */
+@media (max-width: 1100px) {
+  .op-ways {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .op-split,
+  .op-split:not([data-photo]),
+  .op-getting-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones: one card under another. */
+@media (max-width: 560px) {
+  .op-ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  .op-copy .loc-offers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- Arrivals (keyframes and timing: locations-page.css, Motion) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Getting here, first beat: the building and heading, the address, the
+     directions link rise in turn; the map settles beside them. */
+  .op-getting-top[data-reveal="wait"]
+    :is(.op-getting-head, .op-getting-lead, .op-getting-actions, .op-map) {
+    opacity: 0;
+  }
+
+  .op-getting-top[data-reveal="in"] :is(.op-getting-head, .op-getting-lead, .op-getting-actions) {
+    animation: loc-rise 1.1s var(--loc-ease) backwards;
+  }
+
+  .op-getting-top[data-reveal="in"] .op-getting-lead {
+    animation-delay: 0.1s;
+  }
+
+  .op-getting-top[data-reveal="in"] .op-getting-actions {
+    animation-delay: 0.2s;
+  }
+
+  .op-getting-top[data-reveal="in"] .op-map {
+    animation: loc-settle 1.4s var(--loc-ease) 0.12s backwards;
+  }
+
+  /* Second beat: the four travel cards, one after another. */
+  .op-ways[data-reveal="wait"] > .op-way {
+    opacity: 0;
+  }
+
+  .op-ways[data-reveal="in"] > .op-way {
+    animation: loc-rise 1.1s var(--loc-ease) backwards;
+  }
+
+  .op-ways[data-reveal="in"] > .op-way:nth-child(2) {
+    animation-delay: 0.09s;
+  }
+
+  .op-ways[data-reveal="in"] > .op-way:nth-child(3) {
+    animation-delay: 0.18s;
+  }
+
+  .op-ways[data-reveal="in"] > .op-way:nth-child(4) {
+    animation-delay: 0.27s;
+  }
+
+  /* "Which outlet can I visit today?": the words rise in turn, the large
+     photograph settles, the three small ones follow. */
+  .op-split[data-reveal="wait"]
+    :is(.op-copy > *, .op-side-main, .op-side-choice, .op-split > .op-side-photo) {
+    opacity: 0;
+  }
+
+  .op-split[data-reveal="in"] .op-copy > * {
+    animation: loc-rise 1.1s var(--loc-ease) backwards;
+  }
+
+  .op-split[data-reveal="in"] .op-copy > :nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  .op-split[data-reveal="in"] .op-copy > :nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  .op-split[data-reveal="in"] .op-copy > :nth-child(n + 4) {
+    animation-delay: 0.28s;
+  }
+
+  .op-split[data-reveal="in"]
+    :is(.op-side-gallery:not([data-touched]) .op-side-main, .op-split > .op-side-photo) {
+    animation: loc-settle 1.4s var(--loc-ease) 0.1s backwards;
+  }
+
+  .op-split[data-reveal="in"] .op-side-gallery:not([data-touched]) .op-side-choice {
+    animation: loc-rise 1.1s var(--loc-ease) 0.3s backwards;
+  }
+
+  .op-split[data-reveal="in"] .op-side-gallery:not([data-touched]) .op-side-choice:nth-child(2) {
+    animation-delay: 0.38s;
+  }
+
+  .op-split[data-reveal="in"] .op-side-gallery:not([data-touched]) .op-side-choice:nth-child(3) {
+    animation-delay: 0.46s;
+  }
+}

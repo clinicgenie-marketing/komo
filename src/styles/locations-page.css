@@ -7,8 +7,10 @@
   --loc-max: 1200px;
   --loc-gap: clamp(28px, 5vw, 72px);
   --loc-line: rgb(52 70 58 / 0.16);
+  /* Entrances: a long, decisive ease-out (ease-out-expo). */
+  --loc-ease: cubic-bezier(0.16, 1, 0.3, 1);
   background: var(--warm-ivory);
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
   padding-top: calc(var(--header-top) + var(--header-h));
 }
 
@@ -18,7 +20,25 @@
   text-wrap: balance;
 }
 
-.loc :is(.loc-intro, .loc-cards, .loc-travel) {
+/* The soft leaf ground behind the cards, eased in at its top so its edge
+   never shows under the opening photograph. */
+.loc-ground {
+  padding-top: clamp(48px, 8vh, 96px);
+}
+
+.loc-ground .leaf-ground {
+  height: min(100%, 900px);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0,
+    #000 160px,
+    #000 55%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 55%, transparent 100%);
+}
+
+.loc-cards {
   margin-inline: auto;
   max-width: calc(var(--loc-max) + 2 * var(--pad));
   padding-inline: var(--pad);
@@ -50,6 +70,7 @@
   line-height: var(--leading-copy);
   margin-top: 10px;
   max-width: 34em;
+  text-wrap: pretty;
 }
 
 .loc-label {
@@ -96,10 +117,24 @@
   padding-bottom: clamp(44px, 8vh, 88px);
 }
 
+/* The site's glass container: the FAQ's open row and the outlet pages'
+   travel cards (faq-accordion.css, outlet-page.css .op-way), the leaf
+   ground showing softly through it. */
 .loc-card {
-  background: var(--soft-cream);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  background: linear-gradient(
+    160deg,
+    rgb(from var(--soft-cream) r g b / 0.78),
+    rgb(from var(--soft-cream) r g b / 0.42) 60%,
+    rgb(from var(--sage) r g b / 0.3)
+  );
+  border: 1px solid rgb(255 255 255 / 0.7);
   border-radius: 24px;
-  box-shadow: 0 18px 50px rgb(20 28 22 / 0.08);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    inset 0 -1px 0 rgb(from var(--accent-eucalyptus) r g b / 0.12),
+    0 18px 44px -18px rgb(from var(--green) r g b / 0.22);
   display: flex;
   overflow: hidden;
 }
@@ -168,19 +203,151 @@
   opacity: 0.85;
 }
 
-.loc-card-intro {
-  font-size: 15px;
-  line-height: var(--leading-copy);
-  margin-top: 12px;
+/* The outlet at a glance: each fact under a small label in sentence case
+   (as the outlet pages' travel cards set theirs; the status above is the
+   card's only capitals), the address a line at a time, first visit prices
+   as outlined buttons. */
+.loc-facts {
+  display: grid;
+  gap: 16px;
+  margin: 20px 0 24px;
 }
 
-/* "Coming soon": a quiet label, not a button. */
+.loc-facts dt {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.loc-facts dd {
+  color: var(--body-text, var(--charcoal));
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: 1.45;
+  margin: 3px 0 0;
+  text-wrap: pretty;
+}
+
+.loc-facts dd > span {
+  display: block;
+}
+
+/* First visit prices as outlined buttons (the Locations cards; the outlet
+   pages' "Which outlet can I visit today?"): the price large in
+   the title face, the session small beneath; filled green on roll-over. */
+.loc-offers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+.loc-offer {
+  border: 1px solid var(--green);
+  border-radius: 18px;
+  color: var(--green);
+  display: grid;
+  gap: 4px;
+  min-width: 200px;
+  padding: 14px 20px 15px;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.loc-offer-price {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(24px, 2vw, 30px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.1;
+}
+
+.loc-offer-label {
+  align-items: center;
+  color: var(--charcoal);
+  display: inline-flex;
+  font-size: 14px;
+  gap: 8px;
+  transition: color 0.35s ease;
+}
+
+.loc-offer:is(:hover, :focus-visible),
+.loc-offer:is(:hover, :focus-visible) .loc-offer-label {
+  background-color: var(--green);
+  color: var(--cream);
+}
+
+.loc-offer:is(:hover, :focus-visible) .loc-offer-label {
+  background-color: transparent;
+}
+
+.loc-offer:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .loc-offer:hover {
+    translate: 0 -2px;
+  }
+}
+
+/* In a card: slim, one line each (the price, then the session, the arrow
+   at the far end), one under the other at the same width. */
+.loc-facts .loc-offers {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.loc-facts .loc-offer {
+  align-items: center;
+  border-radius: 14px;
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+  padding: 9px 16px;
+}
+
+.loc-facts .loc-offer-price {
+  flex: none;
+  font-size: 21px;
+}
+
+.loc-facts .loc-offer-label {
+  flex: 1;
+  justify-content: space-between;
+}
+
+/* The status ("Accepting visit requests", "Coming soon"): part of the H2,
+   set as a quiet label beneath the name, not a button. The outlet that
+   accepts visits has a small filled dot before it; the words carry the
+   meaning, the dot only repeats it. */
 .loc-status {
+  align-items: center;
+  display: flex;
+  font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 600;
+  gap: 8px;
   letter-spacing: 0.08em;
+  line-height: 1.4;
   margin-top: 10px;
   text-transform: uppercase;
+}
+
+.loc-status[data-open]::before {
+  background: var(--green);
+  border-radius: 50%;
+  content: "";
+  flex: none;
+  height: 7px;
+  width: 7px;
 }
 
 .loc-address-note {
@@ -188,24 +355,26 @@
   opacity: 0.85;
 }
 
-/* Getting here: a plain disclosure in the card's own rhythm. */
+/* Getting here: a plain disclosure in the card's own rhythm, at the foot
+   of the card with the links beneath it, so the three cards' lower halves
+   line up however long their facts run. */
 .loc-routes {
   border-top: 1px solid var(--loc-line);
-  margin-top: 16px;
+  margin-top: auto;
   padding-top: 4px;
 }
 
 .loc-routes summary {
   align-items: center;
   cursor: pointer;
+  color: var(--green);
   display: flex;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   justify-content: space-between;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.01em;
   list-style: none;
   min-height: 44px;
-  text-transform: uppercase;
 }
 
 .loc-routes summary::-webkit-details-marker {
@@ -269,9 +438,18 @@
   text-underline-offset: 4px;
 }
 
-.loc-card-body .session-detail-link {
+.loc-card-body :is(.session-detail-link, .session-request) {
   align-self: flex-start;
-  margin-top: 8px;
+  margin-top: 10px;
+}
+
+/* "Get directions" where the outlet has no map link yet: the same button,
+   quieter, and not a control (no pointer, no roll-over). */
+.loc-card-body .loc-directions-off {
+  cursor: default;
+  opacity: 0.5;
+  pointer-events: none;
+  user-select: none;
 }
 
 /* Internal review note: sits at the foot of every card, so the three line
@@ -281,15 +459,11 @@
   border-radius: 14px;
   font-size: 14px;
   line-height: 1.5;
-  margin-top: auto;
+  margin-top: 16px;
   padding: 12px 14px;
 }
 
-.loc-card-body .session-detail-link + .loc-review {
-  margin-top: auto;
-}
-
-.loc-card-body > .session-detail-link:last-of-type {
+.loc-card-body > .loc-card-action {
   margin-bottom: 16px;
 }
 
@@ -328,68 +502,9 @@
   width: 4px;
 }
 
-/* ---- C. Help choosing an outlet ---- */
-.loc-help {
-  background: var(--sage-soft);
-  padding: clamp(48px, 9vh, 96px) var(--pad);
-}
-
-.loc-help-inner {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  margin-inline: auto;
-  max-width: 640px;
-  text-align: center;
-}
-
-.loc-help .session-request {
-  margin-top: 26px;
-}
-
-/* ---- D. Before you travel ---- */
-.loc-travel {
-  display: grid;
-  gap: 16px var(--loc-gap);
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  padding-block: clamp(48px, 9vh, 96px);
-}
-
-.loc-travel-body {
-  max-width: 40em;
-}
-
-.loc-checks {
-  list-style: none;
-  margin: 0 0 10px;
-  padding: 0;
-}
-
-.loc-checks li {
-  border-top: 1px solid var(--loc-line);
-  font-size: clamp(16px, 1.2vw, 18px);
-  line-height: var(--leading-copy);
-  padding: 12px 0 12px 28px;
-  position: relative;
-}
-
-.loc-checks li::before {
-  border-bottom: 1.5px solid var(--green);
-  border-left: 1.5px solid var(--green);
-  content: "";
-  height: 5px;
-  left: 4px;
-  position: absolute;
-  rotate: -45deg;
-  top: 1.2em;
-  width: 10px;
-}
-
 /* ---- Narrow screens: one column, same order ---- */
 @media (max-width: 860px) {
-  .loc-intro,
-  .loc-cards,
-  .loc-travel {
+  .loc-cards {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -401,4 +516,101 @@
 /* The outlet cards, clear of the page hero above them. */
 .loc .page-hero + .loc-cards {
   padding-top: clamp(32px, 6vh, 64px);
+}
+
+/* The location pages' titles: a step smaller than the other page heroes'
+   (index.css, .page-hero-title), so the photograph leads. */
+.loc .page-hero-title {
+  font-size: clamp(30px, min(3.3vw, 6.4svh), 52px);
+  max-width: 16ch;
+}
+
+/* The directory's title and lead, centred top to bottom in the photograph
+   below the header (not anchored low, as on the other pages). Wide screens
+   only: on phones the copy follows the photograph in the page's flow. */
+@media (min-width: 861px) and (not ((orientation: portrait) and (max-width: 1100px))) {
+  .loc:not(.op) .page-hero-copy {
+    bottom: auto;
+    top: calc(50% + (var(--header-top) + var(--header-h)) / 2);
+    translate: 0 -50%;
+  }
+}
+
+/* ---- Motion (the three location pages) ----------------------------------
+   One opening and a few arrivals, all once, all on the same long ease:
+   - the opening: the photograph settles from a touch closer while the
+     title, lead and actions rise in turn out of a soft focus;
+   - the directory's three cards rise one after another;
+   - an outlet page's Getting here: heading, address and map, then the four
+     travel cards in turn; Holland Village's "Which outlet": words, then
+     photographs (outlet-page.css).
+   Scroll arrivals are armed by useTrialReveal (data-reveal "wait" then
+   "in") only below the fold and never with reduced motion, so the finished
+   page is always the default. The keyframes fill backwards only, so hover
+   states (translate, scale) stay free once a piece has arrived. */
+@keyframes loc-rise {
+  from {
+    filter: blur(6px);
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@keyframes loc-settle {
+  from {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+}
+
+@keyframes loc-photo-settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loc .page-hero-photo {
+    overflow: hidden;
+  }
+
+  .loc .page-hero-photo img {
+    animation: loc-photo-settle 2.4s var(--loc-ease) backwards;
+  }
+
+  .loc .page-hero-copy > * {
+    animation: loc-rise 1.1s var(--loc-ease) 0.15s backwards;
+  }
+
+  .loc .page-hero-copy > :nth-child(2) {
+    animation-delay: 0.25s;
+  }
+
+  .loc .page-hero-copy > :nth-child(3) {
+    animation-delay: 0.37s;
+  }
+
+  .loc .page-hero-copy > :nth-child(4) {
+    animation-delay: 0.47s;
+  }
+
+  .loc .page-hero-copy > :nth-child(n + 5) {
+    animation-delay: 0.56s;
+  }
+
+  .loc-cards[data-reveal="wait"] > .loc-card {
+    opacity: 0;
+  }
+
+  .loc-cards[data-reveal="in"] > .loc-card {
+    animation: loc-rise 1.1s var(--loc-ease) backwards;
+  }
+
+  .loc-cards[data-reveal="in"] > .loc-card:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .loc-cards[data-reveal="in"] > .loc-card:nth-child(3) {
+    animation-delay: 0.24s;
+  }
 }

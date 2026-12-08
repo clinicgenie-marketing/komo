@@ -5,7 +5,7 @@
  * ======================================================================== */
 .prd {
   background: var(--warm-ivory);
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
   /* Clear of the fixed header. */
   padding-top: calc(var(--header-top) + var(--header-h));
 }

@@ -55,13 +55,19 @@ export const treatmentCategories = CATEGORY_ORDER.map((id) =>
  * the treatment's name in the menu.
  */
 export const treatmentDetailLinks: Record<string, { label: string; href: string }> = {
+  // Labels from P003 and the CTA map; the URLs are the built treatment
+  // pages (src/content/launch.ts), not the map's draft ones.
+  "Signature Scalp Care": {
+    label: "Explore Signature Scalp Care",
+    href: "/treatments/scalp-care/signature/",
+  },
   "Aromatic Waterfall Relaxing Scalp SPA": {
     label: "Explore the Waterfall Head Spa",
-    href: "/treatments/waterfall-head-spa/",
+    href: "/treatments/head-spa/waterfall/",
   },
   "Moisturising Cuticle Hair Care": {
     label: "Explore Moisturising Hair Care",
-    href: "/treatments/moisturising-hair-care/",
+    href: "/treatments/hair-care/moisturising-cuticle/",
   },
 };
 

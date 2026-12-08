@@ -55,13 +55,13 @@ export const aboutPage = {
         reason: "Care for your scalp",
         body: "Signature Scalp Care focuses on cosmetic scalp care.",
         image: images.sessions.signature,
-        focus: "55% 38%",
+        focus: "60% 40%",
       },
       {
         reason: "A relaxing visit",
         body: "Aromatic Waterfall Relaxing Scalp Spa centres on the experience of a relaxing visit.",
         image: images.sessions.waterfall,
-        focus: "68% 40%",
+        focus: "50% 40%",
       },
       {
         reason: "Care for your hair",
@@ -69,8 +69,8 @@ export const aboutPage = {
         // The Hair Care category's photograph. It shows a head massage at
         // the basin, not work on the lengths of the hair: replace when a
         // hair care photograph is supplied.
-        image: images.basin.massage,
-        focus: "48% 40%",
+        image: images.sessions.moisturisingCuticle,
+        focus: "45% 45%",
       },
     ],
     closing:

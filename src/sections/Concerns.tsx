@@ -11,8 +11,8 @@
  *     beside it the concern in the visitor's words, a question, the explanation, the care
  *     to explore and a link to that care's page. Below 1024px the
  *     photograph comes first and the words follow.
- *   - The fifth, Relaxation, is a showcase of two Scalp SPA services with a
- *     layout of its own (concerns/RelaxationShowcase.tsx).
+ *   - The fifth, Relaxation, is two Scalp SPA services in the same layout,
+ *     with a toggle between them (concerns/RelaxationShowcase.tsx).
  *
  * THE GROUND. Two flat, pre-frosted pictures lie in the section, always
  * mounted: leaf-ground-08 (concerns 01–04) and leaf-ground-03 over it,

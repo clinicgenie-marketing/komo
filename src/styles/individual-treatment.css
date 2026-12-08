@@ -1,0 +1,1012 @@
+/* ===========================================================================
+ * KOMO Individual Treatment Master Template V1.0
+ * (src/pages/IndividualTreatment.tsx, src/sections/treatment/).
+ *
+ * One continuous Natural Ivory canvas (--ivory, the page's own) from the
+ * hero to the Final Ritual, whose ivory dome is the closing concave curve.
+ * Existing tokens only: --green / --olive for headings and accents,
+ * --charcoal for body copy, --accent-eucalyptus for fine lines, --soft-cream
+ * for the hotspot glass. KOMO's 24px photograph corners.
+ * ======================================================================== */
+.tt {
+  --tt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tt-radius: 24px;
+  --tt-header: calc(var(--header-top, 2svh) + var(--header-h, 56px));
+  background: var(--ivory);
+  color: var(--body-text, var(--charcoal));
+}
+
+.tt-wrap {
+  margin-inline: auto;
+  max-width: 1240px;
+  padding-inline: var(--pad);
+}
+
+.tt-section {
+  padding-block: clamp(72px, 12vh, 140px);
+}
+
+/* Two columns, about 50:50; the photograph's side as the DOM gives it. */
+.tt-split {
+  align-items: center;
+  column-gap: clamp(40px, 6vw, 104px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+/* The hero's way back to the Treatments page, above the eyebrow: a quiet
+   text link, its arrow pointing back. */
+.tt-back {
+  align-items: center;
+  align-self: flex-start;
+  color: var(--green);
+  display: inline-flex;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  gap: 8px;
+  margin-bottom: clamp(14px, 2.4vh, 24px);
+  text-decoration: none;
+  width: fit-content;
+}
+
+.tt-back .arrow {
+  height: 14px;
+  transform: rotate(180deg);
+  transition: transform 0.3s var(--fvi-ease, ease);
+  width: 14px;
+}
+
+.tt-back:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.tt-back:hover .arrow {
+  transform: rotate(180deg) translateX(3px);
+}
+
+.tt-back:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fvi-copy > .tt-back {
+    animation-delay: 0.2s;
+  }
+}
+
+/* A section's eyebrow: the site's (index.css .hero-eyebrow). */
+.tt-eyebrow {
+  color: var(--green);
+}
+
+.tt-eyebrow + .tt-title {
+  margin-top: clamp(12px, 1.8vh, 18px);
+}
+
+.tt-title {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+  text-wrap: balance;
+}
+
+.tt-body {
+  color: var(--body-text);
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: var(--leading-copy);
+  margin-top: clamp(16px, 2.4vh, 24px);
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+/* A fine rule between paragraphs. */
+.tt-rule {
+  background: var(--accent-eucalyptus);
+  display: block;
+  height: 1px;
+  margin-top: clamp(22px, 3vh, 30px);
+  opacity: 0.7;
+  width: 48px;
+}
+
+.tt-rule + .tt-body {
+  margin-top: clamp(18px, 2.4vh, 24px);
+}
+
+/* ---------------------------------------------------------------------------
+   01 The Intimate Ritual: /first-visit/'s hero composition and entrance
+   (first-invitation.css, .fvi).
+   ------------------------------------------------------------------------ */
+/* Up under the header, as on /first-visit/ and the homepage: <main>
+   leaves the bar's height (index.css), so the photograph runs to the top of
+   the screen and the bar stays clear over it. */
+.fvi.tt-hero {
+  margin-top: calc(-1 * var(--header-h));
+}
+
+/* Three quarters of the screen on desktop, at every screen shape (the
+   shared composition's own height follows the width). */
+@media (min-width: 861px) and (orientation: landscape), (min-width: 1101px) {
+  .fvi.tt-hero {
+    --fvi-h: 75svh;
+  }
+
+  /* The description no wider than the heading above it: "KOMO Signature
+     Scalp Care" sets about 7.3 times its own size across (measured), so
+     the width follows .fvi-title's size (first-invitation.css). */
+  .fvi.tt-hero .fvi-lead {
+    max-width: calc(clamp(34px, min(4.4vw, 8.6svh), 72px) * 7.3);
+  }
+  /* The copy lower in the hero: more room under the header, and only a
+     little at the foot now that the hero has no line there. */
+  .fvi.tt-hero .fvi-copy {
+    padding-bottom: clamp(24px, 4svh, 48px);
+    padding-top: calc(var(--header-top) + var(--header-h) + clamp(40px, 8svh, 88px));
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   02 The Lens of Care
+   ------------------------------------------------------------------------ */
+/* About 75–85% of the screen on desktop, longer where it needs to be. */
+@media (min-width: 861px) {
+  .tt-lens-section {
+    align-items: center;
+    display: flex;
+    min-height: 80svh;
+  }
+
+  .tt-lens-section > .tt-wrap {
+    width: 100%;
+  }
+}
+
+/* The homepage "What brings you to KOMO?" ground (index.css
+   .concerns-ivory, .concerns-botanical, .concerns-ivory::after), in its
+   own variant: the fronds down the right at half strength on the cream, a light veil
+   behind the words, and the foot settling into the page's ivory. */
+.tt-lens-section {
+  isolation: isolate;
+  overflow: clip;
+  position: relative;
+}
+
+.tt-lens-ground {
+  background: var(--cream);
+  inset: 0;
+  overflow: hidden;
+  position: absolute;
+  z-index: -1;
+}
+
+.tt-lens-ground img {
+  height: 100%;
+  inset: 0;
+  max-width: none;
+  object-fit: cover;
+  /* leaf-ground-07: the fronds hang down the right side. */
+  object-position: 100% 0;
+  opacity: var(--concerns-leaf, 0.5);
+  position: absolute;
+  width: 100%;
+}
+
+.tt-lens-ground::after {
+  background:
+    radial-gradient(
+      70% 60% at 50% 56%,
+      color-mix(in srgb, var(--soft-cream, var(--cream)) 58%, transparent) 0,
+      color-mix(in srgb, var(--soft-cream, var(--cream)) 30%, transparent) 55%,
+      transparent 100%
+    ),
+    linear-gradient(to top, var(--ivory) 0, transparent 14%);
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+@media (max-width: 1023px) {
+  .tt-lens-ground img {
+    bottom: auto;
+    height: 100svh;
+    -webkit-mask-image: linear-gradient(#000 68%, transparent);
+    mask-image: linear-gradient(#000 68%, transparent);
+  }
+}
+
+.tt-lens {
+  position: relative;
+}
+
+.tt-lens-photo {
+  border-radius: var(--tt-radius);
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.tt-lens-photo img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* The homepage concern panel's photograph (index.css .cshow-figure):
+   5:4, up to 600px, against the words. */
+.tt-lens-photo--main {
+  aspect-ratio: 5 / 4;
+  margin-left: auto;
+  width: min(100%, 600px);
+}
+
+/* Its words, at the panel's sizes (index.css .cshow-title, .cshow-body). */
+.tt-lens-copy {
+  max-width: 28em;
+}
+
+.tt-lens-copy .tt-title {
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: var(--leading-title);
+}
+
+.tt-lens-copy .tt-body {
+  font-size: clamp(16px, 1.2vw, 17px);
+  margin-top: 20px;
+}
+
+/* The smaller photographs over the main one's lower edge, ringed in the
+   page's cream so the layers read apart. */
+.tt-lens-supports {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  margin-top: -13%;
+  padding-right: 5%;
+  position: relative;
+  z-index: 1;
+}
+
+.tt-lens-supports .tt-lens-photo {
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 0 0 6px var(--ivory);
+}
+
+.tt-lens-photo--first {
+  width: 44%;
+}
+
+.tt-lens-photo--second {
+  margin-top: 11%;
+  width: 37%;
+}
+
+.tt-lens[data-supports="1"] .tt-lens-supports {
+  padding-right: 0;
+}
+
+/* A restrained zoom inside the supporting photographs' own frames. */
+.tt-lens-supports .tt-lens-photo img {
+  transition: scale 0.7s var(--tt-ease);
+}
+
+@media (hover: hover) {
+  .tt-lens-supports .tt-lens-photo:hover img {
+    scale: 1.04;
+  }
+}
+
+/* ---- Hotspots: the homepage's product hotspots (index.css .range-spot,
+   .range-lines, .range-card), here over the photographs ---- */
+.tt-spots {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+.tt-spot-lines {
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  position: absolute;
+  width: 100%;
+}
+
+/* Drawn from the dot out (0–300ms); on closing, drawn back into the dot
+   once the box has begun to fade. */
+.tt-spot-line {
+  fill: none;
+  opacity: 0.9;
+  stroke: var(--green);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+  stroke-width: 1.3;
+  transition: stroke-dashoffset 0.28s ease-in 0.1s;
+}
+
+g[data-on] > .tt-spot-line {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s var(--tt-ease);
+}
+
+/* A wide, invisible copy of the open line: the pointer can follow it
+   from the dot to the box without closing it. */
+.tt-spot-bridge {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 28;
+}
+
+g[data-on] > .tt-spot-bridge {
+  pointer-events: stroke;
+}
+
+.tt-spot {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  height: 44px;
+  justify-content: center;
+  padding: 0;
+  pointer-events: auto;
+  position: absolute;
+  translate: -50% -50%;
+  width: 44px;
+  z-index: 1;
+}
+
+.tt-spot[hidden] {
+  display: none;
+}
+
+.tt-spot span {
+  background: var(--soft-cream);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2.5px var(--green),
+    0 0 0 3.75px rgb(from var(--soft-cream) r g b / 0.9),
+    0 1px 6px rgb(from var(--charcoal) r g b / 0.28);
+  height: 7px;
+  position: relative;
+  transition: scale 0.15s ease-out;
+  width: 7px;
+}
+
+.tt-spot span::after {
+  background: rgb(from var(--soft-cream) r g b / 0.22);
+  border: 1px solid rgb(from var(--soft-cream) r g b / 0.45);
+  border-radius: 50%;
+  content: "";
+  inset: -9px;
+  opacity: 0;
+  position: absolute;
+  transition:
+    opacity 0.15s ease-out,
+    inset 0.15s ease-out;
+}
+
+.tt-spot[data-on] {
+  z-index: 3;
+}
+
+.tt-spot[data-on] span {
+  scale: 1.25;
+}
+
+.tt-spot[data-on] span::after {
+  inset: -12px;
+  opacity: 1;
+}
+
+.tt-spot:focus-visible {
+  outline: 2px solid var(--focus-bronze, var(--green));
+  outline-offset: -6px;
+}
+
+/* The box: light linen glass, of the dock's family. Laid out (and
+   measured) while hidden, so opening it moves nothing. */
+.tt-spot-box {
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  background: rgb(from var(--soft-cream) r g b / 0.74);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgb(from var(--green) r g b / 0.08);
+  color: var(--green);
+  display: flex;
+  gap: 12px;
+  left: 0;
+  opacity: 0;
+  padding: 14px 16px 15px;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  transition:
+    opacity 0.2s ease,
+    translate 0.25s var(--tt-ease),
+    visibility 0s linear 0.25s;
+  translate: 0 4px;
+  visibility: hidden;
+  width: min(250px, 64%);
+}
+
+.tt-spot-box[data-photo] {
+  width: min(300px, 74%);
+}
+
+.tt-spot-thumb {
+  border-radius: 12px;
+  flex: none;
+  height: 64px;
+  overflow: hidden;
+  width: 64px;
+}
+
+.tt-spot-thumb img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.tt-spot-words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .tt-spot-box {
+    background: rgb(from var(--soft-cream) r g b / 0.96);
+  }
+}
+
+/* Open: above the other dots; its own dot above it. */
+.tt-spot-box[data-on] {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+  transition:
+    opacity 0.3s ease 0.2s,
+    translate 0.3s var(--tt-ease) 0.2s,
+    visibility 0s linear 0s;
+  translate: 0 0;
+  visibility: visible;
+}
+
+.tt-spot-heading {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+
+.tt-spot-body {
+  color: var(--body-text);
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+/* The Clarity Reveal (useTrialReveal: data-reveal "wait", then "in"). */
+/* The frost: a light cream veil over the main photograph that clears
+   (opacity only; no full-image blur). */
+.tt-lens-photo--main::after {
+  background: var(--soft-cream);
+  content: "";
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.tt-lens-section[data-reveal="wait"] .tt-lens-photo--main {
+  opacity: 0;
+}
+
+.tt-lens-section[data-reveal="wait"] .tt-lens-photo--main::after {
+  opacity: 0.6;
+}
+
+.tt-lens-section[data-reveal="wait"] .tt-lens-photo--main img {
+  scale: 1.035;
+}
+
+.tt-lens-section[data-reveal="wait"] :is(.tt-lens-supports .tt-lens-photo, .tt-spots) {
+  opacity: 0;
+  translate: 0 16px;
+}
+
+.tt-lens-section[data-reveal="wait"] .tt-copy > *,
+.tt-choose[data-reveal="wait"] .tt-copy > * {
+  opacity: 0;
+  translate: 0 12px;
+}
+
+.tt-lens-section[data-reveal="in"] .tt-lens-photo--main {
+  transition: opacity 0.5s ease;
+}
+
+.tt-lens-section[data-reveal="in"] .tt-lens-photo--main::after {
+  transition: opacity 0.9s ease 0.15s;
+}
+
+.tt-lens-section[data-reveal="in"] .tt-lens-photo--main img {
+  transition: scale 1.2s var(--tt-ease);
+}
+
+.tt-lens-section[data-reveal="in"] .tt-lens-supports .tt-lens-photo {
+  transition:
+    opacity 0.7s ease calc(0.4s + var(--i, 0) * 0.15s),
+    translate 0.8s var(--tt-ease) calc(0.4s + var(--i, 0) * 0.15s);
+}
+
+.tt-lens-photo--second {
+  --i: 1;
+}
+
+/* The dots last; their lines and boxes stay closed. */
+.tt-lens-section[data-reveal="in"] .tt-spots {
+  transition:
+    opacity 0.5s ease 1.2s,
+    translate 0.5s var(--tt-ease) 1.2s;
+}
+
+/* Each block of words starts at its own moment in its section's sequence
+   (--tt-copy-start, set below), its lines 120ms apart. */
+.tt-section[data-reveal="in"] .tt-copy > *,
+.tt-wide-section[data-reveal="in"] .tt-copy > * {
+  transition:
+    opacity 0.7s ease calc(var(--tt-copy-start, 0s) + var(--i, 0) * 0.12s),
+    translate 0.8s var(--tt-ease) calc(var(--tt-copy-start, 0s) + var(--i, 0) * 0.12s);
+}
+
+.tt-copy > :nth-child(2) {
+  --i: 1;
+}
+
+.tt-copy > :nth-child(3) {
+  --i: 2;
+}
+
+.tt-copy > :nth-child(n + 4) {
+  --i: 3;
+}
+
+/* ---------------------------------------------------------------------------
+   03 Care, Personalised: The Living Portrait
+   ------------------------------------------------------------------------ */
+.tt-option {
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* As the homepage's "The KOMO experience" (index.css .care-figure,
+   .care-pane): the photograph across the full width, at least most of a
+   screen tall and as tall as the card needs; the card floats over its left
+   side, at the page's text edge. */
+.tt-wide-section {
+  align-items: center;
+  display: grid;
+  isolation: isolate;
+  min-height: 80svh;
+  overflow: clip;
+  position: relative;
+}
+
+.tt-wide-photo {
+  inset: 0;
+  overflow: hidden;
+  position: absolute;
+  z-index: -1;
+}
+
+.tt-wide-photo img {
+  display: block;
+  height: 106%;
+  left: 0;
+  max-width: none;
+  object-fit: cover;
+  position: absolute;
+  top: -3%;
+  width: 100%;
+}
+
+/* The card at the Care Journey's edge (index.css --care-edge), so the
+   bottle and the guest stay clear to its right. */
+.tt-wide-inner {
+  padding: clamp(40px, 8svh, 88px) max(var(--pad), calc(50vw - 640px));
+  width: 100%;
+}
+
+/* The Care Journey pane's glass. */
+.tt-wide-card {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  background: rgb(244 240 231 / 0.84);
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: var(--tt-radius);
+  box-shadow: 0 18px 50px rgb(20 28 22 / 0.12);
+  padding: clamp(24px, 2.6vw, 36px) clamp(24px, 2.6vw, 38px);
+  width: clamp(320px, 30vw, 420px);
+}
+
+.tt-wide-card .tt-title {
+  font-size: clamp(26px, 2.3vw, 34px);
+}
+
+.tt-wide-card .tt-body {
+  font-size: clamp(15px, 1.1vw, 16.5px);
+}
+
+.tt-wide-cta {
+  margin-top: clamp(18px, 2.6vh, 24px);
+  max-width: 100%;
+  width: auto;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .tt-wide-card {
+    background: rgb(244 240 231 / 0.96);
+  }
+}
+
+.tt-wide-section[data-reveal="wait"] .tt-copy > * {
+  opacity: 0;
+  translate: 0 12px;
+}
+
+/* Phones and upright tablets: the photograph first, the card rising a
+   little over its foot. */
+@media (max-width: 860px), (orientation: portrait) and (max-width: 1100px) {
+  .tt-wide-section {
+    display: block;
+    min-height: 0;
+    padding-bottom: clamp(56px, 12vw, 96px);
+  }
+
+  .tt-wide-photo {
+    aspect-ratio: 4 / 3.4;
+    inset: auto;
+    position: relative;
+    width: 100%;
+    z-index: auto;
+  }
+
+  .tt-wide-photo img {
+    object-position: var(--tt-wide-focus-tall, 50% 50%) !important;
+  }
+
+  .tt-wide-inner {
+    margin-top: -56px;
+    padding-block: 0;
+    position: relative;
+  }
+
+  .tt-wide-card {
+    width: auto;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   04 Finding Your Ritual: the homepage's toggle format
+   (TreatmentComparison.tsx; index.css .relax-*, .cshow-panel, .tshow-*)
+   ------------------------------------------------------------------------ */
+.tt-choose {
+  --tshow-radius: var(--tt-radius);
+  --tshow-ease: var(--tt-ease);
+}
+
+/* The photograph at the homepage panel's shape: 5:4, up to 600px. */
+.tt-choose-figure {
+  justify-self: end;
+  width: min(100%, 600px);
+}
+
+.tt-choose[data-reveal="wait"] .tt-choose-figure {
+  opacity: 0;
+  translate: 0 16px;
+}
+
+.tt-choose[data-reveal="in"] .tt-choose-figure {
+  transition:
+    opacity 0.7s ease,
+    translate 0.8s var(--tt-ease);
+}
+
+/* The heading and the comparison, centred across the top of the
+   section. */
+.tt-choose-head {
+  margin: 0 auto clamp(32px, 6vh, 64px);
+  max-width: 44em;
+  text-align: center;
+}
+
+/* Each line centred on the page (the paragraph's own measure would leave
+   it to the left); two lines on wide screens. */
+.tt-choose-head > * {
+  margin-inline: auto;
+}
+
+.tt-choose-head .tt-body {
+  font-size: clamp(16px, 1.2vw, 17px);
+  margin-top: clamp(14px, 2vh, 20px);
+  max-width: 40em;
+  text-wrap: balance;
+}
+
+.tt-choose-head .tt-title {
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: var(--leading-title);
+}
+
+.tt-choose-info {
+  max-width: 30em;
+}
+
+/* Every first visit compared, centred beneath the photograph and the
+   details. */
+.tt-choose-foot {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  margin-top: clamp(32px, 6vh, 64px);
+}
+
+/* The chosen treatment's action, under its description; it fades across
+   with the panel's words, last. */
+.tt-choose-cta {
+  margin-top: clamp(20px, 3vh, 28px);
+}
+
+.cshow-panel > .tt-choose-cta {
+  --i: 4;
+}
+
+/* One side for each treatment. */
+.tt-choose-toggle {
+  grid-template-columns: repeat(var(--sides, 2), minmax(0, 1fr));
+  width: min(100%, calc(var(--sides, 2) * 150px));
+}
+
+.tt-choose-toggle .relax-toggle-thumb {
+  width: calc(100% / var(--sides, 2) - 8px / var(--sides, 2));
+}
+
+.tt-choose .relax-time {
+  color: var(--eyebrow-ink, var(--green));
+}
+
+.tt-choose .relax-name {
+  color: var(--green);
+}
+
+/* Every first visit, compared: a quiet link under the chosen treatment. */
+.tt-choose-more {
+  align-items: center;
+  color: var(--green);
+  display: inline-flex;
+  font-size: 15px;
+  font-weight: 500;
+  gap: 0.5em;
+  margin-top: clamp(20px, 3vh, 28px);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .tt-choose-more:hover {
+    text-decoration-color: transparent;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Tablets and phones
+   ------------------------------------------------------------------------ */
+@media (max-width: 860px) {
+  .tt-split {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(36px, 8vw, 56px);
+  }
+
+  .tt-lens {
+    margin-inline: auto;
+    max-width: 640px;
+    width: 100%;
+  }
+
+  .tt-choose-figure {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .tt-section {
+    padding-block: clamp(56px, 12vw, 96px);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Section transitions (the owner, 8 December 2026). Every section of the
+   page moves on the same two beats:
+
+   In, once (useTrialReveal: data-reveal "wait", then "in"; the Final
+   Ritual's own "armed"): its photograph out of a light frost, settling from
+   a little larger; then its words rising line by line.
+     02 The Lens of Care     the main photograph, the two beside it, the
+                             words from 0.25s, the dots last
+     03 Care, Personalised   the photograph clears (1.4s); the glass card
+                             rises from 0.2s, its words from 0.45s
+     04 Finding Your Ritual  the heading, the photograph from 0.2s, the
+                             words beside it from 0.35s, the action last
+   Out, with the scroll (as the hero, first-invitation.css): as a section
+   leaves under the header its words and pictures recede, rising a little
+   and fading, so the next section takes over. Driven by the scroll
+   position alone; a browser without scroll timelines shows them still.
+   ------------------------------------------------------------------------ */
+.tt-lens-copy {
+  --tt-copy-start: 0.25s;
+}
+
+/* 03: the photograph's frost, and the glass card. */
+.tt-wide-photo::after {
+  background: var(--soft-cream);
+  content: "";
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.tt-wide-section[data-reveal="wait"] .tt-wide-photo::after {
+  opacity: 0.7;
+}
+
+.tt-wide-section[data-reveal="wait"] .tt-wide-photo img {
+  scale: 1.06;
+}
+
+.tt-wide-section[data-reveal="wait"] .tt-wide-card {
+  opacity: 0;
+  translate: 0 28px;
+}
+
+.tt-wide-section[data-reveal="in"] .tt-wide-photo::after {
+  transition: opacity 1.4s ease;
+}
+
+.tt-wide-section[data-reveal="in"] .tt-wide-photo img {
+  transition: scale 1.8s var(--tt-ease);
+}
+
+.tt-wide-section[data-reveal="in"] .tt-wide-card {
+  transition:
+    opacity 0.9s ease 0.2s,
+    translate 1s var(--tt-ease) 0.2s;
+}
+
+.tt-wide-card {
+  --tt-copy-start: 0.45s;
+}
+
+/* 04: heading, photograph, the words beside it, then the action. */
+.tt-choose[data-reveal="wait"] .tt-choose-figure .tshow-photo {
+  filter: saturate(0.6) brightness(1.08);
+  scale: 1.04;
+}
+
+.tt-choose[data-reveal="in"] .tt-choose-figure {
+  transition:
+    opacity 0.9s ease 0.2s,
+    translate 1s var(--tt-ease) 0.2s;
+}
+
+.tt-choose[data-reveal="in"] .tt-choose-figure .tshow-photo {
+  transition:
+    filter 1.4s ease 0.2s,
+    scale 1.6s var(--tt-ease) 0.2s;
+}
+
+.tt-choose-info {
+  --tt-copy-start: 0.35s;
+}
+
+.tt-choose-foot {
+  --tt-copy-start: 0.75s;
+}
+
+/* Out, with the scroll. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tt-lens-section,
+    .tt-wide-section,
+    .tt-choose {
+      view-timeline: --tt-section block;
+    }
+
+    .tt-lens-section > .tt-wrap,
+    .tt-choose > .tt-wrap {
+      animation: tt-recede linear both;
+      animation-range: exit 20% exit 100%;
+      animation-timeline: --tt-section;
+    }
+
+    /* 03: the glass card rises without fading (an opacity on its ancestor
+       would cut its blur off from the photograph); the photograph dims
+       into the cream instead. */
+    .tt-wide-inner {
+      animation: tt-rise linear both;
+      animation-range: exit 20% exit 100%;
+      animation-timeline: --tt-section;
+    }
+
+    .tt-wide-photo {
+      animation: tt-dim linear both;
+      animation-range: exit 30% exit 100%;
+      animation-timeline: --tt-section;
+    }
+
+    /* 03 parallax: the photograph, drawn taller than its frame, drifts
+       through it more slowly than the page, from the section's entry to
+       its exit; the glass card rides with the page over it. */
+    .tt-wide-photo img {
+      animation: tt-parallax linear both;
+      animation-range: cover 0% cover 100%;
+      animation-timeline: --tt-section;
+      height: 130%;
+      top: -15%;
+    }
+  }
+}
+
+@keyframes tt-parallax {
+  from {
+    translate: 0 -11%;
+  }
+
+  to {
+    translate: 0 11%;
+  }
+}
+
+@keyframes tt-recede {
+  to {
+    opacity: 0.2;
+    translate: 0 -40px;
+  }
+}
+
+@keyframes tt-rise {
+  to {
+    translate: 0 -40px;
+  }
+}
+
+@keyframes tt-dim {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt *,
+  .tt *::before,
+  .tt *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

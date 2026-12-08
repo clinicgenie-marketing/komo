@@ -44,6 +44,11 @@
   --header-h: 56px;
   /* The full-width header sits this far below the top edge. */
   --header-top: 2svh;
+  /* The leaf every decorative icon sits in (the owner, 8 December 2026):
+     rounded top left and bottom right, a soft point at the top right (the
+     tip) and the bottom left (the stem). Icon tiles only; buttons keep
+     their circles. */
+  --leaf-shape: 50% 4px;
 }
 
 /* Dark sections. Inside .tone-dark the two role tokens swap: --ivory is the
@@ -137,7 +142,9 @@
     background 0.35s,
     box-shadow 0.35s;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* Menu, then the language switch, left; the contact icons and Book Now
+     right. The wordmark is placed against the viewport, not this grid. */
+  grid-template-columns: auto 1fr auto;
   height: var(--header-h);
   left: 0;
   padding: 0 var(--pad);
@@ -154,6 +161,7 @@
   font-size: 13px;
   gap: 12px;
   grid-column: 1;
+  grid-row: 1;
   justify-self: start;
   min-height: 44px;
   padding: 0 4px 0 0;
@@ -310,15 +318,100 @@
     color 0.3s;
 }
 
-/* Right zone: language and booking pill. Its width never moves the wordmark,
-   which is positioned against the full viewport. */
+/* Left zone, beside Menu: the language switch. Above the menu panel, as
+   the close mark is, so it stays in reach while the menu is open. */
+.site-header .header-lang {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+  margin-left: 22px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Right zone: WhatsApp and call (icon only), then the booking pill. Its
+   width never moves the wordmark, which is positioned against the full
+   viewport. */
 .header-actions {
   align-items: center;
   display: flex;
-  gap: 22px;
-  grid-column: 2;
+  gap: 14px;
+  grid-column: 3;
+  grid-row: 1;
   justify-self: end;
   position: relative;
+}
+
+/* The two icon links: utility controls, so a fine ring in the bar's own
+   ink and no water. The ring fills softly under the pointer. */
+.header-icons {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.header-icon {
+  align-items: center;
+  border: 1px solid color-mix(in srgb, currentColor 36%, transparent);
+  border-radius: 50%;
+  display: inline-flex;
+  flex: none;
+  height: 40px;
+  justify-content: center;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+  width: 40px;
+}
+
+.header-icon svg {
+  flex: none;
+  height: 17px;
+  width: 17px;
+}
+
+.header-icon:focus-visible {
+  border-color: currentColor;
+}
+
+@media (hover: hover) {
+  .header-icon:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    border-color: currentColor;
+  }
+}
+
+.header-icon:active {
+  scale: 0.96;
+}
+
+/* WhatsApp: its own green with a white mark, the same on every surface
+   (clear, solid, floating, in the menu), so it is known at a glance. Not a
+   KOMO palette colour: WhatsApp's brand green, used for this button only
+   (the owner, 8 December 2026). */
+.header-icon--whatsapp {
+  --whatsapp: #25d366;
+  background: var(--whatsapp);
+  border-color: transparent;
+  color: #fff;
+}
+
+.header-icon--whatsapp svg {
+  height: 20px;
+  width: 20px;
+}
+
+.header-icon--whatsapp:focus-visible {
+  border-color: transparent;
+  outline-color: var(--green);
+}
+
+@media (hover: hover) {
+  .header-icon--whatsapp:hover {
+    background: color-mix(in srgb, var(--whatsapp) 88%, var(--green));
+    border-color: transparent;
+  }
 }
 
 .lang-switch {
@@ -375,12 +468,31 @@
   overflow-y: auto;
 }
 
-.menu-lang {
+/* The foot of the menu, where the bar runs out of room: the language
+   switch (900px and below) and the two icon links (phones). */
+.menu-foot {
+  align-items: center;
   display: none;
-  font-size: 15px;
+  gap: 16px;
+  justify-content: space-between;
   margin-top: clamp(20px, 3vh, 28px);
   /* EN's inner padding (4px) lines it up with the links (panel inset 6px). */
   padding: 0 24px 0 calc(var(--pad) - 10px);
+}
+
+.menu-lang {
+  font-size: 15px;
+}
+
+.menu-contact {
+  display: none;
+  gap: 10px;
+}
+
+/* Touch size in the menu. */
+.menu-contact .header-icon {
+  height: 44px;
+  width: 44px;
 }
 
 /* Over photographs and dark fields. */
@@ -430,7 +542,7 @@
 
 /* With the menu open the bar stays as it is; only the close mark, over the
    ivory glass panel, takes the deep green. */
-.site-header[data-menu-open] .menu-toggle {
+.site-header[data-menu-open] :is(.menu-toggle, .header-lang) {
   color: var(--green);
   filter: none;
 }
@@ -518,7 +630,10 @@
   border-radius: 999px;
   box-shadow: none;
   left: var(--float-gap);
-  padding: 0 clamp(14px, 2vw, 24px);
+  /* Right: Book Now sits as far from the bar's right edge as from its top
+     and bottom (the bar is 56px and the button 40px; on phones 52px and
+     36px: 8px either way). */
+  padding: 0 8px 0 clamp(14px, 2vw, 24px);
   right: var(--float-gap);
   top: var(--float-gap);
 }
@@ -576,11 +691,23 @@
 
 /* The language switch moves into the menu where the bar runs out of room. */
 @media (max-width: 900px) {
-  .header-lang {
+  .site-header .header-lang {
     display: none;
   }
 
-  .menu-lang {
+  .menu-foot {
+    display: flex;
+  }
+}
+
+/* 720px and below: Book Now alone beside the wordmark (the icons would
+   reach it); WhatsApp and call are at the foot of the menu. */
+@media (max-width: 720px) {
+  .header-contact {
+    display: none;
+  }
+
+  .menu-contact {
     display: flex;
   }
 }
@@ -911,9 +1038,10 @@
   transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Where a line meets its close-up: a small dot, quieter than the point on
-   the scalp. */
+/* Where a line meets its close-up: no dot; the line runs straight into
+   the photograph's edge. (Kept in the markup: Hero.tsx places it.) */
 .hero-line-end {
+  display: none;
   background: var(--green);
   border-radius: 50%;
   box-shadow: 0 0 0 1.5px rgb(250 245 235 / 0.85);
@@ -1083,7 +1211,8 @@
   /* Width-led, capped by the height so short windows keep the copy clear
      of the header (no change at 1280x720, 1366x768, 1440x900 or wider). */
   font-size: clamp(32px, min(5.2vw, 10svh), 84px);
-  line-height: var(--leading-display);
+  /* Its two lines held close (the shared display leading is 1.16). */
+  line-height: 1.04;
   max-width: 11ch;
 }
 
@@ -1129,7 +1258,8 @@
 }
 
 /* Desktop and tablet: the approach copy sits 10% higher than the opening
-   copy, on a subtle white glow that softens the photograph behind it.
+   copy, on a subtle white glow that softens the photograph behind it (and
+   hero-3's concerns on the same).
    (Phones keep it on the ivory beneath the photograph.) */
 @media (orientation: landscape), (min-width: 1101px) {
   /* The opening copy sits well above the base copy line, on the open wall
@@ -1144,7 +1274,14 @@
     bottom: calc(var(--hero-copy-bottom) + 10svh);
   }
 
-  .hero-approach::before {
+  /* hero-1 and hero-2 on hero-3's left margin (.hero-concern-list). */
+  .hero-copy,
+  .hero-approach {
+    left: max(var(--pad), 7.5vw);
+  }
+
+  .hero-approach::before,
+  .hero-concern-list::before {
     background: radial-gradient(
       closest-side,
       rgb(255 255 255 / 0.75) 0%,
@@ -1156,6 +1293,11 @@
     pointer-events: none;
     position: absolute;
     z-index: -1;
+  }
+
+  /* hero-3's concerns on the same glow, coming and going with them. */
+  .hero-concern-list::before {
+    inset: -16% -24%;
   }
 }
 
@@ -5037,11 +5179,13 @@ a.outlet-map:focus-visible {
  *             it climbs, until the pill is filled with the water colour;
  *             then everything is still. Leaving, the water recedes the same
  *             way (700ms). The arrow eases 3px forward.
- *   Secondary .header-cta, .arrange-button--outline
- *             Thin outline in the control's own ink, no fill. The same rise
- *             in solid colour (green, or linen for light-ink header pills);
- *             the label and outline take the contrasting colour as it rises.
- *   Tertiary  .session-detail-link, .hero-approach-link, .treatments-skip
+ *   Secondary .header-cta, .arrange-button--outline, and the standalone
+ *             arrow links .session-detail-link, .hero-approach-link,
+ *             .range-card-go ("Explore …", "View product")
+ *             Green-tinted glass, a fine edge. The same rise in solid
+ *             colour: the leaf lime of the hero photograph (--leaf-lime),
+ *             label deep green; linen on dark panels and light-ink pills.
+ *   Tertiary  .treatments-skip (and inline text links)
  *             Text with a fine underline and thin arrow: on hover the line
  *             withdraws and draws itself in again; the arrow eases forward.
  *
@@ -5096,11 +5240,11 @@ a.outlet-map:focus-visible {
 /* Secondary: outline in its own ink; the water is a faint tint of it. */
 :is(.header-cta, .arrange-button--outline) {
   background: transparent;
-  /* Solid water (no tint): botanical green filling under a green outline,
-     the label turning linen as it rises. Light-ink header pills (over
-     photographs and dark fields) fill with linen, the label turning green. */
-  --water: var(--green);
-  --btn-ink-filled: var(--cream);
+  /* Solid water (no tint): the hero's leaf lime filling under the outline,
+     the label staying deep green. Light-ink header pills (over photographs
+     and dark fields) fill with linen, the label turning green. */
+  --water: var(--leaf-lime, var(--green));
+  --btn-ink-filled: var(--green);
 }
 
 .site-header:not([data-layout="floating"], [data-surface="ivory"])
@@ -5137,7 +5281,14 @@ a.outlet-map:focus-visible {
 }
 
 /* Shared mechanics. */
-:is(.session-request, .arrange-button, .header-cta) {
+:is(
+  .session-request,
+  .arrange-button,
+  .header-cta,
+  .session-detail-link,
+  .hero-approach-link,
+  .range-card-go
+) {
   -webkit-tap-highlight-color: transparent;
   isolation: isolate;
   overflow: hidden;
@@ -5149,7 +5300,14 @@ a.outlet-map:focus-visible {
     border-color 0.3s ease;
 }
 
-:is(.session-request, .arrange-button, .header-cta) {
+:is(
+  .session-request,
+  .arrange-button,
+  .header-cta,
+  .session-detail-link,
+  .hero-approach-link,
+  .range-card-go
+) {
   /* Height of the wave band on the water's surface. */
   --wave-h: 18px;
 }
@@ -5159,7 +5317,14 @@ a.outlet-map:focus-visible {
    mask). Rising, it climbs past the top edge while sliding half a wave-length
    sideways, so the wave travels across the button as it fills; then it is
    still. Transform (rise) and translate (travel) move on their own curves. */
-:is(.session-request, .arrange-button, .header-cta)::before {
+:is(
+  .session-request,
+  .arrange-button,
+  .header-cta,
+  .session-detail-link,
+  .hero-approach-link,
+  .range-card-go
+)::before {
   background: var(--water);
   content: "";
   height: calc(100% + var(--wave-h));
@@ -5198,7 +5363,14 @@ a.outlet-map:focus-visible {
 
 /* Risen: the whole layer above the bottom edge, the wave just above the
    top edge (the pill is filled), half a wave-length further along. */
-:is(.session-request, .arrange-button, .header-cta):focus-visible::before {
+:is(
+    .session-request,
+    .arrange-button,
+    .header-cta,
+    .session-detail-link,
+    .hero-approach-link,
+    .range-card-go
+  ):focus-visible::before {
   transform: translate3d(0, -100%, 0);
   transition:
     transform var(--btn-rise) var(--btn-rise-ease),
@@ -5207,7 +5379,14 @@ a.outlet-map:focus-visible {
 }
 
 @media (hover: hover) {
-  :is(.session-request, .arrange-button, .header-cta):hover:not([aria-disabled="true"])::before {
+  :is(
+      .session-request,
+      .arrange-button,
+      .header-cta,
+      .session-detail-link,
+      .hero-approach-link,
+      .range-card-go
+    ):hover:not([aria-disabled="true"])::before {
     transform: translate3d(0, -100%, 0);
     transition:
       transform var(--btn-rise) var(--btn-rise-ease),
@@ -5218,7 +5397,14 @@ a.outlet-map:focus-visible {
 
 /* Touch: no lasting hover; a tap fills the button briefly while pressed. */
 @media (hover: none) {
-  :is(.session-request, .arrange-button, .header-cta):active::before {
+  :is(
+      .session-request,
+      .arrange-button,
+      .header-cta,
+      .session-detail-link,
+      .hero-approach-link,
+      .range-card-go
+    ):active::before {
     transform: translate3d(0, -100%, 0);
     transition:
       transform 0.3s var(--btn-ease),
@@ -5228,7 +5414,14 @@ a.outlet-map:focus-visible {
 }
 
 /* Pressed: a slight compression, released smoothly. */
-:is(.session-request, .arrange-button, .header-cta):active:not([aria-disabled="true"]) {
+:is(
+    .session-request,
+    .arrange-button,
+    .header-cta,
+    .session-detail-link,
+    .hero-approach-link,
+    .range-card-go
+  ):active:not([aria-disabled="true"]) {
   scale: 0.98;
   transition-duration: 0.12s;
 }
@@ -5241,20 +5434,44 @@ a.outlet-map:focus-visible {
 }
 
 /* The arrow leads: it eases 3px right. */
-:is(.session-request, .arrange-button, .header-cta) .arrow {
+:is(
+    .session-request,
+    .arrange-button,
+    .header-cta,
+    .session-detail-link,
+    .hero-approach-link,
+    .range-card-go
+  )
+  .arrow {
   transition:
     rotate 0.3s ease,
     translate 0.6s var(--btn-ease);
 }
 
 /* Entering, the arrow moves with the water. */
-:is(.session-request, .arrange-button, .header-cta):is(:hover, :focus-visible) .arrow {
+:is(
+    .session-request,
+    .arrange-button,
+    .header-cta,
+    .session-detail-link,
+    .hero-approach-link,
+    .range-card-go
+  ):is(:hover, :focus-visible)
+  .arrow {
   transition:
     rotate 0.3s ease,
     translate 0.8s var(--btn-ease) 0.1s;
 }
 
-:is(.session-request, .arrange-button, .header-cta):focus-visible .arrow {
+:is(
+    .session-request,
+    .arrange-button,
+    .header-cta,
+    .session-detail-link,
+    .hero-approach-link,
+    .range-card-go
+  ):focus-visible
+  .arrow {
   translate: 3px 0;
 }
 
@@ -5330,7 +5547,7 @@ a.outlet-map:focus-visible {
   }
 }
 
-:is(.session-detail-link, .hero-approach-link, .treatments-skip):focus-visible {
+.treatments-skip:focus-visible {
   animation: komo-link-draw 0.8s var(--btn-ease) both;
 }
 
@@ -5347,7 +5564,7 @@ a.outlet-map:focus-visible {
 }
 
 @media (hover: hover) {
-  :is(.session-detail-link, .hero-approach-link, .treatments-skip):hover {
+  .treatments-skip:hover {
     animation: komo-link-draw 0.8s var(--btn-ease) both;
   }
 
@@ -5358,6 +5575,159 @@ a.outlet-map:focus-visible {
   .treatments-skip:hover .arrow {
     translate: 0 3px;
   }
+}
+
+/* Secondary: the standalone arrow links, as outline pills (they were
+   tertiary text links, which read too close to the body text). The water
+   and press are the shared mechanics above; no underline. */
+:is(.session-detail-link, .hero-approach-link, .range-card-go) {
+  /* Hover: the hero's leaf lime rises, the label stays deep green. */
+  --water: var(--leaf-lime, var(--green));
+  --btn-ink-filled: var(--green);
+  --wave-h: 14px;
+  animation: none;
+  background-image: none;
+  border: 1px solid currentColor;
+  border-radius: 100px;
+  font-weight: 500;
+  gap: 12px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  white-space: nowrap;
+}
+
+/* Secondary glass: glass tinted with Botanical Mist (the pale sage), a
+   fine Eucalyptus edge and a soft highlight along its top. The water still
+   rises inside it on hover. */
+:is(.session-detail-link, .hero-approach-link, .arrange-button--outline),
+.site-header .header-cta[data-tone="dark"] {
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+  background-color: rgb(from var(--sage, #d8dfd0) r g b / 0.62);
+  border-color: rgb(from var(--accent-eucalyptus, #849581) r g b / 0.55);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 4px 14px rgb(from var(--green) r g b / 0.08);
+}
+
+.site-header .header-cta[data-tone="dark"]:focus-visible {
+  border-color: var(--water);
+}
+
+@media (hover: hover) {
+  .site-header .header-cta[data-tone="dark"]:hover {
+    border-color: var(--water);
+  }
+}
+
+/* The floating bar (scrolled): Book Now is the one filled control on the
+   glass, the brand's primary colours (deep green, linen label) with the
+   label in bold, so it is the first thing read (the owner, 8 December
+   2026). No water here: under the pointer the fill turns to the primary
+   button's water colour. */
+.site-header[data-layout="floating"] .header-cta,
+.site-header[data-layout="floating"] .header-cta[data-tone]:is(*, :hover, :focus-visible) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--btn-fill);
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0 var(--btn-reflect),
+    0 4px 14px rgb(from var(--green) r g b / 0.18);
+  color: var(--btn-ink);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.site-header[data-layout="floating"] .header-cta[data-tone]:focus-visible {
+  background: var(--btn-water);
+  outline-color: var(--green);
+}
+
+@media (hover: hover) {
+  .site-header[data-layout="floating"] .header-cta[data-tone]:hover {
+    background: var(--btn-water);
+  }
+}
+
+/* Over a dark ground the bar deepens to green (palette-ivory.css), so the
+   button turns over: linen fill, deep green label. */
+.site-header[data-layout="floating"][data-ground="dark"]
+  .header-cta[data-tone]:is(*, :hover, :focus-visible) {
+  background: var(--soft-cream, var(--cream));
+  box-shadow: 0 4px 14px rgb(20 30 24 / 0.22);
+  color: var(--green);
+  outline-color: var(--soft-cream, var(--cream));
+}
+
+.site-header[data-layout="floating"] .header-cta::before {
+  display: none;
+}
+
+/* Inside the product cards (already glass): the tint without a second blur. */
+.range-card-go {
+  background-color: rgb(from var(--sage, #d8dfd0) r g b / 0.62);
+  border-color: rgb(from var(--accent-eucalyptus, #849581) r g b / 0.55);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+/* On dark panels the pill is linen and fills with linen. */
+:is(.session-actions, .arc-links) .session-detail-link {
+  --water: var(--cream);
+  --btn-ink-filled: var(--green);
+  background-color: rgb(250 245 235 / 0.1);
+  border-color: rgb(250 245 235 / 0.45);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+
+/* The product card's action: the arrow alone in a small round button at
+   the card's right, filling as its card is pointed at. */
+.range-card-go {
+  align-self: flex-end;
+  aspect-ratio: 1;
+  font-size: 13px;
+  justify-content: center;
+  justify-self: end;
+  min-height: 34px;
+  padding: 0;
+  width: 34px;
+}
+
+.range-card[data-on] .range-card-go::before {
+  transform: translate3d(0, -100%, 0);
+  transition:
+    transform var(--btn-rise) var(--btn-rise-ease),
+    translate var(--btn-glide) var(--btn-glide-ease);
+  translate: -25% 0;
+}
+
+/* Filled: label and outline take the water's contrasting colour (above any
+   page's own colour for the link). */
+html :is(.session-detail-link, .hero-approach-link):focus-visible,
+html .range-card[data-on] .range-card-go {
+  border-color: var(--water);
+  color: var(--btn-ink-filled);
+  transition:
+    scale 0.3s var(--btn-ease),
+    color 0.35s ease 0.25s,
+    border-color 0.35s ease 0.25s;
+}
+
+@media (hover: hover) {
+  html :is(.session-detail-link, .hero-approach-link):hover:not([aria-disabled="true"]) {
+    border-color: var(--water);
+    color: var(--btn-ink-filled);
+    transition:
+      scale 0.3s var(--btn-ease),
+      color 0.35s ease 0.25s,
+      border-color 0.35s ease 0.25s;
+  }
+}
+
+:is(.session-detail-link, .hero-approach-link):focus-visible {
+  outline: 2px solid var(--btn-focus);
+  outline-offset: 3px;
 }
 
 /* Utility controls on the earlier pages (carousel circles, chips): a plain
@@ -5376,17 +5746,46 @@ a.outlet-map:focus-visible {
 /* Reduced motion: no rising water and nothing moves; hover and focus are a
    simple colour change (primary: the water colour; secondary: its tint). */
 @media (prefers-reduced-motion: reduce) {
-  :is(.session-request, .arrange-button, .header-cta)::before {
+  :is(
+    .session-request,
+    .arrange-button,
+    .header-cta,
+    .session-detail-link,
+    .hero-approach-link,
+    .range-card-go
+  )::before {
     display: none;
   }
 
-  :is(.session-request, .arrange-button, .header-cta),
-  :is(.session-request, .arrange-button, .header-cta) .arrow,
+  :is(
+    .session-request,
+    .arrange-button,
+    .header-cta,
+    .session-detail-link,
+    .hero-approach-link,
+    .range-card-go
+  ),
+  :is(
+      .session-request,
+      .arrange-button,
+      .header-cta,
+      .session-detail-link,
+      .hero-approach-link,
+      .range-card-go
+    )
+    .arrow,
   :is(.session-detail-link, .hero-approach-link, .treatments-skip) .arrow {
     transition: none;
   }
 
-  :is(.session-request, .arrange-button, .header-cta):is(:hover, :focus-visible) {
+  :is(
+    .session-request,
+    .arrange-button,
+    .header-cta,
+    .session-detail-link,
+    .hero-approach-link,
+    .range-card-go
+  ):is(:hover, :focus-visible) {
     background-color: var(--water);
   }
 
@@ -5396,6 +5795,7 @@ a.outlet-map:focus-visible {
       .header-cta,
       .session-detail-link,
       .hero-approach-link,
+      .range-card-go,
       .treatments-skip
     ):is(:hover, :focus-visible)
     .arrow {
@@ -5406,7 +5806,14 @@ a.outlet-map:focus-visible {
     animation: none;
   }
 
-  :is(.session-request, .arrange-button, .header-cta):active {
+  :is(
+    .session-request,
+    .arrange-button,
+    .header-cta,
+    .session-detail-link,
+    .hero-approach-link,
+    .range-card-go
+  ):active {
     scale: none;
   }
 }
@@ -5690,14 +6097,12 @@ a.outlet-map:focus-visible {
 /* The standard layout and the Relaxation showcase: only the selected one is
    in the layout here, so a phone never scrolls past empty room (from
    1024px they share one cell: see below). */
-.cshow-standard,
-.relax {
+.cshow-standard {
   animation: tshow-in 0.6s ease backwards;
   min-width: 0;
 }
 
-.cshow-standard:not([data-active]),
-.relax:not([data-active]) {
+.cshow-standard:not([data-active]) {
   display: none;
 }
 
@@ -6001,65 +6406,76 @@ a.outlet-map:focus-visible {
   margin-top: 6px;
 }
 
-/* ---- Relaxation (concerns/RelaxationShowcase.tsx): two services, equal,
-   side by side from 640px, set as the trials of the closing section
-   (styles/orchard-trials.css): a round photograph, then the words centred
-   beneath it. No cards, badges or banners. ---- */
-.relax {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-}
-
+/* ---- Relaxation (concerns/RelaxationShowcase.tsx): the other selections'
+   layout (.cshow-standard: photograph, then the words; side by side from
+   1024px). The words: the heading, a toggle between the two services, then
+   the chosen service's duration, name, description and action, the two in
+   one cell so nothing moves as they change. No price, cards or badges. ---- */
 .relax-title {
-  margin-top: 8px;
   max-width: 22em;
 }
 
-.relax-pair {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(26px, 4vh, 36px);
-  list-style: none;
-  margin: clamp(16px, 2.8vh, 26px) 0 0;
-  max-width: 1040px;
-  padding: 0;
-  width: 100%;
+/* The toggle: two sides in one fine pill; the chosen side holds a filled
+   thumb that slides between them. */
+.relax-toggle {
+  border: 1px solid color-mix(in srgb, var(--green) 35%, transparent);
+  border-radius: 100px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(16px, 2.6vh, 24px);
+  padding: 4px;
+  position: relative;
+  width: min(100%, 300px);
 }
 
-.relax-service {
-  align-items: center;
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  min-width: 0;
-  text-align: center;
+.relax-toggle-thumb {
+  background: var(--green);
+  border-radius: 100px;
+  inset: 4px auto 4px 4px;
+  pointer-events: none;
+  position: absolute;
+  transition: translate 0.45s var(--tshow-ease, ease);
+  translate: calc(var(--chosen, 0) * 100%) 0;
+  width: calc(50% - 4px);
 }
 
-/* A landscape photograph, the same for both. */
-.relax-photo {
-  aspect-ratio: 16 / 10;
-  border-radius: 18px;
-  flex: none;
-  overflow: hidden;
-  width: min(100%, 520px);
+.relax-toggle-option {
+  border-radius: 100px;
+  color: var(--green);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.25;
+  min-height: 42px;
+  padding: 8px 16px;
+  position: relative;
+  transition: color 0.35s ease;
 }
 
-.relax-photo img {
-  display: block;
-  height: 100%;
-  object-fit: cover;
-  width: 100%;
+.relax-toggle-option[aria-selected="true"] {
+  color: var(--cream);
 }
 
-.relax-words {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  padding: 18px clamp(0px, 1vw, 12px) 0;
+@media (hover: hover) {
+  .relax-toggle-option[aria-selected="false"]:hover {
+    color: color-mix(in srgb, var(--green) 70%, transparent);
+  }
 }
 
-.relax-ritual {
+.relax-toggle-option:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* The two services in one cell (each a .cshow-panel: the outgoing fades,
+   the incoming follows in, one line after another). */
+.relax-panels {
+  display: grid;
+  margin-top: clamp(18px, 3vh, 28px);
+}
+
+/* The duration, set as an eyebrow. */
+.relax-time {
   font-size: 12.5px;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -6073,49 +6489,40 @@ a.outlet-map:focus-visible {
   font-weight: 300;
   letter-spacing: var(--tracking-title);
   line-height: var(--leading-title);
-  margin-top: 6px;
-  /* Narrow enough that each service's name sets on two even lines. */
-  max-width: 13em;
+  margin-top: 8px;
   text-wrap: balance;
 }
 
 .relax-experience {
   font-size: clamp(16px, 1.2vw, 17px);
   line-height: var(--leading-copy);
-  margin-top: 8px;
-  max-width: 26em;
+  margin-top: 10px;
+  max-width: 27em;
   text-wrap: pretty;
 }
 
-/* The price, as the trial cards' price line. */
-.relax-price {
-  align-items: baseline;
-  column-gap: 0.7em;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  font-size: 16px;
-  line-height: 1.4;
-  margin-top: clamp(14px, 2vh, 20px);
-}
-
-.relax-price strong {
-  font-size: clamp(18px, 1.5vw, 21px);
-  font-weight: 500;
-}
-
-/* The duration beside it, after a divider. */
-.relax-price span::before {
-  content: "|";
-  margin-right: 0.7em;
-  opacity: 0.5;
-}
-
 .relax-cta {
-  margin-top: clamp(14px, 2vh, 20px);
+  margin-top: clamp(16px, 2.4vh, 22px);
   max-width: 100%;
   min-height: 46px;
   padding-block: 8px;
+  width: auto;
+}
+
+.cshow-panel > .relax-time {
+  --i: 1;
+}
+
+.cshow-panel > .relax-name {
+  --i: 2;
+}
+
+.cshow-panel > .relax-experience {
+  --i: 3;
+}
+
+.cshow-panel > .relax-cta {
+  --i: 5;
 }
 
 /* ---- Entrance, as the hero's steam clears (Concerns.tsx sets data-enter
@@ -6156,11 +6563,12 @@ a.outlet-map:focus-visible {
   animation: tshow-in 0.6s ease 0.5s backwards;
 }
 
-.concerns-stage[data-enter] :is(.cshow-figure, .relax-photo) {
+.concerns-stage[data-enter] .cshow-figure {
   animation: tshow-in 1s ease 0.5s backwards;
 }
 
-.concerns-stage[data-enter] :is(.cshow-panel[data-active], .relax-words) > * {
+.concerns-stage[data-enter] .cshow-panel[data-active] > *,
+.concerns-stage[data-enter] :is(.relax-title, .relax-toggle) {
   animation: tshow-in 0.7s ease calc(0.65s + var(--i, 0) * 0.08s) backwards;
 }
 
@@ -6168,44 +6576,6 @@ a.outlet-map:focus-visible {
 @media (min-width: 640px) {
   .cnav-name {
     font-size: 15px;
-  }
-
-  .relax-pair {
-    flex-direction: row;
-    gap: clamp(20px, 3vw, 44px);
-  }
-
-  /* The two services share one grid, so they line up whatever the length
-     of their words: photograph, name, description, price and button each
-     on a common line (as the closing section's trials). */
-  @supports (grid-template-rows: subgrid) {
-    .relax-pair {
-      column-gap: clamp(20px, 3vw, 44px);
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(5, auto);
-      row-gap: 0;
-    }
-
-    .relax-service {
-      align-items: start;
-      display: grid;
-      grid-row: span 5;
-      grid-template-rows: subgrid;
-      justify-items: center;
-    }
-
-    .relax-words {
-      display: contents;
-    }
-
-    .relax-words > * {
-      margin-inline: clamp(0px, 1vw, 12px);
-    }
-
-    .relax-name {
-      margin-top: 18px;
-    }
   }
 }
 
@@ -6232,8 +6602,7 @@ a.outlet-map:focus-visible {
 
   /* Both layouts share one cell, so the taller sets the height and the
      page beneath never moves as the selection changes. */
-  .cshow-standard,
-  .relax {
+  .cshow-standard {
     animation: none;
     grid-area: 1 / 1;
     transition:
@@ -6245,12 +6614,7 @@ a.outlet-map:focus-visible {
     display: grid;
   }
 
-  .relax:not([data-active]) {
-    display: flex;
-  }
-
-  .cshow-standard:not([data-active]),
-  .relax:not([data-active]) {
+  .cshow-standard:not([data-active]) {
     opacity: 0;
     transition:
       opacity 0.3s ease,
@@ -6279,10 +6643,6 @@ a.outlet-map:focus-visible {
 
   .cshow-panel {
     justify-content: center;
-  }
-
-  .relax-photo {
-    width: clamp(170px, var(--photo-h) - 150px, 330px);
   }
 }
 
@@ -6332,150 +6692,11 @@ a.outlet-map:focus-visible {
     min-height: 0;
   }
 
-  .cshow-standard,
-  .relax {
+  .cshow-standard {
     /* The photograph: the height that is left, less the room beneath it
        for the close-up (.cshow-note). */
     --photo-h: clamp(200px, 100cqh - 50px, 512px);
     min-height: 0;
-  }
-
-  /* Relaxation, as everywhere: each round photograph with its words
-     centred beneath it. The photographs give way first; the words keep
-     their size, each name on one line. */
-  .relax {
-    justify-content: center;
-  }
-
-  .relax-pair {
-    flex: 0 1 auto;
-    min-height: 0;
-  }
-
-  .relax-service {
-    min-height: 0;
-  }
-
-  .relax-photo {
-    width: clamp(120px, 100cqh - 370px, 330px);
-  }
-
-  .relax-words {
-    flex: none;
-    padding-top: 16px;
-  }
-
-  .relax-name {
-    max-width: none;
-  }
-
-  .relax-experience {
-    margin-top: 6px;
-  }
-
-  .relax-price,
-  .relax-cta {
-    margin-top: 12px;
-  }
-
-  /* In the shared grid the photographs take the height that is left, as
-     circles of one size. */
-  @supports (grid-template-rows: subgrid) {
-    .relax-pair {
-      grid-template-rows: minmax(120px, 330px) repeat(4, auto);
-    }
-
-    .relax-photo {
-      height: 100%;
-      width: auto;
-    }
-  }
-
-  /* Too little height for that (short laptop screens): the words move
-     beside each photograph, set from the left. The services still line
-     up: names at the top, prices and buttons at the foot. */
-  @container cshow (max-height: 469px) {
-    /* Set in a little at each side: clear of the back-to-top button,
-       which stays at the lower right while the section is held. */
-    .relax-pair {
-      align-items: center;
-      max-width: min(1200px, 100% - 56px);
-    }
-
-    .relax-service {
-      align-items: center;
-      flex-direction: row;
-      text-align: left;
-    }
-
-    .relax-photo {
-      width: clamp(150px, 17cqw, 220px);
-    }
-
-    .relax-words {
-      align-items: flex-start;
-      flex: 1 1 0;
-      min-width: 0;
-      padding: 0 0 0 clamp(18px, 2vw, 28px);
-    }
-
-    .relax-name {
-      margin-top: 0;
-      max-width: 13em;
-    }
-
-    .relax-price {
-      justify-content: flex-start;
-    }
-
-    .relax-cta {
-      padding-inline: 20px;
-      text-wrap: balance;
-    }
-
-    @supports (grid-template-rows: subgrid) {
-      /* Name, description (which takes the height to spare), price,
-         button. */
-      .relax-pair {
-        grid-template-rows: auto minmax(0, 1fr) auto auto;
-      }
-
-      .relax-service {
-        align-items: start;
-        column-gap: clamp(18px, 2vw, 28px);
-        grid-row: span 4;
-        grid-template-columns: auto minmax(0, 1fr);
-        justify-items: start;
-      }
-
-      .relax-photo {
-        align-self: center;
-        grid-column: 1;
-        grid-row: 1 / -1;
-        height: auto;
-        width: clamp(150px, 17cqw, 220px);
-      }
-
-      .relax-words > * {
-        grid-column: 2;
-        margin-inline: 0;
-      }
-
-      .relax-name {
-        margin-top: 0;
-      }
-
-      .relax-price {
-        margin-top: 0;
-        padding-top: 12px;
-      }
-
-      /* One height for the two buttons, should one label take two
-         lines. */
-      .relax-cta {
-        align-self: stretch;
-      }
-    }
   }
 
   /* Little height left (short laptop screens): the words take a wider
@@ -6514,171 +6735,6 @@ a.outlet-map:focus-visible {
     .relax-title {
       margin-top: 0;
     }
-
-    .relax-pair {
-      margin-top: 14px;
-    }
-
-    .relax-experience {
-      margin-top: 6px;
-    }
-
-    .relax-price {
-      padding-top: 10px;
-    }
-
-    .relax-cta {
-      margin-top: 10px;
-    }
-  }
-}
-
-/* ---- Relaxation in landscape (from 640px): the two services as rows,
-   one above the other, each a landscape photograph beside its words. From
-   1024px each row is three columns: photograph, name and description,
-   price and button. Later than the rules above, so it replaces their
-   side-by-side columns and round photographs at every height. ---- */
-@media (min-width: 640px) {
-  .relax-pair {
-    display: flex;
-    align-items: stretch;
-    flex: none;
-    flex-direction: column;
-    gap: 0;
-    max-width: 1100px;
-  }
-
-  .relax-service {
-    align-items: center;
-    column-gap: clamp(20px, 3vw, 44px);
-    display: grid;
-    flex: none;
-    grid-row: auto;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    grid-template-rows: none;
-    justify-items: start;
-    padding-block: clamp(12px, 2vh, 20px);
-    text-align: left;
-  }
-
-  .relax-service + .relax-service {
-    border-top: 1px solid rgb(from var(--green) r g b / 0.16);
-  }
-
-  .relax-photo {
-    align-self: center;
-    aspect-ratio: 16 / 10;
-    border-radius: 18px;
-    grid-column: 1;
-    grid-row: 1 / -1;
-    height: auto;
-    width: 100%;
-  }
-
-  .relax-words {
-    align-items: flex-start;
-    display: flex;
-    flex-direction: column;
-    grid-column: 2;
-    min-width: 0;
-    padding: 0;
-  }
-
-  .relax-words > * {
-    margin-inline: 0;
-  }
-
-  .relax-name {
-    margin-top: 0;
-    max-width: none;
-  }
-
-  .relax-experience {
-    max-width: 30em;
-  }
-
-  .relax-price {
-    justify-content: flex-start;
-    padding-top: 0;
-  }
-
-  /* One length for both buttons, whatever their labels. */
-  .relax-cta {
-    justify-content: center;
-    width: min(100%, 320px);
-  }
-}
-
-@media (min-width: 1024px) {
-  .relax-service {
-    grid-template-columns:
-      minmax(0, clamp(200px, (100cqh - 170px) * 0.8, 320px))
-      minmax(0, 1fr)
-      auto;
-    grid-template-rows: auto auto;
-  }
-
-  /* Both rows share one set of columns, so the two descriptions are the
-     same width and the two buttons (stretched to their column) the same
-     length: that of the longer label. */
-  @supports (grid-template-columns: subgrid) {
-    .relax-pair {
-      align-content: center;
-      display: grid;
-      grid-auto-rows: auto;
-      grid-template-rows: none;
-      grid-template-columns:
-        minmax(0, clamp(200px, (100cqh - 170px) * 0.8, 320px))
-        minmax(0, 1fr)
-        auto;
-    }
-
-    .relax-service {
-      grid-column: 1 / -1;
-      grid-template-columns: subgrid;
-    }
-  }
-
-  .relax-cta {
-    justify-content: center;
-    white-space: nowrap;
-    width: auto;
-  }
-
-  /* The words take the second and third columns: name over description,
-     then price over button, level with them. */
-  .relax-words {
-    display: contents;
-  }
-
-  .relax-name {
-    align-self: end;
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .relax-experience {
-    align-self: start;
-    grid-column: 2;
-    grid-row: 2;
-    margin-top: 8px;
-  }
-
-  .relax-price {
-    align-self: end;
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: end;
-    margin-top: 0;
-  }
-
-  /* Stretched to the shared column: both buttons one length. */
-  .relax-cta {
-    align-self: start;
-    grid-column: 3;
-    grid-row: 2;
-    justify-self: stretch;
-    margin-top: 12px;
   }
 }
 
@@ -6695,12 +6751,12 @@ a.outlet-map:focus-visible {
   .cshow-panel[data-active] > .cshow-care,
   .cshow-care .arrow,
   .cshow-standard,
-  .relax {
+  .relax-toggle-thumb,
+  .relax-toggle-option {
     transition: none;
   }
 
   .cshow-standard,
-  .relax,
   .cshow-link,
   .cshow-spot,
   .cshow-inset,
@@ -7074,7 +7130,9 @@ a.outlet-map:focus-visible {
   --flow: 0.9s cubic-bezier(0.65, 0, 0.35, 1);
   --range-top: calc(var(--header-top) + var(--header-h) + 140px);
   --dock-h: 96px;
-  --dock-gap: clamp(14px, 2.6svh, 28px);
+  /* The scene's padding at the foot: 10% of the screen (as at its top and
+     sides, SessionsAndRange.tsx). */
+  --dock-gap: 10svh;
   --fw: max(100vw, 100svh * 2560 / 1440);
   --fh: calc(var(--fw) * 1440 / 2560);
   /* On screens wider than the photograph it sits a little low, so the
@@ -7460,7 +7518,8 @@ a.outlet-map:focus-visible {
   position: absolute;
   right: 0;
   text-align: center;
-  top: calc(var(--header-top) + var(--header-h) + clamp(12px, 3vh, 32px));
+  /* 10% of the screen from the top, and always clear of the header. */
+  top: max(10svh, calc(var(--header-top) + var(--header-h) + 12px));
   z-index: 3;
 }
 
@@ -7504,15 +7563,10 @@ a.outlet-map:focus-visible {
   z-index: 2;
 }
 
+/* Open on the photograph: no glass box, just the three categories and
+   their line, on the plain backdrop beneath the bottles. */
 .range-dock {
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  backdrop-filter: blur(20px) saturate(150%);
-  background: rgb(250 245 235 / 0.7);
-  border: 1px solid rgb(255 255 255 / 0.5);
   border-radius: 22px;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.45),
-    0 10px 28px rgb(20 30 24 / 0.09);
   color: var(--green);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -7521,12 +7575,6 @@ a.outlet-map:focus-visible {
   position: relative;
   visibility: hidden;
   width: min(540px, 100vw - 32px);
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .range-dock {
-    background: rgb(250 245 235 / 0.96);
-  }
 }
 
 .range-category {
@@ -8007,6 +8055,10 @@ html[data-closing] .site-footer.site-footer {
   font-size: clamp(16px, 1.3vw, 19px);
   line-height: var(--leading-copy);
   margin-top: clamp(18px, 3svh, 32px);
+  /* A comfortable measure for a longer invitation (the outlet pages'
+     Before you travel); the homepage's two short lines are unchanged. */
+  max-width: 34em;
+  text-wrap: pretty;
 }
 
 .ritual-action {
@@ -8026,6 +8078,27 @@ html[data-closing] .site-footer.site-footer {
 .ritual-micro {
   font-size: 14px;
   margin-top: 22px;
+}
+
+/* A page's second action (the outlet pages: Compare all first visit
+   offers), quiet beneath the pill: cream text on a fine underline. */
+.ritual-link {
+  align-items: center;
+  color: var(--cream);
+  display: inline-flex;
+  font-size: 15px;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.ritual-link span {
+  border-bottom: 1px solid color-mix(in srgb, var(--cream) 55%, transparent);
+  padding-bottom: 2px;
+  transition: border-color 0.3s ease;
+}
+
+.ritual-link:is(:hover, :focus-visible) span {
+  border-color: var(--cream);
 }
 
 /* The branch motif closing the invitation, beneath the microcopy (linen,
@@ -8177,16 +8250,16 @@ html[data-closing] .site-footer.site-footer {
 }
 
 /* ===========================================================================
- * 05 Your KOMO Care Journey (CareJourney.tsx): a timed slideshow. The
- * heading; one photograph across the whole screen, which changes with the
- * stage; and a rail of the six stages, each with its number and a fine
- * line. The open stage shows its words and its line fills as its time runs
- * (the timer); when it is full the next stage opens.
+ * 05 Your KOMO Care Journey (CareJourney.tsx): the heading; one
+ * photograph across the whole screen, which changes with the stage; and a
+ * rail of the six stages, each with its number and a fine line. The open
+ * stage shows its words. On desktop the section is held on screen while
+ * the scroll moves through the six stages (the scroll lock, below), and the
+ * open stage's line fills with that scroll. No timer.
  *
  * The rules up to "Desktop" are the stacked composition (phones, tablets):
  * the photograph first, the rail beneath it. On desktop the rail lies
  * inside the photograph, over its left, on a pane of linen glass.
- * Nothing is pinned or scroll-driven.
  * ======================================================================== */
 .care {
   /* The colours of its neighbours: the products' backdrop above, Visit
@@ -8195,8 +8268,6 @@ html[data-closing] .site-footer.site-footer {
   --care-foot: var(--warm-ivory);
   --care-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --care-radius: 24px;
-  /* How long a stage stays open (set by CareJourney.tsx). */
-  --care-dwell: 6.5s;
   /* Where the page's content begins (the photograph runs past it to the
      screen's edges; what lies on it lines up with the heading). */
   --care-edge: max(var(--pad), calc(50vw - 620px));
@@ -8236,17 +8307,25 @@ html[data-closing] .site-footer.site-footer {
   text-wrap: balance;
 }
 
-/* ---- The slideshow: photograph, then the rail ---- */
+/* ---- The slideshow: the heading, the photograph, then the rail. The
+   pane (CareJourney.tsx) only becomes a box on desktop. ---- */
 .care-stage {
   display: grid;
   gap: clamp(22px, 4vh, 34px);
   grid-template-columns: minmax(0, 1fr);
-  margin-top: clamp(26px, 5vh, 48px);
+}
+
+.care-pane {
+  display: contents;
+}
+
+.care-head {
+  order: -2;
 }
 
 /* One frame, edge to edge of the screen, out of the composition's margins:
-   no corners. The photographs lie in it; the count and the pause button
-   sit on its lower edge. */
+   no corners. The photographs lie in it; the count sits on its lower
+   edge. */
 .care-figure {
   aspect-ratio: 4 / 3;
   isolation: isolate;
@@ -8282,8 +8361,7 @@ html[data-closing] .site-footer.site-footer {
 }
 
 /* Linen glass, of the product cards' family (.range-card). */
-.care-chip,
-.care-toggle {
+.care-chip {
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   backdrop-filter: blur(14px) saturate(130%);
   background: rgb(250 245 235 / 0.72);
@@ -8306,34 +8384,6 @@ html[data-closing] .site-footer.site-footer {
 
 .care-chip span {
   font-weight: 500;
-}
-
-.care-toggle {
-  align-items: center;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  height: 44px;
-  justify-content: center;
-  right: var(--care-edge);
-  transition: background 0.3s ease;
-  width: 44px;
-}
-
-.care-toggle:hover {
-  background: rgb(250 245 235 / 0.92);
-}
-
-.care-toggle:focus-visible {
-  outline: 2px solid var(--focus-bronze, var(--green));
-  outline-offset: 2px;
-}
-
-.care-toggle svg {
-  fill: currentColor;
-  height: 15px;
-  stroke-width: 1.5;
-  width: 15px;
 }
 
 /* ---- The rail: number, line, and the stage ---- */
@@ -8388,36 +8438,10 @@ html[data-closing] .site-footer.site-footer {
   scale: 1 1;
 }
 
-/* The timer. It waits (paused) unless the section says it may run. */
+/* The open stage's line: drawn in full; with the scroll lock, as far as
+   the scroll has come through its band (--care-band, CareJourney.tsx). */
 .care-step[data-state="active"] .care-step-fill {
-  animation: care-fill var(--care-dwell) linear forwards;
-  animation-play-state: paused;
-}
-
-.care[data-run] .care-step[data-state="active"] .care-step-fill {
-  animation-play-state: running;
-}
-
-/* A mouse over the slideshow, or the keyboard's focus inside it: the timer
-   waits, so nothing changes while it is being read or used. */
-@media (hover: hover) {
-  .care[data-run] .care-stage:hover .care-step-fill {
-    animation-play-state: paused;
-  }
-}
-
-.care[data-run] .care-stage:has(:focus-visible) .care-step-fill {
-  animation-play-state: paused;
-}
-
-@keyframes care-fill {
-  from {
-    scale: 1 0;
-  }
-
-  to {
-    scale: 1 1;
-  }
+  scale: 1 var(--care-band, 1);
 }
 
 .care-step-main {
@@ -8556,6 +8580,11 @@ html[data-closing] .site-footer.site-footer {
     --care-rail-w: clamp(310px, min(28vw, 36vw - var(--care-edge)), 400px);
   }
 
+  /* The photograph is the whole screen: no margins above or below. */
+  .care {
+    padding-block: 0;
+  }
+
   .care-stage {
     align-items: center;
   }
@@ -8564,74 +8593,145 @@ html[data-closing] .site-footer.site-footer {
     aspect-ratio: auto;
     grid-area: 1 / 1;
     height: 100%;
-    /* Deeper on larger screens, never much more than three quarters of
-       the screen's height. */
-    min-height: clamp(540px, 46vw, min(74vh, 900px));
+    min-height: 100svh;
     order: 0;
   }
 
-  /* Each photograph is drawn from the frame's left edge, wide enough for
-     its subject (--care-clear, how far across the photograph it begins:
-     CareJourney.tsx, FOCUS) to fall just right of the pane, at any screen
-     width; never narrower than the frame. */
-  .care-photo {
-    /* (Preflight caps an image at its container's width.) */
-    max-width: none;
-    object-position: var(--care-focus, 50% 50%);
-    right: auto;
-    width: max(100%, calc((var(--care-edge) + var(--care-rail-w) + 24px) / var(--care-clear, 9)));
+  /* Each photograph at its own shape (--care-ratio), as tall as the frame
+     (or wider than the frame where the screen is wider than it), slid
+     sideways so its subject (--care-clear of the way across:
+     CareJourney.tsx, FOCUS) begins just right of the pane, but never so
+     far that an edge of the frame shows. */
+  .care-figure {
+    container-type: size;
   }
 
-  /* The rail's pane, in the same cell as the photograph, centred in its
-     height, its left edge on the heading's. */
-  .care-rail {
+  .care-photo {
+    --care-w: max(100cqw, 100cqh * var(--care-ratio, 1.78));
+    --care-h: calc(var(--care-w) / var(--care-ratio, 1.78));
+    bottom: auto;
+    height: var(--care-h);
+    left: clamp(
+      100cqw - var(--care-w),
+      var(--care-edge) + var(--care-rail-w) + 24px - var(--care-clear, 0.3) * var(--care-w),
+      0px
+    );
+    /* (Preflight caps an image at its container's width.) */
+    max-width: none;
+    right: auto;
+    top: calc((100cqh - var(--care-h)) * var(--care-y, 0.4));
+    width: var(--care-w);
+  }
+
+  /* The pane: the heading, then the rail, on linen glass in the same cell
+     as the photograph, centred in its height (clear of the header), its
+     left edge on the page's content edge. */
+  .care-pane {
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     backdrop-filter: blur(18px) saturate(140%);
     background: rgb(244 240 231 / 0.84);
     border: 1px solid rgb(255 255 255 / 0.5);
     border-radius: var(--care-radius);
     box-shadow: 0 18px 50px rgb(20 28 22 / 0.12);
+    display: block;
     grid-area: 1 / 1;
-    margin-block: clamp(24px, 3vw, 44px);
-    padding: clamp(18px, 2vw, 26px) clamp(22px, 2.4vw, 32px);
+    margin-block: calc(var(--header-top) + var(--header-h) + 16px) clamp(24px, 3vw, 44px);
+    padding: clamp(20px, 2.2vw, 30px) clamp(22px, 2.4vw, 32px);
     position: relative;
     width: var(--care-rail-w);
     z-index: 2;
   }
 
-  /* The count beside the pause button, lower right: the rail has the left. */
-  .care-chip {
-    left: auto;
-    right: calc(var(--care-edge) + 44px + 10px);
+  /* In the pane: the heading at the pane's own scale, a fine rule
+     between it and the stages. */
+  .care-heading {
+    font-size: clamp(24px, 2.1vw, 32px);
+    max-width: none;
   }
 
-  .care-chip,
-  .care-toggle {
+  .care-head {
+    border-bottom: 1px solid rgb(from var(--green) r g b / 0.14);
+    margin-bottom: clamp(12px, 1.6vh, 18px);
+    padding-bottom: clamp(12px, 1.6vh, 18px);
+  }
+
+  /* The count, lower right: the rail has the left. */
+  .care-chip {
     bottom: clamp(16px, 2vw, 26px);
-  }
-
-  .care-chip {
-    /* Centred on the button's height. */
-    margin-bottom: 4px;
+    left: auto;
+    right: var(--care-edge);
   }
 }
 
-/* No timer: the open stage's line is simply drawn. */
-.care[data-still] .care-step[data-state="active"] .care-step-fill {
-  animation: none;
-  scale: 1 1;
+/* ---- The scroll lock (desktop screens tall enough to hold it, not with
+   reduced motion). The heading and the slideshow are held on screen, just
+   for --care-lock more scroll: six equal bands, one per stage, and the
+   open stage follows the band the scroll is in (CareJourney.tsx). The
+   held view is exactly one screen (100svh), from the top: the heading
+   clears the header, and the photograph takes the height it leaves, to
+   the screen's foot. ---- */
+@media (min-width: 1024px) and (min-height: 760px) {
+  .care:not([data-still]) {
+    --care-lock: 300svh;
+    /* After the last stage: the ease-out. The view is still held for this
+       much scroll, but moves up from rest, gathering speed until it moves
+       with the page as the hold ends (--care-out-y, CareJourney.tsx). It
+       travels half this distance, so the section beneath is drawn up by
+       that half: it meets the photograph's foot exactly as the hold ends,
+       never a gap, never over it. */
+    --care-out: 40svh;
+    margin-bottom: calc(var(--care-out) / -2);
+    padding-block: 0;
+  }
+
+  .care:not([data-still]) .care-view {
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    position: sticky;
+    top: 0;
+    translate: 0 calc(var(--care-out-y, 0) * -1px);
+  }
+
+  /* The length of the hold: room beneath the view, inside the section, for
+     it to stay held through. */
+  .care:not([data-still])::after {
+    content: "";
+    display: block;
+    height: calc(var(--care-lock) + var(--care-out));
+  }
+
+  .care:not([data-still]) .care-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .care:not([data-still]) .care-figure {
+    min-height: 0;
+  }
+
+  .care:not([data-still]) .care-pane {
+    margin-block: calc(var(--header-top) + var(--header-h) + 12px) clamp(14px, 2vh, 28px);
+  }
+
+  /* Parallax as the section leaves, after the last stage (--care-par: the
+     scroll past the six stages, px; CareJourney.tsx). The pane leaves
+     fastest, the heading a little ahead of the page, and the photograph
+     drifts down within its frame, slower than the page, as the deep
+     ground: scaled from its foot by as much as it drifts (--care-par-s),
+     so the frame's top edge is always covered. Transforms, not the
+     entrance's translate, so neither waits on the other. */
+  .care:not([data-still]) .care-pane {
+    transform: translateY(calc(var(--care-par, 0) * -0.4px));
+  }
+
+  .care:not([data-still]) .care-photos {
+    transform: translateY(calc(var(--care-par, 0) * 0.3px)) scale(var(--care-par-s, 1));
+    transform-origin: 50% 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .care-step-fill,
-  .care-step[data-state="active"] .care-step-fill {
-    animation: none;
-  }
-
-  .care-step[data-state="active"] .care-step-fill {
-    scale: 1 1;
-  }
-
   .care-photo,
   .care-photo[data-active],
   .care-step-body,
@@ -8983,13 +9083,13 @@ html[data-closing] .site-footer.site-footer {
 }
 
 .page-hero .hero-lead {
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
   font-size: clamp(16px, 1.3vw, 19px);
   max-width: 40ch;
 }
 
 .page-hero-note {
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
   font-size: 15px;
   line-height: 1.6;
   margin-top: 12px;

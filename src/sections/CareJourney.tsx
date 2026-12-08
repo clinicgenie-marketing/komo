@@ -1,28 +1,30 @@
 /* ---------------------------------------------------------------------------
- * 05 Your KOMO Care Journey: a timed slideshow.
+ * 05 Your KOMO Care Journey: a slideshow moved by the scroll.
  *
  * The first-visit journey (src/content/firstVisit.ts) as one composition:
  * the heading; on the left a rail of the six stages, each with its number
  * and a fine line; and one photograph across the whole screen, which
- * changes with the stage. On desktop the rail lies inside the photograph,
- * over its left, on a pane of linen glass (the panel family of the
- * sessions scene). The open stage shows its words; its line fills over DWELL
- * seconds (the timer) and, when full, the next stage opens and the
- * photograph crossfades. After the last stage it begins again. On phones
- * and tablets the photograph comes first and the rail follows beneath it.
+ * changes with the stage. On desktop the photograph fills the screen's
+ * height and the heading and the rail lie inside it, over its left, on one
+ * pane of linen glass (the panel family of the sessions scene). The open stage shows its words and the photograph
+ * crossfades to it. On phones and tablets the photograph comes first and
+ * the rail follows beneath it. There is no timer.
  *
- * THE TIMER is one CSS animation on the open stage's line: when it ends,
- * the next stage is chosen. It runs only while the section is on screen
- * and the tab is visible; it waits while a mouse is over the slideshow or
- * the keyboard's focus is inside it; and the button on the photograph
- * pauses and resumes it. With reduced motion there is no timer: the stages
- * change only when chosen.
+ * THE SCROLL LOCK (desktop screens tall enough, index.css; not with reduced
+ * motion): the heading and the slideshow are held on screen while the page
+ * scrolls a further --care-lock. That distance is six equal bands, one per
+ * stage: the open stage follows the band the scroll is in, and its line
+ * fills as the scroll crosses its band (--care-band). After the last stage
+ * the view eases out: still held, it starts up from rest and gathers speed
+ * until it moves with the page as the hold ends (--care-out-y), and its
+ * layers part in parallax: the pane leaves fastest, the photograph drifts
+ * slowest (--care-par). Elsewhere the page
+ * scrolls normally and a stage opens only when chosen.
  *
  * Any stage can be chosen at any time (click, tap, Enter, arrow keys, Home,
- * End); the timer carries on from there. Every open stage takes the height
- * of the longest, so the section never changes height as it plays.
- *
- * The page scrolls normally throughout: nothing is pinned or snapped.
+ * End); with the lock, the page moves to the middle of that stage's band,
+ * and the held view does not move. Every open stage takes the height of
+ * the longest, so the section never changes height.
  * ------------------------------------------------------------------------- */
 import { linkProps } from "@/content/routes";
 import {
@@ -34,7 +36,6 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from "react";
-import { Pause, Play } from "lucide-react";
 import { Arrow } from "@/components/Arrow";
 import { visitPhotos } from "@/content/firstVisit";
 import { mediaColor, mediaEntry, responsive } from "@/lib/media";
@@ -47,45 +48,68 @@ export const CARE_JOURNEY = {
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
-/** Drawn width of the photograph: the whole screen (on desktop up to a
-    third more: each is drawn wider than the frame, see FOCUS). */
-const PHOTO_SIZES = "(max-width: 1023px) 100vw, 135vw";
-
-/** Seconds a stage stays open before the next (index.css reads it as
-    --care-dwell). */
-const DWELL = 6.5;
+/** Drawn width of the photograph: the whole screen; on desktop the frame
+    fills the screen's height, so a wide photograph is drawn wider still
+    (up to about 1.4 screens for these 2.2:1 photographs). */
+const PHOTO_SIZES = "(max-width: 1023px) 100vw, 140vw";
 
 /**
  * How each photograph sits in its frame.
  *
- * Desktop: the frame is shallow and runs the whole width of the screen,
- * with the rail's glass pane over its left. `clear` is how far across the
- * photograph (0 to 1) its subject begins: the photograph is drawn wide
- * enough, from the frame's left edge, for that point to fall just right of
- * the pane (index.css, .care-photo), so nobody is hidden behind it at any
- * screen width. `wide` is the crop (CSS object-position) within that.
+ * Desktop: the frame is the whole screen, with the glass pane over its
+ * left. Each photograph is drawn at its own shape, the frame's height (or
+ * more, where the screen is wider than the photograph), and slid sideways
+ * so the point `clear` of the way across it (0 to 1, where its subject
+ * begins) falls just right of the pane, as far as it can without leaving
+ * an edge of the frame uncovered (index.css, .care-photo). `y`: where the
+ * spare height is cropped, if any (0 top, 1 bottom).
  *
- * Phones and tablets: `stacked`, the crop in the taller frame there.
+ * Phones and tablets: `stacked`, the crop (object-position) in the frame
+ * there.
  */
-type Focus = { wide: string; clear?: number; stacked: string };
+type Focus = { clear: number; y?: number; stacked: string };
 
 const FOCUS: Record<string, Focus> = {
-  // The consultant's face.
-  Scanning: { wide: "50% 24%", clear: 0.28, stacked: "34% 40%" },
-  // The close-up on the screen.
-  Imaging: { wide: "50% 36%", clear: 0.32, stacked: "42% 40%" },
-  // The consultant, with the visitor whole on the right.
-  Discussion: { wide: "50% 30%", clear: 0.31, stacked: "50% 40%" },
-  // The visitor's face, in profile.
-  Cleansing: { wide: "50% 34%", clear: 0.29, stacked: "62% 30%" },
-  // The therapist's hands and the visitor.
-  Massage: { wide: "50% 40%", clear: 0.34, stacked: "56% 40%" },
-  // The hand on the bottle.
-  Care: { wide: "50% 14%", clear: 0.4, stacked: "50% 30%" },
+  // The consultant with the scalp camera; the screen on the right.
+  Scanning: { clear: 0.27, stacked: "46% 40%" },
+  // The consultant showing the guest her scalp image on a tablet; the palm
+  // on the right.
+  Imaging: { clear: 0.24, y: 0.3, stacked: "50% 40%" },
+  // The consultant leaning in, the guest writing on the right.
+  Discussion: { clear: 0.2, stacked: "48% 40%" },
+  // The guest's face at the basin and the therapist's hands.
+  Cleansing: { clear: 0.33, stacked: "56% 40%" },
+  // The gua sha in the therapist's hands, over the eye pillow.
+  Massage: { clear: 0.3, stacked: "52% 40%" },
+  // The hand on the bottle and the guest's face.
+  Care: { clear: 0.28, stacked: "58% 40%" },
 };
-const DEFAULT_FOCUS: Focus = { wide: "50% 50%", stacked: "50% 50%" };
+const DEFAULT_FOCUS: Focus = { clear: 0.3, stacked: "50% 50%" };
 
 const pad = (value: number) => String(value).padStart(2, "0");
+
+/**
+ * The scroll lock, where there is one (index.css): the scroll position at
+ * which the view is first held and the length of the hold. Null where the
+ * section scrolls normally.
+ */
+function scrollLock(section: HTMLElement | null) {
+  const view = section?.querySelector<HTMLElement>(".care-view");
+  if (!view) return null;
+  const style = getComputedStyle(view);
+  if (style.position !== "sticky") return null;
+  // The hold: the six stages, then the ease-out (--care-out, in svh).
+  const total = parseFloat(getComputedStyle(section!, "::after").height);
+  const out =
+    (parseFloat(getComputedStyle(section!).getPropertyValue("--care-out")) / 100) *
+      window.innerHeight || 0;
+  const length = total - out;
+  if (!(length > 8)) return null;
+  const sectionTop = section!.getBoundingClientRect().top + window.scrollY;
+  const start =
+    sectionTop + parseFloat(getComputedStyle(section!).paddingTop) - parseFloat(style.top);
+  return { start, length, out };
+}
 
 export function CareJourney() {
   const id = useId();
@@ -94,42 +118,19 @@ export function CareJourney() {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const [active, setActive] = useState(0);
   /** Spoken once a visitor has chosen a stage (never on load, never by the
-      timer). */
+      scroll). */
   const [announcement, setAnnouncement] = useState("");
   const [still, setStill] = useState(() => window.matchMedia(REDUCED_MOTION).matches);
-  // The timer: wanted (the pause button), and able to run (the section on
-  // screen, the tab visible).
-  const [playing, setPlaying] = useState(true);
-  const [onScreen, setOnScreen] = useState(false);
   const count = visitPhotos.length;
+  // The stage the scroll last set, so a small scroll within one band never
+  // undoes a choice.
+  const band = useRef(0);
 
   useEffect(() => {
     const query = window.matchMedia(REDUCED_MOTION);
     const onChange = () => setStill(query.matches);
     query.addEventListener("change", onChange);
     return () => query.removeEventListener("change", onChange);
-  }, []);
-
-  // On screen: at least a third of the slideshow in view, in a visible tab.
-  useEffect(() => {
-    const section = sectionRef.current;
-    const stage = section?.querySelector(".care-stage");
-    if (!stage || !("IntersectionObserver" in window)) return;
-    let inView = false;
-    const sync = () => setOnScreen(inView && !document.hidden);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry.isIntersecting;
-        sync();
-      },
-      { threshold: 0.35 },
-    );
-    observer.observe(stage);
-    document.addEventListener("visibilitychange", sync);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-    };
   }, []);
 
   // Every open stage takes the height of the longest stage's words, so the
@@ -174,16 +175,76 @@ export function CareJourney() {
     };
   }, []);
 
-  /** A stage chosen by the visitor. */
+  // The scroll lock: the open stage follows the band the scroll is in, and
+  // its line fills across the band. One read per frame, only while
+  // scrolling.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (still || !section) return;
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const lock = scrollLock(section);
+      if (!lock) {
+        section.style.removeProperty("--care-band");
+        section.style.removeProperty("--care-out-y");
+        section.style.removeProperty("--care-par");
+        section.style.removeProperty("--care-par-s");
+        return;
+      }
+      // Parallax as the section leaves: the scroll past the six stages
+      // (index.css). Only while it can be on screen.
+      const past = Math.max(
+        0,
+        Math.min(window.innerHeight * 1.6, window.scrollY - lock.start - lock.length),
+      );
+      const figureH =
+        section.querySelector<HTMLElement>(".care-figure")?.offsetHeight || window.innerHeight;
+      section.style.setProperty("--care-par", past.toFixed(1));
+      section.style.setProperty("--care-par-s", (1 + (past * 0.3) / figureH).toFixed(4));
+      // The ease-out after the last stage: from rest, gathering speed until
+      // the view moves with the page as the hold ends (y = d² / 2·out, whose
+      // speed runs 0 to 1). Held at its end once the hold has let go.
+      const beyond = Math.max(0, Math.min(lock.out, window.scrollY - lock.start - lock.length));
+      section.style.setProperty(
+        "--care-out-y",
+        lock.out ? ((beyond * beyond) / (2 * lock.out)).toFixed(1) : "0",
+      );
+      const progress = Math.max(0, Math.min(1, (window.scrollY - lock.start) / lock.length));
+      const next = Math.min(count - 1, Math.floor(progress * count));
+      section.style.setProperty("--care-band", String(Math.min(1, progress * count - next)));
+      if (next === band.current) return;
+      band.current = next;
+      setActive(next);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    read();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [still, count]);
+
+  /** A stage chosen by the visitor. With the scroll lock, the page moves to
+      the middle of its band (the view is held, so nothing on screen jumps). */
   const select = (index: number) => {
     if (index === active) return;
+    band.current = index;
     setActive(index);
     setAnnouncement(`Step ${index + 1} of ${count}: ${visitPhotos[index].caption}`);
+    const lock = scrollLock(sectionRef.current);
+    if (lock && !still) {
+      window.scrollTo({
+        top: Math.round(lock.start + ((index + 0.5) / count) * lock.length),
+        behavior: "instant",
+      });
+    }
   };
-
-  /** The timer has run out on the open stage: on to the next, and round
-      again after the last. */
-  const advance = () => setActive((index) => (index + 1) % count);
 
   /** Arrow keys walk the stages; Home and End go to the first and last. */
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -199,97 +260,93 @@ export function CareJourney() {
     select(next);
   };
 
-  const running = !still && playing && onScreen;
-
   return (
     <section
       id="first-visit"
       className="care"
       ref={sectionRef}
       aria-labelledby="care-heading"
-      data-run={running || undefined}
       data-still={still || undefined}
-      style={{ "--care-dwell": `${DWELL}s` } as CSSProperties}
     >
       <div className="care-view">
-        <header className="care-head">
-          <p className="care-eyebrow">{CARE_JOURNEY.eyebrow}</p>
-          <h2 className="care-heading" id="care-heading">
-            {CARE_JOURNEY.title}
-          </h2>
-        </header>
-
         <div className="care-stage">
-          {/* The rail: the six stages, their timer and the open stage's
-              words. */}
-          <ol className="care-rail" ref={railRef}>
-            {visitPhotos.map((photo, index) => {
-              const current = index === active;
-              const links = photo.links?.filter((link) => link.href) ?? [];
-              return (
-                <li
-                  key={photo.caption}
-                  className="care-step"
-                  data-state={index < active ? "done" : current ? "active" : "upcoming"}
-                >
-                  <span className="care-step-number" aria-hidden="true">
-                    {pad(index + 1)}
-                  </span>
-                  {/* The stage's line. The open stage's fills as its time
-                      runs; when it is full the next stage opens. */}
-                  <span className="care-step-line" aria-hidden="true">
-                    <span
-                      className="care-step-fill"
-                      onAnimationEnd={current ? advance : undefined}
-                    />
-                  </span>
-                  <div className="care-step-main">
-                    <h3 className="care-step-title">
-                      <button
-                        ref={(node) => {
-                          buttons.current[index] = node;
-                        }}
-                        type="button"
-                        className="care-step-button"
-                        id={`${id}-step-${index}`}
-                        aria-expanded={current}
-                        aria-controls={`${id}-words-${index}`}
-                        onClick={() => select(index)}
-                        onKeyDown={(event) => onKeyDown(event, index)}
+          {/* The pane (desktop: linen glass over the photograph's left): the
+              eyebrow and heading, then the rail of the six stages and the
+              open stage's words. Phones: no pane; the heading leads, above
+              the photograph, and the rail follows beneath it. */}
+          <div className="care-pane">
+            <header className="care-head">
+              <p className="care-eyebrow">{CARE_JOURNEY.eyebrow}</p>
+              <h2 className="care-heading" id="care-heading">
+                {CARE_JOURNEY.title}
+              </h2>
+            </header>
+            <ol className="care-rail" ref={railRef}>
+              {visitPhotos.map((photo, index) => {
+                const current = index === active;
+                const links = photo.links?.filter((link) => link.href) ?? [];
+                return (
+                  <li
+                    key={photo.caption}
+                    className="care-step"
+                    data-state={index < active ? "done" : current ? "active" : "upcoming"}
+                  >
+                    <span className="care-step-number" aria-hidden="true">
+                      {pad(index + 1)}
+                    </span>
+                    {/* The stage's line. With the scroll lock, the open
+                      stage's fills as the scroll crosses its band. */}
+                    <span className="care-step-line" aria-hidden="true">
+                      <span className="care-step-fill" />
+                    </span>
+                    <div className="care-step-main">
+                      <h3 className="care-step-title">
+                        <button
+                          ref={(node) => {
+                            buttons.current[index] = node;
+                          }}
+                          type="button"
+                          className="care-step-button"
+                          id={`${id}-step-${index}`}
+                          aria-expanded={current}
+                          aria-controls={`${id}-words-${index}`}
+                          onClick={() => select(index)}
+                          onKeyDown={(event) => onKeyDown(event, index)}
+                        >
+                          <span className="sr-only">
+                            Step {index + 1} of {count}:{" "}
+                          </span>
+                          {photo.caption}
+                        </button>
+                      </h3>
+                      <div
+                        className="care-step-body"
+                        id={`${id}-words-${index}`}
+                        role="region"
+                        aria-labelledby={`${id}-step-${index}`}
+                        inert={!current}
                       >
-                        <span className="sr-only">
-                          Step {index + 1} of {count}:{" "}
-                        </span>
-                        {photo.caption}
-                      </button>
-                    </h3>
-                    <div
-                      className="care-step-body"
-                      id={`${id}-words-${index}`}
-                      role="region"
-                      aria-labelledby={`${id}-step-${index}`}
-                      inert={!current}
-                    >
-                      <div className="care-step-words">
-                        <p className="care-body">{photo.body}</p>
-                        {links.length ? (
-                          <ul className="care-links">
-                            {links.map((link) => (
-                              <li key={link.label}>
-                                <a className="session-detail-link" {...linkProps(link.href!)}>
-                                  {link.label} <Arrow />
-                                </a>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : null}
+                        <div className="care-step-words">
+                          <p className="care-body">{photo.body}</p>
+                          {links.length ? (
+                            <ul className="care-links">
+                              {links.map((link) => (
+                                <li key={link.label}>
+                                  <a className="session-detail-link" {...linkProps(link.href!)}>
+                                    {link.label} <Arrow />
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : null}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
 
           {/* One frame; the six photographs lie in it and crossfade. */}
           <div className="care-figure">
@@ -315,8 +372,9 @@ export function CareJourney() {
                     draggable={false}
                     style={
                       {
-                        "--care-focus": focus.wide,
+                        "--care-ratio": entry ? entry.width / entry.height : 16 / 9,
                         "--care-clear": focus.clear,
+                        "--care-y": focus.y ?? 0.4,
                         "--care-focus-stacked": focus.stacked,
                       } as CSSProperties
                     }
@@ -328,18 +386,6 @@ export function CareJourney() {
             <p className="care-chip" aria-hidden="true">
               <span>{pad(active + 1)}</span> / {pad(count)}
             </p>
-            {/* Pause and resume the timer (not offered with reduced motion,
-                where there is none). */}
-            {still ? null : (
-              <button
-                type="button"
-                className="care-toggle"
-                aria-label={playing ? "Pause the slideshow" : "Play the slideshow"}
-                onClick={() => setPlaying((value) => !value)}
-              >
-                {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-              </button>
-            )}
           </div>
         </div>
 

@@ -17,6 +17,7 @@ import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { SUBPAGE_PARENT, SUBPAGE_VISIT, type TreatmentSubpage } from "@/content/treatmentSubpages";
 import { linkProps } from "@/content/routes";
+import { treatmentDetailLinks } from "@/content/treatmentsPage";
 import { mediaColor, responsive } from "@/lib/media";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
@@ -130,6 +131,16 @@ export function TreatmentCategoryPage({ page }: { page: TreatmentSubpage }) {
                       ))}
                     </ul>
                   </>
+                ) : null}
+                {/* The treatment's own page, where it has one (the same
+                    links as the Treatments page). */}
+                {treatmentDetailLinks[treatment.name] ? (
+                  <a
+                    className="session-detail-link tc-detail-link"
+                    {...linkProps(treatmentDetailLinks[treatment.name].href)}
+                  >
+                    {treatmentDetailLinks[treatment.name].label} <Arrow />
+                  </a>
                 ) : null}
               </div>
             </section>

@@ -93,7 +93,8 @@
   font-size: 16px;
   grid-row: 5;
   line-height: var(--leading-copy);
-  margin-top: 8px;
+  /* Twice the old 8px under the title. */
+  margin-top: 16px;
   max-width: 24em;
   padding-inline: clamp(0px, 1vw, 12px);
   text-wrap: pretty;
@@ -125,6 +126,55 @@
 .trials-price span::before {
   content: "·";
   margin-right: 0.6em;
+}
+
+/* ---- The offer, wherever the collection is shown (the homepage, the
+   first visit selector, the outlet pages): the trial price large, "first
+   visit" small beside it on its baseline; the usual price and the length
+   beneath. The length is here, so the name sits straight under the arch. ---- */
+.trials-host .trials-grid .trials-name {
+  margin-top: clamp(18px, 2.6vh, 26px);
+}
+
+.trials-host .trials-grid[data-arch] .trials-name {
+  margin-top: 10px;
+}
+
+.trials-host .trials-offer {
+  align-items: center;
+  flex-direction: column;
+  margin-top: clamp(16px, 2.4vh, 24px);
+}
+
+.trials-offer-main {
+  align-items: baseline;
+  display: flex;
+  gap: 0.45em;
+}
+
+.trials-host .trials-offer-main strong {
+  color: var(--trials-ink);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(40px, 3.6vw, 54px);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.trials-host .trials-offer-main span {
+  color: var(--trials-ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.trials-host .trials-offer-main span::before {
+  content: none;
+}
+
+.trials-offer-usual {
+  color: var(--trials-quiet);
+  font-size: 14px;
+  margin-top: 6px;
 }
 
 .trials-action {
@@ -262,8 +312,7 @@
   :is(.trials-duration, .trials-name, .trials-description, .trials-price, .trials-action) {
   transition:
     opacity 0.55s ease calc(1.15s + var(--card, 0) * 0.1s + var(--row, 0) * 0.12s),
-    translate 0.55s var(--trials-ease)
-      calc(1.15s + var(--card, 0) * 0.1s + var(--row, 0) * 0.12s);
+    translate 0.55s var(--trials-ease) calc(1.15s + var(--card, 0) * 0.1s + var(--row, 0) * 0.12s);
 }
 
 .trials-description {

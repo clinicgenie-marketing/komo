@@ -105,6 +105,7 @@ export const sources = [
 
   // 05 Care Journey: the Scanning and Imaging steps.
   { src: "/images/scenes/scalp-consultation.png", profile: "card" },
+  { src: "/images/scenes/scalp-consultation-male.jpg", profile: "scene" },
   { src: "/images/scenes/scalp-analysis-workstation.png", profile: "card" },
 
   // 02 What brings you to KOMO?: the Oil balance and Hair changes concerns,
@@ -117,8 +118,26 @@ export const sources = [
   { src: "/images/scenes/concern-hair-changes.jpg", profile: "scene" },
   { src: "/images/scenes/concern-relaxation-waterfall.jpg", profile: "scene" },
 
-  // 05 Care Journey: the Care step.
+  // 05 Care Journey: the Care step (also the Signature page's hero).
   { src: "/images/scenes/journey-care.jpg", profile: "scene" },
+
+  // /first-visit/ Considered Care: beside "Before you choose".
+  { src: "/images/scenes/considered-care-products.jpg", profile: "scene" },
+
+  // The Signature treatment page's hero.
+  { src: "/images/scenes/signature-hero.jpg", profile: "hero" },
+
+  // The Waterfall treatment page's hero.
+  { src: "/images/scenes/waterfall-hero.png", profile: "hero" },
+
+  // 05 Care Journey: its six wide stage photographs, drawn up to 135vw.
+  { src: "/images/scenes/first-look-scanning.jpg", profile: "hero" },
+  { src: "/images/scenes/first-look-imaging.jpg", profile: "hero" },
+  { src: "/images/scenes/trial-moisturising-cuticle.jpg", profile: "scene" },
+  { src: "/images/scenes/first-look-discussion.jpg", profile: "hero" },
+  { src: "/images/scenes/first-look-cleansing.jpg", profile: "hero" },
+  { src: "/images/scenes/first-look-massage.jpg", profile: "hero" },
+  { src: "/images/scenes/first-look-care.jpg", profile: "hero" },
 
   // 05 Care Journey: the Basin step. Also /first-visit/'s hero (temporary),
   // drawn across most of the screen: the scene widths, up to 1920.
@@ -149,6 +168,10 @@ export const sources = [
     profile: "scene",
   },
   { src: "/images/location/holland-village/komo-holland-village-reception.png", profile: "scene" },
+  {
+    src: "/images/location/holland-village/komo-holland-village-waiting-lounge.jpg",
+    profile: "scene",
+  },
   {
     src: "/images/location/holland-village/komo-holland-village-styling-floor.jpg",
     profile: "scene",

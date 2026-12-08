@@ -101,13 +101,13 @@
   outline-offset: -2px;
 }
 
-/* The icon in its soft sage circle; open, the circle clears away and the
-   icon alone sits on the glass. */
+/* The icon in its soft sage leaf (--leaf-shape, index.css); open, the leaf
+   clears away and the icon alone sits on the glass. */
 .faqa-tile {
   align-items: center;
   background: rgb(from var(--sage) r g b / 0.7);
   border: 1px solid transparent;
-  border-radius: 50%;
+  border-radius: var(--leaf-shape);
   color: var(--green);
   display: flex;
   height: var(--faqa-tile);
@@ -203,7 +203,7 @@
 }
 
 .faqa-answer p {
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
   font-size: clamp(15px, 1.1vw, 16px);
   line-height: var(--leading-copy);
   max-width: 38em;

@@ -41,9 +41,9 @@
      there), so a fractional edge can never show as a line. */
   margin-block: -1px;
   overflow: hidden;
-  /* The same space above the closing pane (to the three buttons) and
-     beneath it (to the footer's wordmark): the foot's padding is that
-     space less the footer's own top padding (index.css, .footer-inner). */
+  /* The space beneath the three buttons to the footer's wordmark: the
+     foot's padding is that space less the footer's own top padding
+     (index.css, .footer-inner). */
   --trials-gap: clamp(64px, 9svh, 104px);
   padding: calc(var(--trials-rim) + clamp(56px, 9svh, 104px)) var(--pad)
     calc(var(--trials-gap) - clamp(24px, 4svh, 48px) + 13px);
@@ -148,8 +148,10 @@
   font-size: clamp(16px, 1.2vw, 18px);
   line-height: var(--leading-copy);
   margin: clamp(12px, 2vh, 18px) auto 0;
-  max-width: 40em;
-  text-wrap: pretty;
+  /* Two lines on screens wide enough: each sentence group on one line.
+     Narrower screens wrap, with even lines. */
+  max-width: 100%;
+  text-wrap: balance;
 }
 
 /* Each trial's own action: the secondary (outline) Water Ritual button in
@@ -165,78 +167,12 @@
   text-align: center;
 }
 
-.trials :is(.trials-choose, .trials-cta):focus-visible {
+.trials .trials-choose:focus-visible {
   outline: 2px solid var(--trials-ink);
   outline-offset: 3px;
 }
 
-/* ---- The general action and the voucher notes, in full ---- */
-/* The closing action and its notes, on a pane of frosted glass: the
-   ground and the water behind it blur softly through a faint linen tint. */
-.trials-closing {
-  -webkit-backdrop-filter: blur(18px) saturate(130%);
-  backdrop-filter: blur(18px) saturate(130%);
-  align-items: center;
-  background: linear-gradient(180deg, rgb(244 240 231 / 0.12), rgb(244 240 231 / 0.06));
-  border: 1px solid rgb(244 240 231 / 0.18);
-  border-radius: 24px;
-  box-shadow: inset 0 1px 0 rgb(244 240 231 / 0.14);
-  display: flex;
-  flex-direction: column;
-  /* As wide as the collection above it; the words inside keep their own
-     measure (.trials-notes). */
-  margin: var(--trials-gap) 0 0;
-  padding: clamp(24px, 3.4vw, 36px) clamp(20px, 3.4vw, 40px);
-  text-align: center;
-}
-
-/* No backdrop blur: a slightly fuller tint instead. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .trials-closing {
-    background: rgb(244 240 231 / 0.14);
-  }
-}
-
-/* The leaves (the footer's own stem) at the head of the pane, in linen. */
-.trials-motif {
-  color: var(--trials-ink);
-  margin-bottom: clamp(12px, 1.8vh, 18px);
-  opacity: 0.6;
-  width: clamp(20px, 1.8vw, 26px);
-}
-
-.trials-notes {
-  color: var(--trials-quiet);
-  display: grid;
-  font-size: 14px;
-  gap: 6px;
-  line-height: 1.55;
-  max-width: 44em;
-  text-wrap: pretty;
-}
-
-/* The first note, as the pane's heading (the trial names' h3 style). */
-.trials .trials-note-title {
-  color: var(--trials-ink);
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(20px, 1.8vw, 26px);
-  font-weight: 400;
-  line-height: var(--leading-title);
-  margin-bottom: 6px;
-  text-wrap: balance;
-}
-
-/* The voucher note beneath it: secondary copy (P2), one step below the
-   section's description size. */
-.trials-notes p {
-  font-size: clamp(14px, 1.05vw, 16px);
-  line-height: var(--leading-copy);
-}
-
-/* The action at the foot of the pane. */
-.trials-closing .trials-cta {
-  margin-top: clamp(20px, 2.8vh, 28px);
-}
+/* The name's place and each trial's offer: trial-collection.css. */
 
 /* ---- Organic Reveal: once, as the section comes into view (the
    photographs, arch and words: trial-collection.css).
@@ -246,9 +182,8 @@
      0.85 – 1.95s  the arch, drawn from the left; each dot arrives, with a
                    brief glow, as the line reaches it
      1.15 – 2.20s  each trial's words in four steps: duration and name,
-                   description, price, action
-     2.00 – 2.60s  the general action and the notes ---- */
-.trials[data-reveal="in"] :is(.trials-heading, .trials-intro, .trials-closing) {
+                   description, price, action ---- */
+.trials[data-reveal="in"] :is(.trials-heading, .trials-intro) {
   transition:
     opacity 0.6s ease var(--wait, 0s),
     translate 0.6s var(--trials-ease) var(--wait, 0s);
@@ -258,11 +193,7 @@
   --wait: 0.12s;
 }
 
-.trials[data-reveal="in"] .trials-closing {
-  --wait: 2s;
-}
-
-.trials[data-reveal="wait"] :is(.trials-heading, .trials-intro, .trials-closing) {
+.trials[data-reveal="wait"] :is(.trials-heading, .trials-intro) {
   opacity: 0;
   translate: 0 10px;
 }

@@ -414,11 +414,14 @@ export function SessionsAndRange() {
       const dockLeft = list.offsetLeft - list.offsetWidth / 2;
       const dockRight = dockLeft + list.offsetWidth;
       const dockTop = list.offsetTop - 14;
-      const stageFoot = stage.offsetHeight - frame.offsetTop;
-      const margin = Math.min(44, Math.max(16, stageW * 0.022));
-      // The cards' distance from the screen's sides: the page gutter
-      // (--pad in index.css), so they line up with the rest of the page.
-      const inset = Math.min(76, Math.max(22, stageW * 0.05));
+      const stageH = stage.offsetHeight;
+      const stageFoot = stageH - frame.offsetTop;
+      // The scene's padding: 10% of the screen all round. The cards keep
+      // 10% of its width from either side, and 10% of its height from its
+      // top and foot.
+      const margin = stageH * 0.1;
+      const roof = stageH * 0.1 - frame.offsetTop;
+      const inset = stageW * 0.1;
       const baseEm = Math.min(16, Math.max(14, stageW * 0.0085));
       const baseWidth = Math.min(300, Math.max(236, stageW * 0.2 - inset));
       // One try: the full descriptions or the short lines, at scale k.
@@ -442,7 +445,7 @@ export function SessionsAndRange() {
           if (!column.length) continue;
           const { left, right } = column[0].rect;
           const clear = (from: number, to: number) => right + 20 < from || left - 20 > to;
-          const ceiling = clear(headLeft, headRight) ? headTop : headFoot;
+          const ceiling = Math.max(roof, clear(headLeft, headRight) ? headTop : headFoot);
           const floor = clear(dockLeft, dockRight) ? stageFoot - margin : dockTop;
           const room = floor - ceiling;
           const total = column.reduce((sum, part) => sum + part.card.offsetHeight, 0);
@@ -843,8 +846,10 @@ export function SessionsAndRange() {
       <span className="range-card-body" data-copy="short">
         {shortLine(item.description)}
       </span>
+      {/* The arrow alone; the words are for screen readers. */}
       <span className="range-card-go">
-        <span>View product</span> <Arrow />
+        <span className="sr-only">View product</span>
+        <Arrow />
       </span>
       <span className="range-sweep" aria-hidden="true">
         <i />

@@ -1,6 +1,6 @@
 /**
- * Waterfall ambience for the hero: the recording "Mountain Audio - Garden
- * Waterfall" (bundled by Vite from this folder), looped through one volume
+ * Ambience for the hero: the recording "electroanimals - Soft Ambient"
+ * (bundled by Vite from this folder), looped through one volume
  * control that follows the hero's scroll.
  *
  * Set WATERFALL_SRC to null to fall back to the synthesised version, made in
@@ -11,9 +11,12 @@
  * Nothing plays until start() is called from a click (browsers require a
  * user gesture for sound).
  */
-import gardenWaterfall from "./Mountain Audio - Garden Waterfall.mp3";
+import heroMusic from "./forwebsite.mp3";
 
-export const WATERFALL_SRC: string | null = gardenWaterfall;
+/** The hero's sound: "forwebsite.mp3" (2026-12-08). The earlier tracks,
+    "electroanimals - Soft Ambient.mp3" and "Mountain Audio - Garden
+    Waterfall.mp3", are kept in this folder: import one here to go back. */
+export const WATERFALL_SRC: string | null = heroMusic;
 
 /** Full loudness: the recording is mastered, the synthesised noise is hot. */
 const MAX_GAIN = WATERFALL_SRC ? 0.6 : 0.32;

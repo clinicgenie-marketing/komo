@@ -9,7 +9,6 @@
  * layout that shows them.
  */
 import { images, type ImageSlot } from "@/content/images";
-import { VISIT_HREF } from "@/content/contact";
 
 export const OUTLETS_HEADING = "Find your KOMO";
 
@@ -32,13 +31,13 @@ export type Outlet = {
   text: string;
   /** Approved photograph of this outlet only; `null` shows the outlet's field. */
   photo: ImageSlot | null;
-  /** Further approved photographs of this outlet, shown after `photo` in the
-      section's gallery. */
+  /** Further approved photographs of this outlet. The section's gallery
+      opens on these and ends on `photo` (outletGallery). */
   more?: readonly ImageSlot[];
   /** The outlet's street map, shown beside its address (not in the
       gallery). */
   map?: ImageSlot;
-  /** What each gallery photograph shows, in gallery order (`photo` first):
+  /** What each gallery photograph shows, in gallery order (`photo` last):
       the thumbnail's label and the caption on the photograph. Plain
       descriptions of the pictures, nothing more. */
   labels?: readonly string[];
@@ -54,8 +53,7 @@ export type Outlet = {
   routes: { by: string; summary?: string; text: string }[];
 };
 
-const ORCHARD_ADDRESS =
-  "501 Orchard Road, #03-03A, LANDMARK Orchard, Singapore 238880. Formerly Wheelock Place.";
+const ORCHARD_ADDRESS = "501 Orchard Road, #03-03A, LANDMARK Orchard, Singapore 238880.";
 const HOLLAND_VILLAGE_ADDRESS =
   "7 Holland Village Way, #03-11, One Holland Village, Singapore 275748.";
 
@@ -65,31 +63,31 @@ export const ORCHARD_MAP_URL =
 export const HOLLAND_VILLAGE_MAP_URL =
   "https://www.google.com/maps/search/?api=1&query=KOMO+Scalp+Wellness+7+Holland+Village+Way+Singapore+275748";
 
-/** An outlet's gallery: its photograph, then any further ones. */
+/** An outlet's gallery: the further photographs, then its photograph (the
+    building), at the back (the owner, 8 December 2026). `photo` stays the
+    outlet's picture elsewhere (the Locations cards). */
 export const outletGallery = (outlet: Outlet): readonly ImageSlot[] =>
-  outlet.photo ? [outlet.photo, ...(outlet.more ?? [])] : [];
+  outlet.photo ? [...(outlet.more ?? []), outlet.photo] : [];
 
 export const outlets: Outlet[] = [
   {
     id: "orchard",
     name: "LANDMARK Orchard",
     text: ORCHARD_ADDRESS,
-    // The building first, then the outlet from its storefront inwards.
+    // The outlet from its storefront inwards, then the building last.
     photo: images.outlets.orchardGallery[0],
     more: [images.outlets.orchard, ...images.outlets.orchardGallery.slice(1)],
     map: images.outlets.maps.orchard,
     labels: [
-      "The building",
       "Storefront",
       "Waiting lounge",
       "Styling floor",
       "Consultation room",
       "Basin room",
       "Vanity",
+      "The building",
     ],
     focus: [
-      // The building's name on the facade.
-      { wide: "50% 48%", tall: "58% 50%" },
       // A very wide photograph: the lit sign at its top kept whole, the
       // reception desk beneath it.
       { wide: "50% 0%", tall: "62% 50%" },
@@ -98,14 +96,18 @@ export const outlets: Outlet[] = [
       // The desk, the screen and the chart above it.
       { wide: "50% 40%" },
       {},
-      // An upright photograph in a wide frame: the round mirror and the
-      // eucalyptus (the counter beneath falls outside the crop).
-      { wide: "50% 26%" },
+      // A wide photograph: the round mirror and chair on the left, the
+      // basin bed on the right; framed high so the mirror stays whole.
+      { wide: "50% 18%" },
+      // The building's name on the facade.
+      { wide: "50% 48%", tall: "58% 50%" },
     ],
     actions: [
       { label: "Get directions", href: ORCHARD_MAP_URL, external: true, pin: true },
       // To Section 08, Arrange your visit.
-      { label: "Request a Visit", href: VISIT_HREF, primary: true },
+      // The outlet's own page (the owner, 8 December 2026), worded as on
+      // the Locations cards (src/content/locationsPage.ts).
+      { label: "Visit the Orchard page", href: "/locations/landmark-orchard/", primary: true },
     ],
     intro:
       "Located in the heart of Orchard Road, our LANDMARK Orchard outlet offers a tranquil retreat from the city, with personalised head spa experiences, professional scalp analysis and dedicated scalp and hair care.",
@@ -113,7 +115,7 @@ export const outlets: Outlet[] = [
       {
         by: "By MRT",
         summary: "Orchard MRT · Exit 11 · 2–3 min walk.",
-        text: "Orchard MRT Station (NS22 / TE14), North-South Line and Thomson-East Coast Line. Recommended exit: Exit 11. Approximately 2–3 minutes’ walk to the mall. Follow the signs towards LANDMARK Orchard (formerly Wheelock Place) and proceed to Level 3.",
+        text: "Orchard MRT Station (NS22 / TE14), North-South Line and Thomson-East Coast Line. Recommended exit: Exit 11. Approximately 2–3 minutes’ walk to the mall. Follow the signs towards LANDMARK Orchard and proceed to Level 3.",
       },
       {
         by: "By Bus",
@@ -137,32 +139,41 @@ export const outlets: Outlet[] = [
     id: "hollandVillage",
     name: "One Holland Village",
     text: HOLLAND_VILLAGE_ADDRESS,
-    // The building first, then the outlet from its storefront inwards.
+    // The outlet from its storefront inwards, then the building last.
     photo: images.outlets.hollandVillageGallery[0],
     more: [images.outlets.hollandVillage, ...images.outlets.hollandVillageGallery.slice(1)],
     map: images.outlets.maps.hollandVillage,
     labels: [
-      "The building",
       "Storefront",
       "Reception",
+      "Waiting lounge",
       "Styling floor",
       "Basin room",
       "Private room",
+      "The building",
     ],
     focus: [
-      {},
       // The lit sign and the doors beneath it.
       { wide: "50% 6%", tall: "50% 50%" },
       // The desk and the sign above it; on phones, the desk.
       { wide: "50% 52%", tall: "38% 50%" },
+      // The KOMO name on the wall and the armchairs beneath it.
+      { wide: "50% 40%" },
       {},
       {},
+      {},
+      // The building.
       {},
     ],
     actions: [
       { label: "Get directions", href: HOLLAND_VILLAGE_MAP_URL, external: true, pin: true },
-      // The visit form, with Holland Village chosen.
-      { label: "Request a Visit", href: "/contact/?outlet=holland#visit-form", primary: true },
+      // The outlet's own page (the owner, 8 December 2026), worded as on
+      // the Locations cards (src/content/locationsPage.ts).
+      {
+        label: "Visit the Holland Village page",
+        href: "/locations/one-holland-village/",
+        primary: true,
+      },
     ],
     intro:
       "Nestled within the vibrant Holland Village neighbourhood, our One Holland Village outlet offers a relaxing environment for personalised head spa experiences, professional scalp analysis and scalp and hair wellness.",

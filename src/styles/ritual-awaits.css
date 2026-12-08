@@ -2,11 +2,12 @@
  * /first-visit/ 02.05 Your Ritual Awaits V1.0 ("The Moment of Choice"):
  * src/sections/first-visit/RitualAwaits.tsx. This section only.
  *
- * Palette only: the page's warm ivory throughout; --green for the heading,
- * the chosen trial and the dot; --accent-eucalyptus for the eyebrow, the
- * icons at rest, the line and its curve; --sage for the light and the
- * chosen trial's highlight; the glass is soft cream, as the Viewfinder's
- * dock (index.css, .outlet-dock / .range-dock).
+ * Shown inside the Final Ritual (its botanical green, curve and water):
+ * the words in its own cream type. Palette only: on the soft cream glass
+ * of the dock (as the Viewfinder's, index.css .outlet-dock), --green for
+ * the chosen trial and the dot, --accent-eucalyptus for the icons at rest,
+ * the line and its curve, --sage for the chosen trial's highlight. The
+ * CTA is the Final Ritual's inverse primary button.
  *
  * One number moves the choice: --fvr-pos, the chosen option's index. The
  * highlight, the curve and its dot, and the gap in the line all follow it,
@@ -22,90 +23,40 @@
   --fvr-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --fvr-glide: 0.45s;
   --fvr-radius: 24px;
-  --fvr-line: rgb(from var(--accent-eucalyptus) r g b / 0.55);
+  /* Deep green, firm enough to read on the fuller glass over the green. */
+  --fvr-line: rgb(from var(--green) r g b / 0.7);
   /* The line's height in the dock, and the curve's half-width. */
   --fvr-line-y: 24px;
   --fvr-crest: 56px;
   isolation: isolate;
-  overflow: clip;
   position: relative;
 }
 
-/* Continuing 02.04's ivory: a little less above (02.04 has its own space
-   beneath), a little more below for the move into the Final Ritual. */
-.fvr-inner {
-  display: grid;
-  justify-items: center;
-  padding-block: clamp(24px, 5vh, 56px) clamp(72px, 12vh, 128px);
-  text-align: center;
-}
-
-/* ---- Atmosphere: soft sage light behind the dock and along the foot,
-   and the maidenhair ground faint in the two lower corners ---- */
-.fvr-light {
-  background:
-    radial-gradient(ellipse 46% 34% at 50% 64%, rgb(from var(--sage) r g b / 0.7), transparent 72%),
-    radial-gradient(ellipse 60% 30% at 50% 82%, rgb(from var(--sage) r g b / 0.4), transparent 70%);
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
-  z-index: -2;
-}
-
-/* The ground's upper-left sprig, turned to each lower corner. */
-.fvr-fern {
-  aspect-ratio: 5 / 3;
-  background-position: 0 0;
-  background-repeat: no-repeat;
-  background-size: 240% auto;
-  bottom: 0;
-  filter: saturate(0.6);
-  /* Faded from the corner, and (turned over) out again before the
-     section's foot, so nothing meets the Final Ritual's edge. */
-  -webkit-mask-image:
-    radial-gradient(ellipse 100% 100% at 0 0, #000 24%, transparent 72%),
-    linear-gradient(transparent 4%, #000 46%);
-  mask-image:
-    radial-gradient(ellipse 100% 100% at 0 0, #000 24%, transparent 72%),
-    linear-gradient(transparent 4%, #000 46%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-  mix-blend-mode: multiply;
-  opacity: 0.5;
-  pointer-events: none;
-  position: absolute;
-  width: clamp(180px, 24vw, 400px);
-  z-index: -1;
-}
-
-.fvr-fern--left {
-  left: 0;
-  scale: 1 -1;
-}
-
-.fvr-fern--right {
-  right: 0;
-  scale: -1 -1;
-}
-
-/* ---- The words ---- */
-.fvr-eyebrow {
-  color: var(--accent-eucalyptus);
-  margin-bottom: 12px;
-  opacity: 1;
+/* ---- The words: the Final Ritual's own type (.ritual-eyebrow,
+   .ritual-heading, .ritual-lead, index.css), cream on its green ---- */
+.fvr {
+  width: 100%;
 }
 
 .fvr-title {
-  font-size: clamp(30px, 3.2vw, 46px);
+  /* A single question: a step smaller than the two-line invitation. */
+  font-size: clamp(34px, min(4.4vw, 8svh), 64px);
 }
 
 .fvr-lead {
   margin-inline: auto;
-  max-width: 32em;
+  max-width: 34em;
   text-wrap: pretty;
 }
 
-/* ---- The dock: one continuous pane of frosted glass ---- */
+/* The Final Ritual's copy column is 760px; the dock needs a little more. */
+.ritual-copy--page {
+  max-width: 900px;
+  width: 100%;
+}
+
+/* ---- The dock: one continuous pane of frosted glass, light on the
+   green ---- */
 .fvr-dock {
   border: 0;
   margin: clamp(28px, 4.6vh, 44px) 0 0;
@@ -118,7 +69,7 @@
 .fvr-glass {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
-  background: rgb(from var(--soft-cream) r g b / 0.62);
+  background: rgb(from var(--soft-cream) r g b / 0.86);
   border: 1px solid rgb(255 255 255 / 0.6);
   border-radius: var(--fvr-radius);
   box-shadow:
@@ -151,8 +102,10 @@
 
 /* The chosen trial's highlight: one, a third of the row, moved along. */
 .fvr-slide {
-  background: rgb(from var(--sage) r g b / 0.62);
+  /* Firm sage with a fine green edge: clear against the fuller glass. */
+  background: var(--sage);
   border-radius: calc(var(--fvr-radius) - 8px);
+  box-shadow: inset 0 0 0 1px rgb(from var(--green) r g b / 0.22);
   inset: 0 auto 0 0;
   opacity: 0;
   pointer-events: none;
@@ -167,7 +120,7 @@
 .fvr-line {
   --c: calc((var(--fvr-pos) + 0.5) * 100% / 3);
   background: var(--fvr-line);
-  height: 1px;
+  height: 1.5px;
   inset: var(--fvr-line-y) 0 auto;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
@@ -225,18 +178,19 @@
   fill: none;
   stroke: var(--fvr-line);
   stroke-linecap: round;
-  stroke-width: 1;
+  stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
 
 .fvr-dot {
   background: var(--green);
   border-radius: 50%;
-  height: 7px;
-  left: calc(50% - 3.5px);
+  box-shadow: 0 0 0 3px rgb(from var(--green) r g b / 0.16);
+  height: 9px;
+  left: calc(50% - 4.5px);
   position: absolute;
-  top: calc(4px - 3.5px);
-  width: 7px;
+  top: calc(4px - 4.5px);
+  width: 9px;
 }
 
 .fvr-dock[data-chosen] :is(.fvr-slide, .fvr-crest) {
@@ -302,7 +256,7 @@
 }
 
 .fvr-meta {
-  color: var(--charcoal);
+  color: var(--body-text, var(--charcoal));
   font-size: 14px;
   letter-spacing: 0.02em;
   opacity: 0.78;
@@ -357,7 +311,7 @@
 
 /* Room kept for the line, so choosing does not move what follows. */
 .fvr-hint {
-  color: var(--charcoal);
+  color: var(--cream);
   font-size: 14px;
   line-height: 1.5;
   margin-top: 10px;
@@ -389,8 +343,6 @@
 
 .fvr[data-reveal="wait"]
   :is(
-    .fvr-light,
-    .fvr-fern,
     .fvr-eyebrow,
     .fvr-title,
     .fvr-lead,
@@ -402,14 +354,6 @@
     .fvr-action
   ) {
   opacity: 0;
-}
-
-.fvr[data-reveal="in"] .fvr-light {
-  animation: fvr-in 1.2s ease backwards;
-}
-
-.fvr[data-reveal="in"] .fvr-fern {
-  animation: fvr-in 1.4s ease 0.1s backwards;
 }
 
 .fvr[data-reveal="in"] .fvr-eyebrow {
@@ -526,11 +470,6 @@
     scale: 1;
   }
 
-  .fvr-fern {
-    opacity: 0.4;
-    width: 46vw;
-  }
-
   .fvr-action,
   .fvr-cta {
     width: 100%;
@@ -546,4 +485,11 @@
   .fvr :is(.fvr-slide, .fvr-crest, .fvr-icon, .fvr-name, .fvr-ring, .fvr-ring::after) {
     transition: none;
   }
+}
+
+/* The Final Ritual's branch motif, closing the section beneath the CTA
+   (as beneath "Request a visit" elsewhere: .ritual-branch, index.css). */
+.fvr-branch {
+  display: block;
+  margin-inline: auto;
 }

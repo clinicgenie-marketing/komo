@@ -3,26 +3,21 @@
  * trial is right for you?" (src/sections/OrchardTrials.tsx), between
  * Google Reviews and the footer (in place of The Final Ritual).
  *
- * COPY: docs/content/KOMO_Orchard_Trials.md, word for word. Do not alter
+ * COPY: docs/content/KOMO_Orchard_Trials.md, word for word, except the
+ * three card descriptions, from "KOMO Homepage Concern Blocks Copy", and
+ * the intro, the client's own words (both 8 December 2026). Do not alter
  * names, durations, prices, descriptions or the voucher conditions here
  * without an approved change to that document.
  */
 import { images, type ImageSlot } from "@/content/images";
-import { HELP_SERVICE } from "@/content/contactPage";
 import type { TreatmentId } from "@/content/treatments";
 
 export const ORCHARD_TRIALS = {
   heading: "Which Orchard trial is right for you?",
-  intro:
-    "Signature and Waterfall are both S$58. Choose Signature to explore care for your scalp. Choose Waterfall for the warm water and massage. If it’s your hair lengths that need attention, choose Moisturising Cuticle.",
-  cta: {
-    label: "Find my first visit trial",
-    href: `/contact/?service=${HELP_SERVICE}&outlet=wheelock#visit-form`,
-  },
-  /** Shown in full beneath the action: never in a tooltip or behind a toggle. */
-  notes: [
-    "Your consultant explains the formula and full price before your session.",
-    "Your voucher gives you access to the stated trial price under the offer terms. The Orchard team confirms your appointment separately.",
+  /** Two lines, as given: set with a break between them. */
+  intro: [
+    "Try Signature for personalised scalp care or Waterfall for warm water and a slow scalp massage. Each is S$58.",
+    "For dry lengths, try Moisturising Cuticle.",
   ],
 };
 
@@ -39,6 +34,9 @@ export type OrchardTrial = {
   /** Where the photograph's crop is centred (CSS object-position). */
   focus: string;
   cta: { label: string; href: string };
+  /** The treatment's own page (src/content/individualTreatments.ts): where
+      the homepage's trial action leads. */
+  page: string;
 };
 
 /** The visit form, with LANDMARK Orchard, the treatment's category and its
@@ -53,44 +51,47 @@ export const orchardTrials: OrchardTrial[] = [
     duration: "45 min",
     name: "Signature Scalp Care",
     nameLines: ["Signature", "Scalp Care"],
-    description:
-      "One of six options: Hydrating, Oil Balancing, Soothing, Refreshing, Purifying or Strengthening.",
+    description: "Six scalp treatment options, matched gently to how your scalp feels.",
     trialPrice: "S$58 trial",
     usualPrice: "Usual S$198",
     image: images.sessions.signature,
-    focus: "55% 40%",
-    cta: { label: "Choose Signature", href: orchardTrialRequest("scalp-care", "Signature Scalp Care") },
+    focus: "60% 45%",
+    cta: {
+      label: "Choose Signature",
+      href: orchardTrialRequest("scalp-care", "Signature Scalp Care"),
+    },
+    page: "/treatments/scalp-care/signature/",
   },
   {
     id: "waterfall",
     duration: "50 min",
     name: "Aromatic Waterfall Relaxing Scalp Spa",
     nameLines: ["Aromatic Waterfall", "Relaxing Scalp Spa"],
-    description: "Aromatherapy, waterfall scalp massage and warm steam.",
+    description: "A head spa ritual of warm water, aromatherapy and gentle steam.",
     trialPrice: "S$58 trial",
     usualPrice: "Usual S$198",
     image: images.sessions.waterfall,
-    focus: "66% 50%",
+    focus: "50% 45%",
     cta: {
       label: "Choose Waterfall",
       href: orchardTrialRequest("scalp-spa", "Aromatic Waterfall Relaxing Scalp Spa"),
     },
+    page: "/treatments/head-spa/waterfall/",
   },
   {
     id: "moisturising-cuticle",
     duration: "65 min",
     name: "Moisturising Cuticle Hair Care",
     nameLines: ["Moisturising Cuticle", "Hair Care"],
-    description: "Care for dry, frizzy lengths.",
+    description: "A frizzy hair treatment that brings comfort back to dry lengths.",
     trialPrice: "S$88 trial",
     usualPrice: "Usual S$288",
-    // The Hair Care category's photograph (src/content/treatments.ts): no
-    // dedicated Moisturising Cuticle photograph is in the project yet.
-    image: images.basin.massage,
-    focus: "50% 50%",
+    image: images.sessions.moisturisingCuticle,
+    focus: "45% 45%",
     cta: {
       label: "Choose Moisturising Cuticle",
       href: orchardTrialRequest("hair-care", "Moisturising Cuticle Hair Care"),
     },
+    page: "/treatments/hair-care/moisturising-cuticle/",
   },
 ];

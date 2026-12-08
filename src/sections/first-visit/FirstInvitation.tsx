@@ -27,7 +27,7 @@
  * Copy and photograph: src/content/firstVisitPage.ts.
  * Styles: src/styles/first-invitation.css.
  * ------------------------------------------------------------------------- */
-import { useLayoutEffect, useRef, type CSSProperties } from "react";
+import { useLayoutEffect, useRef, type CSSProperties, type RefObject } from "react";
 import { Arrow } from "@/components/Arrow";
 import { firstVisitPage as page } from "@/content/firstVisitPage";
 import { mediaColor, mediaEntry, mediaUrl, responsive } from "@/lib/media";
@@ -51,14 +51,16 @@ const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 /** Longest the frost waits for the photograph before clearing anyway. */
 const PHOTO_WAIT = 1400;
 
-export function FirstInvitation() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const photoRef = useRef<HTMLImageElement>(null);
-  const { intro } = page;
-  const entry = mediaEntry(intro.image.src);
-
-  // Frost to clarity: the photograph is veiled before the first paint and
-  // clears once it has arrived (or after a short wait, whichever is first).
+/**
+ * Frost to clarity: the photograph is veiled before the first paint and
+ * clears once it has arrived (or after a short wait, whichever is first):
+ * `data-photo` "wait" then "in" on the section (first-invitation.css). Also
+ * the individual treatment pages' hero (src/sections/treatment/TreatmentHero.tsx).
+ */
+export function usePhotoFrost(
+  sectionRef: RefObject<HTMLElement | null>,
+  photoRef: RefObject<HTMLImageElement | null>,
+) {
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const photo = photoRef.current;
@@ -90,7 +92,16 @@ export function FirstInvitation() {
       photo.removeEventListener("error", ready);
       delete section.dataset.photo;
     };
-  }, []);
+  }, [sectionRef, photoRef]);
+}
+
+export function FirstInvitation() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const photoRef = useRef<HTMLImageElement>(null);
+  const { intro } = page;
+  const entry = mediaEntry(intro.image.src);
+
+  usePhotoFrost(sectionRef, photoRef);
 
   /**
    * "Find my first visit trial": the browser's own jump to the anchor (the
@@ -161,15 +172,6 @@ export function FirstInvitation() {
             {intro.action.label} <Arrow down />
           </a>
         </div>
-      </div>
-
-      {/* The hero's half of the transition into 02.02: a fine organic line
-          from the page's edge to a dot at its centre. */}
-      <div className="fvi-foot" aria-hidden="true">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-          <path d="M0 8C22 8 34 30 50 54C63 73.5 78 92 100 92" vectorEffect="non-scaling-stroke" />
-        </svg>
-        <span className="fvi-dot" />
       </div>
     </section>
   );
