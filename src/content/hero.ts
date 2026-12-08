@@ -6,8 +6,8 @@ export const hero = {
   title: "A closer look at your scalp",
   /** `\n` starts a new line. */
   lead: "Roots that feel oily by lunch. Ends that catch between your fingers. Or simply the wish for warm water, a scalp massage and a little time with your eyes closed.\n\nAt KOMO Orchard, we start there.",
-  primary: { label: "Explore treatments", href: "/treatments/" },
-  secondary: { label: "Request a visit", href: "/first-visit/#visit-form" },
+  primary: { label: "Explore my concern", href: "/treatments/" },
+  secondary: { label: "Find my Orchard trial from S$58", href: "/contact/#visit-form" },
 };
 
 /**
@@ -35,7 +35,7 @@ export const heroConcerns = {
       spot: { x: 0.672, y: 0.275 },
       image: {
         src: "/images/concerns/thinning-parting.jpg",
-        alt: "A woman’s hair seen from the front and above, the parting wider towards the hairline",
+        alt: "Two hands part a woman’s dark hair along the middle, showing the scalp along the parting",
       },
     },
     {
@@ -45,7 +45,7 @@ export const heroConcerns = {
       spot: { x: 0.589, y: 0.394 },
       image: {
         src: "/images/concerns/oily-itchy-scalp.jpg",
-        alt: "A woman’s dark hair seen from the front and above, the roots along the parting with a slight sheen",
+        alt: "A woman lifts her dark hair at the parting with her fingertips, looking down",
       },
     },
     {
@@ -55,7 +55,7 @@ export const heroConcerns = {
       spot: { x: 0.589, y: 0.51 },
       image: {
         src: "/images/concerns/dry-flaking-scalp.jpg",
-        alt: "A man’s dark hair seen from the front and above, with small fine flakes along the parting",
+        alt: "Dark hair seen from directly above, with small white flakes along the parting",
       },
     },
   ],

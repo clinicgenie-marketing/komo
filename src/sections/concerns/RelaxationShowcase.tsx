@@ -7,12 +7,11 @@
  * service is its own block: photograph, ritual, name, its own paragraph
  * (which states its duration and price) and its own action.
  *
- * FUNCTIONAL LAYOUT, NOT THE FINAL DESIGN. Both services have equal weight,
- * side by side from 640px and stacked on phones. The proposed "Expanding
- * Ritual" interaction (60:40 on hover, the experiential heading "Two ways
- * to unwind.") waits for visual approval. It can be built here without
- * touching the rest of the section: each block already carries
- * `data-service`, and the pair is one flex row (index.css, `.relax-pair`).
+ * Both services have equal weight, in landscape: from 640px each is a row,
+ * one above the other, its landscape photograph beside its words; from
+ * 1024px each row is three columns (photograph; name and description;
+ * price and button). Stacked on phones (index.css, "Relaxation in
+ * landscape"). Each block carries `data-service`.
  *
  * The two prices are different kinds (a first-visit price and an à la carte
  * price): each is stated in its own service's words, never as an offer.
@@ -22,7 +21,7 @@ import { Arrow } from "@/components/Arrow";
 import { mediaColor, mediaEntry, responsive } from "@/lib/media";
 
 /** Drawn width of one service's photograph (css px). */
-const PHOTO_SIZES = "(max-width: 639px) 92vw, (max-width: 1023px) 46vw, min(40vw, 560px)";
+const PHOTO_SIZES = "(max-width: 639px) 92vw, (max-width: 1023px) 38vw, 340px";
 
 export function RelaxationShowcase({
   relaxation,
@@ -63,10 +62,7 @@ export function RelaxationShowcase({
                   <strong>{service.price}</strong>
                   <span>{service.minutes} min</span>
                 </p>
-                <a
-                  className="arrange-button arrange-button--outline relax-cta"
-                  href={service.cta.href}
-                >
+                <a className="arrange-button relax-cta" href={service.cta.href}>
                   {service.cta.label}
                   <Arrow />
                 </a>

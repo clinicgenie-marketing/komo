@@ -7,7 +7,9 @@
  * a little towards it, over a fine underline); choosing another outlet
  * sends the curve flowing along the edge to it. A small frosted glass dock
  * of the outlet's photographs hangs from the photograph's bottom edge (a
- * quarter of it over the photograph); beneath it, the address and actions.
+ * quarter of it over the photograph); beneath it, the outlet's street map
+ * as a small card, with the address, the way by MRT and the actions beside
+ * it.
  *
  * The photographs show themselves: the selected outlet's gallery plays on
  * its own, crossfading in place, with a fine line under the dock's current
@@ -44,11 +46,13 @@ import {
 } from "react";
 import { Maximize2, X } from "lucide-react";
 import { Arrow } from "@/components/Arrow";
+import { Pin } from "@/components/Pin";
 import { Motif } from "@/components/Motif";
 import { SIZES, mediaColor, mediaEntry, responsive } from "@/lib/media";
 import { crossfadeTo, stopCrossfade } from "@/lib/crossfade";
 import { VISIT_ANCHOR } from "@/content/contact";
 import { OUTLETS_HEADING, outletGallery, outlets, type OutletId } from "@/content/outlets";
+import type { ImageSlot } from "@/content/images";
 import { setActiveOutlet, useActiveOutlet } from "@/lib/outletChoice";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
@@ -74,6 +78,43 @@ function swipeOf(from: { x: number; y: number }, event: ReactPointerEvent) {
   const dy = event.clientY - from.y;
   if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.4) return 0;
   return dx < 0 ? -1 : 1;
+}
+
+/** Drawn width of an outlet's map card (css px). */
+const MAP_SIZES = "(max-width: 639px) 92vw, 380px";
+
+/** An outlet's street map: a small card; a link to its directions where
+    the outlet has them. */
+function OutletMap({ map, name, href }: { map: ImageSlot; name: string; href?: string }) {
+  const entry = mediaEntry(map.src);
+  const picture = (
+    <img
+      {...responsive(map.src, MAP_SIZES)}
+      width={entry?.width}
+      height={entry?.height}
+      alt={map.alt}
+      loading="lazy"
+      decoding="async"
+      draggable={false}
+    />
+  );
+  const style = { backgroundColor: mediaColor(map.src) };
+  return href ? (
+    <a
+      className="outlet-map"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Map of ${name}: get directions in Google Maps`}
+      style={style}
+    >
+      {picture}
+    </a>
+  ) : (
+    <div className="outlet-map" style={style}>
+      {picture}
+    </div>
+  );
 }
 
 export function Outlets() {
@@ -347,6 +388,9 @@ export function Outlets() {
         <div
           className="outlet-frame"
           ref={frameRef}
+          // The curve sits under the selected name: under the last, it can
+          // reach the top right corner (index.css, .outlet-expand).
+          data-curve-end={index === outlets.length - 1 || undefined}
           onPointerDown={(event) => {
             if (event.pointerType === "mouse" || count < 2) return;
             swipe.current = { x: event.clientX, y: event.clientY };
@@ -535,24 +579,41 @@ export function Outlets() {
                 ? { id: panelId, role: "tabpanel", "aria-labelledby": `${id}-tab-${item.id}` }
                 : { "aria-hidden": true, inert: true })}
             >
-              <p>{item.text}</p>
-              {item.actions.length ? (
-                <ul className="outlet-actions">
-                  {item.actions.map((action) => (
-                    <li key={action.label}>
-                      <a
-                        className={action.primary ? "session-request" : "session-detail-link"}
-                        href={action.href}
-                        {...(action.external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                      >
-                        {action.label} <Arrow />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+              {/* The outlet's street map: a small card beside the address.
+                  Where there are directions, it opens them too. */}
+              {item.map ? (
+                <OutletMap
+                  map={item.map}
+                  name={nameParts(item.name)[0]}
+                  href={item.actions.find((action) => action.pin)?.href}
+                />
               ) : null}
+              <div className="outlet-where">
+                <p className="outlet-address">{item.text}</p>
+                {item.routes[0]?.summary ? (
+                  <p className="outlet-route">
+                    <span>{item.routes[0].by}</span> {item.routes[0].summary}
+                  </p>
+                ) : null}
+                {item.actions.length ? (
+                  <ul className="outlet-actions">
+                    {item.actions.map((action) => (
+                      <li key={action.label}>
+                        <a
+                          className={action.primary ? "session-request" : "session-detail-link"}
+                          href={action.href}
+                          {...(action.external
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
+                        >
+                          {action.pin ? <Pin /> : null}
+                          {action.label} <Arrow />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
             </div>
           );
         })}

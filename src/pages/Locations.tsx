@@ -14,6 +14,7 @@
  * Copy, outlets and links: src/content/locationsPage.ts.
  * Styles: src/styles/locations-page.css.
  * ------------------------------------------------------------------------- */
+import { useEffect } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { LeafGround } from "@/components/LeafGround";
@@ -136,6 +137,18 @@ function OutletCard({ outlet }: { outlet: LocationOutlet }) {
 }
 
 export function LocationsPage() {
+  // Arriving at /locations/#loc-<outlet> (P002's "See Orchard MRT and bus
+  // directions"): the card does not exist until the page has rendered, so
+  // the browser's own jump finds nothing. Go to it, its "Getting here" open.
+  useEffect(() => {
+    const target = decodeURIComponent(window.location.hash.slice(1));
+    const heading = target ? document.getElementById(target) : null;
+    if (!heading) return;
+    const routes = heading.closest("article")?.querySelector<HTMLDetailsElement>(".loc-routes");
+    if (routes) routes.open = true;
+    heading.closest("article")?.scrollIntoView({ behavior: "instant", block: "start" });
+  }, []);
+
   return (
     <LazyMotion features={domAnimation} strict>
       <SiteHeader />

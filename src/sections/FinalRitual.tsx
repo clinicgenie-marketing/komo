@@ -162,7 +162,7 @@ export function FinalRitual() {
             <span />
             <span />
           </span>
-          <a className="session-request ritual-cta" href="/first-visit/#visit-form">
+          <a className="session-request ritual-cta" href="/contact/#visit-form">
             Request a visit <Arrow />
           </a>
         </div>

@@ -83,10 +83,9 @@ export const visitPhotos: VisitPhoto[] = [
     body: "For Meridian, that means massage and gua sha.",
     chapter: "basin",
   },
-  // The approved wide treatment still: the therapist's hands, with the
-  // Scalp Oil Balancing Essence bottle on the left.
+  // The therapist mists Scalp Balancing Essence onto the guest's scalp.
   {
-    ...images.basin.treatment,
+    ...images.basin.care,
     caption: "Care",
     body: "If you have an ingredient in mind, this is a good moment to see the bottle.",
     chapter: "basin",

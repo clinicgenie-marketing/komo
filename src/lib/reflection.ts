@@ -120,10 +120,12 @@ const boxOf = (el: HTMLElement) => {
   };
 };
 
+// The page's own width, without the scrollbar: the size of Section 03's
+// photograph, so the copy lands exactly on it.
 const fullScreen = () => ({
   left: 0,
   top: 0,
-  width: window.innerWidth,
+  width: document.documentElement.clientWidth,
   height: window.innerHeight,
   borderRadius: "0px",
 });
@@ -177,7 +179,12 @@ export function enterReflection(options: {
     timeline.kill();
     if (active === timeline) active = null;
     gsap.to(rest, { opacity: 1, duration: 0.3, ease: "sine.out", clearProps: "opacity" });
-    gsap.to(frame, { opacity: 0, duration: 0.3, ease: "sine.out", onComplete: () => frame.remove() });
+    gsap.to(frame, {
+      opacity: 0,
+      duration: 0.3,
+      ease: "sine.out",
+      onComplete: () => frame.remove(),
+    });
     window.dispatchEvent(new Event(REFLECTION_CANCELLED));
   });
   if (label) active.to(label, { opacity: 0, duration: 0.3, ease: "sine.out" }, 0);
@@ -233,7 +240,11 @@ export function leaveReflection(options: {
       const rest = options.fade?.() ?? [];
       gsap.set(rest, { opacity: 0 });
       active?.to(frame, { ...boxOf(photo), duration: ENTER_S, ease: "power2.inOut" });
-      active?.to(rest, { opacity: 1, duration: 0.5, ease: "sine.in", clearProps: "opacity" }, `-=${0.5}`);
+      active?.to(
+        rest,
+        { opacity: 1, duration: 0.5, ease: "sine.in", clearProps: "opacity" },
+        `-=${0.5}`,
+      );
       if (label) active?.to(label, { opacity: 1, duration: 0.3, ease: "sine.in" }, "-=0.3");
       active?.add(finish);
     });

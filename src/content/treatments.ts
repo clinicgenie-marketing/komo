@@ -43,7 +43,14 @@ export const TREATMENTS_HEADING = "What brings you in?";
     docs/content/KOMO_Homepage_Content.md); confirm or replace. */
 export const TREATMENTS_LEAD =
   "Choose the area you’d like to focus on, and see the care that suits it.";
-export const BACK_TO_TREATMENTS = "Back to treatments";
+/** Section 03 (the solutions) back to Section 02 (the problems). */
+export const BACK_TO_TREATMENTS = "Back to problems";
+/** Section 03's eyebrow: the treatments are the solutions. */
+export const SOLUTIONS_EYEBROW = "Solutions";
+/** Before the concern's own words, when Section 03 was opened from one. */
+export const ANSWER_LEAD = "For";
+/** Beside the session that answers that concern. */
+export const ANSWER_TAG = "Your answer";
 /** Section 03: the link from a treatment's sessions to its own page. */
 export const LEARN_MORE = "Learn more";
 /** Each treatment's page (src/content/treatmentSubpages.ts); Featured

@@ -3,8 +3,8 @@
  * headed "What brings you to KOMO?" (src/sections/Concerns.tsx).
  *
  * Five concerns on one straight line. The first four are scalp and hair
- * concerns, shown in the standard layout (photograph, close-up, words and a
- * care recommendation). The fifth, Relaxation, is not a concern but a
+ * concerns, shown in the standard layout (photograph, words and a care
+ * recommendation). The fifth, Relaxation, is not a concern but a
  * showcase of two Scalp SPA services, with its own layout
  * (src/sections/concerns/RelaxationShowcase.tsx).
  *
@@ -15,7 +15,6 @@
  * and the two ritual names are from the Problems & Concerns brief.
  */
 import { images, type ImageSlot } from "@/content/images";
-import { heroConcerns } from "@/content/hero";
 import { TREATMENT_PAGES, type TreatmentId } from "@/content/treatments";
 
 export const CONCERN_DISCOVERY = {
@@ -51,12 +50,16 @@ export type Concern = {
   image: ImageSlot;
   /** Where the photograph's crop is centred (CSS object-position). */
   focus: string;
-  /** Absent where no approved close-up exists: no hotspot, line, inset or
-      AI illustration note. */
+  /** A point on the photograph, a line and an inset close-up. Not in use:
+      every concern shows its photograph alone. */
   closeUp?: ConcernCloseUp;
   /** The care to explore: the action as the copy words it, the treatment
       category it opens (Section 03) and that category's page. */
   care: { label: string; treatment: TreatmentId; href: string };
+  /** The answer in Section 03 (Solutions): the sessions and options of that
+      treatment that speak to this concern, by their menu names
+      (src/content/treatments.ts). They are marked there. */
+  answer: { sessions?: string[]; options?: string[] };
 };
 
 export type RelaxationService = {
@@ -89,17 +92,15 @@ export type Relaxation = {
   services: [RelaxationService, RelaxationService];
 };
 
-/** The AI illustration note, shown with every scalp close-up. */
+/** The AI illustration note, shown with every scalp close-up (none is
+    shown at present: no concern has a `closeUp`). */
 export const CLOSE_UP_NOTE =
   "This close up is an AI illustration. During a scalp consultation, the image on screen is of your own scalp.";
-
-/** Hero 3's scalp close-ups, reused here. */
-const closeUp = (title: string) => heroConcerns.cards.find((item) => item.title === title)!.image;
 
 /** A visit request for one named service (the form's own parameters:
     src/pages/FirstVisit.tsx). */
 const requestHref = (service: string) =>
-  `/first-visit/?service=scalp-spa&message=${encodeURIComponent(service)}#visit-form`;
+  `/contact/?service=scalp-spa&message=${encodeURIComponent(service)}#visit-form`;
 
 export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
   {
@@ -112,15 +113,14 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
       "Your answer tells us something a scalp image alone cannot. KOMO’s AI assisted scalp analysis assesses features including oil balance, hydration and buildup. Your consultant looks at the findings with you and asks how they compare with what you notice between washes.",
       "If oily roots are your priority, Oil Balancing is one of six Signature Scalp Care options. Ask to see the formula and hear why your consultant suggests it.",
     ],
-    image: images.sessions.signature,
-    focus: "55% 38%",
-    // The roots at the parting, where the mist lands.
-    closeUp: { spot: { x: 0.55, y: 0.44 }, image: closeUp("Oily or itchy scalp") },
+    image: images.concerns.problemOily,
+    focus: "55% 30%",
     care: {
       label: "See Signature Scalp Care · 45 min · S$58",
       treatment: "scalp-care",
       href: TREATMENT_PAGES["scalp-care"]!,
     },
+    answer: { options: ["Oil Balancing", "Oil Rebalancing"] },
   },
   {
     kind: "concern",
@@ -130,14 +130,21 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
     body: [
       "Flakes on a dark collar are easy to point out. Tightness after washing is something only you can describe. Tell your consultant which bothers you most, then ask them to walk you through the Purifying, Soothing and Hydrating options.",
     ],
-    image: images.mirror.parting,
-    focus: "40% 50%",
-    // The scalp camera at the guest's crown.
-    closeUp: { spot: { x: 0.375, y: 0.37 }, image: closeUp("Dry, flaking scalp") },
+    image: images.concerns.problemFlaky,
+    focus: "55% 40%",
     care: {
       label: "Explore the six Signature options",
       treatment: "scalp-care",
       href: TREATMENT_PAGES["scalp-care"]!,
+    },
+    answer: {
+      options: [
+        "Purifying",
+        "Soothing",
+        "Hydrating",
+        "Sensitivity Relief",
+        "Dandruff Control & Itch Relief",
+      ],
     },
   },
   {
@@ -148,15 +155,16 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
     body: [
       "If you’re concerned about hair loss or a change in fullness, show us where you first noticed it. You can look at a close image of that area together and discuss what cosmetic scalp care can offer. You’re also welcome to ask about greying.",
     ],
-    image: images.sessions.advanced,
-    focus: "52% 30%",
-    // The parting, where the applicator meets it.
-    closeUp: { spot: { x: 0.55, y: 0.27 }, image: closeUp("Thinning along the parting") },
+    image: images.concerns.problemParting,
+    focus: "50% 30%",
     care: {
       label: "See what the Signature visit includes",
       treatment: "scalp-care",
       href: TREATMENT_PAGES["scalp-care"]!,
     },
+    // PROPOSED, to confirm: Strengthening and Hair Thinning Control, by
+    // their names; the copy names no option for this concern.
+    answer: { options: ["Strengthening", "Hair Thinning Control"] },
   },
   {
     kind: "concern",
@@ -167,14 +175,15 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
       "If your roots feel comfortable but your ends feel rough, start where you feel the difference. Moisturising Cuticle Hair Care focuses on dryness and frizz through the lengths.",
     ],
     // No dedicated Hair Care photograph yet (as in src/content/treatments.ts).
-    image: images.basin.massage,
-    focus: "48% 40%",
+    image: images.concerns.problemDryEnds,
+    focus: "55% 40%",
     // The copy gives this concern no close-up: no hotspot, inset or note.
     care: {
       label: "Explore Moisturising Cuticle Hair Care",
       treatment: "hair-care",
       href: TREATMENT_PAGES["hair-care"]!,
     },
+    answer: { sessions: ["Moisturising Cuticle Hair Care"] },
   },
   {
     kind: "relaxation",
@@ -187,20 +196,6 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
     },
     services: [
       {
-        id: "waterfall",
-        ritual: "The Water Ritual",
-        name: "Aromatic Waterfall Relaxing Scalp Spa",
-        minutes: 50,
-        price: "S$58 first visit",
-        body: "Choose Aromatic Waterfall Relaxing Scalp Spa if you want warm water moving through your hair, aromatic scalp massage and steam.",
-        image: images.sessions.waterfall,
-        focus: "68% 40%",
-        cta: {
-          label: "Request Waterfall · S$58",
-          href: requestHref("Aromatic Waterfall Relaxing Scalp Spa"),
-        },
-      },
-      {
         id: "meridian",
         ritual: "The Touch Ritual",
         name: "Meridian Hydro Restoring Scalp Spa",
@@ -210,8 +205,23 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
         image: images.sessions.meridian,
         focus: "45% 45%",
         cta: {
-          label: "Ask about Meridian scalp gua sha",
+          label: "Request Meridian Scalp Gua Sha",
           href: requestHref("Meridian Hydro Restoring Scalp Spa"),
+        },
+      },
+      {
+        id: "waterfall",
+        ritual: "The Water Ritual",
+        name: "Aromatic Waterfall Relaxing Scalp Spa",
+        minutes: 50,
+        price: "S$58 first visit",
+        body: "Choose Aromatic Waterfall Relaxing Scalp Spa if you want warm water moving through your hair, aromatic scalp massage and steam.",
+        image: images.concerns.relaxationWaterfall,
+        // Her face and the falling water, in the landscape frame.
+        focus: "30% 50%",
+        cta: {
+          label: "Request Waterfall Scalp Spa",
+          href: requestHref("Aromatic Waterfall Relaxing Scalp Spa"),
         },
       },
     ],

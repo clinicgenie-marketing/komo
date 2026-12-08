@@ -143,7 +143,7 @@ export const locationsPage = {
   help: {
     heading: "Need help choosing an outlet?",
     body: "Use the visit form and select “Help me choose”. Tell us the service you are interested in and the area that would be convenient for you.",
-    action: { label: "Request a visit", href: "/first-visit/#visit-form" },
+    action: { label: "Request a visit", href: "/contact/#visit-form" },
   },
   travel: {
     heading: "Before you travel",

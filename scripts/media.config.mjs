@@ -56,15 +56,15 @@ export const profiles = {
 export const sources = [
   // 01 Hero: hero-1 is the first screen (LCP); hero-2 and hero-3 follow.
   {
-    src: "/images/placeholders/hero-1.png",
+    src: "/images/placeholders/hero-1.jpg",
     profile: "hero",
     preload: {
       sizes:
         "(orientation: portrait) and (max-width: 1100px) 107vh, (max-aspect-ratio: 16/9) 178vh, 100vw",
     },
   },
-  { src: "/images/placeholders/hero-2.png", profile: "hero" },
-  { src: "/images/placeholders/hero-3.png", profile: "hero" },
+  { src: "/images/placeholders/hero-2.jpg", profile: "hero" },
+  { src: "/images/placeholders/hero-3.jpg", profile: "hero" },
 
   // 02 Treatments (arches) and 03 sessions (the same photographs full-bleed).
   { src: "/images/scenes/scalp-care-treatment.png", profile: "scene" },
@@ -104,31 +104,60 @@ export const sources = [
   { src: "/images/concerns/thinning-parting.jpg", profile: "thumb" },
 
   // 05 Care Journey: the Scanning and Imaging steps.
-  { src: "/images/scenes/scalp-consultation.jpg", profile: "card" },
+  { src: "/images/scenes/scalp-consultation.png", profile: "card" },
   { src: "/images/scenes/scalp-analysis-workstation.png", profile: "card" },
 
-  // 05 Care Journey: the Basin step.
-  { src: "/images/scenes/basin-shampoo.jpg", profile: "card" },
+  // 02 What brings you to KOMO?: the Oil balance and Hair changes concerns,
+  // and the Waterfall service on the Relaxation tab.
+  { src: "/images/scenes/problem-oily-roots.jpg", profile: "scene" },
+  { src: "/images/scenes/problem-flaky-scalp.jpg", profile: "scene" },
+  { src: "/images/scenes/problem-parting.jpg", profile: "scene" },
+  { src: "/images/scenes/problem-dry-ends.jpg", profile: "scene" },
+  { src: "/images/scenes/concern-oil-balance.jpg", profile: "scene" },
+  { src: "/images/scenes/concern-hair-changes.jpg", profile: "scene" },
+  { src: "/images/scenes/concern-relaxation-waterfall.jpg", profile: "scene" },
+
+  // 05 Care Journey: the Care step.
+  { src: "/images/scenes/journey-care.jpg", profile: "scene" },
+
+  // 05 Care Journey: the Basin step. Also /first-visit/'s hero (temporary),
+  // drawn across most of the screen: the scene widths, up to 1920.
+  { src: "/images/scenes/basin-shampoo.jpg", profile: "scene" },
 
   // /first-visit/ "Before you decide": the KOMO folder.
   { src: "/images/brand/komo-folder-cover.png", profile: "card" },
 
   // 06 Visit KOMO.
-  { src: "/images/location/orchard/komo-orchard-storefront.jpg", profile: "scene" },
+  { src: "/images/location/orchard/komo-orchard-storefront.png", profile: "scene" },
   // 06 Visit KOMO: the rest of the Orchard gallery.
-  { src: "/images/location/orchard/komo-orchard-styling-floor.png", profile: "scene" },
-  { src: "/images/location/orchard/komo-orchard-basin-room.png", profile: "scene" },
-  { src: "/images/location/orchard/komo-orchard-private-room.jpg", profile: "scene" },
   { src: "/images/location/orchard/komo-orchard-building-exterior.png", profile: "scene" },
+  { src: "/images/location/orchard/komo-orchard-waiting-lounge.jpg", profile: "scene" },
+  { src: "/images/location/orchard/komo-orchard-styling-floor.jpg", profile: "scene" },
+  { src: "/images/location/orchard/komo-orchard-consultation-room.jpg", profile: "scene" },
+  { src: "/images/location/orchard/komo-orchard-basin-room.png", profile: "scene" },
   { src: "/images/location/orchard/komo-orchard-vanity.png", profile: "scene" },
+  // 06 Visit KOMO: each outlet's street map, shown beside its address.
+  { src: "/images/location/orchard/komo-orchard-map.png", profile: "scene" },
+  { src: "/images/location/holland-village/komo-holland-village-map.png", profile: "scene" },
+  { src: "/images/location/great-world/komo-great-world-map.png", profile: "scene" },
 
   // 06 Visit KOMO and the /locations/ card: the Holland Village outlet.
   { src: "/images/location/holland-village/komo-holland-village-storefront.jpg", profile: "scene" },
   // 06 Visit KOMO: the rest of the Holland Village gallery.
+  {
+    src: "/images/location/holland-village/komo-holland-village-building-exterior.jpg",
+    profile: "scene",
+  },
   { src: "/images/location/holland-village/komo-holland-village-reception.png", profile: "scene" },
+  {
+    src: "/images/location/holland-village/komo-holland-village-styling-floor.jpg",
+    profile: "scene",
+  },
   { src: "/images/location/holland-village/komo-holland-village-basin-room.png", profile: "scene" },
-  { src: "/images/location/holland-village/komo-holland-village-vanity.png", profile: "scene" },
-  { src: "/images/location/holland-village/komo-holland-village-building-exterior.png", profile: "scene" },
+  {
+    src: "/images/location/holland-village/komo-holland-village-private-room.png",
+    profile: "scene",
+  },
 
   // 06 Visit KOMO and the /locations/ card: Great World (coming soon).
   {

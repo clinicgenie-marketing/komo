@@ -10,9 +10,8 @@ import { Arrow } from "@/components/Arrow";
 import { isBuilt, menuLinkProps, sharedLinkProps } from "@/content/routes";
 import {
   HEADER_CTA,
+  HEADER_CTA_HREF,
   type LanguageCode,
-  BOOKING_LABEL,
-  bookingChoices,
   languages,
   menuLinks,
 } from "@/content/header";
@@ -20,21 +19,12 @@ import {
 /* ---------------------------------------------------------------------------
  * 00 Header
  * Full-width fixed bar in three zones: Menu (disclosure) left, the KOMO
- * wordmark at the true viewport centre, EN / 中文 and the booking pill right.
+ * wordmark at the true viewport centre, EN / 中文 and the Request a Visit
+ * pill right (a link to the Contact page).
  * Clear over photography; a solid surface (ivory or green, following the
  * section beneath) once the page turns text-led. Below 900px the language
  * switch moves into the menu. Labels, links and choices: src/content/header.ts.
  * ------------------------------------------------------------------------- */
-
-// The booking choices drop from the pill; same open/close as the menu panel.
-const bookingVariants: Variants = {
-  open: { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, visibility: "visible" },
-  closed: {
-    clipPath: "inset(0% 0% 100% 0%)",
-    opacity: 0,
-    transitionEnd: { visibility: "hidden" },
-  },
-};
 
 // The glass panel drops from the header: a clip uncovers it from the top
 // down, so the contour inside it never moves (design rule: lines stay still,
@@ -377,7 +367,7 @@ function LanguageSwitch({
   );
 }
 
-type Panel = "menu" | "booking" | null;
+type Panel = "menu" | null;
 
 /** Within this many px of the top, the header is the full-width bar. */
 const TOP_ZONE = 24;
@@ -392,11 +382,9 @@ export function SiteHeader() {
   const [language, setLanguage] = useState<LanguageCode>("en");
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const bookingRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = useReducedMotion();
   const ease = [0.65, 0, 0.35, 1] as const;
   const menuOpen = panel === "menu";
-  const bookingOpen = panel === "booking";
 
   useHeaderTones(headerRef);
 
@@ -454,7 +442,7 @@ export function SiteHeader() {
   // moving focus.
   useEffect(() => {
     if (!panel) return;
-    const opener = panel === "menu" ? toggleRef : bookingRef;
+    const opener = toggleRef;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       setPanel(null);
@@ -481,7 +469,6 @@ export function SiteHeader() {
       data-layout={barLayout}
       data-shown={shown || undefined}
       data-menu-open={menuOpen || undefined}
-      data-booking-open={bookingOpen || undefined}
       initial={false}
       // A short vertical slide and fade. At rest y is 0, which motion writes
       // as `transform: none`, so the fixed menu scrim keeps the viewport as
@@ -567,42 +554,10 @@ export function SiteHeader() {
 
       <div className="header-actions">
         <LanguageSwitch className="header-lang" value={language} onChange={setLanguage} />
-        <button
-          type="button"
-          className="header-cta"
-          ref={bookingRef}
-          aria-expanded={bookingOpen}
-          aria-controls="booking-choices"
-          onClick={() => toggle("booking")}
-        >
+        <a className="header-cta" {...sharedLinkProps(HEADER_CTA_HREF)}>
           {HEADER_CTA}
           <Arrow />
-        </button>
-        <m.div
-          id="booking-choices"
-          className="booking-choices"
-          initial={false}
-          animate={bookingOpen ? "open" : "closed"}
-          variants={bookingVariants}
-          transition={{ duration: reduceMotion ? 0 : 0.35, ease }}
-        >
-          <p className="booking-choices-label" id="booking-choices-label">
-            {BOOKING_LABEL}
-          </p>
-          <ul aria-labelledby="booking-choices-label">
-            {bookingChoices.map((choice) => (
-              <li key={choice.label}>
-                <a
-                  className="booking-choice"
-                  {...sharedLinkProps(window.location.pathname === "/" ? choice.href : choice.pageHref)}
-                  onClick={() => setPanel(null)}>
-                  {choice.label}
-                  <Arrow />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </m.div>
+        </a>
       </div>
     </m.header>
   );

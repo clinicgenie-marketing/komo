@@ -54,6 +54,14 @@ export const SITE_PAGES: SitePage[] = [
     key: "firstVisit",
     launch: 1,
   },
+  {
+    code: "P1-09",
+    name: "Contact",
+    path: "/contact/",
+    entry: "contact/index.html",
+    key: "contact",
+    launch: 1,
+  },
   // PENDING (not built): set `entry` when each page exists.
   {
     code: "P1-03",

@@ -1,0 +1,258 @@
+/* ---------------------------------------------------------------------------
+ * The site's FAQ accordion (src/components/FaqAccordion.tsx).
+ *
+ * Palette only (palette-ivory.css): questions and icons in --green, tiles
+ * and the open row's glass from --soft-cream and --sage, rules and chevrons from
+ * --accent-eucalyptus, answers in --charcoal. The open row is a pane of
+ * glass: translucent soft cream over a breath of sage, a light edge and
+ * highlight, and a soft shadow beneath.
+ * ------------------------------------------------------------------------- */
+.faqa {
+  --faqa-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --faqa-rule: rgb(from var(--accent-eucalyptus) r g b / 0.32);
+  --faqa-tile: 36px;
+  --faqa-gap: clamp(14px, 1.4vw, 18px);
+  --faqa-pad: clamp(14px, 1.6vw, 22px);
+}
+
+.faqa-item {
+  border-radius: 16px;
+  position: relative;
+  transition: background-color 0.35s ease;
+}
+
+/* The rule above each row but the first, faded beside the open row. */
+.faqa-item + .faqa-item::before {
+  border-top: 1px solid var(--faqa-rule);
+  content: "";
+  inset: 0 var(--faqa-pad) auto;
+  position: absolute;
+  transition: opacity 0.3s ease;
+}
+
+.faqa-item[data-open]::before,
+.faqa-item[data-open] + .faqa-item::before {
+  opacity: 0;
+}
+
+/* The open row's glass pane. */
+.faqa-item::after {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  background: linear-gradient(
+    160deg,
+    rgb(from var(--soft-cream) r g b / 0.78),
+    rgb(from var(--soft-cream) r g b / 0.42) 60%,
+    rgb(from var(--sage) r g b / 0.3)
+  );
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    inset 0 -1px 0 rgb(from var(--accent-eucalyptus) r g b / 0.12),
+    0 18px 44px -18px rgb(from var(--green) r g b / 0.22);
+  content: "";
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 0.35s ease;
+  z-index: -1;
+}
+
+.faqa-item[data-open]::after {
+  opacity: 1;
+}
+
+.faqa-item {
+  isolation: isolate;
+}
+
+.faqa-question {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* The whole row is the button: tile, question, chevron. */
+.faqa-toggle {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 16px;
+  color: var(--green);
+  cursor: pointer;
+  display: grid;
+  gap: 0 var(--faqa-gap);
+  grid-template-columns: var(--faqa-tile) minmax(0, 1fr) 20px;
+  min-height: 56px;
+  padding: clamp(20px, 2.4vh, 26px) var(--faqa-pad);
+  text-align: left;
+  transition: padding-bottom 0.34s var(--faqa-ease);
+  width: 100%;
+}
+
+.faqa-item[data-open] .faqa-toggle {
+  padding-bottom: 10px;
+  transition-duration: 0.42s;
+}
+
+.faqa-toggle:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+
+/* The icon in its soft sage circle; open, the circle clears away and the
+   icon alone sits on the glass. */
+.faqa-tile {
+  align-items: center;
+  background: rgb(from var(--sage) r g b / 0.7);
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: var(--green);
+  display: flex;
+  height: var(--faqa-tile);
+  justify-content: center;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+  width: var(--faqa-tile);
+}
+
+.faqa-tile svg {
+  height: 18px;
+  width: 18px;
+}
+
+.faqa-item[data-open] .faqa-tile {
+  background: transparent;
+}
+
+.faqa-question-text {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(17px, 1.35vw, 20px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  text-wrap: pretty;
+  transition: translate 0.35s var(--faqa-ease);
+}
+
+/* Open, the question eases a little to the right. */
+.faqa-item[data-open] .faqa-question-text {
+  translate: 6px 0;
+}
+
+.faqa-chevron {
+  color: var(--accent-eucalyptus);
+  height: 20px;
+  transition:
+    color 0.25s ease,
+    rotate 0.3s var(--faqa-ease);
+  width: 20px;
+}
+
+.faqa-item[data-open] .faqa-chevron {
+  color: var(--green);
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .faqa-toggle:hover .faqa-chevron {
+    color: var(--green);
+  }
+
+  .faqa-item:not([data-open]) .faqa-toggle:hover .faqa-tile {
+    background: var(--sage);
+  }
+}
+
+/* ---- The answer: unfolds by its own height, then fades up ---- */
+.faqa-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.34s var(--faqa-ease);
+}
+
+.faqa-item[data-open] .faqa-panel {
+  grid-template-rows: 1fr;
+  transition-duration: 0.42s;
+}
+
+.faqa-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Beneath the question (eased right with it), clear of the chevron. */
+.faqa-answer {
+  opacity: 0;
+  padding: 0 calc(var(--faqa-pad) + 20px + var(--faqa-gap)) clamp(20px, 2.6vh, 26px)
+    calc(var(--faqa-pad) + var(--faqa-tile) + var(--faqa-gap) + 6px);
+  transition:
+    opacity 0.16s ease,
+    translate 0.16s ease;
+  translate: 0 5px;
+}
+
+.faqa-item[data-open] .faqa-answer {
+  opacity: 1;
+  transition:
+    opacity 0.28s ease 0.12s,
+    translate 0.28s var(--faqa-ease) 0.12s;
+  translate: none;
+}
+
+.faqa-answer p {
+  color: var(--charcoal);
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: var(--leading-copy);
+  max-width: 38em;
+  text-wrap: pretty;
+}
+
+.faqa-link {
+  align-items: center;
+  color: var(--green);
+  display: inline-flex;
+  font-size: 15px;
+  gap: 10px;
+  margin-top: 6px;
+  min-height: 44px;
+  text-decoration: underline 1px;
+  text-underline-offset: 5px;
+}
+
+/* Links whose page is not public yet: readable, not clickable. */
+.faqa-link[data-pending] {
+  cursor: default;
+}
+
+/* ---- Phones: the answer runs the full width beneath the tile ---- */
+@media (max-width: 600px) {
+  .faqa {
+    --faqa-tile: 32px;
+    --faqa-pad: 12px;
+  }
+
+  .faqa-answer {
+    padding-right: var(--faqa-pad);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faqa
+    :is(
+      .faqa-item,
+      .faqa-item::before,
+      .faqa-item::after,
+      .faqa-toggle,
+      .faqa-tile,
+      .faqa-question-text,
+      .faqa-chevron,
+      .faqa-panel,
+      .faqa-answer
+    ),
+  .faqa .faqa-item[data-open] :is(.faqa-toggle, .faqa-panel, .faqa-answer) {
+    transition: none;
+  }
+}

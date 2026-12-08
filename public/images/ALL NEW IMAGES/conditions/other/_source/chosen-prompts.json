@@ -1,0 +1,30 @@
+[
+  {
+    "id": "oily-scalp",
+    "seed": 4404,
+    "style": "Scientific 3D medical illustration render. A small square cross-section block of human scalp tissue floats in the centre of a seamless warm ivory background, seen at a three-quarter angle from slightly above, with generous empty space around it. The top surface of the block is skin with dark brown hair strands growing out of it; the cut front and side faces show the skin layers (thin epidermis, pink dermis, pale yellow fat layer) with hair follicles and bulbs running down into the tissue. Soft diffuse studio lighting, gentle shadow under the block, subsurface scattering, muted natural colours, warm ivory and sand tones, high-end anatomical visualization, octane render. No text, no labels, no people.",
+    "before": "The skin surface is clean and matte, the hairs light and separated.",
+    "after": "The skin surface is coated with a glossy oily film, beads of yellowish sebum well up from the follicle openings, the sebaceous glands beside the follicles are enlarged, and the hairs are clumped and greasy at the roots."
+  },
+  {
+    "id": "flaky-scalp-5101",
+    "seed": 5101,
+    "style": "Scientific 3D medical illustration render. A small square cross-section block of human scalp tissue floats in the centre of a seamless warm ivory background, seen at a three-quarter angle from slightly above, with generous empty space around it. The top surface of the block is skin with dark brown hair strands growing out of it; the cut front and side faces show the skin layers (thin epidermis, pink dermis, pale yellow fat layer) with hair follicles and bulbs running down into the tissue. Soft diffuse studio lighting, gentle shadow under the block, subsurface scattering, muted natural colours, warm ivory and sand tones, high-end anatomical visualization, octane render. No text, no labels, no people.",
+    "before": "The skin surface is healthy, smooth and even, the hairs evenly spaced and strong.",
+    "after": "The top skin surface is dry and flaking: dozens of small white dandruff flakes, tiny thin curled scales of dead skin, scattered evenly across the whole top surface between the hair strands, the top skin slightly reddened. The cut faces of the block are clean."
+  },
+  {
+    "id": "widening-part-5201",
+    "seed": 5201,
+    "style": "Scientific 3D medical illustration render. A small square cross-section block of human scalp tissue floats in the centre of a seamless warm ivory background, seen at a three-quarter angle from slightly above, with generous empty space around it. The top surface of the block is skin with dark brown hair strands growing out of it; the cut front and side faces show the skin layers (thin epidermis, pink dermis, pale yellow fat layer) with hair follicles and bulbs running down into the tissue. Soft diffuse studio lighting, gentle shadow under the block, subsurface scattering, muted natural colours, warm ivory and sand tones, high-end anatomical visualization, octane render. No text, no labels, no people.",
+    "before": "About twenty long dark brown hair strands grow close together from the top surface, thick and healthy, evenly spaced, each with a large healthy follicle and bulb below.",
+    "after": "Only about eight hair strands grow from the top surface, thin and fine, with wide gaps of bare skin between them; the follicles below are small and shrunken."
+  },
+  {
+    "id": "dry-ends-5401",
+    "seed": 5401,
+    "style": "Scientific 3D medical illustration render, like a colourised scanning electron microscope image rebuilt in 3D. The tip of one solid human hair strand, greatly magnified, curves down into the centre of the frame against a seamless warm ivory background. The strand is solid keratin all the way through, its surface covered in thin overlapping cuticle scales like roof tiles. Soft diffuse studio lighting, shallow depth of field, muted natural brown and warm ivory tones, high-end scientific visualization, octane render. No text, no labels, no people.",
+    "before": "The strand is healthy and glossy, the cuticle scales lying flat and smooth, and the tip tapers to a fine, neat, intact point.",
+    "after": "The strand is dry, dull and brittle, the cuticle scales lifted and chipped, and the tip is a split end: the solid strand splits lengthwise into two separate forks that spread apart, their ends frayed into fine fibres."
+  }
+]

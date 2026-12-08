@@ -19,7 +19,7 @@ export const treatmentsPage = {
     heading: "Start with your reason for visiting",
     body: "Choose a starting point for scalp care, relaxation or care for dry and rough hair. You do not need to select a service before making an enquiry.",
     /** Where the introduction points visitors who are unsure. */
-    help: { label: "Help me choose", href: "/first-visit/?service=help#visit-form" },
+    help: { label: "Help me choose", href: "/contact/?service=help#visit-form" },
     image: images.mirror.discussion,
     focus: "50% 40%",
   },
@@ -30,7 +30,7 @@ export const treatmentsPage = {
   deciding: {
     heading: "Still deciding?",
     body: "Tell us whether your main interest is your scalp, your hair or time to relax. Select “Help me choose” if you would like to discuss the options.",
-    action: { label: "Help me choose", href: "/first-visit/?service=help#visit-form" },
+    action: { label: "Help me choose", href: "/contact/?service=help#visit-form" },
   },
   before: {
     heading: "Before arranging your visit",

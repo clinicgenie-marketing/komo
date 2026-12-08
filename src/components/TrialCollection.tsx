@@ -1,0 +1,246 @@
+/* ---------------------------------------------------------------------------
+ * The trial collection: three trials as one composition, in the language of
+ * the Harmony Composition (src/components/HarmonyComposition.tsx).
+ *
+ * Three equal, circular photographs; one fine line beneath them with a dot
+ * for each; and under each dot that trial's words, which the section using
+ * it supplies (duration, heading, description, price, action).
+ *
+ * Used by:
+ *   - the homepage's close, on the botanical green
+ *     (src/sections/OrchardTrials.tsx, src/styles/orchard-trials.css);
+ *   - /first-visit/ 02.02, The Ritual Selector, on warm cream
+ *     (src/pages/FirstVisit.tsx, src/styles/first-visit-page.css).
+ * Each gives its section the class `trials-host` and sets the colours there
+ * (src/styles/trial-collection.css).
+ *
+ * The Shallow Harmony Arch is drawn in the composition's own pixels from the
+ * measured centres of the three photographs: three broad arches, rising
+ * 16px per 600px of width, with a dot at each apex. So every dot is exactly
+ * on the line and exactly under its photograph at any width. Once the
+ * trials stack the line is left out: each photograph sits directly above
+ * its own information.
+ *
+ * The three trials share the rows of one grid (CSS subgrid), so prices and
+ * actions stand level whatever the length of a heading or description.
+ * ------------------------------------------------------------------------- */
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+} from "react";
+import type { ImageSlot } from "@/content/images";
+import { mediaColor, mediaEntry, responsive } from "@/lib/media";
+import "@/styles/trial-collection.css";
+
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+/** The arch rises 16px for every 600px of the composition's width. */
+const RISE_PER_WIDTH = 16 / 600;
+/** Room above and below the line, for the dots and their glow. */
+const ARCH_PAD = 14;
+
+type Arch = {
+  width: number;
+  height: number;
+  /** The whole line, left to right. */
+  path: string;
+  /** One per trial: its dot, how far along the line it sits (0 – 1), and
+      its own stretch of the line (valley, apex, valley). */
+  parts: { x: number; y: number; at: number; path: string }[];
+};
+
+/** One smooth half-arch between two points (the reference path's handles:
+    45% and 55% of the span). */
+const ease = (x0: number, y0: number, x1: number, y1: number) => {
+  const d = x1 - x0;
+  return `C${(x0 + d * 0.45).toFixed(1)} ${y0.toFixed(1)} ${(x0 + d * 0.55).toFixed(1)} ${y1.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+};
+
+/** The arch for a composition `width` wide with a dot above each of
+    `centres`. Also drawn, at a smaller scale, under the voucher on
+    /first-visit/ (src/sections/first-visit/VoucherRitual.tsx). */
+export function archFor(width: number, centres: number[]): Arch {
+  const rise = width * RISE_PER_WIDTH;
+  const top = ARCH_PAD;
+  const foot = ARCH_PAD + rise;
+  // Valley, apex, valley, apex … ending in a valley at the right edge.
+  const stops: [number, number][] = [[0, foot]];
+  centres.forEach((centre, index) => {
+    stops.push([centre, top]);
+    const next = centres[index + 1];
+    stops.push([next === undefined ? width : (centre + next) / 2, foot]);
+  });
+  const run = (from: number, to: number) => {
+    let d = `M${stops[from][0].toFixed(1)} ${stops[from][1].toFixed(1)}`;
+    for (let index = from; index < to; index++) {
+      d += ` ${ease(stops[index][0], stops[index][1], stops[index + 1][0], stops[index + 1][1])}`;
+    }
+    return d;
+  };
+  return {
+    width,
+    height: rise + ARCH_PAD * 2,
+    path: run(0, stops.length - 1),
+    parts: centres.map((centre, index) => ({
+      x: centre,
+      y: top,
+      at: centre / width,
+      path: run(index * 2, index * 2 + 2),
+    })),
+  };
+}
+
+/**
+ * The Organic Reveal, once, as the section comes into view: `data-reveal`
+ * "wait" then "in" on the section; CSS runs the sequence
+ * (src/styles/trial-collection.css and the section's own). Never set with
+ * reduced motion or without IntersectionObserver: the finished composition
+ * is the default state.
+ */
+export function useTrialReveal(sectionRef: RefObject<HTMLElement | null>) {
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (window.matchMedia(REDUCED_MOTION).matches || !("IntersectionObserver" in window)) return;
+    // Already on screen (a reload part-way down): no entrance, so nothing
+    // visible ever disappears.
+    const rect = section.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.84 && rect.bottom > 0) return;
+    section.dataset.reveal = "wait";
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        section.dataset.reveal = "in";
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -16% 0px", threshold: 0 },
+    );
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      delete section.dataset.reveal;
+    };
+  }, [sectionRef]);
+}
+
+export type TrialCollectionItem = {
+  id: string;
+  image: ImageSlot;
+  /** Where the photograph's crop is centred (CSS object-position). */
+  focus: string;
+};
+
+export function TrialCollection<Item extends TrialCollectionItem>({
+  items,
+  sizes,
+  chosen,
+  children,
+}: {
+  items: Item[];
+  /** Drawn width of a photograph (the `sizes` attribute). */
+  sizes: string;
+  /** The trial the visitor has chosen, where the section keeps a choice:
+      its card and its dot are marked `data-chosen`. */
+  chosen?: string | null;
+  /** A trial's words, beneath its dot: duration, heading, description,
+      price and action (rows 3 to 7 of the shared grid). */
+  children: (item: Item, index: number) => ReactNode;
+}) {
+  const gridRef = useRef<HTMLUListElement>(null);
+  const [arch, setArch] = useState<Arch | null>(null);
+  /** The trial under the pointer or holding focus: its dot and its stretch
+      of the line answer. */
+  const [active, setActive] = useState<number | null>(null);
+
+  // Measure the photographs and draw the arch to them; again whenever the
+  // composition changes size.
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const measure = () => {
+      const box = grid.getBoundingClientRect();
+      const cards = Array.from(grid.querySelectorAll<HTMLElement>(".trials-card"));
+      if (!cards.length || !box.width) return;
+      const rects = cards.map((card) => card.getBoundingClientRect());
+      const stacked = rects.length > 1 && rects[1].left < rects[0].right;
+      setArch(
+        stacked
+          ? null
+          : archFor(
+              box.width,
+              rects.map((rect) => rect.left + rect.width / 2 - box.left),
+            ),
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(grid);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <ul className="trials-grid" ref={gridRef} data-arch={arch ? "" : undefined}>
+      {items.map((item, index) => {
+        const entry = mediaEntry(item.image.src);
+        return (
+          <li
+            key={item.id}
+            className="trials-card"
+            data-on={active === index || undefined}
+            data-chosen={chosen === item.id || undefined}
+            style={{ "--card": index } as CSSProperties}
+            onPointerEnter={() => setActive(index)}
+            onPointerLeave={() => setActive((current) => (current === index ? null : current))}
+            onFocus={() => setActive(index)}
+            onBlur={() => setActive((current) => (current === index ? null : current))}
+          >
+            <div className="trials-photo" style={{ backgroundColor: mediaColor(item.image.src) }}>
+              <img
+                {...responsive(item.image.src, sizes)}
+                width={entry?.width}
+                height={entry?.height}
+                alt={item.image.alt}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                style={{ objectPosition: item.focus }}
+              />
+            </div>
+            {children(item, index)}
+          </li>
+        );
+      })}
+
+      {/* The Shallow Harmony Arch: decoration, hidden from assistive
+          technology. */}
+      {arch ? (
+        <li className="trials-arch" aria-hidden="true" role="presentation">
+          <svg
+            viewBox={`0 0 ${arch.width} ${arch.height}`}
+            width={arch.width}
+            height={arch.height}
+            focusable="false"
+          >
+            <path className="trials-arch-line" d={arch.path} pathLength={1} />
+            {arch.parts.map((part, index) => (
+              <g
+                key={items[index].id}
+                data-on={active === index || undefined}
+                data-chosen={chosen === items[index].id || undefined}
+                style={{ "--at": part.at.toFixed(3) } as CSSProperties}
+              >
+                <path className="trials-arch-part" d={part.path} />
+                <circle className="trials-arch-glow" cx={part.x} cy={part.y} r={10} />
+                <circle className="trials-arch-dot" cx={part.x} cy={part.y} r={3.5} />
+              </g>
+            ))}
+          </svg>
+        </li>
+      ) : null}
+    </ul>
+  );
+}

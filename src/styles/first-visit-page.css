@@ -1,5 +1,8 @@
 /* ===========================================================================
- * /first-visit/ — Your First Visit (src/pages/FirstVisit.tsx).
+ * /first-visit/ — Your First Visit (src/pages/FirstVisit.tsx) and
+ * /contact/ — Contact KOMO (src/pages/Contact.tsx), which share the .fvp
+ * base: the visit request form is Contact's, the trial selector, voucher
+ * and questions are First Visit's (P002).
  * Everything here is scoped to .fvp; colours, type, buttons and form controls
  * are the homepage's (index.css, palette-ivory.css).
  * ======================================================================== */
@@ -18,7 +21,7 @@
   text-wrap: balance;
 }
 
-.fvp :is(.fvp-intro, .fvp-request-inner, .fvp-section) {
+.fvp :is(.fvp-request-inner, .fvp-section) {
   margin-inline: auto;
   max-width: calc(var(--fvp-max) + 2 * var(--pad));
   padding-inline: var(--pad);
@@ -50,57 +53,6 @@
   line-height: var(--leading-copy);
   margin-top: 10px;
   max-width: 34em;
-}
-
-/* ---- A. Introduction: short, so the form is close ---- */
-.fvp-intro {
-  align-items: center;
-  display: grid;
-  gap: var(--fvp-gap);
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  padding-block: clamp(28px, 6vh, 64px) clamp(36px, 7vh, 72px);
-}
-
-.fvp-h1 {
-  font-size: clamp(34px, 4.4vw, 62px);
-  font-weight: 300;
-  letter-spacing: var(--tracking-title);
-  line-height: var(--leading-display);
-}
-
-.fvp-intro-heading {
-  font-size: clamp(18px, 1.5vw, 22px);
-  font-weight: 400;
-  line-height: var(--leading-title);
-  margin-top: clamp(18px, 3vh, 30px);
-}
-
-.fvp-body {
-  font-size: 15px;
-  line-height: var(--leading-copy);
-  margin-top: 10px;
-  max-width: 38em;
-  opacity: 0.9;
-}
-
-.fvp-intro .session-request {
-  margin-top: 24px;
-}
-
-.fvp-photo {
-  aspect-ratio: 5 / 4;
-  border-radius: 24px;
-  box-shadow: 0 18px 50px rgb(20 28 22 / 0.12);
-  max-height: 46svh;
-  overflow: hidden;
-  width: 100%;
-}
-
-.fvp-photo img {
-  display: block;
-  height: 100%;
-  object-fit: cover;
-  width: 100%;
 }
 
 /* ---- B. Request a visit ---- */
@@ -617,496 +569,366 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
   margin-top: 20px;
 }
 
-/* ---- C. From request to appointment ---- */
+/* ===========================================================================
+ * /first-visit/ (P002)
+ * ======================================================================== */
 .fvp-section {
-  padding-block: clamp(44px, 8vh, 88px);
+  padding-block: clamp(48px, 9vh, 96px);
 }
 
-.fvp-steps {
-  display: grid;
-  gap: 0 clamp(16px, 2.4vw, 32px);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  list-style: none;
-  margin: clamp(22px, 4vh, 40px) 0 0;
-  padding: 0;
+/* ---- 02.02 The Ritual Selector V2.0 ("Three Connected Rituals"): the
+   homepage's trial collection (src/components/TrialCollection.tsx,
+   trial-collection.css: three circular photographs, one fine line with a
+   dot for each, centred words on shared rows) on the page's own warm
+   ivory, continuous with the hero above and the voucher section below.
+   Here only what differs on cream: the colours, P002's longer words and
+   the chosen trial. ---- */
+.fvp-selector {
+  --trials-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --trials-gap: clamp(20px, 3vw, 48px);
+  /* Headings, prices and dots: deep botanical green. Copy: the page's
+     dark neutral. The line: the muted sage of the hero's own line. */
+  --trials-ink: var(--green);
+  --trials-quiet: var(--charcoal);
+  --trials-line: var(--accent-eucalyptus);
+  isolation: isolate;
+  position: relative;
 }
 
-.fvp-step {
-  border-top: 2px solid var(--sage);
-  padding-top: 14px;
+/* Soft light behind the photographs: a little of the lighter cream,
+   fading to nothing well inside the section. No edge, no colour of its own. */
+.fvp-selector::before {
+  background: radial-gradient(
+    58% 46% at 50% 40%,
+    rgb(from var(--soft-cream) r g b / 0.9),
+    rgb(from var(--soft-cream) r g b / 0) 72%
+  );
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
 }
 
-/* The third step is the other stage: a confirmed appointment. */
-.fvp-step[data-stage="confirmed"] {
-  border-top-color: var(--green);
+.fvp .fvp-selector .fvp-title {
+  text-align: center;
 }
 
-.fvp-step-stage {
+.fvp .fvp-selector .trials-grid {
+  margin-top: clamp(30px, 5.5vh, 56px);
+}
+
+/* The duration: the site's eyebrow green. */
+.fvp .fvp-selector .trials-duration {
+  color: var(--water-ritual);
+}
+
+/* The concern, in the visitor's words: the heading of each trial. Longer
+   than the homepage's names, so it wraps, in balanced lines. */
+.fvp .fvp-selector .trials-name {
+  max-width: 15em;
+  text-wrap: balance;
+  white-space: normal;
+}
+
+.fvp .fvp-selector .trials-description {
+  max-width: 25em;
+}
+
+/* The session's full name inside its paragraph: a little stronger. */
+.fvp .fvp-selector .trials-description strong {
+  color: var(--green);
+  font-weight: 500;
+}
+
+/* On cream the fine line needs a little more presence than on green. */
+.fvp .fvp-selector .trials-arch-line {
+  stroke-opacity: 0.8;
+}
+
+/* Each trial's action: the site's primary button. */
+.fvp-trial-choose {
+  gap: 8px;
+  max-width: 100%;
+  min-height: 46px;
+  padding-block: 8px;
+  text-align: center;
+}
+
+.fvp-trial-tick {
+  flex: none;
+  height: 16px;
+  width: 16px;
+}
+
+/* Narrower columns: a little less padding, so the longest label keeps to
+   one line with its tick. */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .fvp-trial-choose {
+    padding-inline: 16px;
+  }
+}
+
+/* The chosen trial: a fine green ring round its photograph, its dot held a
+   little larger, and a tick in its button (never colour alone). */
+.fvp-selector .trials-card[data-chosen] .trials-photo {
+  box-shadow:
+    0 0 0 5px var(--warm-ivory),
+    0 0 0 6.5px var(--green);
+}
+
+.fvp-selector .trials-arch g[data-chosen] .trials-arch-dot {
+  scale: 1.3;
+}
+
+.fvp-selector .trials-arch g[data-chosen] .trials-arch-glow {
+  opacity: 0.28;
+}
+
+/* Entrance, with the collection's (trial-collection.css): the heading
+   first. Its resting state is the visible one. */
+.fvp-selector[data-reveal="in"] .fvp-title {
+  transition:
+    opacity 0.6s ease,
+    translate 0.6s var(--trials-ease);
+}
+
+.fvp-selector[data-reveal="wait"] .fvp-title {
+  opacity: 0;
+  translate: 0 10px;
+}
+
+/* Up to 860px (where the rest of the page becomes one column): the trials
+   stack, each photograph directly above its own words. The line becomes a
+   short stem from each photograph down to its dot, and a fine line through
+   the space between one trial and the next; neither crosses any words. */
+@media (max-width: 860px) {
+  .fvp .fvp-selector .trials-grid {
+    --ritual-between: clamp(84px, 20vw, 112px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: var(--ritual-between);
+  }
+
+  .fvp-selector .trials-card {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    grid-column: auto;
+    grid-row: auto;
+    justify-self: center;
+    max-width: 440px;
+    position: relative;
+    width: 100%;
+  }
+
+  .fvp-selector .trials-photo {
+    max-width: 280px;
+  }
+
+  .fvp-selector .trials-arch {
+    display: none;
+  }
+
+  /* The stem and the dot. */
+  .fvp .fvp-selector .trials-duration {
+    margin-top: 0;
+  }
+
+  .fvp-selector .trials-duration::before {
+    background:
+      radial-gradient(circle at 50% calc(100% - 3.5px), var(--green) 3px, transparent 3.6px),
+      linear-gradient(var(--trials-line), var(--trials-line)) 50% 0 / 1.2px calc(100% - 8px)
+        no-repeat;
+    content: "";
+    display: block;
+    height: 36px;
+    margin: 0 auto 12px;
+    width: 8px;
+  }
+
+  /* Between one trial and the next. */
+  .fvp-selector .trials-card + .trials-card::before {
+    background: var(--trials-line);
+    bottom: calc(100% + 22px);
+    content: "";
+    height: calc(var(--ritual-between) - 44px);
+    left: calc(50% - 0.6px);
+    opacity: 0.8;
+    pointer-events: none;
+    position: absolute;
+    width: 1.2px;
+  }
+
+  .fvp-trial-choose {
+    min-height: 48px;
+  }
+}
+
+/* ---- 02.03 The Voucher Ritual: the section is VoucherRitual.tsx
+   (voucher-ritual.css). Here, the voucher card it shows once a trial is
+   chosen: the existing preview (FirstVisit.tsx, <Voucher>). ---- */
+.fvp-voucher-card {
+  --voucher-pad: clamp(24px, 3vw, 40px);
+  animation: fvp-voucher-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  background: var(--soft-cream);
+  border-radius: 24px;
+  box-shadow:
+    0 30px 80px rgb(from var(--green) r g b / 0.12),
+    0 4px 14px rgb(from var(--green) r g b / 0.05);
+  /* Clips the stub's notches to half-moons cut into the card. */
+  overflow: clip;
+  padding: var(--voucher-pad);
+  position: relative;
+}
+
+@keyframes fvp-voucher-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+.fvp-voucher-motif {
+  color: var(--accent-eucalyptus);
+  opacity: 0.5;
+  position: absolute;
+  right: var(--voucher-pad, 0);
+  top: var(--voucher-pad, 0);
+  width: clamp(34px, 3.4vw, 44px);
+}
+
+/* The eyebrow and the name keep clear of the sprig in the top corner. */
+.fvp-voucher-card :is(.fvp-voucher-eyebrow, .fvp-voucher-name) {
+  padding-right: clamp(44px, 4.4vw, 60px);
+}
+
+.fvp-voucher-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  margin-top: 16px;
+  text-transform: uppercase;
+}
+
+.fvp-voucher-name {
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.2;
+  margin-top: 6px;
+}
+
+.fvp-voucher-name:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.fvp-voucher-price {
+  color: var(--green);
+  font-size: 16px;
+  margin-top: 16px;
+}
+
+.fvp-voucher-amount {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(38px, 3.6vw, 52px);
+  font-weight: 200;
+  letter-spacing: var(--tracking-title);
+  line-height: 1;
+}
+
+.fvp-voucher-usual {
+  font-size: 15px;
+  margin-top: 4px;
+  opacity: 0.85;
+}
+
+.fvp-voucher-at {
+  font-size: 15px;
+  line-height: var(--leading-copy);
+  margin-top: 14px;
+}
+
+/* The stub: a perforated line with a notch at each edge, cut in the
+   section's own ground. */
+.fvp-voucher-stub {
+  align-items: baseline;
+  border-top: 1.5px dashed var(--taupe);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: space-between;
+  margin: 22px calc(-1 * var(--voucher-pad)) 0;
+  padding: 18px var(--voucher-pad) 0;
+  position: relative;
+}
+
+.fvp-voucher-stub::before,
+.fvp-voucher-stub::after {
+  /* The ground behind the card (voucher-ritual.css). */
+  background: var(--voucher-ground, var(--warm-ivory));
+  border-radius: 50%;
+  content: "";
+  height: 22px;
+  position: absolute;
+  top: -12px;
+  width: 22px;
+}
+
+.fvp-voucher-stub::before {
+  left: -11px;
+}
+
+.fvp-voucher-stub::after {
+  right: -11px;
+}
+
+.fvp-voucher-stub dt {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-/* The stage is named once per run of steps. */
-.fvp-step[data-stage="request"] + .fvp-step[data-stage="request"] .fvp-step-stage {
-  visibility: hidden;
-}
-
-.fvp-step-number {
-  color: var(--green);
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(34px, 3.4vw, 48px);
-  font-weight: 200;
-  line-height: 1;
-  margin-top: 18px;
-}
-
-.fvp-step h3 {
-  font-size: clamp(19px, 1.5vw, 23px);
-  font-weight: 400;
-  line-height: 1.25;
-  margin-top: 10px;
-}
-
-.fvp-step p:last-child {
-  line-height: var(--leading-copy);
-  margin-top: 8px;
-  max-width: 30em;
-}
-
-.fvp-internal {
-  border: 1.5px dashed var(--functional-line);
-  border-radius: 16px;
-  line-height: var(--leading-copy);
-  margin-top: clamp(28px, 5vh, 48px);
-  padding: clamp(16px, 2.4vw, 26px);
-}
-
-.fvp-internal h3 {
-  font-size: 19px;
-  font-weight: 500;
-  margin-block: 12px 4px;
-}
-
-.fvp-internal p:last-child {
+.fvp-voucher-stub dd {
   font-size: 15px;
-  max-width: 46em;
 }
 
-/* ---- D and E: two practical blocks on one quiet band ---- */
-/* ---- D. Before you decide: Section 04, Considered Care V1.0.
-   One photograph (the KOMO folder) and one editorial column on the page's
-   own warm ivory, flat: no cards, no glass, no decoration. The pieces are
-   in the phone's reading order in the markup; from 861px the grid sets
-   the photograph in the left 43% and the words in the right 57%, centred
-   on its height. Entrance: FirstVisit.tsx (useReveal). ---- */
-
-/* The page's ivory, easing into the linen of the section beneath over the
-   last part of its height: no line, no curve. */
-.fvp-care-ground {
-  background: linear-gradient(
-    180deg,
-    rgb(from var(--soft-cream) r g b / 0) 0,
-    rgb(from var(--soft-cream) r g b / 0) 62%,
-    var(--soft-cream) 100%
-  );
-}
-
-.fvp-care {
-  --care-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --care-line: rgb(from var(--accent-eucalyptus) r g b / 0.5);
-  column-gap: clamp(40px, 7vw, 104px);
-  display: grid;
-  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
-  grid-template-rows: 1fr auto auto auto auto auto 1fr;
-  padding-block: clamp(36px, 6vh, 72px) clamp(64px, 11vh, 120px);
-}
-
-.fvp-care > * {
-  grid-column: 2;
-}
-
-.fvp-care-eyebrow {
-  color: var(--water-ritual, var(--green));
+.fvp-voucher-note {
   font-size: 13px;
-  grid-row: 2;
-  letter-spacing: 0.18em;
-  line-height: 20px;
-  text-transform: uppercase;
-}
-
-.fvp-care-title {
-  grid-row: 3;
-  margin-top: 10px;
-}
-
-/* The photograph: about 4 : 5, clean edges, nothing over it. */
-.fvp-care-photo {
-  aspect-ratio: 4 / 5;
-  border-radius: 24px;
-  grid-column: 1;
-  grid-row: 1 / -1;
-  /* On a short screen it gives up a little width rather than run taller
-     than the screen comfortably shows. */
-  justify-self: start;
-  overflow: hidden;
-  position: relative;
-  width: min(100%, 70svh * 0.8);
-}
-
-.fvp-care-photo img {
-  display: block;
-  height: 100%;
-  object-fit: cover;
-  /* The gold lettering, centred in the taller crop. */
-  object-position: 51% 50%;
-  width: 100%;
-}
-
-.fvp-care-body {
-  font-size: clamp(16px, 1.2vw, 18px);
-  grid-row: 4;
-  line-height: var(--leading-copy);
-  margin-top: clamp(14px, 2.2vh, 22px);
-  max-width: 36em;
-}
-
-/* Four numbered rows, flat on the ground, a fine sage line above each
-   (drawn as its own element so it can be revealed). */
-.fvp-care-rows {
-  grid-row: 5;
-  list-style: none;
-  margin: clamp(22px, 3.6vh, 36px) 0 0;
-  padding: 0;
-}
-
-.fvp-care-rows li {
-  align-items: baseline;
-  color: var(--green);
-  display: grid;
-  font-size: clamp(16px, 1.25vw, 18px);
-  gap: clamp(18px, 2.4vw, 32px);
-  grid-template-columns: 2.2em minmax(0, 1fr);
-  line-height: 1.45;
-  padding-block: clamp(16px, 2.4vh, 22px);
-  position: relative;
-}
-
-.fvp-care-rows li::before,
-.fvp-care-rows::after {
-  background: var(--care-line);
-  content: "";
-  height: 1px;
-  left: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
-  transform-origin: 0 50%;
-}
-
-/* The closing line beneath the fourth row. */
-.fvp-care-rows {
-  position: relative;
-}
-
-.fvp-care-rows::after {
-  bottom: 0;
-  top: auto;
-}
-
-.fvp-care-number {
-  color: var(--water-ritual, var(--green));
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.12em;
-}
-
-/* The editorial text link: on hover the words deepen and the arrow moves
-   a few pixels on; the words stay where they are. */
-.fvp .fvp-care-link {
-  color: var(--water-ritual, var(--green));
-  grid-row: 6;
-  justify-self: start;
-  margin-top: clamp(10px, 1.8vh, 18px);
-  transition: color 0.25s ease;
-}
-
-.fvp-care-link .arrow {
-  transition: translate 0.3s var(--care-ease);
-}
-
-.fvp-care-link:is(:hover, :focus-visible) {
-  color: var(--green);
-}
-
-.fvp-care-link:is(:hover, :focus-visible) .arrow {
-  translate: 4px 0;
-}
-
-/* ---- The Editorial Unfold: once, as the section comes into view
-   (data-reveal "wait", then "in"; never set with reduced motion or
-   without JavaScript, so the final state is the default).
-     0.00 – 1.10s  the photograph, uncovered from left to right
-     0.15 – 0.80s  eyebrow, heading and paragraph, rising 10px
-     0.45 – 1.35s  the four rows, 135ms apart: line, then number and words
-     1.15 – 1.60s  the link ---- */
-.fvp-care[data-reveal] .fvp-care-photo {
-  /* A soft-edged cover, two and a half times the frame: its opaque left
-     part slides in over the photograph. */
-  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 46%, transparent 60%);
-  mask-image: linear-gradient(90deg, #000 0, #000 46%, transparent 60%);
-  -webkit-mask-position: 0 0;
-  mask-position: 0 0;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: 250% 100%;
-  mask-size: 250% 100%;
-}
-
-.fvp-care[data-reveal="in"] .fvp-care-photo {
-  transition:
-    -webkit-mask-position 1.1s cubic-bezier(0.5, 0, 0.3, 1),
-    mask-position 1.1s cubic-bezier(0.5, 0, 0.3, 1);
-}
-
-.fvp-care[data-reveal="wait"] .fvp-care-photo {
-  -webkit-mask-position: 100% 0;
-  mask-position: 100% 0;
-}
-
-.fvp-care[data-reveal="in"] :is(.fvp-care-eyebrow, .fvp-care-title, .fvp-care-body, .fvp-care-link) {
-  transition:
-    opacity 0.55s ease var(--wait, 0.15s),
-    translate 0.55s var(--care-ease) var(--wait, 0.15s);
-}
-
-.fvp-care[data-reveal="in"] .fvp-care-title {
-  --wait: 0.2s;
-}
-
-.fvp-care[data-reveal="in"] .fvp-care-body {
-  --wait: 0.25s;
-}
-
-.fvp-care[data-reveal="in"] .fvp-care-link {
-  --wait: 1.15s;
-  transition:
-    opacity 0.45s ease var(--wait),
-    translate 0.45s var(--care-ease) var(--wait),
-    color 0.25s ease;
-}
-
-.fvp-care[data-reveal="wait"] :is(.fvp-care-eyebrow, .fvp-care-title, .fvp-care-body, .fvp-care-link) {
-  opacity: 0;
-  translate: 0 10px;
-}
-
-.fvp-care[data-reveal="in"] .fvp-care-rows li {
-  --wait: calc(0.45s + var(--row, 0) * 0.135s);
-}
-
-.fvp-care[data-reveal="in"] .fvp-care-rows li::before {
-  transition: scale 0.5s cubic-bezier(0.45, 0, 0.25, 1) var(--wait);
-}
-
-.fvp-care[data-reveal="in"] .fvp-care-rows::after {
-  transition: scale 0.5s cubic-bezier(0.45, 0, 0.25, 1) 0.99s;
-}
-
-.fvp-care[data-reveal="in"] .fvp-care-rows li > span {
-  transition:
-    opacity 0.45s ease calc(var(--wait) + 0.08s),
-    translate 0.45s var(--care-ease) calc(var(--wait) + 0.08s);
-}
-
-.fvp-care[data-reveal="wait"] :is(.fvp-care-rows li::before, .fvp-care-rows::after) {
-  scale: 0 1;
-}
-
-.fvp-care[data-reveal="wait"] .fvp-care-rows li > span {
-  opacity: 0;
-  translate: 0 6px;
-}
-
-/* ---- The photograph drifts a little inside its frame as the page
-   scrolls (desktop only, 14px either way): the frame stays put. Driven by
-   the scroll position itself, with no script; a browser without scroll
-   timelines shows the photograph still. ---- */
-@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .fvp-care-photo img {
-      animation: fvp-care-drift linear both;
-      animation-timeline: view();
-      height: calc(100% + 32px);
-      margin-top: -16px;
-    }
-  }
-}
-
-@keyframes fvp-care-drift {
-  from {
-    translate: 0 -14px;
-  }
-
-  to {
-    translate: 0 14px;
-  }
-}
-
-/* ---- E. What to tell the outlet ---- */
-.fvp-band {
-  background: var(--soft-cream);
-}
-
-.fvp-band .fvp-section + .fvp-section {
-  border-top: 1px solid var(--fvp-line);
-}
-
-.fvp-split {
-  display: grid;
-  gap: 16px var(--fvp-gap);
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-}
-
-.fvp-split-body {
-  font-size: clamp(16px, 1.2vw, 18px);
-  line-height: var(--leading-copy);
-  max-width: 40em;
-  /* Room for approved prices, trial eligibility and operating details. */
-  min-height: 9em;
-}
-
-.fvp-checks {
-  list-style: none;
-  margin: 14px 0 10px;
-  padding: 0;
-}
-
-.fvp-checks li {
-  border-top: 1px solid var(--fvp-line);
-  font-size: 16px;
-  padding: 10px 0 10px 26px;
-  position: relative;
-}
-
-.fvp-checks li::before {
-  border-bottom: 1.5px solid var(--green);
-  border-left: 1.5px solid var(--green);
-  content: "";
-  height: 5px;
-  left: 4px;
-  position: absolute;
-  rotate: -45deg;
-  top: 1.05em;
-  width: 10px;
-}
-
-/* "Please leave out": a plain dash, not a tick. */
-.fvp-checks[data-kind="avoid"] li::before {
-  border-left: 0;
-  height: 0;
-  rotate: none;
-  top: 1.3em;
-}
-
-.fvp-tell {
-  display: grid;
-  gap: 8px var(--fvp-gap);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.fvp-tell h3 {
-  font-size: 17px;
-  font-weight: 500;
-}
-
-.fvp-scope {
-  border-left: 2px solid var(--sage);
-  font-size: 15px;
-  margin-top: 8px;
-  padding-left: 14px;
-}
-
-/* ---- F. Choose your starting point ---- */
-.fvp-start {
-  display: grid;
-  gap: 0 clamp(16px, 2.4vw, 32px);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  list-style: none;
-  margin: clamp(22px, 4vh, 40px) 0 0;
-  padding: 0;
-}
-
-.fvp-start li {
-  border-top: 1px solid var(--fvp-line);
-  padding-block: 16px;
-}
-
-.fvp-start h3 {
-  font-size: clamp(19px, 1.5vw, 23px);
-  font-weight: 400;
-  line-height: 1.25;
-}
-
-.fvp-start p {
-  line-height: var(--leading-copy);
+  font-style: italic;
   margin-top: 6px;
+  opacity: 0.85;
 }
 
-.fvp-links {
+.fvp-voucher-card .session-request {
+  margin-top: 22px;
+}
+
+/* The action row (02.03). */
+.fvp-action {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 32px;
-  list-style: none;
-  margin: 14px 0 0;
-  padding: 0;
+  gap: 10px 18px;
+  margin-top: 22px;
 }
+
+.fvp-missing {
+  color: var(--focus-bronze);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* 02.04 Considered Care: src/styles/considered-care.css. */
+
+/* 02.05 Your Ritual Awaits: src/styles/ritual-awaits.css. */
 
 /* ---- Narrow screens: one column throughout ---- */
 @media (max-width: 860px) {
-  .fvp-intro,
-  .fvp-request-inner,
-  .fvp-split,
-  .fvp-steps,
-  .fvp-start,
-  .fvp-tell {
+  .fvp-request-inner {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .fvp-intro {
-    gap: 24px;
-  }
-
-  .fvp-photo {
-    aspect-ratio: 16 / 10;
-    max-height: none;
-  }
-
-  /* Section 04 on tablets and phones: eyebrow, heading, the photograph
-     (its own 5 : 4, the whole picture), the paragraph, the rows, the link. */
-  .fvp-care {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-  }
-
-  .fvp-care > * {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .fvp-care-photo {
-    aspect-ratio: 5 / 4;
-    margin-top: clamp(18px, 4vw, 28px);
-    width: 100%;
-  }
-
-  .fvp-care-body {
-    margin-top: clamp(18px, 4vw, 26px);
-  }
-
-  /* Section 02 on tablets and phones: the heading, the introduction, the
-     line, the whole form, then the other ways to get in touch. */
   .fvp-request-inner {
     grid-template-rows: none;
     row-gap: 0;
@@ -1132,19 +954,6 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
     opacity: 0.75;
     right: -12px;
     width: max(190%, 760px);
-  }
-
-  .fvp-steps {
-    gap: 28px;
-  }
-
-  /* Stacked, every step names its stage. */
-  .fvp-step[data-stage="request"] + .fvp-step[data-stage="request"] .fvp-step-stage {
-    visibility: visible;
-  }
-
-  .fvp-step-number {
-    margin-top: 10px;
   }
 }
 
@@ -1178,8 +987,10 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fvp-care-link,
-  .fvp-care-link .arrow,
+  .fvp-voucher-card {
+    animation: none;
+  }
+
   .fvp-request-leaves,
   .fvp-request .arrange-control,
   .fvp-tick {

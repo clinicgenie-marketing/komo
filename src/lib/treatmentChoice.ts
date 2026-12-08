@@ -9,13 +9,19 @@
  */
 import { useSyncExternalStore } from "react";
 import type { TreatmentId } from "@/content/treatments";
+import type { ConcernId } from "@/content/concernDiscovery";
 
-let current: TreatmentId | null = null;
+/** The chosen treatment, and the concern it was opened from (if any):
+    Section 03 answers that concern. One object per choice, so React sees
+    a change of either. */
+export type TreatmentChoice = { treatment: TreatmentId; concern: ConcernId | null };
+
+let current: TreatmentChoice | null = null;
 const listeners = new Set<() => void>();
 
-export function chooseTreatment(id: TreatmentId) {
-  if (id === current) return;
-  current = id;
+export function chooseTreatment(id: TreatmentId, concern: ConcernId | null = null) {
+  if (current && current.treatment === id && current.concern === concern) return;
+  current = { treatment: id, concern };
   listeners.forEach((listener) => listener());
 }
 

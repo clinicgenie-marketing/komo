@@ -1,0 +1,549 @@
+/* ---------------------------------------------------------------------------
+ * /first-visit/ 02.05 Your Ritual Awaits V1.0 ("The Moment of Choice"):
+ * src/sections/first-visit/RitualAwaits.tsx. This section only.
+ *
+ * Palette only: the page's warm ivory throughout; --green for the heading,
+ * the chosen trial and the dot; --accent-eucalyptus for the eyebrow, the
+ * icons at rest, the line and its curve; --sage for the light and the
+ * chosen trial's highlight; the glass is soft cream, as the Viewfinder's
+ * dock (index.css, .outlet-dock / .range-dock).
+ *
+ * One number moves the choice: --fvr-pos, the chosen option's index. The
+ * highlight, the curve and its dot, and the gap in the line all follow it,
+ * so they glide together (only between two chosen trials: data-glide).
+ * ------------------------------------------------------------------------- */
+@property --fvr-pos {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.fvr {
+  --fvr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fvr-glide: 0.45s;
+  --fvr-radius: 24px;
+  --fvr-line: rgb(from var(--accent-eucalyptus) r g b / 0.55);
+  /* The line's height in the dock, and the curve's half-width. */
+  --fvr-line-y: 24px;
+  --fvr-crest: 56px;
+  isolation: isolate;
+  overflow: clip;
+  position: relative;
+}
+
+/* Continuing 02.04's ivory: a little less above (02.04 has its own space
+   beneath), a little more below for the move into the Final Ritual. */
+.fvr-inner {
+  display: grid;
+  justify-items: center;
+  padding-block: clamp(24px, 5vh, 56px) clamp(72px, 12vh, 128px);
+  text-align: center;
+}
+
+/* ---- Atmosphere: soft sage light behind the dock and along the foot,
+   and the maidenhair ground faint in the two lower corners ---- */
+.fvr-light {
+  background:
+    radial-gradient(ellipse 46% 34% at 50% 64%, rgb(from var(--sage) r g b / 0.7), transparent 72%),
+    radial-gradient(ellipse 60% 30% at 50% 82%, rgb(from var(--sage) r g b / 0.4), transparent 70%);
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -2;
+}
+
+/* The ground's upper-left sprig, turned to each lower corner. */
+.fvr-fern {
+  aspect-ratio: 5 / 3;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  background-size: 240% auto;
+  bottom: 0;
+  filter: saturate(0.6);
+  /* Faded from the corner, and (turned over) out again before the
+     section's foot, so nothing meets the Final Ritual's edge. */
+  -webkit-mask-image:
+    radial-gradient(ellipse 100% 100% at 0 0, #000 24%, transparent 72%),
+    linear-gradient(transparent 4%, #000 46%);
+  mask-image:
+    radial-gradient(ellipse 100% 100% at 0 0, #000 24%, transparent 72%),
+    linear-gradient(transparent 4%, #000 46%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+  pointer-events: none;
+  position: absolute;
+  width: clamp(180px, 24vw, 400px);
+  z-index: -1;
+}
+
+.fvr-fern--left {
+  left: 0;
+  scale: 1 -1;
+}
+
+.fvr-fern--right {
+  right: 0;
+  scale: -1 -1;
+}
+
+/* ---- The words ---- */
+.fvr-eyebrow {
+  color: var(--accent-eucalyptus);
+  margin-bottom: 12px;
+  opacity: 1;
+}
+
+.fvr-title {
+  font-size: clamp(30px, 3.2vw, 46px);
+}
+
+.fvr-lead {
+  margin-inline: auto;
+  max-width: 32em;
+  text-wrap: pretty;
+}
+
+/* ---- The dock: one continuous pane of frosted glass ---- */
+.fvr-dock {
+  border: 0;
+  margin: clamp(28px, 4.6vh, 44px) 0 0;
+  min-width: 0;
+  padding: 10px;
+  position: relative;
+  width: min(100%, 860px);
+}
+
+.fvr-glass {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  background: rgb(from var(--soft-cream) r g b / 0.62);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: var(--fvr-radius);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 22px 48px -24px rgb(from var(--green) r g b / 0.24),
+    0 6px 16px -10px rgb(from var(--green) r g b / 0.12);
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .fvr-glass {
+    background: var(--soft-cream);
+  }
+}
+
+/* Three equal options; the decoration is laid over them. */
+.fvr-options {
+  --fvr-pos: var(--fvr-at, 0);
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  position: relative;
+}
+
+.fvr-dock[data-glide] .fvr-options {
+  transition: --fvr-pos var(--fvr-glide) var(--fvr-ease);
+}
+
+/* The chosen trial's highlight: one, a third of the row, moved along. */
+.fvr-slide {
+  background: rgb(from var(--sage) r g b / 0.62);
+  border-radius: calc(var(--fvr-radius) - 8px);
+  inset: 0 auto 0 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 0.3s ease;
+  translate: calc(var(--fvr-pos) * 100%) 0;
+  width: calc(100% / 3);
+}
+
+/* The fine line across the dock, faded at its ends; once a trial is
+   chosen, open above it where the curve rises. */
+.fvr-line {
+  --c: calc((var(--fvr-pos) + 0.5) * 100% / 3);
+  background: var(--fvr-line);
+  height: 1px;
+  inset: var(--fvr-line-y) 0 auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  pointer-events: none;
+  position: absolute;
+}
+
+.fvr-dock[data-chosen] .fvr-line {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 7%,
+    #000 calc(var(--c) - var(--fvr-crest)),
+    transparent calc(var(--c) - var(--fvr-crest)),
+    transparent calc(var(--c) + var(--fvr-crest)),
+    #000 calc(var(--c) + var(--fvr-crest)),
+    #000 93%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 7%,
+    #000 calc(var(--c) - var(--fvr-crest)),
+    transparent calc(var(--c) - var(--fvr-crest)),
+    transparent calc(var(--c) + var(--fvr-crest)),
+    #000 calc(var(--c) + var(--fvr-crest)),
+    #000 93%,
+    transparent
+  );
+}
+
+/* The shallow curve that rises from the line above the chosen trial,
+   the dot at its crest. Its ends meet the line exactly. */
+.fvr-crest {
+  height: 16px;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: calc(var(--fvr-line-y) - 15px + 0.5px);
+  transition: opacity 0.3s ease;
+  translate: calc((var(--fvr-pos) + 0.5) * 100cqw / 3 - var(--fvr-crest)) 0;
+  width: calc(var(--fvr-crest) * 2);
+}
+
+.fvr-crest svg {
+  display: block;
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+.fvr-crest path {
+  fill: none;
+  stroke: var(--fvr-line);
+  stroke-linecap: round;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.fvr-dot {
+  background: var(--green);
+  border-radius: 50%;
+  height: 7px;
+  left: calc(50% - 3.5px);
+  position: absolute;
+  top: calc(4px - 3.5px);
+  width: 7px;
+}
+
+.fvr-dock[data-chosen] :is(.fvr-slide, .fvr-crest) {
+  opacity: 1;
+}
+
+/* ---- One option: icon, compact name, time and price ---- */
+.fvr-option {
+  align-content: start;
+  border-radius: calc(var(--fvr-radius) - 8px);
+  color: var(--green);
+  cursor: pointer;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  min-height: 44px;
+  padding: calc(var(--fvr-line-y) + 18px) 14px 20px;
+  position: relative;
+  text-align: center;
+}
+
+/* The native radio covers its option: the whole option is the target. */
+.fvr-input {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-radius: inherit;
+  cursor: pointer;
+  inset: 0;
+  margin: 0;
+  position: absolute;
+}
+
+/* Keyboard focus: the site's own ring, on the radio that covers the
+   option (index.css). */
+
+.fvr-icon {
+  color: var(--accent-eucalyptus);
+  margin-bottom: 6px;
+  transition: color 0.3s ease;
+}
+
+.fvr-icon .komo-icon {
+  height: clamp(36px, 3.4vw, 44px);
+  width: clamp(36px, 3.4vw, 44px);
+}
+
+.fvr-words {
+  display: grid;
+  gap: 4px;
+}
+
+.fvr-name {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 500;
+  line-height: 1.3;
+  opacity: 0.82;
+  text-wrap: balance;
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.fvr-meta {
+  color: var(--charcoal);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  opacity: 0.78;
+  white-space: nowrap;
+}
+
+/* Phones only: the ring that holds the dot. */
+.fvr-ring {
+  display: none;
+}
+
+/* Chosen: the icon and name in the deep green, the name a little firmer. */
+.fvr-option:has(.fvr-input:checked) .fvr-icon {
+  color: var(--green);
+}
+
+.fvr-option:has(.fvr-input:checked) .fvr-name {
+  font-weight: 600;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .fvr-option:hover .fvr-icon {
+    color: var(--green);
+  }
+
+  .fvr-option:hover .fvr-name {
+    opacity: 1;
+  }
+}
+
+/* ---- The CTA: the site's primary button ---- */
+.fvr-action {
+  display: grid;
+  justify-items: center;
+  margin-top: clamp(24px, 4vh, 36px);
+}
+
+/* Inactive until a trial is chosen: quieter, and no water. */
+.fvr-cta[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.fvr-cta[aria-disabled="true"]:focus-visible::before {
+  transform: none;
+}
+
+.fvr-cta[aria-disabled="true"]:focus-visible .arrow {
+  translate: none;
+}
+
+/* Room kept for the line, so choosing does not move what follows. */
+.fvr-hint {
+  color: var(--charcoal);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 10px;
+  min-height: 1.5em;
+  opacity: 0.8;
+}
+
+/* ---- Entrance, once (useTrialReveal sets data-reveal on the section) ---- */
+@keyframes fvr-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes fvr-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Frost to clarity: the pane opens out from its centre as it appears. */
+@keyframes fvr-clear {
+  from {
+    clip-path: inset(0 8% round var(--fvr-radius));
+    opacity: 0;
+  }
+}
+
+.fvr[data-reveal="wait"]
+  :is(
+    .fvr-light,
+    .fvr-fern,
+    .fvr-eyebrow,
+    .fvr-title,
+    .fvr-lead,
+    .fvr-glass,
+    .fvr-option,
+    .fvr-line,
+    .fvr-slide,
+    .fvr-crest,
+    .fvr-action
+  ) {
+  opacity: 0;
+}
+
+.fvr[data-reveal="in"] .fvr-light {
+  animation: fvr-in 1.2s ease backwards;
+}
+
+.fvr[data-reveal="in"] .fvr-fern {
+  animation: fvr-in 1.4s ease 0.1s backwards;
+}
+
+.fvr[data-reveal="in"] .fvr-eyebrow {
+  animation: fvr-rise 0.7s var(--fvr-ease) 0.2s backwards;
+}
+
+.fvr[data-reveal="in"] .fvr-title {
+  animation: fvr-rise 0.8s var(--fvr-ease) 0.26s backwards;
+}
+
+.fvr[data-reveal="in"] .fvr-lead {
+  animation: fvr-rise 0.7s var(--fvr-ease) 0.4s backwards;
+}
+
+.fvr[data-reveal="in"] .fvr-glass {
+  animation: fvr-clear 0.9s var(--fvr-ease) 0.6s backwards;
+}
+
+.fvr[data-reveal="in"] .fvr-line {
+  animation: fvr-in 0.8s ease 0.8s backwards;
+}
+
+.fvr[data-reveal="in"] .fvr-option {
+  animation: fvr-rise 0.6s var(--fvr-ease) calc(0.8s + var(--i) * 0.08s) backwards;
+}
+
+/* A trial already chosen: its highlight and curve appear in place. */
+.fvr[data-reveal="in"] :is(.fvr-slide, .fvr-crest) {
+  animation: fvr-in 0.6s ease 1s backwards;
+}
+
+.fvr[data-reveal="in"] .fvr-action {
+  animation: fvr-rise 0.7s var(--fvr-ease) 1.1s backwards;
+}
+
+/* ---- Phones: the dock stands upright ---- */
+@media (max-width: 600px) {
+  .fvr-dock {
+    padding: 8px;
+  }
+
+  .fvr-options {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+  }
+
+  /* The highlight moves down the dock, a row at a time. */
+  .fvr-slide {
+    inset: 0 0 auto;
+    height: calc(100% / 3);
+    translate: 0 calc(var(--fvr-pos) * 100%);
+    width: auto;
+  }
+
+  /* The wave is the desktop's: here the ring on each row holds the dot. */
+  .fvr-line,
+  .fvr-crest {
+    display: none;
+  }
+
+  .fvr-option {
+    align-items: center;
+    column-gap: 14px;
+    grid-template-columns: 40px minmax(0, 1fr) 20px;
+    justify-items: start;
+    min-height: 72px;
+    padding: 12px 14px;
+    text-align: left;
+  }
+
+  .fvr-icon {
+    margin: 0;
+  }
+
+  .fvr-icon .komo-icon {
+    height: 36px;
+    width: 36px;
+  }
+
+  .fvr-words {
+    gap: 2px;
+  }
+
+  .fvr-name {
+    font-size: 17px;
+    text-wrap: pretty;
+  }
+
+  .fvr-ring {
+    border: 1px solid var(--fvr-line);
+    border-radius: 50%;
+    display: grid;
+    height: 20px;
+    place-items: center;
+    transition: border-color 0.3s ease;
+    width: 20px;
+  }
+
+  .fvr-ring::after {
+    background: var(--green);
+    border-radius: 50%;
+    content: "";
+    height: 8px;
+    scale: 0;
+    transition: scale 0.3s var(--fvr-ease);
+    width: 8px;
+  }
+
+  .fvr-input:checked ~ .fvr-ring {
+    border-color: var(--green);
+  }
+
+  .fvr-input:checked ~ .fvr-ring::after {
+    scale: 1;
+  }
+
+  .fvr-fern {
+    opacity: 0.4;
+    width: 46vw;
+  }
+
+  .fvr-action,
+  .fvr-cta {
+    width: 100%;
+  }
+
+  .fvr-cta {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fvr .fvr-options,
+  .fvr :is(.fvr-slide, .fvr-crest, .fvr-icon, .fvr-name, .fvr-ring, .fvr-ring::after) {
+    transition: none;
+  }
+}

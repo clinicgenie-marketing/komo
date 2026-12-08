@@ -46,7 +46,7 @@ export type TreatmentSubpage = {
 
 /** Shared by all four briefs. */
 export const SUBPAGE_PARENT = { label: "Treatments", href: "/treatments/" };
-export const SUBPAGE_VISIT = { label: "Request a visit", href: "/first-visit/#visit-form" };
+export const SUBPAGE_VISIT = { label: "Request a visit", href: "/contact/#visit-form" };
 
 export const treatmentSubpages: Record<
   "scalpCare" | "deepScalpCare" | "scalpSpa" | "hairCare",

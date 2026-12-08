@@ -15,7 +15,7 @@
  */
 
 /** The primary enquiry destination of all three briefs. */
-const VISIT_FORM = "/first-visit/#visit-form";
+const VISIT_FORM = "/contact/#visit-form";
 
 export type PolicyLink = { link: string; href: string };
 export type PolicyBlock = string | PolicyLink;
@@ -103,7 +103,7 @@ export const policyPages: Record<"privacy" | "websiteTerms" | "bookingTerms", Po
     closing: {
       primary: { link: "Request a visit", href: VISIT_FORM },
       links: [
-        { link: "Visit enquiry", href: "/first-visit/" },
+        { link: "Visit enquiry", href: "/contact/" },
         { link: "Website Terms", href: "/website-terms/" },
       ],
     },
@@ -190,7 +190,7 @@ export const policyPages: Record<"privacy" | "websiteTerms" | "bookingTerms", Po
     ],
     closing: {
       primary: { link: "Request a visit", href: VISIT_FORM },
-      links: [{ link: "Visit enquiries", href: "/first-visit/" }],
+      links: [{ link: "Visit enquiries", href: "/contact/" }],
     },
     review: {
       status: STATUS,
@@ -270,7 +270,7 @@ export const policyPages: Record<"privacy" | "websiteTerms" | "bookingTerms", Po
           "If anything about the price, eligibility or arrangements is unclear, contact KOMO before making a payment or travelling to the outlet.",
           { link: "Contact an outlet", href: "/locations/" },
           // The brief's primary action (its link table lists /first-visit/;
-          // the primary enquiry destination is the form).
+          // the primary enquiry destination is the form, now on /contact/).
           { link: "Request a visit", href: VISIT_FORM },
         ],
       },

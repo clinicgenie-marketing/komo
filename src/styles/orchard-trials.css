@@ -1,9 +1,10 @@
 /* ===========================================================================
  * 08b Orchard Trial Collection (src/sections/OrchardTrials.tsx).
  *
- * The Harmony Composition's language (equal photographs at the 24px radius,
- * one fine line with a dot for each, centred editorial type, the Organic
- * Reveal) on the closing botanical ground it shares with the footer below
+ * The trial collection (src/components/TrialCollection.tsx,
+ * trial-collection.css: equal photographs, one fine line with a dot for
+ * each, centred editorial type, the Organic Reveal) on the closing
+ * botanical ground it shares with the footer below
  * (in place of The Final Ritual). No cards, borders or shadows: photographs and
  * words stand on the ground. Existing colour tokens only.
  * ======================================================================== */
@@ -151,126 +152,6 @@
   text-wrap: pretty;
 }
 
-/* ---- The collection: three equal columns. Seven shared rows (photograph,
-   arch, duration, name, description, price, action), so every trial's
-   price and action stand level. ---- */
-.trials-grid {
-  column-gap: var(--trials-gap);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(7, auto);
-  list-style: none;
-  margin: clamp(32px, 6vh, 60px) 0 0;
-  padding: 0;
-  position: relative;
-}
-
-.trials-card {
-  display: grid;
-  /* Its own column, stated: the arch crosses all three in row 2. */
-  grid-column: calc(var(--card, 0) + 1);
-  grid-row: 1 / span 7;
-  grid-template-rows: subgrid;
-  justify-items: center;
-  min-width: 0;
-  text-align: center;
-}
-
-.trials-photo {
-  /* A circle, the same for all three. */
-  aspect-ratio: 1;
-  border-radius: 50%;
-  justify-self: center;
-  max-width: 340px;
-  grid-row: 1;
-  overflow: hidden;
-  width: 100%;
-}
-
-.trials-photo img {
-  display: block;
-  height: 100%;
-  object-fit: cover;
-  transition:
-    filter 0.5s ease,
-    scale 0.7s var(--trials-ease);
-  width: 100%;
-}
-
-/* Without the arch (before it is measured, or with no script) the words
-   keep their distance from the photograph. */
-.trials-duration {
-  color: var(--trials-quiet);
-  font-size: 13px;
-  font-weight: 500;
-  grid-row: 3;
-  letter-spacing: 0.16em;
-  line-height: 20px;
-  margin-top: clamp(18px, 2.6vh, 26px);
-  text-transform: uppercase;
-}
-
-.trials-grid[data-arch] .trials-duration {
-  margin-top: 4px;
-}
-
-.trials .trials-name {
-  color: var(--trials-ink);
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(20px, 1.8vw, 26px);
-  font-weight: 400;
-  grid-row: 4;
-  line-height: var(--leading-title);
-  margin-top: 6px;
-  /* Two lines each, broken in the markup; neither line wraps again. */
-  white-space: nowrap;
-}
-
-.trials-description {
-  color: var(--trials-quiet);
-  font-size: 16px;
-  grid-row: 5;
-  line-height: var(--leading-copy);
-  margin-top: 8px;
-  max-width: 24em;
-  padding-inline: clamp(0px, 1vw, 12px);
-  text-wrap: pretty;
-}
-
-/* Trial price, then the usual price: plain, side by side. */
-.trials-price {
-  align-items: baseline;
-  column-gap: 0.6em;
-  display: flex;
-  flex-wrap: wrap;
-  font-size: 16px;
-  grid-row: 6;
-  justify-content: center;
-  line-height: 1.4;
-  margin-top: clamp(14px, 2vh, 20px);
-}
-
-.trials-price strong {
-  color: var(--trials-ink);
-  font-size: clamp(18px, 1.5vw, 21px);
-  font-weight: 500;
-}
-
-.trials-price span {
-  color: var(--trials-quiet);
-}
-
-.trials-price span::before {
-  content: "·";
-  margin-right: 0.6em;
-}
-
-.trials-action {
-  grid-row: 7;
-  margin-top: clamp(14px, 2vh, 20px);
-  max-width: 100%;
-}
-
 /* Each trial's own action: the secondary (outline) Water Ritual button in
    linen on the green; linen water rises and the label turns green. */
 .trials .trials-choose {
@@ -289,87 +170,6 @@
   outline-offset: 3px;
 }
 
-/* Hover or focus: the photograph a touch closer and brighter inside its
-   own frame. Nothing else moves. */
-@media (hover: hover) {
-  .trials-card:hover .trials-photo img {
-    filter: brightness(1.05);
-    scale: 1.02;
-  }
-}
-
-.trials-card:focus-within .trials-photo img {
-  filter: brightness(1.05);
-  scale: 1.02;
-}
-
-/* ---- The Shallow Harmony Arch: one fine line under the photographs, a dot
-   at each apex, exactly under its photograph. It takes no pointer. ---- */
-.trials-arch {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  margin-top: clamp(10px, 1.6vh, 18px);
-  pointer-events: none;
-}
-
-.trials-arch svg {
-  display: block;
-  height: auto;
-  overflow: visible;
-  width: 100%;
-}
-
-.trials-arch path {
-  fill: none;
-  stroke: var(--trials-line);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.2;
-  vector-effect: non-scaling-stroke;
-}
-
-.trials-arch-line {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  stroke-opacity: 0.55;
-}
-
-/* A trial's own stretch of the line, over the whole: it brightens a little
-   while that trial is under the pointer or holds focus. */
-.trials-arch-part {
-  stroke-opacity: 0;
-  transition: stroke-opacity 0.4s ease;
-}
-
-.trials-arch g[data-on] .trials-arch-part {
-  stroke-opacity: 0.6;
-}
-
-.trials-arch-dot {
-  fill: var(--trials-ink);
-  transform-box: fill-box;
-  transform-origin: center;
-  transition:
-    opacity 0.3s ease,
-    scale 0.4s var(--trials-ease);
-}
-
-.trials-arch-glow {
-  fill: var(--trials-line);
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: opacity 0.4s ease;
-}
-
-.trials-arch g[data-on] .trials-arch-dot {
-  scale: 1.3;
-}
-
-.trials-arch g[data-on] .trials-arch-glow {
-  opacity: 0.28;
-}
-
 /* ---- The general action and the voucher notes, in full ---- */
 /* The closing action and its notes, on a pane of frosted glass: the
    ground and the water behind it blur softly through a faint linen tint. */
@@ -383,8 +183,9 @@
   box-shadow: inset 0 1px 0 rgb(244 240 231 / 0.14);
   display: flex;
   flex-direction: column;
-  margin: var(--trials-gap) auto 0;
-  max-width: 760px;
+  /* As wide as the collection above it; the words inside keep their own
+     measure (.trials-notes). */
+  margin: var(--trials-gap) 0 0;
   padding: clamp(24px, 3.4vw, 36px) clamp(20px, 3.4vw, 40px);
   text-align: center;
 }
@@ -437,7 +238,8 @@
   margin-top: clamp(20px, 2.8vh, 28px);
 }
 
-/* ---- Organic Reveal: once, as the section comes into view.
+/* ---- Organic Reveal: once, as the section comes into view (the
+   photographs, arch and words: trial-collection.css).
      0.00 – 0.70s  heading, then the introduction
      0.25 – 1.35s  the photographs, 130ms apart: out of a light frost,
                    rising 10px, each over 0.85s
@@ -460,142 +262,15 @@
   --wait: 2s;
 }
 
-.trials[data-reveal="in"] .trials-photo {
-  transition:
-    filter 0.85s ease calc(0.25s + var(--card, 0) * 0.13s),
-    opacity 0.85s ease calc(0.25s + var(--card, 0) * 0.13s),
-    translate 0.85s var(--trials-ease) calc(0.25s + var(--card, 0) * 0.13s);
-}
-
-.trials[data-reveal="in"] .trials-arch-line {
-  transition: stroke-dashoffset 1.1s cubic-bezier(0.45, 0, 0.3, 1) 0.85s;
-}
-
-/* A dot's place along the line (--at, 0 to 1) sets when it arrives. */
-.trials[data-reveal="in"] .trials-arch-dot {
-  transition:
-    opacity 0.3s ease calc(0.85s + var(--at, 0) * 1.05s),
-    scale 0.45s var(--trials-ease) calc(0.85s + var(--at, 0) * 1.05s);
-}
-
-.trials[data-reveal="in"] .trials-arch-glow {
-  animation: trials-glow 0.9s ease calc(0.85s + var(--at, 0) * 1.05s) backwards;
-}
-
-@keyframes trials-glow {
-  0% {
-    opacity: 0;
-    scale: 0.4;
-  }
-
-  35% {
-    opacity: 0.42;
-  }
-
-  100% {
-    opacity: 0;
-    scale: 1.25;
-  }
-}
-
-.trials[data-reveal="in"] .trials-arch g[data-on] .trials-arch-dot {
-  transition:
-    opacity 0.3s ease,
-    scale 0.4s var(--trials-ease);
-}
-
-.trials[data-reveal="in"]
-  :is(.trials-duration, .trials-name, .trials-description, .trials-price, .trials-action) {
-  transition:
-    opacity 0.55s ease calc(1.15s + var(--card, 0) * 0.1s + var(--row, 0) * 0.12s),
-    translate 0.55s var(--trials-ease)
-      calc(1.15s + var(--card, 0) * 0.1s + var(--row, 0) * 0.12s);
-}
-
-.trials-description {
-  --row: 1;
-}
-
-.trials-price {
-  --row: 2;
-}
-
-.trials-action {
-  --row: 3;
-}
-
 .trials[data-reveal="wait"] :is(.trials-heading, .trials-intro, .trials-closing) {
   opacity: 0;
   translate: 0 10px;
 }
 
-.trials[data-reveal="wait"] .trials-photo {
-  filter: blur(6px);
-  opacity: 0;
-  translate: 0 10px;
-}
-
-.trials[data-reveal="wait"]
-  :is(.trials-duration, .trials-name, .trials-description, .trials-price, .trials-action) {
-  opacity: 0;
-  translate: 0 8px;
-}
-
-.trials[data-reveal="wait"] .trials-arch-line {
-  stroke-dashoffset: 1;
-}
-
-.trials[data-reveal="wait"] .trials-arch-dot {
-  opacity: 0;
-  scale: 0.3;
-}
-
-/* ---- Below 720px: one column. Each photograph sits directly above its own
-   information, in order; the arch is left out. Prices and actions stay in
-   view, at full size. ---- */
+/* ---- Below 720px (the trials stack: trial-collection.css): each trial's
+   action a full touch target. ---- */
 @media (max-width: 719px) {
-  .trials-grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    row-gap: clamp(40px, 11vw, 56px);
-  }
-
-  .trials-card {
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-    grid-column: auto;
-    grid-row: auto;
-    /* On a wide phone or a narrow window the photograph is not blown up. */
-    justify-self: center;
-    max-width: 440px;
-    width: 100%;
-  }
-
-  .trials-photo {
-    aspect-ratio: 1;
-    max-width: 280px;
-  }
-
-  .trials-arch {
-    display: none;
-  }
-
   .trials .trials-choose {
     min-height: 48px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .trials-photo img,
-  .trials-arch-part,
-  .trials-arch-dot,
-  .trials-arch-glow {
-    transition: none;
-  }
-
-  .trials-card:hover .trials-photo img,
-  .trials-card:focus-within .trials-photo img {
-    scale: none;
   }
 }

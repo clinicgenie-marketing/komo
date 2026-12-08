@@ -3,9 +3,10 @@
  * Orchard and One Holland Village are open (address, "Get directions" and a
  * visit request); Great World is an announcement.
  *
- * The section shows each outlet's name, `text` and `actions`. The supplied
- * introductions and "Getting here" directions are kept in `intro` and
- * `routes`, ready for a layout that shows them.
+ * The section shows each outlet's name, `map`, `text`, the first route's
+ * `summary` (by MRT) and `actions`. The supplied introductions and the full
+ * "Getting here" directions are kept in `intro` and `routes`, ready for a
+ * layout that shows them.
  */
 import { images, type ImageSlot } from "@/content/images";
 import { VISIT_HREF } from "@/content/contact";
@@ -20,6 +21,8 @@ export type OutletAction = {
   /** Primary (filled) action. */
   primary?: boolean;
   external?: boolean;
+  /** A location pin before the label (directions). */
+  pin?: boolean;
 };
 
 export type Outlet = {
@@ -32,6 +35,9 @@ export type Outlet = {
   /** Further approved photographs of this outlet, shown after `photo` in the
       section's gallery. */
   more?: readonly ImageSlot[];
+  /** The outlet's street map, shown beside its address (not in the
+      gallery). */
+  map?: ImageSlot;
   /** What each gallery photograph shows, in gallery order (`photo` first):
       the thumbnail's label and the caption on the photograph. Plain
       descriptions of the pictures, nothing more. */
@@ -68,32 +74,36 @@ export const outlets: Outlet[] = [
     id: "orchard",
     name: "LANDMARK Orchard",
     text: ORCHARD_ADDRESS,
-    photo: images.outlets.orchard,
-    more: images.outlets.orchardGallery,
+    // The building first, then the outlet from its storefront inwards.
+    photo: images.outlets.orchardGallery[0],
+    more: [images.outlets.orchard, ...images.outlets.orchardGallery.slice(1)],
+    map: images.outlets.maps.orchard,
     labels: [
-      "Storefront",
-      "Styling floor",
-      "Basin room",
-      "Private room",
       "The building",
+      "Storefront",
+      "Waiting lounge",
+      "Styling floor",
+      "Consultation room",
+      "Basin room",
       "Vanity",
     ],
     focus: [
-      // The lit sign whole, the reception desk beneath it.
-      { wide: "50% 46%", tall: "56% 50%" },
-      {},
-      {},
-      // The mirror whole, the chair and the vanity beneath it; on phones,
-      // the chair, the plant and the mirror.
-      { wide: "50% 42%", tall: "52% 50%" },
       // The building's name on the facade.
       { wide: "50% 48%", tall: "58% 50%" },
+      // A very wide photograph: the lit sign at its top kept whole, the
+      // reception desk beneath it.
+      { wide: "50% 0%", tall: "62% 50%" },
+      {},
+      {},
+      // The desk, the screen and the chart above it.
+      { wide: "50% 40%" },
+      {},
       // An upright photograph in a wide frame: the round mirror and the
       // eucalyptus (the counter beneath falls outside the crop).
       { wide: "50% 26%" },
     ],
     actions: [
-      { label: "Get directions", href: ORCHARD_MAP_URL, external: true },
+      { label: "Get directions", href: ORCHARD_MAP_URL, external: true, pin: true },
       // To Section 08, Arrange your visit.
       { label: "Request a Visit", href: VISIT_HREF, primary: true },
     ],
@@ -127,24 +137,32 @@ export const outlets: Outlet[] = [
     id: "hollandVillage",
     name: "One Holland Village",
     text: HOLLAND_VILLAGE_ADDRESS,
-    photo: images.outlets.hollandVillage,
-    more: images.outlets.hollandVillageGallery,
-    labels: ["Storefront", "Reception", "Basin room", "Vanity", "The building"],
+    // The building first, then the outlet from its storefront inwards.
+    photo: images.outlets.hollandVillageGallery[0],
+    more: [images.outlets.hollandVillage, ...images.outlets.hollandVillageGallery.slice(1)],
+    map: images.outlets.maps.hollandVillage,
+    labels: [
+      "The building",
+      "Storefront",
+      "Reception",
+      "Styling floor",
+      "Basin room",
+      "Private room",
+    ],
     focus: [
+      {},
       // The lit sign and the doors beneath it.
       { wide: "50% 6%", tall: "50% 50%" },
       // The desk and the sign above it; on phones, the desk.
       { wide: "50% 52%", tall: "38% 50%" },
       {},
-      // An upright photograph in a wide frame: the round mirror and the
-      // eucalyptus.
-      { wide: "50% 22%" },
+      {},
       {},
     ],
     actions: [
-      { label: "Get directions", href: HOLLAND_VILLAGE_MAP_URL, external: true },
+      { label: "Get directions", href: HOLLAND_VILLAGE_MAP_URL, external: true, pin: true },
       // The visit form, with Holland Village chosen.
-      { label: "Request a Visit", href: "/first-visit/?outlet=holland#visit-form", primary: true },
+      { label: "Request a Visit", href: "/contact/?outlet=holland#visit-form", primary: true },
     ],
     intro:
       "Nestled within the vibrant Holland Village neighbourhood, our One Holland Village outlet offers a relaxing environment for personalised head spa experiences, professional scalp analysis and scalp and hair wellness.",
@@ -178,9 +196,12 @@ export const outlets: Outlet[] = [
     text: "A new destination for personalised scalp and hair wellness. We look forward to welcoming you.",
     // The building: the outlet itself is not yet open.
     photo: images.outlets.greatWorld,
+    map: images.outlets.maps.greatWorld,
     labels: ["The building"],
-    // The mall's name on the facade.
-    focus: [{ wide: "50% 48%", tall: "48% 50%" }],
+    focus: [
+      // The mall's name on the facade.
+      { wide: "50% 48%", tall: "48% 50%" },
+    ],
     actions: [],
     intro:
       "A new destination for personalised scalp and hair wellness. We look forward to welcoming you.",

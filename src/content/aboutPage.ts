@@ -93,7 +93,7 @@ export const aboutPage = {
     heading: "Meet KOMO in person",
     body: "Explore the service that interests you, then choose an outlet and request a visit. If you are unsure where to start, choose “Help me choose” on the enquiry form.",
     // Primary action (CSV: P002, primary).
-    primary: { label: "Request a visit", href: "/first-visit/#visit-form" },
+    primary: { label: "Request a visit", href: "/contact/#visit-form" },
     // Contextual actions (CSV: P002, context). The contextual "Request a
     // visit" (/first-visit/) is not repeated beside the primary one.
     links: [

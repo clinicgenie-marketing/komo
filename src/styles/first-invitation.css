@@ -1,0 +1,398 @@
+/* ===========================================================================
+ * /first-visit/ 02.01 — The First Invitation V2.0
+ * (src/sections/first-visit/FirstInvitation.tsx).
+ *
+ * One continuous composition on the page's warm ivory: the copy in the left
+ * 40–45%, the photograph filling the right and running to the screen's
+ * edge, eased into the ivory by gradients alone (no panel, card or seam).
+ * Type, button and colours are the site's (index.css, palette-ivory.css);
+ * everything here is scoped to .fvi.
+ * ======================================================================== */
+.fvi {
+  --fvi-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fvi-ivory: var(--warm-ivory);
+  /* About a screen tall. Never taller than 64% of the screen's width, so
+     the photograph's frame keeps a shape that holds the whole subject. */
+  --fvi-h: clamp(560px, min(100svh, 64vw), 1100px);
+  /* The photograph's frame: the right 70% of the section. Its left third
+     eases into the ivory, leaving the right 55% or so of the screen clear. */
+  --fvi-photo: 70%;
+  /* The photograph is drawn this much taller than its frame: the room it
+     drifts through as the section scrolls away. */
+  --fvi-over: calc(var(--fvi-h) * 0.09);
+  /* The photograph's height: its frame's and that room or, on screens much
+     wider than they are tall, enough that the crop keeps its shape (the
+     frame never shows a wider slice of the scene than 5:4 or so). */
+  --fvi-img-h: max(calc(var(--fvi-h) + var(--fvi-over)), 54.7vw);
+  background: var(--fvi-ivory);
+  color: var(--green);
+  height: var(--fvi-h);
+  isolation: isolate;
+  /* Up under the header: the page's <main> leaves room for the bar. */
+  margin-top: calc(-1 * (var(--header-top) + var(--header-h)));
+  overflow: clip;
+  position: relative;
+}
+
+/* ---- The photograph ---- */
+.fvi-photo {
+  bottom: 0;
+  overflow: clip;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: var(--fvi-photo);
+  z-index: -3;
+}
+
+.fvi-photo img {
+  display: block;
+  height: var(--fvi-img-h);
+  /* Centred on its frame, then raised by half the drifting room. */
+  margin-top: calc((var(--fvi-h) - var(--fvi-img-h) - var(--fvi-over)) / 2);
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--fvi-focus, 50% 50%);
+  width: 100%;
+}
+
+/* The ivory it eases into. Left: from solid where the frame begins to clear
+   by the middle of the screen, in even steps, so no edge shows. Top: a pale
+   wash, so the header's olive controls read. Foot: back into the page's
+   ivory, where 02.02 takes over. */
+.fvi-blend {
+  background:
+    linear-gradient(
+      180deg,
+      rgb(from var(--fvi-ivory) r g b / 0.66) 0,
+      rgb(from var(--fvi-ivory) r g b / 0.3) 9%,
+      rgb(from var(--fvi-ivory) r g b / 0) 20%
+    ),
+    linear-gradient(
+      0deg,
+      var(--fvi-ivory) 0,
+      rgb(from var(--fvi-ivory) r g b / 0.86) 5%,
+      rgb(from var(--fvi-ivory) r g b / 0.5) 11%,
+      rgb(from var(--fvi-ivory) r g b / 0.16) 17%,
+      rgb(from var(--fvi-ivory) r g b / 0) 23%
+    ),
+    linear-gradient(
+      90deg,
+      var(--fvi-ivory) 0,
+      var(--fvi-ivory) 30%,
+      rgb(from var(--fvi-ivory) r g b / 0.95) 33.5%,
+      rgb(from var(--fvi-ivory) r g b / 0.82) 37.5%,
+      rgb(from var(--fvi-ivory) r g b / 0.6) 42%,
+      rgb(from var(--fvi-ivory) r g b / 0.34) 46.5%,
+      rgb(from var(--fvi-ivory) r g b / 0.13) 50.5%,
+      rgb(from var(--fvi-ivory) r g b / 0) 54.5%
+    );
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -2;
+}
+
+/* The frost the photograph clears from (FirstInvitation.tsx sets
+   data-photo "wait", then "in"): a veil of the same ivory, opacity only.
+   At rest, and whenever the entrance is not played, it is not there. */
+.fvi-frost {
+  background: rgb(from var(--fvi-ivory) r g b / 0.88);
+  bottom: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: var(--fvi-photo);
+  z-index: -2;
+}
+
+.fvi[data-photo="wait"] .fvi-frost {
+  opacity: 1;
+}
+
+.fvi[data-photo="wait"] .fvi-photo img {
+  scale: 1.035;
+}
+
+.fvi[data-photo="in"] .fvi-frost {
+  transition: opacity 0.8s var(--fvi-ease);
+}
+
+.fvi[data-photo="in"] .fvi-photo img {
+  transition: scale 1.5s var(--fvi-ease);
+}
+
+/* A maidenhair sprig at the outer upper-left corner: the top-left of the
+   site's maidenhair ground, toned to the muted brand greens and laid on the
+   ivory (multiply), fading out well before the copy. */
+.fvi-fern {
+  aspect-ratio: 5 / 3;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  background-size: 240% auto;
+  filter: saturate(0.6);
+  left: 0;
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 0 0, #000 30%, transparent 76%);
+  mask-image: radial-gradient(ellipse 100% 100% at 0 0, #000 30%, transparent 76%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: clamp(220px, 32vw, 520px);
+  z-index: -1;
+}
+
+/* ---- The copy: centred in the height beneath the header ---- */
+.fvi-copy {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  max-width: calc(var(--pad) + 600px);
+  padding: calc(var(--header-top) + var(--header-h) + 8px) 0 clamp(64px, 11svh, 120px) var(--pad);
+  width: 44%;
+}
+
+/* The site's eyebrow, in the muted botanical green. */
+.fvi-eyebrow {
+  color: var(--water-ritual, var(--green));
+  opacity: 1;
+}
+
+/* The display line: the page heroes' (index.css, .page-hero-title). */
+.fvi-title {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(34px, min(4.4vw, 8.6svh), 72px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+  margin-top: clamp(12px, 1.8vh, 18px);
+  text-wrap: balance;
+}
+
+.fvi-lead {
+  color: var(--charcoal);
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: var(--leading-copy);
+  margin-top: clamp(18px, 2.6vh, 28px);
+  max-width: 31em;
+  text-wrap: pretty;
+}
+
+.fvi-action {
+  margin-top: clamp(22px, 3.4vh, 36px);
+}
+
+/* ---- The foot: this section's half of the transition into 02.02. A fine
+   organic line from the page's edge comes to rest on a dot at the page's
+   centre. It takes no pointer. ---- */
+.fvi-foot {
+  bottom: clamp(18px, 3.2svh, 34px);
+  height: clamp(40px, 7.5svh, 80px);
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 50%;
+}
+
+.fvi-foot svg {
+  display: block;
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+/* The box is stretched to the section's width, so the stroke is kept at
+   its own weight (non-scaling, set on the path). */
+.fvi-foot path {
+  fill: none;
+  stroke: var(--accent-eucalyptus, var(--green));
+  stroke-linecap: round;
+  stroke-opacity: 0.7;
+  stroke-width: 1.2;
+}
+
+/* On the line's end (the path ends at 100, 92 of its box). */
+.fvi-dot {
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px rgb(from var(--sage) r g b / 0.55);
+  height: 7px;
+  position: absolute;
+  right: -3.5px;
+  top: calc(92% - 3.5px);
+  width: 7px;
+}
+
+/* ---- Entrance, once. The copy's sequence is CSS alone and fills
+   backwards only: its resting state is the visible one. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .fvi-copy > * {
+    animation: fvi-rise 0.7s var(--fvi-ease) backwards;
+  }
+
+  .fvi-copy > .fvi-eyebrow {
+    animation-delay: 0.3s;
+  }
+
+  .fvi-copy > .fvi-title {
+    animation-delay: 0.4s;
+  }
+
+  .fvi-copy > .fvi-lead {
+    animation-delay: 0.6s;
+    animation-duration: 0.8s;
+  }
+
+  .fvi-copy > .fvi-action {
+    animation-delay: 1s;
+    animation-duration: 0.6s;
+  }
+
+  /* The line is uncovered from the page's edge towards its dot. */
+  .fvi-foot svg {
+    animation: fvi-draw 1.1s cubic-bezier(0.45, 0, 0.3, 1) 1.3s backwards;
+  }
+
+  .fvi-dot {
+    animation: fvi-dot 0.5s var(--fvi-ease) 2.2s backwards;
+  }
+}
+
+@keyframes fvi-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes fvi-draw {
+  from {
+    clip-path: inset(-8px 100% -8px 0);
+  }
+
+  to {
+    clip-path: inset(-8px 0 -8px 0);
+  }
+}
+
+@keyframes fvi-dot {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+/* ---- Scrolling away (the wide composition only): the photograph drifts
+   down a little inside its frame and the copy recedes. Driven by the scroll
+   position itself, with no script; a browser without scroll timelines shows
+   both still. The page scrolls normally. ---- */
+@media (prefers-reduced-motion: no-preference) and (min-width: 861px) and (orientation: landscape),
+  (prefers-reduced-motion: no-preference) and (min-width: 1101px) {
+  @supports (animation-timeline: view()) {
+    .fvi {
+      view-timeline: --fvi block;
+    }
+
+    .fvi-photo img {
+      animation: fvi-drift linear both;
+      animation-timeline: --fvi;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .fvi-copy {
+      animation: fvi-recede linear both;
+      animation-timeline: --fvi;
+      animation-range: exit 0% exit 80%;
+    }
+  }
+}
+
+@keyframes fvi-drift {
+  to {
+    translate: 0 calc(var(--fvi-over) * 0.7);
+  }
+}
+
+@keyframes fvi-recede {
+  to {
+    opacity: 0.15;
+    translate: 0 -36px;
+  }
+}
+
+/* ---- Phones and upright tablets: its own composition. The photograph
+   first (about the upper half), easing into the ivory; the copy beneath it
+   in the page's flow, as tall as it needs. ---- */
+@media (max-width: 860px), (orientation: portrait) and (max-width: 1100px) {
+  .fvi {
+    --fvi-photo-h: clamp(300px, 48svh, 540px);
+    height: auto;
+    padding-bottom: clamp(20px, 4svh, 36px);
+  }
+
+  .fvi-photo {
+    height: var(--fvi-photo-h);
+    position: relative;
+    width: 100%;
+  }
+
+  .fvi-photo img {
+    height: 100%;
+    margin-top: 0;
+    object-position: var(--fvi-focus-tall, 50% 50%);
+  }
+
+  .fvi-blend {
+    background: linear-gradient(
+      180deg,
+      rgb(from var(--fvi-ivory) r g b / 0.6) 0,
+      rgb(from var(--fvi-ivory) r g b / 0) 96px,
+      rgb(from var(--fvi-ivory) r g b / 0) calc(var(--fvi-photo-h) - 17svh),
+      rgb(from var(--fvi-ivory) r g b / 0.5) calc(var(--fvi-photo-h) - 8.5svh),
+      rgb(from var(--fvi-ivory) r g b / 0.9) calc(var(--fvi-photo-h) - 2.5svh),
+      var(--fvi-ivory) var(--fvi-photo-h)
+    );
+  }
+
+  .fvi-frost {
+    bottom: auto;
+    height: var(--fvi-photo-h);
+    width: 100%;
+  }
+
+  /* No sprig here: its corner is the photograph's, which stays clear. */
+  .fvi-fern {
+    display: none;
+  }
+
+  .fvi-copy {
+    display: block;
+    height: auto;
+    margin-top: -3svh;
+    max-width: none;
+    padding: 0 var(--pad);
+    position: relative;
+    width: auto;
+  }
+
+  /* One sentence, wrapping where it will. */
+  .fvi-break {
+    display: none;
+  }
+
+  .fvi-title {
+    max-width: 16ch;
+  }
+
+  .fvi-foot {
+    bottom: auto;
+    height: clamp(40px, 7svh, 56px);
+    margin-top: clamp(20px, 4svh, 32px);
+    position: relative;
+  }
+}

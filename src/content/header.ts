@@ -1,5 +1,5 @@
 /**
- * 00 Header — labels, menu items, languages and booking choices.
+ * 00 Header — labels, menu items, languages and the Request a Visit link.
  *
  * Menu items carry their destinations (docs/content/CTA_Destination_Map.csv).
  * One whose page is not public yet is left out of the menu until the page
@@ -9,7 +9,6 @@
  * later and wired to `onLanguageChange` in SiteHeader.
  */
 import { publicLinks } from "@/content/routes";
-import { treatments } from "@/content/treatments";
 
 // Only the pages that are public in this launch phase (src/content/launch.ts).
 export const menuLinks: { label: string; href: string }[] = publicLinks([
@@ -29,24 +28,6 @@ export type LanguageCode = (typeof languages)[number]["code"];
 
 export const HEADER_CTA = "Request a Visit";
 
-/** Set above the header's booking list. */
-export const BOOKING_LABEL = "Which treatment are you considering?";
-
-/**
- * The header's booking list: the treatment categories (src/content/
- * treatments.ts, so the list follows the treatment menu) and "Help Me
- * Choose".
- */
-/**
- * Every choice opens the "Request a visit" form at /first-visit/, from the
- * homepage (`href`) and from every other page (`pageHref`) alike, with the
- * choice preselected.
- */
-export const bookingChoices = [
-  // `service` is the form's own value for the choice (firstVisitPage.ts).
-  ...treatments.map((treatment) => ({ label: treatment.name, service: treatment.id as string })),
-  { label: "Help Me Choose", service: "help" },
-].map(({ label, service }) => {
-  const form = `/first-visit/?service=${service}#visit-form`;
-  return { label, href: form, pageHref: form };
-});
+/** The header's "Request a Visit": the Contact page, with the visit request
+    form (src/pages/Contact.tsx). */
+export const HEADER_CTA_HREF = "/contact/";

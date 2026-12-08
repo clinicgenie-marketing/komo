@@ -1,0 +1,466 @@
+/* ===========================================================================
+ * /first-visit/ 02.03 — The Voucher Ritual V1.0
+ * (src/sections/first-visit/VoucherRitual.tsx).
+ *
+ * Frameless, on the page's warm ivory, between 02.02 and 02.04 with no band
+ * or seam: the words in the left 45%, a layered paper voucher in soft sage
+ * light in the right 55%, and under the voucher a small organic line with
+ * three dots and their labels. Existing colour tokens only; type and the
+ * button are the site's. Everything here is scoped to .fvv.
+ * ======================================================================== */
+.fvv {
+  --fvv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The journey's line and its drawing (trial-collection.css, as 02.02). */
+  --trials-ease: var(--fvv-ease);
+  --trials-ink: var(--green);
+  --trials-line: var(--accent-eucalyptus);
+  /* The two sheets. */
+  --fvv-sage-paper: color-mix(in srgb, var(--accent-eucalyptus) 38%, var(--sage));
+  --fvv-ivory-paper: var(--soft-cream);
+  /* The ground behind the voucher card's notches (first-visit-page.css). */
+  --voucher-ground: color-mix(in srgb, var(--sage) 36%, var(--warm-ivory));
+  isolation: isolate;
+  position: relative;
+}
+
+/* Soft sage light behind the voucher, with a little of the lighter cream
+   beneath it. Each ellipse ends inside the section's own box (its centre
+   and radius never add up to more than 100%), so both fade to nothing
+   before the edges: the ground is the page's ivory at the top and foot. */
+.fvv-light {
+  background:
+    radial-gradient(
+      38% 45% at 69% 47%,
+      rgb(from var(--sage) r g b / 0.9),
+      rgb(from var(--sage) r g b / 0.5) 45%,
+      rgb(from var(--sage) r g b / 0) 100%
+    ),
+    radial-gradient(
+      26% 32% at 58% 66%,
+      rgb(from var(--soft-cream) r g b / 0.9),
+      rgb(from var(--soft-cream) r g b / 0) 100%
+    );
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+/* ---- The composition: words 45%, voucher 55%, each side centred on the
+   other. About 70% of the screen's height, more where the content asks. ---- */
+.fvv-inner {
+  align-content: center;
+  column-gap: var(--fvp-gap);
+  display: grid;
+  grid-template-areas:
+    "head stage"
+    "copy stage";
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  grid-template-rows: auto auto;
+  min-height: clamp(520px, 70svh, 780px);
+}
+
+.fvv-head {
+  align-self: end;
+  grid-area: head;
+}
+
+.fvv-copy {
+  align-self: start;
+  grid-area: copy;
+}
+
+/* The site's eyebrow, in the muted botanical green (as the hero's). */
+.fvv-eyebrow {
+  color: var(--water-ritual, var(--green));
+  opacity: 1;
+}
+
+.fvv-head .fvp-title {
+  margin-top: clamp(10px, 1.6vh, 16px);
+  /* "How does the first / visit voucher work?" */
+  max-width: 12.5em;
+}
+
+.fvv-copy .fvp-lead {
+  margin-top: clamp(14px, 2.2vh, 22px);
+  text-wrap: pretty;
+}
+
+.fvv-copy .fvp-action {
+  margin-top: clamp(22px, 3.4vh, 34px);
+}
+
+/* ---- The voucher and its journey ---- */
+.fvv-stage {
+  align-self: center;
+  display: grid;
+  gap: clamp(22px, 3.6vh, 40px);
+  grid-area: stage;
+  justify-items: center;
+  min-width: 0;
+}
+
+.fvv-slot {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+/* The visitor's own voucher, in the artwork's place. */
+.fvv-slot .fvp-voucher-card {
+  width: min(100%, 460px);
+}
+
+/* ---- The artwork: two sheets of paper. Its box is the room they turn and
+   lift in, kept from the start so nothing around it moves. ---- */
+.fvv-art {
+  aspect-ratio: 5 / 3.5;
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, 520px);
+}
+
+.fvv-paper {
+  border-radius: 6px;
+  inset: 11% 8%;
+  position: absolute;
+  transition:
+    box-shadow 0.5s var(--fvv-ease),
+    rotate 0.5s var(--fvv-ease),
+    translate 0.5s var(--fvv-ease);
+}
+
+/* The back sheet: muted sage, a faint sheen and a fine inset line. */
+.fvv-paper--back {
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 46%),
+    var(--fvv-sage-paper);
+  box-shadow: 0 10px 26px rgb(from var(--green) r g b / 0.1);
+  rotate: -5deg;
+  translate: -3.5% 3%;
+}
+
+.fvv-paper--back::after {
+  border: 1px solid rgb(from var(--soft-cream) r g b / 0.5);
+  border-radius: 3px;
+  content: "";
+  inset: 9px;
+  position: absolute;
+}
+
+/* The front sheet: warm ivory paper, turned the other way. */
+.fvv-paper--front {
+  align-items: center;
+  background: var(--fvv-ivory-paper);
+  box-shadow:
+    0 1px 2px rgb(from var(--green) r g b / 0.08),
+    0 14px 32px rgb(from var(--green) r g b / 0.13);
+  color: var(--green);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 8% 9%;
+  rotate: 2.5deg;
+  text-align: center;
+  translate: 3% -3%;
+}
+
+.fvv-paper--front::before {
+  border: 1px solid rgb(from var(--accent-eucalyptus) r g b / 0.5);
+  border-radius: 3px;
+  content: "";
+  inset: 9px;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* The KOMO wordmark (index.css, .wordmark), sized to the sheet. */
+.fvv-mark {
+  width: clamp(64px, 23cqw, 112px);
+}
+
+.fvv-art-eyebrow,
+.fvv-art-place,
+.fvv-art-foot {
+  font-size: clamp(8.5px, 2.25cqw, 11.5px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.fvv-art-eyebrow {
+  color: var(--water-ritual, var(--green));
+  margin-top: clamp(10px, 4.4cqw, 24px);
+}
+
+.fvv-art-title {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(18px, 5.8cqw, 30px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.2;
+  margin-top: clamp(3px, 1cqw, 6px);
+}
+
+/* A short rule, then the outlet. */
+.fvv-art-place::before {
+  background: rgb(from var(--accent-eucalyptus) r g b / 0.7);
+  content: "";
+  display: block;
+  height: 1px;
+  margin: clamp(7px, 2.6cqw, 14px) auto;
+  width: clamp(20px, 7cqw, 36px);
+}
+
+/* What it is, along the foot of the sheet: a preview, not a voucher. */
+.fvv-art-foot {
+  bottom: clamp(16px, 5.4cqw, 28px);
+  color: var(--water-ritual, var(--green));
+  column-gap: 0.9em;
+  display: flex;
+  justify-content: center;
+  left: 0;
+  position: absolute;
+  right: 0;
+}
+
+.fvv-art-foot span + span::before {
+  content: "·";
+  margin-right: 0.9em;
+}
+
+/* One soft, diffused light: it rests out of sight past the sheet's right
+   edge. .fvv-sweep crosses once at the end of the entrance; the sheet's
+   own ::after crosses once each time the voucher is lifted. */
+.fvv-sweep,
+.fvv-paper--front::after {
+  background: linear-gradient(
+    100deg,
+    rgb(255 255 255 / 0),
+    rgb(255 255 255 / 0.6) 50%,
+    rgb(255 255 255 / 0)
+  );
+  bottom: 0;
+  content: "";
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  translate: 210% 0;
+  width: 55%;
+}
+
+@keyframes fvv-sweep {
+  from {
+    translate: -110% 0;
+  }
+}
+
+/* ---- Lifting the paper (a mouse only): the front sheet rises about 10px
+   and away from the one behind it, turning a degree or so more; more of
+   the back sheet shows; one pass of light. It settles back on leaving.
+   Not with reduced motion. ---- */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .fvv-art:hover .fvv-paper--front {
+    box-shadow:
+      0 2px 4px rgb(from var(--green) r g b / 0.08),
+      0 26px 46px rgb(from var(--green) r g b / 0.17);
+    rotate: 4deg;
+    translate: 4.5% calc(-3% - 10px);
+  }
+
+  .fvv-art:hover .fvv-paper--back {
+    rotate: -6deg;
+    translate: -4.5% 3.5%;
+  }
+
+  .fvv-art:hover .fvv-paper--front::after {
+    animation: fvv-sweep 0.9s cubic-bezier(0.45, 0, 0.3, 1) 0.1s backwards;
+  }
+}
+
+/* ---- The journey: one fine line (02.02's arch, at this scale), a dot at
+   each crest and a label beneath each dot. An explanation: nothing here
+   can be pressed, and no stage is marked as done. ---- */
+.fvv-journey {
+  width: min(100%, 520px);
+}
+
+/* (Shown at every width: the collection's own arch is left out once its
+   trials stack, trial-collection.css.) */
+.fvv .fvv-arch {
+  display: block;
+  margin-top: 0;
+  position: relative;
+}
+
+.fvv-dot {
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgb(from var(--sage) r g b / 0.6);
+  height: 7px;
+  left: calc(var(--at) * 100%);
+  margin: -3.5px 0 0 -3.5px;
+  position: absolute;
+  top: var(--fvv-dot-top);
+  width: 7px;
+}
+
+.fvv-steps {
+  color: var(--charcoal);
+  display: grid;
+  font-size: 15px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  line-height: 1.35;
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  text-align: center;
+}
+
+.fvv-step {
+  padding-inline: 6px;
+  text-wrap: balance;
+}
+
+.fvv-step-number {
+  color: var(--water-ritual, var(--green));
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  margin-bottom: 3px;
+}
+
+/* ---- Entrance, once, as the section comes into view (data-reveal "wait"
+   then "in": TrialCollection.tsx, useTrialReveal). Each animation only
+   holds its start, so the finished composition is the resting state.
+     0.00s  the light
+     0.20s  eyebrow and heading, then the paragraph, then the action
+     0.40s  the back sheet
+     0.60s  the front sheet, settling on it
+     0.85s  the line, drawn from the left (trial-collection.css); each dot
+            and its label as the line reaches them
+     1.20s  one pass of light over the voucher ---- */
+@keyframes fvv-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fvv-rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@keyframes fvv-back-in {
+  from {
+    opacity: 0;
+    rotate: -1.5deg;
+    translate: -1% 2%;
+  }
+}
+
+@keyframes fvv-front-in {
+  from {
+    opacity: 0;
+    rotate: 0deg;
+    translate: 2% calc(-3% - 16px);
+  }
+}
+
+@keyframes fvv-dot-in {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+
+.fvv[data-reveal="wait"]
+  :is(.fvv-light, .fvv-head, .fvv-copy > *, .fvv-paper, .fvv-slot > .fvp-voucher-card, .fvv-dot, .fvv-step) {
+  opacity: 0;
+}
+
+.fvv[data-reveal="in"] .fvv-light {
+  animation: fvv-fade 1.1s ease backwards;
+}
+
+.fvv[data-reveal="in"] :is(.fvv-head, .fvv-copy > *) {
+  animation: fvv-rise 0.65s var(--fvv-ease) var(--wait, 0.2s) backwards;
+}
+
+.fvv[data-reveal="in"] .fvv-copy > .fvp-lead {
+  --wait: 0.32s;
+}
+
+.fvv[data-reveal="in"] .fvv-copy > .fvp-action {
+  --wait: 0.44s;
+}
+
+.fvv[data-reveal="in"] .fvv-paper--back {
+  animation: fvv-back-in 0.8s var(--fvv-ease) 0.4s backwards;
+}
+
+.fvv[data-reveal="in"] .fvv-paper--front {
+  animation: fvv-front-in 0.9s var(--fvv-ease) 0.6s backwards;
+}
+
+.fvv[data-reveal="in"] .fvv-dot {
+  animation: fvv-dot-in 0.45s var(--fvv-ease) calc(0.85s + var(--at) * 1.05s) backwards;
+}
+
+.fvv[data-reveal="in"] .fvv-step {
+  animation: fvv-rise 0.55s var(--fvv-ease) calc(0.95s + var(--at) * 1.05s) backwards;
+}
+
+.fvv[data-reveal="in"] .fvv-sweep {
+  animation: fvv-sweep 1.1s cubic-bezier(0.45, 0, 0.3, 1) 1.2s backwards;
+}
+
+/* ---- Up to 860px (where the page becomes one column): heading, voucher,
+   journey, paragraph, action. The light sits behind the voucher. ---- */
+@media (max-width: 860px) {
+  .fvv-inner {
+    grid-template-areas:
+      "head"
+      "stage"
+      "copy";
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    row-gap: clamp(20px, 5vw, 32px);
+  }
+
+  .fvv-head,
+  .fvv-copy {
+    align-self: auto;
+  }
+
+  .fvv-light {
+    background:
+      radial-gradient(
+        64% 26% at 50% 38%,
+        rgb(from var(--sage) r g b / 0.9),
+        rgb(from var(--sage) r g b / 0) 100%
+      ),
+      radial-gradient(
+        60% 20% at 50% 56%,
+        rgb(from var(--soft-cream) r g b / 0.9),
+        rgb(from var(--soft-cream) r g b / 0) 100%
+      );
+  }
+
+  .fvv-art {
+    width: min(100%, 420px);
+  }
+
+  .fvv-copy .fvp-lead {
+    margin-top: 0;
+  }
+
+  .fvv-steps {
+    font-size: 14px;
+  }
+}

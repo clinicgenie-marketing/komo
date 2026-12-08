@@ -1,21 +1,40 @@
 /* ---------------------------------------------------------------------------
- * 05 Your KOMO Care Journey
+ * 05 Your KOMO Care Journey: a timed slideshow.
  *
- * The first-visit journey (src/content/firstVisit.ts) as one editorial
- * composition: the heading, a six-stage progress line, one large treatment
- * photograph across the whole screen and the chosen stage's words in a glass
- * panel over its lower right (across its foot on phones).
+ * The first-visit journey (src/content/firstVisit.ts) as one composition:
+ * the heading; on the left a rail of the six stages, each with its number
+ * and a fine line; and one photograph across the whole screen, which
+ * changes with the stage. On desktop the rail lies inside the photograph,
+ * over its left, on a pane of linen glass (the panel family of the
+ * sessions scene). The open stage shows its words; its line fills over DWELL
+ * seconds (the timer) and, when full, the next stage opens and the
+ * photograph crossfades. After the last stage it begins again. On phones
+ * and tablets the photograph comes first and the rail follows beneath it.
  *
- * The progress line is the only control. Choosing a stage crossfades the
- * photograph and changes the panel's words; the photograph's frame and the
- * panel stay where they are (the panel is as tall as its longest stage, so
- * nothing shifts). All of the motion is CSS, driven by one piece of state:
- * a quick run of choices simply settles on the last one.
+ * THE TIMER is one CSS animation on the open stage's line: when it ends,
+ * the next stage is chosen. It runs only while the section is on screen
+ * and the tab is visible; it waits while a mouse is over the slideshow or
+ * the keyboard's focus is inside it; and the button on the photograph
+ * pauses and resumes it. With reduced motion there is no timer: the stages
+ * change only when chosen.
  *
- * The page scrolls normally throughout: nothing is pinned, timed or snapped.
+ * Any stage can be chosen at any time (click, tap, Enter, arrow keys, Home,
+ * End); the timer carries on from there. Every open stage takes the height
+ * of the longest, so the section never changes height as it plays.
+ *
+ * The page scrolls normally throughout: nothing is pinned or snapped.
  * ------------------------------------------------------------------------- */
 import { linkProps } from "@/content/routes";
-import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+} from "react";
+import { Pause, Play } from "lucide-react";
 import { Arrow } from "@/components/Arrow";
 import { visitPhotos } from "@/content/firstVisit";
 import { mediaColor, mediaEntry, responsive } from "@/lib/media";
@@ -28,37 +47,110 @@ export const CARE_JOURNEY = {
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
-/** Drawn width of the photograph: the whole screen, edge to edge. */
-const PHOTO_SIZES = "100vw";
+/** Drawn width of the photograph: the whole screen (on desktop up to a
+    third more: each is drawn wider than the frame, see FOCUS). */
+const PHOTO_SIZES = "(max-width: 1023px) 100vw, 135vw";
+
+/** Seconds a stage stays open before the next (index.css reads it as
+    --care-dwell). */
+const DWELL = 6.5;
 
 /**
- * Where each photograph's crop is centred (CSS object-position): `wide` in
- * the desktop composition, a shallow frame beside the words; `stacked` in
- * the taller frame of tablets and phones, where the words sit beneath it.
+ * How each photograph sits in its frame.
+ *
+ * Desktop: the frame is shallow and runs the whole width of the screen,
+ * with the rail's glass pane over its left. `clear` is how far across the
+ * photograph (0 to 1) its subject begins: the photograph is drawn wide
+ * enough, from the frame's left edge, for that point to fall just right of
+ * the pane (index.css, .care-photo), so nobody is hidden behind it at any
+ * screen width. `wide` is the crop (CSS object-position) within that.
+ *
+ * Phones and tablets: `stacked`, the crop in the taller frame there.
  */
-const FOCUS: Record<string, { wide: string; stacked: string }> = {
-  Scanning: { wide: "50% 24%", stacked: "34% 40%" },
-  Imaging: { wide: "50% 34%", stacked: "42% 40%" },
-  Discussion: { wide: "50% 40%", stacked: "50% 40%" },
-  Basin: { wide: "50% 22%", stacked: "62% 30%" },
-  Massage: { wide: "50% 44%", stacked: "46% 40%" },
-  Care: { wide: "50% 52%", stacked: "50% 46%" },
+type Focus = { wide: string; clear?: number; stacked: string };
+
+const FOCUS: Record<string, Focus> = {
+  // The consultant's face.
+  Scanning: { wide: "50% 24%", clear: 0.28, stacked: "34% 40%" },
+  // The close-up on the screen.
+  Imaging: { wide: "50% 36%", clear: 0.32, stacked: "42% 40%" },
+  // The consultant, with the visitor whole on the right.
+  Discussion: { wide: "50% 30%", clear: 0.31, stacked: "50% 40%" },
+  // The visitor's face, in profile.
+  Cleansing: { wide: "50% 34%", clear: 0.29, stacked: "62% 30%" },
+  // The therapist's hands and the visitor.
+  Massage: { wide: "50% 40%", clear: 0.34, stacked: "56% 40%" },
+  // The hand on the bottle.
+  Care: { wide: "50% 14%", clear: 0.4, stacked: "50% 30%" },
 };
-const DEFAULT_FOCUS = { wide: "50% 50%", stacked: "50% 50%" };
+const DEFAULT_FOCUS: Focus = { wide: "50% 50%", stacked: "50% 50%" };
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
 export function CareJourney() {
+  const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
+  const railRef = useRef<HTMLOListElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const [active, setActive] = useState(0);
-  /** Spoken once a visitor has chosen a stage (never on load). */
+  /** Spoken once a visitor has chosen a stage (never on load, never by the
+      timer). */
   const [announcement, setAnnouncement] = useState("");
+  const [still, setStill] = useState(() => window.matchMedia(REDUCED_MOTION).matches);
+  // The timer: wanted (the pause button), and able to run (the section on
+  // screen, the tab visible).
+  const [playing, setPlaying] = useState(true);
+  const [onScreen, setOnScreen] = useState(false);
   const count = visitPhotos.length;
 
-  // Entrance, once: the heading, the progress line, the photograph, then the
-  // stage's words (index.css staggers them). Without this, or with reduced
-  // motion, everything is simply there.
+  useEffect(() => {
+    const query = window.matchMedia(REDUCED_MOTION);
+    const onChange = () => setStill(query.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+
+  // On screen: at least a third of the slideshow in view, in a visible tab.
+  useEffect(() => {
+    const section = sectionRef.current;
+    const stage = section?.querySelector(".care-stage");
+    if (!stage || !("IntersectionObserver" in window)) return;
+    let inView = false;
+    const sync = () => setOnScreen(inView && !document.hidden);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(stage);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  // Every open stage takes the height of the longest stage's words, so the
+  // rail (and the page beneath it) never moves as the stages change.
+  useLayoutEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const words = Array.from(rail.querySelectorAll<HTMLElement>(".care-step-words"));
+    const measure = () => {
+      const tallest = Math.max(0, ...words.map((element) => element.offsetHeight));
+      if (tallest) rail.style.setProperty("--care-open-h", `${tallest}px`);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    words.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
+  // Entrance, once: the heading, the rail, then the photograph (index.css
+  // staggers them). Without this, or with reduced motion, everything is
+  // simply there.
   useLayoutEffect(() => {
     const section = sectionRef.current;
     if (!section || window.matchMedia(REDUCED_MOTION).matches) return;
@@ -82,17 +174,22 @@ export function CareJourney() {
     };
   }, []);
 
+  /** A stage chosen by the visitor. */
   const select = (index: number) => {
     if (index === active) return;
     setActive(index);
     setAnnouncement(`Step ${index + 1} of ${count}: ${visitPhotos[index].caption}`);
   };
 
+  /** The timer has run out on the open stage: on to the next, and round
+      again after the last. */
+  const advance = () => setActive((index) => (index + 1) % count);
+
   /** Arrow keys walk the stages; Home and End go to the first and last. */
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next = index;
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = index + 1;
-    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = index - 1;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") next = index + 1;
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = index - 1;
     else if (event.key === "Home") next = 0;
     else if (event.key === "End") next = count - 1;
     else return;
@@ -102,8 +199,18 @@ export function CareJourney() {
     select(next);
   };
 
+  const running = !still && playing && onScreen;
+
   return (
-    <section id="first-visit" className="care" ref={sectionRef} aria-labelledby="care-heading">
+    <section
+      id="first-visit"
+      className="care"
+      ref={sectionRef}
+      aria-labelledby="care-heading"
+      data-run={running || undefined}
+      data-still={still || undefined}
+      style={{ "--care-dwell": `${DWELL}s` } as CSSProperties}
+    >
       <div className="care-view">
         <header className="care-head">
           <p className="care-eyebrow">{CARE_JOURNEY.eyebrow}</p>
@@ -113,103 +220,126 @@ export function CareJourney() {
         </header>
 
         <div className="care-stage">
-          {/* The six stages: the journey's progress, and its only control.
-              From 640px it lies over the top of the photograph (index.css). */}
-          <ol className="care-steps" aria-label="Care journey stages">
-            {visitPhotos.map((photo, index) => (
-              <li
-                key={photo.caption}
-                className="care-step"
-                data-state={index < active ? "done" : index === active ? "active" : "upcoming"}
-              >
-                <button
-                  ref={(node) => {
-                    buttons.current[index] = node;
-                  }}
-                  type="button"
-                  className="care-step-button"
-                  aria-label={`Step ${index + 1} of ${count}: ${photo.caption}`}
-                  aria-current={index === active ? "step" : undefined}
-                  aria-controls="care-panel"
-                  onClick={() => select(index)}
-                  onKeyDown={(event) => onKeyDown(event, index)}
+          {/* The rail: the six stages, their timer and the open stage's
+              words. */}
+          <ol className="care-rail" ref={railRef}>
+            {visitPhotos.map((photo, index) => {
+              const current = index === active;
+              const links = photo.links?.filter((link) => link.href) ?? [];
+              return (
+                <li
+                  key={photo.caption}
+                  className="care-step"
+                  data-state={index < active ? "done" : current ? "active" : "upcoming"}
                 >
-                  <span className="care-step-dot" aria-hidden="true" />
-                  <span className="care-step-label">
-                    <span className="care-step-number">{pad(index + 1)}</span>
-                    {photo.caption}
+                  <span className="care-step-number" aria-hidden="true">
+                    {pad(index + 1)}
                   </span>
-                </button>
-              </li>
-            ))}
+                  {/* The stage's line. The open stage's fills as its time
+                      runs; when it is full the next stage opens. */}
+                  <span className="care-step-line" aria-hidden="true">
+                    <span
+                      className="care-step-fill"
+                      onAnimationEnd={current ? advance : undefined}
+                    />
+                  </span>
+                  <div className="care-step-main">
+                    <h3 className="care-step-title">
+                      <button
+                        ref={(node) => {
+                          buttons.current[index] = node;
+                        }}
+                        type="button"
+                        className="care-step-button"
+                        id={`${id}-step-${index}`}
+                        aria-expanded={current}
+                        aria-controls={`${id}-words-${index}`}
+                        onClick={() => select(index)}
+                        onKeyDown={(event) => onKeyDown(event, index)}
+                      >
+                        <span className="sr-only">
+                          Step {index + 1} of {count}:{" "}
+                        </span>
+                        {photo.caption}
+                      </button>
+                    </h3>
+                    <div
+                      className="care-step-body"
+                      id={`${id}-words-${index}`}
+                      role="region"
+                      aria-labelledby={`${id}-step-${index}`}
+                      inert={!current}
+                    >
+                      <div className="care-step-words">
+                        <p className="care-body">{photo.body}</p>
+                        {links.length ? (
+                          <ul className="care-links">
+                            {links.map((link) => (
+                              <li key={link.label}>
+                                <a className="session-detail-link" {...linkProps(link.href!)}>
+                                  {link.label} <Arrow />
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
 
           {/* One frame; the six photographs lie in it and crossfade. */}
-          <div className="care-photos" style={{ backgroundColor: mediaColor(visitPhotos[0].src) }}>
-            {visitPhotos.map((photo, index) => {
-              const entry = mediaEntry(photo.src);
-              const focus = FOCUS[photo.caption] ?? DEFAULT_FOCUS;
-              return (
-                <img
-                  key={photo.caption}
-                  className="care-photo"
-                  data-active={index === active ? "" : undefined}
-                  {...responsive(photo.src, PHOTO_SIZES)}
-                  width={entry?.width}
-                  height={entry?.height}
-                  alt={photo.alt}
-                  aria-hidden={index === active ? undefined : true}
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                  style={
-                    {
-                      "--care-focus": focus.wide,
-                      "--care-focus-stacked": focus.stacked,
-                    } as CSSProperties
-                  }
-                />
-              );
-            })}
-          </div>
-
-          {/* The stage's words: the block stays put; only the words change.
-              Every stage lies in the one cell, so it keeps the height of
-              the longest. */}
-          <div className="care-panel" id="care-panel" role="group" aria-label="Current stage">
-            <div className="care-panes">
+          <div className="care-figure">
+            <div
+              className="care-photos"
+              style={{ backgroundColor: mediaColor(visitPhotos[0].src) }}
+            >
               {visitPhotos.map((photo, index) => {
-                const current = index === active;
-                const links = photo.links?.filter((link) => link.href) ?? [];
+                const entry = mediaEntry(photo.src);
+                const focus = FOCUS[photo.caption] ?? DEFAULT_FOCUS;
                 return (
-                  <div
+                  <img
                     key={photo.caption}
-                    className="care-pane"
-                    data-active={current ? "" : undefined}
-                    aria-hidden={current ? undefined : true}
-                    inert={!current}
-                  >
-                    {/* The step count, for screen readers only. */}
-                    <p className="sr-only">
-                      Step {index + 1} of {count}
-                    </p>
-                    <h3 className="care-title">{photo.caption}</h3>
-                    <p className="care-body">{photo.body}</p>
-                    {links.length ? (
-                      <ul className="care-links">
-                        {links.map((link) => (
-                          <li key={link.label}>
-                            <a className="session-detail-link" {...linkProps(link.href!)}>
-                              {link.label} <Arrow />
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
+                    className="care-photo"
+                    data-active={index === active ? "" : undefined}
+                    {...responsive(photo.src, PHOTO_SIZES)}
+                    width={entry?.width}
+                    height={entry?.height}
+                    alt={photo.alt}
+                    aria-hidden={index === active ? undefined : true}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    style={
+                      {
+                        "--care-focus": focus.wide,
+                        "--care-clear": focus.clear,
+                        "--care-focus-stacked": focus.stacked,
+                      } as CSSProperties
+                    }
+                  />
                 );
               })}
             </div>
+            {/* Where the slideshow is, on the photograph. */}
+            <p className="care-chip" aria-hidden="true">
+              <span>{pad(active + 1)}</span> / {pad(count)}
+            </p>
+            {/* Pause and resume the timer (not offered with reduced motion,
+                where there is none). */}
+            {still ? null : (
+              <button
+                type="button"
+                className="care-toggle"
+                aria-label={playing ? "Pause the slideshow" : "Play the slideshow"}
+                onClick={() => setPlaying((value) => !value)}
+              >
+                {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+              </button>
+            )}
           </div>
         </div>
 

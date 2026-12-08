@@ -100,7 +100,7 @@ html[data-palette="ivory"] :is(.concerns, .sessions-scene, .range, .fv, .care, .
 /* Visible bronze focus on the light sections and panels (outline colour
    only; each control keeps its own outline width and offset). */
 html[data-palette="ivory"]
-  :is(.concerns, .range, .sessions-panel, .fv, .care, .outlets, .reviews, .menu-panel, .booking-choices)
+  :is(.concerns, .range, .sessions-panel, .fv, .care, .outlets, .reviews, .menu-panel)
   :focus-visible,
 html[data-palette="ivory"] .hero-copy :focus-visible,
 html[data-palette="ivory"] .hero-concerns :focus-visible,
@@ -137,11 +137,6 @@ html[data-palette="ivory"] .menu-panel {
 
 html[data-palette="ivory"] .menu-scrim {
   background: rgb(53 70 58 / 0.14);
-}
-
-html[data-palette="ivory"] .booking-choice:hover,
-html[data-palette="ivory"] .booking-choice:focus-visible {
-  background: var(--sage);
 }
 
 /* 01 Hero: photographs untouched. Ivory fallback beneath them, ivory veils,
@@ -200,7 +195,9 @@ html[data-palette="ivory"] .concerns-ivory {
   background: var(--soft-cream);
 }
 
-html[data-palette="ivory"] .concerns :is(.concerns-heading, .cshow-title, .cshow-question, .relax-name),
+html[data-palette="ivory"]
+  .concerns
+  :is(.concerns-heading, .cshow-title, .cshow-question, .relax-name),
 html[data-palette="ivory"] .concerns :is(.cnav-item, .cshow-page) {
   color: var(--olive);
 }
@@ -481,11 +478,6 @@ html[data-palette="ivory"] .faq {
   color: var(--charcoal);
 }
 
-html[data-palette="ivory"] .faq-item {
-  background: var(--soft-cream);
-  border-color: var(--functional-line);
-}
-
 html[data-palette="ivory"] .footer-contour {
   color: var(--taupe);
 }
@@ -516,7 +508,7 @@ html[data-palette="ivory"] .ritual .ritual-heading {
  * tinted more strongly, so its own words stay easy to read.
  * ------------------------------------------------------------------------- */
 html[data-palette="ivory"]
-  :is(.range-callout, .range-panel, .booking-choices, .arrange-menu, .loc-card, .fvp-form, .fvp-sent) {
+  :is(.range-callout, .range-panel, .arrange-menu, .loc-card, .fvp-form, .fvp-sent) {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
   background: rgb(250 245 235 / 0.62);
@@ -526,6 +518,6 @@ html[data-palette="ivory"]
     0 12px 28px rgb(48 59 49 / 0.08);
 }
 
-html[data-palette="ivory"] :is(.range-panel, .booking-choices, .arrange-menu) {
+html[data-palette="ivory"] :is(.range-panel, .arrange-menu) {
   background: rgb(250 245 235 / 0.8);
 }

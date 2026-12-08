@@ -55,8 +55,11 @@ import {
   type RangeCategory,
 } from "@/content/productRange";
 import {
+  ANSWER_LEAD,
+  ANSWER_TAG,
   BACK_TO_TREATMENTS,
   LEARN_MORE,
+  SOLUTIONS_EYEBROW,
   SESSIONS_MISSING,
   TREATMENT_PAGES,
   treatmentById,
@@ -65,6 +68,7 @@ import {
 import { REFLECTION_ENTERED, leaveReflection } from "@/lib/reflection";
 
 import { useTreatment } from "@/lib/treatmentChoice";
+import { concerns, type Concern } from "@/content/concernDiscovery";
 import {
   treatmentBox,
   treatmentPhoto,
@@ -76,23 +80,37 @@ gsap.registerPlugin(ScrollTrigger);
 
 /** One session: its name, its duration where the menu gives one, and its
     focus or its options. Nothing else (no price, no further copy). */
-const sessionItem = (session: MenuSession) => (
-  <li key={session.name} className="session-choice">
-    <h3 className="session-choice-name">{session.name}</h3>
-    {session.minutes ? <p className="session-choice-time">{session.minutes} min</p> : null}
-    {session.focus ? <p className="session-choice-body">{session.focus}</p> : null}
-    {session.choice ? (
-      <>
-        <p className="session-choice-body">{session.choice.label}</p>
-        <ul className="session-options">
-          {session.choice.options.map((option) => (
-            <li key={option}>{option}</li>
-          ))}
-        </ul>
-      </>
-    ) : null}
-  </li>
-);
+/** One session. Where Section 03 answers a concern, the session or the
+    options that speak to it are marked (`data-answer`). */
+const sessionItem = (session: MenuSession, answer: Concern["answer"] | null) => {
+  const options = session.choice?.options ?? [];
+  const answers =
+    !!answer &&
+    (!!answer.sessions?.includes(session.name) ||
+      options.some((option) => answer.options?.includes(option)));
+  return (
+    <li key={session.name} className="session-choice" data-answer={answers || undefined}>
+      <h3 className="session-choice-name">
+        {session.name}
+        {answers ? <span className="session-answer-tag">{ANSWER_TAG}</span> : null}
+      </h3>
+      {session.minutes ? <p className="session-choice-time">{session.minutes} min</p> : null}
+      {session.focus ? <p className="session-choice-body">{session.focus}</p> : null}
+      {session.choice ? (
+        <>
+          <p className="session-choice-body">{session.choice.label}</p>
+          <ul className="session-options">
+            {session.choice.options.map((option) => (
+              <li key={option} data-answer={answer?.options?.includes(option) || undefined}>
+                {option}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+    </li>
+  );
+};
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -185,7 +203,16 @@ export function SessionsAndRange() {
   const still = useReducedMotion();
   // The committed choice: null until the visitor makes one.
   const chosen = useTreatment();
-  const treatment = chosen ? treatmentById(chosen) : null;
+  const treatment = chosen ? treatmentById(chosen.treatment) : null;
+  /** The concern Section 03 answers, when it was opened from one. */
+  const concern = chosen?.concern
+    ? (concerns.find(
+        (item): item is Concern => item.kind === "concern" && item.id === chosen.concern,
+      ) ?? null)
+    : null;
+  /** The scene's photograph: the concern's own, when opened from one (the
+      very picture that grew from Section 02), else the treatment's. */
+  const scene = concern ?? treatment;
   const hasSessions = treatment !== null;
   const journeyRef = useRef<HTMLDivElement>(null);
   const sessionsRef = useRef<HTMLElement>(null);
@@ -389,8 +416,11 @@ export function SessionsAndRange() {
       const dockTop = list.offsetTop - 14;
       const stageFoot = stage.offsetHeight - frame.offsetTop;
       const margin = Math.min(44, Math.max(16, stageW * 0.022));
+      // The cards' distance from the screen's sides: the page gutter
+      // (--pad in index.css), so they line up with the rest of the page.
+      const inset = Math.min(76, Math.max(22, stageW * 0.05));
       const baseEm = Math.min(16, Math.max(14, stageW * 0.0085));
-      const baseWidth = Math.min(300, Math.max(236, stageW * 0.2 - margin));
+      const baseWidth = Math.min(300, Math.max(236, stageW * 0.2 - inset));
       // One try: the full descriptions or the short lines, at scale k.
       const attempt = (copy: "full" | "short", k: number) => {
         spots.dataset.copy = copy;
@@ -399,7 +429,7 @@ export function SessionsAndRange() {
         const placed = cards.flatMap((item) => {
           const { line, card } = revealParts(item.slug);
           if (!line || !card) return [];
-          const left = item.side === "left" ? x0 + margin : x0 + stageW - margin - width;
+          const left = item.side === "left" ? x0 + inset : x0 + stageW - inset - width;
           card.style.left = `${left}px`;
           card.style.width = `${width}px`;
           const rect: Rect = { left, top: 0, right: left + width, bottom: 0 };
@@ -723,13 +753,28 @@ export function SessionsAndRange() {
   useEffect(() => {
     if (still) return;
     const onEntered = () => {
-      const panel = sessionsRef.current?.querySelector(".sessions-panel");
+      const panel = sessionsRef.current?.querySelector<HTMLElement>(".sessions-panel");
       if (!panel) return;
-      // Opacity only: the title holds keyboard focus meanwhile.
+      // The photograph first, alone: the glass panel waits until the
+      // zooming copy has nearly faded (reflection.ts), then settles in,
+      // and its words follow, from the way back to "Learn more". Opacity
+      // and position only: the title holds keyboard focus meanwhile.
       gsap.fromTo(
-        panel.querySelectorAll(".sessions-back, .sessions-title, .session-choice"),
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, delay: 0.25, ease: "power2.out" },
+        panel,
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          delay: 0.3,
+          ease: "power2.out",
+          clearProps: "transform",
+        },
+      );
+      gsap.fromTo(
+        panel.querySelectorAll(":scope > :not(.session-choices), .session-choice"),
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.55, stagger: 0.06, delay: 0.45, ease: "power2.out" },
       );
     };
     window.addEventListener(REFLECTION_ENTERED, onEntered);
@@ -758,10 +803,10 @@ export function SessionsAndRange() {
     event.preventDefault();
     if (!treatment) return;
     leaveReflection({
-      src: treatment.image.src,
-      focus: treatment.focus,
+      src: scene!.image.src,
+      focus: scene!.focus,
       fade: () => treatmentsRest(treatment.id),
-      targetY: treatmentsScrollY,
+      targetY: () => treatmentsScrollY(treatment.id),
       photo: () => treatmentPhoto(treatment.id),
       focusTarget: () => treatmentBox(treatment.id),
     });
@@ -827,9 +872,9 @@ export function SessionsAndRange() {
           {still ? (
             <img
               className="sessions-still-photo"
-              {...responsive(treatment.image.src, SIZES.full)}
+              {...responsive(scene!.image.src, SIZES.full)}
               alt=""
-              style={{ objectPosition: treatment.focus }}
+              style={{ objectPosition: scene!.focus }}
               decoding="async"
             />
           ) : null}
@@ -837,11 +882,19 @@ export function SessionsAndRange() {
             <a className="sessions-back" href="#concerns" onClick={back}>
               <Arrow /> {BACK_TO_TREATMENTS}
             </a>
+            <p className="sessions-eyebrow">{SOLUTIONS_EYEBROW}</p>
             <h2 className="sessions-title" id="sessions-heading" tabIndex={-1}>
               {treatment.name}
             </h2>
+            {concern ? (
+              <p className="sessions-answer">
+                {ANSWER_LEAD} <q>{concern.heading}</q>
+              </p>
+            ) : null}
             {treatment.sessions.length ? (
-              <ul className="session-choices">{treatment.sessions.map(sessionItem)}</ul>
+              <ul className="session-choices">
+                {treatment.sessions.map((session) => sessionItem(session, concern?.answer ?? null))}
+              </ul>
             ) : (
               <p className="session-choice-missing">{SESSIONS_MISSING}</p>
             )}
@@ -870,9 +923,9 @@ export function SessionsAndRange() {
                  the zoom hands over to the very same, cached picture. */
               <img
                 className="range-prev"
-                {...responsive(treatment.image.src, SIZES.full)}
+                {...responsive(scene!.image.src, SIZES.full)}
                 alt=""
-                style={{ objectPosition: treatment.focus }}
+                style={{ objectPosition: scene!.focus }}
                 decoding="async"
               />
             )}

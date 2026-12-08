@@ -1,0 +1,558 @@
+/* ---------------------------------------------------------------------------
+ * /contact/ — Contact KOMO.
+ *
+ * A short introduction, then the visit request form (id="visit-form") with
+ * the other ways to reach an outlet beside it. "What to expect" is on
+ * /first-visit/. Header and footer are the homepage's.
+ *
+ * THE FORM IS A LAYOUT PREVIEW. It validates and shows its feedback, but it
+ * makes no network request and keeps nothing: what is typed lives only in
+ * this component's state and is gone on reload.
+ *
+ * Arrival: /contact/?service=help#visit-form preselects "Help me choose"
+ * (any `service` or `outlet` value from the CSV works the same way; a
+ * `message` is prefilled); the selection stays editable.
+ * /contact/#visit-form opens the form with its placeholders.
+ *
+ * Copy, fields and links: src/content/contactPage.ts. Links to pages that
+ * are not built yet render as plain text (src/content/routes.ts). Styles:
+ * the form's, shared with /first-visit/ (src/styles/first-visit-page.css).
+ * ------------------------------------------------------------------------- */
+import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { Check } from "lucide-react";
+import { LazyMotion, domAnimation } from "motion/react";
+import { Arrow } from "@/components/Arrow";
+import { Motif } from "@/components/Motif";
+import { PageHero } from "@/components/PageHero";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  HELP_SERVICE,
+  contactPage as page,
+  outletOptions,
+  serviceOptions,
+} from "@/content/contactPage";
+import { linkProps } from "@/content/routes";
+import { SIZES, responsive } from "@/lib/media";
+import { FinalRitual } from "@/sections/FinalRitual";
+import { SiteFooter } from "@/sections/Footer";
+import { SiteHeader } from "@/sections/SiteHeader";
+
+/** The request section's botanical ground: maidenhair leaves in the corners
+    of a soft ivory field, quiet through the middle (public/images/backgrounds). */
+const SANCTUARY_GROUND = "/images/backgrounds/leaf-ground-09.png";
+
+type Values = {
+  outlet: string;
+  service: string;
+  name: string;
+  phone: string;
+  email: string;
+  when: string;
+  message: string;
+};
+type Field = keyof Values;
+type Errors = Partial<Record<Field, string>>;
+
+/** Selections a link may carry in the address; anything else is ignored. */
+function initialValues(): Values {
+  const params = new URLSearchParams(window.location.search);
+  const pick = (options: { value: string; label: string }[], key: string) => {
+    const wanted = params.get(key)?.toLowerCase();
+    return options.find((o) => o.value === wanted || o.label.toLowerCase() === wanted)?.value ?? "";
+  };
+  return {
+    outlet: pick(outletOptions, "outlet"),
+    service: pick(serviceOptions, "service"),
+    name: "",
+    phone: "",
+    email: "",
+    when: "",
+    message: params.get("message") ?? "",
+  };
+}
+
+function validate(values: Values): Errors {
+  const copy = page.form.fields;
+  const errors: Errors = {};
+  if (!values.outlet) errors.outlet = copy.outlet.error;
+  if (!values.service) errors.service = copy.service.error;
+  if (!values.name.trim()) errors.name = copy.name.error;
+  if (values.phone.replace(/\D/g, "").length < 8) errors.phone = copy.phone.error;
+  if (values.email.trim() && !/^\S+@\S+\.\S+$/.test(values.email.trim()))
+    errors.email = copy.email.error;
+  return errors;
+}
+
+/** Fields the form validates: only these can show as completed. */
+const VALIDATED: Field[] = ["outlet", "service", "name", "phone", "email"];
+
+/** Order of the fields on the page, for moving focus to the first error. */
+const FIELD_ORDER: Field[] = ["outlet", "service", "name", "phone", "email", "when", "message"];
+
+function VisitForm() {
+  const id = useId();
+  const copy = page.form;
+  const [values, setValues] = useState<Values>(initialValues);
+  const [errors, setErrors] = useState<Errors>({});
+  const [sent, setSent] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const sentRef = useRef<HTMLDivElement>(null);
+
+  const set = (field: Field, value: string) => {
+    setValues((current) => ({ ...current, [field]: value }));
+    // An error clears as soon as its field is corrected.
+    setErrors((current) => {
+      if (!current[field]) return current;
+      const next = { ...current };
+      delete next[field];
+      return next;
+    });
+  };
+
+  // PREVIEW ONLY: validate, then show the confirmation. No request is made.
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    const found = validate(values);
+    setErrors(found);
+    const first = FIELD_ORDER.find((field) => found[field]);
+    if (first) {
+      formRef.current?.querySelector<HTMLElement>(`#${CSS.escape(`${id}-${first}`)}`)?.focus();
+      return;
+    }
+    setSent(true);
+  };
+
+  useEffect(() => {
+    if (sent) sentRef.current?.focus();
+  }, [sent]);
+
+  const hasErrors = Object.keys(errors).length > 0;
+  const label = (options: { value: string; label: string }[], value: string) =>
+    options.find((option) => option.value === value)?.label ?? "";
+
+  /** aria wiring shared by every control. */
+  const describe = (field: Field, hint?: boolean) => ({
+    id: `${id}-${field}`,
+    "aria-invalid": errors[field] ? true : undefined,
+    "aria-describedby":
+      [hint ? `${id}-${field}-hint` : "", errors[field] ? `${id}-${field}-error` : ""]
+        .filter(Boolean)
+        .join(" ") || undefined,
+  });
+
+  /** The line under a control: its error, else its hint; the space is kept. */
+  const under = (field: Field, hint?: string) => (
+    <p className="fvp-under">
+      {errors[field] ? (
+        <span className="fvp-error" id={`${id}-${field}-error`}>
+          {errors[field]}
+        </span>
+      ) : null}
+      {hint ? (
+        <span className="fvp-hint" id={`${id}-${field}-hint`} hidden={Boolean(errors[field])}>
+          {hint}
+        </span>
+      ) : null}
+    </p>
+  );
+
+  // Completed: a validated field that holds a value and passes its own
+  // rule (the same `validate` the submit uses). Optional, unvalidated
+  // fields never show as completed.
+  const passing = validate(values);
+  const complete = (field: Field) =>
+    VALIDATED.includes(field) && Boolean(values[field].trim()) && !passing[field];
+
+  /** "Required" / "Optional", with the completion tick beside it. The tick
+      is always in the layout (hidden until earned), so nothing moves. */
+  const tag = (required: boolean, field: Field) => (
+    <span className="fvp-tag">
+      {VALIDATED.includes(field) ? (
+        <Check className="fvp-tick" data-on={complete(field) || undefined} aria-hidden="true" />
+      ) : null}
+      {required ? copy.required : copy.optional}
+    </span>
+  );
+
+  if (sent) {
+    const rows: [string, string][] = [
+      [copy.fields.outlet.label, label(outletOptions, values.outlet)],
+      [copy.fields.service.label, label(serviceOptions, values.service)],
+      [copy.fields.name.label, values.name],
+      [copy.fields.phone.label, values.phone],
+      [copy.fields.email.label, values.email],
+      [copy.fields.when.label, values.when],
+      [copy.fields.message.label, values.message],
+    ];
+    return (
+      <div className="fvp-sent" ref={sentRef} tabIndex={-1} role="status">
+        <p className="fvp-preview-tag">{copy.sent.tag}</p>
+        <h3 className="fvp-sent-heading">{copy.sent.heading}</h3>
+        <p>{copy.sent.body}</p>
+        <h4 className="fvp-sent-summary">{copy.sent.summary}</h4>
+        <dl className="fvp-sent-list">
+          {rows
+            .filter(([, value]) => value.trim())
+            .map(([term, value]) => (
+              <div key={term}>
+                <dt>{term}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+        </dl>
+        <p className="fvp-note">{copy.note}</p>
+        <button
+          type="button"
+          className="arrange-button arrange-button--outline"
+          onClick={() => setSent(false)}
+        >
+          {copy.sent.edit}
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <form className="fvp-form" ref={formRef} onSubmit={submit} noValidate>
+      <div className="fvp-field" data-complete={complete("outlet") || undefined}>
+        <label id={`${id}-outlet-label`} htmlFor={`${id}-outlet`}>
+          {copy.fields.outlet.label} {tag(true, "outlet")}
+        </label>
+        <Select value={values.outlet} onValueChange={(value) => set("outlet", value)}>
+          <SelectTrigger
+            {...describe("outlet")}
+            aria-labelledby={`${id}-outlet-label`}
+            className="arrange-control arrange-trigger"
+          >
+            <SelectValue placeholder={copy.fields.outlet.placeholder} />
+          </SelectTrigger>
+          <SelectContent position="popper" sideOffset={6} className="arrange-menu">
+            {outletOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value} className="arrange-option">
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        {under("outlet")}
+      </div>
+
+      <div className="fvp-field" data-complete={complete("service") || undefined}>
+        <label id={`${id}-service-label`} htmlFor={`${id}-service`}>
+          {copy.fields.service.label} {tag(true, "service")}
+        </label>
+        <Select value={values.service} onValueChange={(value) => set("service", value)}>
+          <SelectTrigger
+            {...describe("service", true)}
+            aria-labelledby={`${id}-service-label`}
+            className="arrange-control arrange-trigger"
+          >
+            <SelectValue placeholder={copy.fields.service.placeholder} />
+          </SelectTrigger>
+          <SelectContent position="popper" sideOffset={6} className="arrange-menu">
+            {serviceOptions.map((option) => (
+              <div key={option.value}>
+                {option.value === HELP_SERVICE ? <SelectSeparator /> : null}
+                <SelectItem value={option.value} className="arrange-option">
+                  {option.label}
+                </SelectItem>
+              </div>
+            ))}
+          </SelectContent>
+        </Select>
+        {under("service", copy.fields.service.hint)}
+      </div>
+
+      <div className="fvp-pair">
+        <div className="fvp-field" data-complete={complete("name") || undefined}>
+          <label htmlFor={`${id}-name`}>
+            {copy.fields.name.label} {tag(true, "name")}
+          </label>
+          <input
+            {...describe("name")}
+            className="arrange-control fvp-input"
+            type="text"
+            autoComplete="name"
+            value={values.name}
+            onChange={(event) => set("name", event.target.value)}
+          />
+          {under("name")}
+        </div>
+
+        <div className="fvp-field" data-complete={complete("phone") || undefined}>
+          <label htmlFor={`${id}-phone`}>
+            {copy.fields.phone.label} {tag(true, "phone")}
+          </label>
+          <input
+            {...describe("phone", true)}
+            className="arrange-control fvp-input"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            value={values.phone}
+            onChange={(event) => set("phone", event.target.value)}
+          />
+          {under("phone", copy.fields.phone.hint)}
+        </div>
+      </div>
+
+      <div className="fvp-pair">
+        <div className="fvp-field" data-complete={complete("email") || undefined}>
+          <label htmlFor={`${id}-email`}>
+            {copy.fields.email.label} {tag(false, "email")}
+          </label>
+          <input
+            {...describe("email")}
+            className="arrange-control fvp-input"
+            type="email"
+            autoComplete="email"
+            value={values.email}
+            onChange={(event) => set("email", event.target.value)}
+          />
+          {under("email")}
+        </div>
+
+        <div className="fvp-field">
+          <label htmlFor={`${id}-when`}>
+            {copy.fields.when.label} {tag(false, "when")}
+          </label>
+          <input
+            {...describe("when", true)}
+            className="arrange-control fvp-input"
+            type="text"
+            value={values.when}
+            onChange={(event) => set("when", event.target.value)}
+          />
+          {under("when", copy.fields.when.hint)}
+        </div>
+      </div>
+
+      <div className="fvp-field">
+        <label htmlFor={`${id}-message`}>
+          {copy.fields.message.label} {tag(false, "message")}
+        </label>
+        <textarea
+          {...describe("message", true)}
+          className="arrange-control fvp-textarea"
+          rows={4}
+          value={values.message}
+          onChange={(event) => set("message", event.target.value)}
+        />
+        {under("message", copy.fields.message.hint)}
+      </div>
+
+      <div className="fvp-submit">
+        <button type="submit" className="session-request">
+          {copy.submit} <Arrow />
+        </button>
+        {/* Always present, so an error summary is announced and the layout
+            does not move when it appears. */}
+        <p className="fvp-summary" role="alert">
+          {hasErrors ? copy.errorSummary : ""}
+        </p>
+      </div>
+
+      <p className="fvp-note">{copy.note}</p>
+      <p className="fvp-privacy">
+        {copy.privacyLead}{" "}
+        <a className="fvp-inline-link" {...linkProps(copy.privacy.href)}>
+          {copy.privacy.label}
+        </a>
+      </p>
+    </form>
+  );
+}
+
+/**
+ * Section 02, The Botanical Sanctuary: its one-time entrance and the
+ * pointer-led drift of its botanical ground.
+ *
+ * Entrance: the section is marked `data-reveal="wait"` before the first
+ * paint and "in" as it comes into view; CSS runs the sequence
+ * (first-visit-page.css). Reduced motion, or no IntersectionObserver:
+ * never marked, so everything is simply there.
+ *
+ * Drift: with a hovering pointer only, the ground follows it by a few
+ * pixels (CSS eases it). It rests while the pointer is over the form,
+ * while anything in the form has focus, and while a dropdown is open.
+ */
+function useSanctuary() {
+  const ref = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const section = ref.current;
+    if (!section) return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      return;
+    }
+    section.dataset.reveal = "wait";
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        section.dataset.reveal = "in";
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -18% 0px", threshold: 0 },
+    );
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      delete section.dataset.reveal;
+    };
+  }, []);
+
+  useEffect(() => {
+    const section = ref.current;
+    if (!section) return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+      return;
+    }
+    const MAX = 6; // px
+    const FORM = ".fvp-form, .fvp-sent";
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    const apply = () => {
+      frame = 0;
+      section.style.setProperty("--drift-x", `${x.toFixed(2)}px`);
+      section.style.setProperty("--drift-y", `${y.toFixed(2)}px`);
+    };
+    const set = (nextX: number, nextY: number) => {
+      x = nextX;
+      y = nextY;
+      if (!frame) frame = requestAnimationFrame(apply);
+    };
+    const resting = (target: EventTarget | null) =>
+      (target instanceof Element && target.closest(FORM) !== null) ||
+      section.querySelector(FORM)?.contains(document.activeElement) ||
+      section.querySelector('[data-state="open"]') !== null;
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || resting(event.target)) return set(0, 0);
+      const box = section.getBoundingClientRect();
+      const px = (event.clientX - box.left) / box.width - 0.5;
+      const py = (event.clientY - box.top) / box.height - 0.5;
+      // Against the pointer, like something further away.
+      set(-px * 2 * MAX, -py * 2 * MAX);
+    };
+    const rest = () => set(0, 0);
+    section.addEventListener("pointermove", onMove, { passive: true });
+    section.addEventListener("pointerleave", rest);
+    section.addEventListener("focusin", rest);
+    return () => {
+      cancelAnimationFrame(frame);
+      section.removeEventListener("pointermove", onMove);
+      section.removeEventListener("pointerleave", rest);
+      section.removeEventListener("focusin", rest);
+      section.style.removeProperty("--drift-x");
+      section.style.removeProperty("--drift-y");
+    };
+  }, []);
+
+  return ref;
+}
+
+export function ContactPage() {
+  const sanctuaryRef = useSanctuary();
+  // Arriving at /contact/#visit-form: the form does not exist until the
+  // page has rendered, so the browser's own jump finds nothing. Go there now.
+  useEffect(() => {
+    const target = decodeURIComponent(window.location.hash.slice(1));
+    if (target) document.getElementById(target)?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
+  const other = page.form.otherWays;
+
+  return (
+    <LazyMotion features={domAnimation} strict>
+      <SiteHeader />
+      <main id="main" className="fvp">
+        {/* A. Get in touch */}
+        <PageHero
+          id="contact-h1"
+          eyebrow={page.intro.heading}
+          title={page.h1}
+          lead={page.intro.lead}
+          note={page.intro.body}
+          image={page.intro.image}
+          focus={page.intro.focus}
+        >
+          <a className="session-request" href={page.intro.action.href}>
+            {page.intro.action.label} <Arrow down />
+          </a>
+          <a className="session-detail-link" {...linkProps(page.intro.secondary.href)}>
+            {page.intro.secondary.label} <Arrow />
+          </a>
+        </PageHero>
+
+        {/* B. Request a visit, and the other ways to reach an outlet */}
+        <section
+          className="fvp-request"
+          id={page.form.id}
+          ref={sanctuaryRef}
+          aria-labelledby="fvp-form-heading"
+        >
+          {/* The botanical ground (decoration): one existing picture, toned
+              and veiled in CSS; the original file is untouched. */}
+          <div className="fvp-request-ground" aria-hidden="true">
+            <img
+              className="fvp-request-leaves"
+              {...responsive(SANCTUARY_GROUND, SIZES.full)}
+              alt=""
+              decoding="async"
+            />
+          </div>
+          <div className="fvp-request-inner">
+            <div className="fvp-request-head">
+              <h2 className="fvp-title" id="fvp-form-heading">
+                {page.form.heading}
+              </h2>
+              <p className="fvp-lead">{page.form.lead}</p>
+            </div>
+            {/* A KOMO botanical motif between the words and the other ways
+                to get in touch. */}
+            <Motif name="branch" className="fvp-request-motif" />
+            <div className="fvp-other">
+              <h3>{other.heading}</h3>
+              <ul>
+                <li>
+                  <a
+                    className="session-detail-link"
+                    {...(other.whatsapp.pending
+                      ? { "aria-disabled": true, "data-pending": other.whatsapp.href }
+                      : { href: other.whatsapp.href, target: "_blank", rel: "noreferrer" })}
+                  >
+                    {other.whatsapp.label} <Arrow />
+                  </a>
+                </li>
+                <li>
+                  <a className="session-detail-link" {...linkProps(other.call.href)}>
+                    {other.call.label} <Arrow />
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <VisitForm />
+          </div>
+        </section>
+
+        {/* The homepage's closing invitation; with the footer beneath it,
+            one continuous botanical ground (FinalRitual.tsx). */}
+        <FinalRitual />
+      </main>
+      <SiteFooter />
+    </LazyMotion>
+  );
+}

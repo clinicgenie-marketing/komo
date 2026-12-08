@@ -6,9 +6,9 @@
  * supporting line, centred; five concerns on one straight line (tabs); and
  * beneath them the selected concern.
  *
- *   - Concerns 01–04 share the standard layout: one large photograph with a
- *     point on it, a fine straight line and a scalp close-up; beside it the
- *     concern in the visitor's words, a question, the explanation, the care
+ *   - Concerns 01–04 share the standard layout: one large photograph
+ *     (alone: no concern has a close-up at present, concernDiscovery.ts);
+ *     beside it the concern in the visitor's words, a question, the explanation, the care
  *     to explore and a link to that care's page. Below 1024px the
  *     photograph comes first and the words follow.
  *   - The fifth, Relaxation, is a showcase of two Scalp SPA services with a
@@ -39,8 +39,18 @@
  * fully covers the screen, then shown beneath it. As the steam clears the
  * entrance plays.
  *
- * Reduced motion: no overlap, steam, entrance or drift; a change switches
- * at once.
+ * SCROLL LOCK (desktop screens from 1024 x 700; index.css). The section is
+ * exactly one screen and, once the steam has cleared, stays on screen while
+ * the page scrolls a further --concerns-lock: that distance is five equal
+ * bands, one per concern, and the concern follows the band the scroll is
+ * in (both ways). Then the page moves on. A concern chosen by its tab,
+ * the keyboard or a swipe moves the scroll to the middle of its band, so
+ * the two always agree. Nothing is trapped: every key, wheel and touch
+ * scrolls as usual. Phones, tablets and short windows have no lock: the
+ * section is as tall as its content and scrolls normally.
+ *
+ * Reduced motion: no overlap, steam, entrance, drift or lock; a change
+ * switches at once.
  * ------------------------------------------------------------------------- */
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
@@ -89,12 +99,39 @@ export function sessionsScrollY() {
 }
 
 /**
- * Scroll position where Section 02 is in place: its stage at rest, just
- * after the steam hold.
+ * The scroll lock, where there is one (index.css): the scroll position at
+ * which it begins (the stage in place, the steam cleared) and its length.
+ * Null where the section scrolls normally.
  */
-export function treatmentsScrollY() {
+function scrollLock() {
+  const section = document.getElementById("concerns");
+  const stage = section?.querySelector<HTMLElement>(".concerns-stage");
+  const overlap = section?.querySelector<HTMLElement>(".concerns-overlap");
+  if (!section || !stage || !overlap) return null;
+  if (getComputedStyle(stage).position !== "sticky") return null;
+  const length = section.offsetHeight - overlap.offsetHeight - stage.offsetHeight;
+  if (length < 8) return null;
+  return {
+    start: section.getBoundingClientRect().top + window.scrollY + overlap.offsetHeight,
+    length,
+  };
+}
+
+/** The middle of a concern's band of the lock. */
+const bandY = (lock: { start: number; length: number }, index: number) =>
+  Math.round(lock.start + ((index + 0.5) / COUNT) * lock.length);
+
+/**
+ * Scroll position where Section 02 is in place: its stage at rest, just
+ * after the steam hold. With the scroll lock and a treatment named, the
+ * middle of that treatment's concern's band, so the scroll and the concern
+ * on show agree.
+ */
+export function treatmentsScrollY(id?: string) {
   const section = document.getElementById("concerns");
   if (!section) return window.scrollY;
+  const lock = scrollLock();
+  if (lock) return id ? bandY(lock, Math.max(0, concernOf(id))) : lock.start;
   const overlap = section.querySelector<HTMLElement>(".concerns-overlap");
   const hold = overlap && getComputedStyle(overlap).display !== "none" ? overlap.offsetHeight : 0;
   return section.getBoundingClientRect().top + window.scrollY + hold;
@@ -221,6 +258,8 @@ export function Concerns() {
   // True from the care to explore until Section 03 has taken over: nothing
   // may change the photograph mid-zoom.
   const opening = useRef(false);
+  // The band of the scroll lock the page was last in.
+  const band = useRef(DEFAULT_CONCERN);
 
   const isRelaxation = concerns[active].kind === "relaxation";
 
@@ -238,6 +277,7 @@ export function Concerns() {
   const select = (index: number, atOnce = false) => {
     if (opening.current && !atOnce) return;
     const next = ((index % COUNT) + COUNT) % COUNT;
+    band.current = next;
     window.clearTimeout(underTimer.current);
     setInstant(atOnce);
     setActive(next);
@@ -248,6 +288,47 @@ export function Concerns() {
     setShown(next);
     if (keep) underTimer.current = window.setTimeout(() => setUnder(null), CLEAR_MS);
   };
+
+  /** A concern chosen by hand (tab, keyboard, swipe): with the scroll lock,
+      the page moves to the middle of its band. The stage is held, so
+      nothing on screen moves. */
+  const choose = (index: number) => {
+    if (opening.current) return;
+    const next = ((index % COUNT) + COUNT) % COUNT;
+    select(next);
+    const lock = scrollLock();
+    if (lock) window.scrollTo({ top: bandY(lock, next), behavior: "instant" });
+  };
+
+  // The scroll lock: the concern follows the band the scroll is in. One
+  // read per frame, only while scrolling; a concern changes only when the
+  // band does, so a choice made by hand is never undone by a small scroll.
+  const selectRef = useRef(select);
+  selectRef.current = select;
+  useEffect(() => {
+    if (still) return;
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const lock = scrollLock();
+      if (!lock) return;
+      const progress = (window.scrollY - lock.start) / lock.length;
+      const next = Math.max(0, Math.min(COUNT - 1, Math.floor(progress * COUNT)));
+      if (next === band.current || opening.current) return;
+      selectRef.current(next);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    read();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [still]);
 
   // The zoom into Section 03 and back (reflection.ts).
   useEffect(() => {
@@ -283,7 +364,7 @@ export function Concerns() {
     // The photograph that grows is the one on show: finish any change.
     showAtOnce(index);
     // Section 03 is put into the page now, before anything moves.
-    flushSync(() => chooseTreatment(concern.care.treatment));
+    flushSync(() => chooseTreatment(concern.care.treatment, concern.id));
     const photo = photoRef.current;
     if (!photo || !document.getElementById("sessions")) return;
     opening.current = true;
@@ -431,8 +512,8 @@ export function Concerns() {
     if (event.key === "End") next = COUNT - 1;
     if (next === null) return;
     event.preventDefault();
-    select(next);
-    tabRefs.current[next]?.focus();
+    choose(next);
+    tabRefs.current[next]?.focus({ preventScroll: true });
   };
 
   // Touch: a mostly horizontal swipe on the photograph selects the next or
@@ -519,7 +600,7 @@ export function Concerns() {
                   ref={(node) => {
                     tabRefs.current[index] = node;
                   }}
-                  onClick={() => select(index)}
+                  onClick={() => choose(index)}
                   onKeyDown={(event) => onTabKey(event, index)}
                 >
                   <span className="cnav-dot" aria-hidden="true" />
@@ -558,7 +639,7 @@ export function Concerns() {
                       const dx = event.clientX - from.x;
                       const dy = event.clientY - from.y;
                       if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-                      select(active + (dx < 0 ? 1 : -1));
+                      choose(active + (dx < 0 ? 1 : -1));
                     }}
                     onPointerCancel={() => {
                       swipe.current = null;

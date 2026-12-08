@@ -1,191 +1,207 @@
 /**
- * /first-visit/ (P016, Phase 02): Your First Visit, with the visit request
- * form.
+ * /first-visit/ (P002, Phase 1): Your First Visit. Compare the three Orchard
+ * trials, see the voucher for the one chosen, and carry it into a visit
+ * request on /contact/ (src/content/contactPage.ts).
  *
- * PROVISIONAL COPY from docs/content/phase 02/P016_Your_First_Visit_r1.1.md,
- * for layout approval; replace here after review. Link labels and
- * destinations follow docs/content/CTA_Destination_Map.csv exactly.
+ * COPY: KOMO_P002_Your_First_Visit.md, word for word (sections 02.01 to
+ * 02.05; 02.06 is the existing Final Ritual and footer). Do not alter it
+ * here without an approved change to that document.
  *
- * THE FORM IS A LAYOUT PREVIEW. The Designer Guide's form specification
- * (G07) is not in the project, so the fields, their order, which are
- * required and every message below are working assumptions to review.
- * Nothing is sent or stored: see src/pages/FirstVisit.tsx.
+ * NOT IN P002 (working copy for review): everything under `voucher.card`
+ * and `pick`, the labels of the voucher preview this page shows until a
+ * real voucher system exists. The card issues no reference: it says so.
  */
-import { images } from "@/content/images";
-import { treatments } from "@/content/treatments";
+import { images, type ImageSlot } from "@/content/images";
+import { orchardTrialRequest, orchardTrials } from "@/content/orchardTrials";
+import type { TreatmentId } from "@/content/treatments";
 
-export const firstVisitPage = {
-  h1: "Your first visit to KOMO",
-  intro: {
-    heading: "Start with what you have in mind",
-    /** Leads with the page's one point: guidance is available before choosing. */
-    lead: "You do not need to choose a treatment first. Tell us whether you are interested in scalp care, a relaxing head spa or care for your hair. If you are unsure, choose “Help me choose”.",
-    body: "Send a visit request below, contact us through WhatsApp or call the outlet. An appointment is confirmed only when the outlet confirms the service, date and time with you.",
-    action: { label: "Request a visit", href: "#visit-form" },
-    image: images.outlets.orchard,
-    focus: "50% 55%",
-  },
-
-  form: {
-    id: "visit-form",
-    heading: "Request a visit",
-    lead: "Tell us your preferred outlet and what interests you.",
-    required: "Required",
-    optional: "Optional",
-    fields: {
-      outlet: {
-        label: "Preferred outlet",
-        placeholder: "Choose an outlet",
-        error: "Choose the outlet you would like to visit.",
-      },
-      service: {
-        label: "What are you interested in?",
-        placeholder: "Choose a treatment, or ask for help",
-        hint: "Not sure yet? Choose “Help me choose”.",
-        error: "Choose a treatment, or “Help me choose”.",
-      },
-      name: { label: "Your name", error: "Enter your name." },
-      phone: {
-        label: "Mobile number",
-        hint: "The outlet uses this to reply to your request.",
-        error: "Enter a mobile number the outlet can reach you on.",
-      },
-      email: { label: "Email", error: "Check the email address." },
-      when: {
-        label: "A day or time that would suit you",
-        hint: "For example, weekday evenings. This is a preference, not a reserved time.",
-      },
-      message: {
-        label: "Anything else we should know?",
-        hint: "Mention product sensitivities, previous reactions or recent hair services. Please do not send medical records or identification documents.",
-      },
-    },
-    submit: "Send visit request",
-    /** Under the button: sending is a request, never a reserved time. */
-    note: "Sending this form is a visit request. Your appointment is confirmed only when the outlet confirms the service, date and time with you.",
-    privacyLead: "How we handle your details:",
-    privacy: { label: "Privacy Policy", href: "/privacy/" },
-    errorSummary: "Please check the highlighted fields.",
-    /** After a valid submission, in this layout preview. */
-    sent: {
-      tag: "Preview only",
-      heading: "This is how the confirmation will look",
-      body: "Nothing has been sent or stored. In the live site this message confirms that the request reached the outlet, and reminds the visitor that it is not yet a confirmed appointment.",
-      summary: "Your request",
-      edit: "Edit request",
-    },
-    /** Other ways to reach the outlet, beside the form. */
-    otherWays: {
-      heading: "Prefer to talk?",
-      // The CSV's number. Held back until F04 confirms who receives it.
-      whatsapp: { label: "WhatsApp us", href: "https://wa.me/6580877376", pending: true },
-      call: { label: "Find an outlet to call", href: "/locations/" },
-    },
-  },
-
-  steps: {
-    heading: "From request to appointment",
-    /** Marks where the request ends and the appointment begins. */
-    stages: { request: "Your visit request", confirmed: "Your appointment" },
-    items: [
-      {
-        title: "Send your enquiry",
-        body: "Choose an outlet and share enough information for the team to respond.",
-        stage: "request",
-      },
-      {
-        title: "Discuss the details",
-        body: "Confirm the service, availability, price and any questions about suitability or preparation.",
-        stage: "request",
-      },
-      {
-        title: "Receive confirmation",
-        body: "Check the agreed outlet, date and time before travelling. Until the outlet confirms these details, your submission remains a visit request.",
-        stage: "confirmed",
-      },
-    ],
-    /** P016's required module that has no approved content yet. Shown only
-        as an internal frame in design review; excluded from a public build. */
-    pendingModule: {
-      tag: "Internal review note, not public copy",
-      title: "When you arrive",
-      body: "Required module awaiting approved facts (F07): the verified onsite sequence, preparation and finish. This frame is removed from the public page, which stays on hold until the content is written and approved.",
-    },
-  },
-
-  before: {
-    /** Beneath the heading: the folder a visitor is handed at the table. */
-    image: images.brand.folder,
-    /** Section 04 (Considered Care V1.0): the one approved addition. */
-    eyebrow: "Considered Care",
-    heading: "Before you decide",
-    body: "Before confirming an appointment, check the full price, included service and total time to allow. For a trial or package, review the offer eligibility, payment and cancellation terms.",
-    checklist: [
-      "The full price",
-      "What the service includes",
-      "The total time to allow",
-      "For a trial or package: eligibility, payment and cancellation terms",
-    ],
-    link: { label: "Read booking and trial information", href: "/booking-terms/" },
-  },
-
-  tell: {
-    heading: "What to tell the outlet",
-    share: {
-      title: "Useful to share",
-      items: [
-        "Your preferred outlet",
-        "The service you are interested in",
-        "A day or time that would suit you",
-        "Product sensitivities, previous reactions and recent hair services",
-      ],
-    },
-    avoid: {
-      title: "Please leave out",
-      items: ["Medical records", "Identification documents", "Sensitive photographs"],
-    },
-    note: "If medical advice is what you need, contact a qualified healthcare professional.",
-  },
-
-  start: {
-    heading: "Choose your starting point",
-    items: [
-      {
-        name: "Signature Scalp Care",
-        body: "A conversation about cosmetic care for your scalp.",
-      },
-      {
-        name: "Aromatic Waterfall Relaxing Scalp Spa",
-        body: "A head spa experience with relaxation as the main focus.",
-      },
-      {
-        name: "Moisturising Cuticle Hair Care",
-        body: "Care focused on the lengths and surface of your hair.",
-      },
-    ],
-    links: [
-      { label: "Compare treatments", href: "/treatments/" },
-      { label: "Find an outlet", href: "/locations/" },
-    ],
-  },
+export type FirstVisitTrial = {
+  /** The Orchard trial (src/content/orchardTrials.ts) it is. */
+  id: string;
+  name: string;
+  /** The compact name, for 02.05's selection dock only (V1.0 brief); the
+      full name is used everywhere else, the request included. */
+  short: string;
+  /** The compact duration ("45 min"), from the shared Orchard trial. */
+  minutes: string;
+  /** Its treatment category: the KOMO treatment icon it is drawn with
+      (src/components/TreatmentIcon.tsx) and the request's service. */
+  category: TreatmentId;
+  /** P002's question for it, the selector's heading. */
+  heading: string;
+  body: string;
+  duration: string;
+  price: string;
+  usual: string;
+  /** "Choose …": selects it and shows its voucher. */
+  choose: string;
+  image: ImageSlot;
+  focus: string;
+  /** The visit form with Orchard, the category and the trial filled in. */
+  request: string;
 };
 
-/**
- * The form's choices. `value` is what a link carries in the address
- * (/first-visit/?service=help#visit-form, ?outlet=great-world), as in the
- * CSV.
- */
-export const HELP_SERVICE = "help";
+/** The facts shared with the homepage's Orchard trials: name, photograph. */
+const trial = (
+  id: string,
+  category: TreatmentId,
+  copy: Omit<
+    FirstVisitTrial,
+    "id" | "name" | "minutes" | "category" | "image" | "focus" | "request"
+  >,
+): FirstVisitTrial => {
+  const source = orchardTrials.find((item) => item.id === id)!;
+  return {
+    id,
+    name: source.name,
+    minutes: source.duration,
+    category,
+    image: source.image,
+    focus: source.focus,
+    request: orchardTrialRequest(category, source.name),
+    ...copy,
+  };
+};
 
-/** The treatment categories (src/content/treatments.ts, so the list follows
-    the treatment menu), then "Help me choose". */
-export const serviceOptions = [
-  ...treatments.map((treatment) => ({ value: treatment.id as string, label: treatment.name })),
-  { value: HELP_SERVICE, label: "Help me choose" },
+export const trials: FirstVisitTrial[] = [
+  trial("signature", "scalp-care", {
+    short: "Signature",
+    heading: "I want to talk about my scalp",
+    body: "Choose Signature Scalp Care. Tell your consultant what you notice between washes, then discuss one of six care options. A useful starting point if your roots feel oily, your scalp feels tight or you’re unsure which formula to choose.",
+    duration: "45 minutes",
+    price: "S$58 first visit",
+    usual: "Usual S$198",
+    choose: "Choose Signature",
+  }),
+  trial("waterfall", "scalp-spa", {
+    short: "Waterfall",
+    heading: "I’d like a warm waterfall head massage",
+    body: "Choose Aromatic Waterfall Relaxing Scalp Spa. Aromatherapy, waterfall massage and warm steam make this the choice for time at the basin.",
+    duration: "50 minutes",
+    price: "S$58 first visit",
+    usual: "Usual S$198",
+    choose: "Choose Waterfall",
+  }),
+  trial("moisturising-cuticle", "hair-care", {
+    short: "Moisturising Cuticle",
+    heading: "My hair feels rough through the ends",
+    body: "Choose Moisturising Cuticle Hair Care for dryness and frizz along the lengths. Show us where your hair starts to catch when you run your fingers through it.",
+    duration: "65 minutes",
+    price: "S$88 first visit",
+    usual: "Usual S$288",
+    choose: "Choose Moisturising Hair Care",
+  }),
 ];
 
-export const outletOptions = [
-  { value: "wheelock", label: "LANDMARK Orchard" },
-  { value: "great-world", label: "Great World" },
-  { value: "holland", label: "One Holland Village" },
-];
+/** In-page anchors. */
+export const SELECTOR_ID = "trials";
+export const VOUCHER_ID = "voucher";
+
+export const firstVisitPage = {
+  /* 02.01 The First Invitation V2.0 (src/sections/first-visit/FirstInvitation.tsx) */
+  /** The H1, in its two-line desktop composition; one sentence on phones. */
+  h1: ["Your first visit to", "KOMO Orchard"],
+  intro: {
+    /** Set in small capitals above the H1. */
+    eyebrow: "Your first ritual",
+    lead: "Two of our first visits are S$58. One starts with what you want for your scalp. The other is about the feel of warm water moving through your hair. Here’s how to choose between them, and when to choose hair care instead.",
+    action: { label: "Find my first visit trial", href: `#${SELECTOR_ID}` },
+    /**
+     * TEMPORARY PHOTOGRAPH. The approved one ("The Human Touch": a KOMO
+     * therapist attending to a guest's scalp at the basin, the subject in
+     * the right 55–60% of a 16:9 frame, warm ivory on the left) is not in
+     * the project yet. Until it is, the closest supplied photograph: hands
+     * in a guest's hair at the basin. To replace it: add the file under
+     * public/images/, list it in scripts/media.config.mjs (profile
+     * "scene"), run `pnpm media`, then set `image` and the two crops here.
+     */
+    image: images.basin.basin,
+    /** Where the crop is centred (CSS object-position): beside the copy on
+        wide screens, above it on phones and upright tablets. */
+    focus: { wide: "0% 50%", tall: "37% 50%" },
+  },
+
+  /* 02.02 The Ritual Selector V2.0 */
+  selector: {
+    heading: "Which Orchard trial fits what I want?",
+  },
+
+  /* 02.03 The Voucher Ritual V1.0 */
+  voucher: {
+    // From the section's brief (The Voucher Ritual V1.0), not in P002.md:
+    // the eyebrow, the three journey labels and the words on the
+    // illustrative voucher artwork.
+    eyebrow: "From choice to experience",
+    journey: ["Choose your trial", "Save your reference", "Request a visit"],
+    art: {
+      eyebrow: "Your first visit",
+      title: "The Orchard Ritual",
+      place: "LANDMARK Orchard",
+      tag: "Voucher preview",
+      note: "Illustrative only",
+    },
+    heading: "How does the first visit voucher work?",
+    body: "Choose your session and we’ll show you the voucher for that trial price at Orchard. Save the reference, then tell us when you would like to come. Your appointment is confirmed when the Orchard team confirms your treatment, date and time.",
+    action: "Find my voucher",
+    // NOT IN P002: the preview card's labels (see the note at the top).
+    card: {
+      tag: "Preview only",
+      eyebrow: "KOMO Orchard · First visit voucher",
+      at: "LANDMARK Orchard, 501 Orchard Road, #03-03A, Singapore 238880",
+      referenceLabel: "Reference",
+      reference: "Not issued in this preview",
+      note: "In the live site, your voucher reference appears here.",
+      request: "Tell us when you would like to come",
+    },
+  },
+
+  /* 02.04 Considered Care V2.0 */
+  before: {
+    // From the 02.04 V2.1 brief (not in P002.md): the section's eyebrow.
+    eyebrow: "Considered Care",
+    heading: "Before you choose",
+    items: [
+      {
+        question: "What does the price on my voucher cover?",
+        answer:
+          "The voucher shows the first visit price of the named session. Review the offer terms before you claim it. If you have visited KOMO before, ask the team to check whether the offer applies to you.",
+        link: { label: "Read the trial and booking terms", href: "/booking-terms/" },
+      },
+      {
+        question: "Do I have to choose a home care product or package?",
+        answer:
+          "Come for the session you selected. If you’d like to discuss home care or future visits, we’ll explain the options and their prices. You decide what happens next.",
+      },
+      {
+        question: "How much time should I set aside?",
+        answer:
+          "Allow 45 minutes for the Signature session, 50 for Waterfall or 65 for Moisturising Cuticle Hair Care. Ask Orchard about the full appointment time when arranging your visit.",
+      },
+      {
+        question: "Where can I use my voucher?",
+        answer:
+          "At LANDMARK Orchard, 501 Orchard Road, #03-03A, Singapore 238880. Holland Village and Great World City are coming soon. If you know Orchard Road from the days of Wheelock Place, it’s the same building.",
+        // The Orchard card on /locations/, its "Getting here" opened.
+        link: {
+          label: "See Orchard MRT and bus directions",
+          href: "/locations/#loc-landmark-orchard",
+        },
+      },
+    ] as { question: string; answer: string; link?: { label: string; href: string } }[],
+  },
+
+  /* 02.05 Your Ritual Awaits V1.0 */
+  ready: {
+    // From the 02.05 V1.0 brief (not in P002).
+    eyebrow: "Your Ritual Awaits",
+    heading: "Already know your choice?",
+    body: "Select your trial and we’ll carry it into your request. You can change your choice before your voucher is issued.",
+    action: "Choose my Orchard trial",
+  },
+
+  // NOT IN P002: the trial choice shared by 02.03 and 02.05.
+  pick: {
+    legend: "Your Orchard trial",
+    missing: "Choose a trial first.",
+  },
+};

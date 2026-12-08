@@ -1,5 +1,6 @@
 /**
- * Interactive water ripples for The Final Ritual (FinalRitual.tsx).
+ * Interactive water ripples for the closing sections (OrchardTrials.tsx on
+ * the homepage, FinalRitual.tsx on the policy pages).
  *
  * A small height-field water simulation (two buffers, damped wave equation)
  * on a coarse grid, about 200 cells across. Each frame the surface's slope
@@ -8,7 +9,8 @@
  * transparent canvas the grid's size; CSS stretches it over the section
  * with smoothing, so the rings stay soft.
  *
- * Pointer movement draws ripples; a click or tap drops a larger one. The
+ * A sweep of the pointer draws a light wake; a click or tap drops a
+ * slightly larger ripple. The
  * loop runs only while the water is moving and the section is on screen,
  * and stops entirely once the surface is still. No WebGL, no library.
  */
@@ -26,6 +28,17 @@ const DAMPING = 0.982;
 /** Largest surface movement below which the water counts as still and
     the loop stops. */
 const STILL = 0.03;
+/** How far the pointer travels (css px) between one drop of its trail and
+    the next. Wide enough that small movements (reading, reaching for a
+    button) leave the water still and only a deliberate sweep draws a wake. */
+const TRAIL_STEP = 28;
+/** And the least time (ms) between two drops of the trail, so a fast sweep
+    leaves a few separate rings, not a solid streak. */
+const TRAIL_EVERY = 60;
+/** The drops: radius (grid cells) and strength (height units). The trail
+    is light; a click or tap, and the one hint on arrival, a little more. */
+const TRAIL_DROP = { radius: 3, strength: 1.2 };
+const PRESS_DROP = { radius: 5, strength: 4.5 };
 
 export function createWaterRipple(
   section: HTMLElement,
@@ -44,6 +57,7 @@ export function createWaterRipple(
   let visible = false;
   let hinted = !options.hint;
   let last: { x: number; y: number } | null = null;
+  let lastAt = 0;
 
   const size = () => {
     const rect = section.getBoundingClientRect();
@@ -145,14 +159,21 @@ export function createWaterRipple(
     return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   };
 
-  // A trail of small drops as the pointer moves (mouse and pen), spaced so
-  // a fast sweep still reads as one continuous wake.
+  // A trail of small, light drops as the pointer moves (mouse and pen),
+  // one every TRAIL_STEP of travel and no more often than TRAIL_EVERY. Arriving over the section draws
+  // nothing: the trail starts from where the pointer came in.
   const onMove = (event: PointerEvent) => {
     if (event.pointerType === "touch") return;
     const point = local(event);
-    if (last && Math.hypot(point.x - last.x, point.y - last.y) < 10) return;
+    if (!last) {
+      last = point;
+      return;
+    }
+    if (Math.hypot(point.x - last.x, point.y - last.y) < TRAIL_STEP) return;
+    if (event.timeStamp - lastAt < TRAIL_EVERY) return;
     last = point;
-    drop(point.x, point.y, 3.4, 2.6);
+    lastAt = event.timeStamp;
+    drop(point.x, point.y, TRAIL_DROP.radius, TRAIL_DROP.strength);
   };
   const onLeave = () => {
     last = null;
@@ -160,7 +181,7 @@ export function createWaterRipple(
   // A click or tap: one larger drop.
   const onDown = (event: PointerEvent) => {
     const point = local(event);
-    drop(point.x, point.y, 5.5, 7);
+    drop(point.x, point.y, PRESS_DROP.radius, PRESS_DROP.strength);
   };
 
   size();
@@ -171,22 +192,28 @@ export function createWaterRipple(
   });
   resize.observe(section);
 
-  const seen = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (!visible) {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      return;
-    }
-    // Once, a gentle drop as the section arrives: a hint that the surface
-    // responds.
-    if (!hinted) {
-      hinted = true;
-      const rect = section.getBoundingClientRect();
-      window.setTimeout(() => drop(rect.width * 0.5, rect.height * 0.62, 5, 7), 900);
-    }
-    wake();
-  }, { threshold: 0.35 });
+  const seen = new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.isIntersecting;
+      if (!visible) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        return;
+      }
+      // Once, a gentle drop as the section arrives: a hint that the surface
+      // responds.
+      if (!hinted) {
+        hinted = true;
+        const rect = section.getBoundingClientRect();
+        window.setTimeout(
+          () => drop(rect.width * 0.5, rect.height * 0.62, PRESS_DROP.radius, PRESS_DROP.strength),
+          900,
+        );
+      }
+      wake();
+    },
+    { threshold: 0.35 },
+  );
   seen.observe(section);
 
   section.addEventListener("pointermove", onMove, { passive: true });

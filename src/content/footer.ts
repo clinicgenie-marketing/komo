@@ -38,7 +38,7 @@ const allFooterGroups: FooterGroup[] = [
     links: [
       { label: "Your First Visit", href: "/first-visit/" }, // header menu
       { label: "Location", href: "/locations/" }, // the outlet directory
-      { label: "Contact", href: "/contact/" }, // UNCONFIRMED
+      { label: "Contact", href: "/contact/" }, // the visit request form (src/pages/Contact.tsx)
     ],
   },
 ];
