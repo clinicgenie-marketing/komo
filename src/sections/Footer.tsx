@@ -1,60 +1,36 @@
 /* ---------------------------------------------------------------------------
  * 09 Footer
  *
- * In normal flow, directly beneath Section 08, under its ivory curve.
- * Desktop: four top-aligned columns at the page margins: the KOMO
- * wordmark with "Singapore" beneath it, then Explore, About and Visit. The
- * legal links sit in one row beneath, wrapping on smaller screens. Mobile:
- * the wordmark above the groups, which stay open (each heading with its
- * links) in the order Explore, About, Visit, with comfortable tap targets.
+ * The close of the page, one whole with The Final Ritual above it: the
+ * ritual's green settles into the footer's own colour, and the footer
+ * scrolls with the page (no separate motion), so the two read as one
+ * composition.
  *
- * Parallax: as the footer scrolls into view, its content rises from behind
- * Section 08's ivory curve more slowly than the page, settling in place at
- * the foot of the page. Reduced motion: static.
+ * Centred: the KOMO wordmark with "Singapore" beneath it, a fine rule, the
+ * Explore, About and Visit groups as centred columns (two across on
+ * phones, Visit beneath), and the legal links in one centred row.
  *
  * Destinations: src/content/footer.ts.
  * ------------------------------------------------------------------------- */
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { BackToTop } from "@/components/BackToTop";
 import { Motif } from "@/components/Motif";
-import { FOOTER_NAME, FOOTER_PLACE, footerGroups, legalLinks } from "@/content/footer";
-
-gsap.registerPlugin(ScrollTrigger);
+import { sharedLinkProps } from "@/content/routes";
+import {
+  FOOTER_COPYRIGHT_HOLDER,
+  FOOTER_MAKER,
+  FOOTER_NAME,
+  FOOTER_PLACE,
+  FOOTER_RIGHTS,
+  footerGroups,
+  legalLinks,
+} from "@/content/footer";
 
 export function SiteFooter() {
-  const footerRef = useRef<HTMLElement>(null);
-  const innerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const footer = footerRef.current;
-    const inner = innerRef.current;
-    if (!footer || !inner) return;
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.fromTo(
-        inner,
-        { yPercent: -35 },
-        {
-          yPercent: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: footer,
-            start: "top bottom",
-            end: "bottom bottom",
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        },
-      );
-    });
-    return () => mm.revert();
-  }, []);
-
   return (
-    <footer className="site-footer" ref={footerRef}>
+    <footer className="site-footer">
+      <Motif name="leaves" className="motif-corner motif-corner-left" />
       <Motif name="corner" className="motif-corner" />
-      <div className="footer-inner" ref={innerRef}>
+      <div className="footer-inner">
         <a className="footer-brand" href="/" aria-label={`${FOOTER_NAME}, home`}>
           <span className="wordmark footer-wordmark" aria-hidden="true" />
           <span className="footer-place" aria-hidden="true">
@@ -69,7 +45,7 @@ export function SiteFooter() {
               <ul>
                 {group.links.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href}>{link.label}</a>
+                    <a {...sharedLinkProps(link.href)}>{link.label}</a>
                   </li>
                 ))}
               </ul>
@@ -77,14 +53,29 @@ export function SiteFooter() {
           ))}
         </nav>
 
-        <ul className="footer-legal" aria-label="Legal">
-          {legalLinks.map((link) => (
-            <li key={link.label}>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))}
-        </ul>
+        {legalLinks.length > 0 && (
+          <ul className="footer-legal" aria-label="Legal">
+            {legalLinks.map((link) => (
+              <li key={link.label}>
+                <a {...sharedLinkProps(link.href)}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <p className="footer-copyright">
+          <span>
+            © {new Date().getFullYear()} {FOOTER_COPYRIGHT_HOLDER}. {FOOTER_RIGHTS}
+          </span>
+          <span>
+            {FOOTER_MAKER.lead}{" "}
+            <a href={FOOTER_MAKER.href} target="_blank" rel="noopener">
+              {FOOTER_MAKER.name}
+            </a>
+          </span>
+        </p>
       </div>
+      <BackToTop />
     </footer>
   );
 }

@@ -1,0 +1,138 @@
+/**
+ * KOMO media pipeline: which images get responsive derivatives, and how.
+ * Run `pnpm media` after adding or replacing a photograph. Full guide:
+ * docs/reports/KOMO_MEDIA_OPTIMISATION.md.
+ *
+ * Originals in public/ are never modified. Derivatives go to public/media/
+ * with a content hash in the name (safe to cache forever) and are listed in
+ * src/content/media.json, which the site reads through src/lib/media.ts.
+ */
+
+/**
+ * Quality profiles. WebP quality is tuned per kind of photograph rather than
+ * one setting for everything: faces, hair and water keep fine texture;
+ * product labels keep crisp lettering (higher quality, sharp-YUV
+ * chroma subsampling); everything
+ * else can go a little lower without visible loss.
+ */
+export const profiles = {
+  // Full-bleed hero frames: skin, individual hair strands, water and foam.
+  hero: {
+    widths: [768, 1024, 1440, 1920, 2560],
+    webp: { quality: 88, effort: 6, smartSubsample: true },
+  },
+  // Product photography: label text and packaging must stay readable.
+  product: {
+    widths: [768, 1024, 1440, 1920, 2560],
+    webp: { quality: 88, effort: 6, smartSubsample: true },
+  },
+  // Section photography shown full-bleed (treatment scenes, outlets).
+  scene: {
+    widths: [480, 768, 1024, 1440, 1920],
+    webp: { quality: 82, effort: 6, smartSubsample: true },
+  },
+  // Small square thumbnails (Hero 3's scalp concern close-ups, about 112px
+  // drawn: 1x, 2x and 3x), plus 560 and 880 for the photograph filling its
+  // card on hover (about 420px drawn).
+  thumb: {
+    widths: [128, 224, 336, 560, 880],
+    webp: { quality: 82, effort: 6, smartSubsample: true },
+  },
+  // A soft, frosted ground drawn larger than its own pixels (The Final
+  // Ritual and footer): one full-size copy at near-lossless quality, so its
+  // smooth tones never break into blocks when enlarged.
+  ground: { widths: [1672], webp: { quality: 96, effort: 6, smartSubsample: true } },
+  // Photography shown at card or column size.
+  card: { widths: [480, 768, 1024, 1440], webp: { quality: 82, effort: 6, smartSubsample: true } },
+};
+
+/**
+ * Sources, as the site references them (paths under public/). Widths larger
+ * than the original are skipped; the original width is always included as
+ * the top candidate when it is smaller than the profile's largest width.
+ * `preload` writes a <link rel="preload"> for the first screen into
+ * index.html (only the opening hero frame should have it).
+ */
+export const sources = [
+  // 01 Hero: hero-1 is the first screen (LCP); hero-2 and hero-3 follow.
+  {
+    src: "/images/placeholders/hero-1.png",
+    profile: "hero",
+    preload: {
+      sizes:
+        "(orientation: portrait) and (max-width: 1100px) 107vh, (max-aspect-ratio: 16/9) 178vh, 100vw",
+    },
+  },
+  { src: "/images/placeholders/hero-2.png", profile: "hero" },
+  { src: "/images/placeholders/hero-3.png", profile: "hero" },
+
+  // 02 Treatments (arches) and 03 sessions (the same photographs full-bleed).
+  { src: "/images/scenes/scalp-care-treatment.png", profile: "scene" },
+  { src: "/images/scenes/deep-scalp-care.png", profile: "scene" },
+  { src: "/images/scenes/head-massage.jpg", profile: "scene" },
+  { src: "/images/scenes/meridian-gua-sha.jpg", profile: "scene" },
+
+  // 02 What brings you in?: the frosted botanical ground behind the gallery.
+  { src: "/images/home/treatment-bg-1.png", profile: "scene" },
+
+  // 08 The Final Ritual and the footer: their one shared botanical ground.
+  { src: "/images/home/treatment-bg-3.png", profile: "ground" },
+
+  // Soft leaf grounds behind sections on the inner pages
+  // (src/components/LeafGround.tsx).
+  { src: "/images/backgrounds/leaf-ground-03.png", profile: "ground" },
+  { src: "/images/backgrounds/leaf-ground-07.png", profile: "ground" },
+  { src: "/images/backgrounds/leaf-ground-08.png", profile: "ground" },
+  // First Visit, Section 02 (The Botanical Sanctuary): the section's ground.
+  { src: "/images/backgrounds/leaf-ground-09.png", profile: "ground" },
+
+  // Products & Ingredients: the soft leaf ground behind the bottle scene.
+  { src: "/images/product/ivory-botanical-leaf-ground.png", profile: "ground" },
+
+  // 02 Treatments: still of the looping wall film (its poster).
+  { src: "/videos/treatments-wall.jpg", profile: "scene" },
+
+  // 04 Product range.
+  { src: "/images/product/komo-series-expand.png", profile: "product" },
+
+  // 05 Your first visit.
+  { src: "/images/scenes/spa-consultation.jpg", profile: "card" },
+
+  // 01 Hero 3 scalp concern close-ups (small square thumbnails).
+  { src: "/images/concerns/oily-itchy-scalp.jpg", profile: "thumb" },
+  { src: "/images/concerns/dry-flaking-scalp.jpg", profile: "thumb" },
+  { src: "/images/concerns/thinning-parting.jpg", profile: "thumb" },
+
+  // 05 Care Journey: the Scanning and Imaging steps.
+  { src: "/images/scenes/scalp-consultation.jpg", profile: "card" },
+  { src: "/images/scenes/scalp-analysis-workstation.png", profile: "card" },
+
+  // 05 Care Journey: the Basin step.
+  { src: "/images/scenes/basin-shampoo.jpg", profile: "card" },
+
+  // /first-visit/ "Before you decide": the KOMO folder.
+  { src: "/images/brand/komo-folder-cover.png", profile: "card" },
+
+  // 06 Visit KOMO.
+  { src: "/images/location/orchard/komo-orchard-storefront.jpg", profile: "scene" },
+  // 06 Visit KOMO: the rest of the Orchard gallery.
+  { src: "/images/location/orchard/komo-orchard-styling-floor.png", profile: "scene" },
+  { src: "/images/location/orchard/komo-orchard-basin-room.png", profile: "scene" },
+  { src: "/images/location/orchard/komo-orchard-private-room.jpg", profile: "scene" },
+  { src: "/images/location/orchard/komo-orchard-building-exterior.png", profile: "scene" },
+  { src: "/images/location/orchard/komo-orchard-vanity.png", profile: "scene" },
+
+  // 06 Visit KOMO and the /locations/ card: the Holland Village outlet.
+  { src: "/images/location/holland-village/komo-holland-village-storefront.jpg", profile: "scene" },
+  // 06 Visit KOMO: the rest of the Holland Village gallery.
+  { src: "/images/location/holland-village/komo-holland-village-reception.png", profile: "scene" },
+  { src: "/images/location/holland-village/komo-holland-village-basin-room.png", profile: "scene" },
+  { src: "/images/location/holland-village/komo-holland-village-vanity.png", profile: "scene" },
+  { src: "/images/location/holland-village/komo-holland-village-building-exterior.png", profile: "scene" },
+
+  // 06 Visit KOMO and the /locations/ card: Great World (coming soon).
+  {
+    src: "/images/location/great-world/komo-great-world-building-exterior.png",
+    profile: "scene",
+  },
+];

@@ -1,22 +1,24 @@
 /**
  * 00 Header — labels, menu items, languages and booking choices.
  *
- * Only the homepage is being built, so menu items carry no links yet; add an
- * `href` to an item when its destination exists.
+ * Menu items carry their destinations (docs/content/CTA_Destination_Map.csv).
+ * One whose page is not public yet is left out of the menu until the page
+ * is opened in src/content/launch.ts.
  *
  * Languages: the EN / 中文 toggle is in place; the Chinese site is added
  * later and wired to `onLanguageChange` in SiteHeader.
  */
-import { VISIT_HREF } from "@/content/contact";
-import { sessions } from "@/content/sessions";
+import { publicLinks } from "@/content/routes";
+import { treatments } from "@/content/treatments";
 
-export const menuLinks: { label: string; href?: string }[] = [
-  { label: "Services" },
-  { label: "Scalp & Hair Concerns" },
-  { label: "Your First Visit" },
-  { label: "About KOMO" },
-  { label: "Locations" },
-];
+// Only the pages that are public in this launch phase (src/content/launch.ts).
+export const menuLinks: { label: string; href: string }[] = publicLinks([
+  { label: "Treatments", href: "/treatments/" },
+  { label: "Products & Ingredients", href: "/products-and-ingredients/" },
+  { label: "Your First Visit", href: "/first-visit/" },
+  { label: "About KOMO", href: "/about/" },
+  { label: "Locations", href: "/locations/" },
+]);
 
 export const languages = [
   { code: "en", label: "EN", name: "English" },
@@ -27,12 +29,24 @@ export type LanguageCode = (typeof languages)[number]["code"];
 
 export const HEADER_CTA = "Request a Visit";
 
+/** Set above the header's booking list. */
+export const BOOKING_LABEL = "Which treatment are you considering?";
+
 /**
- * The header's booking list. Each choice goes to the booking block (Section
- * 08), which arrives at its "Choose a session" placeholder: by the brief,
- * only an explicit request from Section 03 preselects a session.
+ * The header's booking list: the treatment categories (src/content/
+ * treatments.ts, so the list follows the treatment menu) and "Help Me
+ * Choose".
+ */
+/**
+ * Every choice opens the "Request a visit" form at /first-visit/, from the
+ * homepage (`href`) and from every other page (`pageHref`) alike, with the
+ * choice preselected.
  */
 export const bookingChoices = [
-  ...sessions.map((session) => ({ label: session.short })),
-  { label: "Help Me Choose" },
-].map((choice) => ({ ...choice, href: VISIT_HREF }));
+  // `service` is the form's own value for the choice (firstVisitPage.ts).
+  ...treatments.map((treatment) => ({ label: treatment.name, service: treatment.id as string })),
+  { label: "Help Me Choose", service: "help" },
+].map(({ label, service }) => {
+  const form = `/first-visit/?service=${service}#visit-form`;
+  return { label, href: form, pageHref: form };
+});

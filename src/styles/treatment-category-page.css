@@ -1,0 +1,278 @@
+/* ===========================================================================
+ * Treatment category subpages (src/pages/TreatmentCategory.tsx):
+ * /treatments/scalp-care/, /deep-scalp-care/, /scalp-spa/, /hair-care/.
+ * Everything here is scoped to .tc; colours, type, buttons and the opening
+ * (.page-hero) are the site's (index.css, palette-ivory.css).
+ * ======================================================================== */
+.tc {
+  --tc-max: 1120px;
+  --tc-line: rgb(52 70 58 / 0.16);
+  /* Anchored headings land clear of the floating header. */
+  --tc-anchor: calc(var(--header-top) + var(--header-h) + 28px);
+  background: var(--warm-ivory);
+  color: var(--charcoal);
+  padding-top: calc(var(--header-top) + var(--header-h));
+}
+
+.tc :is(h1, h2) {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  text-wrap: balance;
+}
+
+/* The introduction runs longer than a homepage lead. */
+.tc .page-hero .hero-lead {
+  max-width: 50ch;
+}
+
+/* Breadcrumb: the hero's small uppercase line. */
+.tc-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 4px 10px;
+  letter-spacing: 0.14em;
+  list-style: none;
+  margin: 0 0 clamp(12px, 1.8vh, 18px);
+  padding: 0;
+  text-transform: uppercase;
+}
+
+.tc-breadcrumb li + li::before {
+  content: "›";
+  margin-right: 10px;
+}
+
+.tc-breadcrumb a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.tc :is(.tc-breadcrumb a, .tc-table a, .session-request):focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+.tc-title {
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.2;
+  /* Long treatment names wrap wherever they need to. */
+  overflow-wrap: anywhere;
+}
+
+/* 2. Sessions at a glance: linked rows on a lightly tinted ground. */
+.tc-glance {
+  background: color-mix(in srgb, var(--sage-soft) 55%, var(--warm-ivory));
+  padding: clamp(40px, 7vh, 76px) var(--pad);
+}
+
+.tc-glance-inner,
+.tc-treatments,
+.tc-plan-inner {
+  margin-inline: auto;
+  max-width: var(--tc-max);
+}
+
+.tc-table {
+  border-collapse: collapse;
+  margin-top: clamp(18px, 3vh, 30px);
+  width: 100%;
+}
+
+.tc-table th,
+.tc-table td {
+  border-top: 1px solid var(--tc-line);
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 16px 24px 16px 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tc-table thead th {
+  border-top: 0;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  padding-block: 0 10px;
+  text-transform: uppercase;
+}
+
+.tc-table tbody th {
+  font-family: "Manrope", sans-serif;
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: var(--tracking-title);
+  width: 38%;
+}
+
+.tc-table a {
+  align-items: baseline;
+  color: var(--green);
+  display: inline-flex;
+  gap: 10px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.tc-table a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.tc-table a .arrow {
+  flex: none;
+}
+
+.tc-table-duration {
+  white-space: nowrap;
+  width: 16%;
+}
+
+/* 3. The treatments: open sections, a fine rule between them. */
+.tc-treatments {
+  max-width: calc(var(--tc-max) + 2 * var(--pad));
+  padding: clamp(12px, 3vh, 32px) var(--pad) 0;
+}
+
+.tc-treatment {
+  display: grid;
+  gap: 16px clamp(28px, 5vw, 72px);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  padding-block: clamp(40px, 7vh, 80px);
+}
+
+.tc-treatment + .tc-treatment {
+  border-top: 1px solid var(--tc-line);
+}
+
+.tc-treatment .tc-title {
+  scroll-margin-top: var(--tc-anchor);
+}
+
+.tc-duration {
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-top: 10px;
+}
+
+.tc-treatment-body,
+.tc-plan-inner > div {
+  font-size: 17px;
+  line-height: var(--leading-copy);
+  max-width: 62ch;
+}
+
+.tc-treatment-body p + p {
+  margin-top: 0.9em;
+}
+
+.tc-treatment-body .tc-options-label {
+  color: var(--green);
+  font-weight: 600;
+  margin-top: 1.5em;
+}
+
+/* The care options: a plain list, two across where there is room. */
+.tc-options {
+  columns: 2;
+  column-gap: 32px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.tc-options li {
+  border-top: 1px solid var(--tc-line);
+  break-inside: avoid;
+  padding-block: 9px;
+}
+
+/* 4. Plan your visit. */
+.tc-plan {
+  padding: 0 var(--pad) clamp(56px, 10vh, 112px);
+}
+
+.tc-plan-inner {
+  border-top: 1px solid var(--tc-line);
+  padding-top: clamp(40px, 7vh, 80px);
+}
+
+.tc-plan-inner {
+  display: grid;
+  gap: 16px clamp(28px, 5vw, 72px);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+
+.tc-plan .session-request {
+  margin-top: clamp(20px, 3vh, 30px);
+}
+
+@media (max-width: 860px) {
+  .tc-treatment,
+  .tc-plan-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The comparison's rows stack: name, duration, then the description. */
+  .tc-table,
+  .tc-table tbody,
+  .tc-table tr,
+  .tc-table th,
+  .tc-table td {
+    display: block;
+    width: auto;
+  }
+
+  /* The column labels stay available to assistive technology only. */
+  .tc-table thead {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  .tc-table tbody tr {
+    border-top: 1px solid var(--tc-line);
+    padding-block: 16px;
+  }
+
+  .tc-table tbody th,
+  .tc-table td {
+    border-top: 0;
+    padding: 0;
+    width: auto;
+  }
+
+  .tc-table-duration {
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 600;
+    margin-block: 6px 4px;
+    white-space: normal;
+  }
+
+  .tc-table td:empty {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .tc-treatment-body,
+  .tc-plan-inner > div {
+    font-size: 16px;
+  }
+
+  .tc-options {
+    columns: 1;
+  }
+}

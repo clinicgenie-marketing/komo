@@ -1,12 +1,16 @@
 /**
- * The treatment chosen in Section 02, read by Section 03. Section 03 shows
- * the chosen one, or Scalp Care when the visitor scrolls on without
- * choosing.
+ * The care category the visitor has explicitly chosen in Section 02 (a
+ * click, tap or key press on a category, or its "Explore" button), read by
+ * Section 03. `null` until then: Section 03 does not exist, and the
+ * products follow the gallery directly. The gallery's automatic rotation,
+ * hovering and swiping only preview; they never write here.
+ *
+ * Kept for the life of the page (not stored): a fresh load starts unchosen.
  */
 import { useSyncExternalStore } from "react";
-import { DEFAULT_TREATMENT, type TreatmentId } from "@/content/treatments";
+import type { TreatmentId } from "@/content/treatments";
 
-let current: TreatmentId = DEFAULT_TREATMENT;
+let current: TreatmentId | null = null;
 const listeners = new Set<() => void>();
 
 export function chooseTreatment(id: TreatmentId) {

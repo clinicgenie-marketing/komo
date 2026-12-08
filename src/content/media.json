@@ -1,0 +1,877 @@
+{
+  "/images/placeholders/hero-1.png": {
+    "width": 2752,
+    "height": 1536,
+    "color": "#d8b8a8",
+    "hash": "5a599a93",
+    "webp": [
+      [
+        768,
+        "/media/hero-1-768.5a599a93.webp"
+      ],
+      [
+        1024,
+        "/media/hero-1-1024.5a599a93.webp"
+      ],
+      [
+        1440,
+        "/media/hero-1-1440.5a599a93.webp"
+      ],
+      [
+        1920,
+        "/media/hero-1-1920.5a599a93.webp"
+      ],
+      [
+        2560,
+        "/media/hero-1-2560.5a599a93.webp"
+      ]
+    ],
+    "preload": {
+      "sizes": "(orientation: portrait) and (max-width: 1100px) 107vh, (max-aspect-ratio: 16/9) 178vh, 100vw"
+    }
+  },
+  "/images/placeholders/hero-2.png": {
+    "width": 2560,
+    "height": 1440,
+    "color": "#b8a888",
+    "hash": "fd740723",
+    "webp": [
+      [
+        768,
+        "/media/hero-2-768.fd740723.webp"
+      ],
+      [
+        1024,
+        "/media/hero-2-1024.fd740723.webp"
+      ],
+      [
+        1440,
+        "/media/hero-2-1440.fd740723.webp"
+      ],
+      [
+        1920,
+        "/media/hero-2-1920.fd740723.webp"
+      ],
+      [
+        2560,
+        "/media/hero-2-2560.fd740723.webp"
+      ]
+    ]
+  },
+  "/images/placeholders/hero-3.png": {
+    "width": 2560,
+    "height": 1440,
+    "color": "#c8b898",
+    "hash": "c6e6b5c9",
+    "webp": [
+      [
+        768,
+        "/media/hero-3-768.c6e6b5c9.webp"
+      ],
+      [
+        1024,
+        "/media/hero-3-1024.c6e6b5c9.webp"
+      ],
+      [
+        1440,
+        "/media/hero-3-1440.c6e6b5c9.webp"
+      ],
+      [
+        1920,
+        "/media/hero-3-1920.c6e6b5c9.webp"
+      ],
+      [
+        2560,
+        "/media/hero-3-2560.c6e6b5c9.webp"
+      ]
+    ]
+  },
+  "/images/scenes/scalp-care-treatment.png": {
+    "width": 1828,
+    "height": 2285,
+    "color": "#281818",
+    "hash": "e0182aaf",
+    "webp": [
+      [
+        480,
+        "/media/scalp-care-treatment-480.e0182aaf.webp"
+      ],
+      [
+        768,
+        "/media/scalp-care-treatment-768.e0182aaf.webp"
+      ],
+      [
+        1024,
+        "/media/scalp-care-treatment-1024.e0182aaf.webp"
+      ],
+      [
+        1440,
+        "/media/scalp-care-treatment-1440.e0182aaf.webp"
+      ],
+      [
+        1828,
+        "/media/scalp-care-treatment-1828.e0182aaf.webp"
+      ]
+    ]
+  },
+  "/images/scenes/deep-scalp-care.png": {
+    "width": 1728,
+    "height": 2304,
+    "color": "#d8c8b8",
+    "hash": "e0841e73",
+    "webp": [
+      [
+        480,
+        "/media/deep-scalp-care-480.e0841e73.webp"
+      ],
+      [
+        768,
+        "/media/deep-scalp-care-768.e0841e73.webp"
+      ],
+      [
+        1024,
+        "/media/deep-scalp-care-1024.e0841e73.webp"
+      ],
+      [
+        1440,
+        "/media/deep-scalp-care-1440.e0841e73.webp"
+      ],
+      [
+        1728,
+        "/media/deep-scalp-care-1728.e0841e73.webp"
+      ]
+    ]
+  },
+  "/images/scenes/head-massage.jpg": {
+    "width": 2048,
+    "height": 1152,
+    "color": "#c8b8a8",
+    "hash": "2392a3b3",
+    "webp": [
+      [
+        480,
+        "/media/head-massage-480.2392a3b3.webp"
+      ],
+      [
+        768,
+        "/media/head-massage-768.2392a3b3.webp"
+      ],
+      [
+        1024,
+        "/media/head-massage-1024.2392a3b3.webp"
+      ],
+      [
+        1440,
+        "/media/head-massage-1440.2392a3b3.webp"
+      ],
+      [
+        1920,
+        "/media/head-massage-1920.2392a3b3.webp"
+      ]
+    ]
+  },
+  "/images/scenes/meridian-gua-sha.jpg": {
+    "width": 2528,
+    "height": 1696,
+    "color": "#f8f8f8",
+    "hash": "e55f4f84",
+    "webp": [
+      [
+        480,
+        "/media/meridian-gua-sha-480.e55f4f84.webp"
+      ],
+      [
+        768,
+        "/media/meridian-gua-sha-768.e55f4f84.webp"
+      ],
+      [
+        1024,
+        "/media/meridian-gua-sha-1024.e55f4f84.webp"
+      ],
+      [
+        1440,
+        "/media/meridian-gua-sha-1440.e55f4f84.webp"
+      ],
+      [
+        1920,
+        "/media/meridian-gua-sha-1920.e55f4f84.webp"
+      ]
+    ]
+  },
+  "/images/home/treatment-bg-1.png": {
+    "width": 1672,
+    "height": 941,
+    "color": "#284828",
+    "hash": "6f42b2a1",
+    "webp": [
+      [
+        480,
+        "/media/treatment-bg-1-480.6f42b2a1.webp"
+      ],
+      [
+        768,
+        "/media/treatment-bg-1-768.6f42b2a1.webp"
+      ],
+      [
+        1024,
+        "/media/treatment-bg-1-1024.6f42b2a1.webp"
+      ],
+      [
+        1440,
+        "/media/treatment-bg-1-1440.6f42b2a1.webp"
+      ],
+      [
+        1672,
+        "/media/treatment-bg-1-1672.6f42b2a1.webp"
+      ]
+    ]
+  },
+  "/images/home/treatment-bg-3.png": {
+    "width": 1672,
+    "height": 941,
+    "color": "#486848",
+    "hash": "2993b0c0",
+    "webp": [
+      [
+        1672,
+        "/media/treatment-bg-3-1672.2993b0c0.webp"
+      ]
+    ]
+  },
+  "/images/backgrounds/leaf-ground-03.png": {
+    "width": 1672,
+    "height": 941,
+    "color": "#f8f8e8",
+    "hash": "fe134024",
+    "webp": [
+      [
+        1672,
+        "/media/leaf-ground-03-1672.fe134024.webp"
+      ]
+    ]
+  },
+  "/images/backgrounds/leaf-ground-07.png": {
+    "width": 1672,
+    "height": 941,
+    "color": "#f8f8e8",
+    "hash": "3ab4ef5e",
+    "webp": [
+      [
+        1672,
+        "/media/leaf-ground-07-1672.3ab4ef5e.webp"
+      ]
+    ]
+  },
+  "/images/backgrounds/leaf-ground-08.png": {
+    "width": 1672,
+    "height": 941,
+    "color": "#f8f8e8",
+    "hash": "0a6789f7",
+    "webp": [
+      [
+        1672,
+        "/media/leaf-ground-08-1672.0a6789f7.webp"
+      ]
+    ]
+  },
+  "/images/backgrounds/leaf-ground-09.png": {
+    "width": 1672,
+    "height": 941,
+    "color": "#f8f8e8",
+    "hash": "d7b7dd50",
+    "webp": [
+      [
+        1672,
+        "/media/leaf-ground-09-1672.d7b7dd50.webp"
+      ]
+    ]
+  },
+  "/images/product/ivory-botanical-leaf-ground.png": {
+    "width": 1774,
+    "height": 887,
+    "color": "#f8f8e8",
+    "hash": "f55871db",
+    "webp": [
+      [
+        1672,
+        "/media/ivory-botanical-leaf-ground-1672.f55871db.webp"
+      ]
+    ]
+  },
+  "/videos/treatments-wall.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "color": "#c8b898",
+    "hash": "0d974f21",
+    "webp": [
+      [
+        480,
+        "/media/treatments-wall-480.0d974f21.webp"
+      ],
+      [
+        768,
+        "/media/treatments-wall-768.0d974f21.webp"
+      ],
+      [
+        1024,
+        "/media/treatments-wall-1024.0d974f21.webp"
+      ],
+      [
+        1440,
+        "/media/treatments-wall-1440.0d974f21.webp"
+      ],
+      [
+        1920,
+        "/media/treatments-wall-1920.0d974f21.webp"
+      ]
+    ]
+  },
+  "/images/product/komo-series-expand.png": {
+    "width": 2560,
+    "height": 1440,
+    "color": "#f8e8d8",
+    "hash": "55cb21c2",
+    "webp": [
+      [
+        768,
+        "/media/komo-series-expand-768.55cb21c2.webp"
+      ],
+      [
+        1024,
+        "/media/komo-series-expand-1024.55cb21c2.webp"
+      ],
+      [
+        1440,
+        "/media/komo-series-expand-1440.55cb21c2.webp"
+      ],
+      [
+        1920,
+        "/media/komo-series-expand-1920.55cb21c2.webp"
+      ],
+      [
+        2560,
+        "/media/komo-series-expand-2560.55cb21c2.webp"
+      ]
+    ]
+  },
+  "/images/scenes/spa-consultation.jpg": {
+    "width": 2048,
+    "height": 1152,
+    "color": "#f8e8d8",
+    "hash": "04a34b13",
+    "webp": [
+      [
+        480,
+        "/media/spa-consultation-480.04a34b13.webp"
+      ],
+      [
+        768,
+        "/media/spa-consultation-768.04a34b13.webp"
+      ],
+      [
+        1024,
+        "/media/spa-consultation-1024.04a34b13.webp"
+      ],
+      [
+        1440,
+        "/media/spa-consultation-1440.04a34b13.webp"
+      ]
+    ]
+  },
+  "/images/concerns/oily-itchy-scalp.jpg": {
+    "width": 2048,
+    "height": 2048,
+    "color": "#f8f8f8",
+    "hash": "880682f6",
+    "webp": [
+      [
+        128,
+        "/media/oily-itchy-scalp-128.880682f6.webp"
+      ],
+      [
+        224,
+        "/media/oily-itchy-scalp-224.880682f6.webp"
+      ],
+      [
+        336,
+        "/media/oily-itchy-scalp-336.880682f6.webp"
+      ],
+      [
+        560,
+        "/media/oily-itchy-scalp-560.880682f6.webp"
+      ],
+      [
+        880,
+        "/media/oily-itchy-scalp-880.880682f6.webp"
+      ]
+    ]
+  },
+  "/images/concerns/dry-flaking-scalp.jpg": {
+    "width": 2048,
+    "height": 2048,
+    "color": "#f8f8f8",
+    "hash": "178c57f0",
+    "webp": [
+      [
+        128,
+        "/media/dry-flaking-scalp-128.178c57f0.webp"
+      ],
+      [
+        224,
+        "/media/dry-flaking-scalp-224.178c57f0.webp"
+      ],
+      [
+        336,
+        "/media/dry-flaking-scalp-336.178c57f0.webp"
+      ],
+      [
+        560,
+        "/media/dry-flaking-scalp-560.178c57f0.webp"
+      ],
+      [
+        880,
+        "/media/dry-flaking-scalp-880.178c57f0.webp"
+      ]
+    ]
+  },
+  "/images/concerns/thinning-parting.jpg": {
+    "width": 2048,
+    "height": 2048,
+    "color": "#f8f8e8",
+    "hash": "3863e9d3",
+    "webp": [
+      [
+        128,
+        "/media/thinning-parting-128.3863e9d3.webp"
+      ],
+      [
+        224,
+        "/media/thinning-parting-224.3863e9d3.webp"
+      ],
+      [
+        336,
+        "/media/thinning-parting-336.3863e9d3.webp"
+      ],
+      [
+        560,
+        "/media/thinning-parting-560.3863e9d3.webp"
+      ],
+      [
+        880,
+        "/media/thinning-parting-880.3863e9d3.webp"
+      ]
+    ]
+  },
+  "/images/scenes/scalp-consultation.jpg": {
+    "width": 2048,
+    "height": 1152,
+    "color": "#f8f8f8",
+    "hash": "c162be9a",
+    "webp": [
+      [
+        480,
+        "/media/scalp-consultation-480.c162be9a.webp"
+      ],
+      [
+        768,
+        "/media/scalp-consultation-768.c162be9a.webp"
+      ],
+      [
+        1024,
+        "/media/scalp-consultation-1024.c162be9a.webp"
+      ],
+      [
+        1440,
+        "/media/scalp-consultation-1440.c162be9a.webp"
+      ]
+    ]
+  },
+  "/images/scenes/scalp-analysis-workstation.png": {
+    "width": 1536,
+    "height": 1024,
+    "color": "#f8d8b8",
+    "hash": "46b207e8",
+    "webp": [
+      [
+        480,
+        "/media/scalp-analysis-workstation-480.46b207e8.webp"
+      ],
+      [
+        768,
+        "/media/scalp-analysis-workstation-768.46b207e8.webp"
+      ],
+      [
+        1024,
+        "/media/scalp-analysis-workstation-1024.46b207e8.webp"
+      ],
+      [
+        1440,
+        "/media/scalp-analysis-workstation-1440.46b207e8.webp"
+      ]
+    ]
+  },
+  "/images/scenes/basin-shampoo.jpg": {
+    "width": 2528,
+    "height": 1696,
+    "color": "#e8d8c8",
+    "hash": "5f78ec9a",
+    "webp": [
+      [
+        480,
+        "/media/basin-shampoo-480.5f78ec9a.webp"
+      ],
+      [
+        768,
+        "/media/basin-shampoo-768.5f78ec9a.webp"
+      ],
+      [
+        1024,
+        "/media/basin-shampoo-1024.5f78ec9a.webp"
+      ],
+      [
+        1440,
+        "/media/basin-shampoo-1440.5f78ec9a.webp"
+      ]
+    ]
+  },
+  "/images/brand/komo-folder-cover.png": {
+    "width": 920,
+    "height": 736,
+    "color": "#283838",
+    "hash": "47cbd205",
+    "webp": [
+      [
+        480,
+        "/media/komo-folder-cover-480.47cbd205.webp"
+      ],
+      [
+        768,
+        "/media/komo-folder-cover-768.47cbd205.webp"
+      ],
+      [
+        920,
+        "/media/komo-folder-cover-920.47cbd205.webp"
+      ]
+    ]
+  },
+  "/images/location/orchard/komo-orchard-storefront.jpg": {
+    "width": 2048,
+    "height": 1143,
+    "color": "#c8a888",
+    "hash": "b0d3e54c",
+    "webp": [
+      [
+        480,
+        "/media/komo-orchard-storefront-480.b0d3e54c.webp"
+      ],
+      [
+        768,
+        "/media/komo-orchard-storefront-768.b0d3e54c.webp"
+      ],
+      [
+        1024,
+        "/media/komo-orchard-storefront-1024.b0d3e54c.webp"
+      ],
+      [
+        1440,
+        "/media/komo-orchard-storefront-1440.b0d3e54c.webp"
+      ],
+      [
+        1920,
+        "/media/komo-orchard-storefront-1920.b0d3e54c.webp"
+      ]
+    ]
+  },
+  "/images/location/orchard/komo-orchard-styling-floor.png": {
+    "width": 1536,
+    "height": 1024,
+    "color": "#c8a888",
+    "hash": "68bf458d",
+    "webp": [
+      [
+        480,
+        "/media/komo-orchard-styling-floor-480.68bf458d.webp"
+      ],
+      [
+        768,
+        "/media/komo-orchard-styling-floor-768.68bf458d.webp"
+      ],
+      [
+        1024,
+        "/media/komo-orchard-styling-floor-1024.68bf458d.webp"
+      ],
+      [
+        1440,
+        "/media/komo-orchard-styling-floor-1440.68bf458d.webp"
+      ],
+      [
+        1536,
+        "/media/komo-orchard-styling-floor-1536.68bf458d.webp"
+      ]
+    ]
+  },
+  "/images/location/orchard/komo-orchard-basin-room.png": {
+    "width": 1536,
+    "height": 1024,
+    "color": "#d8b898",
+    "hash": "5608d7a1",
+    "webp": [
+      [
+        480,
+        "/media/komo-orchard-basin-room-480.5608d7a1.webp"
+      ],
+      [
+        768,
+        "/media/komo-orchard-basin-room-768.5608d7a1.webp"
+      ],
+      [
+        1024,
+        "/media/komo-orchard-basin-room-1024.5608d7a1.webp"
+      ],
+      [
+        1440,
+        "/media/komo-orchard-basin-room-1440.5608d7a1.webp"
+      ],
+      [
+        1536,
+        "/media/komo-orchard-basin-room-1536.5608d7a1.webp"
+      ]
+    ]
+  },
+  "/images/location/orchard/komo-orchard-private-room.jpg": {
+    "width": 3072,
+    "height": 2048,
+    "color": "#d8b8a8",
+    "hash": "edc2ca8b",
+    "webp": [
+      [
+        480,
+        "/media/komo-orchard-private-room-480.edc2ca8b.webp"
+      ],
+      [
+        768,
+        "/media/komo-orchard-private-room-768.edc2ca8b.webp"
+      ],
+      [
+        1024,
+        "/media/komo-orchard-private-room-1024.edc2ca8b.webp"
+      ],
+      [
+        1440,
+        "/media/komo-orchard-private-room-1440.edc2ca8b.webp"
+      ],
+      [
+        1920,
+        "/media/komo-orchard-private-room-1920.edc2ca8b.webp"
+      ]
+    ]
+  },
+  "/images/location/orchard/komo-orchard-building-exterior.png": {
+    "width": 1672,
+    "height": 941,
+    "color": "#d8c8b8",
+    "hash": "bd044fab",
+    "webp": [
+      [
+        480,
+        "/media/komo-orchard-building-exterior-480.bd044fab.webp"
+      ],
+      [
+        768,
+        "/media/komo-orchard-building-exterior-768.bd044fab.webp"
+      ],
+      [
+        1024,
+        "/media/komo-orchard-building-exterior-1024.bd044fab.webp"
+      ],
+      [
+        1440,
+        "/media/komo-orchard-building-exterior-1440.bd044fab.webp"
+      ],
+      [
+        1672,
+        "/media/komo-orchard-building-exterior-1672.bd044fab.webp"
+      ]
+    ]
+  },
+  "/images/location/orchard/komo-orchard-vanity.png": {
+    "width": 1122,
+    "height": 1402,
+    "color": "#d8b898",
+    "hash": "0c505306",
+    "webp": [
+      [
+        480,
+        "/media/komo-orchard-vanity-480.0c505306.webp"
+      ],
+      [
+        768,
+        "/media/komo-orchard-vanity-768.0c505306.webp"
+      ],
+      [
+        1024,
+        "/media/komo-orchard-vanity-1024.0c505306.webp"
+      ],
+      [
+        1122,
+        "/media/komo-orchard-vanity-1122.0c505306.webp"
+      ]
+    ]
+  },
+  "/images/location/holland-village/komo-holland-village-storefront.jpg": {
+    "width": 2968,
+    "height": 2016,
+    "color": "#e8c8b8",
+    "hash": "fe9490f9",
+    "webp": [
+      [
+        480,
+        "/media/komo-holland-village-storefront-480.fe9490f9.webp"
+      ],
+      [
+        768,
+        "/media/komo-holland-village-storefront-768.fe9490f9.webp"
+      ],
+      [
+        1024,
+        "/media/komo-holland-village-storefront-1024.fe9490f9.webp"
+      ],
+      [
+        1440,
+        "/media/komo-holland-village-storefront-1440.fe9490f9.webp"
+      ],
+      [
+        1920,
+        "/media/komo-holland-village-storefront-1920.fe9490f9.webp"
+      ]
+    ]
+  },
+  "/images/location/holland-village/komo-holland-village-reception.png": {
+    "width": 1392,
+    "height": 1130,
+    "color": "#e8c8b8",
+    "hash": "5bf65b2e",
+    "webp": [
+      [
+        480,
+        "/media/komo-holland-village-reception-480.5bf65b2e.webp"
+      ],
+      [
+        768,
+        "/media/komo-holland-village-reception-768.5bf65b2e.webp"
+      ],
+      [
+        1024,
+        "/media/komo-holland-village-reception-1024.5bf65b2e.webp"
+      ],
+      [
+        1392,
+        "/media/komo-holland-village-reception-1392.5bf65b2e.webp"
+      ]
+    ]
+  },
+  "/images/location/holland-village/komo-holland-village-basin-room.png": {
+    "width": 1602,
+    "height": 982,
+    "color": "#e8d8c8",
+    "hash": "c87e55ab",
+    "webp": [
+      [
+        480,
+        "/media/komo-holland-village-basin-room-480.c87e55ab.webp"
+      ],
+      [
+        768,
+        "/media/komo-holland-village-basin-room-768.c87e55ab.webp"
+      ],
+      [
+        1024,
+        "/media/komo-holland-village-basin-room-1024.c87e55ab.webp"
+      ],
+      [
+        1440,
+        "/media/komo-holland-village-basin-room-1440.c87e55ab.webp"
+      ],
+      [
+        1602,
+        "/media/komo-holland-village-basin-room-1602.c87e55ab.webp"
+      ]
+    ]
+  },
+  "/images/location/holland-village/komo-holland-village-vanity.png": {
+    "width": 1024,
+    "height": 1536,
+    "color": "#f8d8c8",
+    "hash": "10511b98",
+    "webp": [
+      [
+        480,
+        "/media/komo-holland-village-vanity-480.10511b98.webp"
+      ],
+      [
+        768,
+        "/media/komo-holland-village-vanity-768.10511b98.webp"
+      ],
+      [
+        1024,
+        "/media/komo-holland-village-vanity-1024.10511b98.webp"
+      ]
+    ]
+  },
+  "/images/location/holland-village/komo-holland-village-building-exterior.png": {
+    "width": 1672,
+    "height": 941,
+    "color": "#d8d8c8",
+    "hash": "054f6067",
+    "webp": [
+      [
+        480,
+        "/media/komo-holland-village-building-exterior-480.054f6067.webp"
+      ],
+      [
+        768,
+        "/media/komo-holland-village-building-exterior-768.054f6067.webp"
+      ],
+      [
+        1024,
+        "/media/komo-holland-village-building-exterior-1024.054f6067.webp"
+      ],
+      [
+        1440,
+        "/media/komo-holland-village-building-exterior-1440.054f6067.webp"
+      ],
+      [
+        1672,
+        "/media/komo-holland-village-building-exterior-1672.054f6067.webp"
+      ]
+    ]
+  },
+  "/images/location/great-world/komo-great-world-building-exterior.png": {
+    "width": 1672,
+    "height": 941,
+    "color": "#98c8f8",
+    "hash": "84179dc0",
+    "webp": [
+      [
+        480,
+        "/media/komo-great-world-building-exterior-480.84179dc0.webp"
+      ],
+      [
+        768,
+        "/media/komo-great-world-building-exterior-768.84179dc0.webp"
+      ],
+      [
+        1024,
+        "/media/komo-great-world-building-exterior-1024.84179dc0.webp"
+      ],
+      [
+        1440,
+        "/media/komo-great-world-building-exterior-1440.84179dc0.webp"
+      ],
+      [
+        1672,
+        "/media/komo-great-world-building-exterior-1672.84179dc0.webp"
+      ]
+    ]
+  }
+}

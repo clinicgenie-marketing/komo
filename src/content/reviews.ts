@@ -3,13 +3,13 @@
  * short enough to show in full: star rating, exact review text, the
  * reviewer's public display name, and the Google attribution.
  *
- * MISSING: no approved reviews and no verified Google listing URL are in the
- * project yet (the content file has empty slots only). Until they are
- * supplied, development builds show three labelled preview cards so the
- * layout can be reviewed; production builds never show them, and the
- * section is left out entirely while no published review exists.
+ * The reviews below were taken from the public Google listing (see
+ * `publishedReviews`). The preview cards further down are only a fallback
+ * for when that list is empty; production builds never show them.
  */
 
+/** Set above the heading. */
+export const REVIEWS_EYEBROW = "A guest’s view from the consultation chair";
 export const REVIEWS_HEADING = "Hear from our customers";
 
 export const GOOGLE_LINK_LABEL = "Read more reviews on Google";
@@ -32,8 +32,57 @@ export type GoogleReview = {
   preview?: true;
 };
 
-/** Approved, genuine Google reviews go here (three, short enough in full). */
-const publishedReviews: GoogleReview[] = [];
+/**
+ * Genuine Google reviews of KOMO Scalp Wellness Landmark Orchard, copied
+ * word for word (punctuation, emoji and paragraph breaks included) from the
+ * public Google Maps listing on 6 December 2026, with each reviewer's public
+ * display name and star rating. These are the five reviews the listing
+ * shows without signing in (it had 531 in all, rated 4.9).
+ *
+ * TO CONFIRM with KOMO before the site goes live: that these five are the
+ * ones to feature, and that reviews mentioning prices and staff names are
+ * acceptable on the homepage. Do not reword a review: replace it instead.
+ *
+ * More than fit in one row (three on desktop, two on tablets, one on
+ * phones) run as an automatic carousel.
+ */
+const publishedReviews: GoogleReview[] = [
+  {
+    id: "google-amanda-yong",
+    name: "Amanda Yong",
+    quote:
+      "Visited KOMO for their Advanced scalp treatment and I loved how clean, comfortable and aesthetic their space was. I did a scan of my scalp which showed that I had quite an oily scalp with clogged pores. They did a deep cleanse to get rid of these and also did a soothing head massage and gua sha. Definitely recommend! Therapist Unise was very friendly and professional :)",
+    rating: 5,
+  },
+  {
+    id: "google-van-nguyen-ngoc-phuong",
+    name: "Van Nguyen Ngoc Phuong",
+    quote:
+      "Had a really relaxing scalp care experience at KOMO! The treatment with AI analysis was soothing, thorough and exactly what I needed. The staff were friendly and attentive and the whole space had a calm atmosphere. 🥰",
+    rating: 5,
+  },
+  {
+    id: "google-tara-xu",
+    name: "Tara Xu",
+    quote:
+      "Super nice experience! 10 year old daughter complained about her itchy scalp, i decided to take her for a professional scalp treatment. In the end we chose KOMO. We had a nice mother- daughter scalp care appointment. Here all the people are nice and the Environment is super nice too. And also it is equipped by AI diagnostics. Highly recommended.",
+    rating: 5,
+  },
+  {
+    id: "google-dimoo",
+    name: "DiMoo",
+    quote:
+      "Had a wonderful and relaxing scalp treatment experience at KOMO Scalp Wellness! My scalp has never felt this fresh, clean and refreshed. The entire treatment was soothing and a much-needed self-care moment after a busy work schedule.\n\nAlso had the pleasure of chatting with Tina, the founder, who was lovely and passionate about sharing the brand’s products, services and philosophy. I truly admire her dedication and attention to detail in creating a great wellness experience.\n\nHighly recommend giving them a try, especially with their first-time scalp treatment at just $58 for new customers. A lovely way to pamper yourself! 💆🏻‍♀️✨",
+    rating: 5,
+  },
+  {
+    id: "google-jules-hepworth",
+    name: "Jules Hepworth",
+    quote:
+      "I had such a lovely experience with this $88 scalp treatment for first-time clients! 🥰 The whole session was so relaxing and felt like a real treat for myself. Yenice was so gentle and attentive throughout the treatment, making me feel really comfortable and well taken care of. A big thank you to Cassendra as well for recommending this treatment based on my individual scalp analysis and helping me with the booking! ❤️ I’m so glad I gave it a try!\n\nDefinitely a lovely experience, and I would highly recommend it to anyone looking to pamper themselves!",
+    rating: 5,
+  },
+];
 
 const previewReviews: GoogleReview[] = [
   {
@@ -58,10 +107,38 @@ const previewReviews: GoogleReview[] = [
     rating: 5,
     preview: true,
   },
+  // More than fit in one row (three on desktop), so the carousel runs.
+  {
+    id: "preview-4",
+    name: "Preview reviewer D",
+    quote: "Preview only. A fourth approved Orchard Google review goes here.",
+    rating: 5,
+    preview: true,
+  },
+  {
+    id: "preview-5",
+    name: "Preview reviewer E",
+    quote:
+      "Preview only. A fifth approved Orchard Google review goes here, a little longer, to check that the cards in one row keep the same height.",
+    rating: 5,
+    preview: true,
+  },
+  {
+    id: "preview-6",
+    name: "Preview reviewer F",
+    quote: "Preview only. A sixth approved Orchard Google review goes here, at a medium length.",
+    rating: 5,
+    preview: true,
+  },
 ];
+
+/** Preview content (placeholder reviews) shows in development and in the
+    reviewer export (`pnpm export:offline`, built with VITE_PREVIEW_CONTENT),
+    never in a production build for the live site. */
+const showPreviews = import.meta.env.DEV || import.meta.env.VITE_PREVIEW_CONTENT === "true";
 
 export const reviews: GoogleReview[] = publishedReviews.length
   ? publishedReviews
-  : import.meta.env.DEV
+  : showPreviews
     ? previewReviews
     : [];

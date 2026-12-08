@@ -1,0 +1,260 @@
+/* ===========================================================================
+ * /about/ — About KOMO (src/pages/About.tsx).
+ * Everything here is scoped to .abt; colours, type and buttons are the
+ * homepage's (index.css, palette-ivory.css).
+ * ======================================================================== */
+.abt {
+  --abt-max: 1200px;
+  --abt-gap: clamp(28px, 5vw, 72px);
+  --abt-line: rgb(52 70 58 / 0.16);
+  background: var(--warm-ivory);
+  color: var(--charcoal);
+  padding-top: calc(var(--header-top) + var(--header-h));
+}
+
+.abt :is(h1, h2, h3) {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  text-wrap: balance;
+}
+
+.abt :is(.abt-opening, .abt-section) {
+  margin-inline: auto;
+  max-width: calc(var(--abt-max) + 2 * var(--pad));
+  padding-inline: var(--pad);
+}
+
+.abt-section {
+  padding-block: clamp(52px, 10vh, 112px);
+}
+
+.abt .session-detail-link {
+  align-items: center;
+  color: var(--green);
+  display: inline-flex;
+  font-size: 15px;
+  gap: 10px;
+  min-height: 44px;
+}
+
+/* Links whose page is not built yet: readable, not clickable. */
+.abt [data-pending] {
+  cursor: default;
+}
+
+.abt-title {
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+}
+
+.abt-lead {
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: var(--leading-copy);
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.abt-photo {
+  border-radius: 24px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.abt-photo img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.abt-caption {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  margin-top: 12px;
+  opacity: 0.8;
+}
+
+/* ---- Opening: the heading and the photograph each have their own space ---- */
+.abt-opening {
+  align-items: center;
+  display: grid;
+  gap: var(--abt-gap);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  padding-block: clamp(28px, 6vh, 64px) clamp(20px, 4vh, 40px);
+}
+
+.abt-h1 {
+  font-size: clamp(38px, 5vw, 72px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+}
+
+.abt-intro {
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: var(--leading-title);
+  margin-top: clamp(18px, 3vh, 30px);
+  max-width: 24em;
+  text-wrap: pretty;
+}
+
+/* The storefront is a wide photograph: its sign and reception stay in frame. */
+.abt-opening-photo {
+  aspect-ratio: 3 / 2;
+  box-shadow: 0 18px 50px rgb(20 28 22 / 0.12);
+  max-height: 62svh;
+}
+
+.abt-opening-photo img {
+  object-position: 54% 50%;
+}
+
+/* ---- 1. Time for your scalp, your hair and yourself ---- */
+.abt-split {
+  display: grid;
+  gap: 20px var(--abt-gap);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.abt-split-body {
+  padding-top: 6px;
+}
+
+/* F08: the verified local detail, across both columns. */
+.abt-local {
+  align-items: center;
+  border-top: 1px solid var(--abt-line);
+  display: grid;
+  gap: 20px var(--abt-gap);
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  margin-top: clamp(24px, 5vh, 48px);
+  padding-top: clamp(24px, 5vh, 48px);
+}
+
+.abt-local-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.abt-local-text {
+  grid-column: 2;
+}
+
+.abt-local-heading {
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 400;
+  line-height: var(--leading-title);
+  margin-bottom: 10px;
+}
+
+/* ---- 2. Three purposes: the Harmony Composition, which carries its own
+   styles (src/styles/harmony-composition.css). ---- */
+/* ---- 3. Understanding scalp images: one visible scope panel ---- */
+.abt-scope {
+  align-items: center;
+  border: 1px solid var(--abt-line);
+  border-radius: 28px;
+  display: grid;
+  gap: var(--abt-gap);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  padding: clamp(16px, 2.4vw, 32px);
+}
+
+.abt-scope-photo {
+  aspect-ratio: 1;
+  border-radius: 18px;
+}
+
+/* Keeps the camera at the parting and the screen in frame. */
+.abt-scope-photo img {
+  object-position: 42% 50%;
+}
+
+.abt-scope-text {
+  padding-block: clamp(4px, 1vw, 16px);
+  padding-right: clamp(0px, 2vw, 32px);
+}
+
+.abt-scope-text p {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: var(--leading-copy);
+  margin-top: 16px;
+  max-width: 36em;
+  text-wrap: pretty;
+}
+
+/* ---- 4. Meet KOMO in person ---- */
+.abt-meet {
+  background: var(--sage-soft);
+  padding: clamp(56px, 10vh, 112px) var(--pad);
+}
+
+.abt-meet-inner {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  margin-inline: auto;
+  max-width: 660px;
+  text-align: center;
+}
+
+.abt-meet .abt-lead {
+  font-size: clamp(16px, 1.2vw, 18px);
+  margin-top: 12px;
+}
+
+.abt-meet .session-request {
+  margin-top: 28px;
+}
+
+.abt-meet-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  justify-content: center;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+/* ---- Narrow screens: one column, same order ---- */
+@media (max-width: 860px) {
+  .abt-opening,
+  .abt-split,
+  .abt-local,
+  .abt-scope {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .abt-opening {
+    gap: 28px;
+  }
+
+  .abt-opening-photo {
+    max-height: none;
+  }
+
+  .abt-local-text {
+    grid-column: auto;
+  }
+
+  .abt-scope {
+    gap: 20px;
+  }
+
+  .abt-scope-photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .abt-scope-text {
+    padding: 0 4px 8px;
+  }
+}
+
+/* The Final Ritual follows the sage closing band here, so its mist takes
+   the band's colour rather than the page's ivory. */
+.abt-meet + .ritual {
+  --ritual-mist: var(--sage-soft);
+}

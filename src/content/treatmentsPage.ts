@@ -1,0 +1,78 @@
+/**
+ * /treatments/ (P003, Phase 02): the Treatments overview.
+ *
+ * PROVISIONAL COPY from docs/content/phase 02/P003_Treatments_r1.1.md, for
+ * layout approval; replace here after review. Link labels and destinations
+ * follow docs/content/CTA_Destination_Map.csv (English P003 rows) exactly.
+ *
+ * The menu itself (categories, treatment names, durations, focus and
+ * options) is not repeated here: it comes from src/content/treatments.ts,
+ * the same data the homepage uses.
+ */
+import { images } from "@/content/images";
+import { treatments, type TreatmentId } from "@/content/treatments";
+
+export const treatmentsPage = {
+  title: "Scalp Care, Head Spa & Hair Treatments | KOMO",
+  h1: "Find care for your scalp, your hair or your time out",
+  intro: {
+    heading: "Start with your reason for visiting",
+    body: "Choose a starting point for scalp care, relaxation or care for dry and rough hair. You do not need to select a service before making an enquiry.",
+    /** Where the introduction points visitors who are unsure. */
+    help: { label: "Help me choose", href: "/first-visit/?service=help#visit-form" },
+    image: images.mirror.discussion,
+    focus: "50% 40%",
+  },
+  navLabel: "Treatment categories",
+  /** Beneath the four categories. */
+  timeNote:
+    "Listed service times may differ from the total time needed for your visit. Confirm the appointment duration with the outlet.",
+  deciding: {
+    heading: "Still deciding?",
+    body: "Tell us whether your main interest is your scalp, your hair or time to relax. Select “Help me choose” if you would like to discuss the options.",
+    action: { label: "Help me choose", href: "/first-visit/?service=help#visit-form" },
+  },
+  before: {
+    heading: "Before arranging your visit",
+    body: "Your first visit guide covers enquiries, appointment confirmation and the details to settle before attending. If you have had a reaction to a product or a recent hair service, mention this when discussing suitability.",
+    scope: "These cosmetic care and spa services do not replace medical assessment or treatment.",
+    links: [
+      { label: "Plan your first visit", href: "/first-visit/" },
+      { label: "Find an outlet", href: "/locations/" },
+    ],
+  },
+};
+
+/** The four categories that organise the overview, in this order. */
+const CATEGORY_ORDER: TreatmentId[] = ["scalp-care", "deep-scalp-care", "hair-care", "scalp-spa"];
+
+export const treatmentCategories = CATEGORY_ORDER.map((id) =>
+  treatments.find((item) => item.id === id)!,
+);
+
+/**
+ * Detail pages (Phase 03) for the three treatments P003 features, keyed by
+ * the treatment's name in the menu.
+ */
+export const treatmentDetailLinks: Record<string, { label: string; href: string }> = {
+  "Aromatic Waterfall Relaxing Scalp SPA": {
+    label: "Explore the Waterfall Head Spa",
+    href: "/treatments/waterfall-head-spa/",
+  },
+  "Moisturising Cuticle Hair Care": {
+    label: "Explore Moisturising Hair Care",
+    href: "/treatments/moisturising-hair-care/",
+  },
+};
+
+/**
+ * The category subpages (src/content/treatmentSubpages.ts), keyed by the
+ * category's id. Featured Treatment has none yet. Labels are provisional:
+ * P003's brief supplies no wording for these links.
+ */
+export const treatmentCategoryLinks: Record<string, { label: string; href: string }> = {
+  "scalp-care": { label: "Explore Scalp Care", href: "/treatments/scalp-care/" },
+  "deep-scalp-care": { label: "Explore Deep Scalp Care", href: "/treatments/deep-scalp-care/" },
+  "hair-care": { label: "Explore Hair Care", href: "/treatments/hair-care/" },
+  "scalp-spa": { label: "Explore Scalp SPA", href: "/treatments/scalp-spa/" },
+};

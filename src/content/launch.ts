@@ -1,0 +1,172 @@
+/**
+ * LAUNCH VISIBILITY: the one place that decides which pages are public.
+ *
+ * Every page of the site is listed here with the launch phase it opens in.
+ * A public build (`pnpm build`, what Vercel deploys) contains only the
+ * pages whose `launch` is at or below LAUNCH_PHASE and whose `entry`
+ * exists. From this list follow:
+ *
+ *   - the build's HTML entries (vite.config.ts): a page that is not public
+ *     is not built, so its URL answers with the host's normal 404;
+ *   - every link on the site (src/content/routes.ts): a link to a page that
+ *     is not public is removed from menus, the footer, cards and CTAs;
+ *   - sitemap.xml (vite.config.ts): public pages only.
+ *
+ * Nothing else is moved or deleted: later pages keep their routes,
+ * components, content and assets, and are all served by `pnpm dev`. A
+ * private build of everything: `pnpm build:all` (VITE_SHOW_ALL_PAGES=true).
+ *
+ * TO OPEN A PAGE IN A LATER PHASE: raise LAUNCH_PHASE, or change that
+ * page's `launch` to the current phase. For a page that is not built yet,
+ * also set its `entry` to its new HTML file. Nothing else needs editing.
+ *
+ * Visibility is per page: a child page (a trial page under /treatments/…)
+ * is public on its own `launch`, whatever its parent's.
+ *
+ * Not listed: /privacy/, /website-terms/ and /booking-terms/. They are
+ * unapproved drafts on an entire-page hold, served by `pnpm dev` only
+ * (POLICY_PREVIEW, src/content/routes.ts) and in no build at all.
+ */
+export const LAUNCH_PHASE = 1;
+
+export type SitePage = {
+  /** Launch page code (Phase 1), or the page's brief number. */
+  code: string;
+  name: string;
+  /** Its URL, with the site's trailing slash. */
+  path: string;
+  /** Its HTML entry from the project root; null until the page is built. */
+  entry: string | null;
+  /** The entry's name in the build. */
+  key: string;
+  /** The launch phase in which it becomes public. */
+  launch: number;
+};
+
+export const SITE_PAGES: SitePage[] = [
+  // Phase 1 allowlist.
+  { code: "P1-01", name: "Home", path: "/", entry: "index.html", key: "main", launch: 1 },
+  {
+    code: "P1-02",
+    name: "Your First Visit",
+    path: "/first-visit/",
+    entry: "first-visit/index.html",
+    key: "firstVisit",
+    launch: 1,
+  },
+  // PENDING (not built): set `entry` when each page exists.
+  {
+    code: "P1-03",
+    name: "Signature Scalp Care",
+    path: "/treatments/scalp-care/signature/",
+    entry: null,
+    key: "trialSignature",
+    launch: 1,
+  },
+  {
+    code: "P1-04",
+    name: "Aromatic Waterfall Relaxing Scalp SPA",
+    path: "/treatments/head-spa/waterfall/",
+    entry: null,
+    key: "trialWaterfall",
+    launch: 1,
+  },
+  {
+    code: "P1-05",
+    name: "Moisturising Cuticle Hair Care",
+    path: "/treatments/hair-care/moisturising-cuticle/",
+    entry: null,
+    key: "trialMoisturisingCuticle",
+    launch: 1,
+  },
+  {
+    code: "P1-06",
+    name: "Locations overview",
+    path: "/locations/",
+    entry: "locations/index.html",
+    key: "locations",
+    launch: 1,
+  },
+  {
+    code: "P1-07",
+    name: "LANDMARK Orchard",
+    path: "/locations/landmark-orchard/",
+    entry: null,
+    key: "locationLandmarkOrchard",
+    launch: 1,
+  },
+  {
+    code: "P1-08",
+    name: "One Holland Village",
+    path: "/locations/one-holland-village/",
+    entry: null,
+    key: "locationOneHollandVillage",
+    launch: 1,
+  },
+
+  // Later phases: built, kept, not public yet.
+  {
+    code: "P003",
+    name: "Treatments",
+    path: "/treatments/",
+    entry: "treatments/index.html",
+    key: "treatments",
+    launch: 2,
+  },
+  {
+    code: "P003a",
+    name: "Scalp Care",
+    path: "/treatments/scalp-care/",
+    entry: "treatments/scalp-care/index.html",
+    key: "treatmentsScalpCare",
+    launch: 2,
+  },
+  {
+    code: "P003b",
+    name: "Deep Scalp Care",
+    path: "/treatments/deep-scalp-care/",
+    entry: "treatments/deep-scalp-care/index.html",
+    key: "treatmentsDeepScalpCare",
+    launch: 2,
+  },
+  {
+    code: "P003c",
+    name: "Scalp Spa",
+    path: "/treatments/scalp-spa/",
+    entry: "treatments/scalp-spa/index.html",
+    key: "treatmentsScalpSpa",
+    launch: 2,
+  },
+  {
+    code: "P003d",
+    name: "Hair Care",
+    path: "/treatments/hair-care/",
+    entry: "treatments/hair-care/index.html",
+    key: "treatmentsHairCare",
+    launch: 2,
+  },
+  {
+    code: "P002",
+    name: "About KOMO",
+    path: "/about/",
+    entry: "about/index.html",
+    key: "about",
+    launch: 2,
+  },
+  {
+    code: "P00x",
+    name: "Products & Ingredients",
+    path: "/products-and-ingredients/",
+    entry: "products-and-ingredients/index.html",
+    key: "productsAndIngredients",
+    launch: 2,
+  },
+];
+
+/** The pages in a build: all that are built (`showAll`, development and
+    the private build), or only those open at LAUNCH_PHASE. */
+export function launchPages(showAll: boolean): SitePage[] {
+  return SITE_PAGES.filter(
+    (page) => page.entry !== null && (showAll || page.launch <= LAUNCH_PHASE),
+  );
+}

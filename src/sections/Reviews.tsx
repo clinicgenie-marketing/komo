@@ -3,8 +3,8 @@
  *
  * Simple, solid review cards in a native horizontal scroller (one card on
  * phones, two side by side on wider screens). Each card shows the
- * reviewer, "Google review" with the Google mark, the stars and the full
- * review. "Read more reviews on Google" sits beneath.
+ * reviewer, "Google review" with the Google mark, the stars and the
+ * review's first paragraph.
  *
  * Advances one card every ADVANCE_MS, wrapping to the first. Previous, Next
  * and Pause / Play controls. It pauses while the pointer is over the
@@ -18,18 +18,21 @@
  * ------------------------------------------------------------------------- */
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
+import { gsap } from "gsap";
 import { Arrow } from "@/components/Arrow";
 import { GoogleMark } from "@/components/GoogleMark";
 import { Stars } from "@/components/ui/glass-testimonial-swiper";
-import {
-  GOOGLE_LINK_LABEL,
-  ORCHARD_GOOGLE_REVIEWS_URL,
-  REVIEWS_HEADING,
-  reviews,
-} from "@/content/reviews";
+import { REVIEWS_EYEBROW, REVIEWS_HEADING, reviews } from "@/content/reviews";
 
 const ADVANCE_MS = 6000;
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+/** A review's first paragraph only, so the cards stay compact. Where later
+    paragraphs are left out, an ellipsis says so; the words are never changed. */
+const firstParagraph = (quote: string) => {
+  const [first, ...rest] = quote.split(/\n\s*\n/);
+  return rest.length ? `${first.trim()} …` : first;
+};
 
 const initials = (name: string) =>
   name
@@ -57,10 +60,23 @@ export function Reviews() {
     );
     const max = lastStart < 0 ? cards.length - 1 : lastStart;
     const target = next > max ? 0 : next < 0 ? max : next;
-    track.scrollTo({
-      left: cards[target].offsetLeft - cards[0].offsetLeft,
-      behavior: reduced() ? "auto" : "smooth",
-    });
+    const left = cards[target].offsetLeft - cards[0].offsetLeft;
+    if (reduced()) {
+      track.scrollLeft = left;
+    } else {
+      // An eased glide rather than the browser's own smooth scroll; the
+      // snap is held off while it runs so it cannot tug the cards.
+      gsap.killTweensOf(track);
+      track.style.scrollSnapType = "none";
+      gsap.to(track, {
+        scrollLeft: left,
+        duration: 0.9,
+        ease: "power3.inOut",
+        onComplete: () => {
+          track.style.scrollSnapType = "";
+        },
+      });
+    }
     setIndex(target);
   }, []);
 
@@ -89,7 +105,48 @@ export function Reviews() {
     };
   }, []);
 
-  const running = playing && !held.hover && !held.focus;
+  // Whether the reviews overflow the row (the controls and auto-advance
+  // only matter then).
+  const [scrollable, setScrollable] = useState(false);
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const check = () => setScrollable(track.scrollWidth > track.clientWidth + 2);
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, []);
+
+  // A soft, staggered fade-up as the section comes into view (once).
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || reduced()) return;
+    const cards = Array.from(track.children);
+    gsap.set(cards, { autoAlpha: 0, y: 24 });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        gsap.to(cards, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.9,
+          stagger: 0.14,
+          ease: "power2.out",
+          clearProps: "transform",
+        });
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(track);
+    return () => {
+      observer.disconnect();
+      gsap.set(cards, { clearProps: "all" });
+    };
+  }, []);
+
+  const running = scrollable && playing && !held.hover && !held.focus;
   useEffect(() => {
     if (!running) return;
     const timer = window.setTimeout(() => go(index + 1), ADVANCE_MS);
@@ -105,6 +162,7 @@ export function Reviews() {
 
   return (
     <section id="reviews" className="reviews" aria-labelledby={`${id}-heading`}>
+      <p className="reviews-eyebrow">{REVIEWS_EYEBROW}</p>
       <h2 id={`${id}-heading`} className="reviews-heading">
         {REVIEWS_HEADING}
       </h2>
@@ -144,11 +202,11 @@ export function Reviews() {
                 <GoogleMark className="review-google" />
               </div>
               {review.rating ? <Stars rating={review.rating} /> : null}
-              <blockquote className="review-quote">“{review.quote}”</blockquote>
+              <blockquote className="review-quote">“{firstParagraph(review.quote)}”</blockquote>
             </li>
           ))}
         </ul>
-        <div className="reviews-controls">
+        <div className="reviews-controls" hidden={!scrollable}>
           <button
             type="button"
             className="fv-control reviews-prev"
@@ -175,14 +233,6 @@ export function Reviews() {
           </button>
         </div>
       </div>
-      {/* No verified listing URL yet: shown without a destination. */}
-      <a
-        className="session-detail-link reviews-google"
-        href={ORCHARD_GOOGLE_REVIEWS_URL ?? undefined}
-        {...(ORCHARD_GOOGLE_REVIEWS_URL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      >
-        {GOOGLE_LINK_LABEL} <Arrow />
-      </a>
     </section>
   );
 }

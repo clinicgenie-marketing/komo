@@ -1,0 +1,366 @@
+/* ===========================================================================
+ * /treatments/ — the Treatments overview (src/pages/Treatments.tsx).
+ * Everything here is scoped to .tp; colours, type and buttons are the
+ * homepage's (index.css, palette-ivory.css).
+ * ======================================================================== */
+.tp {
+  --tp-max: 1200px;
+  --tp-gap: clamp(28px, 5vw, 72px);
+  background: var(--warm-ivory);
+  color: var(--charcoal);
+  padding-top: calc(var(--header-top) + var(--header-h));
+}
+
+.tp :is(h1, h2, h3) {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  text-wrap: balance;
+}
+
+.tp :is(.tp-intro, .tp-categories, .tp-before) {
+  margin-inline: auto;
+  max-width: calc(var(--tp-max) + 2 * var(--pad));
+  padding-inline: var(--pad);
+}
+
+/* Photographs: the homepage's arch, with a fine rim. */
+.tp-photo {
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px 20px 20px;
+  box-shadow: 0 18px 50px rgb(20 28 22 / 0.12);
+  overflow: hidden;
+}
+
+.tp-photo img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* ---- A. Introduction ---- */
+.tp-intro {
+  align-items: center;
+  display: grid;
+  gap: var(--tp-gap);
+  grid-template-areas:
+    "text photo"
+    "nav nav";
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  padding-block: clamp(28px, 6vh, 64px) clamp(8px, 2vh, 20px);
+}
+
+.tp-intro-text {
+  grid-area: text;
+}
+
+.tp-intro-photo {
+  grid-area: photo;
+}
+
+.tp-nav {
+  grid-area: nav;
+}
+
+.tp-h1 {
+  font-size: clamp(34px, 4.4vw, 62px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+}
+
+.tp-intro-heading {
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 400;
+  line-height: var(--leading-title);
+  margin-top: clamp(18px, 3vh, 30px);
+}
+
+.tp-lead {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: var(--leading-copy);
+  margin-top: 10px;
+  max-width: 34em;
+}
+
+.tp-intro .session-detail-link {
+  margin-top: 22px;
+}
+
+.tp-intro-photo {
+  aspect-ratio: 5 / 4;
+  border-radius: 24px;
+  max-height: 46svh;
+  width: 100%;
+}
+
+/* Links whose page is not built yet: readable, not clickable. */
+.tp [data-pending] {
+  cursor: default;
+}
+
+.tp .session-detail-link {
+  color: var(--green);
+}
+
+.tp .session-detail-link {
+  align-items: center;
+  display: inline-flex;
+  font-size: 15px;
+  gap: 10px;
+  min-height: 44px;
+}
+
+/* ---- B. Category navigation ---- */
+.tp-nav ul {
+  border-block: 1px solid rgb(52 70 58 / 0.16);
+  display: grid;
+  gap: 0 28px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tp-nav a {
+  align-items: center;
+  color: var(--green);
+  display: flex;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(16px, 1.3vw, 19px);
+  gap: 12px;
+  justify-content: space-between;
+  min-height: 60px;
+  text-decoration: none;
+}
+
+.tp-nav .arrow {
+  flex: none;
+  height: 18px;
+  opacity: 0.6;
+  transition:
+    opacity 0.25s,
+    translate 0.25s;
+  width: 18px;
+}
+
+.tp-nav a:is(:hover, :focus-visible) .arrow {
+  opacity: 1;
+  translate: 0 3px;
+}
+
+.tp-nav a:focus-visible {
+  outline: 2px solid var(--focus-bronze);
+  outline-offset: 2px;
+}
+
+/* ---- C. The four categories ---- */
+.tp-categories {
+  padding-block: clamp(8px, 2vh, 24px) clamp(40px, 8vh, 88px);
+}
+
+.tp-category {
+  align-items: center;
+  display: grid;
+  gap: var(--tp-gap);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  padding-block: clamp(36px, 7vh, 80px);
+  /* Anchors: the page already stops clear of the fixed header (html
+     scroll-padding-top, index.css); the section's own padding follows. */
+  scroll-margin-top: -12px;
+}
+
+.tp-category + .tp-category {
+  border-top: 1px solid rgb(52 70 58 / 0.12);
+}
+
+.tp-category .tp-photo {
+  justify-self: center;
+  max-width: 420px;
+  width: 100%;
+}
+
+.tp-category[data-flip] {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+}
+
+.tp-category[data-flip] .tp-photo {
+  order: 2;
+}
+
+.tp-category-title {
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+}
+
+.tp-entries {
+  list-style: none;
+  margin: clamp(14px, 2.4vh, 24px) 0 0;
+  padding: 0;
+}
+
+.tp-entry {
+  border-top: 1px solid rgb(52 70 58 / 0.16);
+  padding-block: clamp(16px, 2.4vh, 22px);
+}
+
+/* Name and duration read together: one line, the duration at its end. */
+.tp-entry-head {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  justify-content: space-between;
+}
+
+.tp-entry-name {
+  font-size: clamp(19px, 1.5vw, 23px);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.tp-entry-time {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.tp-entry-body {
+  font-size: 16px;
+  line-height: var(--leading-copy);
+  margin-top: 8px;
+  max-width: 36em;
+}
+
+.tp-entry .session-options {
+  font-size: 16px;
+  max-width: 36em;
+}
+
+.tp .tp-entry-link {
+  margin-top: 6px;
+}
+
+.tp-note {
+  border-top: 1px solid rgb(52 70 58 / 0.12);
+  font-size: 15px;
+  line-height: var(--leading-copy);
+  opacity: 0.85;
+  padding-top: clamp(20px, 3vh, 28px);
+}
+
+/* ---- D. Help choosing ---- */
+.tp-deciding {
+  background: var(--sage-soft);
+  padding: clamp(48px, 9vh, 96px) var(--pad);
+}
+
+.tp-deciding-inner {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  margin-inline: auto;
+  max-width: 640px;
+  text-align: center;
+}
+
+.tp-section-title {
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+}
+
+.tp-deciding .session-request {
+  margin-top: 26px;
+}
+
+/* ---- E. Before arranging your visit ---- */
+.tp-before {
+  display: grid;
+  gap: 16px var(--tp-gap);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  padding-block: clamp(48px, 9vh, 96px);
+}
+
+.tp-before-body {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: var(--leading-copy);
+  max-width: 36em;
+}
+
+.tp-scope {
+  border-left: 2px solid var(--sage);
+  font-size: 15px;
+  margin-top: 16px;
+  padding-left: 14px;
+}
+
+.tp-before-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+
+/* ---- Narrow screens: one column, the four categories two by two ---- */
+@media (max-width: 860px) {
+  .tp-intro,
+  .tp-category,
+  .tp-category[data-flip],
+  .tp-before {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The four categories come before the photograph here. */
+  .tp-intro {
+    gap: 24px;
+    grid-template-areas: "text" "nav" "photo";
+    padding-bottom: 0;
+  }
+
+  .tp-intro-photo {
+    aspect-ratio: 16 / 10;
+    max-height: none;
+  }
+
+  .tp-nav ul {
+    gap: 0 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tp-nav li:nth-child(n + 3) {
+    border-top: 1px solid rgb(52 70 58 / 0.12);
+  }
+
+  .tp-nav a {
+    min-height: 54px;
+  }
+
+  .tp-category[data-flip] .tp-photo {
+    order: 0;
+  }
+
+  .tp-category .tp-photo {
+    aspect-ratio: 5 / 4;
+    border-radius: 24px;
+    max-width: none;
+  }
+}
+
+/* The category links, on their own beneath the page hero. */
+.tp-intro.tp-jump {
+  display: block;
+  padding-block: clamp(20px, 4vh, 40px) clamp(8px, 2vh, 20px);
+}
+
+/* Each category's link to its own page, beneath its sessions. */
+.tp .tp-category-link {
+  font-weight: 600;
+  margin-top: 14px;
+}

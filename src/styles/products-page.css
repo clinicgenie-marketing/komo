@@ -1,0 +1,11 @@
+/* ===========================================================================
+ * /products-and-ingredients/ (src/pages/ProductsAndIngredients.tsx).
+ * Scoped to .prd; colours, type and the bottle scene itself are the
+ * homepage's (index.css, palette-ivory.css).
+ * ======================================================================== */
+.prd {
+  background: var(--warm-ivory);
+  color: var(--charcoal);
+  /* Clear of the fixed header. */
+  padding-top: calc(var(--header-top) + var(--header-h));
+}
