@@ -5694,6 +5694,13 @@ a.outlet-map:focus-visible {
   width: 34px;
 }
 
+/* No button on a card that is not a link: a product's page is not public
+   yet (SessionsAndRange.tsx gives the card its href once it is), so there
+   is nothing for the button to open. */
+.range-card:not([href]) .range-card-go {
+  display: none;
+}
+
 .range-card[data-on] .range-card-go::before {
   transform: translate3d(0, -100%, 0);
   transition:
@@ -7085,10 +7092,18 @@ html .range-card[data-on] .range-card-go {
 
 .range-stage {
   background: var(--warm-ivory);
-  height: 100svh;
+  height: var(--stage-h, 100svh);
   overflow: hidden;
   position: sticky;
   top: 0;
+}
+
+/* A stage taller than the screen (--stage-h, below: the smallest phones and
+   phones on their side) is held by its foot instead, so the photograph,
+   the dock and the range's link are the part that stays on screen; the
+   heading is read first, as the stage scrolls in. */
+.journey.is-scrubbed .range-stage {
+  top: min(0px, calc(100svh - var(--stage-h, 100svh)));
 }
 
 .range-prev {
@@ -7141,7 +7156,16 @@ html .range-card[data-on] .range-card-go {
 }
 
 .range-stage[data-layout="stack"] {
-  --avail: calc(100svh - var(--range-top) - var(--dock-h) - var(--dock-gap) * 2);
+  /* One screen, or as much more as the heading, the dock and a band of the
+     photograph need: on a screen too short for the three (a phone on its
+     side, a 320 x 568 phone) the room left for the photograph fell to
+     nothing and it disappeared, its circles with it. */
+  --stage-h: max(
+    100svh,
+    calc(var(--range-top) + var(--dock-h) + var(--dock-gap) * 2 + var(--photo-min))
+  );
+  --photo-min: 100px;
+  --avail: calc(var(--stage-h) - var(--range-top) - var(--dock-h) - var(--dock-gap) * 2);
   /* The pictured products across the width (0.46 of the photograph), or
      their band (0.54 of its height) in the room there is. */
   --fh: min(100vw / 0.46 * 1440 / 2560, var(--avail) / 0.54);
@@ -7149,18 +7173,24 @@ html .range-card[data-on] .range-card-go {
   --frame-top: calc(var(--range-top) + var(--avail) / 2 - var(--fh) * 0.53);
 }
 
+/* Centred by its left edge, from its own width. Not with a translate: the
+   scroll animation moves this frame (SessionsAndRange.tsx), and GSAP folds
+   an element's translate into its own transform once, in pixels, so the
+   centring stayed at the width the frame had at that moment. When the
+   frame's width changed afterwards (the heading and dock measured, a phone
+   turned, a window resized) the photograph, its hotspots and the dock sat
+   off centre, part of them past the screen's edge. */
 .range-frame {
   aspect-ratio: 2560 / 1440;
-  left: 50%;
+  left: calc(50% - var(--fw) / 2);
   position: absolute;
   top: var(--frame-top);
-  translate: -50% 0;
   width: var(--fw);
   z-index: 1;
 }
 
 /* The crop change scales this inner box, so the frame's own centring
-   (CSS translate) stays responsive. */
+   stays responsive. */
 .range-zoom {
   inset: 0;
   position: absolute;
@@ -7553,7 +7583,7 @@ html .range-card[data-on] .range-card-go {
   align-items: center;
   /* The range's link sits beneath the dock, which lifts it towards the
      bottles; --dock-h (measured) is the pair's height. */
-  bottom: calc(var(--frame-top) + var(--fh) - 100svh + var(--dock-gap));
+  bottom: calc(var(--frame-top) + var(--fh) - var(--stage-h, 100svh) + var(--dock-gap));
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -8585,15 +8615,22 @@ html[data-closing] .site-footer.site-footer {
     padding-block: 0;
   }
 
+  /* One row, at least a screen tall (taller where the pane needs it). The
+     row carries the height and the frame is stretched to it: when the
+     frame set its own (a minimum height, or a percentage of the row), its
+     photographs, which are sized from the frame (cqh), read that height
+     as nothing wherever the scroll lock is off (shorter screens, reduced
+     motion) and lay over its top half only. */
   .care-stage {
     align-items: center;
+    grid-template-rows: minmax(100svh, auto);
   }
 
   .care-figure {
+    align-self: stretch;
     aspect-ratio: auto;
     grid-area: 1 / 1;
-    height: 100%;
-    min-height: 100svh;
+    height: auto;
     order: 0;
   }
 
@@ -8703,10 +8740,7 @@ html[data-closing] .site-footer.site-footer {
 
   .care:not([data-still]) .care-stage {
     flex: 1 1 auto;
-    min-height: 0;
-  }
-
-  .care:not([data-still]) .care-figure {
+    grid-template-rows: minmax(0, 1fr);
     min-height: 0;
   }
 

@@ -184,7 +184,7 @@ export const images = {
     // ALL NEW IMAGES/conditions).
     problemOily: komo(
       "scenes/problem-oily-roots.jpg",
-      "A woman in a green blouse and office lanyard pushes back her limp, oily roots outdoors, frowning",
+      "A woman in a green blouse and office lanyard lifts her limp, oily roots with one hand outdoors, looking away",
     ),
     problemFlaky: komo(
       "scenes/problem-flaky-scalp.jpg",

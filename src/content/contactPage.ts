@@ -80,8 +80,10 @@ export const contactPage = {
     /** Other ways to reach the outlet, beside the form. */
     otherWays: {
       heading: "Prefer to talk?",
-      // The CSV's number. Held back until F04 confirms who receives it.
-      whatsapp: { label: "WhatsApp us", href: "https://wa.me/6580877376", pending: true },
+      // Orchard's primary number, the one the header's WhatsApp button already
+      // opens on every page (src/content/contact.ts). Set `pending: true` to
+      // show it without a link again.
+      whatsapp: { label: "WhatsApp us", href: "https://wa.me/6580877376", pending: false },
       call: { label: "Find an outlet to call", href: "/locations/" },
     },
   },

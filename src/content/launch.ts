@@ -27,7 +27,7 @@
  * unapproved drafts on an entire-page hold, served by `pnpm dev` only
  * (POLICY_PREVIEW, src/content/routes.ts) and in no build at all.
  */
-export const LAUNCH_PHASE = 1;
+export const LAUNCH_PHASE = 2;
 
 export type SitePage = {
   /** Launch page code (Phase 1), or the page's brief number. */
