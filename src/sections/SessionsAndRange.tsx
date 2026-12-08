@@ -419,13 +419,14 @@ export function SessionsAndRange() {
       // The scene's padding: 10% of the screen all round. The cards keep
       // 10% of its width from either side, and 10% of its height from its
       // top and foot.
-      const margin = stageH * 0.1;
       const roof = stageH * 0.1 - frame.offsetTop;
       const inset = stageW * 0.1;
       const baseEm = Math.min(16, Math.max(14, stageW * 0.0085));
       const baseWidth = Math.min(300, Math.max(236, stageW * 0.2 - inset));
-      // One try: the full descriptions or the short lines, at scale k.
-      const attempt = (copy: "full" | "short", k: number) => {
+      // One try: the full descriptions or the short lines, at scale k, the
+      // columns ending `foot` of the screen's height above its foot.
+      const attempt = (copy: "full" | "short", k: number, foot: number) => {
+        const margin = stageH * foot;
         spots.dataset.copy = copy;
         spots.style.setProperty("--card-em", `${Math.max(12.5, baseEm * k)}px`);
         const width = baseWidth * k;
@@ -451,7 +452,8 @@ export function SessionsAndRange() {
           const total = column.reduce((sum, part) => sum + part.card.offsetHeight, 0);
           const spare = room - total;
           const gap = column.length > 1 ? Math.min(24, spare / (column.length - 1)) : 0;
-          if (gap < 10 && column.length > 1) fits = false;
+          // 8px at the least between cards (the 8px rule).
+          if (gap < 8 && column.length > 1) fits = false;
           let y = ceiling + Math.max(0, spare - gap * (column.length - 1)) / 2;
           for (const { rect, card } of column) {
             rect.top = y;
@@ -492,13 +494,19 @@ export function SessionsAndRange() {
       };
       let fits = false;
       if (roomy.matches) {
-        const tries: ["full" | "short", number][] = [
-          ["short", 1],
-          ["short", 0.93],
-          ["short", 0.86],
+        // A short screen (a 13-inch laptop's browser window) has no room
+        // for four cards within the 10% padding: there the columns may run
+        // nearer the foot of the screen before the cards give up and stack.
+        const tries: ["full" | "short", number, number][] = [
+          ["short", 1, 0.1],
+          ["short", 0.93, 0.1],
+          ["short", 0.86, 0.1],
+          ["short", 1, 0.04],
+          ["short", 0.93, 0.04],
+          ["short", 0.86, 0.04],
         ];
-        for (const [copy, k] of tries) {
-          fits = attempt(copy, k);
+        for (const [copy, k, foot] of tries) {
+          fits = attempt(copy, k, foot);
           if (fits) break;
         }
       }

@@ -40,7 +40,7 @@
      inside .tone-dark, for elements that must keep their true colour. */
   --green: #34463a;
   --cream: #f4f0e7;
-  --pad: clamp(22px, 5vw, 76px);
+  --pad: clamp(24px, 5vw, 76px);
   --header-h: 56px;
   /* The full-width header sits this far below the top edge. */
   --header-top: 2svh;
@@ -566,9 +566,44 @@
     padding 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Out of sight: no stray clicks (focus brings it back, App.tsx). */
+/* Out of sight: no stray clicks (focus brings it back, App.tsx), except on
+   the contact and booking controls, which stay pinned. */
 .site-header:not([data-shown]) {
   pointer-events: none;
+}
+
+.site-header:not([data-shown]) .header-actions {
+  pointer-events: auto;
+}
+
+/* The hide: the bar's glass, Menu, the language switch and the wordmark
+   slide up a little and fade; the actions stay where they are. */
+.site-header .menu-toggle,
+.site-header .header-lang,
+.site-header .wordmark {
+  transition:
+    background 0.3s,
+    color 0.3s,
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.28s;
+}
+
+.site-header:not([data-shown]) :is(.menu-toggle, .header-lang, .wordmark) {
+  opacity: 0;
+  transform: translateY(-24px);
+  visibility: hidden;
+}
+
+.site-header:not([data-shown])::after,
+.site-header:not([data-shown])::before {
+  opacity: 0 !important;
+}
+
+/* Pinned on their own, over whatever passes beneath: deep green. */
+.site-header:not([data-shown]) .header-actions [data-tone] {
+  color: var(--green);
+  filter: none;
 }
 
 /* The floating surface: tinted sage glass. KOMO sage (--sage), lightened
@@ -684,7 +719,7 @@
 @media (prefers-reduced-motion: reduce) {
   .site-header,
   .site-header::after,
-  .site-header :is(.menu-toggle, .header-actions) {
+  .site-header :is(.menu-toggle, .header-actions, .header-lang, .wordmark) {
     transition: none;
   }
 }
@@ -753,6 +788,12 @@
 @media (max-width: 600px) {
   :root {
     --header-h: 52px;
+    /* Phones: 32px either side of every section (the owner, 9 December
+       2026). The header keeps its own, tighter inset. */
+    --pad: 32px;
+  }
+
+  .site-header {
     --pad: 20px;
   }
 
@@ -3620,7 +3661,7 @@ h3.visit-copy {
 /* Smallest phones: keep Menu, the centred logo and Request a Visit clear of
    each other at 320px. */
 @media (max-width: 380px) {
-  :root {
+  .site-header {
     --pad: 16px;
   }
 
@@ -4085,6 +4126,27 @@ h3.visit-copy {
   }
 }
 
+/* Phones: a thumbnail crossing the dock's edge, cut with rounded corners
+   (see the phone rules for .outlet-thumb-photo). Entering at the right,
+   then leaving at the left. */
+@keyframes outlet-thumb-cut {
+  entry 0% {
+    clip-path: inset(0 100% 0 0 round 9px);
+  }
+
+  entry 100% {
+    clip-path: inset(0 round 9px);
+  }
+
+  exit 0% {
+    clip-path: inset(0 round 9px);
+  }
+
+  exit 100% {
+    clip-path: inset(0 0 0 100% round 9px);
+  }
+}
+
 /* ---- Where it is: the outlet's street map as a small card, with the
    address, the way by MRT and the actions beside it. All three outlets
    share one cell, sized by the tallest, so a change never moves the
@@ -4291,6 +4353,89 @@ a.outlet-map:focus-visible {
 
   .outlet-thumb-line {
     margin-top: 6px;
+  }
+
+
+  /* The thumbnails at the dock's own height (the owner, 9 December 2026):
+     wider, so the rest are a sideways scroll away, and no name beneath
+     them; the fine line under the current one stays. */
+  /* The scroller fills the dock; the room around the thumbnails is its
+     own padding (and the room the current one grows into). */
+  .outlet-dock {
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .outlet-thumbs {
+    align-self: stretch;
+    padding: 10px 10px 0;
+    scroll-padding-inline: 10px;
+  }
+
+  .outlet-thumbs li {
+    flex: 0 0 auto;
+  }
+
+  .outlet-thumb {
+    /* The photograph's height: the dock's, less its top edge and the
+       line beneath (and a little room below that). */
+    --thumb-h: calc(var(--dock-h) - 22px);
+    /* The scroller's height: the dock's, less its rim and the room above. */
+    height: calc(var(--dock-h) - 12px);
+    width: calc(var(--thumb-h) * 4 / 3);
+  }
+
+  .outlet-thumb-photo {
+    aspect-ratio: auto;
+    height: var(--thumb-h);
+    width: 100%;
+  }
+
+  .outlet-thumb-label {
+    display: none;
+  }
+
+  /* Full screen: the button at the photograph's foot, bottom right, just
+     clear of the dock (which overlaps the photograph's last 23px), not at
+     the top under the curve (the owner, 9 December 2026). */
+  .outlet-frame .outlet-expand,
+  .outlet-frame[data-curve-end] .outlet-expand {
+    bottom: calc(23px + 12px);
+    top: auto;
+    transition: background 0.3s ease;
+  }
+
+  /* No hover and no motion on the thumbnails here (the owner, 9 December
+     2026): every one stays its size, even under a touch that a browser
+     reads as hover; the one on show is marked by its green edge alone,
+     drawn inside it. */
+  .outlet-thumbs .outlet-thumb-photo,
+  .outlet-thumbs .outlet-thumb:hover .outlet-thumb-photo,
+  .outlet-thumbs li:has(+ li > .outlet-thumb:hover) .outlet-thumb-photo,
+  .outlet-thumbs li:has(> .outlet-thumb:hover) + li .outlet-thumb-photo {
+    box-shadow: none;
+    transform: none;
+    transition: none;
+  }
+
+  .outlet-thumbs .outlet-thumb[aria-current] .outlet-thumb-photo {
+    box-shadow: none;
+    outline: 2px solid var(--green);
+    outline-offset: -2px;
+    transform: none;
+  }
+
+  /* A thumbnail half out of view is cut 8px inside the dock with rounded
+     corners, its own 9px, so it ends in a curve, never a straight edge.
+     Each one is cut by how far it has crossed that line, read from the
+     dock's scroll (a scroll-driven animation; elsewhere the dock simply
+     clips them). */
+  @supports (animation-timeline: view()) {
+    .outlet-thumb-photo {
+      animation: outlet-thumb-cut linear both;
+      animation-range: entry 0% exit 100%;
+      animation-timeline: view(inline 8px);
+    }
   }
 
   .outlet-actions {
@@ -7155,6 +7300,20 @@ html .range-card[data-on] .range-card-go {
   --frame-top: calc((100svh - var(--fh)) * 0.45);
 }
 
+/* Wide, on a screen shorter than the photograph (a 13-inch laptop's
+   browser window): the photograph sits a little higher, and the dock keeps
+   below the pictured products (their foot is 0.76 down the photograph)
+   rather than 10% up from the foot of the screen, where it stood over the
+   bottles. On a taller screen both are as above. */
+.range-stage[data-layout="wide"] {
+  --frame-top: min((100svh - var(--fh)) * 0.45, (100svh - var(--fh)) * 0.6);
+  --dock-gap: clamp(
+    16px,
+    100svh - var(--frame-top) - var(--fh) * 0.76 - var(--dock-h),
+    10svh
+  );
+}
+
 .range-stage[data-layout="stack"] {
   /* One screen, or as much more as the heading, the dock and a band of the
      photograph need: on a screen too short for the three (a phone on its
@@ -7605,6 +7764,13 @@ html .range-card[data-on] .range-card-go {
   position: relative;
   visibility: hidden;
   width: min(540px, 100vw - 32px);
+}
+
+/* A short screen: no spare room above the categories. */
+@media (max-height: 800px) {
+  .range-stage[data-layout="wide"] .range-dock {
+    padding-top: 2px;
+  }
 }
 
 .range-category {
@@ -8615,6 +8781,30 @@ html[data-closing] .site-footer.site-footer {
     padding-block: 0;
   }
 
+  /* The top edge: the products' backdrop fades down into the photograph
+     as it slides in, so the two never meet at a hard line. On the
+     section, not the held view, so it slides away with the section's top
+     as the scroll lock takes hold. Above the photographs, beneath the
+     pane. */
+  .care::before {
+    background: linear-gradient(
+      var(--care-top) 0,
+      rgb(from var(--care-top) r g b / 0.72) 30%,
+      rgb(from var(--care-top) r g b / 0.28) 65%,
+      rgb(from var(--care-top) r g b / 0) 100%
+    );
+    content: "";
+    height: 22svh;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    /* A little over the products section's foot, covering the faint line
+       where the two meet. */
+    top: -2px;
+    z-index: 1;
+  }
+
   /* One row, at least a screen tall (taller where the pane needs it). The
      row carries the height and the frame is stretched to it: when the
      frame set its own (a minimum height, or a percentage of the row), its
@@ -8700,6 +8890,81 @@ html[data-closing] .site-footer.site-footer {
   }
 }
 
+/* ---- The scroll lock on phones and tablets (the owner, 9 December 2026;
+   screens tall enough to hold it, not with reduced motion). The section is
+   one screen (100svh), held while the page scrolls --care-lock more: the
+   heading at the top, the photograph filling the middle, and the open
+   stage's number, title and words at the foot, changing with the band the
+   scroll is in (CareJourney.tsx reads the same hold as on desktop). The
+   six stages share one place at the foot, so it never changes height: the
+   tallest stage's words set it (--care-open-h). ---- */
+@media (max-width: 1023px) and (min-height: 560px) {
+  .care:not([data-still]) {
+    --care-lock: 300svh;
+    --care-out: 0svh;
+    padding-block: 0;
+  }
+
+  .care:not([data-still]) .care-view {
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    /* Clear of the header at the top; the scene's foot below. */
+    padding-block: calc(var(--header-top) + var(--header-h) + 16px) 24px;
+    position: sticky;
+    top: 0;
+  }
+
+  .care:not([data-still])::after {
+    content: "";
+    display: block;
+    height: var(--care-lock);
+  }
+
+  .care:not([data-still]) .care-stage {
+    flex: 1 1 auto;
+    gap: 16px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-height: 0;
+  }
+
+  /* The photograph takes whatever the heading and the stage leave. */
+  .care:not([data-still]) .care-figure {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* One stage at a time, all in the same place at the foot. */
+  .care:not([data-still]) .care-rail {
+    display: grid;
+  }
+
+  .care:not([data-still]) .care-step {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.4s ease,
+      visibility 0s linear 0.4s;
+  }
+
+  .care:not([data-still]) .care-step:not([data-state="active"]) {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .care:not([data-still]) .care-step[data-state="active"] {
+    transition:
+      opacity 0.4s ease 0.1s,
+      visibility 0s;
+  }
+
+  /* No opening and closing: the stage's words are simply there with it. */
+  .care:not([data-still]) .care-step-body {
+    transition: none;
+  }
+}
+
 /* ---- The scroll lock (desktop screens tall enough to hold it, not with
    reduced motion). The heading and the slideshow are held on screen, just
    for --care-lock more scroll: six equal bands, one per stage, and the
@@ -8707,7 +8972,7 @@ html[data-closing] .site-footer.site-footer {
    held view is exactly one screen (100svh), from the top: the heading
    clears the header, and the photograph takes the height it leaves, to
    the screen's foot. ---- */
-@media (min-width: 1024px) and (min-height: 760px) {
+@media (min-width: 1024px) and (min-height: 700px) {
   .care:not([data-still]) {
     --care-lock: 300svh;
     /* After the last stage: the ease-out. The view is still held for this
@@ -9288,4 +9553,195 @@ html[data-closing] .site-footer.site-footer {
 
 .site-footer .footer-nav:has(> .footer-group:first-child:nth-last-child(2)) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ---------------------------------------------------------------------------
+ * Phones: the 8px rule (the owner, 9 December 2026). The space between a
+ * title, a heading and the copy beneath it is a multiple of 8px on every
+ * page: 8, 16, 24 or 32. Wider screens keep each section's own, fluid
+ * spacing. Kept last, so it settles the gaps the sections set above.
+ * ------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .hero-concern-text > .hero-concern-title + .hero-concern-body,
+  .care-step-words > .care-body + .care-links,
+  .outlet-where > .outlet-address + .outlet-route,
+  .review-name + .review-source,
+  .trials-offer > .trials-offer-main + .trials-offer-usual,
+  .footer-inner > .footer-legal + .footer-copyright,
+  .faqa-answer > p + .faqa-link,
+  .fvr-action > .fvr-cta + .fvr-hint,
+  .fvp-request-head > .fvp-title + .fvp-lead,
+  .fvp-other > h3 + ul,
+  .cshow-panel > .relax-name + .relax-experience,
+  .loc-review > .loc-label + ul,
+  .op-way > .op-way-by + .op-way-key,
+  .tp-entry > .tp-entry-body + .session-options,
+  .tp-entry > .tp-entry-body + .tp-entry-link,
+  .tp-deciding-inner > .tp-section-title + .tp-lead,
+  .tc-treatment-head > .tc-title + .tc-duration,
+  .tc-treatment-body > .tc-options-label + .tc-options,
+  .harmony-head > .harmony-eyebrow + .harmony-heading {
+    margin-top: 8px;
+  }
+
+  .hero-copy > .hero-eyebrow + .hero-title,
+  .hero-approach > .hero-eyebrow + .hero-h2,
+  .hero-approach > .hero-approach-body + .hero-approach-body,
+  .hero-approach > .hero-approach-body + .hero-approach-link,
+  .tshow-head > .concerns-heading + .concerns-lead,
+  .trials-head > .trials-heading + .trials-intro,
+  .fvi-copy > .fvi-eyebrow + .fvi-title,
+  .fvv-head > .fvv-eyebrow + .fvp-title,
+  .fvc-head > .fvc-eyebrow + .fvc-title,
+  .fvr > .fvr-eyebrow + .fvr-title,
+  .page-hero-copy > .hero-eyebrow + .page-hero-title,
+  .page-hero-copy > .hero-lead + .page-hero-note,
+  .ritual-copy > .ritual-eyebrow + .ritual-heading,
+  .tt-copy > .tt-eyebrow + .tt-title,
+  .tt-choose-head > .tt-title + .tt-body,
+  .op-getting-intro > .op-getting-lead + .op-getting-actions,
+  .op-copy > .loc-title + .loc-lead,
+  .tp-before-body > .tp-scope + .tp-before-links,
+  main .tc-treatment-body > p + p,
+  .tc-treatment-body > p + .tc-detail-link,
+  .op-way > .op-way-key + .op-way-tags,
+  .op-way > .op-way-tags + .op-way-text,
+  .abt-meet-inner > .abt-title + .abt-lead {
+    margin-top: 16px;
+  }
+
+  .hero-copy > .hero-title + .hero-lead,
+  .hero-copy > .hero-lead + .hero-actions,
+  .hero-approach > .hero-h2 + .hero-approach-body,
+  .cshow-panel > .cshow-title + .cshow-body,
+  .outlet-where > .outlet-route + .outlet-actions,
+  .trials-card > .trials-description + .trials-price,
+  .fvi-copy > .fvi-title + .fvi-lead,
+  .fvr > .fvr-title + .fvr-lead,
+  .page-hero-copy > .page-hero-title + .hero-lead,
+  .page-hero-copy > .page-hero-note + .hero-actions,
+  .page-hero-copy > .hero-lead + .hero-actions,
+  .ritual-copy > .ritual-heading + .ritual-lead,
+  .ritual-copy > .ritual-action + .ritual-micro,
+  .tt-lens-copy > .tt-title + .tt-body,
+  .tt-wide-card > .tt-title + .tt-body,
+  .cshow-panel > .relax-experience + .tt-choose-cta,
+  .tt-wide-card > .tt-body + .tt-wide-cta,
+  .loc-card-body > .loc-card-name + .loc-facts,
+  .tp-category-text > .tp-category-title + .tp-entries,
+  .tp-deciding-inner > .tp-lead + .session-request,
+  .tc-plan-inner p + .session-request {
+    margin-top: 24px;
+  }
+
+  .fvi-copy > .fvi-lead + .fvi-action,
+  .fvv-copy > .fvp-lead + .fvp-action,
+  .abt-meet-inner > .abt-lead + .session-request {
+    margin-top: 32px;
+  }
+
+  /* Set by a gap or a bottom margin rather than a top margin. */
+  .range-head {
+    gap: 8px;
+  }
+
+  .abt-section.abt-split {
+    row-gap: 24px;
+  }
+
+  main .tp-entry-head {
+    row-gap: 8px;
+  }
+
+  .outlets > .outlets-heading,
+  .footer-group > h2 {
+    margin-bottom: 16px;
+  }
+
+  .fvi-copy > .tt-back {
+    margin-bottom: 24px;
+  }
+
+  /* The reviews' cards start 20px above their track (room for the cards'
+     shadow), so 44px here leaves 24px beneath the heading. */
+  .reviews > .reviews-heading {
+    margin-bottom: 0;
+  }
+
+  .reviews > .reviews-carousel {
+    margin-top: 44px;
+  }
+
+  /* The form's own 6px row gap is added to these. */
+  .fvp-form > .fvp-submit + .fvp-note {
+    margin-top: 18px;
+  }
+
+  .fvp-form > .fvp-note + .fvp-privacy {
+    margin-top: 10px;
+  }
+}
+
+/* Phones at 32px sides: the longest treatment links ("Explore the
+   Waterfall Head Spa") are wider than the column on the narrowest phones,
+   so they may wrap there rather than run past the edge. */
+@media (max-width: 600px) {
+  .tp-entry .session-detail-link {
+    max-width: 100%;
+    text-wrap: balance;
+    white-space: normal;
+  }
+}
+
+/* Phones: every paragraph of copy is a little wider than "A little
+   attention, beginning with you" (the owner, 9 December 2026): that
+   heading's longer line runs 8.34 of its font size, clamp(28px, 8vw,
+   38px); the copy runs 9.2 (about 10% more). Eyebrows, titles and names
+   set in a <p> keep their own width. */
+/* Also wherever the page takes its stacked, phone-style layout: a portrait
+   window up to 1100px wide (the hero's own test, HERO_PHONE). */
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1100px) {
+  :root {
+    --copy-w: calc(clamp(28px, 8vw, 38px) * 9.2);
+  }
+
+  /* Titles and section headings follow the same width: the page title
+     (an h1, or a <p> styled as the title, as in the homepage hero) and
+     every h2. */
+  #main :is(h1, h2, p[class*="title"], p[class*="heading"]) {
+    max-width: min(100%, var(--copy-w));
+  }
+
+  /* Centred headings and copy stay centred at that narrower width. */
+  #main
+    :is(
+      .outlets > .outlets-heading,
+      .product > .product-heading,
+      .tshow-head > .concerns-heading,
+      .reviews > .reviews-heading,
+      .trials-head > .trials-heading,
+      .fvp-section > .fvp-title,
+      .fvr > .ritual-heading,
+      .ritual-lead > p,
+      .op-section > .loc-title,
+      .harmony-head > .harmony-heading,
+      .trials-card > .trials-description
+    ) {
+    margin-inline: auto;
+  }
+
+  /* Under #main, so it holds over each section's own measure. */
+  #main
+    p:not(
+      [class*="eyebrow"],
+      [class*="title"],
+      [class*="heading"],
+      [class*="name"],
+      [class*="label"],
+      [class*="price"],
+      [class*="offer"],
+      [class*="count"]
+    ) {
+    max-width: min(100%, var(--copy-w));
+  }
 }

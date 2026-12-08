@@ -516,12 +516,11 @@ export function SiteHeader() {
       data-layout={barLayout}
       data-shown={shown || undefined}
       data-menu-open={menuOpen || undefined}
-      initial={false}
-      // A short vertical slide and fade. At rest y is 0, which motion writes
-      // as `transform: none`, so the fixed menu scrim keeps the viewport as
-      // its containing block.
-      animate={shown ? { y: 0, opacity: 1 } : { y: -24, opacity: 0 }}
-      transition={{ duration: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+      // Out of sight on the way down, the bar's glass, Menu, the language
+      // switch and the wordmark slide up and fade (index.css); WhatsApp,
+      // call and Book Now stay pinned (the owner, 9 December 2026). The
+      // header itself is never transformed, so the fixed menu scrim keeps
+      // the viewport as its containing block.
       onFocus={(event) => {
         // Keyboard focus only: a mouse click on a control shouldn't pin it.
         if ((event.target as HTMLElement).matches(":focus-visible")) setFocusWithin(true);

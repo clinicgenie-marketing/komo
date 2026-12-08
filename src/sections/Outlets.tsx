@@ -72,7 +72,7 @@ const HOVER_MS = 150;
 
 /** Drawn width of the main photograph, and of a dock thumbnail (css px). */
 const PHOTO_SIZES = "(min-width: 1500px) 1400px, 94vw";
-const THUMB_SIZES = "(max-width: 639px) 18vw, 132px";
+const THUMB_SIZES = "(max-width: 639px) 30vw, 132px";
 
 /** "Great World · Coming soon" → the name, and its quieter note. */
 const nameParts = (name: string) => name.split(" · ") as [string, string?];
@@ -166,8 +166,21 @@ export function Outlets({ only }: { only?: OutletId } = {}) {
   const level = useRef(1);
   const hoverTimer = useRef(0);
   const swipe = useRef<{ x: number; y: number } | null>(null);
+  const thumbsRef = useRef<HTMLUListElement>(null);
 
   const wanted = Math.min(preview ?? committed, Math.max(0, count - 1));
+
+  // Phones: the dock scrolls sideways (index.css), so the photograph the
+  // gallery moves on to is brought into view in it, centred where it can
+  // be. Only the dock scrolls, never the page.
+  useEffect(() => {
+    const list = thumbsRef.current;
+    if (!list || list.scrollWidth <= list.clientWidth + 1) return;
+    const item = list.children[committed] as HTMLElement | undefined;
+    if (!item) return;
+    const left = item.offsetLeft - (list.clientWidth - item.offsetWidth) / 2;
+    list.scrollTo({ left: Math.max(0, left), behavior: still ? "auto" : "smooth" });
+  }, [committed, selected, still]);
   const next = (() => {
     // The next photograph that has not failed (itself, if none other).
     for (let by = 1; by <= count; by += 1) {
@@ -522,7 +535,7 @@ export function Outlets({ only }: { only?: OutletId } = {}) {
               setPreview(null);
             }}
           >
-            <ul className="outlet-thumbs">
+            <ul className="outlet-thumbs" ref={thumbsRef}>
               {gallery.map((photo, at) => {
                 const current = at === committed;
                 return (
