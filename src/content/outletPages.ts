@@ -201,7 +201,9 @@ export const hollandVillagePage: OutletPageCopy = {
     lead: "Nestled within the vibrant Holland Village neighbourhood, our One Holland Village outlet offers a relaxing environment for personalised head spa experiences, professional scalp analysis and scalp and hair wellness.",
     note: "7 Holland Village Way, #03-11, One Holland Village, Singapore 275748.",
     image: images.outlets.hollandVillage,
-    focus: "50% 20%",
+    // The whole shopfront, its sign clear of the header (the photo has
+    // wall added above the sign for this, 9 December 2026).
+    focus: "50% 58%",
     primary: { label: "Request my Holland Village visit", href: HOLLAND_VILLAGE_VISIT },
   },
   gallery: { label: "Inside KOMO One Holland Village", photos: galleryOf("hollandVillage") },

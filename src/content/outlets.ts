@@ -154,8 +154,9 @@ export const outlets: Outlet[] = [
       "The building",
     ],
     focus: [
-      // The lit sign and the doors beneath it.
-      { wide: "50% 6%", tall: "50% 50%" },
+      // The lit sign and the doors beneath it (the photo has wall added
+      // above the sign: the same framing as before).
+      { wide: "50% 39%", tall: "50% 50%" },
       // The desk and the sign above it; on phones, the desk.
       { wide: "50% 52%", tall: "38% 50%" },
       // The KOMO name on the wall and the armchairs beneath it.

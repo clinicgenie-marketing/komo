@@ -1428,29 +1428,29 @@
   },
   "/images/location/holland-village/komo-holland-village-storefront.jpg": {
     "width": 3727,
-    "height": 2016,
+    "height": 2356,
     "color": "#c8b8b8",
-    "hash": "09c90866",
+    "hash": "c9a541c3",
     "webp": [
       [
         480,
-        "/media/komo-holland-village-storefront-480.09c90866.webp"
+        "/media/komo-holland-village-storefront-480.c9a541c3.webp"
       ],
       [
         768,
-        "/media/komo-holland-village-storefront-768.09c90866.webp"
+        "/media/komo-holland-village-storefront-768.c9a541c3.webp"
       ],
       [
         1024,
-        "/media/komo-holland-village-storefront-1024.09c90866.webp"
+        "/media/komo-holland-village-storefront-1024.c9a541c3.webp"
       ],
       [
         1440,
-        "/media/komo-holland-village-storefront-1440.09c90866.webp"
+        "/media/komo-holland-village-storefront-1440.c9a541c3.webp"
       ],
       [
         1920,
-        "/media/komo-holland-village-storefront-1920.09c90866.webp"
+        "/media/komo-holland-village-storefront-1920.c9a541c3.webp"
       ]
     ]
   },
