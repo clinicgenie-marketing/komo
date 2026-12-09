@@ -41,6 +41,9 @@ export type SitePage = {
   key: string;
   /** The launch phase in which it becomes public. */
   launch: number;
+  /** Built and reachable by its URL, but every link to it is shown
+      greyed and unclickable (routes.ts linkProps). */
+  linksOff?: boolean;
 };
 
 export const SITE_PAGES: SitePage[] = [
@@ -71,6 +74,16 @@ export const SITE_PAGES: SitePage[] = [
     path: "/treatments/scalp-care/signature/",
     entry: "treatments/scalp-care/signature/index.html",
     key: "trialSignature",
+    launch: 1,
+  },
+  // Opened by the owner, 9 December 2026, while its copy is still a
+  // placeholder (Signature's) until Advanced's own is approved.
+  {
+    code: "P003a-2",
+    name: "Advanced Scalp Care",
+    path: "/treatments/scalp-care/advanced/",
+    entry: "treatments/scalp-care/advanced/index.html",
+    key: "treatmentAdvanced",
     launch: 1,
   },
   {
@@ -162,6 +175,8 @@ export const SITE_PAGES: SitePage[] = [
     entry: "about/index.html",
     key: "about",
     launch: 2,
+    // Links off (the owner, 9 December 2026).
+    linksOff: true,
   },
   {
     code: "P00x",
@@ -170,13 +185,46 @@ export const SITE_PAGES: SitePage[] = [
     entry: "products-and-ingredients/index.html",
     key: "productsAndIngredients",
     launch: 2,
+    // Links off (the owner, 9 December 2026).
+    linksOff: true,
   },
 ];
+
+/**
+ * THE CHINESE SITE (src/content/i18n.ts): the pages with a Simplified
+ * Chinese twin under /zh/, by their `key` above. Each twin has its own
+ * HTML entry (zh/<the English entry>, lang="zh-Hans") running the same
+ * script, and opens with its English page (same `launch`). To translate
+ * another page: add its key here, add its zh/ HTML entry, and give the
+ * content files it reads their twins in src/content/zh/.
+ */
+export const ZH_PAGE_KEYS = [
+  "main",
+  "firstVisit",
+  "contact",
+  "trialSignature",
+  "trialWaterfall",
+  "trialMoisturisingCuticle",
+  "locations",
+  "locationLandmarkOrchard",
+  "locationOneHollandVillage",
+];
+
+const ZH_PAGES: SitePage[] = SITE_PAGES.filter((page) => ZH_PAGE_KEYS.includes(page.key)).map(
+  (page) => ({
+    ...page,
+    code: `${page.code}-zh`,
+    name: `${page.name} (中文)`,
+    path: `/zh${page.path}`,
+    entry: page.entry && `zh/${page.entry}`,
+    key: `zh_${page.key}`,
+  }),
+);
 
 /** The pages in a build: all that are built (`showAll`, development and
     the private build), or only those open at LAUNCH_PHASE. */
 export function launchPages(showAll: boolean): SitePage[] {
-  return SITE_PAGES.filter(
+  return [...SITE_PAGES, ...ZH_PAGES].filter(
     (page) => page.entry !== null && (showAll || page.launch <= LAUNCH_PHASE),
   );
 }

@@ -1,44 +1,46 @@
 # KOMO Wellness | Colour Style Guide
 
-**Direction:** Botanical Harmony  
+**Direction:** Official KOMO brand colours (aligned 9 December 2026)  
 **Design language:** Organic Experiential Luxury  
-**Status:** Proposed website palette for implementation and visual approval  
-**Supersedes:** Botanical Warmth colour proposal only; all other established design decisions remain unchanged.
+**Status:** Implemented in `src/styles/palette-ivory.css` (the live palette)  
+**Supersedes:** the photograph-informed Botanical Harmony values (2 December 2026) and the 8 December photo-sampled heading and selection colours. All other established design decisions remain unchanged.
 
-## 1. Visual intent and references
+## 1. Sources
 
-The website should feel like an extension of KOMO's physical spa environment and product collection: warm, tactile, calm, sensorial and refined. Photography is the dominant visual element; colour supports it rather than competing with it.
+Colour values are the client-supplied extractions from KOMO's own documents. Retain them exactly: do not round, merge neighbouring shades, or substitute nearest values.
 
-Reference hierarchy:
+- **BO**: KOMO Brand Overview, April 2026
+- **TM**: KOMO Treatment Menu, 2026
 
-1. `product/komo-series-expand.png`: official KOMO product range as supplied, including packaging and botanical material cues. Reference for the brand's secondary colour family.
-2. `Screenshot 2026-12-02 at 10.59.49.png`: waterfall hero, natural light, basin, towel and foliage. Reference for atmospheric warmth and neutral surfaces.
-3. `palette-ivory.css` and `palette-ivory-botanical-warmth.css`: existing preview implementation and prior colour direction. Reference for integration, not the final palette.
+These are the previously reported extractions; they are not yet confirmed against a headquarters visual identity manual. Do not recolour logos, product packaging or photography to match them.
 
-The values below are photograph-informed, visually refined digital colour proposals, not measured or certified official packaging/print specifications. Do not recolour product labels, logos or photography to force a match.
+## 2. Core palette (website tokens)
 
-## 2. Core palette
+| Colour | HEX | CSS token | Role | Source |
+|---|---|---|---|---|
+| Deep Forest Green | `#273F31` | `--olive`, `--green`, `--footer-green` | Headings, navigation, primary CTA, icons, lines, footer | BO pp. 5, 17 |
+| Warm Cream | `#FDF8EE` | `--ivory`, `--warm-ivory` | Main page canvas | BO pp. 2–7 |
+| (embedded) | `#FEFDF9` | `--soft-cream`, `--cream` | Panels, cards, glass tint, text on dark | BO embedded |
+| Earth Brown | `#6E5A4A` | `--body-text`, `--h3-ink`, `--eyebrow-ink`, `--functional-line`, `--focus-bronze` | Body text, h3s, eyebrows, essential outlines, keyboard focus | BO pp. 4, 6, 11 |
+| Olive Green | `#5F6E5C` | `--h2-ink` (via `--water-ritual`), `--h4-ink` | h2s, h4s, Water Ritual CTA layer | TM |
+| Pale Sage | `#D5DCC9` | `--sage`, `--sage-soft` | Botanical surfaces | BO pp. 3, 15 |
+| Light Botanical Green | `#D3DCCA` | `--leaf-lime` (`--selected-ink`) | Selected states, secondary button hover fill | TM pp. 7, 13, 19, 27, 35 |
+| Charcoal | `#38383A` | `--charcoal` | Supporting text; body text on Natural Sand | TM |
+| Pale Grey Green | `#E8EBE4` | `--color-muted`, `--color-secondary`, `--color-accent` | UI-component panels | TM |
 
-| Colour | HEX | CSS token | Primary role |
-|---|---|---|---|
-| Deep Botanical Green | `#35463A` | `--olive` | Logo presentation, headings, navigation, primary CTA, active controls |
-| Natural Ivory | `#F5EDE1` | `--ivory` | Main page canvas and transitional backgrounds |
-| Soft Linen | `#FAF5EB` | `--soft-cream` | Light panels, cards, glass surfaces, text on dark surfaces |
-| Natural Sand | `#DFD3BD` | `--sunlit-sand` | Warm supporting surfaces, first-visit section |
-| Botanical Mist | `#D8DFD0` | `--sage` | Selected botanical surfaces, appointment section |
-| Forest Charcoal | `#303B31` | `--charcoal` | Body text and footer |
+## 3. Accents
 
-## 3. Secondary product-inspired palette
+| Colour | HEX | CSS token | Role | Source |
+|---|---|---|---|---|
+| Grey Sage | `#8E938B` | `--accent-botanical` | Botanical linework (decorative only, 3.0:1) | BO p. 13 |
+| Muted Olive | `#7A8477` | `--accent-eucalyptus` | Dividers, ticket lines, product markers | TM |
+| Mineral Aqua | `#99BCB5` | `--accent-mineral` | Product details (packaging-led, kept) | — |
+| Dusty Lavender | `#A39AA6` | `--accent-lavender` | Product details (packaging-led, kept) | — |
+| Natural Amber | `#B98658` | `--accent-amber` | Product details (packaging-led, kept) | — |
 
-| Colour | HEX | CSS token | Role |
-|---|---|---|---|
-| Eucalyptus | `#849581` | `--accent-eucalyptus` | Botanical details, product markers |
-| Mineral Aqua | `#99BCB5` | `--accent-mineral` | Product details, selected interactive accents |
-| Dusty Lavender | `#A39AA6` | `--accent-lavender` | Product details and restrained category accents |
-| Natural Amber | `#B98658` | `--accent-amber` | Ingredient and product details |
-| Botanical Olive | `#919677` | `--accent-botanical` | Botanical illustrations, decorative details |
+Other official extractions (Sage Green `#B2B9AE`, Botanical Green `#4C7E6B`, Off-White `#F9F9F7`, Soft Neutral Green `#EAEBE4` and the remaining embedded values) are available references but not currently assigned. Sage Green as a section background passes AA only with Deep Forest Green or Charcoal text; Botanical Green is 4.40:1 on Warm Cream, so use it only for large text or graphics.
 
-Do not use these accents indiscriminately for section backgrounds, primary buttons, body text or functional indicators. Use the relevant existing verified product data to associate a marker with packaging; otherwise use neutral olive. Preserve original product assets and labels.
+**Kept without an official equivalent:** Natural Sand `#DFD3BD` (`--sunlit-sand`), Taupe `#B5A28B` (`--taupe`, `--stone`). The product-range photograph's own backdrop `#F0E5D6` is photography, not palette, and stays wherever it meets that photograph.
 
 ## 4. Soft category surfaces
 
@@ -51,25 +53,25 @@ These are provisional website design associations, not official product or treat
 | Hair Care | `--mist-lavender` | `#EAE5EB` | Dusty Lavender `#A39AA6` |
 | Scalp SPA | `--mist-amber` | `#EDE1D1` | Natural Amber `#B98658` |
 
-Use Deep Botanical Green for text on all four surfaces. Apply only to existing small labels, supporting panels or restrained selection backgrounds where appropriate; do not create additional UI elements.
+Use Deep Forest Green for text on all four surfaces. Apply only to existing small labels, supporting panels or restrained selection backgrounds where appropriate; do not create additional UI elements.
 
 ## 5. Supporting functional colours
 
 | Token | HEX | Role |
 |---|---|---|
 | `--taupe`, `--stone` | `#B5A28B` | Decorative outlines, quiet dividers; not the sole functional boundary |
-| `--water-ritual` | `#586B4D` | Water Ritual primary CTA hover layer |
-| `--functional-line` | `#796A55` | Essential outlines on core light surfaces |
-| `--focus-bronze` | `#795F45` | Visible keyboard focus on light surfaces |
+| `--water-ritual` | `#5F6E5C` | Water Ritual primary CTA hover layer (Olive Green) |
+| `--functional-line` | `#6E5A4A` | Essential outlines on light surfaces (Earth Brown), 4.4:1 or more on every light surface |
+| `--focus-bronze` | `#6E5A4A` | Visible keyboard focus on light surfaces (Earth Brown) |
 
-The functional line is intentionally darker than the preceding Botanical Warmth proposal (`#897962`), which has only about 2.85:1 contrast on Natural Sand. The revised line achieves about 3.54:1 on that surface. These utility colours are digital implementation decisions, not additional official brand colours.
+WhatsApp, Google and review-star colours are third-party functional colours and stay as they are.
 
 ## 6. Colour hierarchy and distribution
 
 Indicative distribution excluding photography and footer, not a pixel-coverage target:
 
 - 75% warm neutral surfaces (35% ivory, 25% linen, 15% sand).
-- 10% botanical surfaces (Botanical Mist).
+- 10% botanical surfaces (Pale Sage).
 - 10% deep green for hierarchy and interactions.
 - 5% product-inspired accents collectively.
 
@@ -85,10 +87,10 @@ Avoid dominant dark green section blocks, cool grey backgrounds, harsh white, vi
 | Choose your session | Linen supporting surfaces; existing treatment photography and selected-state clarity; optional soft category accents |
 | Your first visit | Natural Sand supporting background; linen glass/captions; existing cards and journey intact |
 | A closer look at products | Ivory supporting canvas, linen glass hotspot panels, restrained packaging-inspired accents |
-| Visit KOMO | Linen supporting canvas; Orchard Botanical Mist; Great World Natural Sand; outlet photography untouched |
-| Arrange your visit | Botanical Mist background, linen form panel, ivory fields, functional borders |
+| Visit KOMO | `#FEFDF9` supporting canvas; Orchard Pale Sage; Great World Natural Sand; outlet photography untouched |
+| Arrange your visit | Pale Sage background, `#FEFDF9` form panel, ivory fields, functional borders |
 | Reviews | Ivory canvas, botanical mist portrait backgrounds, decorative taupe details |
-| Footer | Forest Charcoal with Soft Linen typography and suitable focus indicators |
+| Footer | Deep Forest Green with `#FEFDF9` typography and suitable focus indicators |
 | Other existing pages | Same semantic palette; adapt to context without changing information architecture |
 
 Map to the actual component names and current section order found in the repository. This table assigns colours only, not layout or content changes. Do not restore a removed FAQ or other removed sections. Apply a light treatment to FAQs only if they already exist on a page.
@@ -97,8 +99,8 @@ Map to the actual component names and current section order found in the reposit
 
 The selected primary CTA direction is B — Water Ritual. Use the established shape and typography unless a separate button-redesign task authorises changes.
 
-- Resting primary: Deep Botanical Green `#35463A`, Soft Linen text `#FAF5EB`.
-- Water layer: `#586B4D`; a gentle curved water surface rises from below, not a horizontal colour sweep. If already implemented, retain its timing and easing. Design reference for future implementation: 900–1200 ms, natural easing, minimal directional arrow movement, no perpetual animation.
+- Resting primary: Deep Forest Green `#273F31`, `#FEFDF9` text.
+- Water layer: Olive Green `#5F6E5C`; a gentle curved water surface rises from below, not a horizontal colour sweep. If already implemented, retain its timing and easing. Design reference for future implementation: 900–1200 ms, natural easing, minimal directional arrow movement, no perpetual animation.
 - Secondary: transparent or existing translucent linen surface, olive text and outline on light backgrounds; inverse linen treatment where required on dark backgrounds.
 - Tertiary: olive editorial text link with existing underline/line-draw interaction; linen on dark backgrounds.
 - Focus: visible outline independent of hover; use bronze on light surfaces and a contrasting linen indicator on dark surfaces.
@@ -108,7 +110,7 @@ Colour-only scope: recolour the Water Ritual layer if present, or define its tok
 
 ## 9. Glass, illustration and photography
 
-- Glass: use Soft Linen as the tint, preserving current opacity, blur, mask and shape unless a local contrast correction is necessary. Retain reflection/glare animation.
+- Glass: use `#FEFDF9` (`--soft-cream`) as the tint, preserving current opacity, blur, mask and shape unless a local contrast correction is necessary. Retain reflection/glare animation.
 - Illustrations: Botanical Olive or Eucalyptus for decorative leaf linework, olive for meaningful icons. Retain exact existing paths and line weights.
 - Product hotspots: olive or a verified product-specific accent, existing angular connector and dot retained, legible text on linen glass.
 - Photography: never modify image files, filters, grading, crops, positions, masks, asset URLs, brand marks or product packaging. Existing UI overlay tints may be adjusted only as necessary for colour harmony and legibility.
@@ -121,13 +123,15 @@ Representative opaque colour pair calculations (sRGB relative luminance):
 
 | Foreground / background | Contrast |
 |---|---:|
-| Soft Linen / Deep Botanical Green | 9.25:1 |
-| Soft Linen / Water Ritual hover layer | 5.33:1 |
-| Forest Charcoal / Natural Ivory | 10.07:1 |
-| Deep Botanical Green / Natural Sand | 6.79:1 |
-| Deep Botanical Green / Botanical Mist | 7.37:1 |
-| Functional Line / Natural Sand | 3.54:1 |
-| Deep Botanical Green / four category mist surfaces | 7.80–8.30:1 |
+| `#FEFDF9` / Deep Forest Green | 11.20:1 |
+| Warm Cream / Olive Green (Water Ritual layer) | 5.12:1 |
+| Deep Forest Green / Warm Cream | 10.77:1 |
+| Earth Brown / Warm Cream | 6.15:1 |
+| Earth Brown / Pale Sage | 4.62:1 |
+| Earth Brown / Natural Sand | 4.40:1 (fails; Sand surfaces use Charcoal 7.91:1 and Deep Forest Green 7.71:1) |
+| Olive Green / Warm Cream | 5.12:1 |
+| Olive Green / Pale Sage | 3.85:1 (large text only; h2s on Pale Sage use Earth Brown) |
+| Deep Forest Green / Light Botanical Green | 8.07:1 |
 
 These are calculated token pairs, not results of a live website audit. Recheck glass, hero, focus, hover, active, disabled and responsive states in the application.
 

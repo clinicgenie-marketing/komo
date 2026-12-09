@@ -20,13 +20,6 @@ This is the canonical project structure. Start with task-relevant files below. O
 - `.mise.toml` - Toolchain versions for Node.js and pnpm
 - `instructions/SCREEN_OPTIMISATION.md` - Responsive design and screen-testing rules; read before layout or animation work
 
-## Dependencies
-
-- Runtime: React 19 and React DOM 19
-- Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
-- Build tooling: Vite 8, TypeScript 5.7, and `@vitejs/plugin-react`
-- Formatting: oxfmt
-
 ## Styling
 
 This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin configured in `vite.config.ts`. `src/index.css` imports Tailwind with `@import 'tailwindcss';`. Use Tailwind utility classes directly in JSX and put global CSS or Tailwind v4 theme customization in `src/index.css`. This project does not need a Tailwind config file or PostCSS config.

@@ -15,6 +15,8 @@ import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 
 import type { Relaxation } from "@/content/concernDiscovery";
 import { Arrow } from "@/components/Arrow";
 import { mediaEntry, responsive } from "@/lib/media";
+import { linkProps } from "@/content/routes";
+import { fill, ui } from "@/content/ui";
 
 /** Drawn width of the photograph (as the other selections'). */
 const PHOTO_SIZES = "(max-width: 1023px) 92vw, min(52vw, 660px)";
@@ -89,7 +91,7 @@ export function RelaxationShowcase({
         <div
           className="relax-toggle"
           role="tablist"
-          aria-label="Relaxation services"
+          aria-label={ui.relaxation}
           style={{ "--chosen": chosen } as CSSProperties}
         >
           <span className="relax-toggle-thumb" aria-hidden="true" />
@@ -126,10 +128,10 @@ export function RelaxationShowcase({
               data-active={index === chosen || undefined}
               inert={index !== chosen}
             >
-              <p className="relax-time">{service.minutes} min</p>
+              <p className="relax-time">{fill(ui.minutes, { n: service.minutes })}</p>
               <h4 className="relax-name">{service.name}</h4>
               <p className="relax-experience">{service.body}</p>
-              <a className="arrange-button relax-cta" href={service.cta.href}>
+              <a className="arrange-button relax-cta" {...linkProps(service.cta.href)}>
                 {service.cta.label}
                 <Arrow />
               </a>

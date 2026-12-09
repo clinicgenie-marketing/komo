@@ -590,9 +590,30 @@ g[data-on] > .tt-spot-bridge {
 /* ---------------------------------------------------------------------------
    03 Care, Personalised: The Living Portrait
    ------------------------------------------------------------------------ */
-.tt-option {
+/* The options as a grid of soft boxes (the Advanced sheet): two across,
+   each name centred, the tint drawn from the brand green. */
+.tt-option-boxes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 18px 0 4px;
+  padding: 0;
+}
+
+.tt-option-boxes li {
+  align-items: center;
+  background: rgb(from var(--green) r g b / 0.07);
+  border-radius: 10px;
   color: var(--green);
-  font-weight: 600;
+  display: flex;
+  font-size: 14px;
+  justify-content: center;
+  line-height: 1.35;
+  min-height: 56px;
+  padding: 10px 12px;
+  text-align: center;
+  text-wrap: balance;
 }
 
 /* As the homepage's "The KOMO experience" (index.css .care-figure,
@@ -637,7 +658,7 @@ g[data-on] > .tt-spot-bridge {
 .tt-wide-card {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
-  background: rgb(244 240 231 / 0.84);
+  background: rgb(from var(--cream) r g b / 0.84);
   border: 1px solid rgb(255 255 255 / 0.5);
   border-radius: var(--tt-radius);
   box-shadow: 0 18px 50px rgb(20 28 22 / 0.12);
@@ -661,7 +682,7 @@ g[data-on] > .tt-spot-bridge {
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .tt-wide-card {
-    background: rgb(244 240 231 / 0.96);
+    background: rgb(from var(--cream) r g b / 0.96);
   }
 }
 
@@ -1009,4 +1030,205 @@ g[data-on] > .tt-spot-bridge {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   The Steps (TreatmentSteps.tsx): the heading centred, then the steps in two
+   columns, filled down the first column, then the second (one column on
+   phones). Each number light and large in the brand green, a fine rule
+   beneath each step.
+   ------------------------------------------------------------------------ */
+.tt-steps-head {
+  margin-inline: auto;
+  max-width: 40em;
+  text-align: center;
+}
+
+.tt-steps-head .tt-body {
+  margin-inline: auto;
+}
+
+.tt-steps-list {
+  column-gap: clamp(40px, 6vw, 96px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  list-style: none;
+  margin: clamp(36px, 6vh, 56px) auto 0;
+  max-width: 920px;
+  padding: 0;
+}
+
+.tt-steps-list li {
+  align-items: baseline;
+  border-bottom: 1px solid rgb(from var(--green) r g b / 0.14);
+  display: flex;
+  gap: 18px;
+  padding: 16px 0;
+}
+
+.tt-step-number {
+  color: var(--green);
+  flex: none;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(22px, 2vw, 28px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: 1;
+  min-width: 2ch;
+  opacity: 0.75;
+}
+
+.tt-step-name {
+  color: var(--body-text);
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.4;
+}
+
+@media (max-width: 720px) {
+  .tt-steps-list {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .tt-steps-list li {
+    padding: 13px 0;
+  }
+}
+
+/* Entrance: the words (as every section), then the steps one by one. */
+.tt-steps[data-reveal="wait"] .tt-copy > *,
+.tt-steps[data-reveal="wait"] .tt-steps-list li {
+  opacity: 0;
+  translate: 0 12px;
+}
+
+.tt-steps[data-reveal="in"] .tt-steps-list li {
+  transition:
+    opacity 0.6s ease calc(0.35s + var(--step, 0) * 0.07s),
+    translate 0.7s var(--tt-ease) calc(0.35s + var(--step, 0) * 0.07s);
+}
+
+/* ---------------------------------------------------------------------------
+   The Quote (TreatmentQuote.tsx): one line, large and light in the brand
+   green, the opening mark above its start and the closing mark below its
+   end, both muted; a fine rule beneath.
+   ------------------------------------------------------------------------ */
+.tt-quote {
+  padding-block: clamp(48px, 8vh, 96px) clamp(16px, 3vh, 32px);
+}
+
+.tt-quote-figure {
+  border-bottom: 1px solid rgb(from var(--green) r g b / 0.16);
+  margin: 0 auto;
+  max-width: 820px;
+  padding: 0 clamp(8px, 3vw, 40px) clamp(20px, 3vh, 32px);
+  position: relative;
+}
+
+.tt-quote-mark {
+  color: rgb(from var(--green) r g b / 0.35);
+  display: block;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(56px, 6vw, 84px);
+  font-weight: 600;
+  height: 0.5em;
+  line-height: 1;
+}
+
+.tt-quote-mark--open {
+  margin-left: calc(clamp(8px, 3vw, 40px) * -1);
+}
+
+.tt-quote-mark--close {
+  margin-right: calc(clamp(8px, 3vw, 40px) * -1);
+  text-align: right;
+}
+
+.tt-quote-text {
+  margin: 0;
+}
+
+.tt-quote-text p {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(24px, 2.6vw, 38px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.tt-quote[data-reveal="wait"] .tt-quote-figure {
+  opacity: 0;
+  translate: 0 16px;
+}
+
+.tt-quote[data-reveal="in"] .tt-quote-figure {
+  transition:
+    opacity 0.8s ease,
+    translate 0.9s var(--tt-ease);
+}
+
+/* ---------------------------------------------------------------------------
+   Targeted Concerns (TreatmentConcerns.tsx): a small heading, the concerns
+   as outlined pills, centred beneath the hero.
+   ------------------------------------------------------------------------ */
+.tt-concerns {
+  padding-top: clamp(48px, 8vh, 88px);
+}
+
+.tt-concerns-inner {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vh, 20px);
+  text-align: center;
+}
+
+.tt-concerns-heading {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+}
+
+.tt-concerns-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tt-concerns-list li {
+  border: 1px solid rgb(from var(--green) r g b / 0.28);
+  border-radius: 999px;
+  color: var(--body-text);
+  font-size: 14px;
+  line-height: 1.3;
+  padding: 10px 20px;
+}
+
+/* The quote follows closely beneath it. */
+.tt-concerns + .tt-quote {
+  padding-top: clamp(32px, 5vh, 56px);
+}
+
+.tt-concerns[data-reveal="wait"] .tt-concerns-inner {
+  opacity: 0;
+  translate: 0 16px;
+}
+
+.tt-concerns[data-reveal="in"] .tt-concerns-inner {
+  transition:
+    opacity 0.8s ease,
+    translate 0.9s var(--tt-ease);
 }

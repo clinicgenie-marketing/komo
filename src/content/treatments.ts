@@ -8,6 +8,7 @@
  * Hair Care and Featured Treatment have no dedicated photographs; the KOMO
  * head massage and the basin lather stand in until they are supplied.
  */
+import { localise, tr } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 
 export type TreatmentId =
@@ -38,21 +39,20 @@ export type MenuSession = {
   choice?: { label: string; options: string[] };
 };
 
-export const TREATMENTS_HEADING = "What brings you in?";
+export const TREATMENTS_HEADING = tr("What brings you in?");
 /** DRAFT sub-description beneath the heading (no approved copy yet in
     docs/content/KOMO_Homepage_Content.md); confirm or replace. */
-export const TREATMENTS_LEAD =
-  "Choose the area you’d like to focus on, and see the care that suits it.";
+export const TREATMENTS_LEAD = tr("Choose the area you’d like to focus on, and see the care that suits it.");
 /** Section 03 (the solutions) back to Section 02 (the problems). */
-export const BACK_TO_TREATMENTS = "Back to problems";
+export const BACK_TO_TREATMENTS = tr("Back to problems");
 /** Section 03's eyebrow: the treatments are the solutions. */
-export const SOLUTIONS_EYEBROW = "Solutions";
+export const SOLUTIONS_EYEBROW = tr("Solutions");
 /** Before the concern's own words, when Section 03 was opened from one. */
-export const ANSWER_LEAD = "For";
+export const ANSWER_LEAD = tr("For");
 /** Beside the session that answers that concern. */
-export const ANSWER_TAG = "Your answer";
+export const ANSWER_TAG = tr("Your answer");
 /** Section 03: the link from a treatment's sessions to its own page. */
-export const LEARN_MORE = "Learn more";
+export const LEARN_MORE = tr("Learn more");
 /** Each treatment's page (src/content/treatmentSubpages.ts); Featured
     Treatment has none yet, so it shows no link. */
 export const TREATMENT_PAGES: Partial<Record<TreatmentId, string>> = {
@@ -62,7 +62,7 @@ export const TREATMENT_PAGES: Partial<Record<TreatmentId, string>> = {
   "scalp-spa": "/treatments/scalp-spa/",
 };
 /** Shown in Section 03 for a treatment with no approved sessions yet. */
-export const SESSIONS_MISSING = "Sessions for this treatment will be listed here soon.";
+export const SESSIONS_MISSING = tr("Sessions for this treatment will be listed here soon.");
 
 export const treatments: Treatment[] = [
   {
@@ -129,8 +129,8 @@ export const treatments: Treatment[] = [
   {
     id: "hair-care",
     name: "Hair Care",
-    image: images.sessions.moisturisingCuticle,
-    focus: "45% 45%",
+    image: images.sessions.moisturisingCuticleThumb,
+    focus: "50% 40%",
     sessions: [
       { name: "Moisturising Cuticle Hair Care", minutes: 65, focus: "Frizz and dryness." },
       {
@@ -226,3 +226,6 @@ export function categorySummary(treatment: Treatment) {
 }
 
 export const treatmentById = (id: TreatmentId) => treatments.find((item) => item.id === id)!;
+
+// The Chinese site (src/content/i18n.ts).
+localise({ TREATMENT_PAGES, treatments, categoryIntros, treatmentById });

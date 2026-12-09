@@ -8,15 +8,21 @@
  * the intro, the client's own words (both 8 December 2026). Do not alter
  * names, durations, prices, descriptions or the voucher conditions here
  * without an approved change to that document.
+ *
+ * Advanced Scalp Care replaces Signature in the set (the owner, 9 December
+ * 2026): its card from the Advanced Scalp Care sheet, S$88 first visit,
+ * usual S$368, 60 min. Signature stays as `signatureTrial`, outside the
+ * set, for its own page's comparison.
  */
+import { localise } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 import type { TreatmentId } from "@/content/treatments";
 
 export const ORCHARD_TRIALS = {
-  heading: "Which Orchard trial is right for you?",
+  heading: "Which KOMO trial is right for you?",
   /** Two lines, as given: set with a break between them. */
   intro: [
-    "Try Signature for personalised scalp care or Waterfall for warm water and a slow scalp massage. Each is S$58.",
+    "Try Advanced for targeted care of persistent scalp concerns at S$88, or Waterfall for warm water and a slow scalp massage at S$58.",
     "For dry lengths, try Moisturising Cuticle.",
   ],
 };
@@ -43,10 +49,11 @@ export type OrchardTrial = {
     name filled in (the form's own parameters: src/pages/Contact.tsx). Also
     used by /first-visit/ (src/content/firstVisitPage.ts). */
 export const orchardTrialRequest = (category: TreatmentId, name: string) =>
-  `/contact/?service=${category}&outlet=wheelock&message=${encodeURIComponent(`${name} (Orchard trial)`)}#visit-form`;
+  `/contact/?service=${category}&message=${encodeURIComponent(`${name} (first visit trial)`)}#visit-form`;
 
-export const orchardTrials: OrchardTrial[] = [
-  {
+/** Signature Scalp Care: no longer one of the three trials, kept for the
+    Signature page's own comparison (src/content/individualTreatments.ts). */
+export const signatureTrial: OrchardTrial = {
     id: "signature",
     duration: "45 min",
     name: "Signature Scalp Care",
@@ -61,6 +68,24 @@ export const orchardTrials: OrchardTrial[] = [
       href: orchardTrialRequest("scalp-care", "Signature Scalp Care"),
     },
     page: "/treatments/scalp-care/signature/",
+};
+
+export const orchardTrials: OrchardTrial[] = [
+  {
+    id: "advanced",
+    duration: "60 min",
+    name: "Advanced Scalp Care",
+    nameLines: ["Advanced", "Scalp Care"],
+    description: "A targeted treatment for moderate to persistent scalp concerns.",
+    trialPrice: "S$88 trial",
+    usualPrice: "Usual S$368",
+    image: images.sessions.advanced,
+    focus: "50% 45%",
+    cta: {
+      label: "Choose Advanced",
+      href: orchardTrialRequest("scalp-care", "Advanced Scalp Care"),
+    },
+    page: "/treatments/scalp-care/advanced/",
   },
   {
     id: "waterfall",
@@ -86,8 +111,8 @@ export const orchardTrials: OrchardTrial[] = [
     description: "A frizzy hair treatment that brings comfort back to dry lengths.",
     trialPrice: "S$88 trial",
     usualPrice: "Usual S$288",
-    image: images.sessions.moisturisingCuticle,
-    focus: "45% 45%",
+    image: images.sessions.moisturisingCuticleThumb,
+    focus: "50% 40%",
     cta: {
       label: "Choose Moisturising Cuticle",
       href: orchardTrialRequest("hair-care", "Moisturising Cuticle Hair Care"),
@@ -95,3 +120,6 @@ export const orchardTrials: OrchardTrial[] = [
     page: "/treatments/hair-care/moisturising-cuticle/",
   },
 ];
+
+// The Chinese site (src/content/i18n.ts).
+localise({ ORCHARD_TRIALS, orchardTrialRequest, signatureTrial, orchardTrials });

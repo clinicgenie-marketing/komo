@@ -23,10 +23,10 @@
   padding-inline: var(--pad);
 }
 
-/* Photographs: the homepage's arch, with a fine rim. */
+/* Photographs: the brand circle, with a fine rim. */
 .tp-photo {
-  aspect-ratio: 4 / 5;
-  border-radius: 999px 999px 20px 20px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
   box-shadow: 0 18px 50px rgb(20 28 22 / 0.12);
   overflow: hidden;
 }
@@ -113,7 +113,7 @@
 
 /* ---- B. Category navigation ---- */
 .tp-nav ul {
-  border-block: 1px solid rgb(52 70 58 / 0.16);
+  border-block: 1px solid rgb(from var(--green) r g b / 0.16);
   display: grid;
   gap: 0 28px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -171,7 +171,7 @@
 }
 
 .tp-category + .tp-category {
-  border-top: 1px solid rgb(52 70 58 / 0.12);
+  border-top: 1px solid rgb(from var(--green) r g b / 0.12);
 }
 
 .tp-category .tp-photo {
@@ -202,7 +202,7 @@
 }
 
 .tp-entry {
-  border-top: 1px solid rgb(52 70 58 / 0.16);
+  border-top: 1px solid rgb(from var(--green) r g b / 0.16);
   padding-block: clamp(16px, 2.4vh, 22px);
 }
 
@@ -245,7 +245,7 @@
 }
 
 .tp-note {
-  border-top: 1px solid rgb(52 70 58 / 0.12);
+  border-top: 1px solid rgb(from var(--green) r g b / 0.12);
   font-size: 15px;
   line-height: var(--leading-copy);
   opacity: 0.85;
@@ -335,7 +335,7 @@
   }
 
   .tp-nav li:nth-child(n + 3) {
-    border-top: 1px solid rgb(52 70 58 / 0.12);
+    border-top: 1px solid rgb(from var(--green) r g b / 0.12);
   }
 
   .tp-nav a {

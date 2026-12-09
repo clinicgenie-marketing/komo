@@ -7,6 +7,7 @@
  * without a destination for now (`href` keeps the existing route, where one
  * exists; The Straits Times feature URL is not in the project).
  */
+import { localise, tr } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 
 export type VisitChapter = "mirror" | "basin";
@@ -23,7 +24,7 @@ export type VisitPhoto = ImageSlot & {
   chapter: VisitChapter;
 };
 
-export const FIRST_VISIT_HEADING = "What happens on a first visit?";
+export const FIRST_VISIT_HEADING = tr("What happens on a first visit?");
 
 const SCALP_IMAGING_HREF = "/about/scalp-imaging/";
 const STRAITS_TIMES_FEATURE_URL: string | null = null;
@@ -58,7 +59,7 @@ export const visitPhotos: VisitPhoto[] = [
     links: [
       { label: "How Scalp Imaging Works", href: SCALP_IMAGING_HREF },
       {
-        label: "Read The Straits Times Feature on the Orchard Scan",
+        label: "Read The Straits Times Feature on the KOMO Scan",
         href: STRAITS_TIMES_FEATURE_URL,
         external: true,
       },
@@ -91,3 +92,6 @@ export const visitPhotos: VisitPhoto[] = [
     chapter: "basin",
   },
 ];
+
+// The Chinese site (src/content/i18n.ts).
+localise({ chapters, chapterOrder, visitPhotos });

@@ -6,12 +6,13 @@
  * Sections 05–09). Entries marked UNCONFIRMED have no existing route in the
  * project; they follow the same /section/page/ pattern and need checking.
  */
+import { localise, tr } from "@/content/i18n";
 import { BOOKING_TERMS_HREF, PRIVACY_POLICY_HREF } from "@/content/contact";
 import { POLICY_PREVIEW, publicLinks } from "@/content/routes";
 
-export const FOOTER_NAME = "KOMO Wellness Singapore";
+export const FOOTER_NAME = tr("KOMO Wellness Singapore");
 /** Set beneath the wordmark. */
-export const FOOTER_PLACE = "Singapore";
+export const FOOTER_PLACE = tr("Singapore");
 
 export type FooterLink = { label: string; href: string };
 export type FooterGroup = { title: string; links: FooterLink[] };
@@ -72,9 +73,12 @@ export const legalLinks: FooterLink[] = publicLinks(
 /** The closing line: "© <year> <holder>. All rights reserved." then the
     site's maker, linked. */
 export const FOOTER_COPYRIGHT_HOLDER = FOOTER_NAME;
-export const FOOTER_RIGHTS = "All rights reserved.";
+export const FOOTER_RIGHTS = tr("All rights reserved.");
 export const FOOTER_MAKER = {
   lead: "Powered by",
   name: "Clinic Genie",
   href: "https://www.clinic-genie.com/",
 };
+
+// The Chinese site (src/content/i18n.ts).
+localise({ footerGroups, legalLinks, FOOTER_COPYRIGHT_HOLDER, FOOTER_MAKER });

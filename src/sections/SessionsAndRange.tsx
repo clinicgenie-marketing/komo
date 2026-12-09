@@ -40,7 +40,7 @@
  * Reduced motion: no crossfade, crop change, entrance or light sweep; the
  * whole composition is simply there and its highlight states still work.
  * ------------------------------------------------------------------------- */
-import { isBuilt, linkProps } from "@/content/routes";
+import { isLive, linkProps } from "@/content/routes";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -75,6 +75,7 @@ import {
   treatmentsRest,
   treatmentsScrollY,
 } from "@/sections/Concerns";
+import { fill, ui } from "@/content/ui";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -94,7 +95,7 @@ const sessionItem = (session: MenuSession, answer: Concern["answer"] | null) => 
         {session.name}
         {answers ? <span className="session-answer-tag">{ANSWER_TAG}</span> : null}
       </h3>
-      {session.minutes ? <p className="session-choice-time">{session.minutes} min</p> : null}
+      {session.minutes ? <p className="session-choice-time">{fill(ui.minutes, { n: session.minutes })}</p> : null}
       {session.focus ? <p className="session-choice-body">{session.focus}</p> : null}
       {session.choice ? (
         <>
@@ -193,9 +194,9 @@ type Card = (typeof cards)[number];
 
 /** Wash, Care and Nourish: approved icons and supporting lines. */
 const CATEGORY_DOCK: Record<RangeCategory, { icon: typeof Leaf; note: string }> = {
-  wash: { icon: Droplets, note: "Cleanse & refresh" },
-  care: { icon: Waves, note: "Condition & maintain" },
-  nourish: { icon: Leaf, note: "Replenish & nourish" },
+  wash: { icon: Droplets, note: ui.rangeNotes.wash },
+  care: { icon: Waves, note: ui.rangeNotes.care },
+  nourish: { icon: Leaf, note: ui.rangeNotes.nourish },
 };
 
 export function SessionsAndRange() {
@@ -838,8 +839,8 @@ export function SessionsAndRange() {
     <a
       key={item.slug}
       className="range-card"
-      // A link once the product's page is public (src/content/launch.ts).
-      {...(isBuilt(item.href) ? { href: item.href } : {})}
+      // A link once the product's page is live (src/content/launch.ts).
+      {...(isLive(item.href) ? { href: item.href } : {})}
       data-product={item.slug}
       data-card={placed ? item.slug : undefined}
       data-side={placed ? item.side : undefined}
@@ -856,7 +857,7 @@ export function SessionsAndRange() {
       </span>
       {/* The arrow alone; the words are for screen readers. */}
       <span className="range-card-go">
-        <span className="sr-only">View product</span>
+        <span className="sr-only">{ui.viewProduct}</span>
         <Arrow />
       </span>
       <span className="range-sweep" aria-hidden="true">
@@ -1011,7 +1012,7 @@ export function SessionsAndRange() {
                       data-in={item.category === category || undefined}
                       data-out={(category !== null && item.category !== category) || undefined}
                       style={{ left: `${item.spot.x * 100}%`, top: `${item.spot.y * 100}%` }}
-                      aria-label={`${item.name}: show in the product list`}
+                      aria-label={fill(ui.showProduct, { name: item.name })}
                       {...hover(item.slug)}
                       onClick={(event) => choose(item.slug, event.currentTarget)}
                     >

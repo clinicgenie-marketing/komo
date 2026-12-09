@@ -8,8 +8,9 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowUp } from "lucide-react";
+import { ui } from "@/content/ui";
 
-const LABEL = "Back to top";
+const LABEL = ui.backToTop;
 
 export function BackToTop() {
   const [shown, setShown] = useState(false);

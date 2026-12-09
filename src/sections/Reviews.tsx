@@ -23,6 +23,7 @@ import { Arrow } from "@/components/Arrow";
 import { GoogleMark } from "@/components/GoogleMark";
 import { Stars } from "@/components/ui/glass-testimonial-swiper";
 import { REVIEWS_EYEBROW, REVIEWS_HEADING, reviews } from "@/content/reviews";
+import { fill, ui } from "@/content/ui";
 
 const ADVANCE_MS = 6000;
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
@@ -170,7 +171,7 @@ export function Reviews() {
         className="reviews-carousel"
         role="region"
         aria-roledescription="carousel"
-        aria-label="Google reviews"
+        aria-label={ui.reviews.region}
         onPointerEnter={() => setHeld((h) => ({ ...h, hover: true }))}
         onPointerLeave={() => setHeld((h) => ({ ...h, hover: false }))}
         onFocus={() => setHeld((h) => ({ ...h, focus: true }))}
@@ -189,7 +190,7 @@ export function Reviews() {
               className="review-card"
               role="group"
               aria-roledescription="slide"
-              aria-label={`${i + 1} of ${reviews.length}`}
+              aria-label={fill(ui.ofTotal, { n: i + 1, total: reviews.length })}
             >
               <div className="review-card-head">
                 <span className="review-avatar" aria-hidden="true">
@@ -211,7 +212,7 @@ export function Reviews() {
             type="button"
             className="fv-control reviews-prev"
             onClick={() => manual(index - 1)}
-            aria-label="Previous review"
+            aria-label={ui.reviews.previous}
           >
             <Arrow />
           </button>
@@ -219,7 +220,7 @@ export function Reviews() {
             type="button"
             className="fv-control"
             onClick={() => setPlaying(!playing)}
-            aria-label={playing ? "Pause reviews" : "Play reviews"}
+            aria-label={playing ? ui.reviews.pause : ui.reviews.play}
           >
             {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
           </button>
@@ -227,7 +228,7 @@ export function Reviews() {
             type="button"
             className="fv-control"
             onClick={() => manual(index + 1)}
-            aria-label="Next review"
+            aria-label={ui.reviews.next}
           >
             <Arrow />
           </button>

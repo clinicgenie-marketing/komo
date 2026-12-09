@@ -3,7 +3,7 @@ import { m, useMotionValueEvent, useReducedMotion, useScroll, type Variants } fr
 import { Phone } from "lucide-react";
 import { Arrow } from "@/components/Arrow";
 import { WhatsAppMark } from "@/components/WhatsAppMark";
-import { isBuilt, menuLinkProps, sharedLinkProps } from "@/content/routes";
+import { isBuilt, isLive, menuLinkProps, sharedLinkProps } from "@/content/routes";
 import {
   HEADER_CALL,
   HEADER_CTA,
@@ -13,6 +13,9 @@ import {
   languages,
   menuLinks,
 } from "@/content/header";
+import { LANG, enPath, zhPath } from "@/content/i18n";
+import { localHref } from "@/content/routes";
+import { ui } from "@/content/ui";
 
 /* ---------------------------------------------------------------------------
  * 00 Header
@@ -256,8 +259,9 @@ function useHeaderTones(headerRef: React.RefObject<HTMLElement | null>) {
     if (!header) return;
     const controls = Array.from(
       header.querySelectorAll<HTMLElement>(
-        // WhatsApp keeps its own green on every surface, so it takes no tone.
-        ".menu-toggle, .wordmark, .header-lang, .header-contact .header-icon:not(.header-icon--whatsapp), .header-cta",
+        // WhatsApp and call keep their own fills on every surface, so they
+        // take no tone.
+        ".menu-toggle, .wordmark, .header-lang, .header-contact .header-icon:not(.header-icon--whatsapp, .header-icon--call), .header-cta",
       ),
     );
     const groups = {
@@ -270,7 +274,7 @@ function useHeaderTones(headerRef: React.RefObject<HTMLElement | null>) {
       mark: [groups.mark],
       actions: [
         ...header.querySelectorAll<HTMLElement>(
-          ".header-contact .header-icon:not(.header-icon--whatsapp)",
+          ".header-contact .header-icon:not(.header-icon--whatsapp, .header-icon--call)",
         ),
         header.querySelector<HTMLElement>(".header-cta"),
       ],
@@ -364,7 +368,7 @@ function LanguageSwitch({
   onChange: (code: LanguageCode) => void;
 }) {
   return (
-    <div className={`lang-switch ${className}`} role="group" aria-label="Language">
+    <div className={`lang-switch ${className}`} role="group" aria-label={ui.language}>
       {languages.map((language) => (
         <button
           key={language.code}
@@ -402,7 +406,7 @@ function ContactIcons({ className }: { className: string }) {
       ) : null}
       {HEADER_CALL ? (
         <a
-          className="header-icon"
+          className="header-icon header-icon--call"
           href={HEADER_CALL.href}
           aria-label={HEADER_CALL.label}
           title={HEADER_CALL.label}
@@ -426,7 +430,18 @@ const SHOW_AFTER = 10;
 export function SiteHeader() {
   const [panel, setPanel] = useState<Panel>(null);
   // Toggle state only for now; the Chinese site is connected here later.
-  const [language, setLanguage] = useState<LanguageCode>("en");
+  // The page's language, from its address; choosing the other one goes to
+  // this page's twin in it (or that site's homepage, where there is none).
+  const language: LanguageCode = LANG;
+  const setLanguage = (next: LanguageCode) => {
+    if (next === language) return;
+    const here = window.location.pathname;
+    const target = next === "zh-Hans" ? zhPath(enPath(here)) : enPath(here);
+    const fallback = next === "zh-Hans" ? zhPath("/") : "/";
+    window.location.assign(
+      (isBuilt(target) ? target : fallback) + window.location.search + window.location.hash,
+    );
+  };
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = useReducedMotion();
@@ -542,7 +557,7 @@ export function SiteHeader() {
         onClick={() => toggle("menu")}
       >
         <span className="menu-icon" aria-hidden="true" />
-        Menu
+        {ui.menu}
       </button>
 
       {/* Left, beside Menu. Below 900px it is in the menu instead. */}
@@ -567,7 +582,7 @@ export function SiteHeader() {
         transition={{ duration: reduceMotion ? 0 : 0.7, ease: menuEase }}
       >
         <div className="menu-body">
-          <nav aria-label="Main">
+          <nav aria-label={ui.mainNav}>
             <m.ul
               className="menu-links"
               variants={{
@@ -585,11 +600,28 @@ export function SiteHeader() {
                 >
                   <a
                     className="menu-link"
-                    {...menuLinkProps(link.href)}
-                    onClick={isBuilt(link.href) ? () => setPanel(null) : undefined}
+                    {...(link.disabled
+                      ? { "aria-disabled": true, "data-pending": link.href }
+                      : menuLinkProps(link.href))}
+                    onClick={!link.disabled && isLive(link.href) ? () => setPanel(null) : undefined}
                   >
                     {link.label}
                   </a>
+                  {link.children?.length ? (
+                    <ul className="menu-sublinks">
+                      {link.children.map((child) => (
+                        <li key={child.href}>
+                          <a
+                            className="menu-sublink"
+                            {...menuLinkProps(child.href)}
+                            onClick={isLive(child.href) ? () => setPanel(null) : undefined}
+                          >
+                            {child.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </m.li>
               ))}
             </m.ul>
@@ -602,7 +634,7 @@ export function SiteHeader() {
         </div>
       </m.div>
 
-      <a className="wordmark" href="/" aria-label="KOMO Wellness, home" />
+      <a className="wordmark" href={localHref("/")} aria-label={ui.homeLabel} />
 
       <div className="header-actions">
         <ContactIcons className="header-contact" />

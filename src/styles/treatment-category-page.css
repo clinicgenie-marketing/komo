@@ -6,7 +6,7 @@
  * ======================================================================== */
 .tc {
   --tc-max: 1120px;
-  --tc-line: rgb(52 70 58 / 0.16);
+  --tc-line: rgb(from var(--green) r g b / 0.16);
   /* Anchored headings land clear of the floating header. */
   --tc-anchor: calc(var(--header-top) + var(--header-h) + 28px);
   background: var(--warm-ivory);

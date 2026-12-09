@@ -3,18 +3,38 @@
  * icon links (WhatsApp, call).
  *
  * Menu items carry their destinations (docs/content/CTA_Destination_Map.csv).
- * One whose page is not public yet is left out of the menu until the page
- * is opened in src/content/launch.ts.
+ * One whose page is not live yet is shown greyed, not as a link, until the
+ * page is opened in src/content/launch.ts.
  *
  * Languages: the EN / 中文 toggle is in place; the Chinese site is added
  * later and wired to `onLanguageChange` in SiteHeader.
  */
+import { localise, tr } from "@/content/i18n";
 import { ORCHARD_WHATSAPP } from "@/content/contact";
 import { publicLinks } from "@/content/routes";
 
-// Only the pages that are public in this launch phase (src/content/launch.ts).
-export const menuLinks: { label: string; href: string }[] = publicLinks([
-  { label: "Treatments", href: "/treatments/" },
+export type MenuLink = {
+  label: string;
+  href: string;
+  /** Shown, never a link (the owner, 9 December 2026). */
+  disabled?: boolean;
+  /** Pages listed beneath it, smaller. */
+  children?: { label: string; href: string }[];
+};
+
+// Every item is shown; one whose page is not live yet is greyed and not a
+// link (src/content/routes.ts, linkProps).
+export const menuLinks: MenuLink[] = publicLinks([
+  {
+    label: "Treatments",
+    href: "/treatments/",
+    disabled: true,
+    children: [
+      { label: "Advanced Scalp Care", href: "/treatments/scalp-care/advanced/" },
+      { label: "Aromatic Waterfall Relaxing Scalp Spa", href: "/treatments/head-spa/waterfall/" },
+      { label: "Moisturising Cuticle Hair Care", href: "/treatments/hair-care/moisturising-cuticle/" },
+    ],
+  },
   { label: "Products & Ingredients", href: "/products-and-ingredients/" },
   { label: "Your First Visit", href: "/first-visit/" },
   { label: "About KOMO", href: "/about/" },
@@ -30,7 +50,7 @@ export type LanguageCode = (typeof languages)[number]["code"];
 
 /** The header's own label (the owner, 8 December 2026). Only the top bar:
     "Request a Visit" stays everywhere else on the site. */
-export const HEADER_CTA = "Book Now";
+export const HEADER_CTA = tr("Book Now");
 
 /** The header's "Book Now": the Contact page, with the visit request form
     (src/pages/Contact.tsx). */
@@ -52,3 +72,6 @@ export const HEADER_WHATSAPP = ORCHARD_WHATSAPP
 export const HEADER_CALL = ORCHARD_WHATSAPP
   ? { label: "Call KOMO", href: `tel:+${ORCHARD_WHATSAPP}` }
   : null;
+
+// The Chinese site (src/content/i18n.ts).
+localise({ menuLinks, languages, HEADER_CTA_HREF, HEADER_WHATSAPP, HEADER_CALL });

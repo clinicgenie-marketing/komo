@@ -6,6 +6,7 @@
  * Feature" render without links for now; `href` keeps each existing
  * destination ready (unconfirmed where marked).
  */
+import { localise, tr } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 
 export type SessionCategory = "scalp" | "spa";
@@ -29,7 +30,7 @@ export type Session = {
   focus?: string;
 };
 
-export const SESSIONS_HEADING = "Choose your session";
+export const SESSIONS_HEADING = tr("Choose your session");
 
 export const categories: { id: SessionCategory; label: string }[] = [
   { id: "scalp", label: "Scalp care" },
@@ -57,7 +58,7 @@ export const sessions: Session[] = [
     summary: "More time on scalp care.",
     // Concise until Orchard confirms the additional treatment steps.
     body: "For the guest who wants to spend more of the visit on scalp care. If you’re choosing between Signature and Advanced, the extra care steps are worth comparing.",
-    explore: { label: "Explore Advanced", href: "/treatments/advanced-scalp-care/" },
+    explore: { label: "Explore Advanced", href: "/treatments/scalp-care/advanced/" },
     image: images.sessions.advanced,
     focus: "60% 35%",
   },
@@ -97,6 +98,9 @@ export const requestLabel = (session: Session) => `Request ${session.short}`;
 /** 03.6 Single visit quote. */
 export const quotePanel = {
   heading: "Planning for one visit?",
-  body: "Ask Orchard for the GST-inclusive price, the total time from arrival to departure and whether a single visit is available.",
+  body: "Ask your KOMO outlet for the GST-inclusive price, the total time from arrival to departure and whether a single visit is available.",
   action: "Get a Single Visit Quote",
 };
+
+// The Chinese site (src/content/i18n.ts).
+localise({ categories, sessions, requestLabel, quotePanel });

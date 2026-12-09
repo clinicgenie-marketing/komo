@@ -61,6 +61,11 @@ export const treatmentDetailLinks: Record<string, { label: string; href: string 
     label: "Explore Signature Scalp Care",
     href: "/treatments/scalp-care/signature/",
   },
+  // Label provisional, after Signature's.
+  "Advanced Scalp Care": {
+    label: "Explore Advanced Scalp Care",
+    href: "/treatments/scalp-care/advanced/",
+  },
   "Aromatic Waterfall Relaxing Scalp SPA": {
     label: "Explore the Waterfall Head Spa",
     href: "/treatments/head-spa/waterfall/",

@@ -10,18 +10,18 @@ import { OrchardTrials } from "@/sections/OrchardTrials";
 import { SiteFooter } from "@/sections/Footer";
 // 00 Header: shared with the other pages (src/sections/SiteHeader.tsx).
 import { SiteHeader } from "@/sections/SiteHeader";
+import { ui } from "@/content/ui";
 
 export default function App() {
   useEffect(() => {
-    document.title = "KOMO Singapore | Scalp Care, Hair Care & Head Spa";
+    document.title = ui.homeTitle;
     let description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (!description) {
       description = document.createElement("meta");
       description.name = "description";
       document.head.appendChild(description);
     }
-    description.content =
-      "Explore KOMO scalp care, waterfall head spa and moisturising hair care in Singapore. Compare your options and enquire about your first visit.";
+    description.content = ui.homeDescription;
   }, []);
 
   // Arriving from another page at a section ("/#arrange-your-visit"): the

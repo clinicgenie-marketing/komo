@@ -13,17 +13,18 @@
  * required and every message below are working assumptions to review.
  * Nothing is sent or stored: see src/pages/Contact.tsx.
  */
+import { localise } from "@/content/i18n";
 import { images } from "@/content/images";
 import { treatments } from "@/content/treatments";
 
 export const contactPage = {
-  h1: "Contact KOMO",
+  h1: "Talk to KOMO",
   intro: {
-    heading: "Get in touch",
-    lead: "Request a visit, ask a question or let us help you choose. Tell us your preferred outlet and what you have in mind, and the outlet will reply.",
-    body: "An appointment is confirmed only when the outlet confirms the service, date and time with you.",
+    heading: "Say hello",
+    lead: "Ready to visit, have a question, or not sure where to begin? Tell us which outlet suits you and what’s on your mind, and your outlet will write back.",
+    body: "Your appointment is set once the outlet confirms your service, date and time with you.",
     action: { label: "Request a visit", href: "#visit-form" },
-    secondary: { label: "What to expect on your first visit", href: "/first-visit/" },
+    secondary: { label: "See what your first visit is like", href: "/first-visit/" },
     // The Holland Village reception.
     image: images.outlets.hollandVillageGallery[1],
     focus: "50% 50%",
@@ -33,7 +34,9 @@ export const contactPage = {
     id: "visit-form",
     heading: "Request a visit",
     lead: "Tell us your preferred outlet and what interests you.",
-    required: "Required",
+    /** Beside each required field's label, and explained above the form. */
+    requiredMark: "*",
+    requiredNote: "* Required",
     optional: "Optional",
     fields: {
       outlet: {
@@ -47,16 +50,17 @@ export const contactPage = {
         hint: "Not sure yet? Choose “Help me choose”.",
         error: "Choose a treatment, or “Help me choose”.",
       },
-      name: { label: "Your name", error: "Enter your name." },
+      firstName: { label: "First name", error: "Enter your first name." },
+      lastName: { label: "Last name" },
       phone: {
-        label: "Mobile number",
+        label: "Phone",
         hint: "The outlet uses this to reply to your request.",
-        error: "Enter a mobile number the outlet can reach you on.",
+        error: "Enter a phone number the outlet can reach you on.",
       },
-      email: { label: "Email", error: "Check the email address." },
-      when: {
-        label: "A day or time that would suit you",
-        hint: "For example, weekday evenings. This is a preference, not a reserved time.",
+      email: {
+        label: "Email",
+        error: "Enter your email address.",
+        invalid: "Check the email address.",
       },
       message: {
         label: "Anything else we should know?",
@@ -108,3 +112,6 @@ export const outletOptions = [
   { value: "great-world", label: "Great World" },
   { value: "holland", label: "One Holland Village" },
 ];
+
+// The Chinese site (src/content/i18n.ts).
+localise({ contactPage, HELP_SERVICE, serviceOptions, outletOptions });

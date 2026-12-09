@@ -39,12 +39,9 @@ import {
 import { Arrow } from "@/components/Arrow";
 import { visitPhotos } from "@/content/firstVisit";
 import { mediaColor, mediaEntry, responsive } from "@/lib/media";
+import { fill, ui } from "@/content/ui";
 
-export const CARE_JOURNEY = {
-  eyebrow: "The KOMO experience",
-  title: "From the first look to the finishing touch",
-  lead: "Thoughtful care, from the moment you arrive.",
-};
+export const CARE_JOURNEY = ui.careJourney;
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -236,7 +233,7 @@ export function CareJourney() {
     if (index === active) return;
     band.current = index;
     setActive(index);
-    setAnnouncement(`Step ${index + 1} of ${count}: ${visitPhotos[index].caption}`);
+    setAnnouncement(`${fill(ui.step, { n: index + 1, total: count })} ${visitPhotos[index].caption}`);
     const lock = scrollLock(sectionRef.current);
     if (lock && !still) {
       window.scrollTo({
@@ -314,7 +311,7 @@ export function CareJourney() {
                           onKeyDown={(event) => onKeyDown(event, index)}
                         >
                           <span className="sr-only">
-                            Step {index + 1} of {count}:{" "}
+                            {fill(ui.step, { n: index + 1, total: count })}{" "}
                           </span>
                           {photo.caption}
                         </button>

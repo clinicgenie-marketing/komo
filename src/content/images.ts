@@ -8,6 +8,7 @@
  * Section 08 portraits are intentionally absent: reviews use supplied,
  * attributable content only.
  */
+import { localise } from "@/content/i18n";
 export type ImageSlot = {
   src: string;
   alt: string;
@@ -97,6 +98,12 @@ export const images = {
       "Warm water falls from a shower head onto a guest's dark curly hair as she rests at the basin in a white robe, eyes closed",
     ),
     // The basin wash without lather: hands working through damp curls.
+    // Moisturising Cuticle's thumbnail (the owner, 9 December 2026):
+    // treatment worked through the lengths, set in clipped sections.
+    moisturisingCuticleThumb: komo(
+      "scenes/trial-moisturising-cuticle-thumb.jpg",
+      "A KOMO therapist sets a guest's treated lengths into smooth clipped sections",
+    ),
     moisturisingCuticle: komo(
       "scenes/trial-moisturising-cuticle.jpg",
       "A KOMO therapist works treatment through a guest's damp curls at the basin as she rests, eyes closed, wrapped in a white towel",
@@ -321,3 +328,6 @@ export const images = {
     ],
   },
 } as const;
+
+// The Chinese site (src/content/i18n.ts).
+localise({ images });

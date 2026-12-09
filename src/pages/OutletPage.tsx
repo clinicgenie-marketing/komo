@@ -2,7 +2,8 @@
  * The outlet pages: /locations/landmark-orchard/ (P1-07) and
  * /locations/one-holland-village/ (P1-08), one layout for both.
  *
- *   1. The opening (PageHero): status, H1, paragraph, address, action.
+ *   1. The opening (SplitHero, the treatment pages' hero): a way back to
+ *      Locations, status, H1, paragraph, address, action.
  *   2. The outlet's photographs: the homepage's viewer (src/sections/
  *      Outlets.tsx, `only`), without the outlet names, curve or address.
  *      Under the soft leaf ground (the homepage's Botanical Veil, the
@@ -27,9 +28,9 @@ import { useRef, useState } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { LeafGround } from "@/components/LeafGround";
-import { PageHero } from "@/components/PageHero";
+import { SplitHero } from "@/components/SplitHero";
 import { Pin } from "@/components/Pin";
-import { TravelIcon } from "@/components/TravelIcon";
+import { TravelIcon, travelMode } from "@/components/TravelIcon";
 import { TrialCollection, useTrialReveal } from "@/components/TrialCollection";
 import type { ImageSlot } from "@/content/images";
 import {
@@ -44,6 +45,10 @@ import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { Outlets } from "@/sections/Outlets";
 import { SiteHeader } from "@/sections/SiteHeader";
+import { fill, ui } from "@/content/ui";
+
+/** The hero's way back, as the treatment pages' "Back to Treatments". */
+const LOCATIONS_BACK = { label: ui.locations.back, href: "/locations/" };
 
 /** Drawn widths (outlet-page.css). */
 const SIDE_SIZES = "(max-width: 860px) 100vw, 50vw";
@@ -116,7 +121,7 @@ function SideGallery({
             key={image.src}
             className="op-side-choice"
             onClick={() => show(image)}
-            aria-label={`Show larger: ${image.alt}`}
+            aria-label={fill(ui.locations.showLarger, { alt: image.alt })}
           >
             <Photo
               image={image}
@@ -233,8 +238,8 @@ function Sessions() {
                 and the length beneath. */}
             <div className="trials-price trials-offer">
               <p className="trials-offer-main">
-                <strong>{item.trialPrice.replace(/\s*trial$/, "")}</strong>
-                <span>first visit</span>
+                <strong>{item.trialPrice.split(" ")[0]}</strong>
+                <span>{ui.firstVisitPrice}</span>
               </p>
               <p className="trials-offer-usual">
                 {item.usualPrice} · {item.duration.replace(/\bmin$/, "minutes")}
@@ -278,20 +283,21 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
     <LazyMotion features={domAnimation} strict>
       <SiteHeader />
       <main id="main" className="loc op">
-        {/* 1. The opening */}
-        <PageHero
+        {/* 1. The opening: the treatment pages' split hero (SplitHero.tsx),
+            its way back to the Locations page above the eyebrow. */}
+        <SplitHero
           id="op-h1"
           eyebrow={hero.eyebrow}
           title={hero.h1}
           lead={hero.lead}
           note={hero.note}
-          image={hero.image}
-          focus={hero.focus}
+          back={LOCATIONS_BACK}
+          photo={{ image: hero.image, focus: hero.focus }}
         >
           <a className="session-request" {...linkProps(hero.primary.href)}>
             {hero.primary.label} <Arrow />
           </a>
-        </PageHero>
+        </SplitHero>
 
         {/* 2. The outlet's photographs, under the soft leaf ground (the
             page's one): the homepage's viewer (Find your KOMO) for this
@@ -362,7 +368,7 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
                   {route.tags?.length ? (
                     <ul
                       className="op-way-tags"
-                      aria-label={route.by.includes("bus") ? "Bus services" : undefined}
+                      aria-label={travelMode(route.by) === "bus" ? ui.locations.busServices : undefined}
                     >
                       {route.tags.map((tag) => (
                         <li key={tag}>{tag}</li>

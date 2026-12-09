@@ -6,22 +6,24 @@
 @import "./styles/palette-ivory.css";
 
 /* shadcn-style colour tokens for ui components (the review swiper etc.), mapped
-   to KOMO's palette so bg-card, text-muted-foreground etc. work. */
+   to KOMO's palette so bg-card, text-muted-foreground etc. work. Official KOMO
+   colours: Warm Cream cards (BO), Pale Grey Green panels (TM, treatment
+   information panels), Olive Green muted text (TM), Deep Forest Green ink. */
 @theme inline {
-  --color-card: #f7f1e8;
-  --color-card-foreground: #34463a;
-  --color-muted: #e3d8c7;
-  --color-muted-foreground: #5d6b60;
-  --color-border: rgb(52 70 58 / 0.18);
-  --color-primary: #34463a;
-  --color-secondary: #e3d8c7;
-  --color-secondary-foreground: #34463a;
-  --color-popover: #fbf7f0;
-  --color-popover-foreground: #34463a;
-  --color-accent: #e8eddf;
-  --color-accent-foreground: #34463a;
-  --color-input: rgb(52 70 58 / 0.3);
-  --color-ring: #34463a;
+  --color-card: #fdf8ee;
+  --color-card-foreground: var(--green);
+  --color-muted: #e8ebe4;
+  --color-muted-foreground: #5f6e5c;
+  --color-border: rgb(from var(--green) r g b / 0.18);
+  --color-primary: var(--green);
+  --color-secondary: #e8ebe4;
+  --color-secondary-foreground: var(--green);
+  --color-popover: #fdf8ee;
+  --color-popover-foreground: var(--green);
+  --color-accent: #e8ebe4;
+  --color-accent-foreground: var(--green);
+  --color-input: rgb(from var(--green) r g b / 0.3);
+  --color-ring: var(--green);
 }
 
 :root {
@@ -117,7 +119,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #9a633c;
+    outline: 2px solid var(--focus-bronze, #9a633c);
     outline-offset: 4px;
   }
 
@@ -209,7 +211,7 @@
 }
 
 .menu-scrim {
-  background: rgb(52 70 58 / 0.14);
+  background: rgb(from var(--green) r g b / 0.14);
   inset: 0;
   opacity: 0;
   position: fixed;
@@ -221,7 +223,7 @@
 .menu-panel {
   -webkit-backdrop-filter: blur(22px) saturate(150%);
   backdrop-filter: blur(22px) saturate(150%);
-  background: rgb(244 240 231 / 0.62);
+  background: rgb(from var(--cream) r g b / 0.62);
   border: 1px solid rgb(255 255 255 / 0.45);
   border-radius: 18px 18px 36px 6px;
   box-shadow:
@@ -269,6 +271,33 @@
 
 .menu-link[href]:hover,
 .menu-link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* Pages beneath a menu item (Treatments): smaller, indented, one per line. */
+.menu-sublinks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+  margin: 10px 0 4px;
+  padding: 0 0 0 16px;
+  border-left: 1px solid rgb(from currentColor r g b / 0.2);
+}
+
+.menu-sublink {
+  display: inline-block;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.25s ease;
+}
+
+.menu-sublink[href]:hover,
+.menu-sublink:focus-visible {
   text-decoration-color: currentColor;
 }
 
@@ -414,6 +443,42 @@
   }
 }
 
+/* Call: filled, so it reads over photographs as well as plain grounds.
+   The primary button's colours (Deep Forest Green, linen icon, Olive Green
+   under the pointer); over dark grounds, the inverse (linen, green icon). */
+.header-icon--call,
+.site-header .header-icon--call {
+  background: var(--green);
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgb(from var(--green) r g b / 0.18);
+  color: var(--cream);
+  filter: none;
+}
+
+.header-icon--call:focus-visible {
+  border-color: transparent;
+  outline-color: var(--green);
+}
+
+@media (hover: hover) {
+  .header-icon--call:hover,
+  .site-header .header-icon--call:hover {
+    background: var(--water-ritual, var(--green));
+    border-color: transparent;
+  }
+}
+
+.site-header:is([data-ground="dark"], [data-surface="green"]) .header-icon--call {
+  background: var(--cream);
+  color: var(--green);
+}
+
+@media (hover: hover) {
+  .site-header:is([data-ground="dark"], [data-surface="green"]) .header-icon--call:hover {
+    background: var(--sage-soft, var(--cream));
+  }
+}
+
 .lang-switch {
   align-items: center;
   display: flex;
@@ -457,6 +522,13 @@
 /* Menu items without a destination yet: plain text, no link affordance. */
 .menu-link:not([href]) {
   cursor: default;
+}
+
+/* A link to a page that is not live yet (routes.ts, linkProps): shown,
+   greyed, not clickable. */
+[data-pending] {
+  cursor: default;
+  opacity: 0.5;
 }
 
 /* Inside the menu (narrow screens only). */
@@ -511,12 +583,12 @@
    surface's ink, whatever its own sample said. */
 .site-header[data-surface="ivory"] {
   background: var(--cream);
-  box-shadow: inset 0 -1px 0 rgb(52 70 58 / 0.14);
+  box-shadow: inset 0 -1px 0 rgb(from var(--green) r g b / 0.14);
 }
 
 .site-header[data-surface="green"] {
   background: var(--green);
-  box-shadow: inset 0 -1px 0 rgb(244 240 231 / 0.16);
+  box-shadow: inset 0 -1px 0 rgb(from var(--cream) r g b / 0.16);
 }
 
 .site-header[data-surface="ivory"] [data-tone] {
@@ -620,7 +692,7 @@
   border-radius: inherit;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.45),
-    inset 0 -1px 0 rgb(52 70 58 / 0.08),
+    inset 0 -1px 0 rgb(from var(--green) r g b / 0.08),
     0 10px 30px rgb(20 30 24 / 0.14);
   content: "";
   inset: 0;
@@ -1085,7 +1157,7 @@
   display: none;
   background: var(--green);
   border-radius: 50%;
-  box-shadow: 0 0 0 1.5px rgb(250 245 235 / 0.85);
+  box-shadow: 0 0 0 1.5px rgb(from var(--soft-cream, #faf5eb) r g b / 0.85);
   height: 5px;
   position: absolute;
   translate: -50% -50%;
@@ -1097,11 +1169,11 @@
    dark hair without glowing. */
 .hero-hotspot {
   --ring: 1;
-  background: rgb(250 245 235);
+  background: var(--soft-cream, #faf5eb);
   border-radius: 50%;
   box-shadow:
     0 0 0 2.5px var(--green),
-    0 0 0 3.75px rgb(250 245 235 / 0.9),
+    0 0 0 3.75px rgb(from var(--soft-cream, #faf5eb) r g b / 0.9),
     0 1px 6px rgb(20 28 22 / 0.28);
   height: 7px;
   position: absolute;
@@ -1110,8 +1182,8 @@
 }
 
 .hero-hotspot::after {
-  background: rgb(250 245 235 / 0.22);
-  border: 1px solid rgb(250 245 235 / 0.4);
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.22);
+  border: 1px solid rgb(from var(--soft-cream, #faf5eb) r g b / 0.4);
   border-radius: 50%;
   content: "";
   inset: -9px;
@@ -1134,7 +1206,7 @@
 .hero-concerns[data-hot="0"] .hero-hotspot[data-at="0"]::after,
 .hero-concerns[data-hot="1"] .hero-hotspot[data-at="1"]::after,
 .hero-concerns[data-hot="2"] .hero-hotspot[data-at="2"]::after {
-  background: rgb(250 245 235 / 0.42);
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.42);
   inset: -11px;
 }
 
@@ -1196,9 +1268,9 @@
 .hero-shade {
   background: radial-gradient(
     ellipse 60% 80% at 0% 66%,
-    rgb(244 240 231 / 0.62) 0%,
-    rgb(244 240 231 / 0.4) 42%,
-    rgb(244 240 231 / 0) 100%
+    rgb(from var(--cream) r g b / 0.62) 0%,
+    rgb(from var(--cream) r g b / 0.4) 42%,
+    rgb(from var(--cream) r g b / 0) 100%
   );
   inset: 0;
   pointer-events: none;
@@ -1370,7 +1442,8 @@
   font-size: clamp(16px, 1.2vw, 18px);
   line-height: var(--leading-copy);
   max-width: 40ch;
-  text-wrap: pretty;
+  /* Balanced: short paragraphs, so no line is left with one or two words. */
+  text-wrap: balance;
 }
 
 .hero-h2 + .hero-approach-body {
@@ -1430,7 +1503,7 @@
   align-items: center;
   backdrop-filter: blur(8px);
   background: rgb(20 30 24 / 0.28);
-  border: 1px solid rgb(244 240 231 / 0.45);
+  border: 1px solid rgb(from var(--cream) r g b / 0.45);
   border-radius: 100px;
   bottom: var(--hero-copy-bottom);
   color: var(--cream);
@@ -1709,10 +1782,10 @@
     translate: 0 var(--hero-flow, 0px);
     background: linear-gradient(
       180deg,
-      rgb(244 240 231 / 0) 0%,
-      rgb(244 240 231 / 0) calc(var(--hero-photo-h) - 24svh),
-      rgb(244 240 231 / 0.55) calc(var(--hero-photo-h) - 12svh),
-      rgb(244 240 231 / 0.92) calc(var(--hero-photo-h) - 3svh),
+      rgb(from var(--cream) r g b / 0) 0%,
+      rgb(from var(--cream) r g b / 0) calc(var(--hero-photo-h) - 24svh),
+      rgb(from var(--cream) r g b / 0.55) calc(var(--hero-photo-h) - 12svh),
+      rgb(from var(--cream) r g b / 0.92) calc(var(--hero-photo-h) - 3svh),
       var(--cream) var(--hero-photo-h)
     );
   }
@@ -1903,7 +1976,7 @@
   background:
     radial-gradient(120% 70% at 30% 8%, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 60%),
     linear-gradient(170deg, #ecebe3 0%, #dfe3d8 52%, #d3dacb 100%);
-  border: 1px solid rgb(52 70 58 / 0.18);
+  border: 1px solid rgb(from var(--green) r g b / 0.18);
   border-radius: var(--radius);
 }
 
@@ -1923,11 +1996,11 @@
 .mirror-veil {
   background: linear-gradient(
     180deg,
-    rgb(244 240 231 / 0.12) 0,
-    rgb(244 240 231 / 0.22) calc(var(--icon-top) - 140px),
-    rgb(244 240 231 / 0.8) calc(var(--icon-top) - 16px),
-    rgb(244 240 231 / 0.9) calc(var(--icon-top) + 60px),
-    rgb(244 240 231 / 0.94) 100%
+    rgb(from var(--cream) r g b / 0.12) 0,
+    rgb(from var(--cream) r g b / 0.22) calc(var(--icon-top) - 140px),
+    rgb(from var(--cream) r g b / 0.8) calc(var(--icon-top) - 16px),
+    rgb(from var(--cream) r g b / 0.9) calc(var(--icon-top) + 60px),
+    rgb(from var(--cream) r g b / 0.94) 100%
   );
   border-radius: inherit;
   inset: 0;
@@ -1972,7 +2045,7 @@
 
 /* The frame's inner line, following the same arch. */
 .mirror-face::before {
-  border: 1px solid rgb(52 70 58 / 0.12);
+  border: 1px solid rgb(from var(--green) r g b / 0.12);
   border-radius: calc(50cqw - 12px) calc(50cqw - 12px) 14px 14px;
   content: "";
   inset: 12px;
@@ -2087,15 +2160,15 @@
   .mirror-veil {
     background: linear-gradient(
       180deg,
-      rgb(244 240 231 / 0.1) 0%,
-      rgb(244 240 231 / 0.25) 35%,
-      rgb(244 240 231 / 0.82) 62%,
-      rgb(244 240 231 / 0.92) 100%
+      rgb(from var(--cream) r g b / 0.1) 0%,
+      rgb(from var(--cream) r g b / 0.25) 35%,
+      rgb(from var(--cream) r g b / 0.82) 62%,
+      rgb(from var(--cream) r g b / 0.92) 100%
     );
   }
 
   .mirror-veil::after {
-    background: rgb(244 240 231 / 0.92);
+    background: rgb(from var(--cream) r g b / 0.92);
     border-radius: inherit;
     content: "";
     inset: 0;
@@ -2421,7 +2494,7 @@
 
 /* Secondary to the description. */
 .session-award {
-  border-top: 1px solid rgb(244 240 231 / 0.25);
+  border-top: 1px solid rgb(from var(--cream) r g b / 0.25);
   font-size: 12.5px;
   line-height: 1.5;
   opacity: 0.85;
@@ -2604,7 +2677,7 @@
 /* A soft cream glow around the filled branch. It sits on a wrapper because
    the branch's own mask would clip a glow away. */
 .handover-branch-glow {
-  filter: drop-shadow(0 0 12px rgb(244 240 231 / 0.6));
+  filter: drop-shadow(0 0 12px rgb(from var(--cream) r g b / 0.6));
 }
 
 .handover-caption[data-load="loading"] .handover-branch,
@@ -2718,9 +2791,9 @@
 .quote-row {
   align-items: center;
   background: #fdfbf7;
-  border: 1px solid rgb(52 70 58 / 0.1);
+  border: 1px solid rgb(from var(--green) r g b / 0.1);
   border-radius: 18px;
-  box-shadow: 0 1px 3px rgb(52 70 58 / 0.08);
+  box-shadow: 0 1px 3px rgb(from var(--green) r g b / 0.08);
   display: grid;
   gap: 8px 32px;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -3516,7 +3589,7 @@ h3.visit-copy {
   /* On dark green: a deep shadow for depth and a faint cream glow so the
      green ingredients (olives, leaves, Myrothamnus) separate from it. */
   filter: drop-shadow(0 14px 22px rgb(12 18 14 / 0.55))
-    drop-shadow(0 0 14px rgb(244 240 231 / 0.16));
+    drop-shadow(0 0 14px rgb(from var(--cream) r g b / 0.16));
   height: auto;
   width: 100%;
 }
@@ -3916,7 +3989,7 @@ h3.visit-copy {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
   align-items: center;
-  background: rgb(250 245 235 / 0.66);
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.66);
   border: 1px solid rgb(255 255 255 / 0.6);
   border-radius: 50%;
   color: var(--green);
@@ -3952,7 +4025,7 @@ h3.visit-copy {
 
 .outlet-expand:hover,
 .outlet-expand:focus-visible {
-  background: rgb(250 245 235 / 0.92);
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.92);
 }
 
 .outlet-expand:focus-visible,
@@ -3969,7 +4042,7 @@ h3.visit-copy {
   backdrop-filter: blur(20px) saturate(150%);
   align-items: flex-start;
   animation: outlet-dock-in 0.9s ease backwards;
-  background: rgb(250 245 235 / 0.7);
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.7);
   border: 1px solid rgb(255 255 255 / 0.5);
   border-radius: 22px;
   bottom: 0;
@@ -3996,7 +4069,7 @@ h3.visit-copy {
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .outlet-dock {
-    background: rgb(250 245 235 / 0.96);
+    background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.96);
   }
 }
 
@@ -4548,7 +4621,7 @@ a.outlet-map:focus-visible {
 
 .outlet-lightbox-close {
   align-items: center;
-  background: rgb(250 245 235 / 0.14);
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.14);
   border-radius: 50%;
   color: inherit;
   cursor: pointer;
@@ -4564,7 +4637,7 @@ a.outlet-map:focus-visible {
 }
 
 .outlet-lightbox-close:hover {
-  background: rgb(250 245 235 / 0.26);
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.26);
 }
 
 .outlet-lightbox-close svg {
@@ -4650,8 +4723,8 @@ a.outlet-map:focus-visible {
   border: 1px solid rgb(255 255 255 / 0.7);
   box-shadow:
     0 1px 0 rgb(255 255 255 / 0.8) inset,
-    0 18px 40px -18px rgb(52 70 58 / 0.28),
-    0 0 0 1px rgb(52 70 58 / 0.08);
+    0 18px 40px -18px rgb(from var(--green) r g b / 0.28),
+    0 0 0 1px rgb(from var(--green) r g b / 0.08);
 }
 
 .reviews-google {
@@ -4758,7 +4831,7 @@ a.outlet-map:focus-visible {
   transform-origin: 0 90%;
   width: var(--leaf-w);
   /* A soft green shadow lifts the leaf off the ivory. */
-  filter: drop-shadow(0 24px 36px rgb(52 70 58 / 0.18));
+  filter: drop-shadow(0 24px 36px rgb(from var(--green) r g b / 0.18));
 }
 
 .arrange-invite,
@@ -4817,7 +4890,7 @@ a.outlet-map:focus-visible {
   background: rgb(255 255 255 / 0.6);
   border: 1px solid var(--color-input);
   border-radius: 14px;
-  box-shadow: 0 1px 2px rgb(52 70 58 / 0.06);
+  box-shadow: 0 1px 2px rgb(from var(--green) r g b / 0.06);
   color: var(--green);
   font-size: 16px;
   transition:
@@ -4829,14 +4902,14 @@ a.outlet-map:focus-visible {
 
 .arrange-control:hover {
   background: rgb(255 255 255 / 0.8);
-  border-color: rgb(52 70 58 / 0.45);
+  border-color: rgb(from var(--green) r g b / 0.45);
 }
 
 .arrange-control:focus-visible,
 .arrange-trigger[data-state="open"] {
   background: #fff;
   border-color: var(--green);
-  box-shadow: 0 0 0 4px rgb(52 70 58 / 0.14);
+  box-shadow: 0 0 0 4px rgb(from var(--green) r g b / 0.14);
   outline: none;
 }
 
@@ -4867,11 +4940,11 @@ a.outlet-map:focus-visible {
 .arrange-menu {
   /* Exactly the trigger's width. */
   width: var(--radix-select-trigger-width);
-  border: 1px solid rgb(52 70 58 / 0.14);
+  border: 1px solid rgb(from var(--green) r g b / 0.14);
   border-radius: 14px;
   box-shadow:
-    0 18px 40px -16px rgb(52 70 58 / 0.35),
-    0 2px 6px rgb(52 70 58 / 0.08);
+    0 18px 40px -16px rgb(from var(--green) r g b / 0.35),
+    0 2px 6px rgb(from var(--green) r g b / 0.08);
   padding: 6px;
 }
 
@@ -4909,7 +4982,7 @@ a.outlet-map:focus-visible {
 /* Small outline pill: Copy Message. */
 .arrange-chip {
   align-items: center;
-  border: 1px solid rgb(52 70 58 / 0.3);
+  border: 1px solid rgb(from var(--green) r g b / 0.3);
   border-radius: 100px;
   cursor: pointer;
   display: inline-flex;
@@ -5162,7 +5235,7 @@ a.outlet-map:focus-visible {
 }
 
 .footer-nav {
-  border-top: 1px solid rgb(244 240 231 / 0.18);
+  border-top: 1px solid rgb(from var(--cream) r g b / 0.18);
   display: grid;
   gap: 32px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -5213,7 +5286,7 @@ a.outlet-map:focus-visible {
 
 /* Legal links: one row beneath the groups, wrapping when space runs out. */
 .footer-legal {
-  border-top: 1px solid rgb(244 240 231 / 0.18);
+  border-top: 1px solid rgb(from var(--cream) r g b / 0.18);
   display: flex;
   flex-wrap: wrap;
   gap: 0 28px;
@@ -5346,7 +5419,7 @@ a.outlet-map:focus-visible {
   --btn-fill: var(--green);
   --btn-water: var(--water-ritual, #586b4d);
   --btn-ink: var(--soft-cream, #faf5eb);
-  --btn-reflect: rgb(250 245 235 / 0.15);
+  --btn-reflect: rgb(from var(--soft-cream, #faf5eb) r g b / 0.15);
   --btn-focus: var(--functional-line, #796a55);
   --btn-ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* The water rises calmly, easing in and out (about a quarter by 300ms,
@@ -5821,8 +5894,8 @@ a.outlet-map:focus-visible {
 :is(.session-actions, .arc-links) .session-detail-link {
   --water: var(--cream);
   --btn-ink-filled: var(--green);
-  background-color: rgb(250 245 235 / 0.1);
-  border-color: rgb(250 245 235 / 0.45);
+  background-color: rgb(from var(--soft-cream, #faf5eb) r g b / 0.1);
+  border-color: rgb(from var(--soft-cream, #faf5eb) r g b / 0.45);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
 }
 
@@ -7014,7 +7087,7 @@ html .range-card[data-on] .range-card-go {
 .sessions-panel {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
-  background: rgb(244 240 231 / 0.84);
+  background: rgb(from var(--cream) r g b / 0.84);
   border: 1px solid rgb(255 255 255 / 0.5);
   border-radius: 24px;
   box-shadow: 0 18px 50px rgb(20 28 22 / 0.12);
@@ -7136,7 +7209,7 @@ html .range-card[data-on] .range-card-go {
 }
 
 .session-choice + .session-choice {
-  border-top: 1px solid rgb(52 70 58 / 0.16);
+  border-top: 1px solid rgb(from var(--green) r g b / 0.16);
   padding-top: clamp(14px, 2vh, 22px);
 }
 
@@ -7266,7 +7339,7 @@ html .range-card[data-on] .range-card-go {
    scene just under the treatment photograph's rising edge. It starts at
    the foot of the screen and travels with the edge. */
 .range-seam {
-  background: linear-gradient(rgb(48 59 49 / 0.22), rgb(48 59 49 / 0));
+  background: linear-gradient(rgb(from var(--charcoal, #303b31) r g b / 0.22), rgb(from var(--charcoal, #303b31) r g b / 0));
   height: 18svh;
   left: 0;
   pointer-events: none;
@@ -7433,11 +7506,11 @@ html .range-card[data-on] .range-card-go {
 /* Hero 03's point exactly (.hero-hotspot): centre, green ring, pale rim and
    the soft halo, which widens and brightens while its product is active. */
 .range-spot span {
-  background: rgb(250 245 235);
+  background: var(--soft-cream, #faf5eb);
   border-radius: 50%;
   box-shadow:
     0 0 0 2.5px var(--green),
-    0 0 0 3.75px rgb(250 245 235 / 0.9),
+    0 0 0 3.75px rgb(from var(--soft-cream, #faf5eb) r g b / 0.9),
     0 1px 6px rgb(20 28 22 / 0.28);
   height: 7px;
   position: relative;
@@ -7445,8 +7518,8 @@ html .range-card[data-on] .range-card-go {
 }
 
 .range-spot span::after {
-  background: rgb(250 245 235 / 0.22);
-  border: 1px solid rgb(250 245 235 / 0.4);
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.22);
+  border: 1px solid rgb(from var(--soft-cream, #faf5eb) r g b / 0.4);
   border-radius: 50%;
   content: "";
   inset: -9px;
@@ -7457,7 +7530,7 @@ html .range-card[data-on] .range-card-go {
 }
 
 .range-spot:is([data-on], [data-in]) span::after {
-  background: rgb(250 245 235 / 0.42);
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.42);
   inset: -11px;
 }
 
@@ -7500,10 +7573,10 @@ html .range-card[data-on] .range-card-go {
 .range-card {
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   backdrop-filter: blur(14px) saturate(130%);
-  background: rgb(250 245 235 / 0.58);
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.58);
   border: 1px solid rgb(255 255 255 / 0.5);
   border-radius: 18px;
-  box-shadow: 0 10px 28px rgb(48 59 49 / 0.07);
+  box-shadow: 0 10px 28px rgb(from var(--charcoal, #303b31) r g b / 0.07);
   color: var(--green);
   display: flex;
   flex-direction: column;
@@ -7520,7 +7593,7 @@ html .range-card[data-on] .range-card-go {
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .range-card {
-    background: rgb(250 245 235 / 0.94);
+    background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.94);
   }
 }
 
@@ -7528,9 +7601,9 @@ html .range-card[data-on] .range-card-go {
    the others step back to half strength (still readable, never hidden or
    moved). Over the entrance's inline opacity, hence !important. */
 .range-card[data-in] {
-  background: rgb(250 245 235 / 0.82);
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.82);
   border-color: rgb(255 255 255 / 0.9);
-  box-shadow: 0 14px 34px rgb(48 59 49 / 0.11);
+  box-shadow: 0 14px 34px rgb(from var(--charcoal, #303b31) r g b / 0.11);
 }
 
 .range-card[data-out]:not([data-on]) {
@@ -7543,9 +7616,9 @@ html .range-card[data-on] .range-card-go {
 
 /* Under the pointer, focused, or its circle is active. */
 .range-card[data-on] {
-  background: rgb(250 245 235 / 0.82);
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.82);
   border-color: rgb(255 255 255 / 0.9);
-  box-shadow: 0 16px 36px rgb(48 59 49 / 0.11);
+  box-shadow: 0 16px 36px rgb(from var(--charcoal, #303b31) r g b / 0.11);
   translate: 0 -3px;
 }
 
@@ -7978,15 +8051,18 @@ html .range-card[data-on] .range-card-go {
      own 16 : 9; on phones, where the pair is far taller than wide, it is
      drawn narrower than that (--closing-fit) so it is not blown up to a
      small patch of itself. */
+  /* The shade's colour: a deep botanical green (approved for the footer
+     overlay), not black. */
+  --closing-shade-tone: #3d4f42;
   --closing-shade: linear-gradient(
     to bottom,
-    rgb(0 0 0 / 0) 0%,
+    rgb(from var(--closing-shade-tone) r g b / 0) 0%,
     /* A little shade arrives early (the brief's 0.05 at 35% left the small
-       eyebrow and lead under 4.5 : 1 on the picture's lighter passages). */ rgb(0 0 0 / 0.12) 14%,
-    rgb(0 0 0 / 0.16) 35%,
-    rgb(0 0 0 / 0.38) 58%,
-    rgb(0 0 0 / 0.6) 78%,
-    rgb(0 0 0 / 0.68) 100%
+       eyebrow and lead under 4.5 : 1 on the picture's lighter passages). */ rgb(from var(--closing-shade-tone) r g b / 0.12) 14%,
+    rgb(from var(--closing-shade-tone) r g b / 0.16) 35%,
+    rgb(from var(--closing-shade-tone) r g b / 0.38) 58%,
+    rgb(from var(--closing-shade-tone) r g b / 0.6) 78%,
+    rgb(from var(--closing-shade-tone) r g b / 0.68) 100%
   );
   --closing-fit: 1;
   --closing-size: max(100%, calc(var(--closing-h, 100vh) * 1672 / 941 * var(--closing-fit)))
@@ -8560,7 +8636,7 @@ html[data-closing] .site-footer.site-footer {
 .care-chip {
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   backdrop-filter: blur(14px) saturate(130%);
-  background: rgb(250 245 235 / 0.72);
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.72);
   border: 1px solid rgb(255 255 255 / 0.5);
   bottom: clamp(12px, 1.6vw, 20px);
   color: var(--green);
@@ -8856,7 +8932,7 @@ html[data-closing] .site-footer.site-footer {
   .care-pane {
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     backdrop-filter: blur(18px) saturate(140%);
-    background: rgb(244 240 231 / 0.84);
+    background: rgb(from var(--cream) r g b / 0.84);
     border: 1px solid rgb(255 255 255 / 0.5);
     border-radius: var(--care-radius);
     box-shadow: 0 18px 50px rgb(20 28 22 / 0.12);
@@ -9162,10 +9238,10 @@ html[data-closing] .site-footer.site-footer {
      rim, radius and soft shadow. */
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   backdrop-filter: blur(14px) saturate(130%);
-  background: rgb(250 245 235 / 0.58);
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.58);
   border: 1px solid rgb(255 255 255 / 0.5);
   border-radius: 18px;
-  box-shadow: 0 10px 28px rgb(48 59 49 / 0.07);
+  box-shadow: 0 10px 28px rgb(from var(--charcoal, #303b31) r g b / 0.07);
   color: var(--green);
   /* The product cards' own padding, at their 16px size. */
   padding: 18px 21px 17px;
@@ -9294,7 +9370,7 @@ html[data-closing] .site-footer.site-footer {
 }
 
 .footer-legal {
-  border-top-color: rgb(52 70 58 / 0.2);
+  border-top-color: rgb(from var(--green) r g b / 0.2);
 }
 
 .reviews {
@@ -9341,14 +9417,14 @@ html[data-closing] .site-footer.site-footer {
    top keeps the header's green controls readable. */
 .page-hero-shade {
   background:
-    linear-gradient(rgb(245 237 225 / 0.72) 0, rgb(245 237 225 / 0.4) 9%, rgb(245 237 225 / 0) 24%),
+    linear-gradient(rgb(from var(--warm-ivory) r g b / 0.72) 0, rgb(from var(--warm-ivory) r g b / 0.4) 9%, rgb(from var(--warm-ivory) r g b / 0) 24%),
     linear-gradient(
       90deg,
-      rgb(245 237 225 / 0.95) 0,
-      rgb(245 237 225 / 0.9) 30%,
-      rgb(245 237 225 / 0.62) 44%,
-      rgb(245 237 225 / 0.24) 56%,
-      rgb(245 237 225 / 0) 68%
+      rgb(from var(--warm-ivory) r g b / 0.95) 0,
+      rgb(from var(--warm-ivory) r g b / 0.9) 30%,
+      rgb(from var(--warm-ivory) r g b / 0.62) 44%,
+      rgb(from var(--warm-ivory) r g b / 0.24) 56%,
+      rgb(from var(--warm-ivory) r g b / 0) 68%
     );
   inset: 0;
   pointer-events: none;
@@ -9424,11 +9500,11 @@ html[data-closing] .site-footer.site-footer {
 
   .page-hero-shade {
     background: linear-gradient(
-      rgb(245 237 225 / 0.6) 0,
-      rgb(245 237 225 / 0) 96px,
-      rgb(245 237 225 / 0) calc(var(--page-hero-photo) - 20svh),
-      rgb(245 237 225 / 0.6) calc(var(--page-hero-photo) - 9svh),
-      rgb(245 237 225 / 0.94) calc(var(--page-hero-photo) - 2svh),
+      rgb(from var(--warm-ivory) r g b / 0.6) 0,
+      rgb(from var(--warm-ivory) r g b / 0) 96px,
+      rgb(from var(--warm-ivory) r g b / 0) calc(var(--page-hero-photo) - 20svh),
+      rgb(from var(--warm-ivory) r g b / 0.6) calc(var(--page-hero-photo) - 9svh),
+      rgb(from var(--warm-ivory) r g b / 0.94) calc(var(--page-hero-photo) - 2svh),
       var(--warm-ivory) var(--page-hero-photo)
     );
   }
@@ -9463,13 +9539,13 @@ html[data-closing] .site-footer.site-footer {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
   align-items: center;
-  background: rgb(250 245 235 / 0.8);
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.8);
   border: 1px solid rgb(255 255 255 / 0.6);
   border-radius: 50%;
   bottom: max(20px, env(safe-area-inset-bottom));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.55),
-    0 12px 28px rgb(48 59 49 / 0.14);
+    0 12px 28px rgb(from var(--charcoal, #303b31) r g b / 0.14);
   color: var(--green);
   cursor: pointer;
   display: flex;
@@ -9496,7 +9572,7 @@ html[data-closing] .site-footer.site-footer {
 }
 
 .back-to-top:hover {
-  background: rgb(250 245 235 / 0.95);
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.95);
 }
 
 .back-to-top:focus-visible {
@@ -9569,7 +9645,6 @@ html[data-closing] .site-footer.site-footer {
   .trials-offer > .trials-offer-main + .trials-offer-usual,
   .footer-inner > .footer-legal + .footer-copyright,
   .faqa-answer > p + .faqa-link,
-  .fvr-action > .fvr-cta + .fvr-hint,
   .fvp-request-head > .fvp-title + .fvp-lead,
   .fvp-other > h3 + ul,
   .cshow-panel > .relax-name + .relax-experience,
@@ -9593,7 +9668,6 @@ html[data-closing] .site-footer.site-footer {
   .fvi-copy > .fvi-eyebrow + .fvi-title,
   .fvv-head > .fvv-eyebrow + .fvp-title,
   .fvc-head > .fvc-eyebrow + .fvc-title,
-  .fvr > .fvr-eyebrow + .fvr-title,
   .page-hero-copy > .hero-eyebrow + .page-hero-title,
   .page-hero-copy > .hero-lead + .page-hero-note,
   .ritual-copy > .ritual-eyebrow + .ritual-heading,
@@ -9617,7 +9691,6 @@ html[data-closing] .site-footer.site-footer {
   .outlet-where > .outlet-route + .outlet-actions,
   .trials-card > .trials-description + .trials-price,
   .fvi-copy > .fvi-title + .fvi-lead,
-  .fvr > .fvr-title + .fvr-lead,
   .page-hero-copy > .page-hero-title + .hero-lead,
   .page-hero-copy > .page-hero-note + .hero-actions,
   .page-hero-copy > .hero-lead + .hero-actions,

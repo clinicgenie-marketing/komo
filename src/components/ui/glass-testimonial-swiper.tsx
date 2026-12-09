@@ -14,6 +14,7 @@
  */
 import React, { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Star } from "lucide-react";
+import { fill, ui } from "@/content/ui";
 
 // --- Component Interfaces ---
 export interface Testimonial {
@@ -182,7 +183,7 @@ export const TestimonialStack = ({
             style={style}
             data-active={isActive || undefined}
             aria-roledescription="slide"
-            aria-label={`${index + 1} of ${totalCards}`}
+            aria-label={fill(ui.ofTotal, { n: index + 1, total: totalCards })}
             aria-hidden={!isActive}
             inert={!isActive}
             onMouseDown={(e) => handleDragStart(e, index)}
@@ -253,7 +254,7 @@ export const TestimonialStack = ({
           <button
             key={index}
             type="button"
-            aria-label={`Show review ${index + 1} of ${totalCards}, by ${testimonial.name}`}
+            aria-label={fill(ui.reviews.show, { n: index + 1, total: totalCards, name: testimonial.name })}
             aria-current={activeIndex === index || undefined}
             onClick={() => navigate(index)}
             className={`pagination-dot ${activeIndex === index ? "active" : ""}`}

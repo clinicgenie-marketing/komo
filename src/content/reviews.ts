@@ -7,12 +7,13 @@
  * `publishedReviews`). The preview cards further down are only a fallback
  * for when that list is empty; production builds never show them.
  */
+import { localise, tr } from "@/content/i18n";
 
 /** Set above the heading. */
-export const REVIEWS_EYEBROW = "A guest’s view from the consultation chair";
-export const REVIEWS_HEADING = "Hear from our customers";
+export const REVIEWS_EYEBROW = tr("A guest’s view from the consultation chair");
+export const REVIEWS_HEADING = tr("Hear from our customers");
 
-export const GOOGLE_LINK_LABEL = "Read more reviews on Google";
+export const GOOGLE_LINK_LABEL = tr("Read more reviews on Google");
 
 /** The verified Orchard Google listing. UNCONFIRMED: not supplied yet. */
 export const ORCHARD_GOOGLE_REVIEWS_URL: string | null = null;
@@ -142,3 +143,6 @@ export const reviews: GoogleReview[] = publishedReviews.length
   : showPreviews
     ? previewReviews
     : [];
+
+// The Chinese site (src/content/i18n.ts).
+localise({ ORCHARD_GOOGLE_REVIEWS_URL, reviews });

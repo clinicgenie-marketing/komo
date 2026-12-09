@@ -14,6 +14,7 @@
  * `awaiting`, shown as review notes in development and private builds only
  * (never on the public site), not as invented details.
  */
+import { localise } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 import { HOLLAND_VILLAGE_MAP_URL, ORCHARD_MAP_URL } from "@/content/outlets";
 
@@ -27,8 +28,8 @@ export const FIRST_VISIT_TRIALS = "/first-visit/#trials";
 /** The first visit prices, on every outlet's card (the owner, 8 December
     2026: Orchard's, added to Holland Village and Great World). */
 const FIRST_VISIT_PRICES = [
-  { price: "S$58", label: "Signature or Waterfall trial" },
-  { price: "S$88", label: "Moisturising Cuticle trial" },
+  { price: "S$58", label: "Waterfall trial" },
+  { price: "S$88", label: "Advanced or Moisturising Cuticle trial" },
 ];
 
 export type LocationOutlet = {
@@ -37,6 +38,8 @@ export type LocationOutlet = {
   name: string;
   /** Shown beside the name ("Accepting visit requests", "Coming soon"). */
   status: string;
+  /** Not open yet: its status is shown quieter. */
+  comingSoon?: boolean;
   /** The outlet's first paragraph (P1), set out in short labelled lines so
       it reads at a glance: the address (one line each), where to find the
       outlet, and any first visit prices as small outlined tags. */
@@ -108,6 +111,7 @@ export const locationOutlets: LocationOutlet[] = [
     id: "great-world",
     name: "Great World City",
     status: "Coming soon",
+    comingSoon: true,
     address: ["Great World, 1 Kim Seng Promenade", "Singapore 237994"],
     findUs: "Directions below lead to the mall",
     prices: FIRST_VISIT_PRICES,
@@ -151,3 +155,6 @@ export const locationsPage = {
     awaiting: "Awaiting confirmation",
   },
 };
+
+// The Chinese site (src/content/i18n.ts).
+localise({ ORCHARD_PAGE, HOLLAND_VILLAGE_PAGE, FIRST_VISIT_TRIALS, locationOutlets, locationsPage });

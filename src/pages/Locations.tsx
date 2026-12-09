@@ -1,8 +1,8 @@
 /* ---------------------------------------------------------------------------
  * /locations/ — the outlet directory (P1-06, Phase 1).
  *
- * 06.01 the page's opening (H1 and its paragraph over a photograph of the
- * Orchard outlet), then 06.02 to 06.04 as three matching cards (LANDMARK
+ * 06.01 the page's opening (H1 and its paragraph beside a photograph of the
+ * Orchard outlet, in the treatment pages' split hero), then 06.02 to 06.04 as three matching cards (LANDMARK
  * Orchard, One Holland Village, Great World City) led by their photographs:
  * name and status, address and first-visit line, "Getting here" (MRT and
  * bus), "Get directions" and the card's own action. Header, closing
@@ -28,11 +28,12 @@ import {
 } from "@/content/locationsPage";
 import { SHOW_ALL_PAGES, linkProps } from "@/content/routes";
 import { mediaColor, responsive } from "@/lib/media";
-import { PageHero } from "@/components/PageHero";
+import { SplitHero } from "@/components/SplitHero";
 import { useTrialReveal } from "@/components/TrialCollection";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
+import { ui } from "@/content/ui";
 
 /** How wide a card's photograph is drawn (locations-page.css). */
 const PHOTO_SIZES = "(max-width: 860px) 100vw, 400px";
@@ -67,7 +68,7 @@ function OutletCard({ outlet }: { outlet: LocationOutlet }) {
             <span className="visually-hidden"> · </span>
             <span
               className="loc-status"
-              data-open={outlet.status === "Coming soon" ? undefined : ""}
+              data-open={outlet.comingSoon ? undefined : ""}
             >
               {outlet.status}
             </span>
@@ -76,7 +77,7 @@ function OutletCard({ outlet }: { outlet: LocationOutlet }) {
           {/* The outlet at a glance: short labelled lines. */}
           <dl className="loc-facts">
             <div>
-              <dt>Address</dt>
+              <dt>{ui.locations.address}</dt>
               <dd>
                 {outlet.address.map((line) => (
                   <span key={line}>{line}</span>
@@ -84,12 +85,12 @@ function OutletCard({ outlet }: { outlet: LocationOutlet }) {
               </dd>
             </div>
             <div>
-              <dt>Find us</dt>
+              <dt>{ui.locations.findUs}</dt>
               <dd>{outlet.findUs}</dd>
             </div>
             {outlet.prices?.length ? (
               <div>
-                <dt>First visit</dt>
+                <dt>{ui.locations.firstVisit}</dt>
                 <dd>
                   <ul className="loc-offers">
                     {outlet.prices.map((item) => (
@@ -186,13 +187,12 @@ export function LocationsPage() {
     <LazyMotion features={domAnimation} strict>
       <SiteHeader />
       <main id="main" className="loc">
-        {/* 06.01 */}
-        <PageHero
+        {/* 06.01: the treatment pages' split hero (SplitHero.tsx). */}
+        <SplitHero
           id="loc-h1"
           title={page.h1}
           lead={page.intro.body}
-          image={page.intro.image}
-          focus={page.intro.focus}
+          photo={{ image: page.intro.image, focus: page.intro.focus }}
         />
 
         {/* 06.02 to 06.04: the three outlets, under the soft leaf ground

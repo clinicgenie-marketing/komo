@@ -28,6 +28,7 @@ import { linkProps } from "@/content/routes";
 import { mediaUrl } from "@/lib/media";
 import { createWaterRipple } from "@/lib/waterRipple";
 import "@/styles/orchard-trials.css";
+import { ui } from "@/content/ui";
 
 /** The one frosted botanical ground shared with the footer
     (public/images/home), served from its optimised copy. */
@@ -123,8 +124,8 @@ export function OrchardTrials() {
                   it; the usual price and the length beneath. */}
               <div className="trials-price trials-offer">
                 <p className="trials-offer-main">
-                  <strong>{trial.trialPrice.replace(/\s*trial$/, "")}</strong>
-                  <span>first visit</span>
+                  <strong>{trial.trialPrice.split(" ")[0]}</strong>
+                  <span>{ui.firstVisitPrice}</span>
                 </p>
                 <p className="trials-offer-usual">
                   {trial.usualPrice} · {trial.duration.replace(/\bmin$/, "minutes")}

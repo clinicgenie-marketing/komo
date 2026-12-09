@@ -30,7 +30,7 @@
 .op-section {
   margin-inline: auto;
   max-width: calc(var(--loc-max) + 2 * var(--pad));
-  padding: clamp(48px, 9vh, 96px) var(--pad);
+  padding: var(--loc-section) var(--pad);
 }
 
 /* Words on one side, a photograph on the other. A section with words only

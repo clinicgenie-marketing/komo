@@ -18,6 +18,7 @@
  * description of each page are in its HTML file
  * (locations/<slug>/index.html).
  */
+import { localise } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 import {
   HOLLAND_VILLAGE_MAP_URL,
@@ -102,7 +103,7 @@ const HOLLAND_VILLAGE_VISIT = "/contact/?outlet=holland#visit-form";
     homepage's photographs, names, durations, prices and visit requests
     (src/content/orchardTrials.ts), with the copybook's sentence for each. */
 const ORCHARD_SESSION_WORDS: Record<string, string> = {
-  signature: "Choose among six scalp care options with your consultant.",
+  advanced: "Choose one of four targeted scalp care options with your consultant.",
   waterfall: "Come for aromatherapy, waterfall massage and warm steam.",
   "moisturising-cuticle": "Choose this for dry or frizzy hair lengths.",
 };
@@ -128,9 +129,11 @@ export const orchardPage: OutletPageCopy = {
     lead: "Come up to Level 3 at LANDMARK Orchard on Orchard Road. Inside, you can take a closer look at your scalp with a consultant or settle into the basin for a waterfall head spa.",
     note: "501 Orchard Road, #03-03A, LANDMARK Orchard, Singapore 238880.",
     // The storefront: the reception and corridor, cropped beneath the lit
-    // sign (which would sit behind the header's wordmark).
+    // sign (which would sit behind the header's wordmark). In the split
+    // hero, held to its right so the wall's corner by the lit shelves falls
+    // where the photograph has eased into the ivory, not as a seam.
     image: images.outlets.orchard,
-    focus: "50% 72%",
+    focus: "100% 72%",
     primary: { label: "Find my Orchard trial", href: "#sessions" },
   },
   gallery: { label: "Inside KOMO Orchard", photos: galleryOf("orchard") },
@@ -275,3 +278,6 @@ export const hollandVillagePage: OutletPageCopy = {
     },
   ],
 };
+
+// The Chinese site (src/content/i18n.ts).
+localise({ orchardSessions, orchardPage, hollandVillagePage });

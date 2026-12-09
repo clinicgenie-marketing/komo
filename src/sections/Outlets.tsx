@@ -59,6 +59,7 @@ import { linkProps } from "@/content/routes";
 import { OUTLETS_HEADING, outletGallery, outlets, type OutletId } from "@/content/outlets";
 import type { ImageSlot } from "@/content/images";
 import { setActiveOutlet, useActiveOutlet } from "@/lib/outletChoice";
+import { fill, ui } from "@/content/ui";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -110,7 +111,7 @@ function OutletMap({ map, name, href }: { map: ImageSlot; name: string; href?: s
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Map of ${name}: get directions in Google Maps`}
+      aria-label={fill(ui.outlets.map, { name })}
       style={style}
     >
       {picture}
@@ -371,7 +372,7 @@ export function Outlets({ only }: { only?: OutletId } = {}) {
             <Motif name="branch" className="motif-divider" />
           </h2>
 
-          <div className="outlet-tabs" role="tablist" aria-label="Outlets" ref={tabsRef}>
+          <div className="outlet-tabs" role="tablist" aria-label={ui.outlets.tabs} ref={tabsRef}>
             {outlets.map((item) => {
               const [name, note] = nameParts(item.name);
               return (
@@ -499,7 +500,7 @@ export function Outlets({ only }: { only?: OutletId } = {}) {
               <button
                 type="button"
                 className="outlet-expand"
-                aria-label={`View ${outlet.name} photographs full screen`}
+                aria-label={fill(ui.outlets.viewPhotos, { name: outlet.name })}
                 onClick={() => {
                   setPreview(null);
                   setFull(true);
@@ -545,7 +546,7 @@ export function Outlets({ only }: { only?: OutletId } = {}) {
                       className="outlet-thumb"
                       data-shown={at === wanted || undefined}
                       aria-current={current ? "true" : undefined}
-                      aria-label={`${labelOf(at)}, photograph ${at + 1} of ${count}`}
+                      aria-label={fill(ui.photograph, { label: labelOf(at), n: at + 1, total: count })}
                       onPointerEnter={(event) => {
                         if (event.pointerType !== "mouse") return;
                         window.clearTimeout(hoverTimer.current);
@@ -670,7 +671,7 @@ export function Outlets({ only }: { only?: OutletId } = {}) {
             <button
               type="button"
               className="outlet-lightbox-close"
-              aria-label="Close full screen photographs"
+              aria-label={ui.outlets.closePhotos}
               onClick={() => setFull(false)}
             >
               <X aria-hidden="true" />
@@ -714,7 +715,7 @@ export function Outlets({ only }: { only?: OutletId } = {}) {
                     <button
                       type="button"
                       aria-current={at === committed ? "true" : undefined}
-                      aria-label={`${labelOf(at)}, photograph ${at + 1} of ${count}`}
+                      aria-label={fill(ui.photograph, { label: labelOf(at), n: at + 1, total: count })}
                       onClick={() => pick(at)}
                     >
                       <img

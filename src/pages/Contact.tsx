@@ -51,10 +51,10 @@ const SANCTUARY_GROUND = "/images/backgrounds/leaf-ground-09.png";
 type Values = {
   outlet: string;
   service: string;
-  name: string;
+  firstName: string;
+  lastName: string;
   phone: string;
   email: string;
-  when: string;
   message: string;
 };
 type Field = keyof Values;
@@ -70,10 +70,10 @@ function initialValues(): Values {
   return {
     outlet: pick(outletOptions, "outlet"),
     service: pick(serviceOptions, "service"),
-    name: "",
+    firstName: "",
+    lastName: "",
     phone: "",
     email: "",
-    when: "",
     message: params.get("message") ?? "",
   };
 }
@@ -83,18 +83,26 @@ function validate(values: Values): Errors {
   const errors: Errors = {};
   if (!values.outlet) errors.outlet = copy.outlet.error;
   if (!values.service) errors.service = copy.service.error;
-  if (!values.name.trim()) errors.name = copy.name.error;
+  if (!values.firstName.trim()) errors.firstName = copy.firstName.error;
   if (values.phone.replace(/\D/g, "").length < 8) errors.phone = copy.phone.error;
-  if (values.email.trim() && !/^\S+@\S+\.\S+$/.test(values.email.trim()))
-    errors.email = copy.email.error;
+  if (!values.email.trim()) errors.email = copy.email.error;
+  else if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) errors.email = copy.email.invalid;
   return errors;
 }
 
 /** Fields the form validates: only these can show as completed. */
-const VALIDATED: Field[] = ["outlet", "service", "name", "phone", "email"];
+const VALIDATED: Field[] = ["outlet", "service", "firstName", "phone", "email"];
 
 /** Order of the fields on the page, for moving focus to the first error. */
-const FIELD_ORDER: Field[] = ["outlet", "service", "name", "phone", "email", "when", "message"];
+const FIELD_ORDER: Field[] = [
+  "outlet",
+  "service",
+  "firstName",
+  "lastName",
+  "phone",
+  "email",
+  "message",
+];
 
 function VisitForm() {
   const id = useId();
@@ -170,14 +178,28 @@ function VisitForm() {
   const complete = (field: Field) =>
     VALIDATED.includes(field) && Boolean(values[field].trim()) && !passing[field];
 
-  /** "Required" / "Optional", with the completion tick beside it. The tick
-      is always in the layout (hidden until earned), so nothing moves. */
+  /** The label's words, with an asterisk on required fields (the controls
+      carry aria-required, so the mark itself is not read out). */
+  const name = (text: string, required: boolean) => (
+    <span>
+      {text}
+      {required ? (
+        <span className="fvp-required" aria-hidden="true">
+          {copy.requiredMark}
+        </span>
+      ) : null}
+    </span>
+  );
+
+  /** "Optional" on optional fields, and the completion tick on validated
+      ones. The tick is always in the layout (hidden until earned), so
+      nothing moves. */
   const tag = (required: boolean, field: Field) => (
     <span className="fvp-tag">
       {VALIDATED.includes(field) ? (
         <Check className="fvp-tick" data-on={complete(field) || undefined} aria-hidden="true" />
       ) : null}
-      {required ? copy.required : copy.optional}
+      {required ? null : copy.optional}
     </span>
   );
 
@@ -185,10 +207,10 @@ function VisitForm() {
     const rows: [string, string][] = [
       [copy.fields.outlet.label, label(outletOptions, values.outlet)],
       [copy.fields.service.label, label(serviceOptions, values.service)],
-      [copy.fields.name.label, values.name],
+      [copy.fields.firstName.label, values.firstName],
+      [copy.fields.lastName.label, values.lastName],
       [copy.fields.phone.label, values.phone],
       [copy.fields.email.label, values.email],
-      [copy.fields.when.label, values.when],
       [copy.fields.message.label, values.message],
     ];
     return (
@@ -221,13 +243,15 @@ function VisitForm() {
 
   return (
     <form className="fvp-form" ref={formRef} onSubmit={submit} noValidate>
+      <p className="fvp-required-note">{copy.requiredNote}</p>
       <div className="fvp-field" data-complete={complete("outlet") || undefined}>
         <label id={`${id}-outlet-label`} htmlFor={`${id}-outlet`}>
-          {copy.fields.outlet.label} {tag(true, "outlet")}
+          {name(copy.fields.outlet.label, true)} {tag(true, "outlet")}
         </label>
         <Select value={values.outlet} onValueChange={(value) => set("outlet", value)}>
           <SelectTrigger
             {...describe("outlet")}
+            aria-required="true"
             aria-labelledby={`${id}-outlet-label`}
             className="arrange-control arrange-trigger"
           >
@@ -246,11 +270,12 @@ function VisitForm() {
 
       <div className="fvp-field" data-complete={complete("service") || undefined}>
         <label id={`${id}-service-label`} htmlFor={`${id}-service`}>
-          {copy.fields.service.label} {tag(true, "service")}
+          {name(copy.fields.service.label, true)} {tag(true, "service")}
         </label>
         <Select value={values.service} onValueChange={(value) => set("service", value)}>
           <SelectTrigger
             {...describe("service", true)}
+            aria-required="true"
             aria-labelledby={`${id}-service-label`}
             className="arrange-control arrange-trigger"
           >
@@ -271,24 +296,42 @@ function VisitForm() {
       </div>
 
       <div className="fvp-pair">
-        <div className="fvp-field" data-complete={complete("name") || undefined}>
-          <label htmlFor={`${id}-name`}>
-            {copy.fields.name.label} {tag(true, "name")}
+        <div className="fvp-field" data-complete={complete("firstName") || undefined}>
+          <label htmlFor={`${id}-firstName`}>
+            {name(copy.fields.firstName.label, true)} {tag(true, "firstName")}
           </label>
           <input
-            {...describe("name")}
+            {...describe("firstName")}
             className="arrange-control fvp-input"
             type="text"
-            autoComplete="name"
-            value={values.name}
-            onChange={(event) => set("name", event.target.value)}
+            autoComplete="given-name"
+            required
+            value={values.firstName}
+            onChange={(event) => set("firstName", event.target.value)}
           />
-          {under("name")}
+          {under("firstName")}
         </div>
 
+        <div className="fvp-field">
+          <label htmlFor={`${id}-lastName`}>
+            {name(copy.fields.lastName.label, false)} {tag(false, "lastName")}
+          </label>
+          <input
+            {...describe("lastName")}
+            className="arrange-control fvp-input"
+            type="text"
+            autoComplete="family-name"
+            value={values.lastName}
+            onChange={(event) => set("lastName", event.target.value)}
+          />
+          {under("lastName")}
+        </div>
+      </div>
+
+      <div className="fvp-pair">
         <div className="fvp-field" data-complete={complete("phone") || undefined}>
           <label htmlFor={`${id}-phone`}>
-            {copy.fields.phone.label} {tag(true, "phone")}
+            {name(copy.fields.phone.label, true)} {tag(true, "phone")}
           </label>
           <input
             {...describe("phone", true)}
@@ -296,47 +339,33 @@ function VisitForm() {
             type="tel"
             inputMode="tel"
             autoComplete="tel"
+            required
             value={values.phone}
             onChange={(event) => set("phone", event.target.value)}
           />
           {under("phone", copy.fields.phone.hint)}
         </div>
-      </div>
 
-      <div className="fvp-pair">
         <div className="fvp-field" data-complete={complete("email") || undefined}>
           <label htmlFor={`${id}-email`}>
-            {copy.fields.email.label} {tag(false, "email")}
+            {name(copy.fields.email.label, true)} {tag(true, "email")}
           </label>
           <input
             {...describe("email")}
             className="arrange-control fvp-input"
             type="email"
             autoComplete="email"
+            required
             value={values.email}
             onChange={(event) => set("email", event.target.value)}
           />
           {under("email")}
         </div>
-
-        <div className="fvp-field">
-          <label htmlFor={`${id}-when`}>
-            {copy.fields.when.label} {tag(false, "when")}
-          </label>
-          <input
-            {...describe("when", true)}
-            className="arrange-control fvp-input"
-            type="text"
-            value={values.when}
-            onChange={(event) => set("when", event.target.value)}
-          />
-          {under("when", copy.fields.when.hint)}
-        </div>
       </div>
 
       <div className="fvp-field">
         <label htmlFor={`${id}-message`}>
-          {copy.fields.message.label} {tag(false, "message")}
+          {name(copy.fields.message.label, false)} {tag(false, "message")}
         </label>
         <textarea
           {...describe("message", true)}

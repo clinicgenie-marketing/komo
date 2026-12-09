@@ -130,17 +130,21 @@ if (!reportOnly) {
           .map(([w, url]) => `${url} ${w}w`)
           .join(", ")}" imagesizes="${m.preload.sizes}" />`,
     );
-  const html = readFileSync(indexPath, "utf8");
-  const start = "<!-- media:preload -->";
-  const end = "<!-- /media:preload -->";
-  if (html.includes(start) && html.includes(end)) {
-    const next = html.replace(
-      new RegExp(`${start}[\\s\\S]*?${end}`),
-      `${start}\n${preloads.join("\n")}\n    ${end}`,
-    );
-    if (next !== html) writeFileSync(indexPath, next);
-  } else if (preloads.length) {
-    console.warn("! index.html has no <!-- media:preload --> markers; preload not written");
+  // The homepage in both languages (the Chinese one: zh/index.html).
+  for (const page of [indexPath, path.join(root, "zh/index.html")]) {
+    if (!existsSync(page)) continue;
+    const html = readFileSync(page, "utf8");
+    const start = "<!-- media:preload -->";
+    const end = "<!-- /media:preload -->";
+    if (html.includes(start) && html.includes(end)) {
+      const next = html.replace(
+        new RegExp(`${start}[\\s\\S]*?${end}`),
+        `${start}\n${preloads.join("\n")}\n    ${end}`,
+      );
+      if (next !== html) writeFileSync(page, next);
+    } else if (preloads.length) {
+      console.warn(`! ${path.relative(root, page)} has no <!-- media:preload --> markers; preload not written`);
+    }
   }
 }
 

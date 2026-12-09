@@ -161,11 +161,15 @@ export function FirstInvitation() {
       />
 
       <div className="fvi-copy">
-        <p className="hero-eyebrow fvi-eyebrow">{intro.eyebrow}</p>
-        <h1 className="fvi-title" id="fvp-h1">
-          {page.h1[0]} <br className="fvi-break" />
-          {page.h1[1]}
+        {/* The H1 is the eyebrow, at the eyebrow's size; the display line
+            below it is a paragraph (as on the treatment pages). */}
+        <h1 className="hero-eyebrow fvi-eyebrow" id="fvp-h1">
+          {page.h1}
         </h1>
+        <p className="fvi-title">
+          {intro.title[0]} <br className="fvi-break" />
+          {intro.title[1]}
+        </p>
         <p className="fvi-lead">{intro.lead}</p>
         <div className="fvi-action">
           <a className="session-request" href={intro.action.href} onClick={glide}>

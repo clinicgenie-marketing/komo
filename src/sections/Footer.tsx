@@ -24,6 +24,8 @@ import {
   footerGroups,
   legalLinks,
 } from "@/content/footer";
+import { localHref } from "@/content/routes";
+import { ui } from "@/content/ui";
 
 export function SiteFooter() {
   return (
@@ -31,14 +33,14 @@ export function SiteFooter() {
       <Motif name="leaves" className="motif-corner motif-corner-left" />
       <Motif name="corner" className="motif-corner" />
       <div className="footer-inner">
-        <a className="footer-brand" href="/" aria-label={`${FOOTER_NAME}, home`}>
+        <a className="footer-brand" href={localHref("/")} aria-label={ui.homeLabel}>
           <span className="wordmark footer-wordmark" aria-hidden="true" />
           <span className="footer-place" aria-hidden="true">
             {FOOTER_PLACE}
           </span>
         </a>
 
-        <nav className="footer-nav" aria-label="Footer">
+        <nav className="footer-nav" aria-label={ui.footerNav}>
           {footerGroups.map((group) => (
             <div key={group.title} className="footer-group">
               <h2>{group.title}</h2>
@@ -54,7 +56,7 @@ export function SiteFooter() {
         </nav>
 
         {legalLinks.length > 0 && (
-          <ul className="footer-legal" aria-label="Legal">
+          <ul className="footer-legal" aria-label={ui.legalNav}>
             {legalLinks.map((link) => (
               <li key={link.label}>
                 <a {...sharedLinkProps(link.href)}>{link.label}</a>

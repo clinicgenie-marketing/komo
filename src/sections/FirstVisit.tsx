@@ -35,6 +35,7 @@ import {
   visitPhotos,
   type VisitPhoto,
 } from "@/content/firstVisit";
+import { fill, ui } from "@/content/ui";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -297,7 +298,7 @@ function ArcCarousel({
   // Announce the photograph once the visitor has moved the carousel.
   useEffect(() => {
     if (!interacted.current) return;
-    setAnnounce(`Step ${active + 1} of ${photos.length}: ${photos[active].caption}`);
+    setAnnounce(`${fill(ui.step, { n: active + 1, total: photos.length })} ${photos[active].caption}`);
   }, [active, photos]);
 
   // Mouse drag (touch and trackpads use native scrolling). Snapping is paused
@@ -363,7 +364,7 @@ function ArcCarousel({
             className={`arc-slide${index === active ? " is-active" : ""}`}
             role="group"
             aria-roledescription="slide"
-            aria-label={`${index + 1} of ${photos.length}: ${photo.caption}`}
+            aria-label={`${fill(ui.ofTotal, { n: index + 1, total: photos.length })}: ${photo.caption}`}
           >
             <article className="arc-card">
               <div className="arc-photo">
@@ -394,7 +395,7 @@ function ArcCarousel({
       </div>
 
       <div className="arc-controls">
-        <span className="arc-hint">{coarse ? "Swipe to explore" : "Drag to explore"}</span>
+        <span className="arc-hint">{coarse ? ui.swipe : ui.drag}</span>
         <button
           type="button"
           className="arc-button arc-prev"

@@ -85,7 +85,7 @@
 /* After the copy: the primary action and the related pages. */
 .pol-closing {
   align-items: center;
-  border-top: 1px solid rgb(52 70 58 / 0.16);
+  border-top: 1px solid rgb(from var(--green) r g b / 0.16);
   display: flex;
   flex-wrap: wrap;
   gap: 8px 28px;

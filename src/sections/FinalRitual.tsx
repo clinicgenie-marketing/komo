@@ -32,6 +32,7 @@ import { Motif } from "@/components/Motif";
 import { linkProps } from "@/content/routes";
 import { mediaUrl } from "@/lib/media";
 import { createWaterRipple } from "@/lib/waterRipple";
+import { ui } from "@/content/ui";
 
 /** The one frosted botanical ground shared with the footer
     (public/images/home), served from its optimised copy. */
@@ -54,11 +55,11 @@ export type FinalRitualInvitation = {
 
 /** The homepage's invitation (the default). */
 const DEFAULT_INVITATION: FinalRitualInvitation = {
-  eyebrow: "A moment for you",
-  heading: ["Let everything else", "wait a little."],
-  body: ["Warm water. Gentle touch. Thoughtful care.", "A moment that belongs entirely to you."],
-  cta: { label: "Request a visit", href: "/contact/#visit-form" },
-  micro: "Visiting for the first time? We’ll guide you.",
+  eyebrow: ui.ritual.eyebrow,
+  heading: ui.ritual.heading,
+  body: ui.ritual.body,
+  cta: { label: ui.ritual.cta, href: "/contact/#visit-form" },
+  micro: ui.ritual.micro,
 };
 
 /**

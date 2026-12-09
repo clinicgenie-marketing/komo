@@ -51,10 +51,12 @@ export type TravelMode = keyof typeof ICONS;
 /** Picks the icon from a label such as "By taxi or private hire". */
 export function travelMode(label: string): TravelMode | null {
   const l = label.toLowerCase();
-  if (l.includes("mrt") || l.includes("train")) return "mrt";
-  if (l.includes("bus")) return "bus";
-  if (l.includes("taxi") || l.includes("private hire")) return "taxi";
-  if (l.includes("car") || l.includes("drive")) return "car";
+  // English, then the Chinese site's words (src/content/zh/GLOSSARY.md).
+  if (l.includes("mrt") || l.includes("train") || l.includes("地铁")) return "mrt";
+  if (l.includes("bus") || l.includes("巴士")) return "bus";
+  if (l.includes("taxi") || l.includes("private hire") || l.includes("出租车") || l.includes("私召车"))
+    return "taxi";
+  if (l.includes("car") || l.includes("drive") || l.includes("自驾") || l.includes("驾车")) return "car";
   return null;
 }
 

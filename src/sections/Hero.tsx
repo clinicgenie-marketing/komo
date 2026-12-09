@@ -72,6 +72,7 @@ import { SIZES, mediaUrl, responsive } from "@/lib/media";
 import { Volume2, VolumeX } from "lucide-react";
 import { setWaterfallLevel, startWaterfall, stopWaterfall } from "@/lib/waterfallSound";
 import { createSteam, type Steam, type SteamInput } from "@/lib/steam";
+import { ui } from "@/content/ui";
 
 /**
  * Opt-in waterfall ambience (src/lib/waterfallSound.ts). Off until the
@@ -117,8 +118,8 @@ function SoundToggle({ sectionRef }: { sectionRef: React.RefObject<HTMLElement |
       }}
     >
       {on ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}
-      <span>{on ? "Sound on" : "Sound off"}</span>
-      <span className="visually-hidden">: waterfall ambience</span>
+      <span>{on ? ui.soundOn : ui.soundOff}</span>
+      <span className="visually-hidden">{ui.ambience}</span>
     </button>
   );
 }

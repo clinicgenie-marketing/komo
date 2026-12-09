@@ -1,83 +1,77 @@
 /* ---------------------------------------------------------------------------
- * KOMO palette: Botanical Harmony, "organic experiential luxury" (approved
- * 2 December 2026). Source: instructions/brand/KOMO_COLOUR_STYLE_GUIDE.md.
+ * KOMO palette: the official KOMO brand colours (aligned 9 December 2026),
+ * "organic experiential luxury". Values are the client-supplied extractions
+ * from the KOMO Brand Overview (April 2026, "BO") and the KOMO Treatment
+ * Menu (2026, "TM"); see instructions/brand/KOMO_COLOUR_STYLE_GUIDE.md.
  * Active through <html data-palette="ivory"> (index.html). The earlier
  * dark-green-led palette (the :root tokens in index.css) remains underneath
  * and can be viewed with ?palette=classic (src/main.tsx).
  *
- *   Deep Botanical Green  #35463A  headings, navigation, primary CTA, controls
- *   Natural Ivory         #F5EDE1  page canvas, transitional backgrounds
- *   Soft Linen            #FAF5EB  panels, cards, glass, text on dark
- *   Natural Sand          #DFD3BD  first-visit section, warm surfaces
- *   Botanical Mist        #D8DFD0  selected botanical surfaces
- *   Forest Charcoal       #303B31  (formerly body text)
- *   Water Ritual          #586B4D  body and supporting text (--body-text)
+ *   Deep Forest Green  #273F31  headings, navigation, primary CTA, icons, lines (BO)
+ *   Warm Cream         #FDF8EE  page canvas, main backgrounds (BO)
+ *   #FEFDF9                     panels, cards, glass, text on dark (BO embedded)
+ *   Earth Brown        #6E5A4A  body text, h3 and eyebrows, functional lines (BO)
+ *   Olive Green        #5F6E5C  h2 and h4, Water Ritual CTA layer (TM)
+ *   Pale Sage          #D5DCC9  botanical surfaces (BO)
+ *   Light Botanical Green #D3DCCA  selected states (TM treatment labels)
+ *   Charcoal           #38383A  supporting text (TM)
+ *   Natural Sand #DFD3BD and Taupe #B5A28B: no official equivalent; kept.
  *
  * Colour only: no layout, size, motion or content changes. Alpha colours keep
- * their existing opacity with the new channels:
- *   ivory 245 237 225 · linen 250 245 235 · olive 53 70 58 ·
- *   charcoal 48 59 49 · mist 216 223 208 · sand 223 211 189 ·
- *   taupe 181 162 139
+ * their existing opacity and take their channels from the tokens
+ * (rgb(from var(--token) r g b / alpha)).
  * ------------------------------------------------------------------------- */
 
 html[data-palette="ivory"] {
   /* Core surfaces and typography */
-  --ivory: #f5ede1;
-  --soft-cream: #faf5eb;
-  --olive: #35463a;
-  --charcoal: #303b31;
-  /* Body and supporting text, site-wide: dark sage (Water Ritual green,
-     about 5:1 on ivory). Headings, controls and the footer keep their own. */
-  /* Tuned 8 December 2026 for contrast and harmony, the hues kept:
-     paragraphs a step deeper than the h2s' dark sage (5.9:1 on ivory, AA
-     on Botanical Mist and Natural Sand too), so headings and text read as
-     two levels. */
-  --body-text: #4e5f44;
-  /* Selected states (the chosen category, tab, option and its dot):
-     Eucalyptus, a lighter green that reads apart from the deep green
-     controls and the dark sage text. */
+  --ivory: #fdf8ee;
+  --soft-cream: #fefdf9;
+  --olive: #273f31;
+  --charcoal: #38383a;
+  /* Body text, site-wide: Earth Brown (BO, headings and body text):
+     6.2:1 on Warm Cream, 4.6:1 on Pale Sage. On Natural Sand, text takes
+     Charcoal instead (below). */
+  --body-text: #6e5a4a;
+  /* Selected states (the chosen category, tab, option and its dot). */
   --selected-ink: var(--leaf-lime);
-  /* A selected item's words: the darkest leaf green (the h4 colour), as the
-     lime itself is too light for text (1.7:1). */
+  /* A selected item's words: the h4 colour, as the selected fill is too
+     light for text. */
   --selected-text: var(--h4-ink);
-  /* Leaf lime: sampled from the ginkgo leaves in the homepage hero
-     photograph (median of the leaf pixels). The secondary buttons' hover
-     fill, with a deep green label (5.1:1). Added at the client's request,
-     8 December 2026. */
-  --leaf-lime: #c6bb66;
-  /* Every h3 (card, step and question titles): golden brown, the darkest
-     warm shadow of the homepage hero photograph (hero 3, #876F48), tuned a
-     touch deeper so the small eyebrows and titles pass AA: 4.6:1 on ivory
-     (#6C593A on the sage sections, below). 8 December 2026. */
-  --h3-ink: #7d6743;
-  /* Every h4: the darkest leaf green of the homepage hero photographs
-     (hero 2's foliage, #596415), its saturation brought down to the golden
-     brown's so the two sit together: 5.5:1 on ivory. 8 December 2026. */
-  --h4-ink: #5d6336;
-  /* Every h2, and the homepage hero's title: the paragraph dark sage
-     (#586B4D, Water Ritual). 8 December 2026. */
+  /* The selected fill and the secondary buttons' hover fill: Light
+     Botanical Green (TM, treatment labels), with a Deep Forest Green label
+     (8.1:1). The token keeps its earlier name. */
+  --leaf-lime: #d3dcca;
+  /* Every h3 (card, step and question titles): Earth Brown (BO, headings),
+     6.2:1 on Warm Cream, 4.6:1 on Pale Sage. */
+  --h3-ink: #6e5a4a;
+  /* Every h4: Olive Green (TM, main headings and text), 5.1:1 on Warm Cream. */
+  --h4-ink: #5f6e5c;
+  /* Every h2, and the homepage hero's title: Olive Green (TM). */
   --h2-ink: var(--water-ritual);
-  /* Every eyebrow (the small uppercase line above a heading): the h3
-     golden brown (#876F48). 8 December 2026. */
+  /* Every eyebrow (the small uppercase line above a heading): as the h3s. */
   --eyebrow-ink: var(--h3-ink);
-  /* Footer only: a darker green than the body text's forest charcoal. */
-  --footer-green: #1f2a22;
-  --sage: #d8dfd0;
+  /* Footer: Deep Forest Green. */
+  --footer-green: var(--green);
+  --sage: #d5dcc9;
   --sunlit-sand: #dfd3bd;
 
   /* Supporting colours */
   --taupe: #b5a28b;
   --stone: var(--taupe);
-  --water-ritual: #586b4d;
-  --functional-line: #796a55;
-  --focus-bronze: #795f45;
+  /* Water Ritual CTA layer: Olive Green, 5.1:1 under its cream label. */
+  --water-ritual: #5f6e5c;
+  /* Essential outlines and keyboard focus: Earth Brown, 4.4:1 or more on
+     every light surface. */
+  --functional-line: #6e5a4a;
+  --focus-bronze: var(--functional-line);
 
-  /* Product-inspired accents */
-  --accent-eucalyptus: #849581;
+  /* Accents: botanical linework in Grey Sage (BO p.13); dividers and
+     product markers in Muted Olive (TM); the packaging-led accents kept. */
+  --accent-eucalyptus: #7a8477;
   --accent-mineral: #99bcb5;
   --accent-lavender: #a39aa6;
   --accent-amber: #b98658;
-  --accent-botanical: #919677;
+  --accent-botanical: #8e938b;
 
   /* Provisional category surfaces (defined for future use only) */
   --mist-eucalyptus: #e4e9df;
@@ -86,14 +80,14 @@ html[data-palette="ivory"] {
   --mist-amber: #ede1d1;
 
   /* The current homepage's own tokens, mapped by role:
-     --green  fixed ink / primary fill  -> Deep Botanical Green
-     --cream  text on dark, light panels -> Soft Linen
-     --warm-ivory  page canvas           -> Natural Ivory
-     --sage-soft   botanical surface     -> Botanical Mist */
-  --green: #35463a;
-  --cream: #faf5eb;
-  --warm-ivory: #f5ede1;
-  --sage-soft: #d8dfd0;
+     --green  fixed ink / primary fill  -> Deep Forest Green
+     --cream  text on dark, light panels -> #FEFDF9
+     --warm-ivory  page canvas           -> Warm Cream
+     --sage-soft   botanical surface     -> Pale Sage */
+  --green: #273f31;
+  --cream: #fefdf9;
+  --warm-ivory: #fdf8ee;
+  --sage-soft: #d5dcc9;
 }
 
 /* Ivory is the dominant background; body text in forest charcoal. */
@@ -150,11 +144,11 @@ html[data-palette="ivory"] :is(.session-request, .arrange-button):focus-visible 
 
 /* 00 Header: mist glass bar, ivory menu, linen booking panel. */
 html[data-palette="ivory"] .site-header::after {
-  background: linear-gradient(180deg, rgb(216 223 208 / 0.5), rgb(216 223 208 / 0.42));
+  background: linear-gradient(180deg, rgb(from var(--sage) r g b / 0.5), rgb(from var(--sage) r g b / 0.42));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.45),
-    inset 0 -1px 0 rgb(53 70 58 / 0.08),
-    0 10px 30px rgb(48 59 49 / 0.14);
+    inset 0 -1px 0 rgb(from var(--green) r g b / 0.08),
+    0 10px 30px rgb(from var(--charcoal) r g b / 0.14);
 }
 
 /* The mist default would vanish on the light bar: the focus ring follows
@@ -164,14 +158,14 @@ html[data-palette="ivory"] .site-header .header-cta:focus-visible {
 }
 
 html[data-palette="ivory"] .menu-panel {
-  background: rgb(245 237 225 / 0.62);
+  background: rgb(from var(--warm-ivory) r g b / 0.62);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.5),
-    0 24px 60px rgb(48 59 49 / 0.18);
+    0 24px 60px rgb(from var(--charcoal) r g b / 0.18);
 }
 
 html[data-palette="ivory"] .menu-scrim {
-  background: rgb(53 70 58 / 0.14);
+  background: rgb(from var(--green) r g b / 0.14);
 }
 
 /* 01 Hero: photographs untouched. Ivory fallback beneath them, ivory veils,
@@ -184,9 +178,9 @@ html[data-palette="ivory"] .hero.is-still .hero-third {
 html[data-palette="ivory"] .hero-shade {
   background: radial-gradient(
     ellipse 60% 80% at 0% 66%,
-    rgb(245 237 225 / 0.62) 0%,
-    rgb(245 237 225 / 0.4) 42%,
-    rgb(245 237 225 / 0) 100%
+    rgb(from var(--warm-ivory) r g b / 0.62) 0%,
+    rgb(from var(--warm-ivory) r g b / 0.4) 42%,
+    rgb(from var(--warm-ivory) r g b / 0) 100%
   );
 }
 
@@ -194,10 +188,10 @@ html[data-palette="ivory"] .hero-shade {
   html[data-palette="ivory"] .hero-shade {
     background: linear-gradient(
       180deg,
-      rgb(245 237 225 / 0) 0%,
-      rgb(245 237 225 / 0) calc(var(--hero-photo-h) - 24svh),
-      rgb(245 237 225 / 0.55) calc(var(--hero-photo-h) - 12svh),
-      rgb(245 237 225 / 0.92) calc(var(--hero-photo-h) - 3svh),
+      rgb(from var(--warm-ivory) r g b / 0) 0%,
+      rgb(from var(--warm-ivory) r g b / 0) calc(var(--hero-photo-h) - 24svh),
+      rgb(from var(--warm-ivory) r g b / 0.55) calc(var(--hero-photo-h) - 12svh),
+      rgb(from var(--warm-ivory) r g b / 0.92) calc(var(--hero-photo-h) - 3svh),
       var(--ivory) var(--hero-photo-h)
     );
   }
@@ -218,7 +212,7 @@ html[data-palette="ivory"] .hero-h2 + .hero-approach-body {
 /* 00 Header over a dark ground (02 What brings you in?): the floating bar's
    glass deepens to botanical green and its controls turn to linen. */
 html[data-palette="ivory"] .site-header[data-layout="floating"][data-ground="dark"]::after {
-  background: rgb(53 70 58 / 0.6);
+  background: rgb(from var(--green) r g b / 0.6);
   border-color: rgb(255 255 255 / 0.22);
 }
 
@@ -287,8 +281,8 @@ html[data-palette="ivory"] .concerns .cshow-inset {
 
 /* 03 Sessions: linen glass panel over the treatment photograph. */
 html[data-palette="ivory"] .sessions-panel {
-  background: rgb(250 245 235 / 0.84);
-  box-shadow: 0 18px 50px rgb(48 59 49 / 0.12);
+  background: rgb(from var(--soft-cream) r g b / 0.84);
+  box-shadow: 0 18px 50px rgb(from var(--charcoal) r g b / 0.12);
 }
 
 /* The range photograph carries its own backdrop (#f0e5d6, the `backdrop`
@@ -354,15 +348,15 @@ html[data-palette="ivory"] .reviews {
 
 html[data-palette="ivory"] .reviews::before {
   background:
-    radial-gradient(ellipse 34% 46% at 22% 58%, rgb(216 223 208 / 0.55), transparent 70%),
-    radial-gradient(ellipse 30% 42% at 78% 46%, rgb(223 211 189 / 0.6), transparent 70%),
-    radial-gradient(ellipse 26% 36% at 52% 74%, rgb(216 223 208 / 0.35), transparent 70%);
+    radial-gradient(ellipse 34% 46% at 22% 58%, rgb(from var(--sage) r g b / 0.55), transparent 70%),
+    radial-gradient(ellipse 30% 42% at 78% 46%, rgb(from var(--sunlit-sand) r g b / 0.6), transparent 70%),
+    radial-gradient(ellipse 26% 36% at 52% 74%, rgb(from var(--sage) r g b / 0.35), transparent 70%);
 }
 
 /* The product cards' glass (.range-card in src/index.css). */
 html[data-palette="ivory"] .review-card {
-  background: rgb(250 245 235 / 0.58);
-  box-shadow: 0 10px 28px rgb(48 59 49 / 0.07);
+  background: rgb(from var(--soft-cream) r g b / 0.58);
+  box-shadow: 0 10px 28px rgb(from var(--charcoal) r g b / 0.07);
 }
 
 /* 09 Footer: deep green (darker than forest charcoal) with soft linen type,
@@ -377,7 +371,7 @@ html[data-palette="ivory"] .site-footer :focus-visible {
 }
 
 html[data-palette="ivory"] .footer-legal {
-  border-top-color: rgb(181 162 139 / 0.4);
+  border-top-color: rgb(from var(--taupe) r g b / 0.4);
 }
 
 html[data-palette="ivory"] .motif-corner {
@@ -391,8 +385,8 @@ html[data-palette="ivory"] .motif-corner {
 
 /* The dark sections become ivory: no role swap. */
 html[data-palette="ivory"] .tone-dark {
-  --ivory: #f5ede1;
-  --olive: #35463a;
+  --ivory: var(--warm-ivory);
+  --olive: var(--green);
   background: var(--ivory);
   color: var(--body-text, var(--charcoal));
 }
@@ -429,7 +423,7 @@ html[data-palette="ivory"] .hero-flow-copy .hero-support {
 }
 
 html[data-palette="ivory"] .sessions-left {
-  background: rgb(250 245 235 / 0.94);
+  background: rgb(from var(--soft-cream) r g b / 0.94);
 }
 
 html[data-palette="ivory"] .first-visit {
@@ -437,12 +431,12 @@ html[data-palette="ivory"] .first-visit {
 }
 
 html[data-palette="ivory"] .arc-card figcaption {
-  background: rgb(250 245 235 / 0.94);
+  background: rgb(from var(--soft-cream) r g b / 0.94);
   color: var(--body-text, var(--charcoal));
 }
 
 html[data-palette="ivory"] .ingredient img {
-  filter: drop-shadow(0 12px 18px rgb(48 59 49 / 0.18));
+  filter: drop-shadow(0 12px 18px rgb(from var(--charcoal) r g b / 0.18));
 }
 
 html[data-palette="ivory"] .outlets-view {
@@ -463,8 +457,25 @@ html[data-palette="ivory"] .outlet-panel--greatWorld {
   background: var(--sunlit-sand);
 }
 
+/* On Natural Sand, Earth Brown text falls short of AA (4.4:1): body text
+   takes Charcoal (7.9:1) and the h3s and eyebrows Deep Forest Green (7.7:1). */
+html[data-palette="ivory"]
+  :is(
+    .fv,
+    .first-visit,
+    .outlet-view--greatWorld,
+    .outlet-panel--greatWorld,
+    .fvp-preview-tag,
+    .loc-review-tag
+  ) {
+  --body-text: var(--charcoal);
+  --h3-ink: var(--olive);
+  --eyebrow-ink: var(--olive);
+  color: var(--body-text);
+}
+
 html[data-palette="ivory"] .outlet-contour {
-  color: rgb(250 245 235 / 0.55);
+  color: rgb(from var(--soft-cream) r g b / 0.55);
 }
 
 html[data-palette="ivory"] .review-portrait {
@@ -496,11 +507,11 @@ html[data-palette="ivory"] .arrange {
 }
 
 html[data-palette="ivory"] .arrange-veil {
-  background: rgb(216 223 208 / 0.8);
+  background: rgb(from var(--sage) r g b / 0.8);
 }
 
 html[data-palette="ivory"] .arrange-contour {
-  color: rgb(250 245 235 / 0.8);
+  color: rgb(from var(--soft-cream) r g b / 0.8);
 }
 
 html[data-palette="ivory"] .arrange-side {
@@ -553,15 +564,15 @@ html[data-palette="ivory"] .ritual .ritual-heading {
 html[data-palette="ivory"] :is(.range-callout, .range-panel, .arrange-menu, .fvp-form, .fvp-sent) {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
-  background: rgb(250 245 235 / 0.62);
+  background: rgb(from var(--soft-cream) r g b / 0.62);
   border: 1px solid rgb(255 255 255 / 0.6);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.55),
-    0 12px 28px rgb(48 59 49 / 0.08);
+    0 12px 28px rgb(from var(--charcoal) r g b / 0.08);
 }
 
 html[data-palette="ivory"] :is(.range-panel, .arrange-menu) {
-  background: rgb(250 245 235 / 0.8);
+  background: rgb(from var(--soft-cream) r g b / 0.8);
 }
 
 /* Every paragraph in the body-text sage (--body-text), the sage
@@ -621,28 +632,6 @@ html[data-palette="ivory"] .outlet-tab[aria-selected="true"] {
   color: var(--selected-text);
 }
 
-/* First Visit, the ritual dock: the chosen option, its dot and its ring. */
-html[data-palette="ivory"] .fvr-option:has(.fvr-input:checked) .fvr-icon {
-  color: var(--selected-ink);
-}
-
-html[data-palette="ivory"] .fvr-option:has(.fvr-input:checked) .fvr-name {
-  color: var(--selected-text);
-}
-
-html[data-palette="ivory"] .fvr-dot {
-  background: var(--selected-ink);
-  box-shadow: 0 0 0 3px rgb(from var(--selected-ink) r g b / 0.22);
-}
-
-html[data-palette="ivory"] .fvr-input:checked ~ .fvr-ring {
-  border-color: var(--selected-ink);
-}
-
-html[data-palette="ivory"] .fvr-ring::after {
-  background: var(--selected-ink);
-}
-
 /* First Visit, the chosen trial: its photograph's ring and its arch dot. */
 html[data-palette="ivory"] .fvp-selector .trials-card[data-chosen] .trials-photo {
   box-shadow:
@@ -657,12 +646,6 @@ html[data-palette="ivory"] .fvp-selector .trials-arch g[data-chosen] .trials-arc
 /* The language switch: the current language. */
 html[data-palette="ivory"] .lang-switch button[aria-pressed="true"] {
   color: var(--selected-text);
-}
-
-/* The ritual dock's icons rest in the deep green (they were Eucalyptus, the
-   selected colour now), so the chosen one reads apart. */
-html[data-palette="ivory"] .fvr-option:not(:has(.fvr-input:checked)) .fvr-icon {
-  color: var(--green);
 }
 
 /* The unselected neighbours of a selected item: deep green at nearly full
@@ -788,15 +771,8 @@ html[data-palette="ivory"]
   color: var(--eyebrow-ink);
 }
 
-/* On Botanical Mist (the sage leaf-ground sections) the h2 sage and the
-   golden brown each take their deeper step, keeping AA (5.1:1, 4.9:1). */
+/* On Pale Sage (the sage leaf-ground sections) the h2s take Earth Brown,
+   keeping AA (4.6:1); the h3s are Earth Brown already. */
 html[data-palette="ivory"] .has-leaf-ground {
   --h2-ink: var(--body-text);
-  --h3-ink: #6c593a;
-}
-
-/* The product cards' warmer linen: their names in the deeper golden brown
-   (4.5:1 and above). */
-html[data-palette="ivory"] .range-card {
-  --h3-ink: #6c593a;
 }

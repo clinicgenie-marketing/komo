@@ -3,9 +3,9 @@
  *
  * As the homepage's "The KOMO experience" (CareJourney.tsx): one photograph
  * across the full width, and the words in a floating glass card over its
- * left side (eyebrow, heading, paragraphs; option names, where the data
- * lists them, in green at their first mention; an action, where the copy
- * gives one). Phones: the photograph
+ * left side (eyebrow, heading, paragraphs; the options, where the data
+ * lists them, as a grid of boxes after the first paragraph; an action,
+ * where the copy gives one). Phones: the photograph
  * first, the card rising a little over its foot.
  *
  * Scroll (useScrollFrame, no state): the photograph drifts a little inside
@@ -22,24 +22,6 @@ import { travel, useScrollFrame } from "./useScrollFrame";
 
 const SIZES = "100vw";
 
-/** The paragraph, with each listed option's first mention in green. */
-function emphasise(text: string, options: string[], seen: Set<string>) {
-  if (!options.length) return text;
-  const names = [...options].sort((a, b) => b.length - a.length);
-  const pattern = new RegExp(
-    `(${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
-  );
-  return text.split(pattern).map((part, index) => {
-    if (!options.includes(part) || seen.has(part)) return <Fragment key={index}>{part}</Fragment>;
-    seen.add(part);
-    return (
-      <span key={index} className="tt-option">
-        {part}
-      </span>
-    );
-  });
-}
-
 export function TreatmentPersonalisation({
   section,
 }: {
@@ -52,7 +34,6 @@ export function TreatmentPersonalisation({
   const headingId = useId();
   const { photo } = section;
   const entry = mediaEntry(photo.image.src);
-  const seen = new Set<string>();
 
   useScrollFrame(frameRef, (rect, viewport) => {
     const image = imageRef.current;
@@ -91,7 +72,16 @@ export function TreatmentPersonalisation({
           {section.paragraphs.map((paragraph, index) => (
             <Fragment key={paragraph}>
               {index ? <span className="tt-rule" aria-hidden="true" /> : null}
-              <p className="tt-body">{emphasise(paragraph, section.options ?? [], seen)}</p>
+              <p className="tt-body">{paragraph}</p>
+              {/* The options as boxes, after the first paragraph (the
+                  benchmark: the Advanced Scalp Care page). */}
+              {index === 0 && section.options?.length ? (
+                <ul className="tt-option-boxes">
+                  {section.options.map((option) => (
+                    <li key={option}>{option}</li>
+                  ))}
+                </ul>
+              ) : null}
             </Fragment>
           ))}
           {section.cta ? (

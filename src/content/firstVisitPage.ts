@@ -11,8 +11,10 @@
  * and `pick`, the labels of the voucher preview this page shows until a
  * real voucher system exists. The card issues no reference: it says so.
  */
+import { localise } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
-import { orchardTrialRequest, orchardTrials } from "@/content/orchardTrials";
+import { orchardTrials } from "@/content/orchardTrials";
+import type { FinalRitualInvitation } from "@/sections/FinalRitual";
 import type { TreatmentId } from "@/content/treatments";
 
 export type FirstVisitTrial = {
@@ -60,27 +62,29 @@ const trial = (
     category,
     image: source.image,
     focus: source.focus,
-    request: orchardTrialRequest(category, source.name),
+    // The visitor chooses the outlet on the form (every outlet, not
+    // Orchard alone: the owner, 9 December 2026).
+    request: `/contact/?service=${category}&message=${encodeURIComponent(`${source.name} (first visit trial)`)}#visit-form`,
     ...copy,
   };
 };
 
 export const trials: FirstVisitTrial[] = [
-  trial("signature", "scalp-care", {
-    short: "Signature",
-    heading: "I want to talk about my scalp",
-    headingLines: ["I want to talk", "about my scalp"],
-    body: "Choose Signature Scalp Care. Tell your consultant what you notice between washes, then discuss one of six care options. A useful starting point if your roots feel oily, your scalp feels tight or you’re unsure which formula to choose.",
-    duration: "45 minutes",
-    price: "S$58 first visit",
-    usual: "Usual S$198",
-    choose: "Choose Signature",
+  trial("advanced", "scalp-care", {
+    short: "Advanced",
+    heading: "My scalp concern keeps coming back",
+    headingLines: ["My scalp concern", "keeps coming back"],
+    body: "Choose Advanced Scalp Care. Based on your scalp’s condition, one of four targeted directions is selected: Oil Rebalancing, Sensitivity Relief, Dandruff Control & Itch Relief or Hair Thinning Control.",
+    duration: "60 minutes",
+    price: "S$88 first visit",
+    usual: "Usual S$368",
+    choose: "Choose Advanced",
   }),
   trial("waterfall", "scalp-spa", {
     short: "Waterfall",
     heading: "I’d like a warm waterfall head massage",
     headingLines: ["I’d like a warm waterfall", "head massage"],
-    body: "Choose Aromatic Waterfall Relaxing Scalp Spa. Aromatherapy, waterfall massage and warm steam make this the choice for time at the basin.",
+    body: "Choose Aromatic Waterfall Relaxing Scalp Spa for aromatherapy, waterfall massage and warm steam at the basin.",
     duration: "50 minutes",
     price: "S$58 first visit",
     usual: "Usual S$198",
@@ -90,7 +94,7 @@ export const trials: FirstVisitTrial[] = [
     short: "Moisturising Cuticle",
     heading: "My hair feels rough through the ends",
     headingLines: ["My hair feels rough", "through the ends"],
-    body: "Choose Moisturising Cuticle Hair Care for dryness and frizz along the lengths. Show us where your hair starts to catch when you run your fingers through it.",
+    body: "Choose Moisturising Cuticle Hair Care for dryness and frizz along the lengths. Show us where your hair starts to catch.",
     duration: "65 minutes",
     price: "S$88 first visit",
     usual: "Usual S$288",
@@ -98,11 +102,11 @@ export const trials: FirstVisitTrial[] = [
   }),
 ];
 
-/** The selector's order (02.02): Signature in the middle, between
+/** The selector's order (02.02): Advanced in the middle, between
     Waterfall and hair care. Elsewhere the trials keep the order above. */
 export const selectorTrials: FirstVisitTrial[] = [
   "waterfall",
-  "signature",
+  "advanced",
   "moisturising-cuticle",
 ].map((id) => trials.find((item) => item.id === id)!);
 
@@ -112,12 +116,14 @@ export const VOUCHER_ID = "voucher";
 
 export const firstVisitPage = {
   /* 02.01 The First Invitation V2.0 (src/sections/first-visit/FirstInvitation.tsx) */
-  /** The H1, in its two-line desktop composition; one sentence on phones. */
-  h1: ["Your first visit to", "KOMO Orchard"],
+  /** The H1, set small as the eyebrow (in capitals), as on the treatment
+      pages. */
+  h1: "Your first visit with KOMO",
   intro: {
-    /** Set in small capitals above the H1. */
-    eyebrow: "Your first ritual",
-    lead: "Two of our first visits are S$58. One starts with what you want for your scalp. The other is about the feel of warm water moving through your hair. Here’s how to choose between them, and when to choose hair care instead.",
+    /** The display line beneath the H1 (a paragraph), in its two-line
+        desktop composition; one line on phones. */
+    title: ["Step into KOMO,", "feel the difference"],
+    lead: "Your first visit to KOMO begins with understanding your scalp. Discover the right scalp treatment for your needs and when to complement your ritual with hair care.",
     action: { label: "Find my first visit trial", href: `#${SELECTOR_ID}` },
     /**
      * TEMPORARY PHOTOGRAPH. The approved one ("The Human Touch": a KOMO
@@ -136,7 +142,7 @@ export const firstVisitPage = {
 
   /* 02.02 The Ritual Selector V2.0 */
   selector: {
-    heading: "Which Orchard trial fits what I want?",
+    heading: "Which first visit trial fits what I want?",
   },
 
   /* 02.03 The Voucher Ritual V1.0 */
@@ -148,22 +154,20 @@ export const firstVisitPage = {
     journey: ["Choose your trial", "Save your reference", "Request a visit"],
     art: {
       eyebrow: "Your first visit",
-      title: "The Orchard Ritual",
-      place: "LANDMARK Orchard",
+      title: "The KOMO Ritual",
+      place: "KOMO Outlets",
       tag: "Voucher preview",
       note: "Illustrative only",
     },
     heading: "How does the first visit voucher work?",
-    body: "Choose your session and we’ll show you the voucher for that trial price at Orchard. Save the reference, then tell us when you would like to come. Your appointment is confirmed when the Orchard team confirms your treatment, date and time.",
+    body: "Choose your preferred treatment, save your trial voucher reference and request a visit to a KOMO outlet. Our team will confirm your treatment, date and time.",
     action: "Find my voucher",
     // NOT IN P002: the preview card's labels (see the note at the top).
     card: {
       tag: "Preview only",
-      eyebrow: "KOMO Orchard · First visit voucher",
-      at: "LANDMARK Orchard, 501 Orchard Road, #03-03A, Singapore 238880",
-      referenceLabel: "Reference",
-      reference: "Not issued in this preview",
-      note: "In the live site, your voucher reference appears here.",
+      eyebrow: "KOMO · First visit voucher",
+      // Every outlet, not one (the owner, 9 December 2026).
+      at: "KOMO Outlets",
       request: "Tell us when you would like to come",
     },
   },
@@ -188,33 +192,41 @@ export const firstVisitPage = {
       {
         question: "How much time should I set aside?",
         answer:
-          "Allow 45 minutes for the Signature session, 50 for Waterfall or 65 for Moisturising Cuticle Hair Care. Ask Orchard about the full appointment time when arranging your visit.",
+          "Allow 60 minutes for the Advanced session, 50 for Waterfall or 65 for Moisturising Cuticle Hair Care. Ask your outlet about the full appointment time when arranging your visit.",
       },
       {
         question: "Where can I use my voucher?",
         answer:
-          "At LANDMARK Orchard, 501 Orchard Road, #03-03A, Singapore 238880. Holland Village and Great World City are coming soon. If you know Orchard Road from the days of Wheelock Place, it’s the same building.",
-        // The Orchard card on /locations/, its "Getting here" opened.
+          "At any of our KOMO outlets: LANDMARK Orchard, One Holland Village and Great World City.",
+        // Every outlet, not Orchard alone (the owner, 9 December 2026).
         link: {
-          label: "See Orchard MRT and bus directions",
-          href: "/locations/#loc-landmark-orchard",
+          label: "Find a KOMO outlet",
+          href: "/locations/",
         },
       },
     ] as { question: string; answer: string; link?: { label: string; href: string } }[],
   },
 
-  /* 02.05 Your Ritual Awaits V1.0 */
-  ready: {
-    // From the 02.05 V1.0 brief (not in P002).
+  /* 02.05 Your Ritual Awaits: the closing, in the Final Ritual's own
+     layout as on every other page (the owner, 9 December 2026: one
+     request, no third trial choice). The eyebrow and heading from the
+     02.05 V1.0 brief; the body is PROVISIONAL, pending approved copy. */
+  closing: {
     eyebrow: "Your Ritual Awaits",
-    heading: "Already know your choice?",
-    body: "Select your trial and we’ll carry it into your request. You can change your choice before your voucher is issued.",
-    action: "Choose my Orchard trial",
-  },
+    heading: ["Already know your choice?"],
+    body: [
+      "Request a visit and tell us which trial you’d like. Your outlet will confirm your treatment, date and time.",
+    ],
+    cta: { label: "Request a visit", href: "/contact/#visit-form" },
+    link: { label: "Compare the trials", href: `#${SELECTOR_ID}` },
+  } satisfies FinalRitualInvitation,
 
-  // NOT IN P002: the trial choice shared by 02.03 and 02.05.
+  // NOT IN P002: the message when "Find my voucher" (02.03) is pressed
+  // with no trial chosen.
   pick: {
-    legend: "Your Orchard trial",
     missing: "Choose a trial first.",
   },
 };
+
+// The Chinese site (src/content/i18n.ts).
+localise({ trials, selectorTrials, SELECTOR_ID, VOUCHER_ID, firstVisitPage });

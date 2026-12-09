@@ -3,21 +3,29 @@
  *
  * The list of pages, and which of them are public in the current launch
  * phase, is src/content/launch.ts: open a page there and its links appear
- * everywhere. A link whose page is not in the build keeps its exact
- * destination in the page data and is not offered to the visitor:
- *   - in a public build it is removed (menus, footer, cards, CTAs);
- *   - in development and the private build, where every built page is
- *     present, a link to a page that does not exist yet is shown as plain,
- *     non-clickable text, so a layout review has no dead ends.
+ * everywhere. A link whose page is not live (not open at LAUNCH_PHASE)
+ * keeps its exact destination in the page data and is still shown, as
+ * greyed, non-clickable text (the owner, 9 December 2026), in every build
+ * and in development alike. Development still serves every built page at
+ * its address, for review.
  *
  * Destinations: docs/content/CTA_Destination_Map.csv.
  */
+import { enPath, isZh, isZhPath, zhPath } from "@/content/i18n";
 import { launchPages } from "@/content/launch";
 
 /** Development and the private build (`pnpm build:all`): every built page. */
 export const SHOW_ALL_PAGES = import.meta.env.DEV || import.meta.env.VITE_SHOW_ALL_PAGES === "true";
 
 const BUILT = new Set(launchPages(SHOW_ALL_PAGES).map((page) => page.path));
+
+/** The live pages: open at LAUNCH_PHASE (src/content/launch.ts), less those
+    whose links are off (`linksOff`). */
+const LIVE = new Set(
+  launchPages(false)
+    .filter((page) => !page.linksOff)
+    .map((page) => page.path),
+);
 
 /**
  * Phase 03 policy pages (/privacy/, /website-terms/, /booking-terms/) are
@@ -30,6 +38,30 @@ export const POLICY_PREVIEW = import.meta.env.DEV;
 export const POLICY_ROUTES = ["/privacy/", "/website-terms/", "/booking-terms/"] as const;
 if (POLICY_PREVIEW) for (const route of POLICY_ROUTES) BUILT.add(route);
 
+/**
+ * On the Chinese site (src/content/i18n.ts), an internal link leads to its
+ * page's Chinese twin where one is built, and to the English page where
+ * there is none yet. On the English site, links are left as written.
+ */
+export function localHref(href: string) {
+  if (!isZh || !href.startsWith("/") || isZhPath(href)) return href;
+  const cut = href.search(/[?#]/);
+  const path = cut < 0 ? href : href.slice(0, cut);
+  const rest = cut < 0 ? "" : href.slice(cut);
+  const twin = zhPath(path);
+  return LIVE.has(twin) ? twin + rest : href;
+}
+
+/** The homepage, in either language. */
+const onHome = () => enPath(window.location.pathname) === "/";
+
+/** True when `href` leads to a live page (query and anchor ignored). */
+export function isLive(href: string) {
+  if (/^(https?:|mailto:|tel:)/.test(href)) return true;
+  if (href.startsWith("#")) return true;
+  return LIVE.has(href.split(/[?#]/)[0]);
+}
+
 /** True when `href` leads to a page in this build (query and anchor ignored). */
 export function isBuilt(href: string) {
   if (/^(https?:|mailto:|tel:)/.test(href)) return true;
@@ -38,22 +70,18 @@ export function isBuilt(href: string) {
 }
 
 /**
- * Anchor props: a real link when its page is in the build. Otherwise, in a
- * public build, the anchor is taken off the page (`hidden`, no destination
- * in the markup; index.css, [data-hidden-link], also closes the gap it
- * leaves); in a review build it stays as inert text.
+ * Anchor props: a real link when its page is live; otherwise greyed text
+ * with no destination (index.css, [data-pending]), still on the page.
  */
 export function linkProps(href: string) {
-  if (isBuilt(href)) return { href };
-  return SHOW_ALL_PAGES
-    ? { "aria-disabled": true, "data-pending": href }
-    : { hidden: true, "data-hidden-link": "" };
+  if (isLive(href)) return { href: localHref(href) };
+  return { "aria-disabled": true, "data-pending": href };
 }
 
-/** A list of links (a menu, a footer column) without the ones whose pages
-    are not public. Review builds keep them all. */
+/** A list of links (a menu, a footer column). Every link is kept: one whose
+    page is not live is shown disabled by linkProps. */
 export function publicLinks<T extends { href: string }>(links: T[]): T[] {
-  return SHOW_ALL_PAGES ? links : links.filter((link) => isBuilt(link.href));
+  return links;
 }
 
 /**
@@ -64,7 +92,7 @@ export function publicLinks<T extends { href: string }>(links: T[]): T[] {
  */
 export function sharedLinkProps(href: string | undefined) {
   if (!href) return { href };
-  if (window.location.pathname === "/") return href.startsWith("#") ? { href } : linkProps(href);
+  if (onHome()) return href.startsWith("#") ? { href } : linkProps(href);
   return linkProps(href.startsWith("#") ? `/${href}` : href);
 }
 
@@ -74,7 +102,9 @@ export function sharedLinkProps(href: string | undefined) {
  * inert. The current page is marked for assistive technology.
  */
 export function menuLinkProps(href: string) {
-  const home = window.location.pathname === "/";
+  const home = onHome();
   const props = linkProps(href.startsWith("#") && !home ? `/${href}` : href);
-  return href === window.location.pathname ? { ...props, "aria-current": "page" as const } : props;
+  return localHref(href) === window.location.pathname
+    ? { ...props, "aria-current": "page" as const }
+    : props;
 }

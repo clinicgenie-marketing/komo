@@ -1,4 +1,5 @@
 /** 02 What brings you in? — copy from docs/content/KOMO_Homepage_Content.md. */
+import { localise } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 import { sessions } from "@/content/sessions";
 
@@ -88,3 +89,6 @@ export const mirrors: Mirror[] = [
     ],
   },
 ];
+
+// The Chinese site (src/content/i18n.ts).
+localise({ CONCERNS_HEADING, CONCERNS_HEADING_ID, mirrors });

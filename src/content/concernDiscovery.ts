@@ -15,6 +15,7 @@
  * docs/content/KOMO_What_Brings_You_to_KOMO.md. The eyebrow, the five navigation labels, "Care to explore"
  * and the two ritual names are from the Problems & Concerns brief.
  */
+import { localise, tr } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 import { TREATMENT_PAGES, type TreatmentId } from "@/content/treatments";
 
@@ -95,8 +96,7 @@ export type Relaxation = {
 
 /** The AI illustration note, shown with every scalp close-up (none is
     shown at present: no concern has a `closeUp`). */
-export const CLOSE_UP_NOTE =
-  "This close up is an AI illustration. During a scalp consultation, the image on screen is of your own scalp.";
+export const CLOSE_UP_NOTE = tr("This close up is an AI illustration. During a scalp consultation, the image on screen is of your own scalp.");
 
 /** A visit request for one named service (the form's own parameters:
     src/pages/FirstVisit.tsx). */
@@ -239,3 +239,6 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
 ];
 
 export const DEFAULT_CONCERN = 0;
+
+// The Chinese site (src/content/i18n.ts).
+localise({ CONCERN_DISCOVERY, concerns, DEFAULT_CONCERN });

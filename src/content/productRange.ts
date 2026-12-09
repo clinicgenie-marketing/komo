@@ -14,6 +14,7 @@
  *   cleansing and spa creams, sachets, lotions, oils, ampoules); they have
  *   no hotspot.
  */
+import { localise } from "@/content/i18n";
 
 export const productRange = {
   heading: "What goes on your scalp and your ends?",
@@ -176,3 +177,6 @@ export const rangeCategories = [
   { id: "care", name: "Care", href: "/products-and-ingredients/#care" },
   { id: "nourish", name: "Nourish", href: "/products-and-ingredients/#nourish" },
 ];
+
+// The Chinese site (src/content/i18n.ts).
+localise({ productRange, rangeProducts, rangeCategories });

@@ -66,11 +66,9 @@ export const aboutPage = {
       {
         reason: "Care for your hair",
         body: "Moisturising Cuticle Hair Care focuses on the lengths and surface of the hair.",
-        // The Hair Care category's photograph. It shows a head massage at
-        // the basin, not work on the lengths of the hair: replace when a
-        // hair care photograph is supplied.
-        image: images.sessions.moisturisingCuticle,
-        focus: "45% 45%",
+        // Moisturising Cuticle's thumbnail: work on the lengths.
+        image: images.sessions.moisturisingCuticleThumb,
+        focus: "50% 40%",
       },
     ],
     closing:

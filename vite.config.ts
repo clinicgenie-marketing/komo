@@ -41,9 +41,32 @@ const sitemap = () => ({
   },
 });
 
+// The Chinese site (src/content/i18n.ts): each page with a twin under /zh/
+// tells search engines about the other language (hreflang). Written into
+// the built HTML only when the site's address is known (as the sitemap).
+const pagePaths = new Set(pages.map((page) => page.path));
+const alternates = () => ({
+  name: "komo-hreflang",
+  apply: "build" as const,
+  transformIndexHtml(html: string, ctx: { filename: string }) {
+    if (!siteUrl || offline) return html;
+    const file = path.relative(__dirname, ctx.filename).split(path.sep).join("/");
+    const here = `/${file.replace(/index\.html$/, "")}`;
+    const en = here.startsWith("/zh/") ? here.slice(3) : here;
+    const zh = `/zh${en}`;
+    if (!pagePaths.has(en) || !pagePaths.has(zh)) return html;
+    const links = [
+      `<link rel="alternate" hreflang="en" href="${siteUrl}${en}" />`,
+      `<link rel="alternate" hreflang="zh-Hans" href="${siteUrl}${zh}" />`,
+      `<link rel="alternate" hreflang="x-default" href="${siteUrl}${en}" />`,
+    ].join("\n    ");
+    return html.replace("</head>", `    ${links}\n  </head>`);
+  },
+});
+
 // Vite config — https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), sitemap()],
+  plugins: [react(), tailwindcss(), sitemap(), alternates()],
   // One HTML file per page and no fallback to the homepage: an address
   // with no page answers 404 here, as it does on the live site.
   appType: "mpa",

@@ -31,30 +31,26 @@
     }
   },
   "/images/placeholders/hero-2.jpg": {
-    "width": 2048,
-    "height": 1152,
-    "color": "#b8a888",
-    "hash": "92a436e0",
+    "width": 1672,
+    "height": 941,
+    "color": "#e8d8c8",
+    "hash": "fa8f0394",
     "webp": [
       [
         768,
-        "/media/hero-2-768.92a436e0.webp"
+        "/media/hero-2-768.fa8f0394.webp"
       ],
       [
         1024,
-        "/media/hero-2-1024.92a436e0.webp"
+        "/media/hero-2-1024.fa8f0394.webp"
       ],
       [
         1440,
-        "/media/hero-2-1440.92a436e0.webp"
+        "/media/hero-2-1440.fa8f0394.webp"
       ],
       [
-        1920,
-        "/media/hero-2-1920.92a436e0.webp"
-      ],
-      [
-        2048,
-        "/media/hero-2-2048.92a436e0.webp"
+        1672,
+        "/media/hero-2-1672.fa8f0394.webp"
       ]
     ]
   },
@@ -201,40 +197,40 @@
   "/images/home/treatment-bg-1.png": {
     "width": 1672,
     "height": 941,
-    "color": "#284828",
-    "hash": "6f42b2a1",
+    "color": "#586858",
+    "hash": "f879784b",
     "webp": [
       [
         480,
-        "/media/treatment-bg-1-480.6f42b2a1.webp"
+        "/media/treatment-bg-1-480.f879784b.webp"
       ],
       [
         768,
-        "/media/treatment-bg-1-768.6f42b2a1.webp"
+        "/media/treatment-bg-1-768.f879784b.webp"
       ],
       [
         1024,
-        "/media/treatment-bg-1-1024.6f42b2a1.webp"
+        "/media/treatment-bg-1-1024.f879784b.webp"
       ],
       [
         1440,
-        "/media/treatment-bg-1-1440.6f42b2a1.webp"
+        "/media/treatment-bg-1-1440.f879784b.webp"
       ],
       [
         1672,
-        "/media/treatment-bg-1-1672.6f42b2a1.webp"
+        "/media/treatment-bg-1-1672.f879784b.webp"
       ]
     ]
   },
   "/images/home/treatment-bg-3.png": {
     "width": 1672,
     "height": 941,
-    "color": "#486848",
-    "hash": "2993b0c0",
+    "color": "#586858",
+    "hash": "097355c4",
     "webp": [
       [
         1672,
-        "/media/treatment-bg-3-1672.2993b0c0.webp"
+        "/media/treatment-bg-3-1672.097355c4.webp"
       ]
     ]
   },
@@ -923,6 +919,34 @@
       [
         1920,
         "/media/trial-moisturising-cuticle-1920.758d73c4.webp"
+      ]
+    ]
+  },
+  "/images/scenes/trial-moisturising-cuticle-thumb.jpg": {
+    "width": 1800,
+    "height": 2400,
+    "color": "#080808",
+    "hash": "9ccbf7c1",
+    "webp": [
+      [
+        480,
+        "/media/trial-moisturising-cuticle-thumb-480.9ccbf7c1.webp"
+      ],
+      [
+        768,
+        "/media/trial-moisturising-cuticle-thumb-768.9ccbf7c1.webp"
+      ],
+      [
+        1024,
+        "/media/trial-moisturising-cuticle-thumb-1024.9ccbf7c1.webp"
+      ],
+      [
+        1440,
+        "/media/trial-moisturising-cuticle-thumb-1440.9ccbf7c1.webp"
+      ],
+      [
+        1800,
+        "/media/trial-moisturising-cuticle-thumb-1800.9ccbf7c1.webp"
       ]
     ]
   },

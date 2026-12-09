@@ -9,7 +9,7 @@
 .fvp {
   --fvp-max: 1200px;
   --fvp-gap: clamp(28px, 5vw, 72px);
-  --fvp-line: rgb(52 70 58 / 0.16);
+  --fvp-line: rgb(from var(--green) r g b / 0.16);
   background: var(--warm-ivory);
   color: var(--body-text, var(--charcoal));
   padding-top: calc(var(--header-top) + var(--header-h));
@@ -115,20 +115,11 @@
   position: absolute;
 }
 
-/* The foot: the next section's ivory rises into this one as one shallow
-   curve (the basin-rim shape used across the site), so there is no hard
-   horizontal edge. */
-.fvp-request::after {
-  background: var(--warm-ivory);
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  bottom: calc(var(--rim-depth) * -1);
-  content: "";
-  height: calc(var(--rim-depth) * 2);
-  left: -12%;
-  pointer-events: none;
-  position: absolute;
-  right: -12%;
-  z-index: -1;
+/* The foot: one curve only, the closing section's own (.ritual::before),
+   hanging down into the green. Its ivory is this section's ground, so the
+   two meet without an edge. */
+.fvp-request + .ritual {
+  --ritual-mist: var(--soft-cream);
 }
 
 /* Left about 36%, right about 64%. The left column's three pieces start
@@ -139,6 +130,11 @@
   display: grid;
   grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
   grid-template-rows: auto auto auto 1fr;
+}
+
+/* No lone last word (balanced lines instead). */
+.fvp-request-head .fvp-lead {
+  text-wrap: balance;
 }
 
 .fvp-request-head {
@@ -168,9 +164,14 @@
   font-weight: 500;
 }
 
+/* The two pills side by side where they fit, wrapping with clear space
+   between them where they do not. */
 .fvp-other ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
   list-style: none;
-  margin: 4px 0 0;
+  margin: 12px 0 0;
   padding: 0;
 }
 
@@ -208,6 +209,50 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
     background: rgb(from var(--soft-cream) r g b / 0.95);
+  }
+}
+
+/* The glass floats over the join: on two-column screens the form's foot
+   runs on past this section into the closing green beneath it (the Final
+   Ritual), which starts its copy that much lower. The section paints above
+   the ritual so the glass lies over it. Narrow screens keep the stacked layout, where the
+   other ways to get in touch follow the form. */
+@media (min-width: 861px) {
+  .fvp-request,
+  .fvp-request + .ritual {
+    --request-overlap: clamp(96px, 12vw, 180px);
+  }
+
+  .fvp-request {
+    /* Clip the leaves' drift sideways only. */
+    overflow: clip visible;
+    z-index: 2;
+  }
+
+  .fvp-request :is(.fvp-form, .fvp-sent) {
+    margin-bottom: calc(
+      (clamp(56px, 10vh, 112px) + var(--rim-depth) + var(--request-overlap)) * -1
+    );
+  }
+
+  /* Over the green, the glass is near-solid so the foot of the form keeps
+     its ivory and its words their contrast. */
+  html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
+    background: linear-gradient(
+      180deg,
+      rgb(from var(--soft-cream) r g b / 0.8),
+      rgb(from var(--warm-ivory) r g b / 0.97) 70%
+    );
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.6),
+      0 30px 80px rgb(from var(--green) r g b / 0.22),
+      0 4px 14px rgb(from var(--green) r g b / 0.08);
+  }
+
+  .fvp-request + .ritual {
+    padding-top: calc(
+      var(--ritual-dawn) * 0.9 + clamp(12px, 2svh, 28px) + var(--request-overlap)
+    );
   }
 }
 
@@ -414,6 +459,19 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
   font-weight: 500;
   gap: 2px 10px;
   justify-content: space-between;
+}
+
+/* The asterisk on a required field's label, and its key above the form. */
+.fvp-required {
+  margin-left: 2px;
+}
+
+.fvp-required-note {
+  color: var(--body-text, var(--green));
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  margin-bottom: 18px;
+  opacity: 0.8;
 }
 
 .fvp-tag {
@@ -803,6 +861,11 @@ html[data-palette] .fvp .care,
   gap: 24px;
 }
 
+/* The request: centred under the voucher. */
+.fvp-voucher-request {
+  align-self: center;
+}
+
 /* The ticket: one cell holding the backing ticket and the ticket itself,
    over two rows (main, stub) that both follow through subgrid. */
 .fvp-ticket {
@@ -1004,7 +1067,7 @@ html[data-palette] .fvp .care,
   margin-top: 8px;
 }
 
-/* The stub: the outlet and its address; the reference. No boxes. */
+/* The stub: the outlet (and its address, where one is given). No boxes. */
 .fvp-voucher-at {
   font-size: 14.5px;
   line-height: 1.55;
@@ -1027,33 +1090,6 @@ html[data-palette] .fvp .care,
 .fvp-voucher-at-part {
   display: inline-block;
   max-width: 100%;
-}
-
-.fvp-voucher-stub dt {
-  color: var(--water-ritual, var(--green));
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.55;
-  text-transform: uppercase;
-  /* On the outlet's first line. */
-  padding-block: 2px;
-}
-
-/* A real reference may be long: it wraps, and never widens the ticket. */
-.fvp-voucher-stub dd {
-  font-size: 14.5px;
-  line-height: 1.55;
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.fvp-voucher-note {
-  color: var(--body-text, var(--green));
-  font-size: 12.5px;
-  font-style: italic;
-  line-height: 1.5;
-  margin-top: 4px;
 }
 
 /* A narrow ticket (phones): taller than wide. The stub in one column, the
@@ -1122,7 +1158,7 @@ html[data-palette] .fvp .care,
 
 /* 02.04 Considered Care: src/styles/considered-care.css. */
 
-/* 02.05 Your Ritual Awaits: src/styles/ritual-awaits.css. */
+/* 02.05 Your Ritual Awaits: the Final Ritual's own closing (index.css). */
 
 /* ---- Narrow screens: one column throughout ---- */
 @media (max-width: 860px) {

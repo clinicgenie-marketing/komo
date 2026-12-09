@@ -134,6 +134,7 @@ export const sources = [
   { src: "/images/scenes/first-look-scanning.jpg", profile: "hero" },
   { src: "/images/scenes/first-look-imaging.jpg", profile: "hero" },
   { src: "/images/scenes/trial-moisturising-cuticle.jpg", profile: "scene" },
+  { src: "/images/scenes/trial-moisturising-cuticle-thumb.jpg", profile: "scene" },
   { src: "/images/scenes/first-look-discussion.jpg", profile: "hero" },
   { src: "/images/scenes/first-look-cleansing.jpg", profile: "hero" },
   { src: "/images/scenes/first-look-massage.jpg", profile: "hero" },

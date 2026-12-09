@@ -16,10 +16,9 @@
  *         the trial chosen or, with none chosen, leads back to 02.02.
  *   02.04 Considered Care V2.1 (src/sections/first-visit/
  *         ConsideredCare.tsx): four questions as an editorial accordion.
- *   02.05 Your Ritual Awaits V1.0 (src/sections/first-visit/
- *         RitualAwaits.tsx): the same choice in one frosted-glass dock,
- *         carried into the visit request on /contact/ (src/pages/
- *         Contact.tsx).
+ *   02.05 Your Ritual Awaits: the closing invitation in the Final
+ *         Ritual's own layout ("Request a visit", and a link back to
+ *         02.02).
  *   02.06 The Final Ritual and the footer, as on every page.
  * One choice runs through the page: picking a trial anywhere picks it
  * everywhere.
@@ -50,7 +49,6 @@ import { CareJourney } from "@/sections/CareJourney";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { ConsideredCare } from "@/sections/first-visit/ConsideredCare";
 import { FirstInvitation } from "@/sections/first-visit/FirstInvitation";
-import { RITUAL_AWAITS_HEADING, RitualAwaits } from "@/sections/first-visit/RitualAwaits";
 import { VoucherRitual } from "@/sections/first-visit/VoucherRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
@@ -139,8 +137,7 @@ function Voucher({
               {trial.usual} · {trial.duration}
             </p>
           </div>
-          {/* The stub: the outlet, and the reference once a real voucher
-              issues one. */}
+          {/* The stub: the outlet. */}
           <div className="fvp-ticket-stub">
             <p className="fvp-voucher-at">
               <strong>{outlet}</strong>
@@ -159,13 +156,6 @@ function Voucher({
                 </span>
               ) : null}
             </p>
-            <div className="fvp-voucher-ref">
-              <dl className="fvp-voucher-stub">
-                <dt>{card.referenceLabel}</dt>
-                <dd>{card.reference}</dd>
-              </dl>
-              <p className="fvp-voucher-note">{card.note}</p>
-            </div>
           </div>
         </article>
       </div>
@@ -314,13 +304,11 @@ export function FirstVisitPage() {
         {/* 02.04 Considered Care */}
         <ConsideredCare />
 
-        {/* 02.05 Your Ritual Awaits in 02.06 The Final Ritual: the choice,
-            carried into the visit request, is this page's closing content
-            on the Final Ritual's ground (in place of its invitation); with
-            the footer beneath it, one continuous botanical ground. */}
-        <FinalRitual labelledBy={RITUAL_AWAITS_HEADING}>
-          <RitualAwaits value={chosen} onChange={choose} />
-        </FinalRitual>
+        {/* 02.05 Your Ritual Awaits in 02.06 The Final Ritual: the page's
+            closing invitation in the Final Ritual's own layout, as on every
+            page; with the footer beneath it, one continuous botanical
+            ground. */}
+        <FinalRitual invitation={page.closing} />
       </main>
       <SiteFooter />
     </LazyMotion>

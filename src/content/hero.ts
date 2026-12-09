@@ -1,13 +1,14 @@
 /** 01 Hero — copy for the arrival frame (storyboard Section 01). */
+import { localise } from "@/content/i18n";
 export const hero = {
   /** The page's H1, set in the small eyebrow style above the display line. */
   h1: "Scalp care and head spa in Singapore",
   /** Display line: the large type, styled as before but not the H1. */
   title: "A closer look at your scalp",
   /** `\n` starts a new line. */
-  lead: "Roots that feel oily by lunch. Ends that catch between your fingers. Or simply the wish for warm water, a scalp massage and a little time with your eyes closed.\n\nAt KOMO Orchard, we start there.",
+  lead: "Roots that feel oily by lunch. Ends that catch between your fingers. Or simply the wish for warm water, a scalp massage and a little time with your eyes closed.\n\nAt KOMO Outlets, we start there.",
   primary: { label: "Explore my concern", href: "/treatments/" },
-  secondary: { label: "Find my Orchard trial from S$58", href: "/contact/#visit-form" },
+  secondary: { label: "Find my KOMO trial from S$58", href: "/contact/#visit-form" },
 };
 
 /**
@@ -60,3 +61,6 @@ export const heroConcerns = {
     },
   ],
 };
+
+// The Chinese site (src/content/i18n.ts).
+localise({ hero, heroConcerns });

@@ -8,9 +8,10 @@
  * "Getting here" directions are kept in `intro` and `routes`, ready for a
  * layout that shows them.
  */
+import { localise, tr } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 
-export const OUTLETS_HEADING = "Find your KOMO";
+export const OUTLETS_HEADING = tr("Find your KOMO");
 
 export type OutletId = "orchard" | "hollandVillage" | "greatWorld";
 
@@ -221,3 +222,6 @@ export const outlets: Outlet[] = [
 ];
 
 export const outletById = (id: OutletId) => outlets.find((outlet) => outlet.id === id)!;
+
+// The Chinese site (src/content/i18n.ts).
+localise({ ORCHARD_MAP_URL, HOLLAND_VILLAGE_MAP_URL, outletGallery, outlets, outletById });
