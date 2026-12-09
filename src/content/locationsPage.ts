@@ -128,7 +128,8 @@ export const locationOutlets: LocationOutlet[] = [
     // The building: the outlet itself is not yet open.
     photo: images.outlets.greatWorld,
     directions: null,
-    action: { label: "Choose an available Orchard trial", href: FIRST_VISIT_TRIALS },
+    // No outlet named: Great World is not yet open (the owner, 9 December 2026).
+    action: { label: "Choose a first visit trial", href: FIRST_VISIT_TRIALS },
     awaiting: ["Opening date", "Unit number"],
   },
 ];

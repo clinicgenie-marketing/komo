@@ -15,6 +15,7 @@ import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { LeafGround } from "@/components/LeafGround";
 import { linkProps } from "@/content/routes";
+import { fill, ui } from "@/content/ui";
 import type { MenuSession, Treatment } from "@/content/treatments";
 import {
   treatmentCategories,
@@ -37,7 +38,9 @@ function Entry({ session }: { session: MenuSession }) {
     <li className="tp-entry">
       <div className="tp-entry-head">
         <h3 className="tp-entry-name">{session.name}</h3>
-        {session.minutes ? <p className="tp-entry-time">{session.minutes} min</p> : null}
+        {session.minutes ? (
+          <p className="tp-entry-time">{fill(ui.minutes, { n: session.minutes })}</p>
+        ) : null}
       </div>
       {session.focus ? <p className="tp-entry-body">{session.focus}</p> : null}
       {session.choice ? (

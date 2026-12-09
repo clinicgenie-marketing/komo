@@ -33,10 +33,9 @@ before launch.**
 
 ## Keep in English (proper names)
 
-KOMO · KOMO Wellness · treatment names: Signature Scalp Care, Advanced Scalp
-Care, Aromatic Waterfall Relaxing Scalp Spa, Meridian Hydro Restoring Scalp Spa,
-Moisturising Cuticle Hair Care, and their short forms (Signature, Advanced,
-Waterfall, Meridian, Moisturising Hair Care, Moisturising Cuticle) · product
+KOMO · KOMO Wellness · the treatments' short forms inside sentences and on
+toggles (Signature, Advanced, Waterfall, Meridian, Moisturising Hair Care);
+full treatment names are translated (table below) · product
 names · outlet and place names (LANDMARK Orchard, One Holland Village, Great
 World City, Wheelock Place, Orchard Road, MRT station names and codes) ·
 addresses and unit numbers · Google, WhatsApp, Google Maps · customer reviews
@@ -50,6 +49,11 @@ addresses and unit numbers · Google, WhatsApp, Google Maps · customer reviews
 | Deep Scalp Care | 深层头皮护理 |
 | Scalp Spa / Head Spa | 头部 SPA |
 | Hair Care | 护发 |
+| Signature Scalp Care | 经典头皮护理 |
+| Advanced Scalp Care | 进阶头皮护理 |
+| Aromatic Waterfall Relaxing Scalp Spa | 芳香瀑布舒缓头皮 SPA |
+| Meridian Hydro Restoring Scalp Spa | 经络水润修护头皮 SPA |
+| Moisturising Cuticle Hair Care | 滋润毛鳞片护发 |
 | treatment / session | 护理 |
 | first visit (noun) | 首次到访 |
 | first visit trial / trial | 首次体验 |

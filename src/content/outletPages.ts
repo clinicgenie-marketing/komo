@@ -259,8 +259,8 @@ export const hollandVillagePage: OutletPageCopy = {
         "Both KOMO outlets are open. KOMO One Holland Village is at 7 Holland Village Way, #03-11, on Level 3. KOMO Orchard is at 501 Orchard Road, #03-03A, LANDMARK Orchard, where you can compare first visit trials.",
       ],
       offers: [
-        { price: "S$58", label: "Signature or Waterfall trial", href: FIRST_VISIT_TRIALS },
-        { price: "S$88", label: "Moisturising Cuticle trial", href: FIRST_VISIT_TRIALS },
+        { price: "S$58", label: "Waterfall trial", href: FIRST_VISIT_TRIALS },
+        { price: "S$88", label: "Advanced or Moisturising Cuticle trial", href: FIRST_VISIT_TRIALS },
       ],
       actions: [
         { label: "Compare Orchard first visits", href: FIRST_VISIT_TRIALS },

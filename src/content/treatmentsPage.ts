@@ -9,6 +9,7 @@
  * options) is not repeated here: it comes from src/content/treatments.ts,
  * the same data the homepage uses.
  */
+import { localise, tr } from "@/content/i18n";
 import { images } from "@/content/images";
 import { treatments, type TreatmentId } from "@/content/treatments";
 
@@ -52,25 +53,26 @@ export const treatmentCategories = CATEGORY_ORDER.map((id) =>
 
 /**
  * Detail pages (Phase 03) for the three treatments P003 features, keyed by
- * the treatment's name in the menu.
+ * the treatment's name in the menu, in the page's language (tr: on the
+ * Chinese site the menu's names are Chinese).
  */
 export const treatmentDetailLinks: Record<string, { label: string; href: string }> = {
   // Labels from P003 and the CTA map; the URLs are the built treatment
   // pages (src/content/launch.ts), not the map's draft ones.
-  "Signature Scalp Care": {
+  [tr("Signature Scalp Care")]: {
     label: "Explore Signature Scalp Care",
     href: "/treatments/scalp-care/signature/",
   },
   // Label provisional, after Signature's.
-  "Advanced Scalp Care": {
+  [tr("Advanced Scalp Care")]: {
     label: "Explore Advanced Scalp Care",
     href: "/treatments/scalp-care/advanced/",
   },
-  "Aromatic Waterfall Relaxing Scalp SPA": {
+  [tr("Aromatic Waterfall Relaxing Scalp SPA")]: {
     label: "Explore the Waterfall Head Spa",
     href: "/treatments/head-spa/waterfall/",
   },
-  "Moisturising Cuticle Hair Care": {
+  [tr("Moisturising Cuticle Hair Care")]: {
     label: "Explore Moisturising Hair Care",
     href: "/treatments/hair-care/moisturising-cuticle/",
   },
@@ -87,3 +89,6 @@ export const treatmentCategoryLinks: Record<string, { label: string; href: strin
   "hair-care": { label: "Explore Hair Care", href: "/treatments/hair-care/" },
   "scalp-spa": { label: "Explore Scalp SPA", href: "/treatments/scalp-spa/" },
 };
+
+// The Chinese site (src/content/i18n.ts).
+localise({ treatmentsPage, treatmentDetailLinks, treatmentCategoryLinks });

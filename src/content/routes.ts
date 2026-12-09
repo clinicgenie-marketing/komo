@@ -71,11 +71,17 @@ export function isBuilt(href: string) {
 
 /**
  * Anchor props: a real link when its page is live; otherwise greyed text
- * with no destination (index.css, [data-pending]), still on the page.
+ * with no destination (index.css, [data-pending]), still on the page. On
+ * the Chinese site, a page with no Chinese twin yet is treated the same,
+ * so a link never drops the reader back into English (the owner,
+ * 9 December 2026); the language switch is the only way across.
  */
 export function linkProps(href: string) {
-  if (isLive(href)) return { href: localHref(href) };
-  return { "aria-disabled": true, "data-pending": href };
+  const pending = { "aria-disabled": true, "data-pending": href } as const;
+  if (!isLive(href)) return pending;
+  const local = localHref(href);
+  if (isZh && local.startsWith("/") && !isZhPath(local)) return pending;
+  return { href: local };
 }
 
 /** A list of links (a menu, a footer column). Every link is kept: one whose

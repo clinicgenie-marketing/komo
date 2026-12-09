@@ -205,6 +205,8 @@ export const ZH_PAGE_KEYS = [
   "trialSignature",
   "trialWaterfall",
   "trialMoisturisingCuticle",
+  "treatmentAdvanced",
+  "treatments",
   "locations",
   "locationLandmarkOrchard",
   "locationOneHollandVillage",
