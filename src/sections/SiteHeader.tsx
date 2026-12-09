@@ -14,6 +14,7 @@ import {
   menuLinks,
 } from "@/content/header";
 import { LANG, enPath, zhPath } from "@/content/i18n";
+import { ZH_SITE_LIVE } from "@/content/launch";
 import { localHref } from "@/content/routes";
 import { ui } from "@/content/ui";
 
@@ -561,7 +562,9 @@ export function SiteHeader() {
       </button>
 
       {/* Left, beside Menu. Below 900px it is in the menu instead. */}
-      <LanguageSwitch className="header-lang" value={language} onChange={setLanguage} />
+      {ZH_SITE_LIVE ? (
+        <LanguageSwitch className="header-lang" value={language} onChange={setLanguage} />
+      ) : null}
 
       <m.div
         className="menu-scrim"
@@ -628,7 +631,9 @@ export function SiteHeader() {
           </nav>
           {/* Narrow screens only: the bar has no room for them. */}
           <div className="menu-foot">
-            <LanguageSwitch className="menu-lang" value={language} onChange={setLanguage} />
+            {ZH_SITE_LIVE ? (
+              <LanguageSwitch className="menu-lang" value={language} onChange={setLanguage} />
+            ) : null}
             <ContactIcons className="menu-contact" />
           </div>
         </div>

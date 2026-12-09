@@ -1393,6 +1393,8 @@
     left: max(var(--pad), 7.5vw);
   }
 
+  /* hero-1's copy on the same glow (the owner, 9 December 2026). */
+  .hero-copy::before,
   .hero-approach::before,
   .hero-concern-list::before {
     background: radial-gradient(

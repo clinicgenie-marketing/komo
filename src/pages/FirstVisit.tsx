@@ -185,6 +185,18 @@ export function FirstVisitPage() {
     setMissing(false);
   };
 
+  // Arriving from another page at a section ("/first-visit/#trials", every
+  // voucher and compare link): the sections above take their full height
+  // only once built, so the browser's own jump lands at the top. Go there
+  // again once the page has settled (as the homepage, App.tsx).
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    const timers = [window.setTimeout(go, 400), window.setTimeout(go, 1200)];
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, []);
+
   // Once the voucher is on the page, bring keyboard focus to it; from
   // 02.02's "Choose …", also bring the card itself into view (on phones it
   // sits below the choice, so the section's top is not enough).

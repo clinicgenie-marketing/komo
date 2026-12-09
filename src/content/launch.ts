@@ -198,6 +198,14 @@ export const SITE_PAGES: SitePage[] = [
  * another page: add its key here, add its zh/ HTML entry, and give the
  * content files it reads their twins in src/content/zh/.
  */
+/**
+ * The Chinese site's on/off switch. Off (the owner, 9 December 2026: hidden
+ * for now): no /zh/ page is built, linked or in the sitemap, and the header
+ * has no EN / 中文 switch. Its pages and translations stay in the project;
+ * set to true to bring it all back.
+ */
+export const ZH_SITE_LIVE = false;
+
 export const ZH_PAGE_KEYS = [
   "main",
   "firstVisit",
@@ -226,7 +234,7 @@ const ZH_PAGES: SitePage[] = SITE_PAGES.filter((page) => ZH_PAGE_KEYS.includes(p
 /** The pages in a build: all that are built (`showAll`, development and
     the private build), or only those open at LAUNCH_PHASE. */
 export function launchPages(showAll: boolean): SitePage[] {
-  return [...SITE_PAGES, ...ZH_PAGES].filter(
+  return [...SITE_PAGES, ...(ZH_SITE_LIVE ? ZH_PAGES : [])].filter(
     (page) => page.entry !== null && (showAll || page.launch <= LAUNCH_PHASE),
   );
 }

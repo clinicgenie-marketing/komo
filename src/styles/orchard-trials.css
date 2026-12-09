@@ -41,12 +41,14 @@
      there), so a fractional edge can never show as a line. */
   margin-block: -1px;
   overflow: hidden;
-  /* The space beneath the three buttons to the footer's wordmark: the
+  --trials-gap: clamp(64px, 9svh, 104px);
+  /* The space beneath the three buttons to the footer's wordmark, two
+     thirds more than the column gap (the owner, 9 December 2026): the
      foot's padding is that space less the footer's own top padding
      (index.css, .footer-inner). */
-  --trials-gap: clamp(64px, 9svh, 104px);
+  --trials-foot: clamp(107px, 15svh, 173px);
   padding: calc(var(--trials-rim) + clamp(56px, 9svh, 104px)) var(--pad)
-    calc(var(--trials-gap) - clamp(24px, 4svh, 48px) + 13px);
+    calc(var(--trials-foot) - clamp(24px, 4svh, 48px) + 13px);
   position: relative;
   will-change: transform;
   z-index: 1;
