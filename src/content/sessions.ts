@@ -76,8 +76,8 @@ export const sessions: Session[] = [
     },
     explore: { label: "Explore Waterfall", href: "/treatments/head-spa/waterfall/" },
     image: images.sessions.waterfall,
-    // The shower over her hair, her face beside it.
-    focus: "52% 38%",
+    // The waterfall head over her hair, her face beside it.
+    focus: "66% 45%",
   },
   {
     name: "Meridian Hydro Restoring Scalp Spa",

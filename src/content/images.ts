@@ -93,9 +93,15 @@ export const images = {
     ),
     // Every Waterfall photograph on the site, the Waterfall page's hero
     // included (the owner, 8 December 2026).
+    // Supplied 9 December 2026.
     waterfall: komo(
-      "scenes/waterfall-hero.png",
-      "Warm water falls from a shower head onto a guest's dark curly hair as she rests at the basin in a white robe, eyes closed",
+      "scenes/waterfall-hero.jpg",
+      "Warm water falls from the KOMO waterfall head onto a guest's dark curly hair as she rests at the basin in a white robe, eyes closed",
+    ),
+    // The Waterfall page's second photograph: the same moment, closer.
+    waterfallCloseup: komo(
+      "scenes/waterfall-closeup.jpg",
+      "A close view of warm water falling from the KOMO waterfall head over a guest's curls at the basin",
     ),
     // The basin wash without lather: hands working through damp curls.
     // Moisturising Cuticle's thumbnail (the owner, 9 December 2026):

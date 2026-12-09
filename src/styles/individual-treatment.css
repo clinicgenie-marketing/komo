@@ -1053,7 +1053,8 @@ g[data-on] > .tt-spot-bridge {
   display: grid;
   grid-auto-flow: column;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(5, auto);
+  /* Half the steps in each column (TreatmentSteps.tsx sets --rows). */
+  grid-template-rows: repeat(var(--rows, 5), auto);
   list-style: none;
   margin: clamp(36px, 6vh, 56px) auto 0;
   max-width: 920px;

@@ -30,7 +30,10 @@ export function TreatmentSteps({
           </h2>
           {section.lead ? <p className="tt-body">{section.lead}</p> : null}
         </header>
-        <ol className="tt-steps-list">
+        <ol
+          className="tt-steps-list"
+          style={{ "--rows": Math.ceil(section.items.length / 2) } as CSSProperties}
+        >
           {section.items.map((step, index) => (
             <li key={step} style={{ "--step": index } as CSSProperties}>
               <span className="tt-step-number" aria-hidden="true">

@@ -319,29 +319,29 @@ export const individualTreatments = {
     route: "/treatments/head-spa/waterfall/",
     hero: {
       h1: "Head Spa at KOMO Outlets",
-      title: "Aromatic Waterfall Head Spa",
+      title: "Aromatic Waterfall Relaxing Scalp Spa",
       intro:
-        "Close your eyes at the basin. The session brings together aromatherapy, the movement of warm water over your scalp and steam through the lengths of your hair.",
+        "This treatment improves your circulation, micro mist eases tightness, and aromatherapy softens emotional stress.",
       cta: { label: "Get my S$58 Waterfall voucher", href: VOUCHER_DESTINATION },
       // Warm water falling onto the guest's hair at the basin.
-      photo: { image: images.sessions.waterfall, focus: "55% 40%", mobileFocus: "55% 45%" },
+      photo: { image: images.sessions.waterfall, focus: "60% 45%", mobileFocus: "62% 45%" },
     },
-    // As the benchmark (the Advanced page). DRAFT until Waterfall's sheet is
-    // supplied: the pills from its approved focus, the quote its approved
-    // trial description.
+    // From the Waterfall sheet (the owner, 9 December 2026), in the
+    // benchmark's layout (the Advanced page).
     concerns: {
       heading: "Targeted Concerns",
-      items: ["Relaxation", "Aromatherapy", "Warm Scalp Steaming"],
+      items: ["Scalp Tightness", "Stress", "Anxiety", "Poor Sleep"],
     },
-    quote: "A head spa ritual of warm water, aromatherapy and gentle steam.",
+    quote: "A soothing and restorative scalp spa designed to release your tension and calm your senses.",
     // 04.02
     consultation: {
-      heading: "What is included in the Waterfall head spa?",
+      eyebrow: "The session",
+      heading: "What happens during the Waterfall scalp spa?",
       paragraphs: [
-        "The Aromatic Waterfall Relaxing Scalp Spa centres on waterfall massage and warm scalp and hair steaming. Choose it when the feeling of the session itself is the reason you're coming.",
+        "Over 50 minutes, the session moves through eight steps, from aromatherapy relaxation and a dual purifying cleanse to waterfall hydro-massage and warm scalp and hair steaming. With flowing water and calming fragrance working together, your scalp and mind return to a serene and deeply relaxed state.",
       ],
-      // The treatment's own photograph (images.sessions).
-      photos: { main: { image: images.sessions.waterfall, focus: "45% 45%" } },
+      // The close view of the waterfall (the owner, 9 December 2026).
+      photos: { main: { image: images.sessions.waterfallCloseup, focus: "50% 45%" } },
     },
     // 04.03: the gua sha, in the full-width photograph.
     personalisation: {
@@ -355,18 +355,34 @@ export const individualTreatments = {
         href: `/contact/?service=scalp-spa&outlet=wheelock&message=${encodeURIComponent("Meridian Hydro Restoring Scalp Spa")}#visit-form`,
       },
     },
-    // 04.04
+    // The sheet's steps, word for word.
+    steps: {
+      eyebrow: "The treatment, step by step",
+      heading: "Eight steps in 50 minutes",
+      items: [
+        "Aromatherapy Relaxation",
+        "Scalp Acupressure Relaxation",
+        "Dual Purifying Cleanse",
+        "Waterfall Hydro-Massage",
+        "Warm Scalp & Hair Steaming",
+        "Gentle Blow-Dry",
+        "Soothing Head Massage",
+        "Calming Finishing Ritual",
+      ],
+    },
+    // 04.04: against Advanced, as the benchmark (Signature has left the
+    // first visit trials).
     comparison: {
       eyebrow: "Finding your ritual",
-      heading: "Why choose Waterfall over Signature?",
+      heading: "Waterfall or Advanced?",
       paragraphs: [
-        "Choose Waterfall for an aromatic waterfall massage at the basin, or Signature to talk through your scalp and its six care options.",
+        "Choose Waterfall to release tension and calm your senses at the basin, or Advanced for targeted care of persistent scalp concerns.",
       ],
       items: [
         trialItem("waterfall", "50 minutes", { toggle: "Waterfall" }),
-        trialItem("signature", "45 minutes", { toggle: "Signature" }),
+        trialItem("advanced", "60 minutes", { toggle: "Advanced" }),
       ],
-      cta: { label: "Compare Waterfall and Signature", href: COMPARE_FIRST_VISITS },
+      cta: { label: "Compare the three first visits", href: COMPARE_FIRST_VISITS },
     },
     // 04.05
     closing: closingFor("Aromatic Waterfall Relaxing Scalp Spa", "Waterfall", {
@@ -382,7 +398,7 @@ export const individualTreatments = {
       h1: "Hair Care at KOMO Outlets",
       title: "Moisturising Cuticle Hair Care",
       intro:
-        "Perhaps your roots feel comfortable but the hair below your ears feels rough. Show us where the texture changes. This visit focuses on the dryness and frizz you notice through your lengths.",
+        "This treatment replenishes moisture-binding polysaccharides, helps seal raised cuticles, and smooths frizz for a softer, more moisturised, silkier finish.",
       cta: { label: "Get my S$88 hair care voucher", href: VOUCHER_DESTINATION },
       // The treatment's own photograph: hands working through damp curls.
       photo: {
@@ -391,16 +407,16 @@ export const individualTreatments = {
         mobileFocus: "45% 45%",
       },
     },
-    // As the benchmark (the Advanced page). DRAFT until its sheet is
-    // supplied: the pills from its approved focus, the quote its approved
-    // trial description.
-    concerns: { heading: "Targeted Concerns", items: ["Frizz", "Dryness", "Rough Ends"] },
-    quote: "A frizzy hair treatment that brings comfort back to dry lengths.",
+    // From the Moisturising Cuticle sheet (the owner, 9 December 2026), in
+    // the benchmark's layout (the Advanced page).
+    concerns: { heading: "Targeted Concerns", items: ["Frizz", "Dryness"] },
+    quote: "A moisturising and smoothing treatment designed to repair lifted or damaged cuticles and refine surface texture.",
     // 05.02: the dry ends she notices.
     consultation: {
-      heading: "Is this the right first visit for my hair?",
+      eyebrow: "The session",
+      heading: "What happens during Moisturising Cuticle Hair Care?",
       paragraphs: [
-        "Choose Moisturising Cuticle Hair Care when dry, rough lengths are your priority. At the start of the visit, tell us what you notice after washing, colouring or styling. Your consultant can explain the care planned for your hair and show you the products involved.",
+        "Over 65 minutes, the session moves through eight steps, from aromatherapy relaxation and a dual purifying cleanse to moisturising hair curling and warm scalp and hair steaming. As deep moisturisation and cuticle repair work together, your hair becomes smoother, shinier and easier to manage, restoring a healthy, moisturised gloss.",
       ],
       photos: { main: { image: images.concerns.problemDryEnds, focus: "50% 40%" } },
     },
@@ -415,6 +431,21 @@ export const individualTreatments = {
         focus: "50% 55%",
         mobileFocus: "52% 55%",
       },
+    },
+    // The sheet's steps, word for word.
+    steps: {
+      eyebrow: "The treatment, step by step",
+      heading: "Eight steps in 65 minutes",
+      items: [
+        "Aromatherapy Relaxation",
+        "Scalp Acupressure Relaxation",
+        "Dual Purifying Cleanse",
+        "Moisturising Hair Curling",
+        "Warm Scalp & Hair Steaming",
+        "Gentle Blow-Dry",
+        "Soothing Head Massage",
+        "Calming Finishing Ritual",
+      ],
     },
     // 05.03
     comparison: {

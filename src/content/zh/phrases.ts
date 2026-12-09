@@ -121,10 +121,6 @@ export default {
     "烫发、染发或热造型后干燥、多孔或脆弱的头发。",
   "Scalp SPA":
     "头部 SPA",
-  "Warm water falls from a shower head onto a guest's dark curly hair as she rests at the basin in a white robe, eyes closed":
-    "客人身穿白色浴袍在洗发台闭目休息，温水从花洒落在她深色的卷发上",
-  "Aromatherapy, waterfall hydro-massage and warm scalp and hair steaming.":
-    "芳香疗法、瀑布式水流按摩，以及头皮与头发的温热蒸汽护理。",
   "Meridian head massage, hydrating micro-mist and scalp gua sha.":
     "经络头部按摩、保湿微雾与头皮刮痧。",
   "Featured Treatment":
@@ -779,28 +775,14 @@ export default {
     "选择 Signature · S$58",
   "Head Spa at KOMO Outlets":
     "KOMO 门店头部 SPA",
-  "Aromatic Waterfall Head Spa":
-    "Aromatic Waterfall 头部 SPA",
-  "Close your eyes at the basin. The session brings together aromatherapy, the movement of warm water over your scalp and steam through the lengths of your hair.":
-    "在洗发台闭上双眼。这段护理结合芳香疗法、流过头皮的温暖水流，以及穿透发丝的蒸汽。",
   "Get my S$58 Waterfall voucher":
     "领取我的 S$58 Waterfall 体验券",
-  "What is included in the Waterfall head spa?":
-    "Waterfall 头部 SPA 包括什么？",
-  "The Aromatic Waterfall Relaxing Scalp Spa centres on waterfall massage and warm scalp and hair steaming. Choose it when the feeling of the session itself is the reason you're coming.":
-    "Aromatic Waterfall Relaxing Scalp Spa 以瀑布式按摩，以及头皮与头发的温热蒸汽为核心。如果您来访是为了享受护理本身的感受，就选择它。",
   "Which head spa includes scalp gua sha?":
     "哪一款头部 SPA 包括头皮刮痧？",
   "Meridian Hydro Restoring Scalp Spa combines meridian head massage, hydrating micro mist and scalp gua sha. It is S$368 à la carte for 60 minutes. Waterfall is the 50 minute session with warm water massage and steam.":
     "Meridian Hydro Restoring Scalp Spa 结合经络头部按摩、保湿微雾与头皮刮痧，单次 60 分钟 S$368。Waterfall 为 50 分钟，包括温水按摩与蒸汽。",
   "Ask your KOMO outlet about Meridian":
     "向您的 KOMO 门店咨询 Meridian",
-  "Why choose Waterfall over Signature?":
-    "为什么选择 Waterfall 而不是 Signature？",
-  "Choose Waterfall for an aromatic waterfall massage at the basin, or Signature to talk through your scalp and its six care options.":
-    "选择 Waterfall，在洗发台享受芳香瀑布式按摩；或选择 Signature，聊聊您的头皮及六种护理选项。",
-  "Compare Waterfall and Signature":
-    "比较 Waterfall 与 Signature",
   "Request Aromatic Waterfall Relaxing Scalp Spa at KOMO":
     "在 KOMO 申请 Aromatic Waterfall Relaxing Scalp Spa",
   "Choose the KOMO outlet that suits you best. Your voucher holds the Waterfall price, and our team will be in touch to confirm your appointment.":
@@ -809,14 +791,8 @@ export default {
     "选择 Waterfall · S$58",
   "Hair Care at KOMO Outlets":
     "KOMO 门店护发",
-  "Perhaps your roots feel comfortable but the hair below your ears feels rough. Show us where the texture changes. This visit focuses on the dryness and frizz you notice through your lengths.":
-    "也许您的发根感觉舒适，但耳朵以下的头发却很粗糙。告诉我们发质从哪里开始改变。这次到访专注于您在发丝上感受到的干燥与毛躁。",
   "Get my S$88 hair care voucher":
     "领取我的 S$88 护发体验券",
-  "Is this the right first visit for my hair?":
-    "这款首次体验适合我的头发吗？",
-  "Choose Moisturising Cuticle Hair Care when dry, rough lengths are your priority. At the start of the visit, tell us what you notice after washing, colouring or styling. Your consultant can explain the care planned for your hair and show you the products involved.":
-    "如果您最在意干燥粗糙的发丝，就选择 Moisturising Cuticle Hair Care。到访开始时，告诉我们洗发、染发或造型后您注意到的情况。顾问会为您说明为您头发安排的护理，并展示所用的产品。",
   "A woman in a bathrobe, her hair still wet from the shower, frowns at the dry ends between her fingers":
     "一位身穿浴袍、刚洗完澡头发还湿着的女士，皱眉看着指间干燥的发尾",
   "What can I use on my ends at home?":
@@ -1101,16 +1077,56 @@ export default {
     "保湿补水",
   "Scalp Comfort":
     "头皮舒适",
-  "Aromatherapy":
-    "芳香疗法",
-  "Warm Scalp Steaming":
-    "头皮温热蒸汽",
   "Frizz":
     "毛躁",
   "Dryness":
     "干燥",
-  "Rough Ends":
-    "发尾粗糙",
   "A KOMO therapist sets a guest's treated lengths into smooth clipped sections":
     "KOMO 护理师将宾客护理后的发丝分区夹起，顺滑整齐",
+  "Warm water falls from the KOMO waterfall head onto a guest's dark curly hair as she rests at the basin in a white robe, eyes closed":
+    "温热的水流从 KOMO 瀑布水疗头缓缓落在宾客深色卷发上，她身着白色浴袍，闭眼躺在洗头盆前",
+  "A close view of warm water falling from the KOMO waterfall head over a guest's curls at the basin":
+    "近看 KOMO 瀑布水疗头的温水流过宾客卷发",
+  "This treatment improves your circulation, micro mist eases tightness, and aromatherapy softens emotional stress.":
+    "此护理促进头皮血液循环，微雾舒缓紧绷，芳香疗法则柔和地释放情绪压力。",
+  "Scalp Tightness":
+    "头皮紧绷",
+  "Stress":
+    "压力",
+  "Anxiety":
+    "焦虑",
+  "Poor Sleep":
+    "睡眠不佳",
+  "A soothing and restorative scalp spa designed to release your tension and calm your senses.":
+    "一场舒缓而修复的头皮水疗，为释放紧绷、安抚身心而设。",
+  "The session":
+    "护理过程",
+  "What happens during the Waterfall scalp spa?":
+    "Waterfall 头皮水疗包含什么？",
+  "Over 50 minutes, the session moves through eight steps, from aromatherapy relaxation and a dual purifying cleanse to waterfall hydro-massage and warm scalp and hair steaming. With flowing water and calming fragrance working together, your scalp and mind return to a serene and deeply relaxed state.":
+    "50 分钟的护理共有八个步骤，从芳香放松、双重净化清洁，到瀑布水流按摩与头皮及头发温热蒸汽。流动的水与安神的香气相互配合，让头皮与身心回到宁静、深度放松的状态。",
+  "Eight steps in 50 minutes":
+    "50 分钟，八个步骤",
+  "Waterfall Hydro-Massage":
+    "瀑布水流按摩",
+  "Warm Scalp & Hair Steaming":
+    "头皮与头发温热蒸汽",
+  "Waterfall or Advanced?":
+    "Waterfall 还是 Advanced？",
+  "Choose Waterfall to release tension and calm your senses at the basin, or Advanced for targeted care of persistent scalp concerns.":
+    "想在洗头盆前释放紧绷、安抚身心，选择 Waterfall；针对反复的头皮困扰，选择 Advanced。",
+  "This treatment replenishes moisture-binding polysaccharides, helps seal raised cuticles, and smooths frizz for a softer, more moisturised, silkier finish.":
+    "此护理补充锁水多糖，帮助闭合翘起的毛鳞片，并抚平毛躁，让秀发更柔软、更滋润、更丝滑。",
+  "A moisturising and smoothing treatment designed to repair lifted or damaged cuticles and refine surface texture.":
+    "一款滋润顺滑护理，专为修护翘起或受损的毛鳞片、细化发丝表面质感而设。",
+  "What happens during Moisturising Cuticle Hair Care?":
+    "Moisturising Cuticle Hair Care 包含什么？",
+  "Over 65 minutes, the session moves through eight steps, from aromatherapy relaxation and a dual purifying cleanse to moisturising hair curling and warm scalp and hair steaming. As deep moisturisation and cuticle repair work together, your hair becomes smoother, shinier and easier to manage, restoring a healthy, moisturised gloss.":
+    "65 分钟的护理共有八个步骤，从芳香放松、双重净化清洁，到滋润卷发护理与头皮及头发温热蒸汽。深层滋润与毛鳞片修护相互配合，让秀发更顺滑、更有光泽、更易打理，重现健康润泽的光彩。",
+  "Eight steps in 65 minutes":
+    "65 分钟，八个步骤",
+  "Moisturising Hair Curling":
+    "滋润卷发护理",
+  "Aromatherapy, waterfall hydro-massage and warm scalp and hair steaming.":
+    "芳香疗法、瀑布式水流按摩，以及头皮与头发的温热蒸汽护理。",
 } as Record<string, string>;

@@ -232,7 +232,7 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
         },
         // Her face and the falling water.
         image: images.sessions.waterfall,
-        focus: "30% 50%",
+        focus: "66% 45%",
       },
     ],
   },

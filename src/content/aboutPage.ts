@@ -61,7 +61,7 @@ export const aboutPage = {
         reason: "A relaxing visit",
         body: "Aromatic Waterfall Relaxing Scalp Spa centres on the experience of a relaxing visit.",
         image: images.sessions.waterfall,
-        focus: "50% 40%",
+        focus: "66% 45%",
       },
       {
         reason: "Care for your hair",

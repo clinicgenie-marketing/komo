@@ -96,7 +96,7 @@ export const orchardTrials: OrchardTrial[] = [
     trialPrice: "S$58 trial",
     usualPrice: "Usual S$198",
     image: images.sessions.waterfall,
-    focus: "50% 45%",
+    focus: "66% 45%",
     cta: {
       label: "Choose Waterfall",
       href: orchardTrialRequest("scalp-spa", "Aromatic Waterfall Relaxing Scalp Spa"),

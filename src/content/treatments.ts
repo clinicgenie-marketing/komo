@@ -149,7 +149,7 @@ export const treatments: Treatment[] = [
     id: "scalp-spa",
     name: "Scalp SPA",
     image: images.sessions.waterfall,
-    focus: "50% 40%",
+    focus: "66% 45%",
     sessions: [
       {
         name: "Aromatic Waterfall Relaxing Scalp SPA",

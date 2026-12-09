@@ -128,7 +128,8 @@ export const sources = [
   { src: "/images/scenes/signature-hero.jpg", profile: "hero" },
 
   // The Waterfall treatment page's hero.
-  { src: "/images/scenes/waterfall-hero.png", profile: "hero" },
+  { src: "/images/scenes/waterfall-hero.jpg", profile: "hero" },
+  { src: "/images/scenes/waterfall-closeup.jpg", profile: "scene" },
 
   // 05 Care Journey: its six wide stage photographs, drawn up to 135vw.
   { src: "/images/scenes/first-look-scanning.jpg", profile: "hero" },

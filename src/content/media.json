@@ -1,29 +1,29 @@
 {
   "/images/placeholders/hero-1.jpg": {
-    "width": 2752,
-    "height": 1536,
+    "width": 2720,
+    "height": 1530,
     "color": "#c8a888",
-    "hash": "ad5e2526",
+    "hash": "360817dd",
     "webp": [
       [
         768,
-        "/media/hero-1-768.ad5e2526.webp"
+        "/media/hero-1-768.360817dd.webp"
       ],
       [
         1024,
-        "/media/hero-1-1024.ad5e2526.webp"
+        "/media/hero-1-1024.360817dd.webp"
       ],
       [
         1440,
-        "/media/hero-1-1440.ad5e2526.webp"
+        "/media/hero-1-1440.360817dd.webp"
       ],
       [
         1920,
-        "/media/hero-1-1920.ad5e2526.webp"
+        "/media/hero-1-1920.360817dd.webp"
       ],
       [
         2560,
-        "/media/hero-1-2560.ad5e2526.webp"
+        "/media/hero-1-2560.360817dd.webp"
       ]
     ],
     "preload": {
@@ -31,54 +31,58 @@
     }
   },
   "/images/placeholders/hero-2.jpg": {
-    "width": 1672,
-    "height": 941,
-    "color": "#e8d8c8",
-    "hash": "fa8f0394",
+    "width": 2720,
+    "height": 1530,
+    "color": "#b8a888",
+    "hash": "24b29e30",
     "webp": [
       [
         768,
-        "/media/hero-2-768.fa8f0394.webp"
+        "/media/hero-2-768.24b29e30.webp"
       ],
       [
         1024,
-        "/media/hero-2-1024.fa8f0394.webp"
+        "/media/hero-2-1024.24b29e30.webp"
       ],
       [
         1440,
-        "/media/hero-2-1440.fa8f0394.webp"
+        "/media/hero-2-1440.24b29e30.webp"
       ],
       [
-        1672,
-        "/media/hero-2-1672.fa8f0394.webp"
+        1920,
+        "/media/hero-2-1920.24b29e30.webp"
+      ],
+      [
+        2560,
+        "/media/hero-2-2560.24b29e30.webp"
       ]
     ]
   },
   "/images/placeholders/hero-3.jpg": {
-    "width": 2048,
-    "height": 1152,
+    "width": 2720,
+    "height": 1530,
     "color": "#c8b898",
-    "hash": "e7c3cc57",
+    "hash": "046b4166",
     "webp": [
       [
         768,
-        "/media/hero-3-768.e7c3cc57.webp"
+        "/media/hero-3-768.046b4166.webp"
       ],
       [
         1024,
-        "/media/hero-3-1024.e7c3cc57.webp"
+        "/media/hero-3-1024.046b4166.webp"
       ],
       [
         1440,
-        "/media/hero-3-1440.e7c3cc57.webp"
+        "/media/hero-3-1440.046b4166.webp"
       ],
       [
         1920,
-        "/media/hero-3-1920.e7c3cc57.webp"
+        "/media/hero-3-1920.046b4166.webp"
       ],
       [
-        2048,
-        "/media/hero-3-2048.e7c3cc57.webp"
+        2560,
+        "/media/hero-3-2560.046b4166.webp"
       ]
     ]
   },
@@ -237,48 +241,48 @@
   "/images/backgrounds/leaf-ground-03.png": {
     "width": 1672,
     "height": 941,
-    "color": "#f8f8e8",
-    "hash": "fe134024",
+    "color": "#e8e8e8",
+    "hash": "ff998108",
     "webp": [
       [
         1672,
-        "/media/leaf-ground-03-1672.fe134024.webp"
+        "/media/leaf-ground-03-1672.ff998108.webp"
       ]
     ]
   },
   "/images/backgrounds/leaf-ground-07.png": {
     "width": 1672,
     "height": 941,
-    "color": "#f8f8e8",
-    "hash": "3ab4ef5e",
+    "color": "#e8e8e8",
+    "hash": "cafca713",
     "webp": [
       [
         1672,
-        "/media/leaf-ground-07-1672.3ab4ef5e.webp"
+        "/media/leaf-ground-07-1672.cafca713.webp"
       ]
     ]
   },
   "/images/backgrounds/leaf-ground-08.png": {
     "width": 1672,
     "height": 941,
-    "color": "#f8f8e8",
-    "hash": "0a6789f7",
+    "color": "#e8e8e8",
+    "hash": "706005bc",
     "webp": [
       [
         1672,
-        "/media/leaf-ground-08-1672.0a6789f7.webp"
+        "/media/leaf-ground-08-1672.706005bc.webp"
       ]
     ]
   },
   "/images/backgrounds/leaf-ground-09.png": {
     "width": 1672,
     "height": 941,
-    "color": "#f8f8e8",
-    "hash": "d7b7dd50",
+    "color": "#e8e8e8",
+    "hash": "f64ca1c3",
     "webp": [
       [
         1672,
-        "/media/leaf-ground-09-1672.d7b7dd50.webp"
+        "/media/leaf-ground-09-1672.f64ca1c3.webp"
       ]
     ]
   },
@@ -351,26 +355,26 @@
     ]
   },
   "/images/scenes/spa-consultation.jpg": {
-    "width": 2048,
-    "height": 1152,
-    "color": "#f8e8d8",
-    "hash": "04a34b13",
+    "width": 3096,
+    "height": 1479,
+    "color": "#d8d8c8",
+    "hash": "18946221",
     "webp": [
       [
         480,
-        "/media/spa-consultation-480.04a34b13.webp"
+        "/media/spa-consultation-480.18946221.webp"
       ],
       [
         768,
-        "/media/spa-consultation-768.04a34b13.webp"
+        "/media/spa-consultation-768.18946221.webp"
       ],
       [
         1024,
-        "/media/spa-consultation-1024.04a34b13.webp"
+        "/media/spa-consultation-1024.18946221.webp"
       ],
       [
         1440,
-        "/media/spa-consultation-1440.04a34b13.webp"
+        "/media/spa-consultation-1440.18946221.webp"
       ]
     ]
   },
@@ -731,58 +735,58 @@
     ]
   },
   "/images/scenes/journey-care.jpg": {
-    "width": 2856,
-    "height": 1728,
-    "color": "#d8c8b8",
-    "hash": "4bbc1708",
+    "width": 2400,
+    "height": 1095,
+    "color": "#988868",
+    "hash": "72378b34",
     "webp": [
       [
         480,
-        "/media/journey-care-480.4bbc1708.webp"
+        "/media/journey-care-480.72378b34.webp"
       ],
       [
         768,
-        "/media/journey-care-768.4bbc1708.webp"
+        "/media/journey-care-768.72378b34.webp"
       ],
       [
         1024,
-        "/media/journey-care-1024.4bbc1708.webp"
+        "/media/journey-care-1024.72378b34.webp"
       ],
       [
         1440,
-        "/media/journey-care-1440.4bbc1708.webp"
+        "/media/journey-care-1440.72378b34.webp"
       ],
       [
         1920,
-        "/media/journey-care-1920.4bbc1708.webp"
+        "/media/journey-care-1920.72378b34.webp"
       ]
     ]
   },
   "/images/scenes/considered-care-products.jpg": {
-    "width": 2752,
-    "height": 1536,
-    "color": "#c8a888",
-    "hash": "9db8afc2",
+    "width": 2746,
+    "height": 1440,
+    "color": "#b8b8b8",
+    "hash": "0ebdea7a",
     "webp": [
       [
         480,
-        "/media/considered-care-products-480.9db8afc2.webp"
+        "/media/considered-care-products-480.0ebdea7a.webp"
       ],
       [
         768,
-        "/media/considered-care-products-768.9db8afc2.webp"
+        "/media/considered-care-products-768.0ebdea7a.webp"
       ],
       [
         1024,
-        "/media/considered-care-products-1024.9db8afc2.webp"
+        "/media/considered-care-products-1024.0ebdea7a.webp"
       ],
       [
         1440,
-        "/media/considered-care-products-1440.9db8afc2.webp"
+        "/media/considered-care-products-1440.0ebdea7a.webp"
       ],
       [
         1920,
-        "/media/considered-care-products-1920.9db8afc2.webp"
+        "/media/considered-care-products-1920.0ebdea7a.webp"
       ]
     ]
   },
@@ -814,83 +818,115 @@
       ]
     ]
   },
-  "/images/scenes/waterfall-hero.png": {
-    "width": 1536,
-    "height": 1024,
-    "color": "#b8b8a8",
-    "hash": "bb9c9c00",
+  "/images/scenes/waterfall-hero.jpg": {
+    "width": 2570,
+    "height": 1440,
+    "color": "#d8d8d8",
+    "hash": "96c6f0fe",
     "webp": [
       [
         768,
-        "/media/waterfall-hero-768.bb9c9c00.webp"
+        "/media/waterfall-hero-768.96c6f0fe.webp"
       ],
       [
         1024,
-        "/media/waterfall-hero-1024.bb9c9c00.webp"
+        "/media/waterfall-hero-1024.96c6f0fe.webp"
       ],
       [
         1440,
-        "/media/waterfall-hero-1440.bb9c9c00.webp"
+        "/media/waterfall-hero-1440.96c6f0fe.webp"
       ],
       [
-        1536,
-        "/media/waterfall-hero-1536.bb9c9c00.webp"
+        1920,
+        "/media/waterfall-hero-1920.96c6f0fe.webp"
+      ],
+      [
+        2560,
+        "/media/waterfall-hero-2560.96c6f0fe.webp"
+      ]
+    ]
+  },
+  "/images/scenes/waterfall-closeup.jpg": {
+    "width": 2336,
+    "height": 1752,
+    "color": "#e8e8e8",
+    "hash": "8e8682a5",
+    "webp": [
+      [
+        480,
+        "/media/waterfall-closeup-480.8e8682a5.webp"
+      ],
+      [
+        768,
+        "/media/waterfall-closeup-768.8e8682a5.webp"
+      ],
+      [
+        1024,
+        "/media/waterfall-closeup-1024.8e8682a5.webp"
+      ],
+      [
+        1440,
+        "/media/waterfall-closeup-1440.8e8682a5.webp"
+      ],
+      [
+        1920,
+        "/media/waterfall-closeup-1920.8e8682a5.webp"
       ]
     ]
   },
   "/images/scenes/first-look-scanning.jpg": {
-    "width": 2400,
-    "height": 1095,
-    "color": "#d8c8c8",
-    "hash": "fb520a0d",
+    "width": 2720,
+    "height": 1530,
+    "color": "#e8e8e8",
+    "hash": "7b859b51",
     "webp": [
       [
         768,
-        "/media/first-look-scanning-768.fb520a0d.webp"
+        "/media/first-look-scanning-768.7b859b51.webp"
       ],
       [
         1024,
-        "/media/first-look-scanning-1024.fb520a0d.webp"
+        "/media/first-look-scanning-1024.7b859b51.webp"
       ],
       [
         1440,
-        "/media/first-look-scanning-1440.fb520a0d.webp"
+        "/media/first-look-scanning-1440.7b859b51.webp"
       ],
       [
         1920,
-        "/media/first-look-scanning-1920.fb520a0d.webp"
+        "/media/first-look-scanning-1920.7b859b51.webp"
       ],
       [
-        2400,
-        "/media/first-look-scanning-2400.fb520a0d.webp"
+        2560,
+        "/media/first-look-scanning-2560.7b859b51.webp"
       ]
     ]
   },
   "/images/scenes/first-look-imaging.jpg": {
-    "width": 2752,
-    "height": 1536,
+    "width": 2795,
+    "height": 1530,
     "color": "#e8e8e8",
-    "hash": "739bd902",
+    "hash": "7f4aa8c9",
     "webp": [
       [
         768,
-        "/media/first-look-imaging-768.739bd902.webp"
+        "/media/first-look-imaging-768.7f4aa8c9.webp"
       ],
       [
         1024,
-        "/media/first-look-imaging-1024.739bd902.webp"
+        "/media/first-look-imaging-1024.7f4aa8c9.webp"
       ],
       [
         1440,
-        "/media/first-look-imaging-1440.739bd902.webp"
+        "/media/first-look-imaging-1440.7f4aa8c9.webp"
       ],
       [
         1920,
-        "/media/first-look-imaging-1920.739bd902.webp"
+        "/media/first-look-imaging-1920.7f4aa8c9.webp"
       ],
       [
         2560,
-        "/media/first-look-imaging-2560.739bd902.webp"
+        "/media/first-look-imaging-2560.7f4aa8c9.webp"
       ]
     ]
   },
@@ -951,30 +987,30 @@
     ]
   },
   "/images/scenes/first-look-discussion.jpg": {
-    "width": 3168,
+    "width": 3096,
     "height": 1479,
     "color": "#d8d8c8",
-    "hash": "40cb0a93",
+    "hash": "028cdf98",
     "webp": [
       [
         768,
-        "/media/first-look-discussion-768.40cb0a93.webp"
+        "/media/first-look-discussion-768.028cdf98.webp"
       ],
       [
         1024,
-        "/media/first-look-discussion-1024.40cb0a93.webp"
+        "/media/first-look-discussion-1024.028cdf98.webp"
       ],
       [
         1440,
-        "/media/first-look-discussion-1440.40cb0a93.webp"
+        "/media/first-look-discussion-1440.028cdf98.webp"
       ],
       [
         1920,
-        "/media/first-look-discussion-1920.40cb0a93.webp"
+        "/media/first-look-discussion-1920.028cdf98.webp"
       ],
       [
         2560,
-        "/media/first-look-discussion-2560.40cb0a93.webp"
+        "/media/first-look-discussion-2560.028cdf98.webp"
       ]
     ]
   },
@@ -1038,27 +1074,27 @@
     "width": 2400,
     "height": 1095,
     "color": "#988868",
-    "hash": "5ea475dd",
+    "hash": "081b18ad",
     "webp": [
       [
         768,
-        "/media/first-look-care-768.5ea475dd.webp"
+        "/media/first-look-care-768.081b18ad.webp"
       ],
       [
         1024,
-        "/media/first-look-care-1024.5ea475dd.webp"
+        "/media/first-look-care-1024.081b18ad.webp"
       ],
       [
         1440,
-        "/media/first-look-care-1440.5ea475dd.webp"
+        "/media/first-look-care-1440.081b18ad.webp"
       ],
       [
         1920,
-        "/media/first-look-care-1920.5ea475dd.webp"
+        "/media/first-look-care-1920.081b18ad.webp"
       ],
       [
         2400,
-        "/media/first-look-care-2400.5ea475dd.webp"
+        "/media/first-look-care-2400.081b18ad.webp"
       ]
     ]
   },
