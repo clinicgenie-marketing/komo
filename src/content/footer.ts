@@ -15,7 +15,9 @@ export const FOOTER_NAME = tr("KOMO Wellness Singapore");
 export const FOOTER_PLACE = tr("Singapore");
 
 export type FooterLink = { label: string; href: string };
-export type FooterGroup = { title: string; links: FooterLink[] };
+/** `wide`: on phones the group spans the full width beneath the others,
+    its links in a row (the Editorial Directory, 10 December 2026). */
+export type FooterGroup = { title: string; links: FooterLink[]; wide?: boolean };
 
 const allFooterGroups: FooterGroup[] = [
   {
@@ -36,6 +38,7 @@ const allFooterGroups: FooterGroup[] = [
   },
   {
     title: "Visit",
+    wide: true,
     links: [
       { label: "Your First Visit", href: "/first-visit/" }, // header menu
       { label: "Location", href: "/locations/" }, // the outlet directory

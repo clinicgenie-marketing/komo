@@ -137,8 +137,13 @@ function OutletCard({ outlet }: { outlet: LocationOutlet }) {
             // shown but not clickable.
             <span className="session-detail-link loc-directions-off" aria-disabled="true">
               <Pin />
-              {page.card.directions}
-              <span className="visually-hidden"> {page.card.directionsSoon}</span> <Arrow />
+              {/* One label with its spoken note, so the pill spaces it as one
+                  item (a separate hidden span took a gap of its own). */}
+              <span>
+                {page.card.directions}
+                <span className="visually-hidden"> {page.card.directionsSoon}</span>
+              </span>{" "}
+              <Arrow />
             </span>
           )}
 

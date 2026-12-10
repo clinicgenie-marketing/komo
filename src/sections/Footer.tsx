@@ -7,8 +7,13 @@
  * composition.
  *
  * Centred: the KOMO wordmark with "Singapore" beneath it, a fine rule, the
- * Explore, About and Visit groups as centred columns (two across on
- * phones, Visit beneath), and the legal links in one centred row.
+ * Explore, About and Visit groups as centred columns, and the legal links
+ * in one centred row.
+ *
+ * Phones (760px and below), the Editorial Directory: everything left on
+ * one axis. The wordmark, a rule, Explore and About as two columns, a
+ * rule, Visit across the full width, a rule, the legal links and credits,
+ * kept clear of the pinned buttons at the bottom right.
  *
  * Destinations: src/content/footer.ts.
  * ------------------------------------------------------------------------- */
@@ -42,7 +47,7 @@ export function SiteFooter() {
 
         <nav className="footer-nav" aria-label={ui.footerNav}>
           {footerGroups.map((group) => (
-            <div key={group.title} className="footer-group">
+            <div key={group.title} className="footer-group" data-wide={group.wide || undefined}>
               <h2>{group.title}</h2>
               <ul>
                 {group.links.map((link) => (

@@ -197,6 +197,21 @@ html[data-palette="ivory"] .hero-shade {
   }
 }
 
+/* Phones (up to 600px), The Soft Arrival: the shorter photograph's own
+   dissolve (its stops are set with the hero, index.css). */
+@media (orientation: portrait) and (max-width: 600px) {
+  html[data-palette="ivory"] .hero-shade {
+    background: linear-gradient(
+      180deg,
+      rgb(from var(--warm-ivory) r g b / 0) 0%,
+      rgb(from var(--warm-ivory) r g b / 0) var(--hero-fade-a),
+      rgb(from var(--warm-ivory) r g b / 0.5) var(--hero-fade-b),
+      rgb(from var(--warm-ivory) r g b / 0.9) var(--hero-fade-c),
+      var(--ivory) var(--hero-photo-h)
+    );
+  }
+}
+
 html[data-palette="ivory"] :is(.hero-lead, .hero-approach-body) {
   color: var(--body-text, var(--charcoal));
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { m, useMotionValueEvent, useReducedMotion, useScroll, type Variants } from "motion/react";
 import { Phone } from "lucide-react";
 import { Arrow } from "@/components/Arrow";
@@ -389,7 +390,7 @@ function LanguageSwitch({
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /** WhatsApp and call, icon only. In the bar (right, before Book Now) and,
-    on phones, at the foot of the menu. */
+    on phones, pinned at the bottom right above Back to top. */
 function ContactIcons({ className }: { className: string }) {
   if (!HEADER_WHATSAPP && !HEADER_CALL) return null;
   return (
@@ -629,12 +630,11 @@ export function SiteHeader() {
               ))}
             </m.ul>
           </nav>
-          {/* Narrow screens only: the bar has no room for them. */}
+          {/* Narrow screens only: the bar has no room for it. */}
           <div className="menu-foot">
             {ZH_SITE_LIVE ? (
               <LanguageSwitch className="menu-lang" value={language} onChange={setLanguage} />
             ) : null}
-            <ContactIcons className="menu-contact" />
           </div>
         </div>
       </m.div>
@@ -648,6 +648,11 @@ export function SiteHeader() {
           <Arrow />
         </a>
       </div>
+
+      {/* Phones: WhatsApp and call pinned at the bottom right, above Back
+          to top (the owner, 10 December 2026). Into <body>, like Back to
+          top, so no section's stacking or transform affects them. */}
+      {createPortal(<ContactIcons className="float-contact" />, document.body)}
     </m.header>
   );
 }

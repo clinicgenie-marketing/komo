@@ -147,6 +147,12 @@ const CONCERNS_OUT = 640;
 /** Timeline point from which, on phones, a concern stack taller than the
     screen moves up with the scroll (photograph and cards together). */
 const FLOW_AT = 375;
+/** Phones: clear space kept under the opening copy when it has run past
+    the foot of the screen and risen into view (px). */
+const RISE_FOOT = 24;
+/** The opening copy's rise settles back over these timeline times: the
+    copy's own fade out (45 to 70). */
+const RISE_BACK = [45, 70] as const;
 
 /** Seconds between one concern's entrance beginning and the next's. */
 const CONCERN_EVERY = 0.8;
@@ -649,22 +655,51 @@ export function Hero() {
       const stage = section.querySelector<HTMLElement>(".hero-stage");
       const flowList = block?.querySelector<HTMLElement>(".hero-concern-list") ?? null;
       let flowRoom = 0;
+      // The same for the opening copy (--hero-rise): on a short screen, or
+      // with enlarged text, the actions and the price can lie past the
+      // foot. From the top of the page the photograph and the copy move up
+      // 1:1 with the scroll until the price is in view, and settle back as
+      // the copy fades out (RISE_BACK), so hero-2 opens where it always
+      // does. Where everything fits, nothing moves.
+      let riseRoom = 0;
+      let riseNow = 0;
+      const at = (time: number) => trigger.start + (time / TRACK) * (trigger.end - trigger.start);
       const applyFlow = () => {
         if (!stage) return;
-        const from = trigger.start + (FLOW_AT / TRACK) * (trigger.end - trigger.start);
+        const from = at(FLOW_AT);
         const shift = flowRoom > 0 ? Math.max(0, Math.min(window.scrollY - from, flowRoom)) : 0;
         stage.style.setProperty("--hero-flow", `${-shift}px`);
+        let rise = 0;
+        if (riseRoom > 0) {
+          const y = window.scrollY;
+          const back = (y - at(RISE_BACK[0])) / (at(RISE_BACK[1]) - at(RISE_BACK[0]));
+          rise =
+            Math.max(0, Math.min(y - trigger.start, riseRoom)) *
+            (1 - Math.max(0, Math.min(back, 1)));
+        }
+        riseNow = rise;
+        stage.style.setProperty("--hero-rise", `${-rise}px`);
       };
       const measureFlow = () => {
+        const phone = window.matchMedia(HERO_PHONE).matches;
         flowRoom =
-          stage && flowList && window.matchMedia(HERO_PHONE).matches
+          stage && flowList && phone
             ? Math.max(0, flowList.offsetTop + flowList.offsetHeight + 24 - stage.clientHeight)
             : 0;
+        // The copy's resting foot: its `top` carries the rise (index.css).
+        const foot = stage && copy && phone ? copy.offsetTop + riseNow + copy.offsetHeight : 0;
+        riseRoom = stage && foot ? Math.max(0, foot + RISE_FOOT - stage.clientHeight) : 0;
+        // No room left beneath the copy for the scroll cue: it steps aside.
+        if (stage) {
+          const cueRoom = (cue?.offsetHeight ?? 0) + 32;
+          stage.toggleAttribute("data-tight", foot > 0 && foot + cueRoom > stage.clientHeight);
+        }
         applyFlow();
       };
       const flowObserver = new ResizeObserver(measureFlow);
       if (stage) flowObserver.observe(stage);
       if (flowList) flowObserver.observe(flowList);
+      if (copy) flowObserver.observe(copy);
 
       let lastY: number | null = null;
       const onScroll = () => {
@@ -724,6 +759,8 @@ export function Hero() {
         readyTimer?.kill();
         flowObserver.disconnect();
         stage?.style.removeProperty("--hero-flow");
+        stage?.style.removeProperty("--hero-rise");
+        stage?.removeAttribute("data-tight");
         for (const card of cardEls) delete card.dataset.revealed;
         window.removeEventListener("scroll", onScroll);
         window.removeEventListener("wheel", onWheel);
@@ -865,14 +902,23 @@ export function Hero() {
             {hero.h1}
           </h1>
           <p className="hero-title">{hero.title}</p>
+          {/* The KOMO line and its dot, between the display line and P1:
+              phones only (index.css, "The Soft Arrival"). The same fine
+              line as the scalp concerns' own (.hero-line). */}
+          <Motif name="branch" className="hero-motif" />
           <p className="hero-lead">{hero.lead}</p>
           <div className="hero-actions">
             <a className="session-request hero-primary" {...linkProps(hero.primary.href)}>
               {hero.primary.label} <Arrow />
             </a>
-            <a className="session-detail-link hero-secondary" {...linkProps(hero.secondary.href)}>
-              {hero.secondary.label} <Arrow />
-            </a>
+            {/* The starting price as a small caption under the button, not
+                in it (the owner, 10 December 2026). */}
+            <div className="hero-secondary-group">
+              <a className="session-detail-link hero-secondary" {...linkProps(hero.secondary.href)}>
+                {hero.secondary.label} <Arrow />
+              </a>
+              <p className="hero-secondary-note">{hero.secondary.note}</p>
+            </div>
           </div>
         </div>
         {/* 01b The KOMO approach: over hero-2, after the opening copy. */}

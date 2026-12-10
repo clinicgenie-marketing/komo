@@ -8,7 +8,8 @@ export const hero = {
   /** `\n` starts a new line. */
   lead: "Roots that feel oily by lunch. Ends that catch between your fingers. Or simply the wish for warm water, a scalp massage and a little time with your eyes closed.\n\nAt KOMO Outlets, we start there.",
   primary: { label: "Explore my concern", href: "/treatments/" },
-  secondary: { label: "Find my KOMO trial from S$58", href: "/contact/#visit-form" },
+  /** `note`: the small caption under the button. */
+  secondary: { label: "Find my KOMO Trial", note: "from S$58", href: "/contact/#visit-form" },
 };
 
 /**

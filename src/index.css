@@ -301,6 +301,29 @@
   text-decoration-color: currentColor;
 }
 
+/* Touch targets for small text links, larger than the words without moving
+   anything: an invisible layer centred on the link. The back links and the
+   breadcrumb get a 44px band (open space around them). The menu's
+   sub-links fill their own row and half the 6px gap either side (26px),
+   so neighbouring targets never overlap. */
+:is(.menu-sublink, .tt-back, .tc-breadcrumb a) {
+  position: relative;
+}
+
+:is(.menu-sublink, .tt-back, .tc-breadcrumb a)::after {
+  content: "";
+  height: 44px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.menu-sublink::after {
+  height: calc(100% + 6px);
+}
+
 /* Logos are single-colour SVG masks filled with currentColor, so each
    placement only needs a `color`. Sources: public/images/komo-*.svg */
 .wordmark {
@@ -541,7 +564,7 @@
 }
 
 /* The foot of the menu, where the bar runs out of room: the language
-   switch (900px and below) and the two icon links (phones). */
+   switch (900px and below). */
 .menu-foot {
   align-items: center;
   display: none;
@@ -556,15 +579,26 @@
   font-size: 15px;
 }
 
-.menu-contact {
+/* Phones only (720px and below): WhatsApp and call pinned at the bottom
+   right, stacked in Back to top's column just above it (.back-to-top: 48px
+   at 20px from the edges). Same layer as Back to top, so the section
+   handovers pass over both. */
+.float-contact {
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 48px + 12px);
   display: none;
-  gap: 10px;
+  flex-direction: column;
+  gap: 12px;
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  width: 48px;
+  z-index: 39;
 }
 
-/* Touch size in the menu. */
-.menu-contact .header-icon {
-  height: 44px;
-  width: 44px;
+/* Touch size, and a lift so they read over photographs. */
+.float-contact .header-icon {
+  box-shadow: 0 8px 20px rgb(from var(--charcoal, #303b31) r g b / 0.18);
+  height: 48px;
+  width: 48px;
 }
 
 /* Over photographs and dark fields. */
@@ -808,13 +842,13 @@
 }
 
 /* 720px and below: Book Now alone beside the wordmark (the icons would
-   reach it); WhatsApp and call are at the foot of the menu. */
+   reach it); WhatsApp and call are pinned at the bottom right. */
 @media (max-width: 720px) {
   .header-contact {
     display: none;
   }
 
-  .menu-contact {
+  .float-contact {
     display: flex;
   }
 }
@@ -860,8 +894,10 @@
 @media (max-width: 600px) {
   :root {
     --header-h: 52px;
-    /* Phones: 32px either side of every section (the owner, 9 December
-       2026). The header keeps its own, tighter inset. */
+    /* Phones: 32px either side of every section, at every phone width
+       (the owner, 9 December 2026, confirmed 10 December over the mobile
+       brief V1.3's 24px and 16px). The header keeps its own, tighter
+       inset. */
     --pad: 32px;
   }
 
@@ -888,6 +924,7 @@
     display: none;
   }
 }
+
 
 /* ---------------------------------------------------------------------------
  * 01 Hero: three photographs blended in place, concerns, then steam into
@@ -1481,6 +1518,19 @@
   margin-top: clamp(20px, 3vh, 32px);
 }
 
+/* "Find my KOMO Trial" (the lined text link) with "from S$58" as a small
+   caption just under its underline. The row aligns to the top so the
+   button and the link stay level with the caption below. */
+.hero-copy .hero-actions {
+  align-items: flex-start;
+}
+
+.hero-secondary-note {
+  font-size: 13px;
+  line-height: 1.3;
+  margin-top: -4px;
+}
+
 .hero-copy :focus-visible {
   outline: 2px solid var(--cream);
   outline-offset: 4px;
@@ -1627,10 +1677,11 @@
   }
 }
 
-/* Short phones: a shorter photograph and a smaller display line, so the
-   copy sits on the ivory rather than over her face. Declared after the
-   phone block below via higher specificity on :root. */
-@media (orientation: portrait) and (max-width: 720px) and (max-height: 760px) {
+/* Short portrait windows from 601 to 720px wide: a shorter photograph and
+   a smaller display line, so the copy sits on the ivory rather than over
+   her face. Declared after the phone block below via higher specificity on
+   :root. (Phones up to 600px have their own split: "The Soft Arrival".) */
+@media (orientation: portrait) and (min-width: 601px) and (max-width: 720px) and (max-height: 760px) {
   :root:root {
     --hero-photo-h: 50svh;
   }
@@ -1821,6 +1872,175 @@
 
   .hero-approach-body {
     font-size: 15px;
+  }
+}
+
+/* The KOMO branch of the phone hero (below): off elsewhere. */
+.hero-copy > .hero-motif {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------------
+ * Phones (portrait, up to 600px): The Soft Arrival, editorial split (the
+ * owner's mobile brief V1.3, 10 December 2026).
+ * The photograph takes about the top third of the screen and dissolves into
+ * the ivory within that third; the copy has the rest: eyebrow, display line,
+ * the KOMO line and dot, P1 in full, then the two actions stacked with the
+ * price under the second. hero-2 and hero-3 are the same pinned stage and
+ * the same photograph box, so they share the split.
+ * Nothing is clipped on a short screen: copy that runs past the foot rises
+ * into view with the scroll (--hero-rise, Hero.tsx).
+ * Portrait tablets (601 to 1100px) keep the taller photograph above.
+ * ------------------------------------------------------------------------- */
+@media (orientation: portrait) and (max-width: 600px) {
+  :root {
+    /* About a third of the screen; held between 200 and 340px so the guest
+       stays recognisable on short screens and the copy keeps its room on
+       tall ones. */
+    --hero-photo-h: clamp(200px, 33svh, 340px);
+    --hero-text-top: calc(var(--hero-photo-h) - 8px);
+  }
+
+  /* Framing: the picture (16:9) is drawn taller than its window, its lower
+     part lying under the ivory, so her face, her hair and the falling
+     water fill the window and are not shrunk to fit it. The window shows
+     the picture's top 72%, from about 40% across to its right edge. */
+  .hero-scene {
+    --fx: 93%;
+    --scene-h: calc(var(--hero-photo-h) / 0.72);
+    translate: calc(-1 * var(--fx)) calc(var(--hero-flow, 0px) + var(--hero-rise, 0px));
+  }
+
+  /* The dissolve: inside the photograph's own third, beginning beneath her
+     face, with no line where it ends. Its stops are --hero-fade-*; the
+     colours are the palette's (palette-ivory.css paints the same stops). */
+  .hero-shade {
+    --hero-fade-a: calc(var(--hero-photo-h) * 0.66);
+    --hero-fade-b: calc(var(--hero-photo-h) * 0.85);
+    --hero-fade-c: calc(var(--hero-photo-h) * 0.95);
+    background: linear-gradient(
+      180deg,
+      rgb(from var(--cream) r g b / 0) 0%,
+      rgb(from var(--cream) r g b / 0) var(--hero-fade-a),
+      rgb(from var(--cream) r g b / 0.5) var(--hero-fade-b),
+      rgb(from var(--cream) r g b / 0.9) var(--hero-fade-c),
+      var(--cream) var(--hero-photo-h)
+    );
+    translate: 0 calc(var(--hero-flow, 0px) + var(--hero-rise, 0px));
+  }
+
+  /* The rise moves the copy by its `top`: GSAP owns its transform and
+     clears `translate` on it (the arrival and the fade out, Hero.tsx). */
+  .hero-copy {
+    top: calc(var(--hero-text-top) + var(--hero-rise, 0px));
+  }
+
+  /* The copy group: eyebrow, display line and P1 share the mobile copy
+     width (--copy-w, 90% of the inner width) and one left edge. Spacing on
+     the 8px scale: 8 / 16 / 16 / 24. */
+  .hero .hero-copy > .hero-eyebrow {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .hero .hero-copy > .hero-eyebrow + .hero-title {
+    font-size: clamp(30px, 9vw, 38px);
+    line-height: 1.1;
+    margin-top: 8px;
+  }
+
+  /* The KOMO branch (Motif.tsx), as under the centred headings. */
+  .hero .hero-copy > .hero-motif {
+    color: var(--accent-eucalyptus, var(--sage));
+    display: block;
+    margin-top: 16px;
+    width: 88px;
+  }
+
+  /* P1 at a reading size, wrapping naturally to the width. */
+  .hero .hero-copy > .hero-lead {
+    font-size: 16px;
+    line-height: 1.55;
+    margin-top: 16px;
+    text-wrap: pretty;
+  }
+
+  /* The actions, stacked: the button, the lined link under it, the price
+     under the link. Left-aligned at their own widths, which keeps them
+     clear of the pinned WhatsApp and call buttons at the right. */
+  .hero .hero-copy > .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .hero-copy :is(.hero-primary, .hero-secondary) {
+    max-width: 100%;
+    min-height: 48px;
+  }
+
+  .hero-copy .hero-primary {
+    flex: none;
+    gap: 14px;
+    padding-inline: 20px;
+  }
+
+  /* The price: 4px under the link's underline. */
+  .hero-secondary-note {
+    margin-top: -8px;
+  }
+
+  /* No room beneath the copy for the scroll cue (Hero.tsx): it steps aside
+     rather than sit over the actions. */
+  .hero-stage[data-tight] .hero-scroll {
+    display: none;
+  }
+
+  /* Reduced motion (nothing is pinned or scrubbed): the first screen is as
+     tall as its copy, so on a short screen the actions and the price are
+     reached by scrolling, never cut off. The cue to scroll is not needed. */
+  .hero.is-still .hero-stage {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .hero.is-still .hero-copy {
+    left: auto;
+    margin: var(--hero-text-top) var(--pad) 0;
+    padding-bottom: 32px;
+    position: relative;
+    right: auto;
+    top: auto;
+  }
+
+  .hero.is-still .hero-scroll {
+    display: none;
+  }
+
+  /* The sound control: same control, same height on the screen, at the
+     left of the shorter photograph (over the leaves and the falling water)
+     so it never sits on her face, which now fills the right. */
+  .hero-sound {
+    left: var(--pad);
+    right: auto;
+    /* With the photograph when the opening copy rises on a short screen. */
+    top: calc(var(--header-h) + 14px + var(--hero-rise, 0px));
+  }
+}
+
+/* Shorter phone screens: P1 reaches down beside the pinned WhatsApp and
+   call buttons (48px wide, 20px from the right edge), and this screen is
+   held, so its lines stop 8px short of them rather than run beneath. On
+   taller screens P1 ends above the buttons and keeps the full copy width. */
+@media (orientation: portrait) and (max-width: 600px) and (max-height: 740px) {
+  #main .hero .hero-copy > .hero-lead {
+    max-width: min(
+      100%,
+      var(--copy-w),
+      calc(100vw - var(--pad) - max(20px, env(safe-area-inset-right)) - 56px)
+    );
   }
 }
 
@@ -5322,37 +5542,126 @@ a.outlet-map:focus-visible {
   color: var(--sunlit-sand, #dfd3bd);
 }
 
-/* Mobile: still centred; two groups across, Visit beneath them. */
+/* ---------------------------------------------------------------------------
+ * Phones: the Editorial Directory (V1.0, 10 December 2026). One left axis:
+ * the wordmark, a rule, Explore and About as two columns, a rule, Visit
+ * across the full width (its links in a row, wrapping), a rule, the legal
+ * links and credits. Height follows the content. The legal links and the
+ * credits keep clear of the pinned buttons' column at the bottom right
+ * (Back to top, and above it WhatsApp and call: 48px wide, 20px from the
+ * edge, src/index.css .back-to-top and .float-contact), so nothing there
+ * sits beneath them once the page reaches its foot.
+ * ------------------------------------------------------------------------- */
 @media (max-width: 760px) {
+  .site-footer {
+    /* The pinned column's inner edge, less the page padding, plus 8px. */
+    --footer-clear: calc(max(20px, env(safe-area-inset-right)) + 48px + 8px - var(--pad));
+    --footer-rule: 1px solid rgb(from var(--cream) r g b / 0.18);
+  }
+
   .footer-inner {
-    padding-bottom: 120px;
+    align-items: stretch;
+    /* The top gap stays The Final Ritual's (above); the foot clears the
+       home indicator. */
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    text-align: left;
+  }
+
+  .footer-brand {
+    align-items: flex-start;
+    align-self: flex-start;
+    gap: 8px;
+  }
+
+  .footer-wordmark {
+    width: 128px;
+  }
+
+  .footer-place {
+    font-size: 12px;
   }
 
   .footer-nav {
-    gap: 28px 24px;
+    gap: 0 24px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 32px;
-    padding-top: 28px;
+    margin-top: 24px;
+    padding-top: 24px;
+    width: 100%;
   }
 
-  .footer-group:last-child {
-    grid-column: 1 / -1;
+  .footer-group {
+    min-width: 0;
+  }
+
+  .site-footer .footer-group > h2 {
+    font-size: 18px;
+    /* The links' 44px rows add their own air beneath it. */
+    margin-bottom: 8px;
   }
 
   .footer-group a {
+    line-height: 1.5;
     min-height: 44px;
+    overflow-wrap: break-word;
+  }
+
+  /* Visit: the full width beneath Explore and About, between two rules,
+     its links in a row that wraps when the screen is narrow. */
+  .footer-group[data-wide] {
+    border-top: var(--footer-rule);
+    grid-column: 1 / -1;
+    margin-top: 24px;
+    padding-top: 24px;
+  }
+
+  .footer-group[data-wide] ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
   }
 
   .footer-legal {
+    border-top: var(--footer-rule);
     gap: 0 20px;
-    margin-top: 32px;
+    justify-content: flex-start;
+    margin-top: 24px;
+    padding-inline-end: var(--footer-clear);
+    padding-top: 8px;
+    width: 100%;
+  }
+
+  .footer-legal a {
+    font-size: 13px;
+    min-height: 44px;
+  }
+
+  .footer-copyright {
+    align-items: flex-start;
+    flex-direction: column;
+    font-size: 13px;
+    gap: 4px;
+    justify-content: flex-start;
+    padding-inline-end: var(--footer-clear);
+  }
+
+  /* "Clinic Genie": a 44px target without moving the line. */
+  .footer-copyright a {
+    display: inline-block;
+    margin-block: -12px;
+    padding-block: 12px;
   }
 }
 
-/* Smallest phones: one group per row. */
-@media (max-width: 360px) {
-  .footer-nav {
+
+/* Heavy zoom (under 300px of layout width): the two columns would be too
+   narrow to read, so Explore and About stack. */
+@media (max-width: 300px) {
+  .site-footer .footer-nav {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-footer .footer-group + .footer-group:not([data-wide]) {
+    margin-top: 24px;
   }
 }
 
@@ -5399,13 +5708,13 @@ a.outlet-map:focus-visible {
  *             it climbs, until the pill is filled with the water colour;
  *             then everything is still. Leaving, the water recedes the same
  *             way (700ms). The arrow eases 3px forward.
- *   Secondary .header-cta, .arrange-button--outline, and the standalone
- *             arrow links .session-detail-link, .hero-approach-link,
- *             .range-card-go ("Explore …", "View product")
+ *   Secondary .header-cta, .arrange-button--outline, and the product
+ *             card's round arrow button .range-card-go
  *             Green-tinted glass, a fine edge. The same rise in solid
  *             colour: the leaf lime of the hero photograph (--leaf-lime),
  *             label deep green; linen on dark panels and light-ink pills.
- *   Tertiary  .treatments-skip (and inline text links)
+ *   Tertiary  .session-detail-link, .hero-approach-link ("Explore …"),
+ *             .treatments-skip (and inline text links)
  *             Text with a fine underline and thin arrow: on hover the line
  *             withdraws and draws itself in again; the arrow eases forward.
  *
@@ -5505,8 +5814,6 @@ a.outlet-map:focus-visible {
   .session-request,
   .arrange-button,
   .header-cta,
-  .session-detail-link,
-  .hero-approach-link,
   .range-card-go
 ) {
   -webkit-tap-highlight-color: transparent;
@@ -5524,8 +5831,6 @@ a.outlet-map:focus-visible {
   .session-request,
   .arrange-button,
   .header-cta,
-  .session-detail-link,
-  .hero-approach-link,
   .range-card-go
 ) {
   /* Height of the wave band on the water's surface. */
@@ -5541,8 +5846,6 @@ a.outlet-map:focus-visible {
   .session-request,
   .arrange-button,
   .header-cta,
-  .session-detail-link,
-  .hero-approach-link,
   .range-card-go
 )::before {
   background: var(--water);
@@ -5587,8 +5890,6 @@ a.outlet-map:focus-visible {
     .session-request,
     .arrange-button,
     .header-cta,
-    .session-detail-link,
-    .hero-approach-link,
     .range-card-go
   ):focus-visible::before {
   transform: translate3d(0, -100%, 0);
@@ -5603,8 +5904,6 @@ a.outlet-map:focus-visible {
       .session-request,
       .arrange-button,
       .header-cta,
-      .session-detail-link,
-      .hero-approach-link,
       .range-card-go
     ):hover:not([aria-disabled="true"])::before {
     transform: translate3d(0, -100%, 0);
@@ -5621,8 +5920,6 @@ a.outlet-map:focus-visible {
       .session-request,
       .arrange-button,
       .header-cta,
-      .session-detail-link,
-      .hero-approach-link,
       .range-card-go
     ):active::before {
     transform: translate3d(0, -100%, 0);
@@ -5638,8 +5935,6 @@ a.outlet-map:focus-visible {
     .session-request,
     .arrange-button,
     .header-cta,
-    .session-detail-link,
-    .hero-approach-link,
     .range-card-go
   ):active:not([aria-disabled="true"]) {
   scale: 0.98;
@@ -5658,8 +5953,6 @@ a.outlet-map:focus-visible {
     .session-request,
     .arrange-button,
     .header-cta,
-    .session-detail-link,
-    .hero-approach-link,
     .range-card-go
   )
   .arrow {
@@ -5673,8 +5966,6 @@ a.outlet-map:focus-visible {
     .session-request,
     .arrange-button,
     .header-cta,
-    .session-detail-link,
-    .hero-approach-link,
     .range-card-go
   ):is(:hover, :focus-visible)
   .arrow {
@@ -5687,8 +5978,6 @@ a.outlet-map:focus-visible {
     .session-request,
     .arrange-button,
     .header-cta,
-    .session-detail-link,
-    .hero-approach-link,
     .range-card-go
   ):focus-visible
   .arrow {
@@ -5767,7 +6056,7 @@ a.outlet-map:focus-visible {
   }
 }
 
-.treatments-skip:focus-visible {
+:is(.session-detail-link, .hero-approach-link, .treatments-skip):focus-visible {
   animation: komo-link-draw 0.8s var(--btn-ease) both;
 }
 
@@ -5784,7 +6073,7 @@ a.outlet-map:focus-visible {
 }
 
 @media (hover: hover) {
-  .treatments-skip:hover {
+  :is(.session-detail-link, .hero-approach-link, .treatments-skip):hover {
     animation: komo-link-draw 0.8s var(--btn-ease) both;
   }
 
@@ -5797,30 +6086,31 @@ a.outlet-map:focus-visible {
   }
 }
 
-/* Secondary: the standalone arrow links, as outline pills (they were
-   tertiary text links, which read too close to the body text). The water
-   and press are the shared mechanics above; no underline. */
-:is(.session-detail-link, .hero-approach-link, .range-card-go) {
+/* The product card's round arrow button (.range-card-go): an outline
+   circle with the leaf lime rising on hover. The standalone arrow links
+   (.session-detail-link, .hero-approach-link) are the lined text links
+   again, the tertiary style above (the owner, 10 December 2026). */
+.range-card-go {
   /* Hover: the hero's leaf lime rises, the label stays deep green. */
   --water: var(--leaf-lime, var(--green));
   --btn-ink-filled: var(--green);
   --wave-h: 14px;
-  animation: none;
-  background-image: none;
   border: 1px solid currentColor;
   border-radius: 100px;
   font-weight: 500;
   gap: 12px;
   justify-content: center;
   min-height: 44px;
-  padding: 0 18px;
-  white-space: nowrap;
+}
+
+.range-card-go > .arrow {
+  flex: none;
 }
 
 /* Secondary glass: glass tinted with Botanical Mist (the pale sage), a
    fine Eucalyptus edge and a soft highlight along its top. The water still
    rises inside it on hover. */
-:is(.session-detail-link, .hero-approach-link, .arrange-button--outline),
+.arrange-button--outline,
 .site-header .header-cta[data-tone="dark"] {
   -webkit-backdrop-filter: blur(10px) saturate(140%);
   backdrop-filter: blur(10px) saturate(140%);
@@ -5892,15 +6182,6 @@ a.outlet-map:focus-visible {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
 }
 
-/* On dark panels the pill is linen and fills with linen. */
-:is(.session-actions, .arc-links) .session-detail-link {
-  --water: var(--cream);
-  --btn-ink-filled: var(--green);
-  background-color: rgb(from var(--soft-cream, #faf5eb) r g b / 0.1);
-  border-color: rgb(from var(--soft-cream, #faf5eb) r g b / 0.45);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
-}
-
 /* The product card's action: the arrow alone in a small round button at
    the card's right, filling as its card is pointed at. */
 .range-card-go {
@@ -5931,7 +6212,6 @@ a.outlet-map:focus-visible {
 
 /* Filled: label and outline take the water's contrasting colour (above any
    page's own colour for the link). */
-html :is(.session-detail-link, .hero-approach-link):focus-visible,
 html .range-card[data-on] .range-card-go {
   border-color: var(--water);
   color: var(--btn-ink-filled);
@@ -5939,17 +6219,6 @@ html .range-card[data-on] .range-card-go {
     scale 0.3s var(--btn-ease),
     color 0.35s ease 0.25s,
     border-color 0.35s ease 0.25s;
-}
-
-@media (hover: hover) {
-  html :is(.session-detail-link, .hero-approach-link):hover:not([aria-disabled="true"]) {
-    border-color: var(--water);
-    color: var(--btn-ink-filled);
-    transition:
-      scale 0.3s var(--btn-ease),
-      color 0.35s ease 0.25s,
-      border-color 0.35s ease 0.25s;
-  }
 }
 
 :is(.session-detail-link, .hero-approach-link):focus-visible {
@@ -5977,8 +6246,6 @@ html .range-card[data-on] .range-card-go {
     .session-request,
     .arrange-button,
     .header-cta,
-    .session-detail-link,
-    .hero-approach-link,
     .range-card-go
   )::before {
     display: none;
@@ -5988,16 +6255,12 @@ html .range-card[data-on] .range-card-go {
     .session-request,
     .arrange-button,
     .header-cta,
-    .session-detail-link,
-    .hero-approach-link,
     .range-card-go
   ),
   :is(
       .session-request,
       .arrange-button,
       .header-cta,
-      .session-detail-link,
-      .hero-approach-link,
       .range-card-go
     )
     .arrow,
@@ -6009,8 +6272,6 @@ html .range-card[data-on] .range-card-go {
     .session-request,
     .arrange-button,
     .header-cta,
-    .session-detail-link,
-    .hero-approach-link,
     .range-card-go
   ):is(:hover, :focus-visible) {
     background-color: var(--water);
@@ -6037,8 +6298,6 @@ html .range-card[data-on] .range-card-go {
     .session-request,
     .arrange-button,
     .header-cta,
-    .session-detail-link,
-    .hero-approach-link,
     .range-card-go
   ):active {
     scale: none;
@@ -7876,7 +8135,9 @@ html .range-card[data-on] .range-card-go {
 }
 
 .range-category-note {
-  font-size: 11.5px;
+  /* 12px: the smallest text on the site (the mobile audit, 10 December
+     2026). */
+  font-size: 12px;
   letter-spacing: 0.02em;
   line-height: 1.3;
 }
@@ -8005,10 +8266,6 @@ html .range-card[data-on] .range-card-go {
 
   .range-category-name {
     font-size: 14px;
-  }
-
-  .range-category-note {
-    font-size: 10.5px;
   }
 
   .sessions-panel {
@@ -8776,7 +9033,11 @@ html[data-closing] .site-footer.site-footer {
 .care-step-body {
   height: 0;
   opacity: 0;
-  overflow: hidden;
+  /* Clipped top and bottom only (the opening height): sideways the lined
+     link ("How Scalp Imaging Works", which does not wrap) may reach into
+     the panel's padding rather than lose its arrow. */
+  overflow-x: visible;
+  overflow-y: clip;
   transition:
     height 0.5s var(--care-ease),
     opacity 0.25s ease,
@@ -9661,6 +9922,25 @@ html[data-closing] .site-footer.site-footer {
     margin-top: 8px;
   }
 
+  /* The mobile brief V1.3 (10 December 2026): the last copy gaps that
+     were off the scale, on the outlet pages and the policy pages. */
+  /* (`main` lifts these over the pages' own sheets, which load later.) */
+  main .pol-review .pol-review-heading,
+  main .pol-section .pol-link-line,
+  main .pol-section p + .pol-link-line {
+    margin-top: 8px;
+  }
+
+  main .pol-review li + li {
+    margin-top: 4px;
+  }
+
+  .fvi-copy > .fvi-lead + .fvi-note,
+  main .pol-section p,
+  main .pol-review h3 {
+    margin-top: 16px;
+  }
+
   .hero-copy > .hero-eyebrow + .hero-title,
   .hero-approach > .hero-eyebrow + .hero-h2,
   .hero-approach > .hero-approach-body + .hero-approach-body,
@@ -9768,16 +10048,28 @@ html[data-closing] .site-footer.site-footer {
   }
 }
 
-/* Phones: every paragraph of copy is a little wider than "A little
-   attention, beginning with you" (the owner, 9 December 2026): that
-   heading's longer line runs 8.34 of its font size, clamp(28px, 8vw,
-   38px); the copy runs 9.2 (about 10% more). Eyebrows, titles and names
-   set in a <p> keep their own width. */
-/* Also wherever the page takes its stacked, phone-style layout: a portrait
-   window up to 1100px wide (the hero's own test, HERO_PHONE). */
+/* The mobile copy width (--copy-w): one width for every heading and
+   paragraph of copy, taken ONCE (as max-width: min(100%, --copy-w)), so a
+   heading and its copy share a left edge and a right edge, and words
+   inside a card or panel simply use the card's own width.
+   Phones (up to 600px): 90% of the inner section width, i.e. of the
+   screen less the two page gutters (the mobile content brief V1.3, 10
+   December 2026; it replaces the fixed measure of 9 December and the 75%
+   of the concern descriptions). At 390px: (390 - 48) x 0.9 = 307.8px.
+   Portrait tablets (601 to 1100px, the stacked, phone-style layout; the
+   hero's own test, HERO_PHONE) keep the measure of 9 December: 9.2 of
+   clamp(28px, 8vw, 38px). Eyebrows, titles and names set in a <p> keep
+   their own width. */
 @media (max-width: 600px), (orientation: portrait) and (max-width: 1100px) {
   :root {
     --copy-w: calc(clamp(28px, 8vw, 38px) * 9.2);
+  }
+
+  @media (max-width: 600px) {
+    :root {
+      --copy-share: 0.9;
+      --copy-w: calc((100vw - 2 * var(--pad)) * var(--copy-share));
+    }
   }
 
   /* Titles and section headings follow the same width: the page title
@@ -9803,6 +10095,19 @@ html[data-closing] .site-footer.site-footer {
       .trials-card > .trials-description
     ) {
     margin-inline: auto;
+  }
+
+  /* Phones: an eyebrow long enough to wrap ends on the same right edge as
+     its heading and copy (one shared width for the group). */
+  @media (max-width: 600px) {
+    #main :is(.hero-copy, .hero-approach, .page-hero-copy, .fvi-copy) > [class*="eyebrow"],
+    #main .reviews > .reviews-eyebrow {
+      max-width: min(100%, var(--copy-w));
+    }
+
+    #main .reviews > .reviews-eyebrow {
+      margin-inline: auto;
+    }
   }
 
   /* Under #main, so it holds over each section's own measure. */

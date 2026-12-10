@@ -151,8 +151,10 @@ export default {
     "午饭时发根已经出油，发尾在指间打结，或者只是想要温暖的水流、一次头皮按摩，和一段闭目休息的时光。\n\n在 KOMO 各门店，我们就从这里开始。",
   "Explore my concern":
     "了解我的困扰",
-  "Find my KOMO trial from S$58":
-    "查看 KOMO 首次体验（S$58 起）",
+  "Find my KOMO Trial":
+    "查看 KOMO 首次体验",
+  "from S$58":
+    "S$58 起",
   "A closer look":
     "细看",
   "Understand your scalp":
