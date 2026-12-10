@@ -199,12 +199,13 @@ export const SITE_PAGES: SitePage[] = [
  * content files it reads their twins in src/content/zh/.
  */
 /**
- * The Chinese site's on/off switch. Off (the owner, 9 December 2026: hidden
- * for now): no /zh/ page is built, linked or in the sitemap, and the header
- * has no EN / 中文 switch. Its pages and translations stay in the project;
- * set to true to bring it all back.
+ * The Chinese site's on/off switch. On, on this branch (language;
+ * the owner, 10 December 2026): the /zh/ pages are built, linked and in
+ * the sitemap, and the header has its EN / 中文 switch. On main it is off
+ * (hidden since 9 December 2026): set to false and none of that is built
+ * or shown; the pages and translations stay in the project either way.
  */
-export const ZH_SITE_LIVE = false;
+export const ZH_SITE_LIVE = true;
 
 export const ZH_PAGE_KEYS = [
   "main",
