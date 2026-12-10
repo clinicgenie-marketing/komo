@@ -10,23 +10,11 @@
   --op-radius: 24px;
 }
 
-/* ---- Section grounds: flat colours, no gradients (the owner, 8 December
-   2026). Orchard's sessions on the light cream (soft cream), the
-   closing sections on botanical mist (the Arrange your visit colour); the
-   rest on the ivory canvas. On Orchard the photographs just after the
-   opening sit on the same light cream (.op-ground), so they and the
-   sessions read as one band; the soft leaves (LeafGround) begin after it,
-   behind Getting here. ---- */
-/* Orchard's photographs and sessions: the light cream (lighter than the
-   ivory canvas). */
-.op-band[data-tone="cream"] {
-  background: var(--soft-cream);
-}
-
-.op-band[data-tone="mist"] {
-  background: var(--sage);
-}
-
+/* ---- One continuous ivory canvas from the hero to the closing invitation,
+   as the individual treatment pages (individual-treatment.css, .tt): the
+   page's own ground (.loc, --warm-ivory) and nothing over it. No section
+   has a gradient, a tinted band or a leaf ground (the owner, 10 December
+   2026); One Holland Village's page is the template for every outlet. ---- */
 .op-section {
   margin-inline: auto;
   max-width: calc(var(--loc-max) + 2 * var(--pad));
@@ -168,13 +156,12 @@
 
 /* ---- 2. The outlet's photographs: the homepage viewer for this outlet
    alone (Outlets.tsx, `only`; index.css, .outlet-*): no outlet names, so
-   no curve and no room for it; over the leaves, as wide as the page's
-   content. ---- */
-/* (Stronger than palette-ivory.css's linen for the homepage section, so the
-   leaves show through.) */
+   no curve and no room for it; as wide as the page's content. ---- */
+/* (Stronger than palette-ivory.css's linen for the homepage section: the
+   page's ivory shows.) */
 .op .outlets.outlets--single {
   background: transparent;
-  padding: clamp(72px, 12vh, 128px) 0 clamp(16px, 3vh, 32px);
+  padding: var(--loc-section) 0;
 }
 
 .outlets--single .outlet-stage {
@@ -183,7 +170,7 @@
   max-width: var(--loc-max);
 }
 
-/* ---- 3. Orchard's sessions: the trial collection, coloured as
+/* ---- 5. The trial sessions: the trial collection, coloured as
    /first-visit/ sets it (first-visit-page.css, .fvp-selector). ---- */
 .op-sessions {
   --trials-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -199,7 +186,7 @@
   text-align: center;
 }
 
-/* ---- 4. Getting here: the building in a circle before the heading, the
+/* ---- 3. Getting here: the building in a circle before the heading, the
    address and "Get directions", then the cards (two by two) beside the
    street map. ---- */
 .op-getting-head {
@@ -227,62 +214,6 @@
   margin-top: 18px;
 }
 
-/* Behind Getting here, the homepage's Relaxation ground (Concerns.tsx,
-   leaf-ground-03: fronds at the top left and bottom right) as it is there:
-   no tint, at half strength over the ivory; its edges eased so it meets
-   the sand above and the mist below softly. */
-.op-getting-ground .leaf-ground {
-  filter: none;
-  -webkit-mask-image: linear-gradient(
-    180deg,
-    transparent 0,
-    #000 80px,
-    #000 calc(100% - 40px),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    180deg,
-    transparent 0,
-    #000 80px,
-    #000 calc(100% - 40px),
-    transparent 100%
-  );
-  mix-blend-mode: normal;
-  object-position: 50% 50%;
-  opacity: 0.5;
-}
-
-/* Holland Village: the upper half masked away, so only the bottom right
-   fronds show (the photographs above carry the top left ones). */
-.op-getting-ground[data-leaves="bottom"] .leaf-ground {
-  -webkit-mask-image: linear-gradient(
-    180deg,
-    transparent 0,
-    transparent 48%,
-    #000 72%,
-    #000 calc(100% - 40px),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    180deg,
-    transparent 0,
-    transparent 48%,
-    #000 72%,
-    #000 calc(100% - 40px),
-    transparent 100%
-  );
-}
-
-/* Holland Village's photographs on the ivory under leaf-ground-08, its
-   fronds from the top left; eased in at the top so no edge shows under the
-   opening photograph. */
-.op-ground .leaf-ground {
-  height: 100%;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 70px, #000 78%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 70px, #000 78%, transparent 100%);
-  opacity: 0.85;
-}
-
 /* The heading, address and directions link beside the street map; the
    four cards in one row beneath. */
 .op-getting-top {
@@ -292,8 +223,8 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
 }
 
-/* One card per mode of travel: the icon in a sage circle, the mode small,
-   the key point large, short facts as tags, then one sentence. */
+/* One card per mode of travel: the icon in its sage leaf with the mode
+   beside it, the key point large, short facts as tags, then one sentence. */
 .op-ways {
   display: grid;
   gap: clamp(14px, 1.4vw, 20px);
@@ -303,31 +234,27 @@
   padding: 0;
 }
 
-/* The site's container for an icon with words: the FAQ accordion's open
-   row (src/styles/faq-accordion.css), value for value. Its glass (blur,
-   the cream to sage wash, the pale rim, the inner highlights and the soft
-   green shadow), its corner and padding, its icon circle, its question type
-   for the key point and its answer type for the sentence. The leaves behind
-   Getting here show softly through. */
+/* A flat panel on the ivory: the palette's card colour (soft cream), a
+   pale rim and one soft shadow. No gradient and no glass: nothing lies
+   behind it to show through. Its corner and padding, its icon circle, its
+   question type for the key point and its answer type for the sentence
+   are the FAQ accordion's open row (src/styles/faq-accordion.css). */
 .op-way {
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
-  background: linear-gradient(
-    160deg,
-    rgb(from var(--soft-cream) r g b / 0.78),
-    rgb(from var(--soft-cream) r g b / 0.42) 60%,
-    rgb(from var(--sage) r g b / 0.3)
-  );
+  align-content: start;
+  background: var(--soft-cream);
   border: 1px solid rgb(255 255 255 / 0.7);
   border-radius: 16px;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.8),
-    inset 0 -1px 0 rgb(from var(--accent-eucalyptus) r g b / 0.12),
-    0 18px 44px -18px rgb(from var(--green) r g b / 0.22);
+  box-shadow: 0 18px 44px -18px rgb(from var(--green) r g b / 0.22);
   color: var(--body-text, var(--charcoal));
-  display: flex;
-  flex-direction: column;
-  padding: clamp(20px, 2.4vh, 26px) clamp(14px, 1.6vw, 22px);
+  /* The icon and the mode on one line; everything else across the card. */
+  column-gap: 12px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  padding: clamp(18px, 2.4vh, 26px) clamp(14px, 1.6vw, 22px);
+}
+
+.op-way > :not(.op-way-icon, .op-way-by) {
+  grid-column: 1 / -1;
 }
 
 /* The icon in its soft sage leaf (.faqa-tile, --leaf-shape in index.css). */
@@ -345,15 +272,13 @@
 .travel-icon {
   fill: none;
   flex: none;
-  /* The accordion's icons are 18px with a 1.4 stroke, drawn to the edge of
-     their box. These drawings are finer and sit inside theirs, so the box
-     is 24px and the stroke 1.05: the same drawn size and the same line
-     weight on screen (1.05px). */
+  /* Lucide's drawings on their 24px grid, in the weight of the owner's
+     reference (10 December 2026): a little lighter than Lucide's own 2. */
   height: 24px;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 1.05;
+  stroke-width: 1.6;
   width: 24px;
 }
 
@@ -375,10 +300,7 @@
 @media (hover: hover) {
   .op-way:hover {
     border-color: color-mix(in srgb, var(--accent-eucalyptus) 45%, rgb(255 255 255 / 0.7));
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.8),
-      inset 0 -1px 0 rgb(from var(--accent-eucalyptus) r g b / 0.12),
-      0 24px 52px -18px rgb(from var(--green) r g b / 0.3);
+    box-shadow: 0 24px 52px -18px rgb(from var(--green) r g b / 0.3);
   }
 
   /* As a row of the accordion under the pointer: the leaf fills. */
@@ -401,14 +323,16 @@
   }
 }
 
-/* The mode: the Locations cards' small label (.loc-facts dt). */
+/* The mode, beside its icon: the Locations cards' small label
+   (.loc-facts dt). */
 .op-way-by {
+  align-self: center;
   color: var(--green);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1.3;
-  margin: 16px 0 0;
+  margin: 0;
 }
 
 /* The key point: the accordion's question (.faqa-question-text). */
@@ -419,7 +343,7 @@
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.35;
-  margin: 6px 0 0;
+  margin: 14px 0 0;
   text-wrap: pretty;
 }
 
@@ -449,6 +373,109 @@
   line-height: var(--leading-copy);
   margin: 14px 0 0;
   text-wrap: pretty;
+}
+
+/* ---- Every section one screen tall: the hero, the photographs, Getting
+   here, "Which outlet can I visit today?", the sessions and the closing
+   invitation (the owner, 10 December 2026). On the wide composition only
+   (the hero's own condition, first-invitation.css): on phones and upright
+   tablets each section is as tall as its content, as on the treatment
+   pages. A minimum, not a fixed height: on a screen too short for a
+   section's content the section grows and nothing is cut. ---- */
+@media (min-width: 861px) and (orientation: landscape), (min-width: 1101px) {
+  .op {
+    --op-screen: 100svh;
+    /* The room above and below a section's content: the treatment pages'
+       section spacing, drawn in on short screens so the content fits. */
+    --op-pad: clamp(48px, 8svh, 140px);
+    /* Above it, never less than the header bar's own height, so a section
+       brought to the top of the screen starts clear of the bar. */
+    --op-top: max(var(--op-pad), calc(var(--header-top) + var(--header-h) + 16px));
+  }
+
+  /* 1. The hero: the whole screen (the treatment pages' is three quarters).
+     Never shorter than its words need. */
+  .op .fvi.tt-hero {
+    --fvi-h: max(var(--op-screen), 600px);
+  }
+
+  .op-section,
+  .op .outlets.outlets--single,
+  .op .ritual {
+    min-height: var(--op-screen);
+  }
+
+  /* Each section's content centred in its screen. */
+  .op-section {
+    padding-block: var(--op-top) var(--op-pad);
+  }
+
+  .op-section:not(.op-split) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .op-split {
+    align-content: center;
+  }
+
+  /* 2. The photographs: the frame takes the screen's height (less the
+     section's room and the dock beneath it), never taller than 8 : 5. */
+  .op .outlets.outlets--single {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: var(--op-top) var(--op-pad);
+  }
+
+  .op .outlets--single .outlet-frame {
+    height: clamp(
+      280px,
+      calc(var(--op-screen) - var(--op-top) - var(--op-pad) - var(--dock-h) * 0.75),
+      62.5cqw
+    );
+  }
+
+  /* 5. The trial sessions: the heading close above the collection, and the
+     three photographs sized to the screen's height, so the prices and
+     actions stay on it (what is left of the screen once the section's room
+     and the words, about 90px and 48% of the screen, are taken). */
+  .op-sessions .op-center {
+    margin-bottom: clamp(20px, 3.4svh, 52px);
+  }
+
+  .op-sessions .trials-grid {
+    margin-top: 0;
+  }
+
+  .op-sessions .trials-photo {
+    max-width: clamp(140px, calc(52svh - var(--op-top) - var(--op-pad) - 90px), 340px);
+  }
+
+  /* 3. Getting here: the heading and the map follow the screen's height
+     too, so the four cards stay on the screen with them. */
+  .op-getting-here .loc-title {
+    font-size: clamp(28px, min(3vw, 4.9svh), 44px);
+  }
+
+  .op-getting-here .op-head-building {
+    width: clamp(64px, min(7vw, 11svh), 104px);
+  }
+
+  .op-map {
+    justify-self: end;
+    width: min(100%, 40svh);
+  }
+
+  .op-ways {
+    margin-top: clamp(24px, 4svh, 56px);
+  }
+
+  /* 6. The closing invitation: its words centred in the green. */
+  .op .ritual {
+    justify-content: center;
+  }
 }
 
 /* ---- Narrow screens: one column; the words first, then the picture. ---- */

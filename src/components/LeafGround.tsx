@@ -5,8 +5,8 @@ import { SIZES, responsive } from "@/lib/media";
  * leaf-ground-01 … 10): decoration only. It is multiplied onto the
  * section's own colour, so the section keeps its ground and only the
  * leaves show (index.css, .leaf-ground). The section takes the class
- * `has-leaf-ground`. One per page as a rule; One Holland Village's page
- * has two (08 behind the photographs, 03 behind Getting here).
+ * `has-leaf-ground`. One per page as a rule. The outlet pages have none:
+ * their sections are flat ivory (src/pages/OutletPage.tsx).
  */
 export function LeafGround({ image, className = "" }: { image: number; className?: string }) {
   const src = `/images/backgrounds/leaf-ground-${String(image).padStart(2, "0")}.png`;

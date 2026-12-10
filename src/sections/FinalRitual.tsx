@@ -46,8 +46,7 @@ export type FinalRitualInvitation = {
   heading: string[];
   body: string[];
   cta: { label: string; href: string };
-  /** A second action, a quiet text link beneath the pill (the outlet
-      pages: Compare all first visit offers). */
+  /** A second action, a quiet text link beneath the pill. */
   link?: { label: string; href: string };
   /** Shown only where approved copy supplies one. */
   micro?: string;
@@ -70,15 +69,22 @@ const DEFAULT_INVITATION: FinalRitualInvitation = {
  * (eyebrow, headline, copy, "Request a visit", microcopy and branch), on
  * the same ground, curve and water. `labelledBy` then names its heading.
  * Without them (every page but /first-visit/) the section is unchanged.
+ *
+ * `bare`: the ground alone (the curve, the green, the water), with no
+ * invitation on it: /contact/, where the form sits just above and floats
+ * over the join (the owner, 10 December 2026). Nothing to read, so it is
+ * hidden from assistive technology.
  */
 export function FinalRitual({
   children,
   labelledBy,
   invitation = DEFAULT_INVITATION,
+  bare = false,
 }: {
   children?: ReactNode;
   labelledBy?: string;
   invitation?: FinalRitualInvitation;
+  bare?: boolean;
 } = {}) {
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
@@ -176,14 +182,15 @@ export function FinalRitual({
   return (
     <section
       ref={sectionRef}
-      className="ritual"
-      aria-labelledby={labelledBy ?? `${id}-heading`}
+      className={bare ? "ritual ritual--bare" : "ritual"}
+      aria-labelledby={bare ? undefined : (labelledBy ?? `${id}-heading`)}
+      aria-hidden={bare || undefined}
       // Light header controls over the green.
       data-header-tone="light"
     >
       <canvas className="ritual-water" ref={rippleRef} aria-hidden="true" />
 
-      {children ? (
+      {bare ? null : children ? (
         <div className="ritual-copy ritual-copy--page">{children}</div>
       ) : (
         <div className="ritual-copy">

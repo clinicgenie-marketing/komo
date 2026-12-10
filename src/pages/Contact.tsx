@@ -577,9 +577,11 @@ export function ContactPage() {
           </div>
         </section>
 
-        {/* The homepage's closing invitation; with the footer beneath it,
-            one continuous botanical ground (FinalRitual.tsx). */}
-        <FinalRitual />
+        {/* The closing ground alone, without the invitation (the owner,
+            10 December 2026): the form floats over its curve, and with the
+            footer beneath it is one continuous botanical ground
+            (FinalRitual.tsx). */}
+        <FinalRitual bare />
       </main>
       <SiteFooter />
     </LazyMotion>

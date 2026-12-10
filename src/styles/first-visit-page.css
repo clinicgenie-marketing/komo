@@ -104,12 +104,19 @@
   width: calc(100% + 24px);
 }
 
+/* More frost over the picture (the owner, 10 December 2026): the leaves
+   softened behind a pane of the section's own ground, a light blur and an
+   even veil across the whole picture, under the pool behind the words. */
 .fvp-request-ground::after {
-  background: radial-gradient(
-    ellipse 34% 30% at 20% 22%,
-    rgb(from var(--soft-cream) r g b / 0.78),
-    rgb(from var(--soft-cream) r g b / 0) 100%
-  );
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  background:
+    radial-gradient(
+      ellipse 34% 30% at 20% 22%,
+      rgb(from var(--soft-cream) r g b / 0.78),
+      rgb(from var(--soft-cream) r g b / 0) 100%
+    ),
+    rgb(from var(--soft-cream) r g b / 0.42);
   content: "";
   inset: 0;
   position: absolute;
@@ -1237,4 +1244,15 @@ html[data-palette] .fvp .care,
   .fvp-request-leaves {
     translate: none;
   }
+}
+
+/* /contact/: the closing ground without its invitation (FinalRitual's
+   `bare`). Room for the form's foot where it runs into the green, then a
+   quiet stretch of green before the footer. Where the form does not
+   overlap (narrow screens) it holds the curve alone. */
+.fvp-request + .ritual.ritual--bare {
+  /* No words to hold: never the invitation's own height (70% of a phone's
+     screen, index.css). */
+  min-height: 0;
+  padding-block: calc(var(--request-overlap, 0px) + clamp(64px, 9svh, 112px)) 0;
 }

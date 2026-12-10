@@ -1,0 +1,522 @@
+/* ===========================================================================
+ * The Quiet Sanctuary V2.1, Immersive Interior Gallery
+ * (src/sections/QuietSanctuary.tsx).
+ *
+ * The individual treatment pages' immersive section (individual-treatment.css
+ * .tt-wide-section, .tt-wide-photo, .tt-wide-inner, .tt-wide-card): its
+ * frame, its glass card, its type and its words' entrance are used as they
+ * are. Here: several photographs in the frame, the selector on its organic
+ * line, the first visit prices and the filmstrip.
+ *
+ * Existing tokens only: --green for headings, prices and the chosen dot,
+ * --water-ritual for the quiet line and words, --accent-eucalyptus for fine
+ * rules, --warm-ivory for the chosen photograph's outline.
+ * ======================================================================== */
+.qs {
+  /* The treatment pages' own (individual-treatment.css .tt), for the
+     borrowed rules: this section stands outside a .tt page. */
+  --tt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tt-radius: 24px;
+  /* One photograph giving way to another. */
+  --qs-switch: 0.65s;
+  /* The photograph left stays drawn beneath the one arriving for this
+     long: until it is covered, and a little more. */
+  --qs-hold: 0.9s;
+  --qs-quiet: var(--water-ritual);
+  /* The card's and the filmstrip's distance from the page's edge: the
+     treatment section's (.tt-wide-inner). */
+  --qs-edge: max(var(--pad), calc(50vw - 640px));
+  color: var(--body-text, var(--charcoal));
+}
+
+/* ---- The photographs: one above another in a layer a little taller than
+   the frame: the room it drifts through as the section crosses the screen
+   (QuietSanctuary.tsx). The one in view is opaque and on top; the one it
+   replaced stays beneath it until covered.
+   The treatment section's own rules for its one photograph
+   (.tt-wide-photo img: its entrance and, where the browser has scroll
+   timelines, a longer drift in a frame 130% tall) are set aside here: they
+   would replace the fade between photographs, and that drift would crop
+   the outlet's sign and desk out of the widest photograph. Its frost
+   (.tt-wide-photo::after), the dimming as the section leaves and the
+   card's own entrance are kept as they are. ---- */
+.qs-drift {
+  height: 106%;
+  left: 0;
+  position: absolute;
+  top: -3%;
+  width: 100%;
+}
+
+.qs.tt-wide-section .qs-frame .qs-layer {
+  animation: none;
+  height: 100%;
+  inset: 0;
+  opacity: 0;
+  scale: 1.025;
+  top: 0;
+  transition:
+    opacity 0s linear var(--qs-hold),
+    scale 0s linear var(--qs-hold);
+}
+
+.qs.tt-wide-section .qs-frame .qs-layer[data-on][data-arrived] {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity var(--qs-switch) ease,
+    scale 1.2s var(--tt-ease);
+  z-index: 1;
+}
+
+/* ---- The card: the treatment section's glass, a little wider for the
+   selector and the two prices. ---- */
+.qs .qs-card {
+  width: clamp(340px, 31vw, 440px);
+}
+
+.qs[data-panel="right"] .tt-wide-inner {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---- The selector: an equal column for each space, under one organic
+   line. Each word reaches up over its own anchor, so the dot is part of
+   what can be pressed. No boxes. ---- */
+.qs-spaces {
+  display: grid;
+  grid-template-columns: repeat(var(--qs-count, 3), minmax(0, 1fr));
+  margin-top: clamp(16px, 2.4vh, 24px);
+  position: relative;
+}
+
+.qs-space {
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  color: var(--qs-quiet);
+  cursor: pointer;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  min-height: 44px;
+  min-width: 0;
+  /* Room above the word for the line and its anchor. */
+  padding: calc(var(--qs-line-h, 40px) + 2px) 2px 8px;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+.qs-space[aria-selected="true"] {
+  color: var(--green);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .qs-space[aria-selected="false"]:hover {
+    color: var(--green);
+  }
+}
+
+.qs-space:focus-visible {
+  outline: 2px solid var(--focus-bronze, var(--green));
+  outline-offset: -2px;
+}
+
+/* The line across the head of the selector. It takes no pointer. */
+.qs-line {
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.qs-line svg {
+  display: block;
+  overflow: visible;
+}
+
+.qs-line-path {
+  fill: none;
+  stroke: var(--qs-quiet);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  stroke-opacity: 0.55;
+  stroke-width: 1.2;
+}
+
+.qs-line-anchor {
+  fill: var(--qs-quiet);
+}
+
+/* The chosen dot: larger, in the deep green, a translucent halo round it.
+   It rides the line's own path, so between two anchors it follows the
+   curve. */
+.qs-dot {
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 0 7px rgb(from var(--green) r g b / 0.12);
+  height: 11px;
+  left: 0;
+  offset-rotate: 0deg;
+  position: absolute;
+  top: 0;
+  transition: offset-distance var(--qs-switch) var(--tt-ease);
+  width: 11px;
+}
+
+@supports not (offset-path: path("M0 0L1 1")) {
+  .qs-dot {
+    left: var(--qs-x);
+    top: var(--qs-y);
+    transition:
+      left var(--qs-switch) var(--tt-ease),
+      top var(--qs-switch) var(--tt-ease);
+    translate: -50% -50%;
+  }
+}
+
+/* ---- The first visit: a fine rule, the eyebrow, then the prices as two
+   frameless columns with one fine line between them. ---- */
+.qs-rule {
+  background: var(--accent-eucalyptus);
+  display: block;
+  height: 1px;
+  margin-top: clamp(14px, 2vh, 20px);
+  opacity: 0.7;
+}
+
+.qs-first {
+  margin-top: clamp(16px, 2.2vh, 22px);
+}
+
+.qs-offers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.qs-offer {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+}
+
+.qs-offer + .qs-offer {
+  border-left: 1px solid rgb(from var(--accent-eucalyptus) r g b / 0.7);
+  padding-left: clamp(14px, 1.6vw, 22px);
+}
+
+.qs-offer:first-child {
+  padding-right: clamp(14px, 1.6vw, 22px);
+}
+
+/* The price: the site's (locations-page.css .loc-offer-price). */
+.qs-offer-price {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(26px, 2.1vw, 32px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.1;
+}
+
+.qs-offer-label {
+  color: var(--body-text, var(--charcoal));
+  font-size: 14px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.qs-action {
+  margin-top: clamp(18px, 2.6vh, 24px);
+}
+
+.qs-action > .session-request {
+  max-width: 100%;
+}
+
+/* ---- The filmstrip: the same spaces as small photographs, inside the
+   large one, in the lower corner away from the card. No backing: each has
+   its own soft shadow. The one in view is clear, a little closer and
+   outlined in ivory; the others a little quieter, still plain to see. ---- */
+.qs-strip {
+  bottom: clamp(24px, 5svh, 48px);
+  display: flex;
+  gap: 10px;
+  position: absolute;
+  right: var(--qs-edge);
+  z-index: 1;
+}
+
+.qs[data-panel="right"] .qs-strip {
+  left: var(--qs-edge);
+  right: auto;
+}
+
+.qs-thumb {
+  aspect-ratio: 3 / 2;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgb(20 28 22 / 0.2);
+  cursor: pointer;
+  flex: none;
+  opacity: 0.92;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+  transition:
+    opacity 0.35s ease,
+    box-shadow 0.35s ease;
+  width: clamp(100px, 8vw, 120px);
+}
+
+/* (Inside the frame on phones: the frame's own image rules,
+   .tt-wide-photo img, are set aside.) */
+.qs.tt-wide-section .qs-strip .qs-thumb img {
+  animation: none;
+  display: block;
+  filter: saturate(0.7);
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  position: static;
+  scale: 1;
+  transition:
+    filter 0.35s ease,
+    scale 0.6s var(--tt-ease);
+  width: 100%;
+}
+
+.qs-thumb[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--warm-ivory),
+    0 8px 22px rgb(20 28 22 / 0.3);
+  opacity: 1;
+}
+
+.qs.tt-wide-section .qs-strip .qs-thumb[aria-pressed="true"] img {
+  filter: none;
+  scale: 1.03;
+}
+
+@media (hover: hover) {
+  .qs-thumb[aria-pressed="false"]:hover {
+    box-shadow:
+      0 0 0 1px rgb(from var(--warm-ivory) r g b / 0.75),
+      0 8px 22px rgb(20 28 22 / 0.26);
+    opacity: 1;
+  }
+
+  .qs.tt-wide-section .qs-strip .qs-thumb:hover img {
+    filter: none;
+    scale: 1.035;
+  }
+}
+
+/* An ivory ring against the photograph, the site's focus colour round it. */
+.qs-thumb:focus-visible {
+  box-shadow: 0 0 0 2px var(--warm-ivory);
+  outline: 2px solid var(--focus-bronze, var(--green));
+  outline-offset: 2px;
+}
+
+/* ---- Wide screens. On an outlet page every section is at least a screen
+   tall and starts clear of the header bar (outlet-page.css --op-screen,
+   --op-top, --op-pad); elsewhere the treatment section's own height. A
+   minimum: the section grows with its card. ---- */
+@media (min-width: 861px) and (orientation: landscape), (min-width: 1101px) {
+  .qs.tt-wide-section {
+    min-height: var(--op-screen, 80svh);
+  }
+
+  .op .qs .tt-wide-inner {
+    padding-block: var(--op-top) var(--op-pad);
+  }
+}
+
+/* Wide screens: the filmstrip stands outside the frame (after the card, in
+   reading order), so it takes the frame's dimming as the section leaves
+   the screen (individual-treatment.css, .tt-wide-photo) for itself. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .qs > .qs-strip {
+      animation: tt-dim linear both;
+      animation-range: exit 30% exit 100%;
+      animation-timeline: --tt-section;
+    }
+  }
+}
+
+/* ---- Phones and upright tablets (the treatment section's stacked layout):
+   the photograph first, the filmstrip inside it above the card's overlap,
+   then the card. ---- */
+@media (max-width: 860px), (orientation: portrait) and (max-width: 1100px) {
+  .qs .qs-card {
+    width: auto;
+  }
+
+  .qs[data-panel="right"] .tt-wide-inner {
+    display: block;
+  }
+
+  /* The card rises 56px over the photograph's foot (.tt-wide-inner). */
+  .qs-strip,
+  .qs[data-panel="right"] .qs-strip {
+    bottom: calc(56px + 12px);
+    gap: 8px;
+    left: auto;
+    right: var(--qs-edge);
+  }
+
+  /* 3:2, so 66px across is 44px tall: a full touch target. */
+  .qs-thumb {
+    border-radius: 10px;
+    width: clamp(66px, 19vw, 84px);
+  }
+}
+
+/* Phones: the eyebrow, heading and paragraph keep 90% of the card's inner
+   width (the mobile copy width, here of the card: index.css --copy-w); the
+   selector, the prices and the action keep it all. Under #main, as that
+   rule is. */
+@media (max-width: 600px) {
+  #main .qs-card > :is(.tt-eyebrow, .tt-title, .tt-body) {
+    max-width: 90%;
+  }
+}
+
+/* The narrowest phones: the two prices one above the other, the fine line
+   between them level. */
+@media (max-width: 359px) {
+  .qs-offers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qs-offer + .qs-offer {
+    border-left: 0;
+    border-top: 1px solid rgb(from var(--accent-eucalyptus) r g b / 0.7);
+    margin-top: 12px;
+    padding-left: 0;
+    padding-top: 12px;
+  }
+
+  .qs-offer:first-child {
+    padding-right: 0;
+  }
+}
+
+/* ---- Entrance, once (useTrialReveal). The treatment section's own does
+   most of it (individual-treatment.css): the photograph out of a light
+   frost, the card rising in, its words in turn. Here: the photograph
+   settling from a little closer, the line drawn across with its anchors
+   and dot, and the filmstrip last. Every step is a start state only: the
+   finished composition is the resting state, and every control can be
+   used while it arrives. No step is named on the chosen space alone: it
+   would start again each time another is chosen. ---- */
+.qs .qs-card > :nth-child(4) {
+  --i: 3;
+}
+
+.qs .qs-card > :nth-child(5) {
+  --i: 4;
+}
+
+.qs .qs-card > :nth-child(6) {
+  --i: 5;
+}
+
+.qs .qs-card > :nth-child(n + 7) {
+  --i: 6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The photograph settles from a little closer. */
+  .qs[data-reveal="wait"] .qs-drift {
+    scale: 1.04;
+  }
+
+  .qs[data-reveal="in"] .qs-drift {
+    transition: scale 1.8s var(--tt-ease);
+  }
+
+  /* With the words: the line drawn across, its anchors, the chosen dot. */
+  .qs[data-reveal="wait"] .qs-line {
+    opacity: 0;
+  }
+
+  .qs[data-reveal="in"] .qs-line-path {
+    animation: qs-draw 1.1s var(--tt-ease) 0.75s backwards;
+  }
+
+  .qs[data-reveal="in"] .qs-line-anchor {
+    animation: qs-fade 0.4s ease calc(0.9s + var(--i, 0) * 0.1s) backwards;
+  }
+
+  .qs[data-reveal="in"] .qs-dot {
+    animation: qs-dot 0.6s var(--tt-ease) 1.25s backwards;
+  }
+
+  /* The filmstrip, one small photograph after another. */
+  .qs[data-reveal="wait"] .qs-thumb {
+    opacity: 0;
+  }
+
+  .qs[data-reveal="in"] .qs-thumb {
+    animation: qs-rise 0.7s var(--tt-ease) calc(1.1s + var(--i, 0) * 0.09s) backwards;
+  }
+}
+
+@keyframes qs-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes qs-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes qs-dot {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes qs-rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+/* Reduced motion: every change at once. */
+@media (prefers-reduced-motion: reduce) {
+  .qs.tt-wide-section .qs-frame .qs-layer,
+  .qs.tt-wide-section .qs-frame .qs-layer[data-on][data-arrived],
+  .qs-dot,
+  .qs-thumb,
+  .qs.tt-wide-section .qs-strip .qs-thumb img,
+  .qs-space {
+    transition: none;
+  }
+
+  .qs.tt-wide-section .qs-frame .qs-layer {
+    scale: 1;
+  }
+
+  .qs.tt-wide-section .qs-strip .qs-thumb[aria-pressed="true"] img,
+  .qs.tt-wide-section .qs-strip .qs-thumb:hover img {
+    scale: 1;
+  }
+}

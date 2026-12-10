@@ -8,6 +8,16 @@
  * approved introduction (src/content/outlets.ts) in place of the
  * copybook's "coming soon" words.
  *
+ * One Holland Village's page is the template (the owner, 10 December 2026):
+ * every outlet page has the same six sections in the same order: the hero,
+ * the photographs, Getting here, the step inside (The Quiet Sanctuary V2.1,
+ * the owner's brief of 10 December 2026, in place of "Which outlet can I
+ * visit today?"), the trial sessions and the closing invitation. The trial
+ * sessions and the invitation say the same on every page, with the
+ * outlets' names in their places (sessionsFor and beforeYouTravel below);
+ * the step inside has each outlet's own words and photographs
+ * (sanctuaryFor).
+ *
  * Getting here is four cards, one per mode of travel: the key point large
  * (the station and exit, the stop, the address to enter), a few short
  * facts as tags (line codes, walking time, bus services), then one short
@@ -26,7 +36,7 @@ import {
   outletById,
   outletGallery,
 } from "@/content/outlets";
-import { orchardTrials } from "@/content/orchardTrials";
+import { orchardTrials, type OrchardTrial } from "@/content/orchardTrials";
 import { FIRST_VISIT_TRIALS } from "@/content/locationsPage";
 
 export type Cta = { label: string; href: string };
@@ -67,12 +77,76 @@ export type OutletPageCopy = {
   directions: { label: string; href: string };
   /** Getting here: H2, the address paragraph, one card per mode of travel. */
   gettingHere: { id: string; heading: string; lead: string; routes: TravelRoute[] };
-  /** The remaining sections, in order, after Getting here. */
+  /** The Arrival Journey (src/sections/ArrivalJourney.tsx): Getting here as
+      that composition, the routes as its selector, on every outlet's page
+      (the owner, 10 December 2026). Without it, the four travel cards. */
+  arrival?: OutletArrival;
+  /** The step inside, after Getting here (src/sections/QuietSanctuary.tsx):
+      the outlet's own interior, its words and its first visit prices. Only
+      an outlet with approved photographs of its interior has one. */
+  sanctuary?: OutletSanctuary;
+  /** The trial sessions, after the step inside. */
+  sessions: OutletSessions;
+  /** The remaining sections, in order ("Before you travel" closes the page
+      in the green invitation). */
   /** `photos`: smaller photographs in a row beneath the main one. */
   closing: (OutletSection & { photo?: ImageSlot; focus?: string; photos?: ImageSlot[] })[];
 };
 
-/** One "Getting here" card. */
+/** The Quiet Sanctuary: an outlet's interior across the full width, its
+    words in a floating card. */
+export type OutletSanctuary = {
+  id: string;
+  eyebrow: string;
+  heading: string;
+  /** The outlet's own introduction. It stays as the photographs change. */
+  lead: string;
+  /** The side the card floats on, on wide screens ("left" where absent):
+      the side that leaves the first photograph's sign and desk clear. */
+  panel?: "left" | "right";
+  /** The interior, in the selector's order; the first is shown at first
+      unless `initial` says otherwise. Only this outlet's own approved
+      photographs, and only the spaces it has one of. */
+  spaces: {
+    id: string;
+    /** The selector's word. */
+    label: string;
+    image: ImageSlot;
+    /** Where the crop is centred across the full width (CSS
+        object-position), and in the phone's frame. */
+    focus?: string;
+    mobileFocus?: string;
+  }[];
+  initial?: number;
+  /** Spoken labels: the selector's, the small photographs', and one small
+      photograph's ("{label}"). */
+  labels: { spaces: string; photos: string; show: string };
+  /** The first visit prices and their one action. Absent where the outlet
+      does not offer them. */
+  firstVisit?: {
+    eyebrow: string;
+    offers: { price: string; label: string }[];
+    cta: Cta;
+  };
+};
+
+/** What the Arrival Journey adds to an outlet's Getting here. Its ways of
+    travelling are the outlet's own `routes`. */
+export type OutletArrival = {
+  /** Set small above the heading. */
+  eyebrow: string;
+  /** The selector's heading. */
+  question: string;
+  /** The outlet's own marker on its street map (`map`), in the picture's
+      own pixels: measured from the picture, where its halo is centred. */
+  destination: { x: number; y: number };
+  /** Which part of the map stays in view where it is cropped (0 to 1
+      across, 0 to 1 down). */
+  focus?: { x: number; y: number };
+};
+
+/** One "Getting here" card, or one way of travelling in the Arrival
+    Journey. */
 export type TravelRoute = {
   /** "By MRT", "By bus", "By car", "By taxi or private hire" (picks the icon). */
   by: string;
@@ -82,6 +156,24 @@ export type TravelRoute = {
   tags?: string[];
   /** One short sentence with the rest. */
   text: string;
+  /* ---- The Arrival Journey only ---- */
+  /** The selector's short word ("MRT"). */
+  label?: string;
+  /** The short facts as one line of words, where the tags alone would not
+      read as one (the line's name before its code; "Bus services" before
+      the numbers). The tags otherwise. */
+  facts?: string[];
+  /** This way's own navigation link. */
+  nav?: Cta;
+  /** VERIFIED positions only, in the map picture's own pixels: this way's
+      arrival points (the exit, the stop, the drop-off, the car park
+      entrance), each with its name. None are supplied yet: the map is a
+      drawn illustration, not to scale, and no position on it has been
+      confirmed. Never estimate one. */
+  markers?: { x: number; y: number; label: string }[];
+  /** VERIFIED geometry only: the route from the arrival point to the
+      outlet, an SVG path in the map picture's own pixels. None yet. */
+  route?: string;
 };
 
 const galleryOf = (id: "orchard" | "hollandVillage") => {
@@ -94,31 +186,134 @@ const galleryOf = (id: "orchard" | "hollandVillage") => {
 
 const DIRECTIONS = "Get directions";
 
-/** The visit form, with Holland Village chosen (as on the homepage). */
-const HOLLAND_VILLAGE_VISIT = "/contact/?outlet=holland#visit-form";
+/** Google Maps directions to a place, from wherever the visitor is (Maps
+    URLs: maps/dir with a destination and a travel mode). `place` is a
+    search, as the supplied "Get directions" links are. */
+const directionsTo = (place: string, mode: "transit" | "driving") =>
+  `https://www.google.com/maps/dir/?api=1&destination=${place}&travelmode=${mode}`;
+const transitTo = (place: string) => directionsTo(place, "transit");
+const driveTo = (place: string) => directionsTo(place, "driving");
 
-/* ---- 07 LANDMARK Orchard ---------------------------------------------- */
+/** The outlets themselves, as ORCHARD_MAP_URL and HOLLAND_VILLAGE_MAP_URL
+    search for them. */
+const ORCHARD_PLACE = "KOMO+Scalp+Wellness+501+Orchard+Road+Singapore+238880";
+const HOLLAND_VILLAGE_PLACE = "KOMO+Scalp+Wellness+7+Holland+Village+Way+Singapore+275748";
+
+/** The Arrival Journey's own words, the same on every outlet's page. */
+const ARRIVAL_WORDS = { eyebrow: "Your journey to KOMO", question: "How are you arriving?" };
+
+/* ---- The sections every outlet page shares ----------------------------- */
+
+type OutletKey = OutletPageCopy["outletId"];
+
+/** Each outlet as the shared sections name it. `form`: its value in the
+    visit form's outlet field (src/pages/Contact.tsx). */
+const PLACES: Record<OutletKey, { name: string; short: string; at: string; form: string }> = {
+  orchard: {
+    name: "KOMO Orchard",
+    short: "Orchard",
+    at: "501 Orchard Road, #03-03A, LANDMARK Orchard",
+    form: "wheelock",
+  },
+  hollandVillage: {
+    name: "KOMO One Holland Village",
+    short: "Holland Village",
+    at: "7 Holland Village Way, #03-11",
+    form: "holland",
+  },
+};
+
+/** The visit form with this outlet chosen (as on the homepage). */
+const visitForm = (outlet: OutletKey) => `/contact/?outlet=${PLACES[outlet].form}#visit-form`;
+
+/** The first visit prices (the owner, 8 December 2026), as every operating
+    outlet's page shows them. Their sessions, usual prices and lengths are
+    in the trial sessions beneath; the comparison is on Your First Visit. */
+const FIRST_VISIT_OFFERS = [
+  { price: "S$58", label: "Waterfall trial" },
+  { price: "S$88", label: "Advanced or Moisturising Cuticle trial" },
+];
+
+/** The step inside (The Quiet Sanctuary V2.1): the brief's eyebrow, its
+    selector words and its first visit block on every page; the heading,
+    the introduction and the photographs are each outlet's own. */
+const sanctuaryFor = (
+  outlet: OutletKey,
+  own: Pick<OutletSanctuary, "heading" | "lead" | "panel"> & {
+    /** The outlet's reception or entrance, its care spaces and where the
+        treatment takes place: whichever it has an approved photograph of. */
+    reception?: Omit<OutletSanctuary["spaces"][number], "id" | "label">;
+    care?: Omit<OutletSanctuary["spaces"][number], "id" | "label">;
+    treatment?: Omit<OutletSanctuary["spaces"][number], "id" | "label">;
+  },
+): OutletSanctuary => ({
+  id: "step-inside",
+  eyebrow: "Step inside KOMO",
+  heading: own.heading,
+  lead: own.lead,
+  panel: own.panel,
+  spaces: [
+    own.reception && { id: "reception", label: "Reception", ...own.reception },
+    own.care && { id: "care", label: "Care spaces", ...own.care },
+    own.treatment && { id: "treatment", label: "Treatment", ...own.treatment },
+  ].filter((space) => !!space),
+  labels: {
+    spaces: `Inside ${PLACES[outlet].name}`,
+    photos: `Photographs inside ${PLACES[outlet].name}`,
+    show: "Show the photograph: {label}",
+  },
+  firstVisit: {
+    eyebrow: "Your first visit",
+    offers: FIRST_VISIT_OFFERS,
+    cta: { label: "Compare first visits", href: FIRST_VISIT_TRIALS },
+  },
+});
 
 /** 07.02's three sessions, as the trial collection shows them: the
-    homepage's photographs, names, durations, prices and visit requests
+    homepage's photographs, names, durations and prices
     (src/content/orchardTrials.ts), with the copybook's sentence for each. */
-const ORCHARD_SESSION_WORDS: Record<string, string> = {
+const SESSION_WORDS: Record<string, string> = {
   advanced: "Choose one of four targeted scalp care options with your consultant.",
   waterfall: "Come for aromatherapy, waterfall massage and warm steam.",
   "moisturising-cuticle": "Choose this for dry or frizzy hair lengths.",
 };
 
-export const orchardSessions = {
+export type OutletSessions = {
+  id: string;
+  heading: string;
+  items: (OrchardTrial & { description: string })[];
+};
+
+/** The trial sessions, the same on every page. 07.02's "45 min · S$58 first
+    visit · usually S$198" is set as the homepage sets each trial's offer
+    (OutletPage.tsx): the price large with "first visit" beside it, the
+    usual price and the length beneath. Each request opens the visit form
+    with this page's outlet chosen. */
+const sessionsFor = (outlet: OutletKey): OutletSessions => ({
   id: "sessions",
   heading: "Which sessions can I request here?",
-  /** 07.02's "45 min · S$58 first visit · usually S$198" is set as the
-      homepage sets each trial's offer (OutletPage.tsx): the price large with
-      "first visit" beside it, the usual price and the length beneath. */
   items: orchardTrials.map((trial) => ({
     ...trial,
-    description: ORCHARD_SESSION_WORDS[trial.id],
+    description: SESSION_WORDS[trial.id],
+    cta: {
+      ...trial.cta,
+      href: trial.cta.href.replace("/contact/?", `/contact/?outlet=${PLACES[outlet].form}&`),
+    },
   })),
-};
+});
+
+/** The closing invitation (the green, FinalRitual): 08's words on every
+    page, with the outlet's own team and its own visit form. */
+const beforeYouTravel = (outlet: OutletKey): OutletSection => ({
+  id: "before-you-travel",
+  heading: "Before you travel",
+  paragraphs: [
+    `Send us your preferred timing, then look for the ${PLACES[outlet].short} team’s confirmation before coming down.`,
+  ],
+  actions: [{ label: `Request my ${PLACES[outlet].short} visit`, href: visitForm(outlet) }],
+});
+
+/* ---- 07 LANDMARK Orchard ---------------------------------------------- */
 
 export const orchardPage: OutletPageCopy = {
   name: "LANDMARK Orchard",
@@ -141,53 +336,85 @@ export const orchardPage: OutletPageCopy = {
   // The building's name on its facade, at the photograph's right.
   building: { image: images.outlets.orchardGallery[0], focus: "92% 50%" },
   directions: { label: DIRECTIONS, href: ORCHARD_MAP_URL },
+  arrival: {
+    ...ARRIVAL_WORDS,
+    // The tip of the K marker in komo-orchard-map.png (1448 × 1086), read
+    // from the picture itself.
+    destination: { x: 688, y: 688 },
+    // Cropped, the map keeps Angullia Park on one side and ION Orchard and
+    // Orchard MRT on the other: a little right of centre.
+    focus: { x: 0.64, y: 0.55 },
+  },
   gettingHere: {
     id: "getting-here",
     heading: "Getting to KOMO Orchard",
     lead: "501 Orchard Road, #03-03A, LANDMARK Orchard, Singapore 238880. KOMO is on Level 3.",
+    // In the Arrival Journey's order: MRT, bus, taxi, car.
     routes: [
       {
         by: "By MRT",
         key: "Orchard MRT, Exit 11",
         tags: ["NS22 / TE14", "2–3 min walk"],
         text: "Follow the signs for LANDMARK Orchard, then go up to Level 3.",
+        label: "MRT",
+        // The lines' names: the homepage's directions (src/content/outlets.ts).
+        facts: ["North-South and Thomson-East Coast Lines", "NS22 / TE14", "2–3 min walk"],
+        nav: { label: "Plan my MRT journey", href: transitTo(ORCHARD_PLACE) },
       },
       {
         by: "By bus",
         key: "Royal Thai Embassy stop, 09179",
         tags: ["7", "36", "77", "105", "106", "111"],
         text: "On Orchard Road. Walk towards Paterson Road for the mall entrance.",
-      },
-      {
-        by: "By car",
-        key: "Car park via Angullia Park",
-        tags: ["Mall parking rates"],
-        text: "Take the mall lift to Level 3, unit #03-03A.",
+        label: "Bus",
+        facts: ["Bus services 7, 36, 77, 105, 106, 111"],
+        nav: { label: "Plan my bus journey", href: transitTo(ORCHARD_PLACE) },
       },
       {
         by: "By taxi or private hire",
         key: "501 Orchard Road",
         tags: ["LANDMARK Orchard"],
         text: "Inside the mall, take the lift or escalator to #03-03A.",
+        label: "Taxi",
+        nav: {
+          label: "Open in Google Maps",
+          href: driveTo("LANDMARK+Orchard+501+Orchard+Road+Singapore+238880"),
+        },
+      },
+      {
+        by: "By car",
+        key: "Car park via Angullia Park",
+        tags: ["Mall parking rates"],
+        text: "Take the mall lift to Level 3, unit #03-03A.",
+        label: "Car",
+        // To the building: the copy gives no address for the car park's
+        // own entrance, so none is made up.
+        nav: {
+          label: "Navigate to LANDMARK Orchard",
+          href: driveTo("LANDMARK+Orchard+501+Orchard+Road+Singapore+238880"),
+        },
       },
     ],
   },
-  closing: [
-    {
-      id: "before-you-travel",
-      heading: "Before you travel",
-      paragraphs: [
-        "Claim the voucher for the session you want, then send us your preferred timing. Look for the Orchard team’s confirmation before coming down. If you already have a voucher, use the reference on it when requesting your visit.",
-      ],
-      actions: [
-        { label: "Request my Orchard visit", href: "/contact/?outlet=wheelock#visit-form" },
-        { label: "Compare all first visit offers", href: "/first-visit/" },
-      ],
-      // The waiting lounge.
-      photo: images.outlets.orchardGallery[1],
-      focus: "50% 55%",
+  sanctuary: sanctuaryFor("orchard", {
+    heading: "A space to slow down.",
+    lead: "Away from the pace of Orchard Road, discover a thoughtfully designed space for your hair and scalp care rituals.",
+    // The storefront: the entrance, with the reception desk beneath the lit
+    // sign (Orchard has no photograph of the reception alone). A very wide
+    // photograph: held to its right, so the sign and the desk stand clear
+    // of the card.
+    reception: { image: images.outlets.orchard, focus: "100% 50%", mobileFocus: "78% 50%" },
+    // The styling floor: the chairs and the round mirrors to the right.
+    care: { image: images.outlets.orchardGallery[2], focus: "70% 55%", mobileFocus: "62% 55%" },
+    // The basin room: the basins and the arch beyond them.
+    treatment: {
+      image: images.outlets.orchardGallery[4],
+      focus: "60% 60%",
+      mobileFocus: "55% 55%",
     },
-  ],
+  }),
+  sessions: sessionsFor("orchard"),
+  closing: [beforeYouTravel("orchard")],
 };
 
 /* ---- 08 One Holland Village ------------------------------------------- */
@@ -204,13 +431,22 @@ export const hollandVillagePage: OutletPageCopy = {
     // The whole shopfront, its sign clear of the header (the photo has
     // wall added above the sign for this, 9 December 2026).
     focus: "50% 58%",
-    primary: { label: "Request my Holland Village visit", href: HOLLAND_VILLAGE_VISIT },
+    primary: { label: "Request my Holland Village visit", href: visitForm("hollandVillage") },
   },
   gallery: { label: "Inside KOMO One Holland Village", photos: galleryOf("hollandVillage") },
   map: images.outlets.maps.hollandVillage,
   // The HOLLAND VILLAGE sign above the courtyard.
   building: { image: images.outlets.hollandVillageGallery[0], focus: "50% 40%" },
   directions: { label: DIRECTIONS, href: HOLLAND_VILLAGE_MAP_URL },
+  arrival: {
+    ...ARRIVAL_WORDS,
+    // The tip of the K marker in komo-holland-village-map.png (1448 × 1086),
+    // read from the picture itself.
+    destination: { x: 596, y: 617 },
+    // Cropped, the map keeps the loop of Holland Village Way and every
+    // street name: a little left of centre.
+    focus: { x: 0.43, y: 0.5 },
+  },
   gettingHere: {
     id: "getting-here",
     heading: "Getting to One Holland Village",
@@ -221,65 +457,72 @@ export const hollandVillagePage: OutletPageCopy = {
         key: "Holland Village MRT, Exit B",
         tags: ["CC21", "3–5 min walk"],
         text: "Walk towards Lorong Liput and Holland Village Way, then go up to Level 3.",
+        label: "MRT",
+        // The line's name: the homepage's directions (src/content/outlets.ts).
+        facts: ["Circle Line", "CC21", "3–5 min walk"],
+        nav: { label: "Plan my MRT journey", href: transitTo(HOLLAND_VILLAGE_PLACE) },
       },
       {
         by: "By bus",
         key: "Holland Village stop, 11261",
         tags: ["7", "61", "75", "77", "165", "970"],
         text: "Or Opp Holland Village, 11269. On Holland Avenue: 48, 61, 106 and 970 stop at Holland Village Station Exit A, 11419.",
+        label: "Bus",
+        facts: ["Bus services 7, 61, 75, 77, 165, 970"],
+        nav: { label: "Plan my bus journey", href: transitTo(HOLLAND_VILLAGE_PLACE) },
       },
       {
         by: "By taxi or private hire",
         key: "One Holland Village",
         tags: ["Drop-off point"],
         text: "Set it as your destination, then go up to Level 3.",
+        label: "Taxi",
+        nav: {
+          label: "Open in Google Maps",
+          href: driveTo("One+Holland+Village+7+Holland+Village+Way+Singapore+275748"),
+        },
       },
       {
         by: "By car",
         key: "9A Holland Drive",
         tags: ["Singapore 278942", "Mall parking rates"],
         text: "Navigate here for the car park, then take the lift to Level 3, unit #03-11.",
+        label: "Car",
+        nav: {
+          label: "Navigate to the car park",
+          href: driveTo("9A+Holland+Drive+Singapore+278942"),
+        },
       },
     ],
   },
-  closing: [
-    {
-      id: "before-you-travel",
-      heading: "Before you travel",
-      paragraphs: [
-        "Send us your preferred timing, then look for the Holland Village team’s confirmation before coming down.",
-      ],
-      actions: [{ label: "Request my Holland Village visit", href: HOLLAND_VILLAGE_VISIT }],
-      // The Holland Village waiting lounge.
-      photo: images.outlets.hollandVillageGallery[2],
-      focus: "50% 40%",
+  sanctuary: sanctuaryFor("hollandVillage", {
+    heading: "A quieter moment in the village.",
+    lead: "Nestled within One Holland Village, discover a thoughtfully designed space to step away from the everyday and make a little time for your personal care rituals.",
+    // The card on the right: on the left it would cover the reception's lit
+    // sign and its desk, which fill that side of the first photograph.
+    panel: "right",
+    // The reception: the desk beneath the lit sign, the arched alcoves.
+    reception: {
+      image: images.outlets.hollandVillageGallery[1],
+      focus: "50% 45%",
+      mobileFocus: "40% 40%",
     },
-    {
-      id: "visit-today",
-      heading: "Which outlet can I visit today?",
-      paragraphs: [
-        "Both KOMO outlets are open. KOMO One Holland Village is at 7 Holland Village Way, #03-11, on Level 3. KOMO Orchard is at 501 Orchard Road, #03-03A, LANDMARK Orchard, where you can compare first visit trials.",
-      ],
-      offers: [
-        { price: "S$58", label: "Waterfall trial", href: FIRST_VISIT_TRIALS },
-        { price: "S$88", label: "Advanced or Moisturising Cuticle trial", href: FIRST_VISIT_TRIALS },
-      ],
-      actions: [
-        { label: "Compare Orchard first visits", href: FIRST_VISIT_TRIALS },
-        { label: "View all KOMO locations", href: "/locations/" },
-      ],
-      // LANDMARK Orchard, then inside: the storefront, the styling floor
-      // and a private room.
-      photo: images.outlets.orchardGallery[0],
-      focus: "60% 50%",
-      photos: [
-        images.outlets.orchard,
-        images.outlets.orchardGallery[2],
-        images.outlets.orchardGallery[5],
-      ],
+    // The styling floor: the chairs, the mirrors and the sage wall.
+    care: {
+      image: images.outlets.hollandVillageGallery[3],
+      focus: "70% 55%",
+      mobileFocus: "65% 55%",
     },
-  ],
+    // The basin room: the basins, the styling floor beyond.
+    treatment: {
+      image: images.outlets.hollandVillageGallery[4],
+      focus: "60% 60%",
+      mobileFocus: "55% 55%",
+    },
+  }),
+  sessions: sessionsFor("hollandVillage"),
+  closing: [beforeYouTravel("hollandVillage")],
 };
 
 // The Chinese site (src/content/i18n.ts).
-localise({ orchardSessions, orchardPage, hollandVillagePage });
+localise({ orchardPage, hollandVillagePage });

@@ -6,20 +6,24 @@
  *      Locations, status, H1, paragraph, address, action.
  *   2. The outlet's photographs: the homepage's viewer (src/sections/
  *      Outlets.tsx, `only`), without the outlet names, curve or address.
- *      Under the soft leaf ground (the homepage's Botanical Veil, the
- *      page's only one).
- *   3. Orchard only: "Which sessions can I request here?", the homepage's
- *      trial collection, on natural sand.
- *   4. Getting here, one section on the ivory: the building in a circle
- *      before the heading, the address and "Get directions", then one card
- *      per mode of travel beside the street map.
- *   5. Holland Village: "Which outlet can I visit today?", on the ivory:
- *      LANDMARK Orchard large, three photographs inside it beneath.
+ *   3. Getting here: the building in a circle before the heading, the
+ *      address and "Get directions" beside the street map, then one card
+ *      per mode of travel.
+ *   4. The step inside (The Quiet Sanctuary, QuietSanctuary.tsx): the
+ *      outlet's interior across the full width, its words and its first
+ *      visit prices in a floating card, a filmstrip of its spaces.
+ *   5. "Which sessions can I request here?": the homepage's trial
+ *      collection.
  *   6. Before you travel, in the homepage's closing invitation (the green,
  *      FinalRitual) in place of its own words.
- *   Section grounds are flat colours: no gradients (the owner, 8 December
- *   2026); the leaves are the only soft edge.
  *   Then the footer.
+ *
+ * One Holland Village's page is the template: every outlet page is this one
+ * layout, these six sections in this order (the owner, 10 December 2026). As the individual treatment pages
+ * (IndividualTreatment.tsx): one continuous ivory canvas from the hero to
+ * the closing invitation. No section has a gradient, a tinted band or a
+ * leaf ground, and on wide screens every section, the hero included, is one
+ * screen tall (outlet-page.css, --op-screen).
  *
  * Copy: src/content/outletPages.ts. Styles: src/styles/outlet-page.css
  * (with the directory's, locations-page.css).
@@ -27,7 +31,6 @@
 import { useRef, useState } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
-import { LeafGround } from "@/components/LeafGround";
 import { SplitHero } from "@/components/SplitHero";
 import { Pin } from "@/components/Pin";
 import { TravelIcon, travelMode } from "@/components/TravelIcon";
@@ -37,13 +40,15 @@ import {
   type Cta,
   type OutletPageCopy,
   type OutletSection,
-  orchardSessions,
+  type OutletSessions,
 } from "@/content/outletPages";
 import { linkProps } from "@/content/routes";
 import { mediaColor, responsive } from "@/lib/media";
+import { ArrivalJourney } from "@/sections/ArrivalJourney";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { Outlets } from "@/sections/Outlets";
+import { QuietSanctuary } from "@/sections/QuietSanctuary";
 import { SiteHeader } from "@/sections/SiteHeader";
 import { fill, ui } from "@/content/ui";
 
@@ -211,20 +216,20 @@ function TextSection({
   );
 }
 
-function Sessions() {
+function Sessions({ sessions }: { sessions: OutletSessions }) {
   const sectionRef = useRef<HTMLElement>(null);
   useTrialReveal(sectionRef);
   return (
     <section
       className="op-section op-sessions trials-host"
-      id={orchardSessions.id}
+      id={sessions.id}
       ref={sectionRef}
       aria-labelledby="op-sessions-heading"
     >
       <h2 className="loc-title op-center" id="op-sessions-heading">
-        {orchardSessions.heading}
+        {sessions.heading}
       </h2>
-      <TrialCollection items={orchardSessions.items} sizes={TRIAL_SIZES}>
+      <TrialCollection items={sessions.items} sizes={TRIAL_SIZES}>
         {(item) => (
           <>
             <h3 className="trials-name">
@@ -260,9 +265,8 @@ function Sessions() {
 
 export function OutletPage({ page }: { page: OutletPageCopy }) {
   const { hero, gettingHere } = page;
-  const hollandVillage = page.outletId === "hollandVillage";
   // Before you travel closes the page in the green invitation; any other
-  // closing section keeps its place on the mist.
+  // closing section keeps its place on the ivory.
   const travel = page.closing.find((section) => section.id === "before-you-travel");
   const others = page.closing.filter((section) => section !== travel);
   // Getting here enters in two beats as it comes into view (once; never
@@ -299,39 +303,43 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
           </a>
         </SplitHero>
 
-        {/* 2. The outlet's photographs, under the soft leaf ground (the
-            page's one): the homepage's viewer (Find your KOMO) for this
-            outlet alone, just the photographs: one large photograph playing
-            on its own, the glass dock of thumbnails beneath, full screen from
-            the corner button. */}
-        {/* Orchard: on the light cream, running into the sessions below.
-            Holland Village: on the ivory under the soft leaves (leaf-ground-08,
-            fronds from the top left). */}
-        <div
-          className={hollandVillage ? "op-ground has-leaf-ground" : "op-band op-ground"}
-          data-tone={hollandVillage ? undefined : "cream"}
-        >
-          {hollandVillage ? <LeafGround image={8} /> : null}
-          <Outlets only={page.outletId} />
-        </div>
+        {/* 2. The outlet's photographs: the homepage's viewer (Find your
+            KOMO) for this outlet alone, just the photographs: one large
+            photograph playing on its own, the glass dock of thumbnails
+            beneath, full screen from the corner button. */}
+        <Outlets only={page.outletId} />
 
-        {/* 3. Orchard: the sessions, on the light cream. */}
-        {page.outletId === "orchard" ? (
-          <div className="op-band" data-tone="cream">
-            <Sessions />
-          </div>
-        ) : null}
-
-        {/* 4. Getting here, one section: the building in a circle before the
-            heading, the address and the directions link, with the street map
-            beside them, then one card per mode of travel. */}
-        <div
-          className="op-getting-ground has-leaf-ground"
-          // Holland Village: the top left leaves are the photographs' above,
-          // so here only the bottom right fronds show.
-          data-leaves={hollandVillage ? "bottom" : undefined}
-        >
-          <LeafGround image={3} />
+        {/* 3. Getting here. With the outlet's Arrival Journey settings (One
+            Holland Village): the Arrival Journey, its ways of travelling the
+            outlet's own routes. Otherwise the earlier section: the building
+            in a circle before the heading, the address and the directions
+            link beside the street map, then one card per mode of travel. */}
+        {page.arrival ? (
+          <ArrivalJourney
+            id={gettingHere.id}
+            eyebrow={page.arrival.eyebrow}
+            heading={gettingHere.heading}
+            lead={gettingHere.lead}
+            directions={page.directions}
+            question={page.arrival.question}
+            map={{
+              image: page.map,
+              destination: page.arrival.destination,
+              focus: page.arrival.focus,
+            }}
+            ways={gettingHere.routes.map((route) => ({
+              id: travelMode(route.by) ?? route.by,
+              label: route.label ?? route.by,
+              by: route.by,
+              heading: route.key,
+              facts: route.facts ?? route.tags,
+              text: [route.text],
+              nav: route.nav,
+              markers: route.markers,
+              route: route.route,
+            }))}
+          />
+        ) : (
           <section
             className="op-section op-getting-here"
             id={gettingHere.id}
@@ -368,7 +376,9 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
                   {route.tags?.length ? (
                     <ul
                       className="op-way-tags"
-                      aria-label={travelMode(route.by) === "bus" ? ui.locations.busServices : undefined}
+                      aria-label={
+                        travelMode(route.by) === "bus" ? ui.locations.busServices : undefined
+                      }
                     >
                       {route.tags.map((tag) => (
                         <li key={tag}>{tag}</li>
@@ -380,10 +390,14 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
               ))}
             </ul>
           </section>
-        </div>
+        )}
 
-        {/* 5. Holland Village: "Which outlet can I visit today?", on the
-            plain ivory of the homepage. */}
+        {/* 4. The step inside (The Quiet Sanctuary): the outlet's interior
+            across the full width, its words and first visit prices in a
+            floating card. */}
+        {page.sanctuary ? <QuietSanctuary {...page.sanctuary} /> : null}
+
+        {/* Any other paragraph section of the outlet's copy (none now). */}
         {others.map((section) => (
           <TextSection
             key={section.id}
@@ -393,6 +407,10 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
             photos={section.photos}
           />
         ))}
+
+        {/* 5. The trial sessions, each request opening the visit form with
+            this outlet chosen. */}
+        <Sessions sessions={page.sessions} />
 
         {/* 6. Before you travel, as the homepage's closing invitation (its
             words in place of "Let everything else wait a little"); with the

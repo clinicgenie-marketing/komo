@@ -252,6 +252,16 @@
   }
 }
 
+/* The whole screen on desktop, at every screen shape (the owner,
+   10 December 2026): the height above stops at 64% of the width and at
+   1100px, which leaves the hero short on squarer and on very large
+   screens. */
+@media (min-width: 861px) and (orientation: landscape), (min-width: 1101px) {
+  .fvi {
+    --fvi-h: max(100svh, 600px);
+  }
+}
+
 /* ---- Phones and upright tablets: its own composition. The photograph
    first (about the upper half), easing into the ivory; the copy beneath it
    in the page's flow, as tall as it needs. ---- */

@@ -218,9 +218,13 @@
 }
 
 /* Compact frosted glass panel at the top left, sliding down from the top
-   edge (App.tsx). Only as tall as its links; the close mark (the Menu
-   toggle, layered above it) sits in its top corner. */
+   edge (App.tsx). Only as tall and as wide as its links; the close mark
+   (the Menu toggle, layered above it) sits in its top corner.
+   Balanced (the owner, 10 December 2026): the links start under the close
+   mark, at the page's gutter, and the same space (--menu-gutter) is left
+   to their right and beneath them. */
 .menu-panel {
+  --menu-gutter: calc(var(--pad) - 6px);
   -webkit-backdrop-filter: blur(22px) saturate(150%);
   backdrop-filter: blur(22px) saturate(150%);
   background: rgb(from var(--cream) r g b / 0.62);
@@ -232,12 +236,13 @@
   left: 6px;
   max-height: calc(100dvh - 12px);
   overflow-y: auto;
+  max-width: calc(100vw - 12px);
   padding: calc(var(--header-top) + var(--header-h) + clamp(6px, 1.6vh, 16px)) 0
-    clamp(56px, 14vh, 150px);
+    max(32px, var(--menu-gutter));
   position: fixed;
   top: 6px;
   visibility: hidden;
-  width: min(380px, 84vw);
+  width: fit-content;
   z-index: 1;
 }
 
@@ -253,8 +258,9 @@
   gap: clamp(10px, 1.8vh, 16px);
   list-style: none;
   margin: 0;
-  /* Lined up with the close mark above (the panel is inset 6px). */
-  padding: 0 24px 0 calc(var(--pad) - 6px);
+  /* Lined up with the close mark above (the panel is inset 6px); the same
+     space to the right. */
+  padding: 0 var(--menu-gutter);
 }
 
 .menu-link {
@@ -572,7 +578,12 @@
   justify-content: space-between;
   margin-top: clamp(20px, 3vh, 28px);
   /* EN's inner padding (4px) lines it up with the links (panel inset 6px). */
-  padding: 0 24px 0 calc(var(--pad) - 10px);
+  padding: 0 var(--menu-gutter) 0 calc(var(--pad) - 10px);
+}
+
+/* Nothing in it (no language switch): no space kept for it. */
+.menu-foot:empty {
+  display: none;
 }
 
 .menu-lang {
@@ -1412,12 +1423,15 @@
    hero-3's concerns on the same).
    (Phones keep it on the ivory beneath the photograph.) */
 @media (orientation: landscape), (min-width: 1101px) {
-  /* The opening copy sits well above the base copy line, on the open wall
-     of the photograph and clear of the basin's rim and the water. */
+  /* The opening copy at the middle of the screen's height (the owner,
+     10 December 2026; it sat on a line lifted above the base copy line).
+     Centred by its margins between the stage's top and foot, not by a
+     transform: GSAP owns the copy's transform (Hero.tsx). */
   .hero-copy {
-    /* Less of a lift on a short window, so the eyebrow keeps clear of the
-       header. */
-    bottom: calc(var(--hero-copy-bottom) + clamp(3svh, (100svh - 560px) * 0.5, 19svh));
+    bottom: 0;
+    height: fit-content;
+    margin-block: auto;
+    top: 0;
   }
 
   .hero-approach {
@@ -1596,9 +1610,13 @@
     --hero-copy-bottom: clamp(12px, 4svh, 28px);
   }
 
+  /* Here the copy stays on its base line: centred, it would run up under
+     the header. */
   .hero-copy {
     bottom: var(--hero-copy-bottom);
+    margin-block: 0;
     max-width: max(300px, 44vw);
+    top: auto;
   }
 
   .hero-approach {
@@ -8569,7 +8587,9 @@ html[data-closing] .site-footer.site-footer {
 .ritual-heading {
   color: var(--cream);
   font-family: "Manrope", sans-serif;
-  font-size: clamp(36px, min(5.4vw, 9svh), 84px);
+  /* The section headings' own size (.fvp-title, .loc-title, .abt-title,
+     the homepage's), not a display size (the owner, 10 December 2026). */
+  font-size: clamp(28px, 3vw, 44px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
   line-height: var(--leading-display);
@@ -9735,6 +9755,15 @@ html[data-closing] .site-footer.site-footer {
   text-wrap: pretty;
 }
 
+/* The whole screen on desktop, as every page's hero is (the owner,
+   10 December 2026): the wide composition only. Phones and upright tablets
+   keep the photograph-then-copy layout below, as tall as its content. */
+@media (min-width: 861px) and (orientation: landscape), (min-width: 1101px) {
+  .page-hero {
+    height: max(100svh, 540px);
+  }
+}
+
 /* Names the photograph, small at its lower right. */
 .page-hero-caption {
   bottom: clamp(16px, 3svh, 28px);
@@ -9911,7 +9940,6 @@ html[data-closing] .site-footer.site-footer {
   .fvp-request-head > .fvp-title + .fvp-lead,
   .fvp-other > h3 + ul,
   .cshow-panel > .relax-name + .relax-experience,
-  .loc-review > .loc-label + ul,
   .op-way > .op-way-by + .op-way-key,
   .tp-entry > .tp-entry-body + .session-options,
   .tp-entry > .tp-entry-body + .tp-entry-link,
@@ -9982,7 +10010,6 @@ html[data-closing] .site-footer.site-footer {
   .tt-wide-card > .tt-title + .tt-body,
   .cshow-panel > .relax-experience + .tt-choose-cta,
   .tt-wide-card > .tt-body + .tt-wide-cta,
-  .loc-card-body > .loc-card-name + .loc-facts,
   .tp-category-text > .tp-category-title + .tp-entries,
   .tp-deciding-inner > .tp-lead + .session-request,
   .tc-plan-inner p + .session-request {

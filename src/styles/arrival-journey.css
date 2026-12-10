@@ -1,0 +1,571 @@
+/* ===========================================================================
+ * The Arrival Journey V1.0 (src/sections/ArrivalJourney.tsx): an outlet
+ * page's "Getting here".
+ *
+ * On the page's own ivory, no ground, gradient, card or glass. Built on the
+ * outlet pages' styles (locations-page.css: .loc, .loc-title, .loc-lead;
+ * outlet-page.css: .op-section, .op-actions). Colours and type are the
+ * site's own tokens: no new colours, families or sizes. Heading, eyebrow
+ * and h3/h4 inks are the palette's (palette-ivory.css).
+ * ======================================================================== */
+.aj {
+  --aj-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Choosing another way: the dot, the words and the map answer together. */
+  --aj-switch: 0.45s;
+  /* The quiet state of a selector, and the fine line: Olive Green. */
+  --aj-quiet: var(--water-ritual, var(--green));
+}
+
+/* Two columns, 55 : 45. The map on the left; the words, then the selector
+   and its directions, down the right (the owner, 10 December 2026). In the
+   page's own order (the words, the map, the selector) once they stack. */
+.aj-grid {
+  align-items: start;
+  column-gap: var(--loc-gap);
+  display: grid;
+  grid-template-areas:
+    "map intro"
+    "map ways";
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 0.45fr);
+  row-gap: clamp(26px, 4.4svh, 48px);
+}
+
+.aj-intro {
+  grid-area: intro;
+}
+
+.aj-ways {
+  grid-area: ways;
+}
+
+.aj-map {
+  align-self: center;
+  grid-area: map;
+  margin: 0;
+}
+
+/* ---- The destination: eyebrow, heading, address, "Get directions" ---- */
+.aj-eyebrow + .loc-title {
+  margin-top: clamp(12px, 1.8vh, 18px);
+}
+
+.aj-lead {
+  margin-top: clamp(14px, 2vh, 22px);
+  max-width: 34em;
+}
+
+.aj-directions {
+  margin-top: clamp(10px, 1.6vh, 18px);
+}
+
+/* ---- "How are you arriving?" (the treatment pages' small heading,
+   .tt-concerns-heading) ---- */
+.aj-question {
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+}
+
+/* ---- The selector: one equal column for each way, the organic line
+   beneath them. Each selector reaches down over its own anchor, so the dot
+   is part of what can be pressed. ---- */
+.aj-tabs {
+  display: grid;
+  grid-template-columns: repeat(var(--aj-count, 4), minmax(0, 1fr));
+  margin-top: clamp(10px, 1.6vh, 16px);
+  position: relative;
+}
+
+.aj-tab {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  color: var(--aj-quiet);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  gap: 6px;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  min-height: 44px;
+  min-width: 0;
+  /* Room beneath the word for the line and its anchor. */
+  padding: 10px 4px 46px;
+  transition: color 0.3s ease;
+}
+
+.aj-tab .travel-icon {
+  transition: translate var(--aj-switch) var(--aj-ease);
+}
+
+.aj-tab-word {
+  text-align: center;
+}
+
+.aj-tab[aria-selected="true"] {
+  color: var(--green);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .aj-tab[aria-selected="false"]:hover {
+    color: var(--green);
+  }
+}
+
+.aj-tab:focus-visible {
+  outline: 2px solid var(--focus-bronze, var(--green));
+  outline-offset: -2px;
+}
+
+/* The line across the foot of the selector. It takes no pointer. */
+.aj-line {
+  bottom: 4px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+
+.aj-line svg {
+  display: block;
+  overflow: visible;
+}
+
+.aj-line-path {
+  fill: none;
+  stroke: var(--aj-quiet);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  stroke-opacity: 0.55;
+  stroke-width: 1.2;
+}
+
+.aj-line-anchor {
+  fill: var(--aj-quiet);
+}
+
+/* The chosen dot: larger, in the deep green, a translucent halo round it.
+   It rides the line's own path, so between two anchors it follows the
+   curve. */
+.aj-dot {
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 0 7px rgb(from var(--green) r g b / 0.12);
+  height: 11px;
+  left: 0;
+  offset-rotate: 0deg;
+  position: absolute;
+  top: 0;
+  transition: offset-distance var(--aj-switch) var(--aj-ease);
+  width: 11px;
+}
+
+@supports not (offset-path: path("M0 0L1 1")) {
+  .aj-dot {
+    left: var(--aj-x);
+    top: var(--aj-y);
+    transition:
+      left var(--aj-switch) var(--aj-ease),
+      top var(--aj-switch) var(--aj-ease);
+    translate: -50% -50%;
+  }
+}
+
+/* ---- The chosen way's directions: no frame. All the panels lie in one
+   cell, as tall as the longest, so choosing another way moves nothing
+   else on the page. ---- */
+.aj-panels {
+  display: grid;
+  margin-top: clamp(14px, 2.2vh, 22px);
+}
+
+.aj-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    translate 0.2s ease,
+    visibility 0s linear 0.2s;
+  translate: 0 8px;
+  /* Out of sight, out of the tab order and unread until chosen. */
+  visibility: hidden;
+}
+
+.aj-panel[data-on] {
+  opacity: 1;
+  transition:
+    opacity var(--aj-switch) ease 0.12s,
+    translate var(--aj-switch) var(--aj-ease) 0.12s,
+    visibility 0s linear 0s;
+  translate: 0 0;
+  visibility: visible;
+}
+
+/* The way, small (the Locations cards' label, .loc-facts dt). */
+.aj-by {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+/* Where to head for (the FAQ's question type, .faqa-question-text). */
+.aj-key {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(17px, 1.35vw, 20px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  margin-top: 6px;
+  text-wrap: pretty;
+}
+
+/* The short facts on one quiet line, in place of outlined tags. */
+.aj-facts {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+/* The directions (the FAQ's answer type, .faqa-answer p). */
+.aj-text {
+  color: var(--body-text, var(--charcoal));
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: var(--leading-copy);
+  margin-top: 10px;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+/* A long label wraps inside the column: it never widens the page. */
+.aj-nav {
+  margin-top: 8px;
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* ---- The map: the outlet's street map in the site's rounded frame. The
+   picture and the layer over it are one canvas, placed in the frame as a
+   photograph is cropped (cover, about its focus), so a marker or a route
+   stays on its place in the picture at every frame shape. ---- */
+.aj-map-frame {
+  aspect-ratio: 10 / 11;
+  border-radius: var(--op-radius);
+  box-shadow: 0 18px 50px rgb(20 28 22 / 0.08);
+  container-type: size;
+  overflow: hidden;
+  position: relative;
+}
+
+.aj-map-canvas {
+  --aj-w: max(100cqw, calc(100cqh * var(--aj-ratio)));
+  aspect-ratio: var(--aj-ratio);
+  left: calc((100cqw - var(--aj-w)) * var(--aj-fx));
+  position: absolute;
+  top: calc((100cqh - var(--aj-w) / var(--aj-ratio)) * var(--aj-fy));
+  width: var(--aj-w);
+}
+
+.aj-map-canvas img,
+.aj-map-layer {
+  display: block;
+  height: 100%;
+  inset: 0;
+  max-width: none;
+  position: absolute;
+  width: 100%;
+}
+
+/* The outlet's own marker: one restrained halo, always there. */
+.aj-map-halo {
+  fill: rgb(from var(--green) r g b / 0.1);
+  stroke: rgb(from var(--green) r g b / 0.28);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  vector-effect: non-scaling-stroke;
+}
+
+/* A way's own markers and route: shown only while that way is chosen. The
+   one before fades; the chosen one's marker appears and its dashed route is
+   drawn from the arrival point towards the outlet (uncovered by a solid
+   copy of the path, its mask). */
+.aj-map-way {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.aj-map-way[data-on] {
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.aj-map-route {
+  fill: none;
+  stroke: var(--green);
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+  stroke-width: 2.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.aj-map-reveal {
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0s linear 0.25s;
+}
+
+.aj-map-way[data-on] .aj-map-reveal {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.7s var(--aj-ease) 0.15s;
+}
+
+.aj-map-marker circle:first-child {
+  fill: var(--soft-cream);
+  stroke: var(--green);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.aj-map-marker circle:last-child {
+  fill: var(--green);
+}
+
+/* Beneath the map: which way it and the directions are set to. One line,
+   all in one cell, crossing over with the directions. */
+.aj-map-note {
+  color: var(--aj-quiet);
+  display: grid;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-top: 14px;
+}
+
+.aj-map-note span {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.aj-map-note span[data-on] {
+  opacity: 1;
+  transition: opacity var(--aj-switch) ease 0.12s;
+}
+
+.aj-map-note .travel-icon {
+  height: 20px;
+  width: 20px;
+}
+
+/* ---- The wide composition: a screen tall at least, as every section of
+   the page (outlet-page.css, --op-screen), and as tall as its words need
+   beyond that: never a fixed height. ---- */
+@media (min-width: 861px) and (orientation: landscape), (min-width: 1101px) {
+  .aj .loc-title {
+    font-size: clamp(28px, min(3vw, 4.9svh), 44px);
+  }
+
+  /* The map never taller than the screen leaves it: on a short screen its
+     frame is wider than 10 : 11 and the picture is cropped to it. */
+  .aj-map-frame {
+    max-height: max(
+      340px,
+      calc(var(--op-screen, 100svh) - var(--op-top, 90px) - var(--op-pad, 72px) - 40px)
+    );
+  }
+}
+
+/* ---- Stacked: the words, the map, then the selector and its directions.
+   The map across the content width, whole. ---- */
+@media (max-width: 860px) {
+  .aj-grid {
+    grid-template-areas:
+      "intro"
+      "map"
+      "ways";
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(28px, 7vw, 44px);
+  }
+
+  .aj-map-frame {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Phones: the eyebrow keeps the heading's and the address's width (the
+   site's mobile copy width, index.css --copy-w); the map, the selector and
+   the links keep the full width. The map is drawn closer, so its street
+   names stay readable. */
+@media (max-width: 600px) {
+  .aj-intro > .aj-eyebrow {
+    max-width: min(100%, var(--copy-w, 100%));
+  }
+
+  .aj-map-frame {
+    aspect-ratio: 5 / 6;
+  }
+
+  .aj-tab {
+    font-size: 13px;
+  }
+}
+
+/* ---- Entrance, once (useTrialReveal). Each step fills backwards only:
+   the finished composition is the resting state, and every control can be
+   used while it arrives. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .aj[data-reveal="wait"] :is(.aj-intro > *, .aj-map, .aj-question, .aj-tab, .aj-line, .aj-panels) {
+    opacity: 0;
+  }
+
+  /* 1. The destination: eyebrow, heading, address, link. */
+  .aj[data-reveal="in"] .aj-intro > * {
+    animation: loc-rise 1.1s var(--loc-ease) backwards;
+  }
+
+  .aj[data-reveal="in"] .aj-intro > :nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  .aj[data-reveal="in"] .aj-intro > :nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  .aj[data-reveal="in"] .aj-intro > :nth-child(4) {
+    animation-delay: 0.3s;
+  }
+
+  /* 2. The map, out of a light frost; then its halo, once. */
+  .aj-map-frame::after {
+    background: var(--warm-ivory);
+    content: "";
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .aj[data-reveal="in"] .aj-map {
+    animation: aj-fade 0.6s ease 0.25s backwards;
+  }
+
+  .aj[data-reveal="in"] .aj-map-frame::after {
+    animation: aj-frost 1.3s ease 0.25s backwards;
+  }
+
+  .aj[data-reveal="in"] .aj-map-canvas {
+    animation: aj-settle 1.6s var(--aj-ease) 0.25s backwards;
+  }
+
+  .aj[data-reveal="in"] .aj-map-halo {
+    animation: aj-halo 1s var(--aj-ease) 1s backwards;
+  }
+
+  /* 3. The line drawn across, the selectors one after another, the chosen
+     dot last. The directions are readable from early on. */
+  .aj[data-reveal="in"] .aj-question {
+    animation: loc-rise 1.1s var(--loc-ease) 0.4s backwards;
+  }
+
+  .aj[data-reveal="in"] .aj-panels {
+    animation: loc-rise 1.1s var(--loc-ease) 0.55s backwards;
+  }
+
+  .aj[data-reveal="in"] .aj-line {
+    animation: aj-fade 0.3s ease 0.55s backwards;
+  }
+
+  .aj[data-reveal="in"] .aj-line-path {
+    animation: aj-draw 1.2s var(--aj-ease) 0.55s backwards;
+  }
+
+  .aj[data-reveal="in"] .aj-tab {
+    animation: loc-rise 0.9s var(--loc-ease) calc(0.6s + var(--i, 0) * 0.09s) backwards;
+  }
+
+  .aj[data-reveal="in"] .aj-line-anchor {
+    animation: aj-fade 0.4s ease calc(0.75s + var(--i, 0) * 0.09s) backwards;
+  }
+
+  .aj[data-reveal="in"] .aj-dot {
+    animation: aj-dot 0.6s var(--aj-ease) 1.15s backwards;
+  }
+
+  /* 4. The chosen way's marker, then its route drawn towards the outlet.
+     On every way, not on the chosen one alone: an animation named on the
+     chosen way would start again, with this delay, each time another way
+     is chosen. Ways not chosen are not seen in any case. */
+  .aj[data-reveal="in"] .aj-map-way {
+    animation: aj-fade 0.5s ease 1.3s backwards;
+  }
+
+  .aj[data-reveal="in"] .aj-map-reveal {
+    animation: aj-draw 1s var(--aj-ease) 1.45s backwards;
+  }
+}
+
+@keyframes aj-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes aj-frost {
+  from {
+    opacity: 0.75;
+  }
+}
+
+@keyframes aj-settle {
+  from {
+    scale: 1.03;
+  }
+}
+
+@keyframes aj-halo {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+
+@keyframes aj-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes aj-dot {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+/* Reduced motion: every change at once. */
+@media (prefers-reduced-motion: reduce) {
+  .aj *,
+  .aj *::before,
+  .aj *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

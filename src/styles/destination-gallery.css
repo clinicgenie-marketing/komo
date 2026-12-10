@@ -1,0 +1,669 @@
+/* ===========================================================================
+ * The Destination Gallery V1.0 (src/sections/DestinationGallery.tsx): the
+ * Locations page's outlets.
+ *
+ * On the page's own ivory: no cards, borders, glass or heavy shadows. Built
+ * on the Locations styles (locations-page.css: .loc, --loc-max, --loc-gap,
+ * --loc-section, .loc-title, .loc-lead, .loc-card-name, .loc-status,
+ * loc-rise). Colours and type are the site's own tokens: no new colours,
+ * families or sizes. Heading and eyebrow inks are the palette's
+ * (palette-ivory.css).
+ * ======================================================================== */
+.dg {
+  --dg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Choosing another destination: the dot, the photograph and the words
+     answer together. */
+  --dg-switch: 0.65s;
+  /* A destination that has been left stays drawn beneath the one arriving
+     for this long: until it is covered, and a little more, so two quick
+     choices do not show through. In step with SETTLED in the component. */
+  --dg-hold: 0.9s;
+  /* The site's photograph corner (outlet-page.css, --op-radius). */
+  --dg-radius: 24px;
+  /* Between the navigator's selectors. */
+  --dg-gap: clamp(12px, 3vw, 48px);
+  /* The quiet state of a selector, and the fine line: Olive Green. */
+  --dg-quiet: var(--water-ritual, var(--green));
+  /* Its own ground, so the maidenhair is multiplied onto the ivory. */
+  background: var(--warm-ivory);
+  isolation: isolate;
+  overflow: clip;
+  position: relative;
+}
+
+.dg-inner {
+  margin-inline: auto;
+  max-width: calc(var(--loc-max) + 2 * var(--pad));
+  padding: var(--loc-section) var(--pad);
+}
+
+/* ---- The botanical ground: maidenhair at two outer edges (the split
+   hero's sprig, .fvi-fern), enlarged, toned to the muted greens, softened
+   and faded out well before the photographs and the words. The picture's
+   own ivory is lifted to white first, so only the leaves are multiplied
+   onto the ground (as .leaf-ground). Each fades out above and below as
+   well as inwards, and is fully clear by its own box's top, foot and inner
+   edge (the mask is centred on the box's height): the picture's ground is
+   a shade off the section's, so any of it left at an edge shows as a
+   straight line across the page. ---- */
+.dg-fern {
+  aspect-ratio: 5 / 4;
+  background-repeat: no-repeat;
+  background-size: 240% auto;
+  filter: saturate(0.45) brightness(1.06) blur(1.5px);
+  mix-blend-mode: multiply;
+  opacity: 0.65;
+  pointer-events: none;
+  position: absolute;
+  width: clamp(200px, 30vw, 500px);
+  z-index: -1;
+}
+
+.dg-fern--top {
+  background-position: 100% 0;
+  -webkit-mask-image: radial-gradient(ellipse 100% 50% at 100% 50%, #000 20%, transparent 96%);
+  mask-image: radial-gradient(ellipse 100% 50% at 100% 50%, #000 20%, transparent 96%);
+  right: 0;
+  top: clamp(8px, 3vh, 40px);
+}
+
+.dg-fern--foot {
+  background-position: 0 100%;
+  bottom: clamp(24px, 8vh, 96px);
+  left: 0;
+  -webkit-mask-image: radial-gradient(ellipse 100% 50% at 0 50%, #000 20%, transparent 96%);
+  mask-image: radial-gradient(ellipse 100% 50% at 0 50%, #000 20%, transparent 96%);
+}
+
+/* ---- The introduction: compact, so the photograph leads ---- */
+.dg-intro {
+  margin-bottom: clamp(28px, 5vh, 52px);
+}
+
+.dg-eyebrow + :is(.loc-title, .loc-card-name) {
+  margin-top: clamp(10px, 1.6vh, 16px);
+}
+
+.dg-intro .loc-lead {
+  margin-top: clamp(12px, 1.8vh, 18px);
+}
+
+/* ---- The destination: the photograph (60%) and the words (40%), the
+   words centred on the photograph's height. ---- */
+.dg-stage {
+  align-items: center;
+  column-gap: var(--loc-gap);
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+/* Every destination's photograph in one cell. The chosen one fades in
+   over the one before, which stays drawn beneath it until it is covered:
+   never an empty frame between two photographs. */
+.dg-features {
+  display: grid;
+}
+
+.dg-feature {
+  grid-area: 1 / 1;
+  margin: 0;
+  min-width: 0;
+  opacity: 0;
+  position: relative;
+  transition:
+    opacity 0s linear var(--dg-hold),
+    visibility 0s linear var(--dg-hold);
+  visibility: hidden;
+}
+
+.dg-feature[data-on] {
+  opacity: 1;
+  transition: opacity var(--dg-switch) ease;
+  visibility: visible;
+  z-index: 1;
+}
+
+/* A landscape frame (3:2), the same for every photograph: the placeholder
+   tone, then the small file of the first photograph, then the photographs
+   themselves. */
+.dg-frame {
+  aspect-ratio: 3 / 2;
+  background-position: 50% 50%;
+  background-size: cover;
+  border-radius: var(--dg-radius);
+  overflow: hidden;
+  position: relative;
+}
+
+.dg-photos {
+  inset: 0;
+  position: absolute;
+}
+
+/* One outlet's photographs, one over another. The one in view fades in
+   over the one before, which stays beneath it until covered. */
+.dg-photo {
+  display: block;
+  height: 100%;
+  inset: 0;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.dg-photo[data-on][data-arrived] {
+  opacity: 1;
+  z-index: 1;
+}
+
+.dg-feature[data-on] .dg-photo {
+  transition: opacity 0s linear 0.6s;
+}
+
+.dg-feature[data-on] .dg-photo[data-on][data-arrived] {
+  transition: opacity 0.6s ease;
+}
+
+/* This outlet's other photographs: small dots in a quiet pill at the
+   photograph's lower edge; the one in view is a short bar. Each dot is a
+   full-height target. */
+.dg-dots {
+  bottom: 2px;
+  display: flex;
+  left: 50%;
+  padding-inline: 8px;
+  position: absolute;
+  translate: -50% 0;
+  z-index: 2;
+}
+
+.dg-dots::before {
+  background: rgb(from var(--soft-cream) r g b / 0.9);
+  border-radius: 100px;
+  content: "";
+  inset: 12px 0;
+  position: absolute;
+}
+
+.dg-feature:not([data-on]) .dg-dots {
+  visibility: hidden;
+}
+
+.dg-dot-button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  height: 44px;
+  min-width: 24px;
+  padding: 0 5px;
+  position: relative;
+}
+
+.dg-dot-button::before {
+  background: var(--green);
+  border-radius: 100px;
+  content: "";
+  display: block;
+  height: 6px;
+  opacity: 0.4;
+  transition:
+    opacity 0.3s ease,
+    width 0.45s var(--dg-ease);
+  width: 6px;
+}
+
+.dg-dot-button[aria-pressed="true"]::before {
+  opacity: 1;
+  width: 18px;
+}
+
+@media (hover: hover) {
+  .dg-dot-button:hover::before {
+    opacity: 1;
+  }
+}
+
+.dg-dot-button:focus-visible {
+  outline: 2px solid var(--focus-bronze, var(--green));
+  outline-offset: -10px;
+}
+
+/* ---- The words: every destination's in one cell, as tall as the longest,
+   so each begins at the same place and nothing else moves. ---- */
+.dg-infos {
+  display: grid;
+}
+
+.dg-info {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    translate 0.25s ease,
+    visibility 0s linear 0.25s;
+  translate: 0 10px;
+  /* Out of sight, out of the tab order and unread until chosen. */
+  visibility: hidden;
+}
+
+.dg-info[data-on] {
+  opacity: 1;
+  transition:
+    opacity 0.5s ease 0.2s,
+    translate 0.5s var(--dg-ease) 0.2s,
+    visibility 0s linear 0s;
+  translate: 0 0;
+  visibility: visible;
+}
+
+.dg-rule {
+  background: var(--loc-line);
+  height: 1px;
+  margin-block: clamp(18px, 2.6vh, 24px);
+}
+
+/* The Locations facts' own type (.loc-facts dd). */
+.dg-description,
+.dg-address,
+.dg-note {
+  color: var(--body-text, var(--charcoal));
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.dg-address {
+  font-style: normal;
+}
+
+.dg-address span {
+  display: block;
+}
+
+.dg-description {
+  margin-bottom: 12px;
+}
+
+.dg-note {
+  color: var(--dg-quiet);
+  margin-top: 12px;
+}
+
+/* The outlet's own page, then the way there: one clear order. */
+.dg-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px clamp(18px, 2vw, 28px);
+  margin-top: clamp(20px, 3vh, 28px);
+}
+
+/* ---- The navigator: an equal column for each destination, under one
+   organic line that crosses the whole page. Each selector reaches up over
+   its own anchor, so the dot is part of what can be pressed. ---- */
+.dg-nav {
+  display: grid;
+  grid-template-columns: repeat(var(--dg-count, 3), minmax(0, 1fr));
+  margin: clamp(28px, 5vh, 56px) calc(var(--dg-gap) / -2) 0;
+  position: relative;
+}
+
+.dg-tab {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 16px;
+  color: var(--dg-quiet);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  font-family: "DM Sans", sans-serif;
+  min-width: 0;
+  /* Room above the photograph for the line and its anchor. */
+  padding: calc(var(--dg-line-h, 44px) + 4px) calc(var(--dg-gap) / 2) 10px;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+/* A small landscape photograph (16:9), far smaller than the one above. */
+.dg-thumb {
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  display: block;
+  max-width: 240px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.dg-thumb img {
+  display: block;
+  /* Not chosen: a little colour held back. Never dimmed or covered. */
+  filter: saturate(0.45);
+  height: 100%;
+  object-fit: cover;
+  transition:
+    filter 0.5s ease,
+    scale 0.7s var(--dg-ease);
+  width: 100%;
+}
+
+.dg-tab-no {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  margin-top: 14px;
+}
+
+.dg-tab-name {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  margin-top: 4px;
+  overflow-wrap: break-word;
+}
+
+.dg-tab-short {
+  display: none;
+}
+
+.dg-tab-area {
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+/* Chosen: the photograph in full colour, the name in the deep green and a
+   stronger weight (and the larger dot on the line): never colour alone. */
+.dg-tab[aria-selected="true"] {
+  color: var(--green);
+}
+
+.dg-tab[aria-selected="true"] .dg-tab-name {
+  font-weight: 600;
+}
+
+.dg-tab[aria-selected="true"] .dg-thumb img {
+  filter: none;
+}
+
+/* Under a pointer: the photograph a touch closer inside its own frame and
+   back in colour. Nothing is chosen by it and nothing else moves. */
+@media (hover: hover) {
+  .dg-tab:hover .dg-thumb img {
+    filter: none;
+    scale: 1.035;
+  }
+
+  .dg-tab[aria-selected="false"]:hover {
+    color: var(--green);
+  }
+}
+
+.dg-tab:focus-visible {
+  outline: 2px solid var(--focus-bronze, var(--green));
+  outline-offset: -2px;
+}
+
+/* The line across the head of the navigator, from one edge of the page to
+   the other (the component places and sizes it). It takes no pointer. */
+.dg-line {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+}
+
+.dg-line svg {
+  display: block;
+  overflow: visible;
+}
+
+.dg-line-path {
+  fill: none;
+  stroke: var(--dg-quiet);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  stroke-opacity: 0.55;
+  stroke-width: 1.2;
+}
+
+.dg-line-anchor {
+  fill: var(--dg-quiet);
+}
+
+/* The chosen dot: larger, in the deep green, a translucent halo round it.
+   It rides the line's own path, so between two anchors it follows the
+   curve. */
+.dg-dot {
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 0 7px rgb(from var(--green) r g b / 0.12);
+  height: 11px;
+  left: 0;
+  offset-rotate: 0deg;
+  position: absolute;
+  top: 0;
+  transition: offset-distance var(--dg-switch) var(--dg-ease);
+  width: 11px;
+}
+
+@supports not (offset-path: path("M0 0L1 1")) {
+  .dg-dot {
+    left: var(--dg-x);
+    top: var(--dg-y);
+    transition:
+      left var(--dg-switch) var(--dg-ease),
+      top var(--dg-switch) var(--dg-ease);
+    translate: -50% -50%;
+  }
+}
+
+/* ---- Stacked (860px and under): the navigator first, then the
+   photograph across the content width, then the words. The component puts
+   the navigator there in the document too (STACKED). ---- */
+@media (max-width: 860px) {
+  .dg-intro {
+    margin-bottom: clamp(18px, 4vw, 28px);
+  }
+
+  .dg-nav {
+    margin-bottom: clamp(22px, 5vw, 36px);
+    margin-top: 0;
+  }
+
+  .dg-stage {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(22px, 5vw, 32px);
+  }
+}
+
+/* Phones: three compact selectors, all in view, under their short names
+   (the full name is the selector's spoken label and stands in the words
+   beneath). The eyebrow keeps the heading's and the paragraph's width (the
+   site's mobile copy width, index.css --copy-w); photographs, the
+   navigator and the actions keep the full width. */
+@media (max-width: 600px) {
+  .dg {
+    --dg-gap: 10px;
+    --dg-radius: 18px;
+  }
+
+  .dg-intro > .dg-eyebrow {
+    max-width: min(100%, var(--copy-w, 100%));
+  }
+
+  .dg-thumb {
+    border-radius: 10px;
+  }
+
+  .dg-tab-no {
+    font-size: 11px;
+    margin-top: 10px;
+  }
+
+  .dg-tab-name {
+    font-size: 13px;
+  }
+
+  .dg-tab-full,
+  .dg-tab-area[data-same] {
+    display: none;
+  }
+
+  .dg-tab-short {
+    display: inline;
+  }
+
+  .dg-tab-area {
+    font-size: 12px;
+  }
+}
+
+/* ---- Entrance, once (useTrialReveal). In three parts, each as it comes
+   into view itself: the introduction, the destination, the navigator (what
+   is already in view as the page opens is never hidden). Each step fills
+   backwards only: the finished composition is the resting state, and every
+   control can be used while it arrives. No step is named on the chosen
+   destination alone: it would start again each time another is chosen. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .dg-intro[data-reveal="wait"] > *,
+  .dg-stage[data-reveal="wait"] :is(.dg-features, .dg-info > *),
+  .dg-nav[data-reveal="wait"] :is(.dg-tab, .dg-line) {
+    opacity: 0;
+  }
+
+  /* 1. The introduction: eyebrow, heading, paragraph. */
+  .dg-intro[data-reveal="in"] > * {
+    animation: loc-rise 1.1s var(--loc-ease) backwards;
+  }
+
+  .dg-intro[data-reveal="in"] > :nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  .dg-intro[data-reveal="in"] > :nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  /* 2. The photograph through a soft mask, left to right, settling from a
+     little closer inside its frame; the frame itself keeps its size. */
+  .dg-stage[data-reveal] .dg-features {
+    -webkit-mask-image: linear-gradient(100deg, #000 42%, transparent 58%);
+    mask-image: linear-gradient(100deg, #000 42%, transparent 58%);
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 300% 100%;
+    mask-size: 300% 100%;
+  }
+
+  .dg-stage[data-reveal="in"] .dg-features {
+    animation: dg-unmask 1.5s cubic-bezier(0.45, 0, 0.25, 1) 0.2s backwards;
+  }
+
+  .dg-stage[data-reveal="in"] .dg-photos {
+    animation: dg-settle 1.9s var(--dg-ease) 0.2s backwards;
+  }
+
+  /* 3. The outlet in words, in turn. */
+  .dg-stage[data-reveal="in"] .dg-info > * {
+    animation: loc-rise 1s var(--loc-ease) 0.5s backwards;
+  }
+
+  .dg-stage[data-reveal="in"] .dg-info > :nth-child(2) {
+    animation-delay: 0.58s;
+  }
+
+  .dg-stage[data-reveal="in"] .dg-info > :nth-child(3) {
+    animation-delay: 0.66s;
+  }
+
+  .dg-stage[data-reveal="in"] .dg-info > :nth-child(4) {
+    animation-delay: 0.74s;
+  }
+
+  .dg-stage[data-reveal="in"] .dg-info > :nth-child(5) {
+    animation-delay: 0.82s;
+  }
+
+  .dg-stage[data-reveal="in"] .dg-info > :nth-child(n + 6) {
+    animation-delay: 0.9s;
+  }
+
+  /* 4. The navigator, as it comes into view itself: the line drawn
+     across, its anchors, the destinations one after another, the chosen
+     dot last. */
+  .dg-nav[data-reveal="in"] .dg-line {
+    animation: dg-fade 0.3s ease backwards;
+  }
+
+  .dg-nav[data-reveal="in"] .dg-line-path {
+    animation: dg-draw 1.2s var(--dg-ease) backwards;
+  }
+
+  .dg-nav[data-reveal="in"] .dg-line-anchor {
+    animation: dg-fade 0.4s ease calc(0.2s + var(--i, 0) * 0.12s) backwards;
+  }
+
+  .dg-nav[data-reveal="in"] .dg-tab {
+    animation: loc-rise 0.9s var(--loc-ease) calc(0.1s + var(--i, 0) * 0.12s) backwards;
+  }
+
+  .dg-nav[data-reveal="in"] .dg-dot {
+    animation: dg-dot 0.6s var(--dg-ease) 0.7s backwards;
+  }
+}
+
+@keyframes dg-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dg-unmask {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes dg-settle {
+  from {
+    scale: 1.04;
+  }
+}
+
+@keyframes dg-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes dg-dot {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+/* Reduced motion: every change at once; nothing is drawn, masked or
+   moved. */
+@media (prefers-reduced-motion: reduce) {
+  .dg *,
+  .dg *::before,
+  .dg *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .dg-tab:hover .dg-thumb img {
+    scale: none;
+  }
+}

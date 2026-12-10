@@ -905,8 +905,8 @@ export default {
     "进入商场后，乘电梯或扶梯到 #03-03A。",
   "Before you travel":
     "出发之前",
-  "Claim the voucher for the session you want, then send us your preferred timing. Look for the Orchard team’s confirmation before coming down. If you already have a voucher, use the reference on it when requesting your visit.":
-    "先领取您想要的护理体验券，再告诉我们您偏好的时间。收到 Orchard 团队的确认后再出发。如果您已有体验券，申请到访时请提供券上的编号。",
+  "Send us your preferred timing, then look for the Orchard team’s confirmation before coming down.":
+    "告诉我们您偏好的时间，收到 Orchard 团队的确认后再出发。",
   "Request my Orchard visit":
     "申请到访 Orchard 门店",
   "Compare all first visit offers":
@@ -939,6 +939,120 @@ export default {
     "将其设为目的地，再上到三楼。",
   "Navigate here for the car park, then take the lift to Level 3, unit #03-11.":
     "导航至此进入停车场，再乘电梯到三楼 #03-11 单位。",
+  "Your journey to KOMO":
+    "前往 KOMO 的路线",
+  "How are you arriving?":
+    "您打算怎么来？",
+  "MRT":
+    "地铁",
+  "Bus":
+    "巴士",
+  "Taxi":
+    "出租车",
+  "Car":
+    "自驾",
+  "Circle Line":
+    "环线",
+  "Bus services 7, 61, 75, 77, 165, 970":
+    "巴士路线 7、61、75、77、165、970",
+  "Plan my MRT journey":
+    "规划地铁路线",
+  "Plan my bus journey":
+    "规划巴士路线",
+  "Open in Google Maps":
+    "在 Google Maps 中打开",
+  "Navigate to the car park":
+    "导航至停车场",
+  "Your 65-minute, eight-step ritual begins with aromatherapy and a dual purifying cleanse. Moisturising hair curling and warm steam for your scalp and hair help dry lengths feel smoother and easier to manage.":
+    "65 分钟的八步护理从芳香疗法与双重净化清洁开始。保湿卷发与头皮、头发的温热蒸汽，让干燥的发丝触感更顺滑、更易打理。",
+  "The ritual":
+    "护理仪式",
+  "What to expect from Moisturising Cuticle Hair Care":
+    "Moisturising Cuticle Hair Care 的护理体验",
+  "How can I care for the ends of my hair at home?":
+    "在家如何护理发尾？",
+  "After shampooing, gently work KOMO Silky Smooth Conditioner through the damp lengths and ends of your hair, then rinse.":
+    "洗发后，将 KOMO Silky Smooth Conditioner 轻轻涂抹于湿润的发中与发尾，然后冲洗干净。",
+  "Available separately for your home hair care routine. S$65 for 280 ml.":
+    "可另行选购，用于居家头发护理。280 毫升 S$65。",
+  "Which KOMO head spa includes scalp gua sha?":
+    "KOMO 哪一款头部水疗包含头皮刮痧？",
+  "Settle into Meridian Hydro Restoring Scalp Spa for a meridian head massage, scalp gua sha and a fine, hydrating mist. The 60-minute ritual is S$368 à la carte.":
+    "在 Meridian Hydro Restoring Scalp Spa 中放松身心，享受经络头部按摩、头皮刮痧与细腻的补水喷雾。60 分钟的护理单次价格为 S$368。",
+  "If you prefer warm water massage and steam, explore the 50-minute Waterfall session.":
+    "如果您更喜欢温水按摩与蒸汽，可了解 50 分钟的 Waterfall 护理。",
+  "Ask about Meridian at your outlet":
+    "向您的门店咨询 Meridian",
+  "A closer look at our spaces":
+    "走近我们的空间",
+  "Take a look inside our hair spas at LANDMARK Orchard and One Holland Village, and find directions for your visit.":
+    "走进我们位于 LANDMARK Orchard 与 One Holland Village 的护理馆，并查看到访路线。",
+  "KOMO Wellness hair spas in Singapore":
+    "新加坡 KOMO Wellness 头皮与头发护理馆",
+  "Visit us at LANDMARK Orchard or One Holland Village for personalised scalp care and a little time to unwind. Our Great World City location is coming soon.":
+    "欢迎到访 LANDMARK Orchard 或 One Holland Village 门店，享受个性化头皮护理，也给自己一点放松的时间。Great World City 门店即将开业。",
+  "North-South and Thomson-East Coast Lines":
+    "南北线与汤申—东海岸线",
+  "Bus services 7, 36, 77, 105, 106, 111":
+    "巴士路线 7、36、77、105、106、111",
+  "Navigate to LANDMARK Orchard":
+    "导航至 LANDMARK Orchard",
+  "Step inside KOMO":
+    "走进 KOMO",
+  "A space to slow down.":
+    "一处让您慢下来的空间。",
+  "Away from the pace of Orchard Road, discover a thoughtfully designed space for your hair and scalp care rituals.":
+    "远离 Orchard Road 的匆忙，走进一处为头发与头皮护理而用心设计的空间。",
+  "A quieter moment in the village.":
+    "在 Holland Village 里，多一刻宁静。",
+  "Nestled within One Holland Village, discover a thoughtfully designed space to step away from the everyday and make a little time for your personal care rituals.":
+    "坐落于 One Holland Village 之内，这是一处用心设计的空间，让您暂别日常，为自己的护理时光留一点时间。",
+  "Care spaces":
+    "护理空间",
+  "Treatment":
+    "护理区",
+  "Photographs inside KOMO Orchard":
+    "KOMO Orchard 店内照片",
+  "Photographs inside KOMO One Holland Village":
+    "KOMO One Holland Village 店内照片",
+  "Show the photograph: {label}":
+    "显示照片：{label}",
+  "Compare first visits":
+    "比较首次体验",
+  "Our destinations":
+    "我们的门店",
+  "Find your KOMO.":
+    "找到您的 KOMO。",
+  "Discover our spaces across Singapore and find the KOMO location that fits into your day.":
+    "探索我们在新加坡的各个空间，找到最适合您日程的 KOMO 门店。",
+  "In the heart of Orchard":
+    "位于 Orchard 中心地带",
+  "In the heart of Holland Village":
+    "位于 Holland Village 中心地带",
+  "Our upcoming destination":
+    "即将开业的门店",
+  "Explore this outlet":
+    "了解这家门店",
+  "Another space for moments of calm.":
+    "又一处让您静下来的空间。",
+  "Opening details to be announced.":
+    "开业详情稍后公布。",
+  "KOMO destinations":
+    "KOMO 门店",
+  "Photographs of {name}":
+    "{name} 的照片",
+  "Photograph {n} of {total}: {label}":
+    "第 {n} 张，共 {total} 张：{label}",
+  "Begin with a moment":
+    "从属于自己的",
+  "for yourself.":
+    "片刻开始。",
+  "Waterfall trial S$58. Advanced or Moisturising Cuticle trial S$88.":
+    "Waterfall 首次体验 S$58。Advanced 或 Moisturising Cuticle 首次体验 S$88。",
+  "Available at LANDMARK Orchard and One Holland Village.":
+    "LANDMARK Orchard 与 One Holland Village 门店均可体验。",
+  "Explore your first visit":
+    "了解首次到访",
   "Send us your preferred timing, then look for the Holland Village team’s confirmation before coming down.":
     "告诉我们您偏好的时间，收到 Holland Village 团队的确认后再出发。",
   "Which outlet can I visit today?":
@@ -947,6 +1061,10 @@ export default {
     "两家 KOMO 门店均已开业。KOMO One Holland Village 位于 7 Holland Village Way 三楼 #03-11。KOMO Orchard 位于 501 Orchard Road, LANDMARK Orchard #03-03A，在那里您可以比较各款首次体验。",
   "Compare Orchard first visits":
     "比较 Orchard 首次体验",
+  "Both KOMO outlets are open. KOMO Orchard is at 501 Orchard Road, #03-03A, LANDMARK Orchard, on Level 3. KOMO One Holland Village is at 7 Holland Village Way, #03-11, where you can compare first visit trials.":
+    "两家 KOMO 门店均已开业。KOMO Orchard 位于 501 Orchard Road, LANDMARK Orchard 三楼 #03-03A。KOMO One Holland Village 位于 7 Holland Village Way #03-11，在那里您可以比较各款首次体验。",
+  "Compare Holland Village first visits":
+    "比较 Holland Village 首次体验",
   "View all KOMO locations":
     "查看所有 KOMO 门店",
   "Water falls onto a guest's hair as she rests, eyes closed, at the basin":

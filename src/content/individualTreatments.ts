@@ -160,7 +160,13 @@ export type IndividualTreatment = {
   order?: MiddleSection[];
 };
 
-export type MiddleSection = "concerns" | "quote" | "consultation" | "personalisation" | "steps" | "comparison";
+export type MiddleSection =
+  | "concerns"
+  | "quote"
+  | "consultation"
+  | "personalisation"
+  | "steps"
+  | "comparison";
 
 /**
  * PENDING (CTA destination): no URL issues or preselects a treatment's
@@ -229,7 +235,10 @@ export const individualTreatments = {
     // As the benchmark (the Advanced page). DRAFT until Signature's sheet is
     // supplied: the pills from its care options, the quote its approved
     // trial description.
-    concerns: { heading: "Targeted Concerns", items: ["Oil Balance", "Hydration", "Scalp Comfort"] },
+    concerns: {
+      heading: "Targeted Concerns",
+      items: ["Oil Balance", "Hydration", "Scalp Comfort"],
+    },
     quote: "Six scalp treatment options, matched gently to how your scalp feels.",
     consultation: {
       eyebrow: "Understanding your scalp",
@@ -332,7 +341,8 @@ export const individualTreatments = {
       heading: "Targeted Concerns",
       items: ["Scalp Tightness", "Stress", "Anxiety", "Poor Sleep"],
     },
-    quote: "A soothing and restorative scalp spa designed to release your tension and calm your senses.",
+    quote:
+      "A soothing and restorative scalp spa designed to release your tension and calm your senses.",
     // 04.02
     consultation: {
       eyebrow: "The session",
@@ -345,13 +355,15 @@ export const individualTreatments = {
     },
     // 04.03: the gua sha, in the full-width photograph.
     personalisation: {
-      heading: "Which head spa includes scalp gua sha?",
+      // The owner's words, 10 December 2026.
+      heading: "Which KOMO head spa includes scalp gua sha?",
       paragraphs: [
-        "Meridian Hydro Restoring Scalp Spa combines meridian head massage, hydrating micro mist and scalp gua sha. It is S$368 à la carte for 60 minutes. Waterfall is the 50 minute session with warm water massage and steam.",
+        "Settle into Meridian Hydro Restoring Scalp Spa for a meridian head massage, scalp gua sha and a fine, hydrating mist. The 60-minute ritual is S$368 à la carte.",
+        "If you prefer warm water massage and steam, explore the 50-minute Waterfall session.",
       ],
       photo: { image: images.journey.massage, focus: "50% 40%", mobileFocus: "58% 40%" },
       cta: {
-        label: "Ask your KOMO outlet about Meridian",
+        label: "Ask about Meridian at your outlet",
         href: `/contact/?service=scalp-spa&outlet=wheelock&message=${encodeURIComponent("Meridian Hydro Restoring Scalp Spa")}#visit-form`,
       },
     },
@@ -410,21 +422,25 @@ export const individualTreatments = {
     // From the Moisturising Cuticle sheet (the owner, 9 December 2026), in
     // the benchmark's layout (the Advanced page).
     concerns: { heading: "Targeted Concerns", items: ["Frizz", "Dryness"] },
-    quote: "A moisturising and smoothing treatment designed to repair lifted or damaged cuticles and refine surface texture.",
+    quote:
+      "A moisturising and smoothing treatment designed to repair lifted or damaged cuticles and refine surface texture.",
     // 05.02: the dry ends she notices.
     consultation: {
-      eyebrow: "The session",
-      heading: "What happens during Moisturising Cuticle Hair Care?",
+      // The owner's words, 10 December 2026.
+      eyebrow: "The ritual",
+      heading: "What to expect from Moisturising Cuticle Hair Care",
       paragraphs: [
-        "Over 65 minutes, the session moves through eight steps, from aromatherapy relaxation and a dual purifying cleanse to moisturising hair curling and warm scalp and hair steaming. As deep moisturisation and cuticle repair work together, your hair becomes smoother, shinier and easier to manage, restoring a healthy, moisturised gloss.",
+        "Your 65-minute, eight-step ritual begins with aromatherapy and a dual purifying cleanse. Moisturising hair curling and warm steam for your scalp and hair help dry lengths feel smoother and easier to manage.",
       ],
       photos: { main: { image: images.concerns.problemDryEnds, focus: "50% 40%" } },
     },
     // 05.04: the range, in the full-width photograph.
     personalisation: {
-      heading: "What can I use on my ends at home?",
+      // The owner's words, 10 December 2026.
+      heading: "How can I care for the ends of my hair at home?",
       paragraphs: [
-        "If you would like an option for your wash routine, ask about KOMO Silky Smooth Conditioner. It goes through damp lengths and ends after shampooing and is rinsed out. The 280 ml bottle is S$65 and is a separate retail purchase.",
+        "After shampooing, gently work KOMO Silky Smooth Conditioner through the damp lengths and ends of your hair, then rinse.",
+        "Available separately for your home hair care routine. S$65 for 280 ml.",
       ],
       photo: {
         image: { src: productRange.image.src, alt: productRange.image.alt, placeholder: false },
@@ -514,7 +530,12 @@ export const advancedScalpCare: IndividualTreatment = {
       "Advanced offers four directions. Based on your scalp’s condition, one is selected and built into a single advanced protocol.",
       "Through deeper infusion and gentle activation, supported by refined technology, the care goes beyond short-term relief, so your scalp can feel calmer, clearer and more balanced over time.",
     ],
-    options: ["Oil Rebalancing", "Sensitivity Relief", "Dandruff Control & Itch Relief", "Hair Thinning Control"],
+    options: [
+      "Oil Rebalancing",
+      "Sensitivity Relief",
+      "Dandruff Control & Itch Relief",
+      "Hair Thinning Control",
+    ],
     photo: { image: images.sessions.consideredCare, focus: "50% 45%", mobileFocus: "55% 45%" },
   },
   // The sheet's steps, word for word.

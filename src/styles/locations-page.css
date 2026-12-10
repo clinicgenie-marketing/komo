@@ -24,30 +24,6 @@
   text-wrap: balance;
 }
 
-/* The soft leaf ground behind the cards, eased in at its top so its edge
-   never shows under the opening photograph. */
-.loc-ground {
-  padding-top: var(--loc-section);
-}
-
-.loc-ground .leaf-ground {
-  height: min(100%, 900px);
-  -webkit-mask-image: linear-gradient(
-    180deg,
-    transparent 0,
-    #000 160px,
-    #000 55%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 55%, transparent 100%);
-}
-
-.loc-cards {
-  margin-inline: auto;
-  max-width: calc(var(--loc-max) + 2 * var(--pad));
-  padding-inline: var(--pad);
-}
-
 .loc .session-detail-link {
   align-items: center;
   color: var(--green);
@@ -111,135 +87,9 @@
   margin-top: 8px;
 }
 
-/* ---- B. The three outlets, side by side ---- */
-.loc-cards {
-  display: grid;
-  gap: clamp(16px, 2.2vw, 28px);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  list-style: none;
-  margin-block: 0;
-  padding-bottom: var(--loc-section);
-}
-
-/* The site's glass container: the FAQ's open row and the outlet pages'
-   travel cards (faq-accordion.css, outlet-page.css .op-way), the leaf
-   ground showing softly through it. */
-.loc-card {
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
-  background: linear-gradient(
-    160deg,
-    rgb(from var(--soft-cream) r g b / 0.78),
-    rgb(from var(--soft-cream) r g b / 0.42) 60%,
-    rgb(from var(--sage) r g b / 0.3)
-  );
-  border: 1px solid rgb(255 255 255 / 0.7);
-  border-radius: 24px;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.8),
-    inset 0 -1px 0 rgb(from var(--accent-eucalyptus) r g b / 0.12),
-    0 18px 44px -18px rgb(from var(--green) r g b / 0.22);
-  display: flex;
-  overflow: hidden;
-}
-
-.loc-card article {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-/* One proportion for every card; each photograph sets its own crop. */
-.loc-photo {
-  aspect-ratio: 4 / 3;
-  flex: none;
-  overflow: hidden;
-}
-
-.loc-photo img {
-  display: block;
-  height: 100%;
-  object-fit: cover;
-  width: 100%;
-}
-
-/* No photograph of this outlet yet: a neutral, clearly labelled frame. */
-.loc-photo-missing {
-  align-items: center;
-  background: var(--sage-soft);
-  color: var(--green);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  justify-content: center;
-  padding: 16px;
-  text-align: center;
-}
-
-.loc-photo-motif {
-  height: 34%;
-  opacity: 0.45;
-}
-
-.loc-photo-missing p {
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  opacity: 0.85;
-}
-
-.loc-card-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: clamp(18px, 2vw, 28px);
-}
-
-.loc-card-name {
-  font-size: clamp(24px, 2.2vw, 32px);
-  font-weight: 300;
-  letter-spacing: var(--tracking-title);
-  line-height: 1.15;
-}
-
-.loc-card-title {
-  font-size: 15px;
-  margin-top: 4px;
-  opacity: 0.85;
-}
-
-/* The outlet at a glance: each fact under a small label in sentence case
-   (as the outlet pages' travel cards set theirs; the status above is the
-   card's only capitals), the address a line at a time, first visit prices
-   as outlined buttons. */
-.loc-facts {
-  display: grid;
-  gap: 16px;
-  margin: 20px 0 24px;
-}
-
-.loc-facts dt {
-  color: var(--green);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.3;
-}
-
-.loc-facts dd {
-  color: var(--body-text, var(--charcoal));
-  font-size: clamp(15px, 1.1vw, 16px);
-  line-height: 1.45;
-  margin: 3px 0 0;
-  text-wrap: pretty;
-}
-
-.loc-facts dd > span {
-  display: block;
-}
-
-/* First visit prices as outlined buttons (the Locations cards; the outlet
-   pages' "Which outlet can I visit today?"): the price large in
-   the title face, the session small beneath; filled green on roll-over. */
+/* First visit prices as outlined buttons (the outlet pages' "Which outlet
+   can I visit today?"): the price large in the title face, the session
+   small beneath; filled green on roll-over. */
 .loc-offers {
   display: flex;
   flex-wrap: wrap;
@@ -301,37 +151,19 @@
   }
 }
 
-/* In a card: slim, one line each (the price, then the session, the arrow
-   at the far end), one under the other at the same width. */
-.loc-facts .loc-offers {
-  display: grid;
-  gap: 8px;
-  margin-top: 6px;
+/* An outlet's name in the Destination Gallery
+   (src/styles/destination-gallery.css). */
+.loc-card-name {
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.15;
 }
 
-.loc-facts .loc-offer {
-  align-items: center;
-  border-radius: 14px;
-  display: flex;
-  gap: 12px;
-  min-width: 0;
-  padding: 9px 16px;
-}
-
-.loc-facts .loc-offer-price {
-  flex: none;
-  font-size: 21px;
-}
-
-.loc-facts .loc-offer-label {
-  flex: 1;
-  justify-content: space-between;
-}
-
-/* The status ("Accepting visit requests", "Coming soon"): part of the H2,
-   set as a quiet label beneath the name, not a button. The outlet that
-   accepts visits has a small filled dot before it; the words carry the
-   meaning, the dot only repeats it. */
+/* The status ("Accepting visit requests", "Coming soon"): a quiet label
+   beneath the name, not a button. The outlet that accepts visits has a
+   small filled dot before it; the words carry the meaning, the dot only
+   repeats it. */
 .loc-status {
   align-items: center;
   display: flex;
@@ -354,175 +186,49 @@
   width: 7px;
 }
 
-.loc-address-note {
-  font-size: 14px;
-  opacity: 0.85;
-}
-
-/* Getting here: a plain disclosure in the card's own rhythm, at the foot
-   of the card with the links beneath it, so the three cards' lower halves
-   line up however long their facts run. */
-.loc-routes {
-  border-top: 1px solid var(--loc-line);
-  margin-top: auto;
-  padding-top: 4px;
-}
-
-.loc-routes summary {
-  align-items: center;
-  cursor: pointer;
-  color: var(--green);
-  display: flex;
-  font-size: 14px;
-  font-weight: 600;
-  justify-content: space-between;
-  letter-spacing: 0.01em;
-  list-style: none;
-  min-height: 44px;
-}
-
-.loc-routes summary::-webkit-details-marker {
-  display: none;
-}
-
-.loc-routes summary::after {
-  content: "+";
-  font-size: 18px;
-  font-weight: 300;
-}
-
-.loc-routes[open] summary::after {
-  content: "−";
-}
-
-.loc-routes summary:focus-visible {
-  outline: 2px solid var(--focus-bronze, currentColor);
-  outline-offset: 2px;
-}
-
-.loc-routes dl {
-  display: grid;
-  font-size: 15px;
-  gap: 12px;
-  line-height: var(--leading-copy);
-  margin: 2px 0 10px;
-}
-
-.loc-routes dt {
-  font-weight: 600;
-}
-
-.loc-routes dd {
-  margin: 0;
-}
-
-.loc-address {
-  border-top: 1px solid var(--loc-line);
-  display: grid;
-  font-size: 16px;
-  font-style: normal;
-  gap: 2px;
-  line-height: var(--leading-copy);
-  margin-top: 16px;
-  padding-top: 14px;
-}
-
-.loc-address .loc-label {
-  margin-bottom: 4px;
-}
-
-/* A contact number: plain text weight, underlined, a full-height target. */
-.loc-contact-link {
-  color: inherit;
-  justify-self: start;
-  min-height: 44px;
-  padding-block: 9px;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-
-.loc-card-body :is(.session-detail-link, .session-request) {
-  align-self: flex-start;
-  margin-top: 10px;
-}
-
-/* "Get directions" where the outlet has no map link yet: the same button,
-   quieter, and not a control (no pointer, no roll-over). */
-.loc-card-body .loc-directions-off {
-  cursor: default;
-  opacity: 0.5;
-  pointer-events: none;
-  user-select: none;
-}
-
-/* Internal review note: sits at the foot of every card, so the three line
-   up, and reads as a note rather than as outlet information. */
-.loc-review {
-  border: 1.5px dashed var(--functional-line);
-  border-radius: 14px;
-  font-size: 14px;
-  line-height: 1.5;
-  margin-top: 16px;
-  padding: 12px 14px;
-}
-
-.loc-card-body > .loc-card-action {
-  margin-bottom: 16px;
-}
-
-.loc-review-tag {
-  background: var(--sunlit-sand);
-  border-radius: 100px;
-  display: inline-block;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  margin-bottom: 10px;
-  padding: 4px 10px;
-  text-transform: uppercase;
-}
-
-.loc-review ul {
-  list-style: none;
-  margin: 4px 0 0;
-  padding: 0;
-}
-
-.loc-review li {
-  padding-left: 14px;
-  position: relative;
-}
-
-.loc-review li::before {
-  background: currentColor;
-  border-radius: 50%;
-  content: "";
-  height: 4px;
-  left: 2px;
-  opacity: 0.6;
-  position: absolute;
-  top: 0.62em;
-  width: 4px;
-}
-
-/* ---- Narrow screens: one column, same order ---- */
-@media (max-width: 860px) {
-  .loc-cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .loc-photo {
-    aspect-ratio: 16 / 10;
-  }
-}
-
 /* The opening: the treatment pages' split hero (SplitHero.tsx), its type
    and composition unchanged (first-invitation.css, individual-treatment.css).
    This page's <main> leaves the header's offset as well as its height, so
    the hero rises by both to run under the bar, as the other pages' do. */
 .loc > .fvi.tt-hero {
   margin-top: calc(-1 * (var(--header-top) + var(--header-h)));
+}
+
+/* The whole screen (the treatment pages' is three quarters): the directory
+   and each outlet's page alike (the owner, 10 December 2026). On the wide
+   composition only (the hero's own condition, first-invitation.css): on
+   phones and upright tablets it is as tall as its photograph and words.
+   Never shorter than its words need. */
+@media (min-width: 861px) and (orientation: landscape), (min-width: 1101px) {
+  .loc > .fvi.tt-hero {
+    --fvi-h: max(100svh, 600px);
+  }
+}
+
+/* The directory's hero only (the owner, 10 December 2026): the photograph's
+   foot eases into the ivory of the destinations beneath it (the same
+   ivory), in even steps, so the two meet without a cut. Elsewhere the
+   photograph ends on a clean edge (first-invitation.css); the outlets'
+   pages keep that. Wide composition only: on phones the photograph already
+   eases into the copy beneath it. */
+@media (min-width: 861px) and (orientation: landscape), (min-width: 1101px) {
+  .loc:not(.op) > .fvi.tt-hero .fvi-blend::after {
+    background: linear-gradient(
+      180deg,
+      rgb(from var(--fvi-ivory) r g b / 0) 0,
+      rgb(from var(--fvi-ivory) r g b / 0.12) 22%,
+      rgb(from var(--fvi-ivory) r g b / 0.34) 42%,
+      rgb(from var(--fvi-ivory) r g b / 0.62) 62%,
+      rgb(from var(--fvi-ivory) r g b / 0.86) 82%,
+      var(--fvi-ivory) 100%
+    );
+    bottom: 0;
+    content: "";
+    height: clamp(120px, 26svh, 300px);
+    left: 0;
+    position: absolute;
+    right: 0;
+  }
 }
 
 /* An outlet's smaller line beneath the lead (its address and hours). */
@@ -538,7 +244,7 @@
 /* ---- Motion (the three location pages) ----------------------------------
    One opening and a few arrivals, all once, all on the same long ease:
    - the opening: the split hero's own (first-invitation.css);
-   - the directory's three cards rise one after another;
+   - the directory's Destination Gallery (destination-gallery.css);
    - an outlet page's Getting here: heading, address and map, then the four
      travel cards in turn; Holland Village's "Which outlet": words, then
      photographs (outlet-page.css).
@@ -566,21 +272,5 @@
      lead and the action. */
   .fvi-copy > .fvi-note {
     animation-delay: 0.8s;
-  }
-
-  .loc-cards[data-reveal="wait"] > .loc-card {
-    opacity: 0;
-  }
-
-  .loc-cards[data-reveal="in"] > .loc-card {
-    animation: loc-rise 1.1s var(--loc-ease) backwards;
-  }
-
-  .loc-cards[data-reveal="in"] > .loc-card:nth-child(2) {
-    animation-delay: 0.12s;
-  }
-
-  .loc-cards[data-reveal="in"] > .loc-card:nth-child(3) {
-    animation-delay: 0.24s;
   }
 }
