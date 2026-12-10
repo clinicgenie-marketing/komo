@@ -58,8 +58,8 @@
 /* ---- B. Request a visit ---- */
 /* Section 02, The Floating Invitation V1.0 (10 December 2026; it replaces
    the two-column Botanical Sanctuary): one centred column on the quiet
-   botanical ground. The eyebrow, heading and lead; a small organic line
-   with one dot; then the whole form on one pane of frosted glass, whose
+   botanical ground. The eyebrow, heading and lead; the branch motif;
+   then the whole form on one pane of frosted glass, whose
    foot floats over the curve into the closing green. The other ways to
    get in touch follow on that green (Contact.tsx, in the closing
    section). Height follows the content. Entrance and pointer drift:
@@ -144,7 +144,7 @@
   --ritual-mist: var(--soft-cream);
 }
 
-/* One centred column: the words, the line, the glass. */
+/* One centred column: the words, the motif, the glass. */
 .fvp-request-inner {
   align-items: center;
   display: flex;
@@ -168,32 +168,14 @@
   text-wrap: balance;
 }
 
-/* The small organic line with its one dot, under the words: the journey
-   line's own colours (trial-collection.css, voucher-ritual.css .fvv-dot). */
+/* The branch motif (the site's divider), centred under the words. */
 .fvp-request-motif {
-  clip-path: inset(-8px 0 -8px 0);
-  display: block;
+  clip-path: inset(0 0 0 0);
+  color: var(--green);
   flex: none;
-  height: auto;
   margin-block: clamp(16px, 2.6vh, 24px) clamp(24px, 4vh, 36px);
-  overflow: visible;
-  width: clamp(132px, 12vw, 168px);
-}
-
-.fvp-request-motif path {
-  fill: none;
-  stroke: var(--accent-eucalyptus);
-  stroke-linecap: round;
-  stroke-width: 1px;
-  vector-effect: non-scaling-stroke;
-}
-
-.fvp-request-motif circle {
-  fill: var(--green);
-}
-
-.fvp-request-motif .fvp-request-motif-halo {
-  fill: rgb(from var(--sage) r g b / 0.6);
+  opacity: 0.6;
+  width: clamp(84px, 8vw, 120px);
 }
 
 /* The glass: centred, and its foot runs past the section's own foot into
@@ -371,7 +353,7 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
    without JavaScript, so the final state is the default).
      0.00 – 0.40s  the botanical ground
      0.15 – 0.70s  the words, rising 10px
-     0.35 – 0.90s  the organic line opens from its dot
+     0.35 – 0.90s  the branch motif grows in from its stem
      0.50 – 1.20s  the glass, out of frost, rising 8px
      0.90 – 1.60s  one broad sweep of light across the glass
    Only opacity, translate, scale and the motif's clip move. ---- */
@@ -387,7 +369,7 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
     translate 0.55s var(--sanctuary-ease) 0.15s;
 }
 
-/* The line opens from its dot, out to both ends. */
+/* The motif grows in from its stem, left to right. */
 .fvp-request[data-reveal] .fvp-request-motif {
   transition:
     clip-path 0.55s cubic-bezier(0.45, 0, 0.25, 1) 0.35s,
@@ -425,7 +407,7 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
 }
 
 .fvp-request[data-reveal="wait"] .fvp-request-motif {
-  clip-path: inset(-8px 50% -8px 50%);
+  clip-path: inset(0 100% 0 0);
   opacity: 0;
 }
 

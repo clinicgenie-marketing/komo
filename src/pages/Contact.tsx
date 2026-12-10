@@ -23,6 +23,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } f
 import { Check } from "lucide-react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
+import { Motif } from "@/components/Motif";
 import { PageHero } from "@/components/PageHero";
 import {
   Select,
@@ -557,18 +558,10 @@ export function ContactPage() {
               </h2>
               <p className="fvp-lead">{page.form.lead}</p>
             </div>
-            {/* The small organic line with one dot (the journey line's own
-                colours), between the words and the form. Decoration. */}
-            <svg
-              className="fvp-request-motif"
-              viewBox="0 0 160 16"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path d="M2 9C30 3 52 2 80 8s50 6 78-1" />
-              <circle className="fvp-request-motif-halo" cx="80" cy="8" r="7" />
-              <circle cx="80" cy="8" r="3.5" />
-            </svg>
+            {/* A KOMO botanical motif between the words and the form (the
+                owner, 10 December 2026; a drawn line with a dot stood here
+                first). Decoration. */}
+            <Motif name="branch" className="fvp-request-motif" />
             <VisitForm />
           </div>
         </section>
