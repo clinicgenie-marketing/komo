@@ -72,8 +72,10 @@ const DEFAULT_INVITATION: FinalRitualInvitation = {
  *
  * `bare`: the ground alone (the curve, the green, the water), with no
  * invitation on it: /contact/, where the form sits just above and floats
- * over the join (the owner, 10 December 2026). Nothing to read, so it is
- * hidden from assistive technology.
+ * over the join (the owner, 10 December 2026). With `children`, those sit
+ * on the ground as they are, without the invitation's spacing or motion
+ * (/contact/'s other ways to get in touch; `labelledBy` names their
+ * heading). With nothing to read it is hidden from assistive technology.
  */
 export function FinalRitual({
   children,
@@ -183,14 +185,16 @@ export function FinalRitual({
     <section
       ref={sectionRef}
       className={bare ? "ritual ritual--bare" : "ritual"}
-      aria-labelledby={bare ? undefined : (labelledBy ?? `${id}-heading`)}
-      aria-hidden={bare || undefined}
+      aria-labelledby={bare ? labelledBy : (labelledBy ?? `${id}-heading`)}
+      aria-hidden={(bare && !children) || undefined}
       // Light header controls over the green.
       data-header-tone="light"
     >
       <canvas className="ritual-water" ref={rippleRef} aria-hidden="true" />
 
-      {bare ? null : children ? (
+      {bare ? (
+        (children ?? null)
+      ) : children ? (
         <div className="ritual-copy ritual-copy--page">{children}</div>
       ) : (
         <div className="ritual-copy">

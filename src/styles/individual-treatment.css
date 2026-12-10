@@ -78,6 +78,28 @@
   }
 }
 
+/* Desktop: the way back sits at the top of the hero, just under the Menu
+   button and on its left edge, apart from the copy (the owner,
+   10 December 2026; it sat directly above the eyebrow). The copy column
+   is the hero's full height from its top left corner, so it is the box
+   the link is placed in. Phones and upright tablets keep it above the
+   eyebrow: there the hero's top is the photograph, where a small green
+   link would not always read. */
+@media (min-width: 861px) and (orientation: landscape), (min-width: 1101px) {
+  .fvi.tt-hero .fvi-copy {
+    position: relative;
+  }
+
+  .fvi.tt-hero .fvi-copy > .tt-back {
+    left: var(--pad);
+    margin: 0;
+    position: absolute;
+    /* One step under the header, not tucked against it; less on a short
+       window, where the eyebrow is close beneath. */
+    top: calc(var(--header-top) + var(--header-h) + clamp(8px, 7svh - 24px, 48px));
+  }
+}
+
 /* A section's eyebrow: the site's (index.css .hero-eyebrow). */
 .tt-eyebrow {
   color: var(--green);

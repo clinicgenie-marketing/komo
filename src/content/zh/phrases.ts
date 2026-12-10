@@ -963,6 +963,10 @@ export default {
     "在 Google Maps 中打开",
   "Navigate to the car park":
     "导航至停车场",
+  "Your time at KOMO":
+    "您在 KOMO 的时光",
+  "Great World (Coming Soon)":
+    "Great World（即将开业）",
   "Your 65-minute, eight-step ritual begins with aromatherapy and a dual purifying cleanse. Moisturising hair curling and warm steam for your scalp and hair help dry lengths feel smoother and easier to manage.":
     "65 分钟的八步护理从芳香疗法与双重净化清洁开始。保湿卷发与头皮、头发的温热蒸汽，让干燥的发丝触感更顺滑、更易打理。",
   "The ritual":

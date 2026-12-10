@@ -156,6 +156,12 @@ function Voucher({
                 </span>
               ) : null}
             </p>
+            {/* The outlets by name; the dots between them are drawn in CSS. */}
+            <ul className="fvp-voucher-outlets">
+              {card.outlets.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
           </div>
         </article>
       </div>

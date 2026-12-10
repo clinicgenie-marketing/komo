@@ -56,24 +56,37 @@
 }
 
 /* ---- B. Request a visit ---- */
-/* Section 02, The Botanical Sanctuary V1.0: one atmospheric botanical
-   ground, the words on the left, the whole form on one floating pane of
-   frosted glass on the right, and a branch motif beneath the words.
-   Height follows the content. Entrance and pointer drift: FirstVisit.tsx
-   (useSanctuary). */
+/* Section 02, The Floating Invitation V1.0 (10 December 2026; it replaces
+   the two-column Botanical Sanctuary): one centred column on the quiet
+   botanical ground. The eyebrow, heading and lead; a small organic line
+   with one dot; then the whole form on one pane of frosted glass, whose
+   foot floats over the curve into the closing green. The other ways to
+   get in touch follow on that green (Contact.tsx, in the closing
+   section). Height follows the content. Entrance and pointer drift:
+   Contact.tsx (useSanctuary). */
+.fvp-request,
+.fvp-request + .ritual {
+  /* How far the glass runs on past this section into the green. The
+     curve itself hangs 36 to 84px into the green at its middle
+     (.ritual::before), so less than that would hide the overlap. */
+  --request-overlap: clamp(44px, 13vw, 56px);
+}
+
 .fvp-request {
-  /* Depth of the shallow curve at the section's foot. */
-  --rim-depth: clamp(28px, 4.5vw, 64px);
   --sanctuary-ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* A shade lighter than the page: the luminous ground the leaves lie on. */
   background: var(--soft-cream);
   isolation: isolate;
-  overflow: clip;
-  padding-block: clamp(56px, 10vh, 112px) calc(clamp(56px, 10vh, 112px) + var(--rim-depth));
+  /* The leaves' drift is clipped sideways only: the glass runs out of the
+     section's foot, and the section paints above the closing green so the
+     glass lies over it. */
+  overflow: clip visible;
+  padding-block: clamp(56px, 10vh, 112px) 0;
   position: relative;
   /* The page already stops clear of the fixed header (html
      scroll-padding-top, index.css); this keeps the heading in view. */
   scroll-margin-top: -8px;
+  z-index: 2;
 }
 
 /* The ground: the picture at its own proportions across the top of the
@@ -106,17 +119,19 @@
 
 /* More frost over the picture (the owner, 10 December 2026): the leaves
    softened behind a pane of the section's own ground, a light blur and an
-   even veil across the whole picture, under the pool behind the words. */
+   even veil across the whole picture, under the pool behind the words.
+   The Floating Invitation: the words are centred, so the pool is too, and
+   the veil is fuller so the leaves frame the form without competing. */
 .fvp-request-ground::after {
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
   background:
     radial-gradient(
-      ellipse 34% 30% at 20% 22%,
-      rgb(from var(--soft-cream) r g b / 0.78),
+      ellipse 46% 26% at 50% 12%,
+      rgb(from var(--soft-cream) r g b / 0.8),
       rgb(from var(--soft-cream) r g b / 0) 100%
     ),
-    rgb(from var(--soft-cream) r g b / 0.42);
+    rgb(from var(--soft-cream) r g b / 0.62);
   content: "";
   inset: 0;
   position: absolute;
@@ -129,14 +144,23 @@
   --ritual-mist: var(--soft-cream);
 }
 
-/* Left about 36%, right about 64%. The left column's three pieces start
-   level with the top of the glass; the flexible last row takes the rest
-   of the form's height. */
+/* One centred column: the words, the line, the glass. */
 .fvp-request-inner {
-  column-gap: var(--fvp-gap);
-  display: grid;
-  grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
-  grid-template-rows: auto auto auto 1fr;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.fvp-request-head {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.fvp-request-eyebrow {
+  color: var(--green);
+  margin-bottom: clamp(10px, 1.6vh, 16px);
 }
 
 /* No lone last word (balanced lines instead). */
@@ -144,42 +168,78 @@
   text-wrap: balance;
 }
 
-.fvp-request-head {
-  grid-area: 1 / 1;
-}
-
-/* The branch motif (the site's divider), at the left under the words. */
+/* The small organic line with its one dot, under the words: the journey
+   line's own colours (trial-collection.css, voucher-ritual.css .fvv-dot). */
 .fvp-request-motif {
-  color: var(--green);
-  grid-area: 2 / 1;
-  margin-block: clamp(18px, 3vh, 30px) clamp(14px, 2.4vh, 24px);
-  clip-path: inset(0 0 0 0);
-  opacity: 0.6;
-  width: clamp(84px, 8vw, 120px);
+  clip-path: inset(-8px 0 -8px 0);
+  display: block;
+  flex: none;
+  height: auto;
+  margin-block: clamp(16px, 2.6vh, 24px) clamp(24px, 4vh, 36px);
+  overflow: visible;
+  width: clamp(132px, 12vw, 168px);
 }
 
-.fvp-other {
-  grid-area: 3 / 1;
+.fvp-request-motif path {
+  fill: none;
+  stroke: var(--accent-eucalyptus);
+  stroke-linecap: round;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
 }
 
+.fvp-request-motif circle {
+  fill: var(--green);
+}
+
+.fvp-request-motif .fvp-request-motif-halo {
+  fill: rgb(from var(--sage) r g b / 0.6);
+}
+
+/* The glass: centred, and its foot runs past the section's own foot into
+   the green by --request-overlap. In the flow (never absolute), so a
+   longer form, an error or the confirmation simply push the footer down. */
 .fvp-request :is(.fvp-form, .fvp-sent) {
-  grid-area: 1 / 2 / -1 / 2;
+  margin-bottom: calc(var(--request-overlap) * -1);
+  max-width: 920px;
 }
 
-.fvp-other h3 {
-  font-size: 17px;
+/* ---- The other ways to get in touch, on the closing green beneath the
+   glass (Contact.tsx): the question and its two quiet text links, side by
+   side where they fit and wrapping where they do not. ---- */
+.fvp-other {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px clamp(16px, 2.4vw, 28px);
+  justify-content: center;
+  position: relative;
+}
+
+.fvp .fvp-other h2 {
+  color: var(--cream);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
   font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
 }
 
-/* The two pills side by side where they fit, wrapping with clear space
-   between them where they do not. */
 .fvp-other ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 12px;
+  gap: 0 clamp(16px, 2.4vw, 28px);
+  justify-content: center;
   list-style: none;
-  margin: 12px 0 0;
+  margin: 0;
   padding: 0;
+}
+
+/* The closing section's own cream link (index.css .ritual-link), at a
+   comfortable height for a finger. */
+.fvp-other .ritual-link {
+  margin-top: 0;
+  min-height: 44px;
 }
 
 /* The one glass surface (the form, or its confirmation). */
@@ -219,47 +279,25 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
   }
 }
 
-/* The glass floats over the join: on two-column screens the form's foot
-   runs on past this section into the closing green beneath it (the Final
-   Ritual), which starts its copy that much lower. The section paints above
-   the ritual so the glass lies over it. Narrow screens keep the stacked layout, where the
-   other ways to get in touch follow the form. */
+/* Over the green, the glass is near-solid so the foot of the form keeps
+   its ivory and its words their contrast. */
+html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
+  background: linear-gradient(
+    180deg,
+    rgb(from var(--soft-cream) r g b / 0.8),
+    rgb(from var(--warm-ivory) r g b / 0.97) 70%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 30px 80px rgb(from var(--green) r g b / 0.22),
+    0 4px 14px rgb(from var(--green) r g b / 0.08);
+}
+
+/* Wider screens: a deeper overlap, as the curve is deeper too. */
 @media (min-width: 861px) {
   .fvp-request,
   .fvp-request + .ritual {
-    --request-overlap: clamp(96px, 12vw, 180px);
-  }
-
-  .fvp-request {
-    /* Clip the leaves' drift sideways only. */
-    overflow: clip visible;
-    z-index: 2;
-  }
-
-  .fvp-request :is(.fvp-form, .fvp-sent) {
-    margin-bottom: calc(
-      (clamp(56px, 10vh, 112px) + var(--rim-depth) + var(--request-overlap)) * -1
-    );
-  }
-
-  /* Over the green, the glass is near-solid so the foot of the form keeps
-     its ivory and its words their contrast. */
-  html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
-    background: linear-gradient(
-      180deg,
-      rgb(from var(--soft-cream) r g b / 0.8),
-      rgb(from var(--warm-ivory) r g b / 0.97) 70%
-    );
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.6),
-      0 30px 80px rgb(from var(--green) r g b / 0.22),
-      0 4px 14px rgb(from var(--green) r g b / 0.08);
-  }
-
-  .fvp-request + .ritual {
-    padding-top: calc(
-      var(--ritual-dawn) * 0.9 + clamp(12px, 2svh, 28px) + var(--request-overlap)
-    );
+    --request-overlap: clamp(96px, 10vw, 148px);
   }
 }
 
@@ -333,7 +371,7 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
    without JavaScript, so the final state is the default).
      0.00 – 0.40s  the botanical ground
      0.15 – 0.70s  the words, rising 10px
-     0.35 – 0.90s  the branch motif grows in from its stem
+     0.35 – 0.90s  the organic line opens from its dot
      0.50 – 1.20s  the glass, out of frost, rising 8px
      0.90 – 1.60s  one broad sweep of light across the glass
    Only opacity, translate, scale and the motif's clip move. ---- */
@@ -343,17 +381,13 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
     translate 0.9s var(--sanctuary-ease);
 }
 
-.fvp-request[data-reveal] :is(.fvp-request-head, .fvp-other) {
+.fvp-request[data-reveal] .fvp-request-head {
   transition:
-    opacity 0.55s ease var(--wait, 0.15s),
-    translate 0.55s var(--sanctuary-ease) var(--wait, 0.15s);
+    opacity 0.55s ease 0.15s,
+    translate 0.55s var(--sanctuary-ease) 0.15s;
 }
 
-.fvp-request[data-reveal] .fvp-other {
-  --wait: 0.45s;
-}
-
-/* The motif grows in from its stem, left to right. */
+/* The line opens from its dot, out to both ends. */
 .fvp-request[data-reveal] .fvp-request-motif {
   transition:
     clip-path 0.55s cubic-bezier(0.45, 0, 0.25, 1) 0.35s,
@@ -385,13 +419,13 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
   opacity: 0;
 }
 
-.fvp-request[data-reveal="wait"] :is(.fvp-request-head, .fvp-other) {
+.fvp-request[data-reveal="wait"] .fvp-request-head {
   opacity: 0;
   translate: 0 10px;
 }
 
 .fvp-request[data-reveal="wait"] .fvp-request-motif {
-  clip-path: inset(0 100% 0 0);
+  clip-path: inset(-8px 50% -8px 50%);
   opacity: 0;
 }
 
@@ -438,23 +472,28 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
   }
 }
 
+/* Rows 24px apart; in a row, two fields 24px apart (The Floating
+   Invitation: outlet and treatment, first and last name, phone and
+   email; the message and everything after it the full width). */
 .fvp-form {
   display: grid;
-  gap: 6px;
+  gap: 24px;
 }
 
 .fvp-pair {
   display: grid;
-  gap: 6px 20px;
+  gap: 24px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* Label, control, then the line beneath when it has something to say. The
+   two fields of a row share its height, so a hint or an error under one
+   never moves the other's label or control. */
 .fvp-field {
-  display: grid;
-  min-width: 0;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
-  /* Label, control, then the line beneath: all three rows always present. */
-  grid-template-rows: auto auto 1fr;
+  min-width: 0;
 }
 
 .fvp-field label {
@@ -477,7 +516,8 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
   color: var(--body-text, var(--green));
   font-size: 12px;
   letter-spacing: 0.04em;
-  margin-bottom: 18px;
+  /* Closer to the first row than the rows are to each other. */
+  margin-bottom: -8px;
   opacity: 0.8;
 }
 
@@ -489,13 +529,15 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
 }
 
 .fvp-input {
-  height: 54px;
+  height: 52px;
   padding: 0 18px;
 }
 
 .fvp-textarea {
+  /* About three lines to start with (compact); it grows by its handle. */
+  height: 108px;
   line-height: var(--leading-copy);
-  min-height: 120px;
+  min-height: 104px;
   padding: 14px 18px;
   resize: vertical;
 }
@@ -503,7 +545,7 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
 /* A long treatment name wraps inside the control instead of widening it. */
 .fvp .arrange-trigger {
   height: auto;
-  min-height: 54px;
+  min-height: 52px;
   min-width: 0;
   padding-block: 8px;
   text-align: left;
@@ -523,12 +565,16 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
   box-shadow: 0 0 0 1px var(--focus-bronze);
 }
 
-/* The line under a control: room for a hint or an error, so the form does
-   not jump when validation speaks. */
+/* The line under a control: its hint or its error. Nothing there, no
+   line (the compact form): a row with a hint (the treatment's, the
+   phone's) already has the room for an error beside it. */
 .fvp-under {
   font-size: 13.5px;
   line-height: 1.45;
-  min-height: 2.9em;
+}
+
+.fvp-under:empty {
+  display: none;
 }
 
 .fvp-hint {
@@ -541,12 +587,15 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
   font-weight: 500;
 }
 
+/* The button centred on the glass, at its own size; the error summary
+   beneath it when there is one (always in the document, so it is
+   announced). */
 .fvp-submit {
   align-items: center;
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px 20px;
-  margin-top: 6px;
+  flex-direction: column;
+  margin-top: 4px;
+  text-align: center;
 }
 
 .fvp-submit .session-request {
@@ -555,7 +604,10 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
 
 .fvp-summary {
   font-size: 14px;
-  min-height: 1.5em;
+}
+
+.fvp-summary:not(:empty) {
+  margin-top: 12px;
 }
 
 .fvp-note {
@@ -569,6 +621,34 @@ html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
 .fvp-privacy {
   font-size: 14px;
   margin-top: 8px;
+}
+
+/* The form's foot, under its fine divider: what sending means, then the
+   policy, centred. */
+.fvp-foot {
+  border-top: 1px solid var(--fvp-line);
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.fvp-foot .fvp-note {
+  border-top: 0;
+  margin-top: 0;
+  max-width: 46em;
+  padding-top: 0;
+  text-wrap: balance;
+}
+
+.fvp-foot .fvp-privacy {
+  margin-top: 0;
+}
+
+/* "Privacy Policy" stays together. */
+.fvp-foot .fvp-inline-link {
+  white-space: nowrap;
 }
 
 .fvp-inline-link {
@@ -856,7 +936,7 @@ html[data-palette] .fvp .care,
   /* Sizes follow the ticket's own width (cqw: .fvp-ticket is the
      container), not the screen's. */
   --ticket-pad: clamp(22px, 6cqw, 38px);
-  --ticket-paper: var(--fvv-ivory-paper, var(--soft-cream));
+  --ticket-paper: var(--fvv-ivory-paper, var(--ivory));
   --ticket-backing: var(--fvv-sage-paper, var(--sage));
   --ticket-line: rgb(from var(--accent-eucalyptus) r g b / 0.8);
   /* A quarter circle cut from a seam corner (the gradient's centre is set
@@ -961,9 +1041,11 @@ html[data-palette] .fvp .care,
 }
 
 .fvp-voucher-card .fvp-ticket-stub {
-  column-gap: clamp(20px, 6cqw, 48px);
+  align-items: baseline;
+  column-gap: clamp(12px, 3cqw, 32px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* "KOMO Outlets" at its own width, the outlets' names in the rest. */
+  grid-template-columns: auto minmax(0, 1fr);
   /* Closes any hairline between the two pieces. */
   margin-top: -1px;
   padding: calc(var(--ticket-pad) - 6px) var(--ticket-pad) calc(var(--ticket-pad) - 4px);
@@ -1092,6 +1174,33 @@ html[data-palette] .fvp .care,
   text-wrap: balance;
 }
 
+/* The outlets by name, on "KOMO Outlets"' line and against the stub's
+   right edge, a dot between them. A name never breaks; where the line is
+   too short the list turns after a dot. */
+.fvp-voucher-outlets {
+  color: var(--body-text, var(--green));
+  column-gap: 0.5em;
+  display: flex;
+  flex-wrap: wrap;
+  /* Sized from the ticket's width, so the three names keep to one line on
+     the desktop ticket (620px). */
+  font-size: clamp(12px, 2cqw, 13.5px);
+  justify-content: flex-end;
+  line-height: 1.55;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fvp-voucher-outlets li {
+  white-space: nowrap;
+}
+
+.fvp-voucher-outlets li:not(:last-child)::after {
+  content: "\00b7";
+  margin-left: 0.5em;
+}
+
 /* One part of the address: it moves to the next line whole, and breaks
    inside only when it is wider than the stub (very large text). */
 .fvp-voucher-at-part {
@@ -1104,7 +1213,7 @@ html[data-palette] .fvp .care,
 @container (max-width: 420px) {
   .fvp-voucher-card .fvp-ticket-stub {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 14px;
+    row-gap: 4px;
   }
 
   .fvp-voucher-eyebrow {
@@ -1123,6 +1232,22 @@ html[data-palette] .fvp .care,
 
   .fvp-voucher-at > span {
     max-width: none;
+  }
+
+  /* Under "KOMO Outlets", from the left. */
+  .fvp-voucher-outlets {
+    justify-content: flex-start;
+  }
+}
+
+/* The narrowest ticket: one name a line, so no dots. */
+@container (max-width: 280px) {
+  .fvp-voucher-outlets {
+    flex-direction: column;
+  }
+
+  .fvp-voucher-outlets li:not(:last-child)::after {
+    content: none;
   }
 }
 
@@ -1169,28 +1294,6 @@ html[data-palette] .fvp .care,
 
 /* ---- Narrow screens: one column throughout ---- */
 @media (max-width: 860px) {
-  .fvp-request-inner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .fvp-request-inner {
-    grid-template-rows: none;
-    row-gap: 0;
-  }
-
-  .fvp-request :is(.fvp-request-head, .fvp-request-motif, .fvp-other, .fvp-form, .fvp-sent) {
-    grid-area: auto;
-  }
-
-  .fvp-request-motif {
-    margin-block: 16px 22px;
-  }
-
-  .fvp-request .fvp-other {
-    margin-top: clamp(24px, 5vw, 36px);
-    order: 1;
-  }
-
   /* The picture drawn larger and from its right, so its leafiest corner
      hangs over the section's top right; quieter, as the words lie on it. */
   .fvp-request-leaves {
@@ -1206,12 +1309,22 @@ html[data-palette] .fvp .care,
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .fvp-under {
-    min-height: 1.5em;
-  }
-
   .fvp-submit .session-request {
     width: 100%;
+  }
+
+  /* Fields one under another: a little closer than the two-column rows. */
+  .fvp-form,
+  .fvp-pair {
+    gap: 20px;
+  }
+}
+
+/* Phones: the eyebrow and lead keep to the heading's 90% width (the
+   mobile copy rule, index.css, which already holds the heading). */
+@media (max-width: 600px) {
+  .fvp-request-head > * {
+    max-width: min(100%, var(--copy-w));
   }
 }
 
@@ -1222,10 +1335,11 @@ html[data-palette] .fvp .care,
   html[data-palette="ivory"] .fvp-request :is(.fvp-form, .fvp-sent) {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+    /* Near-solid at the foot, which lies over the green. */
     background: linear-gradient(
       180deg,
       rgb(from var(--soft-cream) r g b / 0.93),
-      rgb(from var(--warm-ivory) r g b / 0.9)
+      rgb(from var(--warm-ivory) r g b / 0.97) 70%
     );
   }
 }
@@ -1247,12 +1361,12 @@ html[data-palette] .fvp .care,
 }
 
 /* /contact/: the closing ground without its invitation (FinalRitual's
-   `bare`). Room for the form's foot where it runs into the green, then a
-   quiet stretch of green before the footer. Where the form does not
-   overlap (narrow screens) it holds the curve alone. */
+   `bare`). Room for the form's foot where it runs into the green, a clear
+   breath, then the other ways to get in touch (in the flow, so they can
+   wrap without ever meeting the form or the footer's wordmark). */
 .fvp-request + .ritual.ritual--bare {
-  /* No words to hold: never the invitation's own height (70% of a phone's
-     screen, index.css). */
+  /* Never the invitation's own height (70% of a phone's screen,
+     index.css). */
   min-height: 0;
-  padding-block: calc(var(--request-overlap, 0px) + clamp(64px, 9svh, 112px)) 0;
+  padding-block: calc(var(--request-overlap, 0px) + clamp(20px, 3.2svh, 32px)) 0;
 }

@@ -8,9 +8,9 @@
  *
  * Behaviour: question 01 starts open; one open at a time; choosing the open
  * question closes it (all may be closed). Nothing opens or moves by itself.
- * The page is never scrolled to a question: when an answer above the one
- * chosen folds away, the chosen row is simply held where it was. The
- * answer unfolds by its own height (CSS grid rows, 0fr → 1fr), then fades
+ * The page stays where it is when a question is chosen: an answer above
+ * it folds away and the rows below move up (src/components/
+ * FaqAccordion.tsx). The answer unfolds by its own height (CSS grid rows, 0fr → 1fr), then fades
  * up a few pixels.
  *
  * Accessibility: each question is a heading holding a button with

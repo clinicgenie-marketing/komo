@@ -1,9 +1,10 @@
 /* ---------------------------------------------------------------------------
  * /contact/ — Contact KOMO.
  *
- * A short introduction, then the visit request form (id="visit-form") with
- * the other ways to reach an outlet beside it. "What to expect" is on
- * /first-visit/. Header and footer are the homepage's.
+ * A short introduction, then the visit request form (id="visit-form"),
+ * centred under its own heading (The Floating Invitation V1.0), with the
+ * other ways to reach an outlet beneath it on the closing green. "What to
+ * expect" is on /first-visit/. Header and footer are the homepage's.
  *
  * THE FORM IS A LAYOUT PREVIEW. It validates and shows its feedback, but it
  * makes no network request and keeps nothing: what is typed lives only in
@@ -22,7 +23,6 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } f
 import { Check } from "lucide-react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
-import { Motif } from "@/components/Motif";
 import { PageHero } from "@/components/PageHero";
 import {
   Select,
@@ -244,55 +244,58 @@ function VisitForm() {
   return (
     <form className="fvp-form" ref={formRef} onSubmit={submit} noValidate>
       <p className="fvp-required-note">{copy.requiredNote}</p>
-      <div className="fvp-field" data-complete={complete("outlet") || undefined}>
-        <label id={`${id}-outlet-label`} htmlFor={`${id}-outlet`}>
-          {name(copy.fields.outlet.label, true)} {tag(true, "outlet")}
-        </label>
-        <Select value={values.outlet} onValueChange={(value) => set("outlet", value)}>
-          <SelectTrigger
-            {...describe("outlet")}
-            aria-required="true"
-            aria-labelledby={`${id}-outlet-label`}
-            className="arrange-control arrange-trigger"
-          >
-            <SelectValue placeholder={copy.fields.outlet.placeholder} />
-          </SelectTrigger>
-          <SelectContent position="popper" sideOffset={6} className="arrange-menu">
-            {outletOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value} className="arrange-option">
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        {under("outlet")}
-      </div>
-
-      <div className="fvp-field" data-complete={complete("service") || undefined}>
-        <label id={`${id}-service-label`} htmlFor={`${id}-service`}>
-          {name(copy.fields.service.label, true)} {tag(true, "service")}
-        </label>
-        <Select value={values.service} onValueChange={(value) => set("service", value)}>
-          <SelectTrigger
-            {...describe("service", true)}
-            aria-required="true"
-            aria-labelledby={`${id}-service-label`}
-            className="arrange-control arrange-trigger"
-          >
-            <SelectValue placeholder={copy.fields.service.placeholder} />
-          </SelectTrigger>
-          <SelectContent position="popper" sideOffset={6} className="arrange-menu">
-            {serviceOptions.map((option) => (
-              <div key={option.value}>
-                {option.value === HELP_SERVICE ? <SelectSeparator /> : null}
-                <SelectItem value={option.value} className="arrange-option">
+      {/* Row 1: the outlet beside the treatment (one column on phones). */}
+      <div className="fvp-pair">
+        <div className="fvp-field" data-complete={complete("outlet") || undefined}>
+          <label id={`${id}-outlet-label`} htmlFor={`${id}-outlet`}>
+            {name(copy.fields.outlet.label, true)} {tag(true, "outlet")}
+          </label>
+          <Select value={values.outlet} onValueChange={(value) => set("outlet", value)}>
+            <SelectTrigger
+              {...describe("outlet")}
+              aria-required="true"
+              aria-labelledby={`${id}-outlet-label`}
+              className="arrange-control arrange-trigger"
+            >
+              <SelectValue placeholder={copy.fields.outlet.placeholder} />
+            </SelectTrigger>
+            <SelectContent position="popper" sideOffset={6} className="arrange-menu">
+              {outletOptions.map((option) => (
+                <SelectItem key={option.value} value={option.value} className="arrange-option">
                   {option.label}
                 </SelectItem>
-              </div>
-            ))}
-          </SelectContent>
-        </Select>
-        {under("service", copy.fields.service.hint)}
+              ))}
+            </SelectContent>
+          </Select>
+          {under("outlet")}
+        </div>
+
+        <div className="fvp-field" data-complete={complete("service") || undefined}>
+          <label id={`${id}-service-label`} htmlFor={`${id}-service`}>
+            {name(copy.fields.service.label, true)} {tag(true, "service")}
+          </label>
+          <Select value={values.service} onValueChange={(value) => set("service", value)}>
+            <SelectTrigger
+              {...describe("service", true)}
+              aria-required="true"
+              aria-labelledby={`${id}-service-label`}
+              className="arrange-control arrange-trigger"
+            >
+              <SelectValue placeholder={copy.fields.service.placeholder} />
+            </SelectTrigger>
+            <SelectContent position="popper" sideOffset={6} className="arrange-menu">
+              {serviceOptions.map((option) => (
+                <div key={option.value}>
+                  {option.value === HELP_SERVICE ? <SelectSeparator /> : null}
+                  <SelectItem value={option.value} className="arrange-option">
+                    {option.label}
+                  </SelectItem>
+                </div>
+              ))}
+            </SelectContent>
+          </Select>
+          {under("service", copy.fields.service.hint)}
+        </div>
       </div>
 
       <div className="fvp-pair">
@@ -388,13 +391,16 @@ function VisitForm() {
         </p>
       </div>
 
-      <p className="fvp-note">{copy.note}</p>
-      <p className="fvp-privacy">
-        {copy.privacyLead}{" "}
-        <a className="fvp-inline-link" {...linkProps(copy.privacy.href)}>
-          {copy.privacy.label}
-        </a>
-      </p>
+      {/* Under the fine divider: what sending means, and the policy. */}
+      <div className="fvp-foot">
+        <p className="fvp-note">{copy.note}</p>
+        <p className="fvp-privacy">
+          {copy.privacyLead}{" "}
+          <a className="fvp-inline-link" {...linkProps(copy.privacy.href)}>
+            {copy.privacy.label}
+          </a>
+        </p>
+      </div>
     </form>
   );
 }
@@ -545,43 +551,54 @@ export function ContactPage() {
           </div>
           <div className="fvp-request-inner">
             <div className="fvp-request-head">
+              <p className="hero-eyebrow fvp-request-eyebrow">{page.form.eyebrow}</p>
               <h2 className="fvp-title" id="fvp-form-heading">
                 {page.form.heading}
               </h2>
               <p className="fvp-lead">{page.form.lead}</p>
             </div>
-            {/* A KOMO botanical motif between the words and the other ways
-                to get in touch. */}
-            <Motif name="branch" className="fvp-request-motif" />
-            <div className="fvp-other">
-              <h3>{other.heading}</h3>
-              <ul>
-                <li>
-                  <a
-                    className="session-detail-link"
-                    {...(other.whatsapp.pending
-                      ? { "aria-disabled": true, "data-pending": other.whatsapp.href }
-                      : { href: other.whatsapp.href, target: "_blank", rel: "noreferrer" })}
-                  >
-                    {other.whatsapp.label} <Arrow />
-                  </a>
-                </li>
-                <li>
-                  <a className="session-detail-link" {...linkProps(other.call.href)}>
-                    {other.call.label} <Arrow />
-                  </a>
-                </li>
-              </ul>
-            </div>
+            {/* The small organic line with one dot (the journey line's own
+                colours), between the words and the form. Decoration. */}
+            <svg
+              className="fvp-request-motif"
+              viewBox="0 0 160 16"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M2 9C30 3 52 2 80 8s50 6 78-1" />
+              <circle className="fvp-request-motif-halo" cx="80" cy="8" r="7" />
+              <circle cx="80" cy="8" r="3.5" />
+            </svg>
             <VisitForm />
           </div>
         </section>
 
-        {/* The closing ground alone, without the invitation (the owner,
-            10 December 2026): the form floats over its curve, and with the
-            footer beneath it is one continuous botanical ground
-            (FinalRitual.tsx). */}
-        <FinalRitual bare />
+        {/* The closing ground without the invitation (the owner,
+            10 December 2026): the form floats over its curve, the other
+            ways to get in touch sit on the green beneath it, and with the
+            footer it is one continuous botanical ground (FinalRitual.tsx). */}
+        <FinalRitual bare labelledBy="fvp-other-heading">
+          <div className="fvp-other">
+            <h2 id="fvp-other-heading">{other.heading}</h2>
+            <ul>
+              <li>
+                <a
+                  className="ritual-link"
+                  {...(other.whatsapp.pending
+                    ? { "aria-disabled": true, "data-pending": other.whatsapp.href }
+                    : { href: other.whatsapp.href, target: "_blank", rel: "noreferrer" })}
+                >
+                  <span>{other.whatsapp.label}</span> <Arrow />
+                </a>
+              </li>
+              <li>
+                <a className="ritual-link" {...linkProps(other.call.href)}>
+                  <span>{other.call.label}</span> <Arrow />
+                </a>
+              </li>
+            </ul>
+          </div>
+        </FinalRitual>
       </main>
       <SiteFooter />
     </LazyMotion>

@@ -14,9 +14,11 @@
   --trials-ease: var(--fvv-ease);
   --trials-ink: var(--green);
   --trials-line: var(--accent-eucalyptus);
-  /* The two sheets. */
+  /* The two sheets. The front one is Warm Cream, the brand's off-white,
+     not the near-white of the panels (the owner, 10 December 2026): it is
+     also the ticket's paper (first-visit-page.css, --ticket-paper). */
   --fvv-sage-paper: color-mix(in srgb, var(--accent-eucalyptus) 38%, var(--sage));
-  --fvv-ivory-paper: var(--soft-cream);
+  --fvv-ivory-paper: var(--ivory);
   isolation: isolate;
   position: relative;
 }

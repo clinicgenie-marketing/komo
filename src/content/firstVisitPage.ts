@@ -168,6 +168,8 @@ export const firstVisitPage = {
       eyebrow: "KOMO · First visit voucher",
       // Every outlet, not one (the owner, 9 December 2026).
       at: "KOMO Outlets",
+      // Which they are, on the same line (the owner, 10 December 2026).
+      outlets: ["LANDMARK Orchard", "One Holland Village", "Great World (Coming Soon)"],
       request: "Tell us when you would like to come",
     },
   },

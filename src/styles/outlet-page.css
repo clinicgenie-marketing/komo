@@ -376,8 +376,8 @@
 }
 
 /* ---- Every section one screen tall: the hero, the photographs, Getting
-   here, "Which outlet can I visit today?", the sessions and the closing
-   invitation (the owner, 10 December 2026). On the wide composition only
+   here, the interior gallery and the sessions; the closing invitation
+   follows its content (the owner, 10 December 2026). On the wide composition only
    (the hero's own condition, first-invitation.css): on phones and upright
    tablets each section is as tall as its content, as on the treatment
    pages. A minimum, not a fixed height: on a screen too short for a
@@ -399,9 +399,10 @@
     --fvi-h: max(var(--op-screen), 600px);
   }
 
+  /* Not the closing invitation: it is as tall as its content, as on every
+     other page (the owner, 10 December 2026). */
   .op-section,
-  .op .outlets.outlets--single,
-  .op .ritual {
+  .op .outlets.outlets--single {
     min-height: var(--op-screen);
   }
 
@@ -472,10 +473,6 @@
     margin-top: clamp(24px, 4svh, 56px);
   }
 
-  /* 6. The closing invitation: its words centred in the green. */
-  .op .ritual {
-    justify-content: center;
-  }
 }
 
 /* ---- Narrow screens: one column; the words first, then the picture. ---- */

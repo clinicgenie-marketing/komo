@@ -32,6 +32,8 @@ export const contactPage = {
 
   form: {
     id: "visit-form",
+    // The Floating Invitation V1.0 (10 December 2026).
+    eyebrow: "Your time at KOMO",
     heading: "Request a visit",
     lead: "Tell us your preferred outlet and what interests you.",
     /** Beside each required field's label, and explained above the form. */
@@ -81,7 +83,7 @@ export const contactPage = {
       summary: "Your request",
       edit: "Edit request",
     },
-    /** Other ways to reach the outlet, beside the form. */
+    /** Other ways to reach the outlet, on the green beneath the form. */
     otherWays: {
       heading: "Prefer to talk?",
       // Orchard's primary number, the one the header's WhatsApp button already

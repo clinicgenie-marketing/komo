@@ -9,9 +9,12 @@
  * faq-accordion.css).
  *
  * Behaviour: one open at a time (`defaultOpen`, or none); choosing the open
- * question closes it. Nothing opens by itself and the page is never
- * scrolled to a question: when an answer above the one chosen folds away,
- * the chosen row is held where it was.
+ * question closes it. Nothing opens by itself and the page stays where it
+ * is: when an answer above the one chosen folds away, the rows below it
+ * move up and the page does not scroll (the owner, 10 December 2026; it
+ * used to scroll to hold the chosen row still, which read as the page
+ * jumping). The one exception: a chosen question that would end above the
+ * top of the screen is kept just in view.
  *
  * Accessibility: each question is a heading holding a button with
  * aria-expanded and aria-controls; each answer is a labelled region, kept
@@ -50,31 +53,35 @@ export function FaqAccordion({
 }) {
   const id = useId();
   const [open, setOpen] = useState<number | null>(defaultOpen);
-  /** The row just chosen and where it was on screen. */
-  const anchor = useRef<{ button: HTMLElement; top: number } | null>(null);
+  /** The row just chosen. */
+  const chosen = useRef<HTMLElement | null>(null);
 
   const choose = (index: number, button: HTMLElement) => {
-    anchor.current = { button, top: button.getBoundingClientRect().top };
+    chosen.current = button;
     onChoose?.();
     setOpen((current) => (current === index ? null : index));
   };
 
-  // Only while the rows settle after a choice: keep the chosen row still
-  // by moving the page by exactly as much as the rows above it moved.
+  // The page is left where it is. Only while the rows settle after a
+  // choice, and only if the chosen question is carried above the top of
+  // the screen (a long answer above it folded away): bring it back just
+  // into view, under the header when the header is showing.
   useLayoutEffect(() => {
-    const held = anchor.current;
-    if (!held) return;
-    anchor.current = null;
+    const button = chosen.current;
+    if (!button) return;
+    chosen.current = null;
     const end = performance.now() + SETTLE_MS;
     let frame = 0;
-    const hold = () => {
-      const delta = held.button.getBoundingClientRect().top - held.top;
-      if (Math.abs(delta) >= 0.5) {
-        window.scrollTo({ top: window.scrollY + delta, behavior: "instant" });
+    const keepInView = () => {
+      const header = document.querySelector(".site-header[data-shown]");
+      const floor = (header?.getBoundingClientRect().bottom ?? 0) + 16;
+      const over = button.getBoundingClientRect().top - floor;
+      if (over < -0.5) {
+        window.scrollTo({ top: window.scrollY + over, behavior: "instant" });
       }
-      if (performance.now() < end) frame = requestAnimationFrame(hold);
+      if (performance.now() < end) frame = requestAnimationFrame(keepInView);
     };
-    hold();
+    keepInView();
     return () => cancelAnimationFrame(frame);
   }, [open]);
 
