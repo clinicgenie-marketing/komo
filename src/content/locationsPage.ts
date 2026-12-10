@@ -142,7 +142,7 @@ export const locationOutlets: LocationOutlet[] = [
       { image: images.outlets.hollandVillageGallery[0], label: "The building" },
       { image: images.outlets.hollandVillage, label: "Storefront" },
       { image: images.outlets.hollandVillageGallery[2], label: "Waiting lounge" },
-      { image: images.outlets.hollandVillageGallery[4], label: "Basin room" },
+      { image: images.outlets.hollandVillageGallery[5], label: "Basin room" },
     ],
     page: { label: EXPLORE, href: HOLLAND_VILLAGE_PAGE },
     directions: { label: DIRECTIONS, href: HOLLAND_VILLAGE_MAP_URL },

@@ -61,8 +61,8 @@ addresses and unit numbers · Google, WhatsApp, Google Maps · customer reviews
 | Usual S$198 | 原价 S$198 |
 | S$58 first visit | S$58 首次体验 (price first, then a space) |
 | voucher | 体验券 |
-| Request a visit | 申请到访 |
-| visit request | 到访申请 |
+| Request a visit | 预约到访 |
+| visit request | 预约申请 |
 | Book Now | 立即预约 |
 | Help me choose | 帮我选择 |
 | outlet | 门店 |

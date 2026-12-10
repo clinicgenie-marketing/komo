@@ -160,11 +160,18 @@ const CONCERN_EVERY = 0.8;
 /** hero-3's film plays slowed, so the water falls calmly. */
 const FILM_RATE = 0.5;
 
+/** The Soft Arrival's own test (index.css): phones, upright. */
+const HERO_SOFT_ARRIVAL = "(orientation: portrait) and (max-width: 600px)";
+
 /**
  * Phones: the scroll cue sits centred in the space left beneath the opening
  * copy's actions, as large as fits (up to 58px), and is hidden if there is
  * no room. Laid out from offsets, so the copy's own motion is ignored.
  * Desktop keeps the CSS position.
+ *
+ * Phones also get the opening copy's height (--hero-copy-h, on <html>):
+ * the photograph takes the height the copy does not need (index.css, The
+ * Soft Arrival).
  */
 function useCuePlacement(sectionRef: React.RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
@@ -174,7 +181,16 @@ function useCuePlacement(sectionRef: React.RefObject<HTMLElement | null>) {
     const actions = copy?.querySelector<HTMLElement>(".hero-actions");
     const cue = stage?.querySelector<HTMLElement>(".hero-scroll");
     if (!stage || !copy || !actions || !cue) return;
+    const root = document.documentElement;
     const layout = () => {
+      // Whole pixels, and only on change: the photograph is sized from it.
+      const copyHeight = window.matchMedia(HERO_SOFT_ARRIVAL).matches
+        ? `${Math.ceil(copy.offsetHeight)}px`
+        : "";
+      if (root.style.getPropertyValue("--hero-copy-h") !== copyHeight) {
+        if (copyHeight) root.style.setProperty("--hero-copy-h", copyHeight);
+        else root.style.removeProperty("--hero-copy-h");
+      }
       if (!window.matchMedia(HERO_PHONE).matches) {
         cue.style.top = cue.style.bottom = cue.style.height = cue.style.display = "";
         return;
@@ -195,7 +211,10 @@ function useCuePlacement(sectionRef: React.RefObject<HTMLElement | null>) {
     const observer = new ResizeObserver(layout);
     observer.observe(stage);
     observer.observe(copy);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--hero-copy-h");
+    };
   }, [sectionRef]);
 }
 

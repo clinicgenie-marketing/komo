@@ -412,11 +412,13 @@ export const individualTreatments = {
       intro:
         "This treatment replenishes moisture-binding polysaccharides, helps seal raised cuticles, and smooths frizz for a softer, more moisturised, silkier finish.",
       cta: { label: "Get my S$88 hair care voucher", href: VOUCHER_DESTINATION },
-      // The treatment's own photograph: hands working through damp curls.
+      // The treatment's own photograph: hands working through damp curls,
+      // seated at the round mirror. Held to its right, so her hair and the
+      // hands stand clear of the words.
       photo: {
-        image: images.sessions.moisturisingCuticle,
-        focus: "45% 45%",
-        mobileFocus: "45% 45%",
+        image: images.sessions.moisturisingCuticleHero,
+        focus: "85% 50%",
+        mobileFocus: "62% 50%",
       },
     },
     // From the Moisturising Cuticle sheet (the owner, 9 December 2026), in

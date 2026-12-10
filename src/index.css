@@ -1901,21 +1901,34 @@
 /* ---------------------------------------------------------------------------
  * Phones (portrait, up to 600px): The Soft Arrival, editorial split (the
  * owner's mobile brief V1.3, 10 December 2026).
- * The photograph takes about the top third of the screen and dissolves into
- * the ivory within that third; the copy has the rest: eyebrow, display line,
+ * The photograph takes the top of the screen and dissolves into the ivory
+ * within its own height; the copy has the rest: eyebrow, display line,
  * the KOMO line and dot, P1 in full, then the two actions stacked with the
  * price under the second. hero-2 and hero-3 are the same pinned stage and
  * the same photograph box, so they share the split.
+ * The split follows the copy (the owner, 10 December 2026: the photograph
+ * was too small at a fixed third): the photograph takes all the height the
+ * opening copy does not need, from a third of the screen up to 46% of it,
+ * and the copy sits in the middle of what is left beneath it. The copy's
+ * height is measured (--hero-copy-h, Hero.tsx); until it is, a third.
  * Nothing is clipped on a short screen: copy that runs past the foot rises
  * into view with the scroll (--hero-rise, Hero.tsx).
  * Portrait tablets (601 to 1100px) keep the taller photograph above.
  * ------------------------------------------------------------------------- */
 @media (orientation: portrait) and (max-width: 600px) {
   :root {
-    /* About a third of the screen; held between 200 and 340px so the guest
-       stays recognisable on short screens and the copy keeps its room on
-       tall ones. */
-    --hero-photo-h: clamp(200px, 33svh, 340px);
+    /* Clear space shared above and below the copy when the photograph has
+       taken the rest, and the copy's clear foot. */
+    --hero-copy-air: 24px;
+    --hero-copy-foot: 16px;
+    /* The screen less the opening copy, never under a third of the screen
+       (the guest stays recognisable on short screens, where the copy runs
+       on past the foot and rises with the scroll) nor over 46% of it. */
+    --hero-photo-h: clamp(
+      clamp(200px, 33svh, 340px),
+      calc(100svh - var(--hero-copy-h, 100svh) - var(--hero-copy-air)),
+      46svh
+    );
     --hero-text-top: calc(var(--hero-photo-h) - 8px);
   }
 
@@ -1948,9 +1961,22 @@
   }
 
   /* The rise moves the copy by its `top`: GSAP owns its transform and
-     clears `translate` on it (the arrival and the fade out, Hero.tsx). */
+     clears `translate` on it (the arrival and the fade out, Hero.tsx).
+     In the middle of the space beneath the photograph (auto margins
+     between `top` and `bottom`); copy taller than that space starts at its
+     top and runs on, as before. */
   .hero-copy {
+    bottom: var(--hero-copy-foot);
+    height: fit-content;
+    margin-block: auto;
     top: calc(var(--hero-text-top) + var(--hero-rise, 0px));
+  }
+
+  /* hero-2's shorter copy likewise: in the middle beneath the photograph. */
+  .hero-approach {
+    bottom: var(--hero-copy-foot);
+    height: fit-content;
+    margin-block: auto;
   }
 
   /* The copy group: eyebrow, display line and P1 share the mobile copy
@@ -2025,6 +2051,7 @@
   }
 
   .hero.is-still .hero-copy {
+    bottom: auto;
     left: auto;
     margin: var(--hero-text-top) var(--pad) 0;
     padding-bottom: 32px;
@@ -10150,5 +10177,42 @@ html[data-closing] .site-footer.site-footer {
       [class*="count"]
     ) {
     max-width: min(100%, var(--copy-w));
+  }
+}
+
+/* Chinese site: the small spaced-capital labels above headings (eyebrows).
+   Their wide letter-spacing suits English capitals but only opens gaps
+   between Chinese characters, and 11.5-13px reads small in Chinese. Here
+   they keep a light tracking everywhere and are 15px on desktop (the
+   owner, 10 December 2026). The English site is unchanged. */
+:lang(zh) :is(
+    .hero-eyebrow,
+    .hero-concern-eyebrow,
+    .cshow-eyebrow,
+    .cshow-care-eyebrow,
+    .sessions-eyebrow,
+    .ritual-eyebrow,
+    .care-eyebrow,
+    .reviews-eyebrow,
+    .harmony-eyebrow,
+    .fvp-voucher-eyebrow
+  ) {
+  letter-spacing: 0.06em;
+}
+
+@media (min-width: 1024px) {
+  :lang(zh) :is(
+      .hero-eyebrow,
+      .hero-concern-eyebrow,
+      .cshow-eyebrow,
+      .cshow-care-eyebrow,
+      .sessions-eyebrow,
+      .ritual-eyebrow,
+      .care-eyebrow,
+      .reviews-eyebrow,
+      .harmony-eyebrow,
+      .fvp-voucher-eyebrow
+    ) {
+    font-size: 15px;
   }
 }

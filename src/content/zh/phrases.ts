@@ -148,7 +148,7 @@ export default {
   "A closer look at your scalp":
     "细看您的头皮",
   "Roots that feel oily by lunch. Ends that catch between your fingers. Or simply the wish for warm water, a scalp massage and a little time with your eyes closed.\n\nAt KOMO Outlets, we start there.":
-    "午饭时发根已经出油，发尾在指间打结，或者只是想要温暖的水流、一次头皮按摩，和一段闭目休息的时光。\n\n在 KOMO 各门店，我们就从这里开始。",
+    "午饭时发根已经出油，发尾在指间打结，或者只是想要温暖的水流、一次头皮按摩，和一段闭目休息的时光。\n\n在 KOMO 各门店，一切从这里开始。",
   "Explore my concern":
     "了解我的困扰",
   "Find my KOMO Trial":
@@ -158,21 +158,21 @@ export default {
   "A closer look":
     "细看",
   "Understand your scalp":
-    "了解您的头皮",
+    "读懂您的头皮",
   "Thinning along the parting":
-    "发缝变稀",
+    "发缝渐稀",
   "Noticing a **wider parting** or changes in hair fullness?":
     "发现**发缝变宽**，或发量有所变化？",
   "Two hands part a woman’s dark hair along the middle, showing the scalp along the parting":
     "双手从中间分开一位女士的深色头发，露出发缝处的头皮",
   "Oily or itchy scalp":
-    "头皮出油或发痒",
+    "头皮出油、发痒",
   "Roots that feel **greasy quickly** or a scalp that frequently feels itchy.":
     "发根**很快变油**，或头皮经常发痒。",
   "A woman lifts her dark hair at the parting with her fingertips, looking down":
     "一位女士低头用指尖挑起发缝处的深色头发",
   "Dry, flaking scalp":
-    "头皮干燥、有头皮屑",
+    "头皮干燥，伴有头屑",
   "Experiencing **visible flakes**, dryness or scalp tightness?":
     "出现**明显的头皮屑**、干燥或头皮紧绷？",
   "Dark hair seen from directly above, with small white flakes along the parting":
@@ -212,7 +212,7 @@ export default {
   "What brings you to KOMO?":
     "是什么让您来到 KOMO？",
   "Choose what sounds familiar. We’ll show you what you can explore during a visit.":
-    "选择听起来熟悉的情况，我们会告诉您到访时可以了解些什么。",
+    "选择与您现状相符的选项，我们会告诉您到访时能了解些什么。",
   "Care to explore":
     "可了解的护理",
   "This close up is an AI illustration. During a scalp consultation, the image on screen is of your own scalp.":
@@ -220,19 +220,19 @@ export default {
   "Oil balance":
     "油脂平衡",
   "My scalp feels oily by lunchtime":
-    "午饭时头皮就出油了",
+    "午饭刚过，头皮又出油了",
   "Washed this morning, heavy again by lunch. We know how tiring that feels. Tell us how soon the oil returns, and Oil Balancing, our gentle oily scalp treatment, can meet you there.":
-    "早上才洗过，午饭时又变得厚重。我们明白这有多累人。告诉我们油脂多快会回来，我们温和的油性头皮护理“控油平衡”就从这里为您照护。",
-  "Office worker touching oily hair roots outdoors in the CBD at lunch":
-    "午休时在 CBD 户外触摸油腻发根的上班族",
+    "早上才洗过，午饭时又变得沉重。我们明白这有多累人。告诉我们出油的速度，我们温和的“控油平衡”头皮护理，就从这里为您照护。",
+  "Woman pressing her fingers into her oily hair roots, eyes lowered":
+    "一位女士垂着眼，手指按在油腻的发根上",
   "See Signature Scalp Care":
     "查看经典头皮护理",
   "Scalp comfort":
     "头皮舒适",
   "My scalp feels itchy, dry and flaky":
-    "我的头皮发痒、干燥、有头皮屑",
+    "头皮发痒、干燥，伴有头屑",
   "Some days it’s flakes on a dark collar. Other days, it’s an itch or a tightness after washing that no one else notices. Tell us which bothers you most, and we’ll take it gently from there.":
-    "有时是深色衣领上的头皮屑，有时是洗头后别人察觉不到的痒或紧绷。告诉我们最困扰您的是什么，我们会从那里温和地开始。",
+    "有时是深色衣领上的头屑，有时是洗头后难以言说的痒或紧绷。告诉我们最困扰您的部分，我们会从那里温和地开始。",
   "Man noticing dandruff flakes on a dark shirt collar at work":
     "上班时发现深色衬衫领子上有头皮屑的男士",
   "Explore the Six Signature Options":
@@ -240,9 +240,9 @@ export default {
   "Hair changes":
     "头发变化",
   "I’m worried about hair loss at my parting":
-    "我担心发缝处掉发",
+    "担心发缝处掉发",
   "That moment in the mirror can stay with you. Show us where you first noticed the change, and we’ll look closely together and talk through cosmetic scalp care. Grey hairs are welcome too.":
-    "镜子前的那一刻可能让您久久难忘。告诉我们您最先注意到变化的地方，我们会一起仔细查看，并聊聊美容性的头皮护理。白发的困扰也欢迎一起聊。",
+    "站在镜子前的那一刻，或许会让您久久难忘。告诉我们您最先注意到变化的地方，我们会一起仔细查看，并聊聊美容性的头皮护理。白发的困扰，也欢迎一起聊。",
   "Woman checking her hair parting in the bathroom mirror":
     "在浴室镜前查看发缝的女士",
   "See What the Signature Visit Includes":
@@ -250,9 +250,9 @@ export default {
   "Dry lengths":
     "发丝干燥",
   "My hair feels dry and frizzy at the ends":
-    "我的发尾干燥毛躁",
+    "发尾干燥、毛躁",
   "Your roots feel fine, but the ends feel rough. That’s alright, we’ll begin right where you feel it, with Moisturising Cuticle Hair Care, our gentle frizzy hair treatment for dry lengths.":
-    "发根没问题，发尾却很粗糙。没关系，我们就从您感受到的地方开始：滋润毛鳞片护发，专为干燥发丝而设的温和毛躁发护理。",
+    "发根状态很好，发尾却很粗糙。没关系，我们就从您感受最深的地方开始：滋润毛鳞片护发，专为干燥发丝而设的温和毛躁发护理。",
   "Woman checking dry, frizzy ends of her long hair":
     "查看长发干燥毛躁发尾的女士",
   "Explore Moisturising Cuticle Hair Care":
@@ -260,7 +260,7 @@ export default {
   "Relaxation":
     "放松",
   "I’m here for the massage. Waterfall or gua sha?":
-    "我是来按摩的。选 Waterfall 还是刮痧？",
+    "我是来放松的。选 Waterfall 还是刮痧？",
   "Two ways to unwind.":
     "两种放松方式。",
   "The rhythm of water. The precision of touch.":
@@ -270,17 +270,17 @@ export default {
   "The Touch Ritual":
     "触感仪式",
   "An hour that is fully yours. A meridian head massage, hydrating micro mist and gentle gua sha, from your temples to your crown.":
-    "完全属于您的一小时。经络头部按摩、保湿微雾与轻柔刮痧，从太阳穴到头顶。",
+    "完全属于您的一小时。经络头部按摩、保湿微雾与轻柔刮痧，从太阳穴舒缓至头顶。",
   "Request Meridian Scalp Gua Sha":
-    "申请 Meridian 头皮刮痧",
+    "预约 Meridian 头皮刮痧",
   "A KOMO therapist draws a gua sha tool along a guest's hairline as she rests under a KOMO eye pillow":
     "客人戴着 KOMO 眼枕休息，KOMO 护理师用刮痧板沿她的发际线轻刮",
   "The Water Ritual":
     "水之仪式",
   "Warm water flowing through your hair, an aromatic scalp massage and soft steam. A head spa moment that asks only that you rest.":
-    "温水流过发间，伴随芳香头皮按摩与柔和蒸汽。这段头部 SPA 时光，只需要您好好休息。",
+    "温水流过发间，伴随芳香头皮按摩与柔和蒸汽。这段头部 SPA 时光，您只需要好好休息。",
   "Request Waterfall Scalp Spa":
-    "申请 Waterfall 头部 SPA",
+    "预约 Waterfall 头部 SPA",
   "Choose your session":
     "选择您的护理",
   "Scalp care":
@@ -322,9 +322,9 @@ export default {
   "Get a Single Visit Quote":
     "获取单次到访报价",
   "What goes on your scalp and your ends?":
-    "头皮和发尾该用什么？",
+    "头皮和发尾，分别该用什么？",
   "Oily roots and dry ends can belong to the same head of hair. Start with where you want to use the product.":
-    "油腻的发根和干燥的发尾，可能出现在同一头头发上。从您想使用产品的部位开始。",
+    "油腻的发根与干燥的发尾，常常同时存在。从您最想改善的部位开始选择。",
   "Explore KOMO products":
     "了解 KOMO 产品",
   "The KOMO range arranged on pale stone with eucalyptus and dried flowers: shampoos, scalp cleansing cream, scalp spa cream sachets, essences and serums":
@@ -332,7 +332,7 @@ export default {
   "Product categories":
     "产品类别",
   "Anti-Dandruff and Soothing Care. Silicone-free formula; deeply cleanses scalp and hair to reduce visible dandruff and scalp discomfort.":
-    "去屑舒缓护理。无硅配方，深层清洁头皮与头发，减少可见头皮屑与头皮不适。",
+    "去屑舒缓护理。无硅配方，深层清洁头皮与头发，有效减少可见头皮屑与头皮不适。",
   "Root Strengthening and Hair Loss Control.":
     "强韧发根，改善掉发。",
   "Hydration and Scalp Balance. Silicone-free formula; deeply cleanses scalp, helps restore hair moisture and soothe dryness.":
@@ -340,7 +340,7 @@ export default {
   "Vibrant and Colour Care.":
     "亮泽护色。",
   "Refreshing Scalp and Voluminous Hair. Silicone-free formula; deeply cleanses scalp and hair to remove excess oil and buildup, supporting scalp freshness.":
-    "清爽头皮，丰盈秀发。无硅配方，深层清洁头皮与头发，去除多余油脂与堆积物，保持头皮清爽。",
+    "清爽头皮，丰盈秀发。无硅配方，深层清洁头皮与头发，去除多余油脂与杂质，保持头皮清爽。",
   "Silky Hydration and Smooth Hair.":
     "丝滑保湿，柔顺秀发。",
   "Soothing Repair and Nourishing Care.":
@@ -362,9 +362,9 @@ export default {
   "Nourish":
     "滋养",
   "Which KOMO trial is right for you?":
-    "哪一款 KOMO 首次体验适合您？",
+    "哪一款 KOMO 首次体验更适合您？",
   "For dry lengths, try Moisturising Cuticle.":
-    "发丝干燥，可试试 Moisturising Cuticle。",
+    "若发丝干燥，不妨试试 Moisturising Cuticle。",
   "45 min":
     "45 分钟",
   "Six scalp treatment options, matched gently to how your scalp feels.":
@@ -398,7 +398,7 @@ export default {
   "Read more reviews on Google":
     "在 Google 阅读更多评价",
   "Find your KOMO":
-    "找到您的 KOMO",
+    "找到属于您的 KOMO",
   "LANDMARK Orchard seen from the street: a stone and green glass facade with the building's name, above planted borders":
     "从街道看 LANDMARK Orchard：石材与绿色玻璃外墙上写着大楼名称，下方是绿植花坛",
   "The KOMO Orchard storefront: the lit KOMO sign above the entrance, the reception desk and arched product shelves on the right, a display screen and planter on the left":
@@ -407,10 +407,14 @@ export default {
     "KOMO Orchard 的休息区：绿植间摆放着低矮的奶油色沙发和圆桌，旁边是陈列 KOMO 产品的亮灯橡木架和一块屏幕",
   "The styling floor at KOMO Orchard: cream styling chairs facing round backlit mirrors, with white curtains between the oak stations":
     "KOMO Orchard 的造型区：奶油色造型椅面对圆形背光镜，橡木工作台之间挂着白色帘幕",
+  "The consultation room at KOMO Holland Village: a cream chair at an oak desk with a scalp analysis screen and a white orchid, beside lit shelves of KOMO products":
+    "KOMO Holland Village 的咨询室：橡木桌前一张奶油色椅子，桌上有头皮检测屏幕与一盆白色兰花，旁边是亮灯的 KOMO 产品陈列架",
   "The consultation room at KOMO Orchard: a cream chair at an oak desk with a scalp analysis screen, beneath a lit chart of scalp and hair concerns":
     "KOMO Orchard 的咨询室：橡木桌前一张奶油色椅子，桌上有头皮检测屏幕，上方是亮灯的头皮与头发问题图表",
   "The basin room at KOMO Orchard: cream reclining basin beds with rolled grey towels, shelves of white towels and an arched doorway beyond":
     "KOMO Orchard 的洗护区：奶油色躺式洗发床上放着卷好的灰色毛巾，旁边是白毛巾架，远处是拱形门洞",
+  "The vanity at KOMO Orchard: a cream chair at an oak dressing table beneath a round backlit mirror, with a hairdryer, styling products and a vase of greenery":
+    "KOMO Orchard 的梳妆区：奶油色座椅摆在橡木梳妆台前，上方是圆形背光镜，台面上有吹风机、造型用品与一瓶绿植",
   "A private room at KOMO Orchard: a cream styling chair before a round backlit mirror and oak counter, beside a reclining basin bed on a softly lit oak platform":
     "KOMO Orchard 的私人护理室：奶油色造型椅面对圆形背光镜与橡木台面，旁边是柔光橡木台上的躺式洗发床",
   "A simple street map: KOMO marked at LANDMARK Orchard, between Orchard Road and Orchard Boulevard, with Angullia Park on one side and Paterson Road, ION Orchard and Orchard MRT on the other":
@@ -480,7 +484,7 @@ export default {
   "Visit the Holland Village page":
     "前往 Holland Village 门店页面",
   "Nestled within the vibrant Holland Village neighbourhood, our One Holland Village outlet offers a relaxing environment for personalised head spa experiences, professional scalp analysis and scalp and hair wellness.":
-    "我们的 One Holland Village 门店坐落在充满活力的 Holland Village 社区，在轻松的环境中为您带来个性化头部 SPA 体验、专业头皮检测，以及头皮与头发的养护。",
+    "我们的 One Holland Village 门店坐落在充满活力的 Holland Village 社区，在轻松惬意的环境中，为您带来个性化头部 SPA 体验、专业头皮检测，以及头皮与秀发的养护。",
   "Holland Village MRT · Exit B · 3–5 min walk.":
     "Holland Village 地铁站 · B 出口 · 步行 3–5 分钟。",
   "Holland Village MRT Station (CC21), Circle Line. Recommended exit: Exit B. Approximately 3–5 minutes’ walk to the mall. Follow the pedestrian route towards Lorong Liput and One Holland Village, then proceed to Level 3.":
@@ -496,7 +500,7 @@ export default {
   "Great World · Coming soon":
     "Great World · 即将开业",
   "A new destination for personalised scalp and hair wellness. We look forward to welcoming you.":
-    "个性化头皮与头发养护的新去处，期待与您相见。",
+    "个性化头皮与头发养护的新空间，期待与您相见。",
   "Great World seen from the street: the mall’s name on a timber and stone facade above a glass canopy and clipped hedges":
     "从街道看 Great World：木材与石材外墙上写着商场名称，下方是玻璃雨棚与修剪整齐的树篱",
   "A simple street map: KOMO marked at Great World, with River Valley Road, Kim Seng Road, Zion Road, Kim Seng Promenade and Great World MRT around it":
@@ -512,13 +516,13 @@ export default {
   "Scanning":
     "扫描",
   "Show us what’s changed. Your scalp check starts there.":
-    "告诉我们有什么变化，您的头皮检测就从这里开始。",
+    "告诉我们有什么变化，您的头皮检测从这里开始。",
   "A KOMO consultant shows a seated guest a magnified image of her scalp on a tablet, beside a tall palm":
     "KOMO 顾问在高大的棕榈旁，用平板电脑向坐着的客人展示她头皮的放大影像",
   "Imaging":
     "影像检测",
   "A close scalp analysis lets us see that spot together.":
-    "细致的头皮检测，让我们一起看清那个部位。",
+    "细致的头皮检测，让我们一起看清需要关注的部位。",
   "How Scalp Imaging Works":
     "头皮影像检测如何进行",
   "Read The Straits Times Feature on the KOMO Scan":
@@ -534,7 +538,7 @@ export default {
   "Cleansing":
     "清洁",
   "Warm water and gentle scalp cleansing, chosen for you.":
-    "温暖的水流与温和的头皮清洁，为您而选。",
+    "温暖的水流与温和的头皮清洁，为您量身而选。",
   "A KOMO therapist draws a gua sha tool through a guest's hair as she rests under a KOMO eye pillow":
     "客人戴着 KOMO 眼枕休息，KOMO 护理师用刮痧板梳过她的头发",
   "Massage":
@@ -578,7 +582,7 @@ export default {
   "feel the difference":
     "感受不同",
   "Your first visit to KOMO begins with understanding your scalp. Discover the right scalp treatment for your needs and when to complement your ritual with hair care.":
-    "您的 KOMO 首次到访，从了解您的头皮开始。找到适合您需要的头皮护理，并了解何时以护发来搭配您的护理仪式。",
+    "您的 KOMO 首次到访，从读懂您的头皮开始。找到契合您需求的头皮护理，并了解如何以护发来搭配您的护理仪式。",
   "Find my first visit trial":
     "查看我的首次体验",
   "Which first visit trial fits what I want?":
@@ -590,7 +594,7 @@ export default {
   "Save your reference":
     "保存您的编号",
   "Request a visit":
-    "申请到访",
+    "预约到访",
   "Your first visit":
     "您的首次到访",
   "The KOMO Ritual":
@@ -604,7 +608,7 @@ export default {
   "How does the first visit voucher work?":
     "首次体验券如何使用？",
   "Choose your preferred treatment, save your trial voucher reference and request a visit to a KOMO outlet. Our team will confirm your treatment, date and time.":
-    "选择您喜欢的护理，保存体验券编号，并申请到访 KOMO 门店。我们的团队会与您确认护理项目、日期和时间。",
+    "选择心仪的护理，保存体验券编号，并预约到访 KOMO 门店。我们的团队会与您确认护理项目、日期与时间。",
   "Find my voucher":
     "查看我的体验券",
   "Preview only":
@@ -618,19 +622,19 @@ export default {
   "Before you choose":
     "选择之前",
   "What does the price on my voucher cover?":
-    "体验券上的价格包含什么？",
+    "体验券的价格包含什么？",
   "The voucher shows the first visit price of the named session. Review the offer terms before you claim it. If you have visited KOMO before, ask the team to check whether the offer applies to you.":
-    "体验券显示的是所列护理的首次体验价。领取前请先阅读优惠条款。如果您曾到访 KOMO，请向团队确认此优惠是否适用于您。",
+    "体验券显示的是所列护理的首次体验价。领取前，请先阅读优惠条款。若您曾到访 KOMO，请向团队确认此优惠是否适用。",
   "Read the trial and booking terms":
     "阅读体验及预约条款",
   "Do I have to choose a home care product or package?":
-    "我必须选购居家护理产品或配套吗？",
+    "我需要购买居家护理产品或配套吗？",
   "Come for the session you selected. If you’d like to discuss home care or future visits, we’ll explain the options and their prices. You decide what happens next.":
-    "只需前来享受您选择的护理。如果您想了解居家护理或日后的到访，我们会说明各种选择及价格。接下来怎么做，由您决定。",
+    "只需前来享受您选择的护理。如果您想了解居家护理或日后的到访，我们会说明各种选择及价格。接下来怎么做，完全由您决定。",
   "How much time should I set aside?":
     "我应该预留多少时间？",
   "Where can I use my voucher?":
-    "体验券可以在哪里使用？",
+    "体验券可以在哪些门店使用？",
   "At any of our KOMO outlets: LANDMARK Orchard, One Holland Village and Great World City.":
     "任何一家 KOMO 门店均可使用：LANDMARK Orchard、One Holland Village 与 Great World City。",
   "Find a KOMO outlet":
@@ -640,7 +644,7 @@ export default {
   "Already know your choice?":
     "已经决定好了吗？",
   "Request a visit and tell us which trial you’d like. Your outlet will confirm your treatment, date and time.":
-    "申请到访，并告诉我们您想要哪一款体验。门店会与您确认护理项目、日期和时间。",
+    "预约到访，并告诉我们您想体验哪一款项目。门店会与您确认护理项目、日期和时间。",
   "Compare the trials":
     "比较各款体验",
   "Choose a trial first.":
@@ -650,7 +654,7 @@ export default {
   "Say hello":
     "打个招呼",
   "Ready to visit, have a question, or not sure where to begin? Tell us which outlet suits you and what’s on your mind, and your outlet will write back.":
-    "准备到访、有疑问，或不知从何开始？告诉我们哪家门店适合您，以及您想了解什么，门店会回复您。",
+    "准备到访、有疑问，或不知从何开始？告诉我们哪家门店适合您，以及您想了解什么，门店将尽快回复您。",
   "Your appointment is set once the outlet confirms your service, date and time with you.":
     "门店与您确认服务项目、日期和时间后，您的预约才算完成。",
   "See what your first visit is like":
@@ -672,7 +676,7 @@ export default {
   "Choose a treatment, or ask for help":
     "选择护理项目，或请我们帮忙",
   "Not sure yet? Choose “Help me choose”.":
-    "还没决定？请选择“帮我选择”。",
+    "还没决定？请点击“帮我选择”。",
   "Choose a treatment, or “Help me choose”.":
     "请选择护理项目，或选择“帮我选择”。",
   "First name":
@@ -684,7 +688,7 @@ export default {
   "Phone":
     "电话",
   "The outlet uses this to reply to your request.":
-    "门店会通过此号码回复您的申请。",
+    "门店将通过此号码回复您的预约申请。",
   "Enter a phone number the outlet can reach you on.":
     "请输入门店可以联系到您的电话号码。",
   "Email":
@@ -698,9 +702,9 @@ export default {
   "Mention product sensitivities, previous reactions or recent hair services. Please do not send medical records or identification documents.":
     "请告诉我们您是否对产品敏感、曾有的过敏反应或近期做过的头发护理。请勿发送病历或身份证件。",
   "Send visit request":
-    "发送到访申请",
+    "发送预约申请",
   "Sending this form is a visit request. Your appointment is confirmed only when the outlet confirms the service, date and time with you.":
-    "提交此表格即为到访申请。门店与您确认服务项目、日期和时间后，预约才算确认。",
+    "提交此表格即为预约申请。门店与您确认服务项目、日期和时间后，预约才算确认。",
   "How we handle your details:":
     "我们如何处理您的资料：",
   "Please check the highlighted fields.":
@@ -726,17 +730,17 @@ export default {
   "Scalp Care at KOMO Outlets":
     "KOMO 门店头皮护理",
   "You know how your scalp feels on the way home. We want to know how it felt when you left the house, too. That difference helps your consultant understand what brings you in.":
-    "您知道回家路上头皮的感受，我们也想知道您出门时它的感受。这其中的差别，能帮助顾问了解您来访的原因。",
+    "您知道回家路上头皮的感受，我们则想知道您出门时它的状态。这两者之间的差别，能帮助顾问了解您来访的原因。",
   "Get my Signature Voucher":
     "领取我的 Signature 体验券",
   "A KOMO therapist mists Scalp Balancing Essence onto a male guest's hair as he reclines, eyes closed":
     "男士客人闭目躺着，KOMO 护理师将 Scalp Balancing Essence 喷洒在他的头发上",
   "Understanding your scalp":
-    "了解您的头皮",
+    "读懂您的头皮",
   "What happens during a scalp consultation?":
     "头皮咨询时会做什么？",
   "Show us the area you want to discuss. AI assisted scalp analysis assesses features including oil balance, hydration and buildup. Look at the image with your consultant, then talk about how your scalp feels between washes. The conversation helps guide the choice of care.":
-    "告诉我们您想讨论的部位。AI 辅助头皮检测会评估油脂平衡、水分与堆积物等特征。与顾问一起查看影像，再聊聊两次洗头之间头皮的感受。这番沟通有助于选择合适的护理。",
+    "告诉我们您想关注的部位。AI 辅助头皮检测会评估油脂平衡、水分与堆积物等指标。与顾问一起查看影像，聊聊两次洗头之间头皮的感受。这番沟通，有助于为您选择合适的护理。",
   "A KOMO consultant holds a scalp camera to a seated male guest's hair, the magnified scalp image on a screen beside them":
     "KOMO 顾问将头皮镜头贴近坐着的男士客人的头发，放大的头皮影像显示在旁边的屏幕上",
   "KOMO's scalp analysis screen on a desk, showing a magnified scalp image beside its findings, with a hair follicle chart on the wall behind":
@@ -746,7 +750,7 @@ export default {
   "The area you want to discuss":
     "您想讨论的部位",
   "Show us the area you want to discuss.":
-    "告诉我们您想讨论的部位。",
+    "告诉我们您想关注的部位。",
   "AI assisted scalp analysis":
     "AI 辅助头皮检测",
   "Assesses features including oil balance, hydration and buildup.":
@@ -756,7 +760,7 @@ export default {
   "Which Signature option should I choose?":
     "我该选择哪一种 Signature 选项？",
   "Before the session begins, ask to see the suggested formula and hear why it suits the preference you described.":
-    "护理开始前，可要求查看建议的配方，并了解它为何适合您描述的需要。",
+    "护理开始前，您可要求查看建议的配方，并了解它为何契合您描述的护理需求。",
   "A KOMO consultant talks a guest through two KOMO shampoos on the table between them":
     "KOMO 顾问向客人介绍桌上的两款 KOMO 洗发水",
   "Finding your ritual":
@@ -770,9 +774,9 @@ export default {
   "Compare the three first visits":
     "比较三款首次体验",
   "Request Signature Scalp Care at KOMO":
-    "在 KOMO 申请经典头皮护理",
+    "在 KOMO 预约经典头皮护理",
   "Choose the KOMO outlet that suits you best. Your voucher holds the Signature price, and our team will be in touch to confirm your appointment.":
-    "选择最适合您的 KOMO 门店。您的体验券保留 Signature 的优惠价，我们的团队会与您联系确认预约。",
+    "选择最适合您的 KOMO 门店。您的体验券保留 Signature 的优惠价，我们的团队会尽快与您联系确认预约。",
   "Choose Signature · S$58":
     "选择 Signature · S$58",
   "Head Spa at KOMO Outlets":
@@ -786,9 +790,9 @@ export default {
   "Ask your KOMO outlet about Meridian":
     "向您的 KOMO 门店咨询 Meridian",
   "Request Aromatic Waterfall Relaxing Scalp Spa at KOMO":
-    "在 KOMO 申请芳香瀑布舒缓头皮 SPA",
+    "在 KOMO 预约芳香瀑布舒缓头皮 SPA",
   "Choose the KOMO outlet that suits you best. Your voucher holds the Waterfall price, and our team will be in touch to confirm your appointment.":
-    "选择最适合您的 KOMO 门店。您的体验券保留 Waterfall 的优惠价，我们的团队会与您联系确认预约。",
+    "选择最适合您的 KOMO 门店。您的体验券保留 Waterfall 的优惠价，我们的团队会尽快与您联系确认预约。",
   "Choose Waterfall · S$58":
     "选择 Waterfall · S$58",
   "Hair Care at KOMO Outlets":
@@ -806,17 +810,17 @@ export default {
   "Compare first visit trials":
     "比较首次体验",
   "Request Moisturising Cuticle Hair Care at KOMO":
-    "在 KOMO 申请滋润毛鳞片护发",
+    "在 KOMO 预约滋润毛鳞片护发",
   "Choose the KOMO outlet that suits you best. Your voucher holds the Moisturising Hair Care price, and our team will be in touch to confirm your appointment.":
-    "选择最适合您的 KOMO 门店。您的体验券保留 Moisturising Hair Care 的优惠价，我们的团队会与您联系确认预约。",
+    "选择最适合您的 KOMO 门店。您的体验券保留 Moisturising Hair Care 的优惠价，我们的团队会尽快与您联系确认预约。",
   "Choose Moisturising Hair Care · S$88":
     "选择 Moisturising Hair Care · S$88",
   "Request Advanced Scalp Care at KOMO":
-    "在 KOMO 申请进阶头皮护理",
+    "在 KOMO 预约进阶头皮护理",
   "Choose the KOMO outlet that suits you best. Your voucher holds the Advanced price, and our team will be in touch to confirm your appointment.":
-    "选择最适合您的 KOMO 门店。您的体验券保留 Advanced 的优惠价，我们的团队会与您联系确认预约。",
+    "选择最适合您的 KOMO 门店。您的体验券保留 Advanced 的优惠价，我们的团队会尽快与您联系确认预约。",
   "Accepting visit requests":
-    "接受到访申请",
+    "接受预约到访",
   "Level 3":
     "三楼",
   "Alight at Orchard (NS22/TE14) and follow signs towards Exit 11 for LANDMARK Orchard.":
@@ -862,13 +866,13 @@ export default {
   "Awaiting confirmation":
     "待确认",
   "Which sessions can I request here?":
-    "在这里可以申请哪些护理？",
+    "在这里可以预约哪些护理？",
   "Come for aromatherapy, waterfall massage and warm steam.":
     "前来享受芳香疗法、瀑布式按摩与温热蒸汽。",
   "Choose this for dry or frizzy hair lengths.":
     "发丝干燥或毛躁，可选择这款。",
   "LANDMARK Orchard · Accepting visit requests":
-    "LANDMARK Orchard · 接受到访申请",
+    "LANDMARK Orchard · 接受预约到访",
   "KOMO Wellness at LANDMARK Orchard":
     "KOMO Wellness LANDMARK Orchard 门店",
   "Come up to Level 3 at LANDMARK Orchard on Orchard Road. Inside, you can take a closer look at your scalp with a consultant or settle into the basin for a waterfall head spa.":
@@ -908,15 +912,15 @@ export default {
   "Send us your preferred timing, then look for the Orchard team’s confirmation before coming down.":
     "告诉我们您偏好的时间，收到 Orchard 团队的确认后再出发。",
   "Request my Orchard visit":
-    "申请到访 Orchard 门店",
+    "预约到访 Orchard 门店",
   "Compare all first visit offers":
     "比较所有首次体验优惠",
   "One Holland Village · Accepting visit requests":
-    "One Holland Village · 接受到访申请",
+    "One Holland Village · 接受预约到访",
   "KOMO Wellness at One Holland Village":
     "KOMO Wellness One Holland Village 门店",
   "Request my Holland Village visit":
-    "申请到访 Holland Village 门店",
+    "预约到访 Holland Village 门店",
   "Inside KOMO One Holland Village":
     "走进 KOMO One Holland Village",
   "Getting to One Holland Village":
@@ -1006,7 +1010,7 @@ export default {
   "A space to slow down.":
     "一处让您慢下来的空间。",
   "Away from the pace of Orchard Road, discover a thoughtfully designed space for your hair and scalp care rituals.":
-    "远离 Orchard Road 的匆忙，走进一处为头发与头皮护理而用心设计的空间。",
+    "远离 Orchard Road 的喧嚣匆忙，走进一处为秀发与头皮护理而用心设计的静谧空间。",
   "A quieter moment in the village.":
     "在 Holland Village 里，多一刻宁静。",
   "Nestled within One Holland Village, discover a thoughtfully designed space to step away from the everyday and make a little time for your personal care rituals.":
@@ -1081,12 +1085,12 @@ export default {
     "KOMO 顾问将头皮镜头贴近客人的发缝，特写画面显示在旁边的屏幕上",
   "A KOMO therapist mists a guest's scalp with Scalp Balancing Essence as she rests":
     "客人休息时，KOMO 护理师用 Scalp Balancing Essence 喷洒她的头皮",
-  "A woman in a green blouse and office lanyard lifts her limp, oily roots with one hand outdoors, looking away":
-    "一位身穿绿色上衣、挂着工作证的女士在户外用一只手撩起塌软油腻的发根，目光望向别处",
+  "A woman in a patterned top presses one hand into her limp, oily roots, her eyes lowered":
+    "一位身穿印花上衣的女士垂着眼，一只手按在塌软油腻的发根上",
   "A man looks down at white flakes on the shoulder of his black shirt":
     "一位男士低头看着黑色衬衫肩上的白色头皮屑",
-  "A woman in sage pyjamas parts her hair at the bathroom mirror with both hands, worried by how wide her parting looks":
-    "一位身穿鼠尾草绿睡衣的女士在浴室镜前用双手拨开头发，担心发缝看起来太宽",
+  "A woman in a sage vest top parts her hair at a round mirror with both hands, worried by how wide her parting looks":
+    "一位身穿鼠尾草绿背心的女士对着圆镜用双手拨开头发，担心发缝看起来太宽",
   "An amber scalp essence bottle with a dropper":
     "一瓶带滴管的琥珀色头皮精华",
   "A horse chestnut seed in its opened shell":
@@ -1126,7 +1130,7 @@ export default {
   "Allow 60 minutes for the Advanced session, 50 for Waterfall or 65 for Moisturising Cuticle Hair Care. Ask your outlet about the full appointment time when arranging your visit.":
     "Advanced 护理约需 60 分钟，Waterfall 约 50 分钟，滋润毛鳞片护发约 65 分钟。安排到访时，可向门店询问整个预约所需的时间。",
   "Choose Hair Care for rough, dry ends, Advanced for persistent scalp concerns, or Waterfall for a warm waterfall massage.":
-    "发尾粗糙干燥，选择护发；头皮困扰反复出现，选择 Advanced；想要温暖的瀑布式按摩，选择 Waterfall。",
+    "发尾粗糙干燥，选择护发；头皮困扰反复出现，选择 Advanced；渴望温暖的瀑布式按摩，选择 Waterfall。",
   "Get my S$88 Advanced voucher":
     "领取我的 S$88 Advanced 体验券",
   "What happens during Advanced Scalp Care?":
@@ -1136,7 +1140,7 @@ export default {
   "Advanced offers four directions. Based on your scalp’s condition, one is selected and built into a single advanced protocol.":
     "Advanced 提供四个方向。根据您的头皮状况选择其一，并融入一套完整的进阶护理方案。",
   "Through deeper infusion and gentle activation, supported by refined technology, the care goes beyond short-term relief, so your scalp can feel calmer, clearer and more balanced over time.":
-    "透过更深层的导入与温和的激活，并结合精细的技术，这项护理不止于短暂舒缓，让您的头皮随着时间感觉更平静、更清爽、更平衡。",
+    "通过更深层的导入与温和的激活，结合精细的手法，这项护理不止于短暂的舒缓，更能让您的头皮随着时间推移，感觉更平静、更清爽、更平衡。",
   "Advanced or Waterfall?":
     "Advanced 还是 Waterfall？",
   "Choose Advanced for targeted care of persistent scalp concerns, or Waterfall for a warm waterfall massage and steam.":
@@ -1188,7 +1192,7 @@ export default {
   "Microbiome Balance":
     "微生态平衡",
   "Signature offers six options. Greasy roots by lunchtime? Ask about Oil Balancing. Dryness or discomfort after a wash? Ask your consultant to explain Hydrating and Soothing. You can decide together at the visit.":
-    "Signature 提供六种选项。午饭时发根就油了？可询问控油平衡。洗头后干燥或不适？请顾问为您介绍保湿与舒缓。到访时可以一起决定。",
+    "Signature 提供六种选项。午饭刚过发根就泛油？可以询问控油平衡。洗头后干燥不适？请顾问为您介绍保湿与舒缓。具体选项，到访时可以一起决定。",
   "Oil Balance":
     "油脂平衡",
   "Hydration":
@@ -1199,8 +1203,8 @@ export default {
     "毛躁",
   "Dryness":
     "干燥",
-  "A KOMO therapist sets a guest's treated lengths into smooth clipped sections":
-    "KOMO 护理师将宾客护理后的发丝分区夹起，顺滑整齐",
+  "A KOMO therapist works through a guest's damp curls with both hands as she sits before a round lit mirror, a towel over her shoulders":
+    "KOMO 护理师用双手梳理宾客湿润的卷发，宾客肩披毛巾，坐在圆形灯镜前",
   "Warm water falls from the KOMO waterfall head onto a guest's dark curly hair as she rests at the basin in a white robe, eyes closed":
     "温热的水流从 KOMO 瀑布水疗头缓缓落在宾客深色卷发上，她身着白色浴袍，闭眼躺在洗头盆前",
   "A close view of warm water falling from the KOMO waterfall head over a guest's curls at the basin":
@@ -1232,7 +1236,7 @@ export default {
   "Waterfall or Advanced?":
     "Waterfall 还是 Advanced？",
   "Choose Waterfall to release tension and calm your senses at the basin, or Advanced for targeted care of persistent scalp concerns.":
-    "想在洗头盆前释放紧绷、安抚身心，选择 Waterfall；针对反复的头皮困扰，选择 Advanced。",
+    "想在洗发台前释放紧绷、安抚身心，请选择 Waterfall；若是针对反复出现的头皮困扰，请选择 Advanced。",
   "This treatment replenishes moisture-binding polysaccharides, helps seal raised cuticles, and smooths frizz for a softer, more moisturised, silkier finish.":
     "此护理补充锁水多糖，帮助闭合翘起的毛鳞片，并抚平毛躁，让秀发更柔软、更滋润、更丝滑。",
   "A moisturising and smoothing treatment designed to repair lifted or damaged cuticles and refine surface texture.":
@@ -1300,7 +1304,7 @@ export default {
   "Start with your reason for visiting":
     "从您到访的原因开始",
   "Choose a starting point for scalp care, relaxation or care for dry and rough hair. You do not need to select a service before making an enquiry.":
-    "从头皮护理、放松，或干燥粗糙发丝的护理中选择一个起点。咨询前无需先选定服务。",
+    "从头皮护理、放松，或干燥粗糙发丝的护理中选择一个起点。咨询前无需先做决定。",
   "Treatment categories":
     "护理类别",
   "Listed service times may differ from the total time needed for your visit. Confirm the appointment duration with the outlet.":
@@ -1312,9 +1316,9 @@ export default {
   "Before arranging your visit":
     "安排到访之前",
   "Your first visit guide covers enquiries, appointment confirmation and the details to settle before attending. If you have had a reaction to a product or a recent hair service, mention this when discussing suitability.":
-    "首次到访指南涵盖咨询、预约确认以及到访前需确定的细节。如您曾对某款产品或近期的美发服务产生反应，请在讨论是否适合时告知我们。",
+    "首次到访指南涵盖咨询、预约确认以及到访前需确定的细节。若您曾对某款产品，或近期的美发服务产生过不良反应，请在讨论护理方案时告知我们。",
   "These cosmetic care and spa services do not replace medical assessment or treatment.":
-    "这些美容护理与 SPA 服务不能取代医疗评估或治疗。",
+    "这些美容护理与 SPA 服务不能取代专业的医疗评估或治疗。",
   "Plan your first visit":
     "规划您的首次到访",
   "Find an outlet":

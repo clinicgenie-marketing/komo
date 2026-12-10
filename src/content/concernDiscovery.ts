@@ -114,7 +114,7 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
     ],
     image: {
       ...images.concerns.problemOily,
-      alt: "Office worker touching oily hair roots outdoors in the CBD at lunch",
+      alt: "Woman pressing her fingers into her oily hair roots, eyes lowered",
     },
     focus: "55% 30%",
     care: {
@@ -230,9 +230,10 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
           label: "Request Waterfall Scalp Spa",
           href: requestHref("Aromatic Waterfall Relaxing Scalp Spa"),
         },
-        // Her face and the falling water.
-        image: images.sessions.waterfall,
-        focus: "66% 45%",
+        // The close-up: her face and the falling water (the owner,
+        // 10 December 2026).
+        image: images.sessions.waterfallCloseup,
+        focus: "58% 45%",
       },
     ],
   },

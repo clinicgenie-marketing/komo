@@ -60,15 +60,16 @@ export const aboutPage = {
       {
         reason: "A relaxing visit",
         body: "Aromatic Waterfall Relaxing Scalp Spa centres on the experience of a relaxing visit.",
-        image: images.sessions.waterfall,
-        focus: "66% 45%",
+        // Waterfall's thumbnail: the close view (the owner, 10 December 2026).
+        image: images.sessions.waterfallCloseup,
+        focus: "58% 45%",
       },
       {
         reason: "Care for your hair",
         body: "Moisturising Cuticle Hair Care focuses on the lengths and surface of the hair.",
         // Moisturising Cuticle's thumbnail: work on the lengths.
         image: images.sessions.moisturisingCuticleThumb,
-        focus: "50% 40%",
+        focus: "50% 50%",
       },
     ],
     closing:

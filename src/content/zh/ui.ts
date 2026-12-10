@@ -2,9 +2,9 @@
 export default {
   ui: {
     homeLabel: "KOMO Wellness 首页",
-    homeTitle: "KOMO 新加坡 | 头皮护理、护发与头部 SPA",
+    homeTitle: "KOMO 新加坡 | 头皮护理、深层护发与头部 SPA",
     homeDescription:
-      "了解 KOMO 在新加坡的头皮护理、瀑布式头部 SPA 与保湿护发服务。比较不同选择，并咨询您的首次到访。",
+      "探索 KOMO 新加坡的头皮护理、瀑布式头部 SPA 与深层保湿护发服务。找到适合您的专属护理，即刻预约您的首次体验。",
     language: "语言",
     mainNav: "主导航",
     footerNav: "页脚导航",
@@ -20,9 +20,9 @@ export default {
     },
     ritual: {
       eyebrow: "属于您的片刻",
-      heading: ["让其他一切", "稍候片刻。"],
+      heading: ["让其他一切，", "稍候片刻。"],
       body: ["温暖的水流，轻柔的触感，用心的照护。", "一段完全属于您的时光。"],
-      cta: "申请到访",
+      cta: "预约到访",
       micro: "第一次来？我们会一步步为您介绍。",
     },
     outlets: {

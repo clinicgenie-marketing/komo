@@ -85,6 +85,7 @@ export const outlets: Outlet[] = [
       "Styling floor",
       "Consultation room",
       "Basin room",
+      "Private room",
       "Vanity",
       "The building",
     ],
@@ -97,9 +98,11 @@ export const outlets: Outlet[] = [
       // The desk, the screen and the chart above it.
       { wide: "50% 40%" },
       {},
-      // A wide photograph: the round mirror and chair on the left, the
+      // The private room: the round mirror and chair on the left, the
       // basin bed on the right; framed high so the mirror stays whole.
-      { wide: "50% 18%" },
+      { wide: "50% 22%" },
+      // The vanity: the round mirror above the dressing table.
+      {},
       // The building's name on the facade.
       { wide: "50% 48%", tall: "58% 50%" },
     ],
@@ -149,18 +152,22 @@ export const outlets: Outlet[] = [
       "Reception",
       "Waiting lounge",
       "Styling floor",
+      "Consultation room",
       "Basin room",
       "Private room",
       "The building",
     ],
     focus: [
-      // The lit sign and the doors beneath it (the photo has wall added
-      // above the sign: the same framing as before).
-      { wide: "50% 39%", tall: "50% 50%" },
+      // The whole shopfront, from the wall above its lit sign to the floor
+      // (the photo has wall added above the sign for the outlet page's
+      // hero; the gallery is framed below most of it).
+      { wide: "50% 88%", tall: "50% 50%" },
       // The desk and the sign above it; on phones, the desk.
       { wide: "50% 52%", tall: "38% 50%" },
       // The KOMO name on the wall and the armchairs beneath it.
       { wide: "50% 40%" },
+      {},
+      // The consultation room: the desk, the screen and the orchid.
       {},
       {},
       {},

@@ -99,16 +99,27 @@ export const images = {
       "Warm water falls from the KOMO waterfall head onto a guest's dark curly hair as she rests at the basin in a white robe, eyes closed",
     ),
     // The Waterfall page's second photograph: the same moment, closer.
+    // Also Waterfall's thumbnail wherever the treatments are pictured
+    // small (the trial circles, /treatments/, About), the owner,
+    // 10 December 2026.
     waterfallCloseup: komo(
       "scenes/waterfall-closeup.jpg",
       "A close view of warm water falling from the KOMO waterfall head over a guest's curls at the basin",
     ),
     // The basin wash without lather: hands working through damp curls.
-    // Moisturising Cuticle's thumbnail (the owner, 9 December 2026):
-    // treatment worked through the lengths, set in clipped sections.
+    // Moisturising Cuticle's thumbnail (the owner, 10 December 2026):
+    // hands working through her damp curls, seated at the mirror. The
+    // file is the supplied photograph cropped square around her hair and
+    // the hands (about 1.4x closer), so the thumbnails show them large.
     moisturisingCuticleThumb: komo(
       "scenes/trial-moisturising-cuticle-thumb.jpg",
-      "A KOMO therapist sets a guest's treated lengths into smooth clipped sections",
+      "A KOMO therapist works through a guest's damp curls with both hands as she sits before a round lit mirror, a towel over her shoulders",
+    ),
+    // The Moisturising Cuticle page's hero (the owner, 10 December 2026):
+    // the thumbnail's photograph, whole.
+    moisturisingCuticleHero: komo(
+      "scenes/moisturising-cuticle-hero.jpg",
+      "A KOMO therapist works through a guest's damp curls with both hands as she sits before a round lit mirror, a towel over her shoulders",
     ),
     moisturisingCuticle: komo(
       "scenes/trial-moisturising-cuticle.jpg",
@@ -197,7 +208,7 @@ export const images = {
     // ALL NEW IMAGES/conditions).
     problemOily: komo(
       "scenes/problem-oily-roots.jpg",
-      "A woman in a green blouse and office lanyard lifts her limp, oily roots with one hand outdoors, looking away",
+      "A woman in a patterned top presses one hand into her limp, oily roots, her eyes lowered",
     ),
     problemFlaky: komo(
       "scenes/problem-flaky-scalp.jpg",
@@ -205,7 +216,7 @@ export const images = {
     ),
     problemParting: komo(
       "scenes/problem-parting.jpg",
-      "A woman in sage pyjamas parts her hair at the bathroom mirror with both hands, worried by how wide her parting looks",
+      "A woman in a sage vest top parts her hair at a round mirror with both hands, worried by how wide her parting looks",
     ),
     problemDryEnds: komo(
       "scenes/problem-dry-ends.jpg",
@@ -249,7 +260,7 @@ export const images = {
   // 07 Visit KOMO
   outlets: {
     orchard: komo(
-      "location/orchard/komo-orchard-storefront.png",
+      "location/orchard/komo-orchard-storefront.jpg",
       "The KOMO Orchard storefront: the lit KOMO sign above the entrance, the reception desk and arched product shelves on the right, a display screen and planter on the left",
     ),
     // The rest of the Orchard gallery (Section 06), in order.
@@ -271,12 +282,17 @@ export const images = {
         "The consultation room at KOMO Orchard: a cream chair at an oak desk with a scalp analysis screen, beneath a lit chart of scalp and hair concerns",
       ),
       komo(
-        "location/orchard/komo-orchard-basin-room.png",
+        "location/orchard/komo-orchard-basin-room.jpg",
         "The basin room at KOMO Orchard: cream reclining basin beds with rolled grey towels, shelves of white towels and an arched doorway beyond",
       ),
       komo(
-        "location/orchard/komo-orchard-vanity.png",
+        "location/orchard/komo-orchard-private-room.jpg",
         "A private room at KOMO Orchard: a cream styling chair before a round backlit mirror and oak counter, beside a reclining basin bed on a softly lit oak platform",
+      ),
+      // The dressing table (supplied 10 December 2026).
+      komo(
+        "location/orchard/komo-orchard-vanity.jpg",
+        "The vanity at KOMO Orchard: a cream chair at an oak dressing table beneath a round backlit mirror, with a hairdryer, styling products and a vase of greenery",
       ),
     ],
     // Supplied photograph of the building (the outlet is not yet open).
@@ -312,7 +328,7 @@ export const images = {
         "One Holland Village: the open courtyard beneath the HOLLAND VILLAGE sign, terraces of shops and restaurants on either side and planted balconies above",
       ),
       komo(
-        "location/holland-village/komo-holland-village-reception.png",
+        "location/holland-village/komo-holland-village-reception.jpg",
         "The reception at KOMO Holland Village: a rounded stone desk beneath the lit KOMO sign, beside arched alcoves holding a screen and KOMO products",
       ),
       komo(
@@ -323,12 +339,17 @@ export const images = {
         "location/holland-village/komo-holland-village-styling-floor.jpg",
         "The styling floor at KOMO Holland Village: cream styling chairs facing round backlit mirrors beneath curved white ceiling panels, with a sage green wall beyond",
       ),
+      // The consultation room (supplied 10 December 2026).
       komo(
-        "location/holland-village/komo-holland-village-basin-room.png",
+        "location/holland-village/komo-holland-village-consultation-room.jpg",
+        "The consultation room at KOMO Holland Village: a cream chair at an oak desk with a scalp analysis screen and a white orchid, beside lit shelves of KOMO products",
+      ),
+      komo(
+        "location/holland-village/komo-holland-village-basin-room.jpg",
         "The basin room at KOMO Holland Village: cream reclining basin beds with rolled grey towels, and the styling floor beyond",
       ),
       komo(
-        "location/holland-village/komo-holland-village-private-room.png",
+        "location/holland-village/komo-holland-village-private-room.jpg",
         "A private room at KOMO Holland Village: a cream reclining basin bed with a rolled grey towel, a plant by the window and a styling chair beyond",
       ),
     ],

@@ -429,7 +429,7 @@ export const hollandVillagePage: OutletPageCopy = {
     note: "7 Holland Village Way, #03-11, One Holland Village, Singapore 275748.",
     image: images.outlets.hollandVillage,
     // The whole shopfront, its sign clear of the header (the photo has
-    // wall added above the sign for this, 9 December 2026).
+    // wall added above the sign for this, 10 December 2026).
     focus: "50% 58%",
     primary: { label: "Request my Holland Village visit", href: visitForm("hollandVillage") },
   },
@@ -515,7 +515,7 @@ export const hollandVillagePage: OutletPageCopy = {
     },
     // The basin room: the basins, the styling floor beyond.
     treatment: {
-      image: images.outlets.hollandVillageGallery[4],
+      image: images.outlets.hollandVillageGallery[5],
       focus: "60% 60%",
       mobileFocus: "55% 55%",
     },

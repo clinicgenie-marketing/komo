@@ -136,6 +136,8 @@ export const sources = [
   { src: "/images/scenes/first-look-imaging.jpg", profile: "hero" },
   { src: "/images/scenes/trial-moisturising-cuticle.jpg", profile: "scene" },
   { src: "/images/scenes/trial-moisturising-cuticle-thumb.jpg", profile: "scene" },
+  // The Moisturising Cuticle page's hero: the same photograph, whole.
+  { src: "/images/scenes/moisturising-cuticle-hero.jpg", profile: "scene" },
   { src: "/images/scenes/first-look-discussion.jpg", profile: "hero" },
   { src: "/images/scenes/first-look-cleansing.jpg", profile: "hero" },
   { src: "/images/scenes/first-look-massage.jpg", profile: "hero" },
@@ -149,14 +151,15 @@ export const sources = [
   { src: "/images/brand/komo-folder-cover.png", profile: "card" },
 
   // 06 Visit KOMO.
-  { src: "/images/location/orchard/komo-orchard-storefront.png", profile: "scene" },
+  { src: "/images/location/orchard/komo-orchard-storefront.jpg", profile: "scene" },
   // 06 Visit KOMO: the rest of the Orchard gallery.
   { src: "/images/location/orchard/komo-orchard-building-exterior.png", profile: "scene" },
   { src: "/images/location/orchard/komo-orchard-waiting-lounge.jpg", profile: "scene" },
   { src: "/images/location/orchard/komo-orchard-styling-floor.jpg", profile: "scene" },
   { src: "/images/location/orchard/komo-orchard-consultation-room.jpg", profile: "scene" },
-  { src: "/images/location/orchard/komo-orchard-basin-room.png", profile: "scene" },
-  { src: "/images/location/orchard/komo-orchard-vanity.png", profile: "scene" },
+  { src: "/images/location/orchard/komo-orchard-basin-room.jpg", profile: "scene" },
+  { src: "/images/location/orchard/komo-orchard-private-room.jpg", profile: "scene" },
+  { src: "/images/location/orchard/komo-orchard-vanity.jpg", profile: "scene" },
   // 06 Visit KOMO: each outlet's street map, shown beside its address.
   { src: "/images/location/orchard/komo-orchard-map.png", profile: "scene" },
   { src: "/images/location/holland-village/komo-holland-village-map.png", profile: "scene" },
@@ -169,7 +172,7 @@ export const sources = [
     src: "/images/location/holland-village/komo-holland-village-building-exterior.jpg",
     profile: "scene",
   },
-  { src: "/images/location/holland-village/komo-holland-village-reception.png", profile: "scene" },
+  { src: "/images/location/holland-village/komo-holland-village-reception.jpg", profile: "scene" },
   {
     src: "/images/location/holland-village/komo-holland-village-waiting-lounge.jpg",
     profile: "scene",
@@ -178,9 +181,13 @@ export const sources = [
     src: "/images/location/holland-village/komo-holland-village-styling-floor.jpg",
     profile: "scene",
   },
-  { src: "/images/location/holland-village/komo-holland-village-basin-room.png", profile: "scene" },
   {
-    src: "/images/location/holland-village/komo-holland-village-private-room.png",
+    src: "/images/location/holland-village/komo-holland-village-consultation-room.jpg",
+    profile: "scene",
+  },
+  { src: "/images/location/holland-village/komo-holland-village-basin-room.jpg", profile: "scene" },
+  {
+    src: "/images/location/holland-village/komo-holland-village-private-room.jpg",
     profile: "scene",
   },
 

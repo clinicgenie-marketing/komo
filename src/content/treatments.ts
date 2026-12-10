@@ -130,7 +130,7 @@ export const treatments: Treatment[] = [
     id: "hair-care",
     name: "Hair Care",
     image: images.sessions.moisturisingCuticleThumb,
-    focus: "50% 40%",
+    focus: "50% 50%",
     sessions: [
       { name: "Moisturising Cuticle Hair Care", minutes: 65, focus: "Frizz and dryness." },
       {
@@ -148,8 +148,9 @@ export const treatments: Treatment[] = [
   {
     id: "scalp-spa",
     name: "Scalp SPA",
-    image: images.sessions.waterfall,
-    focus: "66% 45%",
+    // Waterfall's thumbnail: the close view (the owner, 10 December 2026).
+    image: images.sessions.waterfallCloseup,
+    focus: "58% 45%",
     sessions: [
       {
         name: "Aromatic Waterfall Relaxing Scalp SPA",
