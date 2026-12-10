@@ -709,14 +709,20 @@ export default {
     "我们如何处理您的资料：",
   "Please check the highlighted fields.":
     "请检查标出的栏位。",
-  "This is how the confirmation will look":
-    "确认信息将会是这样",
-  "Nothing has been sent or stored. In the live site this message confirms that the request reached the outlet, and reminds the visitor that it is not yet a confirmed appointment.":
-    "没有发送或保存任何信息。在正式网站上，这则信息会确认申请已送达门店，并提醒访客预约尚未确认。",
+  "Sending your request":
+    "正在发送您的预约申请",
+  "We could not send your request just now. Please try again, or WhatsApp us instead.":
+    "您的预约申请暂时未能发送。请再试一次，或通过 WhatsApp 联系我们。",
+  "Local preview: nothing was sent":
+    "本地预览：未发送任何信息",
+  "We have your visit request":
+    "我们已收到您的预约申请",
+  "Your outlet will write back to arrange a service, date and time with you. Until then, this is not yet a confirmed appointment.":
+    "门店将尽快回复您，与您确认服务项目、日期和时间。在此之前，预约尚未确认。",
   "Your request":
     "您的申请",
-  "Edit request":
-    "修改申请",
+  "Send another request":
+    "再提交一份预约申请",
   "Prefer to talk?":
     "想直接聊聊？",
   "WhatsApp us":

@@ -6,9 +6,11 @@
  * other ways to reach an outlet beneath it on the closing green. "What to
  * expect" is on /first-visit/. Header and footer are the homepage's.
  *
- * THE FORM IS A LAYOUT PREVIEW. It validates and shows its feedback, but it
- * makes no network request and keeps nothing: what is typed lives only in
- * this component's state and is gone on reload.
+ * THE FORM SENDS. A valid request is posted to /api/visit-request
+ * (api/visit-request.ts), which checks it again and stores it in Supabase;
+ * the confirmation shows only once that answers. The local dev server has no
+ * /api, so there the form shows its confirmation without sending, and says
+ * so.
  *
  * Arrival: /contact/?service=help#visit-form preselects "Help me choose"
  * (any `service` or `outlet` value from the CSV works the same way; a
@@ -39,6 +41,7 @@ import {
   outletOptions,
   serviceOptions,
 } from "@/content/contactPage";
+import { isZh } from "@/content/i18n";
 import { linkProps } from "@/content/routes";
 import { SIZES, responsive } from "@/lib/media";
 import { FinalRitual } from "@/sections/FinalRitual";
@@ -111,6 +114,10 @@ function VisitForm() {
   const [values, setValues] = useState<Values>(initialValues);
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  // A field no visitor sees: automated senders fill it (api/visit-request.ts).
+  const [company, setCompany] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const sentRef = useRef<HTMLDivElement>(null);
 
@@ -125,17 +132,39 @@ function VisitForm() {
     });
   };
 
-  // PREVIEW ONLY: validate, then show the confirmation. No request is made.
-  const submit = (event: FormEvent) => {
+  // Validate, send, and show the confirmation only once the request is
+  // stored. A failure keeps the form and everything typed in it.
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
+    if (sending) return;
     const found = validate(values);
     setErrors(found);
+    setFailed(false);
     const first = FIELD_ORDER.find((field) => found[field]);
     if (first) {
       formRef.current?.querySelector<HTMLElement>(`#${CSS.escape(`${id}-${first}`)}`)?.focus();
       return;
     }
-    setSent(true);
+    // The local dev server has no /api: the confirmation, marked as unsent.
+    if (import.meta.env.DEV) {
+      setSent(true);
+      return;
+    }
+    setSending(true);
+    try {
+      const response = await fetch("/api/visit-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, company, locale: isZh ? "zh" : "en" }),
+      });
+      const answer: { ok?: boolean } = await response.json();
+      if (!response.ok || !answer.ok) throw new Error(`visit request: ${response.status}`);
+      setSent(true);
+    } catch {
+      setFailed(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   useEffect(() => {
@@ -216,7 +245,7 @@ function VisitForm() {
     ];
     return (
       <div className="fvp-sent" ref={sentRef} tabIndex={-1} role="status">
-        <p className="fvp-preview-tag">{copy.sent.tag}</p>
+        {import.meta.env.DEV ? <p className="fvp-preview-tag">{copy.sent.localTag}</p> : null}
         <h3 className="fvp-sent-heading">{copy.sent.heading}</h3>
         <p>{copy.sent.body}</p>
         <h4 className="fvp-sent-summary">{copy.sent.summary}</h4>
@@ -234,9 +263,13 @@ function VisitForm() {
         <button
           type="button"
           className="arrange-button arrange-button--outline"
-          onClick={() => setSent(false)}
+          onClick={() => {
+            // A further request starts clean, the outlet kept.
+            setValues((current) => ({ ...initialValues(), outlet: current.outlet }));
+            setSent(false);
+          }}
         >
-          {copy.sent.edit}
+          {copy.sent.again}
         </button>
       </div>
     );
@@ -381,14 +414,28 @@ function VisitForm() {
         {under("message", copy.fields.message.hint)}
       </div>
 
+      {/* Not for visitors: off screen, out of the tab order, unannounced. */}
+      <div className="visually-hidden" aria-hidden="true">
+        <label htmlFor={`${id}-company`}>Company</label>
+        <input
+          id={`${id}-company`}
+          type="text"
+          name="company"
+          tabIndex={-1}
+          autoComplete="off"
+          value={company}
+          onChange={(event) => setCompany(event.target.value)}
+        />
+      </div>
+
       <div className="fvp-submit">
-        <button type="submit" className="session-request">
-          {copy.submit} <Arrow />
+        <button type="submit" className="session-request" aria-disabled={sending || undefined}>
+          {sending ? copy.sending : copy.submit} <Arrow />
         </button>
         {/* Always present, so an error summary is announced and the layout
             does not move when it appears. */}
         <p className="fvp-summary" role="alert">
-          {hasErrors ? copy.errorSummary : ""}
+          {hasErrors ? copy.errorSummary : failed ? copy.failed : ""}
         </p>
       </div>
 

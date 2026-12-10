@@ -75,13 +75,19 @@ export const contactPage = {
     privacyLead: "How we handle your details:",
     privacy: { label: "Privacy Policy", href: "/privacy/" },
     errorSummary: "Please check the highlighted fields.",
-    /** After a valid submission, in this layout preview. */
+    /** On the button while the request is on its way. */
+    sending: "Sending your request",
+    /** Under the button when the request could not be stored: what was typed
+        stays in the form. */
+    failed: "We could not send your request just now. Please try again, or WhatsApp us instead.",
+    /** After the request is stored (api/visit-request.ts). */
     sent: {
-      tag: "Preview only",
-      heading: "This is how the confirmation will look",
-      body: "Nothing has been sent or stored. In the live site this message confirms that the request reached the outlet, and reminds the visitor that it is not yet a confirmed appointment.",
+      /** The local dev server only: it has no /api, so nothing is sent. */
+      localTag: "Local preview: nothing was sent",
+      heading: "We have your visit request",
+      body: "Your outlet will write back to arrange a service, date and time with you. Until then, this is not yet a confirmed appointment.",
       summary: "Your request",
-      edit: "Edit request",
+      again: "Send another request",
     },
     /** Other ways to reach the outlet, on the green beneath the form. */
     otherWays: {
