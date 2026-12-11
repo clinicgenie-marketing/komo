@@ -1,0 +1,793 @@
+/* ===========================================================================
+ * The Unfolding Collection V1.0: the treatment catalogue on /treatments/
+ * (src/sections/TreatmentCollection.tsx; the design record is
+ * instructions/components/UNFOLDING_COLLECTION.md).
+ *
+ * Everything here is scoped to .uc. Colours, type, the fine rules between
+ * treatments (.tp-entry) and the links are the page's and the site's own
+ * (treatments-page.css, index.css, palette-ivory.css): no new tokens.
+ *
+ *   Closed, wide   .uc-stage is a 12-column grid: an uneven collage.
+ *   Open, wide     .uc-stage[data-open]: a row of four small photographs,
+ *                  the line's band, then the open category's spread.
+ *   Stacked        760px and under: one column; a category's treatments
+ *                  unfold beneath its photograph.
+ *
+ * The photographs travel between those layouts by transform (motion's
+ * layout animation, in the component). What is here: where everything
+ * rests, the hover, the line, and the arrival of the words.
+ * ======================================================================== */
+.uc {
+  /* The site's photograph corner (outlet-page.css, --op-radius). */
+  --uc-radius: 24px;
+  --uc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The calm ease, in and out (index.css, --btn-rise-ease). */
+  --uc-move: cubic-bezier(0.45, 0, 0.25, 1);
+  /* The fine line and the quiet dots: Olive Green. */
+  --uc-quiet: var(--water-ritual, var(--green));
+  --uc-rule: rgb(from var(--green) r g b / 0.16);
+  /* Between a photograph's edge and its dot: the collage's line turns
+     close beside each photograph (the owner's drawing). */
+  --uc-reach: 8px;
+  /* Open: the band the line crosses, between the row and the spread. The
+     line is the trial collection's arch, which falls 16px for every 600px
+     of the page's width from each dot: the band holds the dots (--uc-dot
+     below the row), that fall, and clear space above the spread. */
+  --uc-dot: 14px;
+  --uc-band: calc(var(--uc-dot) + 100vw * 16 / 600 + 22px);
+  /* Open: between the photograph and its treatments. */
+  --uc-gutter: clamp(40px, 6vw, 88px);
+  /* Open: the height of the row's small photographs. */
+  --uc-small: clamp(72px, 7.5vw, 104px);
+  --uc-col: clamp(12px, 2vw, 24px);
+  /* Its own ground, so the maidenhair is multiplied onto the cream. */
+  background: var(--warm-ivory);
+  isolation: isolate;
+  /* The page keeps its own place while the gallery rearranges: the
+     component decides where it rests. */
+  overflow-anchor: none;
+  overflow-x: clip;
+  position: relative;
+}
+
+/* A soft light behind the collage (the backlighting), on the cream. */
+.uc::before {
+  background:
+    radial-gradient(
+      ellipse 46% 34% at 72% 18%,
+      rgb(from var(--soft-cream) r g b / 0.9),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 30% at 22% 70%,
+      rgb(from var(--soft-cream) r g b / 0.7),
+      transparent 70%
+    );
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -2;
+}
+
+.uc-inner {
+  margin-inline: auto;
+  max-width: calc(var(--tp-max, 1200px) + 2 * var(--pad));
+  padding: clamp(40px, 7vh, 80px) var(--pad) clamp(40px, 8vh, 88px);
+}
+
+/* As the page hero's eyebrow (index.css, .hero-eyebrow). */
+.uc-eyebrow {
+  color: var(--uc-quiet);
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  margin-bottom: clamp(24px, 4vh, 44px);
+  text-transform: uppercase;
+}
+
+/* ---- The botanical ground: maidenhair at two outer edges, as the
+   Destination Gallery's (destination-gallery.css, .dg-fern): toned to the
+   muted greens, softened, and faded out well before the photographs. ---- */
+.uc-fern {
+  aspect-ratio: 5 / 4;
+  background-repeat: no-repeat;
+  background-size: 240% auto;
+  filter: saturate(0.45) brightness(1.06) blur(1.5px);
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+  pointer-events: none;
+  position: absolute;
+  width: clamp(200px, 30vw, 500px);
+  z-index: -1;
+}
+
+.uc-fern--top {
+  background-position: 100% 0;
+  -webkit-mask-image: radial-gradient(ellipse 100% 50% at 100% 50%, #000 20%, transparent 96%);
+  mask-image: radial-gradient(ellipse 100% 50% at 100% 50%, #000 20%, transparent 96%);
+  right: 0;
+  top: clamp(8px, 3vh, 40px);
+}
+
+.uc-fern--foot {
+  background-position: 0 100%;
+  bottom: clamp(24px, 8vh, 96px);
+  left: 0;
+  -webkit-mask-image: radial-gradient(ellipse 100% 50% at 0 50%, #000 20%, transparent 96%);
+  mask-image: radial-gradient(ellipse 100% 50% at 0 50%, #000 20%, transparent 96%);
+}
+
+/* ---- The stage and the line ---- */
+.uc-stage {
+  position: relative;
+}
+
+.uc-line {
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 0.15s ease;
+  width: 100%;
+  z-index: 0;
+}
+
+/* The site's organic line (destination-gallery.css, .dg-line-path). Each
+   layout's line is a new element, so it is drawn in again. */
+.uc-line path {
+  animation: uc-draw 0.4s var(--uc-move) 0.2s backwards;
+  fill: none;
+  stroke: var(--uc-quiet);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  stroke-opacity: 0.55;
+  stroke-width: 1.2;
+}
+
+.uc-line .uc-line-branch {
+  animation-delay: 0.35s;
+}
+
+@keyframes uc-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* A choice is being acknowledged: the old line withdraws. */
+.uc[data-busy] .uc-line {
+  opacity: 0;
+}
+
+/* ---- A category ---- */
+.uc-item {
+  /* Its dot is placed by its own width (cqw). */
+  container-type: inline-size;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* The chosen photograph passes over the others on its way. */
+.uc-item:is([data-open], [data-arriving]) {
+  z-index: 3;
+}
+
+.uc-item[data-returned] {
+  z-index: 2;
+}
+
+/* The frame. The picture inside (.uc-cover) is sized from the frame's own
+   box (cqw / cqh) to cover it at the picture's own proportions, held at its
+   focal point: an element with a true shape, so when the frame changes
+   shape in flight the picture is moved and scaled, never stretched. */
+.uc-photo {
+  aspect-ratio: var(--uc-ar);
+  border-radius: var(--uc-radius);
+  container-type: size;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.uc-cover {
+  --uc-w: max(100cqw, 100cqh * var(--uc-nr));
+  --uc-h: max(100cqh, 100cqw / var(--uc-nr));
+  height: var(--uc-h);
+  left: calc((100cqw - var(--uc-w)) * var(--uc-fx));
+  position: absolute;
+  top: calc((100cqh - var(--uc-h)) * var(--uc-fy));
+  width: var(--uc-w);
+}
+
+.uc-cover img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.9s var(--uc-ease);
+  width: 100%;
+}
+
+/* The frost: a breath of cream over a closed photograph, lifted when the
+   category is pointed at, focused or open. Colour only (no blur). */
+.uc-photo::after {
+  background: linear-gradient(
+    180deg,
+    rgb(from var(--warm-ivory) r g b / 0.24),
+    rgb(from var(--warm-ivory) r g b / 0.12)
+  );
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 0.5s ease;
+}
+
+/* The dot on the line. */
+.uc-anchor {
+  background: var(--uc-quiet);
+  border-radius: 50%;
+  height: 7px;
+  pointer-events: none;
+  position: absolute;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.35s ease,
+    scale 0.35s var(--uc-ease);
+  width: 7px;
+  z-index: 2;
+}
+
+/* The number, the name (the category's control), the count and the sign. */
+.uc-label {
+  /* The name's size: the number and the sign are set level with its first
+     line. */
+  --uc-name: clamp(22px, 2.1vw, 30px);
+  --uc-name-line: var(--leading-title);
+  align-items: start;
+  column-gap: 14px;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding-top: 16px;
+}
+
+.uc-no {
+  color: var(--uc-quiet);
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  line-height: calc(var(--uc-name) * var(--uc-name-line));
+}
+
+.uc-title {
+  font-size: var(--uc-name);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--uc-name-line);
+}
+
+.uc-toggle {
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 0;
+  text-align: left;
+  transition: translate 0.4s var(--uc-ease);
+}
+
+.uc-toggle:focus-visible {
+  outline: 2px solid var(--focus-bronze, var(--green));
+  outline-offset: 4px;
+}
+
+.uc-count {
+  font-size: 14px;
+  grid-column: 2;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+.uc-sign {
+  color: var(--green);
+  fill: none;
+  flex: none;
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  height: 20px;
+  margin-top: calc((var(--uc-name) * var(--uc-name-line) - 20px) / 2);
+  opacity: 0.7;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.2;
+  transition:
+    opacity 0.3s ease,
+    rotate 0.5s var(--uc-ease);
+  width: 20px;
+}
+
+/* The close control: the same sign, turned to a cross, with its word. */
+.uc-close {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 100px;
+  color: var(--green);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  gap: 8px;
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  letter-spacing: 0.04em;
+  min-height: 44px;
+  padding: 0 4px;
+}
+
+.uc-close .uc-sign {
+  margin-top: 0;
+  opacity: 1;
+  rotate: 45deg;
+}
+
+.uc-close:focus-visible {
+  outline: 2px solid var(--focus-bronze, var(--green));
+  outline-offset: 2px;
+}
+
+/* ---- Pointed at, focused, chosen: the photograph clears and grows by 4%
+   inside its frame, the dot lights with a quiet halo, the sign turns. No
+   box changes size. ---- */
+.uc-item:is([data-open], [data-arriving]) .uc-photo::after,
+.uc-item:has(.uc-toggle:focus-visible) .uc-photo::after {
+  opacity: 0;
+}
+
+.uc-item:is([data-open], [data-arriving]) .uc-anchor,
+.uc-item:has(.uc-toggle:focus-visible) .uc-anchor {
+  background: var(--green);
+  box-shadow: 0 0 0 7px rgb(from var(--green) r g b / 0.12);
+  scale: 1.15;
+}
+
+.uc-item:not([data-open]):has(.uc-toggle:focus-visible) .uc-cover img {
+  scale: 1.04;
+}
+
+.uc-item:has(.uc-toggle:focus-visible) .uc-label > .uc-sign {
+  opacity: 1;
+  rotate: 90deg;
+}
+
+@media (hover: hover) {
+  .uc-item:has(:is(.uc-photo, .uc-label):hover) .uc-photo::after {
+    opacity: 0;
+  }
+
+  .uc-item:has(:is(.uc-photo, .uc-label):hover) .uc-anchor {
+    background: var(--green);
+    box-shadow: 0 0 0 7px rgb(from var(--green) r g b / 0.12);
+    scale: 1.15;
+  }
+
+  .uc-item:not([data-open]):has(:is(.uc-photo, .uc-label):hover) .uc-cover img {
+    scale: 1.04;
+  }
+
+  .uc-item:not([data-open]):has(:is(.uc-photo, .uc-label):hover) .uc-label > .uc-sign {
+    opacity: 1;
+    rotate: 90deg;
+  }
+
+  .uc-item:not([data-open]):has(:is(.uc-photo, .uc-label):hover) .uc-toggle {
+    translate: 3px 0;
+  }
+
+  .uc-close:hover .uc-sign {
+    rotate: 135deg;
+  }
+}
+
+/* ---- The treatments ---- */
+.uc-intro {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: var(--leading-copy);
+  max-width: 34em;
+}
+
+.uc .uc-entries {
+  margin-top: clamp(16px, 2.6vh, 28px);
+}
+
+.uc-entry {
+  position: relative;
+}
+
+.uc .uc-more {
+  margin-top: 10px;
+}
+
+.uc .tp-note {
+  margin-top: clamp(40px, 7vh, 72px);
+}
+
+/* ===========================================================================
+ * Wide screens
+ * ======================================================================== */
+@media (min-width: 761px) {
+  /* ---- Closed: the collage. Three rows, left and right by turns, each
+     photograph its own size and shape, the right-hand one lower in the
+     first row and higher in the second. The space between left and right
+     is the line's. ---- */
+  .uc-stage {
+    align-items: start;
+    column-gap: var(--uc-col);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: clamp(40px, 5vw, 64px);
+  }
+
+  .uc-item[data-k="1"] {
+    grid-column: 1 / span 5;
+  }
+
+  .uc-item[data-k="2"] {
+    grid-column: 7 / span 6;
+    margin-top: clamp(48px, 8vw, 104px);
+  }
+
+  .uc-item[data-k="3"] {
+    grid-column: 2 / span 4;
+    margin-top: clamp(24px, 4vw, 56px);
+  }
+
+  .uc-item[data-k="4"] {
+    grid-column: 8 / span 4;
+  }
+
+  .uc-item[data-k="5"] {
+    grid-column: 4 / span 9;
+  }
+
+  /* The dots: close beside each photograph, where the line turns (how far
+     down: --uc-at, set by the component); the last where the line comes to
+     rest on the wide photograph's upper edge. */
+  .uc-item:is([data-k="1"], [data-k="3"]) .uc-anchor {
+    left: calc(100% + var(--uc-reach) - 3.5px);
+    top: calc(100cqw / var(--uc-ar) * var(--uc-at) - 3.5px);
+  }
+
+  .uc-item:is([data-k="2"], [data-k="4"]) .uc-anchor {
+    right: calc(100% + var(--uc-reach) - 3.5px);
+    top: calc(100cqw / var(--uc-ar) * var(--uc-at) - 3.5px);
+  }
+
+  .uc-item[data-k="5"] .uc-anchor {
+    left: calc(28.3% - 3.5px);
+    top: calc(-1 * var(--uc-reach) - 3.5px);
+  }
+
+  /* A closed category shows no treatments (they stay in the page). */
+  .uc-item:not([data-open]) .uc-panel {
+    display: none;
+  }
+
+  /* ---- Open: the row, the band, the spread ---- */
+  .uc-stage[data-open] {
+    align-items: stretch;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto var(--uc-band) auto;
+    row-gap: 0;
+  }
+
+  .uc-stage[data-open] .uc-item {
+    grid-column: auto;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  /* The row: each photograph small, at one height and its own width. */
+  .uc-stage[data-open] .uc-item:not([data-open]) .uc-photo {
+    aspect-ratio: auto;
+    height: var(--uc-small);
+    width: min(100%, var(--uc-small) * var(--uc-ar));
+  }
+
+  /* Their names a size smaller: the row is the way to the other four. */
+  .uc-stage[data-open] .uc-item:not([data-open]) .uc-label {
+    --uc-name: clamp(18px, 1.6vw, 22px);
+    column-gap: 10px;
+    padding-top: 12px;
+  }
+
+  .uc-stage[data-open] .uc-item:not([data-open]) .uc-count {
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  .uc-stage[data-open] .uc-item:not([data-open]) .uc-anchor {
+    bottom: calc(-1 * var(--uc-dot) - 3.5px);
+    left: 4px;
+    right: auto;
+    top: auto;
+  }
+
+  /* The spread: the photograph (45) and the words (55). */
+  .uc-stage[data-open] .uc-item[data-open] {
+    align-items: start;
+    column-gap: var(--uc-gutter);
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    grid-template-columns: minmax(0, 0.45fr) minmax(0, 0.55fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .uc-item[data-open] .uc-photo {
+    aspect-ratio: 4 / 5;
+    cursor: default;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    /* With the row above it, the whole photograph in one screen. */
+    max-height: clamp(340px, 100svh - 350px, 660px);
+  }
+
+  .uc-item[data-open] .uc-label {
+    --uc-name: clamp(30px, 3.2vw, 46px);
+    --uc-name-line: var(--leading-display);
+    cursor: default;
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 0;
+  }
+
+  .uc-item[data-open] .uc-count {
+    margin-top: 8px;
+  }
+
+  .uc-item[data-open] .uc-panel {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: clamp(20px, 3vh, 32px);
+  }
+
+  /* The chosen dot: on the band, over the space between the photograph and
+     its treatments; the line comes down from it. */
+  .uc-stage[data-open] .uc-item[data-open] .uc-anchor {
+    bottom: auto;
+    left: calc((100% - var(--uc-gutter)) * 0.45 + var(--uc-gutter) / 2 - 3.5px);
+    right: auto;
+    /* --uc-drop: how far below the row's dots the line lies here (set by
+       the component from the line it has drawn). */
+    top: calc(var(--uc-dot) - var(--uc-band) - 3.5px + var(--uc-drop, 0px));
+  }
+
+  /* A small dot on that line beside each treatment. */
+  .uc-item[data-open] .uc-entry::before {
+    background: var(--uc-quiet);
+    border-radius: 50%;
+    content: "";
+    height: 5px;
+    left: calc(var(--uc-gutter) / -2 - 2.5px);
+    position: absolute;
+    top: calc(clamp(16px, 2.4vh, 22px) + clamp(19px, 1.5vw, 23px) * 0.625 - 2.5px);
+    width: 5px;
+  }
+}
+
+/* ---- Wide screens, with motion: the acknowledgement and the arrival of
+   the words (the photographs' own travel is the component's). ---- */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  /* 0 - 150ms: the words that are about to move, or to go, fade. */
+  .uc-item[data-leaving] :is(.uc-label, .uc-panel),
+  .uc-item[data-arriving] .uc-label {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  /* The other dots withdraw with the line; the chosen dot stays lit while
+     the choice is acknowledged. Once the photographs travel no dot is
+     shown (none crosses a photograph), and each comes back with the line
+     where it now belongs (data-turn alternates, so this runs each time). */
+  .uc[data-busy] .uc-item:not([data-arriving]) .uc-anchor {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .uc-stage[data-turn="0"] .uc-anchor {
+    animation: uc-dot-even 0.3s ease 0.4s backwards;
+  }
+
+  .uc-stage[data-turn="1"] .uc-anchor {
+    animation: uc-dot-odd 0.3s ease 0.4s backwards;
+  }
+
+  /* 450 - 850ms: the open category's name, then its introduction, its
+     treatments in turn and its link. The category that has just closed has
+     its name back the same way, once its photograph has landed. */
+  .uc-item[data-open] .uc-label {
+    animation: uc-arrive 0.4s var(--uc-ease) 0.28s backwards;
+  }
+
+  /* (Its own keyframes: the same name would not run a second time.) */
+  .uc-item[data-returned] .uc-label {
+    animation: uc-return 0.36s var(--uc-ease) 0.44s backwards;
+  }
+
+  .uc-item[data-open] :is(.uc-intro, .uc-entry, .uc-more) {
+    animation: uc-arrive 0.36s var(--uc-ease) calc(0.32s + var(--i, 0) * 45ms) backwards;
+  }
+
+  .uc-item[data-open] .uc-entry::before {
+    animation: uc-arrive 0.3s ease calc(0.5s + var(--i, 0) * 45ms) backwards;
+  }
+}
+
+@keyframes uc-dot-even {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes uc-dot-odd {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes uc-arrive {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@keyframes uc-return {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+/* ===========================================================================
+ * Stacked (760px and under): one column. Photograph, name and count; the
+ * treatments unfold directly beneath, and the categories after move down.
+ * The line runs down the page's left margin, a dot level with each name.
+ * ======================================================================== */
+@media (max-width: 760px) {
+  .uc-inner {
+    padding-block: 40px 48px;
+  }
+
+  .uc-eyebrow {
+    margin-bottom: 24px;
+  }
+
+  .uc-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  /* Each photograph its own crop; every other one a little narrower, set
+     to the right. */
+  .uc-photo {
+    aspect-ratio: var(--uc-ar-m);
+    margin-left: auto;
+    width: calc(100% * var(--uc-pw));
+  }
+
+  .uc-label {
+    --uc-name: 24px;
+    /* A comfortable target: the whole row. */
+    min-height: 48px;
+  }
+
+  .uc-close {
+    margin-top: -8px;
+  }
+
+  .uc-anchor {
+    left: calc(var(--pad) / -2 - 3.5px);
+    top: calc(
+      100cqw * var(--uc-pw) / var(--uc-ar-m) + 16px + 24px * var(--leading-title) / 2 - 3.5px
+    );
+  }
+
+  /* The unfolding: the panel's one row opens from nothing to its content's
+     height (as the FAQ accordion's, faq-accordion.css). */
+  .uc-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s var(--uc-move);
+  }
+
+  .uc-item[data-open] .uc-panel {
+    grid-template-rows: 1fr;
+  }
+
+  .uc-clip {
+    min-height: 0;
+    overflow: hidden;
+    transition: visibility 0s 0.5s;
+    visibility: hidden;
+  }
+
+  .uc-item[data-open] .uc-clip {
+    transition-delay: 0s;
+    visibility: visible;
+  }
+
+  .uc-panel-inner {
+    padding-top: 16px;
+  }
+
+  /* The mobile copy width (index.css, --copy-w: 90% of the inner width),
+     for the introduction; the treatments use the full width. */
+  .uc-intro {
+    max-width: min(100%, var(--copy-w, 100%));
+  }
+
+  .uc .uc-entries {
+    margin-top: 16px;
+  }
+
+  .uc .tp-note {
+    margin-top: 40px;
+  }
+
+  .uc-fern {
+    opacity: 0.45;
+  }
+
+  /* Small tablets, upright (601 to 760px): the same column, every
+     photograph cropped wide so none is taller than the screen allows. */
+  @media (min-width: 601px) {
+    .uc-photo {
+      aspect-ratio: max(var(--uc-ar-m), 1.7);
+    }
+
+    .uc-anchor {
+      top: calc(
+        100cqw * var(--uc-pw) / max(var(--uc-ar-m), 1.7) + 16px + 24px * var(--leading-title) / 2 -
+          3.5px
+      );
+    }
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .uc-item[data-open] :is(.uc-intro, .uc-entry, .uc-more) {
+    animation: uc-arrive 0.36s var(--uc-ease) calc(0.16s + var(--i, 0) * 45ms) backwards;
+  }
+}
+
+/* ---- Reduced motion: every state at once ---- */
+@media (prefers-reduced-motion: reduce) {
+  .uc-line,
+  .uc-line path,
+  .uc-photo::after,
+  .uc-cover img,
+  .uc-anchor,
+  .uc-sign,
+  .uc-toggle,
+  .uc-panel,
+  .uc-clip {
+    animation: none;
+    transition: none;
+  }
+
+  .uc-item .uc-cover img {
+    scale: none;
+  }
+}

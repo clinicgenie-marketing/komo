@@ -51,6 +51,11 @@ export default {
     relaxation: "放松护理服务",
     menu: "菜单",
     ambience: "：瀑布水声",
+    collection: {
+      count: ["", "一项护理", "两项护理", "三项护理", "四项护理"],
+      close: "收起",
+      closeNamed: "收起{name}",
+    },
     minutes: "{n} 分钟",
     ofTotal: "第 {n} 项，共 {total} 项",
     step: "第 {n} 步，共 {total} 步：",

@@ -23,7 +23,7 @@
  *              which scrolls into place beneath it (no shrinking)
  * Over the full-screen photograph (≈0.30–0.70) a caption answers the
  * visitor's problem with its solution: the concern they chose, then
- * "Scalp Care" or "Scalp Spa" in the middle of the screen. The caption holds
+ * "Scalp Care" or "Scalp SPA" in the middle of the screen. The caption holds
  * at full strength for an extra HOLD_SVH of scroll: the spacer is that much
  * taller, and `stretchHold` maps that room onto a pause at HOLD_AT, so the
  * zoom and fade keep their pace. On the way down it also lingers there for
@@ -75,7 +75,7 @@ function stretchHold(p: number, extra: number) {
 }
 
 /** The solution named in the middle of the screen, by session category. */
-const SOLUTION: Record<SessionCategory, string> = { scalp: "Scalp Care", spa: "Scalp Spa" };
+const SOLUTION: Record<SessionCategory, string> = { scalp: "Scalp Care", spa: "Scalp SPA" };
 
 type Box = { l: number; t: number; w: number; h: number; rx: number; ry: number; rb: number };
 
@@ -125,7 +125,18 @@ export function MirrorHandover({ still }: { still: boolean }) {
     const solution = solutionRef.current;
     const mirrorList = document.querySelector<HTMLElement>(".mirrors");
     const strip = document.querySelector<HTMLElement>(".sessions-strip");
-    if (still || !frame || !img || !veil || !caption || !problem || !solution || !mirrorList || !strip) return;
+    if (
+      still ||
+      !frame ||
+      !img ||
+      !veil ||
+      !caption ||
+      !problem ||
+      !solution ||
+      !mirrorList ||
+      !strip
+    )
+      return;
 
     const mirrorEls = () => Array.from(document.querySelectorAll<HTMLElement>(".mirror"));
     const panelEls = () => Array.from(document.querySelectorAll<HTMLElement>(".session-panel"));
@@ -276,8 +287,7 @@ export function MirrorHandover({ still }: { still: boolean }) {
       const range = self.end - self.start;
       return range > 0 ? Math.min(4, (HOLD_SVH * window.innerHeight) / range) : 0;
     };
-    const sequenceProgress = (self: ScrollTrigger) =>
-      stretchHold(self.progress, holdExtra(self));
+    const sequenceProgress = (self: ScrollTrigger) => stretchHold(self.progress, holdExtra(self));
 
     // Linger: once per downward pass, hold the page inside the caption's
     // hold for LINGER_MS before it may scroll on.

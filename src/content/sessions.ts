@@ -63,7 +63,7 @@ export const sessions: Session[] = [
     focus: "60% 35%",
   },
   {
-    name: "Aromatic Waterfall Scalp Spa",
+    name: "Aromatic Waterfall Relaxing Scalp SPA",
     short: "Waterfall",
     category: "spa",
     summary: "Rhythmic massage at the basin.",
@@ -80,7 +80,7 @@ export const sessions: Session[] = [
     focus: "66% 45%",
   },
   {
-    name: "Meridian Hydro Restoring Scalp Spa",
+    name: "Meridian Hydro Restoring Scalp SPA",
     short: "Meridian",
     category: "spa",
     summary: "Focused pressure and gua sha.",

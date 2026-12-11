@@ -17,7 +17,12 @@
  */
 import { localise, tr } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
-import { TREATMENT_PAGES, type TreatmentId } from "@/content/treatments";
+import {
+  OFFICIAL_NAMES,
+  TREATMENT_PAGES,
+  menuSession,
+  type TreatmentId,
+} from "@/content/treatments";
 
 export const CONCERN_DISCOVERY = {
   eyebrow: "Understanding your needs",
@@ -96,7 +101,9 @@ export type Relaxation = {
 
 /** The AI illustration note, shown with every scalp close-up (none is
     shown at present: no concern has a `closeUp`). */
-export const CLOSE_UP_NOTE = tr("This close up is an AI illustration. During a scalp consultation, the image on screen is of your own scalp.");
+export const CLOSE_UP_NOTE = tr(
+  "This close up is an AI illustration. During a scalp consultation, the image on screen is of your own scalp.",
+);
 
 /** A visit request for one named service (the form's own parameters:
     src/pages/FirstVisit.tsx). */
@@ -209,12 +216,13 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
         id: "meridian",
         toggle: "Gua sha",
         ritual: "The Touch Ritual",
-        name: "Meridian Hydro Restoring Scalp Spa",
-        minutes: 60,
+        // Name and duration: the treatment menu (src/content/treatments.ts).
+        name: menuSession("meridian-hydro-restoring-scalp-spa").name,
+        minutes: menuSession("meridian-hydro-restoring-scalp-spa").minutes!,
         body: "An hour that is fully yours. A meridian head massage, hydrating micro mist and gentle gua sha, from your temples to your crown.",
         cta: {
           label: "Request Meridian Scalp Gua Sha",
-          href: requestHref("Meridian Hydro Restoring Scalp Spa"),
+          href: requestHref(OFFICIAL_NAMES["meridian-hydro-restoring-scalp-spa"]),
         },
         image: images.sessions.meridian,
         focus: "50% 45%",
@@ -223,12 +231,12 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
         id: "waterfall",
         toggle: "Waterfall",
         ritual: "The Water Ritual",
-        name: "Aromatic Waterfall Relaxing Scalp Spa",
-        minutes: 50,
+        name: menuSession("aromatic-waterfall-relaxing-scalp-spa").name,
+        minutes: menuSession("aromatic-waterfall-relaxing-scalp-spa").minutes!,
         body: "Warm water flowing through your hair, an aromatic scalp massage and soft steam. A head spa moment that asks only that you rest.",
         cta: {
           label: "Request Waterfall Scalp Spa",
-          href: requestHref("Aromatic Waterfall Relaxing Scalp Spa"),
+          href: requestHref(OFFICIAL_NAMES["aromatic-waterfall-relaxing-scalp-spa"]),
         },
         // The close-up: her face and the falling water (the owner,
         // 10 December 2026).

@@ -559,7 +559,7 @@ export default {
     "我想要温暖的",
   "head massage":
     "瀑布式头部按摩",
-  "Choose Aromatic Waterfall Relaxing Scalp Spa for aromatherapy, waterfall massage and warm steam at the basin.":
+  "Choose Aromatic Waterfall Relaxing Scalp SPA for aromatherapy, waterfall massage and warm steam at the basin.":
     "选择芳香瀑布舒缓头皮 SPA，在洗发台享受芳香疗法、瀑布式按摩与温热蒸汽。",
   "50 minutes":
     "50 分钟",
@@ -795,7 +795,7 @@ export default {
     "经络水润修护头皮 SPA 结合经络头部按摩、保湿微雾与头皮刮痧，单次 60 分钟 S$368。Waterfall 为 50 分钟，包括温水按摩与蒸汽。",
   "Ask your KOMO outlet about Meridian":
     "向您的 KOMO 门店咨询 Meridian",
-  "Request Aromatic Waterfall Relaxing Scalp Spa at KOMO":
+  "Request Aromatic Waterfall Relaxing Scalp SPA at KOMO":
     "在 KOMO 预约芳香瀑布舒缓头皮 SPA",
   "Choose the KOMO outlet that suits you best. Your voucher holds the Waterfall price, and our team will be in touch to confirm your appointment.":
     "选择最适合您的 KOMO 门店。您的体验券保留 Waterfall 的优惠价，我们的团队会尽快与您联系确认预约。",
@@ -991,8 +991,8 @@ export default {
     "可另行选购，用于居家头发护理。280 毫升 S$65。",
   "Which KOMO head spa includes scalp gua sha?":
     "KOMO 哪一款头部水疗包含头皮刮痧？",
-  "Settle into Meridian Hydro Restoring Scalp Spa for a meridian head massage, scalp gua sha and a fine, hydrating mist. The 60-minute ritual is S$368 à la carte.":
-    "在 Meridian Hydro Restoring Scalp Spa 中放松身心，享受经络头部按摩、头皮刮痧与细腻的补水喷雾。60 分钟的护理单次价格为 S$368。",
+  "Settle into Meridian Hydro Restoring Scalp SPA for a meridian head massage, scalp gua sha and a fine, hydrating mist. The 60-minute ritual is S$368 à la carte.":
+    "在经络水润修护头皮 SPA 中放松身心，享受经络头部按摩、头皮刮痧与细腻的补水喷雾。60 分钟的护理单次价格为 S$368。",
   "If you prefer warm water massage and steam, explore the 50-minute Waterfall session.":
     "如果您更喜欢温水按摩与蒸汽，可了解 50 分钟的 Waterfall 护理。",
   "Ask about Meridian at your outlet":
@@ -1159,12 +1159,14 @@ export default {
     "Advanced 或 Moisturising Cuticle 首次体验",
   "Choose one of four targeted scalp care options with your consultant.":
     "与顾问一起从四种专项头皮护理选项中选择其一。",
-  "Over 60 minutes, the session moves through ten steps, from scalp acupressure relaxation and a dual purifying cleanse to targeted scalp essence care and a calming finishing ritual. The care chosen for your scalp guides each one.":
-    "60 分钟的护理共有十个步骤，从头皮穴位按压放松、双重净化清洁，到专项头皮精华护理与安神舒缓的收尾仪式。每一步都依照为您头皮选择的护理方向进行。",
+  "Over 60 minutes, the session moves through nine steps, from scalp acupressure relaxation and a dual purifying cleanse to targeted scalp essence care and a calming finishing ritual. The care chosen for your scalp guides each one.":
+    "60 分钟的护理共有九个步骤，从头皮穴位按压放松、双重净化清洁，到专项头皮精华护理与安神舒缓的收尾仪式。每一步都依照为您头皮选择的护理方向进行。",
   "The treatment, step by step":
     "护理步骤",
-  "Ten steps in 60 minutes":
-    "60 分钟，十个步骤",
+  "Nine steps in 60 minutes":
+    "60 分钟，九个步骤",
+  "Seven steps in 45 minutes":
+    "45 分钟，七个步骤",
   "Scalp Acupressure Relaxation":
     "头皮穴位按压放松",
   "Dual Purifying Cleanse":
@@ -1225,7 +1227,7 @@ export default {
     "焦虑",
   "Poor Sleep":
     "睡眠不佳",
-  "A soothing and restorative scalp spa designed to release your tension and calm your senses.":
+  "A soothing and restorative scalp SPA designed to release your tension and calm your senses.":
     "一场舒缓而修复的头皮水疗，为释放紧绷、安抚身心而设。",
   "The session":
     "护理过程",
@@ -1279,7 +1281,7 @@ export default {
     "滋润毛鳞片护发",
   "Aromatic Waterfall":
     "芳香瀑布",
-  "Relaxing Scalp Spa":
+  "Relaxing Scalp SPA":
     "舒缓头皮 SPA",
   "Moisturising Cuticle":
     "滋润毛鳞片",
@@ -1343,4 +1345,31 @@ export default {
     "了解深层头皮护理",
   "Explore Scalp SPA":
     "了解头部 SPA",
+  "Explore Featured Treatments":
+    "了解特色护理",
+  // The official treatment content (docs/content/KOMO_Treatment_Content.csv,
+  // 11 December 2026): the category descriptions and treatment statements
+  // shown on /zh/treatments/, and Signature's concerns.
+  "A foundational scalp-balancing system designed to reset your micro-ecology, restore comfort, and bring your scalp back into daily rhythm.":
+    "一套基础的头皮平衡护理，为重整头皮微生态、恢复舒适而设，让头皮回到日常的节奏。",
+  "Sensory, water-based scalp SPAs designed to relieve tension, soften emotional stress, and restore inner stillness.":
+    "以水为媒、注重感官体验的头皮 SPA，为舒缓紧绷、柔化情绪压力而设，让内心重归宁静。",
+  "Targeted hair repair designed to renew softness, rebuild structure, and enhance moisture from cuticle to medulla.":
+    "针对性的头发修护，为重现柔软、重建结构而设，从毛鳞片到髓质层提升滋润。",
+  "Specialised treatments that detox, clarify and restore, helping both your scalp and your body return to a lighter, more balanced state.":
+    "净化、清透、修复的专项护理，帮助头皮与身体回到更轻盈、更平衡的状态。",
+  "A personalised balancing scalp treatment designed just for you.":
+    "专为您设计的个性化头皮平衡护理。",
+  "A nutrient-infusing treatment that targets the hair cortex to enhance strength, elasticity, and colour retention.":
+    "一款注入养分的护理，针对头发皮质层，提升强韧度、弹性与锁色力。",
+  "A deep repair treatment designed for dry, porous and fragile hair damaged by perming, colouring or heat styling.":
+    "一款深层修护护理，专为因烫发、染发或热造型而受损的干燥、多孔、脆弱发质而设。",
+  "A gentle yet effective pre-cleanse designed to dissolve your excess sebum, chemical residue, and buildup.":
+    "一款温和而有效的预清洁护理，为溶解多余油脂、化学残留与堆积物而设。",
+  "An exfoliating treatment designed to remove excess keratin and impurities to refine your scalp clarity and comfort.":
+    "一款去角质护理，为清除多余角质与杂质而设，让头皮更清爽、更舒适。",
+  "Basic Balancing":
+    "基础平衡",
+  "Microbiome Care":
+    "微生态护理",
 } as Record<string, string>;

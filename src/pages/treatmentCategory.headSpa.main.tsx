@@ -1,4 +1,4 @@
-/* Entry for /treatments/scalp-spa/ (treatments/scalp-spa/index.html). */
+/* Entry for /treatments/head-spa/ (treatments/head-spa/index.html). */
 import React from "react";
 import ReactDOM from "react-dom/client";
 import "./fonts";
@@ -8,6 +8,6 @@ import { TreatmentCategoryPage } from "./TreatmentCategory";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <TreatmentCategoryPage page={treatmentSubpages.scalpSpa} />
+    <TreatmentCategoryPage page={treatmentSubpages.headSpa} />
   </React.StrictMode>,
 );

@@ -152,12 +152,15 @@ export const SITE_PAGES: SitePage[] = [
     key: "treatmentsDeepScalpCare",
     launch: 2,
   },
+  // The site plan's name and address (the owner, 11 December 2026): the
+  // menu's Scalp SPA category, at /treatments/scalp-spa/ until then
+  // (redirected: vercel.json).
   {
     code: "P003c",
-    name: "Scalp Spa",
-    path: "/treatments/scalp-spa/",
-    entry: "treatments/scalp-spa/index.html",
-    key: "treatmentsScalpSpa",
+    name: "Head Spa",
+    path: "/treatments/head-spa/",
+    entry: "treatments/head-spa/index.html",
+    key: "treatmentsHeadSpa",
     launch: 2,
   },
   {
@@ -166,6 +169,16 @@ export const SITE_PAGES: SitePage[] = [
     path: "/treatments/hair-care/",
     entry: "treatments/hair-care/index.html",
     key: "treatmentsHairCare",
+    launch: 2,
+  },
+  // The menu's Featured Treatment category. Its copy is provisional (no
+  // brief yet: src/content/treatmentSubpages.ts).
+  {
+    code: "P003e",
+    name: "Featured Treatments",
+    path: "/treatments/featured-treatments/",
+    entry: "treatments/featured-treatments/index.html",
+    key: "treatmentsFeaturedTreatments",
     launch: 2,
   },
   {

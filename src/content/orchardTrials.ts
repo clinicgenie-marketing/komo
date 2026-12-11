@@ -6,8 +6,11 @@
  * COPY: docs/content/KOMO_Orchard_Trials.md, word for word, except the
  * three card descriptions, from "KOMO Homepage Concern Blocks Copy", and
  * the intro, the client's own words (both 8 December 2026). Do not alter
- * names, durations, prices, descriptions or the voucher conditions here
- * without an approved change to that document.
+ * prices, descriptions or the voucher conditions here without an approved
+ * change to that document. Each trial's name and duration are read from
+ * the treatment menu (src/content/treatments.ts, from
+ * docs/content/KOMO_Treatment_Content.csv, the latest official treatment
+ * content).
  *
  * Advanced Scalp Care replaces Signature in the set (the owner, 9 December
  * 2026): its card from the Advanced Scalp Care sheet, S$88 first visit,
@@ -16,7 +19,18 @@
  */
 import { localise } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
-import type { TreatmentId } from "@/content/treatments";
+import {
+  OFFICIAL_NAMES,
+  menuSession,
+  type SessionId,
+  type TreatmentId,
+} from "@/content/treatments";
+
+/** A trial's name and its compact duration ("45 min"), from the menu. */
+const fromMenu = (id: SessionId) => ({
+  name: menuSession(id).name,
+  duration: `${menuSession(id).minutes} min`,
+});
 
 export const ORCHARD_TRIALS = {
   heading: "Which KOMO trial is right for you?",
@@ -54,27 +68,25 @@ export const orchardTrialRequest = (category: TreatmentId, name: string) =>
 /** Signature Scalp Care: no longer one of the three trials, kept for the
     Signature page's own comparison (src/content/individualTreatments.ts). */
 export const signatureTrial: OrchardTrial = {
-    id: "signature",
-    duration: "45 min",
-    name: "Signature Scalp Care",
-    nameLines: ["Signature", "Scalp Care"],
-    description: "Six scalp treatment options, matched gently to how your scalp feels.",
-    trialPrice: "S$58 trial",
-    usualPrice: "Usual S$198",
-    image: images.sessions.signature,
-    focus: "60% 45%",
-    cta: {
-      label: "Choose Signature",
-      href: orchardTrialRequest("scalp-care", "Signature Scalp Care"),
-    },
-    page: "/treatments/scalp-care/signature/",
+  id: "signature",
+  ...fromMenu("signature-scalp-care"),
+  nameLines: ["Signature", "Scalp Care"],
+  description: "Six scalp treatment options, matched gently to how your scalp feels.",
+  trialPrice: "S$58 trial",
+  usualPrice: "Usual S$198",
+  image: images.sessions.signature,
+  focus: "60% 45%",
+  cta: {
+    label: "Choose Signature",
+    href: orchardTrialRequest("scalp-care", OFFICIAL_NAMES["signature-scalp-care"]),
+  },
+  page: "/treatments/scalp-care/signature/",
 };
 
 export const orchardTrials: OrchardTrial[] = [
   {
     id: "advanced",
-    duration: "60 min",
-    name: "Advanced Scalp Care",
+    ...fromMenu("advanced-scalp-care"),
     nameLines: ["Advanced", "Scalp Care"],
     description: "A targeted treatment for moderate to persistent scalp concerns.",
     trialPrice: "S$88 trial",
@@ -83,15 +95,14 @@ export const orchardTrials: OrchardTrial[] = [
     focus: "50% 45%",
     cta: {
       label: "Choose Advanced",
-      href: orchardTrialRequest("scalp-care", "Advanced Scalp Care"),
+      href: orchardTrialRequest("scalp-care", OFFICIAL_NAMES["advanced-scalp-care"]),
     },
     page: "/treatments/scalp-care/advanced/",
   },
   {
     id: "waterfall",
-    duration: "50 min",
-    name: "Aromatic Waterfall Relaxing Scalp Spa",
-    nameLines: ["Aromatic Waterfall", "Relaxing Scalp Spa"],
+    ...fromMenu("aromatic-waterfall-relaxing-scalp-spa"),
+    nameLines: ["Aromatic Waterfall", "Relaxing Scalp SPA"],
     description: "A head spa ritual of warm water, aromatherapy and gentle steam.",
     trialPrice: "S$58 trial",
     usualPrice: "Usual S$198",
@@ -100,14 +111,16 @@ export const orchardTrials: OrchardTrial[] = [
     focus: "58% 45%",
     cta: {
       label: "Choose Waterfall",
-      href: orchardTrialRequest("scalp-spa", "Aromatic Waterfall Relaxing Scalp Spa"),
+      href: orchardTrialRequest(
+        "scalp-spa",
+        OFFICIAL_NAMES["aromatic-waterfall-relaxing-scalp-spa"],
+      ),
     },
     page: "/treatments/head-spa/waterfall/",
   },
   {
     id: "moisturising-cuticle",
-    duration: "65 min",
-    name: "Moisturising Cuticle Hair Care",
+    ...fromMenu("moisturising-cuticle-hair-care"),
     nameLines: ["Moisturising Cuticle", "Hair Care"],
     description: "A frizzy hair treatment that brings comfort back to dry lengths.",
     trialPrice: "S$88 trial",
@@ -116,7 +129,7 @@ export const orchardTrials: OrchardTrial[] = [
     focus: "50% 50%",
     cta: {
       label: "Choose Moisturising Cuticle",
-      href: orchardTrialRequest("hair-care", "Moisturising Cuticle Hair Care"),
+      href: orchardTrialRequest("hair-care", OFFICIAL_NAMES["moisturising-cuticle-hair-care"]),
     },
     page: "/treatments/hair-care/moisturising-cuticle/",
   },

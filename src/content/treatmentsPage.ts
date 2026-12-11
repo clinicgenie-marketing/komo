@@ -5,9 +5,10 @@
  * layout approval; replace here after review. Link labels and destinations
  * follow docs/content/CTA_Destination_Map.csv (English P003 rows) exactly.
  *
- * The menu itself (categories, treatment names, durations, focus and
- * options) is not repeated here: it comes from src/content/treatments.ts,
- * the same data the homepage uses.
+ * The menu itself (categories and their descriptions, treatment names,
+ * durations, statements and options) is not repeated here: it comes from
+ * src/content/treatments.ts, the site's record of the official treatment
+ * content (docs/content/KOMO_Treatment_Content.csv).
  */
 import { localise, tr } from "@/content/i18n";
 import { images } from "@/content/images";
@@ -25,7 +26,7 @@ export const treatmentsPage = {
     focus: "50% 40%",
   },
   navLabel: "Treatment categories",
-  /** Beneath the four categories. */
+  /** Beneath the five categories. */
   timeNote:
     "Listed service times may differ from the total time needed for your visit. Confirm the appointment duration with the outlet.",
   deciding: {
@@ -44,8 +45,15 @@ export const treatmentsPage = {
   },
 };
 
-/** The four categories that organise the overview, in this order. */
-const CATEGORY_ORDER: TreatmentId[] = ["scalp-care", "deep-scalp-care", "hair-care", "scalp-spa"];
+/** The five categories of the official KOMO Treatment Menu, in its order
+    (The Unfolding Collection V1.0, the owner's brief, 11 December 2026). */
+const CATEGORY_ORDER: TreatmentId[] = [
+  "scalp-care",
+  "scalp-spa",
+  "hair-care",
+  "deep-scalp-care",
+  "featured-treatment",
+];
 
 export const treatmentCategories = CATEGORY_ORDER.map((id) =>
   treatments.find((item) => item.id === id)!,
@@ -80,14 +88,18 @@ export const treatmentDetailLinks: Record<string, { label: string; href: string 
 
 /**
  * The category subpages (src/content/treatmentSubpages.ts), keyed by the
- * category's id. Featured Treatment has none yet. Labels are provisional:
- * P003's brief supplies no wording for these links.
+ * category's id. Labels are provisional: P003's brief supplies no wording
+ * for these links.
  */
 export const treatmentCategoryLinks: Record<string, { label: string; href: string }> = {
   "scalp-care": { label: "Explore Scalp Care", href: "/treatments/scalp-care/" },
   "deep-scalp-care": { label: "Explore Deep Scalp Care", href: "/treatments/deep-scalp-care/" },
   "hair-care": { label: "Explore Hair Care", href: "/treatments/hair-care/" },
-  "scalp-spa": { label: "Explore Scalp SPA", href: "/treatments/scalp-spa/" },
+  "scalp-spa": { label: "Explore Scalp SPA", href: "/treatments/head-spa/" },
+  "featured-treatment": {
+    label: "Explore Featured Treatments",
+    href: "/treatments/featured-treatments/",
+  },
 };
 
 // The Chinese site (src/content/i18n.ts).

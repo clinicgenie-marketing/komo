@@ -59,7 +59,7 @@ export const aboutPage = {
       },
       {
         reason: "A relaxing visit",
-        body: "Aromatic Waterfall Relaxing Scalp Spa centres on the experience of a relaxing visit.",
+        body: "Aromatic Waterfall Relaxing Scalp SPA centres on the experience of a relaxing visit.",
         // Waterfall's thumbnail: the close view (the owner, 10 December 2026).
         image: images.sessions.waterfallCloseup,
         focus: "58% 45%",

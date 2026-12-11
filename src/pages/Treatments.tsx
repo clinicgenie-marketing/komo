@@ -1,103 +1,27 @@
 /* ---------------------------------------------------------------------------
  * /treatments/ — the Treatments overview (P003, Phase 02).
  *
- * A quiet, scrolling page: introduction, the four categories as in-page
- * links, one section per category with its photograph and its treatments
- * (name, duration, focus or options: nothing else), then "Still deciding?"
- * and the practical note. Header and footer are the homepage's.
+ * Introduction; the catalogue, The Unfolding Collection (the five
+ * categories as one gallery, each unfolding into its treatments:
+ * src/sections/TreatmentCollection.tsx); then "Still deciding?" and the
+ * practical note. Header and footer are the homepage's.
  *
  * Copy and links: src/content/treatmentsPage.ts. Menu data:
  * src/content/treatments.ts (shared with the homepage). Links to pages that
  * are not built yet render as plain text (src/content/routes.ts).
- * Styles: src/styles/treatments-page.css.
+ * Styles: src/styles/treatments-page.css, and the catalogue's own,
+ * src/styles/unfolding-collection.css.
  * ------------------------------------------------------------------------- */
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { LeafGround } from "@/components/LeafGround";
 import { linkProps } from "@/content/routes";
-import { fill, ui } from "@/content/ui";
-import type { MenuSession, Treatment } from "@/content/treatments";
-import {
-  treatmentCategories,
-  treatmentCategoryLinks,
-  treatmentDetailLinks,
-  treatmentsPage as page,
-} from "@/content/treatmentsPage";
-import { mediaColor, responsive } from "@/lib/media";
+import { treatmentsPage as page } from "@/content/treatmentsPage";
 import { PageHero } from "@/components/PageHero";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
-
-/** How wide the page's photographs are drawn (treatments-page.css). */
-const PHOTO_SIZES = "(max-width: 860px) 100vw, 520px";
-
-function Entry({ session }: { session: MenuSession }) {
-  const detail = treatmentDetailLinks[session.name];
-  return (
-    <li className="tp-entry">
-      <div className="tp-entry-head">
-        <h3 className="tp-entry-name">{session.name}</h3>
-        {session.minutes ? (
-          <p className="tp-entry-time">{fill(ui.minutes, { n: session.minutes })}</p>
-        ) : null}
-      </div>
-      {session.focus ? <p className="tp-entry-body">{session.focus}</p> : null}
-      {session.choice ? (
-        <>
-          <p className="tp-entry-body">{session.choice.label}</p>
-          <ul className="session-options">
-            {session.choice.options.map((option) => (
-              <li key={option}>{option}</li>
-            ))}
-          </ul>
-        </>
-      ) : null}
-      {detail ? (
-        <a className="session-detail-link tp-entry-link" {...linkProps(detail.href)}>
-          {detail.label} <Arrow />
-        </a>
-      ) : null}
-    </li>
-  );
-}
-
-function Category({ category, flip }: { category: Treatment; flip: boolean }) {
-  const more = treatmentCategoryLinks[category.id];
-  return (
-    <section
-      id={category.id}
-      className="tp-category"
-      data-flip={flip || undefined}
-      aria-labelledby={`${category.id}-heading`}
-    >
-      <div className="tp-photo" style={{ backgroundColor: mediaColor(category.image.src) }}>
-        <img
-          {...responsive(category.image.src, PHOTO_SIZES)}
-          alt={category.image.alt}
-          style={{ objectPosition: category.focus }}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <div className="tp-category-text">
-        <h2 className="tp-category-title" id={`${category.id}-heading`}>
-          {category.name}
-        </h2>
-        <ul className="tp-entries">
-          {category.sessions.map((session) => (
-            <Entry key={session.name} session={session} />
-          ))}
-        </ul>
-        {more ? (
-          <a className="session-detail-link tp-category-link" {...linkProps(more.href)}>
-            {more.label} <Arrow />
-          </a>
-        ) : null}
-      </div>
-    </section>
-  );
-}
+import { TreatmentCollection } from "@/sections/TreatmentCollection";
 
 export function TreatmentsPage() {
   return (
@@ -118,29 +42,8 @@ export function TreatmentsPage() {
           </a>
         </PageHero>
 
-        <div className="tp-intro tp-jump">
-          {/* B. Category navigation: straight after the opening, so the four
-              categories are in view early. */}
-          <nav className="tp-nav" aria-label={page.navLabel}>
-            <ul>
-              {treatmentCategories.map((category) => (
-                <li key={category.id}>
-                  <a href={`#${category.id}`}>
-                    {category.name} <Arrow down />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-
-        {/* C. The four categories */}
-        <div className="tp-categories">
-          {treatmentCategories.map((category, index) => (
-            <Category key={category.id} category={category} flip={index % 2 === 1} />
-          ))}
-          <p className="tp-note">{page.timeNote}</p>
-        </div>
+        {/* B. The catalogue: The Unfolding Collection. */}
+        <TreatmentCollection />
 
         {/* D. Help choosing */}
         <section className="tp-deciding has-leaf-ground" aria-labelledby="tp-deciding-heading">
@@ -165,9 +68,15 @@ export function TreatmentsPage() {
             <p>{page.before.body}</p>
             <p className="tp-scope">{page.before.scope}</p>
             <ul className="tp-before-links">
-              {page.before.links.map((link) => (
+              {/* The brand's button pair: the first filled, the rest outlined. */}
+              {page.before.links.map((link, index) => (
                 <li key={link.label}>
-                  <a className="session-detail-link" {...linkProps(link.href)}>
+                  <a
+                    className={
+                      index === 0 ? "arrange-button" : "arrange-button arrange-button--outline"
+                    }
+                    {...linkProps(link.href)}
+                  >
                     {link.label} <Arrow />
                   </a>
                 </li>

@@ -10012,7 +10012,6 @@ html[data-closing] .site-footer.site-footer {
   .tt-choose-head > .tt-title + .tt-body,
   .op-getting-intro > .op-getting-lead + .op-getting-actions,
   .op-copy > .loc-title + .loc-lead,
-  .tp-before-body > .tp-scope + .tp-before-links,
   main .tc-treatment-body > p + p,
   .tc-treatment-body > p + .tc-detail-link,
   .op-way > .op-way-key + .op-way-tags,
@@ -10037,8 +10036,8 @@ html[data-closing] .site-footer.site-footer {
   .tt-wide-card > .tt-title + .tt-body,
   .cshow-panel > .relax-experience + .tt-choose-cta,
   .tt-wide-card > .tt-body + .tt-wide-cta,
-  .tp-category-text > .tp-category-title + .tp-entries,
   .tp-deciding-inner > .tp-lead + .session-request,
+  .tp-before-body > .tp-scope + .tp-before-links,
   .tc-plan-inner p + .session-request {
     margin-top: 24px;
   }

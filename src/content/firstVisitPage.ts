@@ -84,7 +84,7 @@ export const trials: FirstVisitTrial[] = [
     short: "Waterfall",
     heading: "I’d like a warm waterfall head massage",
     headingLines: ["I’d like a warm waterfall", "head massage"],
-    body: "Choose Aromatic Waterfall Relaxing Scalp Spa for aromatherapy, waterfall massage and warm steam at the basin.",
+    body: "Choose Aromatic Waterfall Relaxing Scalp SPA for aromatherapy, waterfall massage and warm steam at the basin.",
     duration: "50 minutes",
     price: "S$58 first visit",
     usual: "Usual S$198",
