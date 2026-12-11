@@ -138,16 +138,21 @@ export const images = {
       "scenes/scalp-consultation-male.jpg",
       "A KOMO consultant holds a scalp camera to a seated male guest's hair, the magnified scalp image on a screen beside them",
     ),
+    // The Care Journey's Scanning photograph (journey.scanning): one file
+    // for the scene (the earlier render, scalp-consultation.png, was
+    // removed with the update of 11 December 2026).
     parting: komo(
-      "scenes/scalp-consultation.png",
+      "scenes/first-look-scanning.jpg",
       "A KOMO consultant holds a scalp camera to a guest's parting, the close-up shown on a screen beside them",
     ),
     imaging: komo(
       "scenes/scalp-analysis-workstation.png",
       "KOMO's scalp analysis screen on a desk, showing a magnified scalp image beside its findings, with a hair follicle chart on the wall behind",
     ),
+    // The Care Journey's Discussion photograph (journey.discussion): one
+    // file for the scene.
     discussion: komo(
-      "scenes/spa-consultation.jpg",
+      "scenes/first-look-discussion.jpg",
       "A KOMO consultant sits with a guest as she writes on a tablet, among green plants",
     ),
   },
@@ -161,9 +166,9 @@ export const images = {
       "scenes/head-massage.jpg",
       "A KOMO therapist massages a guest's hairline as she rests under a KOMO eye pillow",
     ),
-    // The Care Journey's Care step (Section 05).
+    // The Care Journey's Care step (Section 05): journey.care's file.
     care: komo(
-      "scenes/journey-care.jpg",
+      "scenes/first-look-care.jpg",
       "A KOMO therapist mists Scalp Balancing Essence onto a guest's scalp as she reclines, eyes closed",
     ),
     // The start of the bottle handover into Section 05.
@@ -205,14 +210,15 @@ export const images = {
   // 02 What brings you to KOMO?: photographs of this section's own.
   concerns: {
     // The problem each of the first four tabs opens on (public/images/
-    // ALL NEW IMAGES/conditions).
+    // ALL NEW IMAGES/conditions; oily roots and flaky scalp from
+    // public/images/11 dec update, 11 December 2026).
     problemOily: komo(
       "scenes/problem-oily-roots.jpg",
-      "A woman in a patterned top presses one hand into her limp, oily roots, her eyes lowered",
+      "A woman in a floral dress stands in a lift lobby, one hand pressed into her limp, oily roots",
     ),
     problemFlaky: komo(
       "scenes/problem-flaky-scalp.jpg",
-      "A man looks down at white flakes on the shoulder of his black shirt",
+      "A man looks down at white flakes on the shoulder of his dark green shirt",
     ),
     problemParting: komo(
       "scenes/problem-parting.jpg",
@@ -316,6 +322,20 @@ export const images = {
         "A simple street map: KOMO marked at Great World, with River Valley Road, Kim Seng Road, Zion Road, Kim Seng Promenade and Great World MRT around it",
       ),
     },
+    // The outlet pages' arrival maps ("Getting here"): drawn to scale from
+    // OpenStreetMap street data in the supplied maps' manner, square
+    // (scripts/arrival-maps.py). The page places the MRT exit, the bus
+    // stop, the taxi point and the car park on them.
+    arrivalMaps: {
+      orchard: komo(
+        "location/orchard/komo-orchard-arrival-map.png",
+        "A street map: KOMO marked at LANDMARK Orchard, on the corner of Orchard Road and Paterson Road, with Angullia Park on its other side, Orchard Boulevard behind it and ION Orchard across Paterson Road",
+      ),
+      hollandVillage: komo(
+        "location/holland-village/komo-holland-village-arrival-map.png",
+        "A street map: KOMO marked at One Holland Village, beside Holland Village Way, with Holland Road to the north, Lorong Mambong and Lorong Liput to the east and Holland Avenue beyond them",
+      ),
+    },
     // Supplied photograph of the outlet itself (public/images/location/).
     hollandVillage: komo(
       "location/holland-village/komo-holland-village-storefront.jpg",
@@ -353,6 +373,55 @@ export const images = {
         "A private room at KOMO Holland Village: a cream reclining basin bed with a rolled grey towel, a plant by the window and a styling chair beyond",
       ),
     ],
+  },
+
+  // /about/, Our philosophy: the four pillars' portraits (the owner, 11
+  // December 2026). Each is one square frame cut, at its full resolution,
+  // from a sheet of four studio portraits of the same person: Health the
+  // calm three-quarter look with the hair up (the sheet's lower right), Joy
+  // the laugh with eyes closed, Beauty the hand at the cheek, Vitality the
+  // level smile. Health's sheet was shot on a lighter, warmer backdrop than
+  // the other three, so in that one file the backdrop alone is toned down
+  // to theirs (about rgb 194 178 161); her face, hair, skin and knit top are
+  // the sheet's own pixels. A new Health frame needs the same step.
+  // Decorative (the pillar's name is beside each), so their alt text is
+  // empty.
+  about: {
+    pillarHealth: { src: "/images/about/pillar-health.jpg", alt: "", placeholder: false },
+    pillarJoy: { src: "/images/about/pillar-joy.jpg", alt: "", placeholder: false },
+    pillarBeauty: { src: "/images/about/pillar-beauty.jpg", alt: "", placeholder: false },
+    pillarVitality: { src: "/images/about/pillar-vitality.jpg", alt: "", placeholder: false },
+    // /about/, scalp imaging (The Connected Observation V1.0, 11 December
+    // 2026): the two circular details. Each is a square crop of the
+    // approved scanning photograph (scenes/first-look-scanning.jpg, 2400px
+    // wide), cut at its full resolution so a 200px circle is served a small
+    // file of its own: the screen at the consultation desk (500px, from
+    // 1565, 330) and the scalp camera in the consultant's hand (560px, from
+    // 845, 40). If that photograph is replaced, cut these again.
+    lensMonitor: {
+      src: "/images/about/lens-monitor.png",
+      alt: "A magnified view of hair and scalp on the screen at KOMO's consultation desk",
+      placeholder: false,
+    },
+    lensCamera: {
+      src: "/images/about/lens-camera.png",
+      alt: "A KOMO consultant holds the scalp camera to the top of a guest's hair",
+      placeholder: false,
+    },
+    // /about/, the two botanical still lifes that stand on the cream in
+    // place of the leaf grounds (the owner, 11 December 2026): cut-outs
+    // with a transparent ground, trimmed to their visible edges and
+    // otherwise as supplied. Decoration, so their alt text is empty.
+    //   beaker  a leafy branch and eucalyptus with a glass beaker and a
+    //           KOMO-tagged vial, seen from above (Our philosophy);
+    //   bowls   three stacked ceramic bowls and a wooden scoop before
+    //           broad leaves and eucalyptus (At the basin).
+    botanicalBeaker: { src: "/images/about/botanical-beaker.png", alt: "", placeholder: false },
+    botanicalBowls: { src: "/images/about/botanical-bowls.png", alt: "", placeholder: false },
+    // A bunch of leaves (no beaker or tag), generated 11 December 2026 at
+    // the owner's request in the still lifes' style, for the homepage
+    // product range's top-left corner; its stems point up and left.
+    botanicalLeaves: { src: "/images/about/botanical-leaves.png", alt: "", placeholder: false },
   },
 } as const;
 

@@ -1,103 +1,173 @@
 /**
- * /about/ (P002, Phase 02): About KOMO.
+ * /about/ (P002): About KOMO Wellness.
  *
- * PROVISIONAL COPY from docs/content/phase 02/P002_About_KOMO_r1.1.md, for
- * layout approval; replace here after review. Link labels and destinations
- * follow docs/content/CTA_Destination_Map.csv exactly.
+ * COPY: the About page brief of 11 December 2026 (KOMO-About-Page.md),
+ * word for word: eyebrows, headings, paragraphs and link labels. It
+ * replaces the provisional P002 r1.1 copy ("Care in Harmony, at KOMO").
+ * Change it here only with an approved change to that brief.
  *
- * F08 (REQUIRED, STILL MISSING): one verified detail about the local KOMO
- * experience (actual process, people or premises), supplied by the content
- * owner. Its place is `time.localExperience`, straight after the
- * introduction. While it is `null` nothing is shown there; no brand history,
- * founder story or staff detail may be written to fill it. The public page
- * stays on hold until it is supplied and approved.
+ * Kept out of this page (the brief): patent counts, awards and hair-loss
+ * prevention claims. A research heritage note needs confirmed attribution
+ * to KOMO Singapore before it is written.
+ *
+ * PHOTOGRAPHS: approved KOMO photography the site already uses
+ * (src/content/images.ts). Each crop is set for this page here; the files
+ * are not changed. Two gaps, simplified around what exists:
+ *   - At the basin: no approved photograph shows a therapist's hands in
+ *     the flowing water. The Waterfall photograph (water and hair) stands
+ *     there. `images.sessions.moisturisingCuticle` shows hands and hair
+ *     at the basin, without the water falling.
+ *   - Scalp imaging: no close photograph of the scalp camera or of a
+ *     screen made for this page. The two details are crops of the
+ *     analysis workstation and of the Orchard consultation room.
  */
 import { images, type ImageSlot } from "@/content/images";
 
-/** The F08 module: a verified fact, with an optional documented photograph. */
-export type LocalExperience = {
-  heading?: string;
-  body: string;
-  photo?: ImageSlot;
-  /** Factual caption for the photograph (what, where). */
-  caption?: string;
+/** A photograph and its crop on this page. */
+export type AboutPhoto = {
+  image: ImageSlot;
+  /** Where the crop is centred (CSS object-position). */
+  focus?: string;
+  /** The crop's centre on phones and upright tablets. */
+  mobileFocus?: string;
+  /** Drawn this many times larger about `focus`, to crop closer. */
+  zoom?: number;
+};
+
+export type AboutLink = { label: string; href: string };
+
+/** One of the circular details of the scalp imaging section. */
+export type AboutDetail = { id: string; image: ImageSlot };
+
+/** One of the four pillars of the philosophy section. */
+export type AboutPillar = {
+  id: string;
+  name: string;
+  /** Its portrait, drawn as a circle. `null` until the approved portrait
+      is in the project: a plain tonal circle stands in its place. */
+  photo: AboutPhoto | null;
 };
 
 export const aboutPage = {
-  h1: "Care in Harmony, at KOMO",
-
-  opening: {
-    // From P002's page description (no separate introduction is supplied).
-    intro: "Get to know KOMO’s approach to scalp care, hair care and head spa experiences.",
-    // The Orchard storefront at Wheelock Place: the project's one photograph
-    // of an identifiable KOMO outlet.
-    photo: images.outlets.orchard,
-    caption: "KOMO at LANDMARK Orchard, Orchard Road.",
-  },
-
-  time: {
-    heading: "Time for your scalp, your hair and yourself",
-    body: "KOMO brings together scalp care, hair care and head spa experiences. Care in Harmony expresses the connection between looking after your scalp and hair and making room for a pause in your day.",
-    // F08 INSERTION POINT (see the note at the top of this file).
-    localExperience: null as LocalExperience | null,
-  },
-
-  purposes: {
-    // Set in the Harmony Composition (src/components/HarmonyComposition.tsx).
-    eyebrow: "Care in Harmony",
-    heading: "Three purposes within one menu",
-    // Reasons for visiting, not the menu: category names and individual
-    // sessions belong to /treatments/ (src/content/treatments.ts).
-    items: [
-      // Each photograph is the one the site already uses for that service's
-      // category (src/content/treatments.ts), with a crop for a 4 : 5 frame.
-      {
-        reason: "Care for your scalp",
-        body: "Signature Scalp Care focuses on cosmetic scalp care.",
-        image: images.sessions.signature,
-        focus: "60% 40%",
-      },
-      {
-        reason: "A relaxing visit",
-        body: "Aromatic Waterfall Relaxing Scalp SPA centres on the experience of a relaxing visit.",
-        // Waterfall's thumbnail: the close view (the owner, 10 December 2026).
-        image: images.sessions.waterfallCloseup,
-        focus: "58% 45%",
-      },
-      {
-        reason: "Care for your hair",
-        body: "Moisturising Cuticle Hair Care focuses on the lengths and surface of the hair.",
-        // Moisturising Cuticle's thumbnail: work on the lengths.
-        image: images.sessions.moisturisingCuticleThumb,
-        focus: "50% 50%",
-      },
+  hero: {
+    eyebrow: "About KOMO Wellness",
+    h1: "Scalp and hair care with a personal touch",
+    paragraphs: [
+      "At KOMO Wellness in Singapore, we bring scalp care, hair care and head spa rituals together. Each visit begins with a conversation about what you’ve noticed, how you care for your hair at home and what would feel good today.",
+      "Sometimes, that’s a closer look at your scalp. Sometimes, it’s a quiet hour at the basin.",
     ],
-    closing:
-      "The difference is your reason for visiting. Our treatment guide lets you compare the three services.",
-    link: { label: "Compare treatments", href: "/treatments/" },
+    // The consultant beside a guest as she writes. Wide screens show the
+    // whole width as a panorama (2.4:1; a little is cropped above and
+    // below, the faces kept); phones a 4:3 crop that holds both faces and
+    // the tablet between them.
+    photo: {
+      image: images.journey.discussion,
+      focus: "50% 38%",
+      mobileFocus: "66% 50%",
+    } as AboutPhoto,
   },
 
+  philosophy: {
+    eyebrow: "Our philosophy",
+    heading: "You know your hair in ways we can’t see",
+    paragraphs: [
+      "You know how long your roots feel fresh after a wash. You know which ends catch on your comb and whether you look forward to wash day or put it off. Those small details tell us where to begin.",
+      "Your KOMO consultant listens, looks at your scalp and hair with you, and explains the care options in plain language. There’s time to ask what a treatment involves and decide whether it feels right for you.",
+    ],
+    /**
+     * The four pillars (The Circle of Wellbeing V2.0, 11 December 2026),
+     * in this order, left to right: Health (a woman of East Asian and
+     * European heritage, freckles, loosely tied auburn hair), Joy (a
+     * blonde woman, laughing, cream knitwear), Beauty (a brunette woman,
+     * long loose waves, champagne blouse) and Vitality (a Korean man, dark
+     * textured hair, cream knitwear).
+     *
+     * The portraits are the owner's (11 December 2026): one frame of each
+     * person's studio sheet (src/content/images.ts, `images.about`). With
+     * `photo: null` a pillar shows a plain tonal circle instead.
+     */
+    pillars: [
+      { id: "health", name: "Health", photo: { image: images.about.pillarHealth } },
+      { id: "joy", name: "Joy", photo: { image: images.about.pillarJoy } },
+      { id: "beauty", name: "Beauty", photo: { image: images.about.pillarBeauty } },
+      { id: "vitality", name: "Vitality", photo: { image: images.about.pillarVitality } },
+    ] as AboutPillar[],
+    /** The original KOMO philosophy line, word for word. */
+    tagline: "A balanced rhythm of life begins from the scalp.",
+    // The still life at the section's upper right, in place of the leaf
+    // branch (the owner, 11 December 2026).
+    botanical: images.about.botanicalBeaker,
+  },
+
+  basin: {
+    eyebrow: "At the basin",
+    heading: "The details you feel",
+    paragraphs: [
+      "There’s a moment at the basin when the conversation eases and the water begins to flow. In our Waterfall head spa, warm water moves gently over your scalp while your therapist settles into a slow massage. You can close your eyes for this part.",
+      "Other visits have a different focus. You might come in for a scalp cleanse or for conditioning through dry lengths. We draw on botanical ingredients across the KOMO collection and choose the products according to the care you’ve come in for.",
+    ],
+    link: { label: "Explore our treatments", href: "/treatments/" } as AboutLink,
+    // The Art of Touch (V1.0, 11 December 2026): the therapist's hands in
+    // a guest's wet hair at the basin. The photograph is a wide one
+    // (2.19:1); this section shows a 4:3 crop of it that keeps the guest's
+    // face and hair, the basin, and the therapist with both hands. The
+    // trolley of bottles at its right edge is outside the frame.
+    photo: { image: images.journey.cleansing, focus: "60% 50%" } as AboutPhoto,
+    // The still life above the words, in place of the leaf branch (the
+    // owner, 11 December 2026).
+    botanical: images.about.botanicalBowls,
+  },
+
+  /**
+   * Scalp imaging, The Connected Observation (V1.0, 11 December 2026):
+   * the approved About page words (eyebrow, heading and both paragraphs,
+   * in full) with one main photograph and two circular details. Exactly
+   * two paragraphs: wide screens set the details between them
+   * (about-page.css).
+   */
   imaging: {
+    eyebrow: "Thoughtful care",
     heading: "Understanding scalp images",
-    // P002's cosmetic-care wording: keep as written.
-    body: [
-      "A scalp image can show what is visible on the surface. It cannot establish the cause of a scalp problem or guarantee the result of a service.",
-      "The care described on this website is cosmetic care and spa experience. If you are concerned about a medical scalp or hair condition, seek advice from a qualified healthcare professional.",
+    paragraphs: [
+      "It’s hard to describe the part of your scalp you can’t see. A scalp camera brings a small area into view on screen, so you and your consultant can look at the same detail together.",
+      "You might point out where your roots start to feel oily or ask about flakes you’ve noticed along your parting. Your consultant can talk you through what’s visible and explain how it relates to the care you’re considering.",
     ],
-    // The homepage's scanning photograph (Care Journey).
-    photo: images.mirror.parting,
+    // The Connected Observation (V1.0, 11 December 2026).
+    photos: {
+      // The consultant shows the guest a magnified scalp image on a tablet.
+      // The photograph is 1.83:1; the crops keep both of them.
+      main: { image: images.journey.imaging, focus: "58% 50%" } as AboutPhoto,
+      // The two circles, in this order: the magnified image on the screen
+      // at the consultation desk, then the scalp camera in the
+      // consultant's hand. Square crops of the scanning photograph
+      // (src/content/images.ts, about.lensMonitor and about.lensCamera).
+      details: [
+        { id: "monitor", image: images.about.lensMonitor },
+        { id: "camera", image: images.about.lensCamera },
+      ] as AboutDetail[],
+    },
   },
 
   meet: {
+    eyebrow: "Visit us in Singapore",
     heading: "Meet KOMO in person",
-    body: "Explore the service that interests you, then choose an outlet and request a visit. If you are unsure where to start, choose “Help me choose” on the enquiry form.",
-    // Primary action (CSV: P002, primary).
-    primary: { label: "Request a visit", href: "/contact/#visit-form" },
-    // Contextual actions (CSV: P002, context). The contextual "Request a
-    // visit" (/first-visit/) is not repeated beside the primary one.
-    links: [
-      { label: "Find an outlet", href: "/locations/" },
-      { label: "Explore treatments", href: "/treatments/" },
-    ],
+    // The brief's one paragraph, word for word, set in two parts at its
+    // sentence break (A Place for Yourself V1.0, 11 December 2026): the
+    // first sentence above the photograph, the second beneath it as the
+    // invitation, before the two links.
+    intro: "Find us at LANDMARK Orchard or One Holland Village.",
+    welcome:
+      "If you’re visiting for the first time, you’re welcome to come with a particular concern, a question about your hair, or simply a wish to try the head spa.",
+    primary: { label: "Find your KOMO", href: "/locations/" } as AboutLink,
+    secondary: { label: "Your first visit", href: "/first-visit/" } as AboutLink,
+    // The storefront at LANDMARK Orchard, an open outlet: the lit KOMO sign
+    // over the entrance, the reception desk and the product shelves. The
+    // photograph is 2.5:1, so the panorama (2.4:1) shows almost all of it;
+    // phones show a 4:3 crop that keeps the sign and the reception desk.
+    photo: {
+      image: images.outlets.orchard,
+      focus: "50% 50%",
+      mobileFocus: "96% 50%",
+    } as AboutPhoto,
   },
 };

@@ -144,7 +144,11 @@ html[data-palette="ivory"] :is(.session-request, .arrange-button):focus-visible 
 
 /* 00 Header: mist glass bar, ivory menu, linen booking panel. */
 html[data-palette="ivory"] .site-header::after {
-  background: linear-gradient(180deg, rgb(from var(--sage) r g b / 0.5), rgb(from var(--sage) r g b / 0.42));
+  background: linear-gradient(
+    180deg,
+    rgb(from var(--sage) r g b / 0.5),
+    rgb(from var(--sage) r g b / 0.42)
+  );
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.45),
     inset 0 -1px 0 rgb(from var(--green) r g b / 0.08),
@@ -363,8 +367,16 @@ html[data-palette="ivory"] .reviews {
 
 html[data-palette="ivory"] .reviews::before {
   background:
-    radial-gradient(ellipse 34% 46% at 22% 58%, rgb(from var(--sage) r g b / 0.55), transparent 70%),
-    radial-gradient(ellipse 30% 42% at 78% 46%, rgb(from var(--sunlit-sand) r g b / 0.6), transparent 70%),
+    radial-gradient(
+      ellipse 34% 46% at 22% 58%,
+      rgb(from var(--sage) r g b / 0.55),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 30% 42% at 78% 46%,
+      rgb(from var(--sunlit-sand) r g b / 0.6),
+      transparent 70%
+    ),
     radial-gradient(ellipse 26% 36% at 52% 74%, rgb(from var(--sage) r g b / 0.35), transparent 70%);
 }
 
@@ -647,15 +659,12 @@ html[data-palette="ivory"] .outlet-tab[aria-selected="true"] {
   color: var(--selected-text);
 }
 
-/* First Visit, the chosen trial: its photograph's ring and its arch dot. */
+/* First Visit, the chosen trial: its photograph's ring. (Its dot is the
+   main curve's chosen dot, in the deep green: trial-collection.css.) */
 html[data-palette="ivory"] .fvp-selector .trials-card[data-chosen] .trials-photo {
   box-shadow:
     0 0 0 5px var(--warm-ivory),
     0 0 0 6.5px var(--selected-ink);
-}
-
-html[data-palette="ivory"] .fvp-selector .trials-arch g[data-chosen] .trials-arch-dot {
-  fill: var(--selected-ink);
 }
 
 /* The language switch: the current language. */

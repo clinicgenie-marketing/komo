@@ -81,8 +81,18 @@ export const sources = [
   // Soft leaf grounds behind sections on the inner pages
   // (src/components/LeafGround.tsx).
   { src: "/images/backgrounds/leaf-ground-03.png", profile: "ground" },
+  // leaf-ground-03 retoned as 07 below, for the homepage's concerns (the
+  // owner, 11 December 2026).
+  { src: "/images/backgrounds/leaf-ground-03-komo.png", profile: "ground" },
   { src: "/images/backgrounds/leaf-ground-07.png", profile: "ground" },
+  // leaf-ground-07 retoned from yellow-green to the greens of the official
+  // KOMO leaves (the owner, 11 December 2026): a gradient map, ivory ground
+  // kept, leaves to the deep greens of the bowls still life.
+  { src: "/images/backgrounds/leaf-ground-07-komo.png", profile: "ground" },
   { src: "/images/backgrounds/leaf-ground-08.png", profile: "ground" },
+  // leaf-ground-08 retoned the same way, for the About hero and the
+  // homepage's concerns (the owner, 11 December 2026).
+  { src: "/images/backgrounds/leaf-ground-08-komo.png", profile: "ground" },
   // First Visit, Section 02 (The Botanical Sanctuary): the section's ground.
   { src: "/images/backgrounds/leaf-ground-09.png", profile: "ground" },
 
@@ -95,16 +105,31 @@ export const sources = [
   // 04 Product range.
   { src: "/images/product/komo-series-expand.png", profile: "product" },
 
-  // 05 Your first visit.
-  { src: "/images/scenes/spa-consultation.jpg", profile: "card" },
-
   // 01 Hero 3 scalp concern close-ups (small square thumbnails).
   { src: "/images/concerns/oily-itchy-scalp.jpg", profile: "thumb" },
   { src: "/images/concerns/dry-flaking-scalp.jpg", profile: "thumb" },
   { src: "/images/concerns/thinning-parting.jpg", profile: "thumb" },
 
+  // /about/ Our philosophy: the four pillars' circular portraits (square
+  // crops of the owner's portrait sheets: src/content/images.ts).
+  { src: "/images/about/pillar-health.jpg", profile: "thumb" },
+  { src: "/images/about/pillar-joy.jpg", profile: "thumb" },
+  { src: "/images/about/pillar-beauty.jpg", profile: "thumb" },
+  { src: "/images/about/pillar-vitality.jpg", profile: "thumb" },
+  // /about/ Scalp imaging: the two circular details (square crops of the
+  // scanning photograph: src/content/images.ts).
+  { src: "/images/about/lens-monitor.png", profile: "thumb" },
+  { src: "/images/about/lens-camera.png", profile: "thumb" },
+  // /about/ the two botanical still lifes on the cream (cut-outs with a
+  // transparent ground: src/content/images.ts).
+  { src: "/images/about/botanical-beaker.png", profile: "card" },
+  { src: "/images/about/botanical-bowls.png", profile: "thumb" },
+  // The homepage product range's corner: a bunch of leaves (generated 11
+  // December 2026 at the owner's request; trimmed and turned over so its
+  // stems point up-left).
+  { src: "/images/about/botanical-leaves.png", profile: "card" },
+
   // 05 Care Journey: the Scanning and Imaging steps.
-  { src: "/images/scenes/scalp-consultation.png", profile: "card" },
   { src: "/images/scenes/scalp-consultation-male.jpg", profile: "scene" },
   { src: "/images/scenes/scalp-analysis-workstation.png", profile: "card" },
 
@@ -117,9 +142,6 @@ export const sources = [
   { src: "/images/scenes/concern-oil-balance.jpg", profile: "scene" },
   { src: "/images/scenes/concern-hair-changes.jpg", profile: "scene" },
   { src: "/images/scenes/concern-relaxation-waterfall.jpg", profile: "scene" },
-
-  // 05 Care Journey: the Care step (also the Signature page's hero).
-  { src: "/images/scenes/journey-care.jpg", profile: "scene" },
 
   // /first-visit/ Considered Care: beside "Before you choose".
   { src: "/images/scenes/considered-care-products.jpg", profile: "scene" },
@@ -164,6 +186,13 @@ export const sources = [
   { src: "/images/location/orchard/komo-orchard-map.png", profile: "scene" },
   { src: "/images/location/holland-village/komo-holland-village-map.png", profile: "scene" },
   { src: "/images/location/great-world/komo-great-world-map.png", profile: "scene" },
+  // Outlet pages, "Getting here": each outlet's arrival map, drawn from
+  // street data (scripts/arrival-maps.py).
+  { src: "/images/location/orchard/komo-orchard-arrival-map.png", profile: "scene" },
+  {
+    src: "/images/location/holland-village/komo-holland-village-arrival-map.png",
+    profile: "scene",
+  },
 
   // 06 Visit KOMO and the /locations/ card: the Holland Village outlet.
   { src: "/images/location/holland-village/komo-holland-village-storefront.jpg", profile: "scene" },

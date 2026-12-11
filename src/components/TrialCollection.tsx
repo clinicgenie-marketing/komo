@@ -16,7 +16,8 @@
  *
  * The Shallow Harmony Arch is drawn in the composition's own pixels from the
  * measured centres of the three photographs: three broad arches, rising
- * 16px per 600px of width, with a dot at each apex. So every dot is exactly
+ * as the site's main curve does (curveRise, below), with a dot at each
+ * apex. So every dot is exactly
  * on the line and exactly under its photograph at any width. Once the
  * trials stack the line is left out: each photograph sits directly above
  * its own information.
@@ -38,8 +39,29 @@ import "@/styles/trial-collection.css";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
-/** The arch rises 16px for every 600px of the composition's width. */
-const RISE_PER_WIDTH = 16 / 600;
+/**
+ * The site's main curve with its dots (the owner, 11 December 2026: the
+ * wave under the four pillars on /about/ is the model, and every curve
+ * with dots on the site follows it):
+ *
+ *   the line   shallow, 1px, in the ground's line colour at full strength,
+ *              from edge to edge of the page wherever it stands alone; a
+ *              smaller curve inside its own block fades out at both ends
+ *              instead (--curve-fade; the two circles on /about/ are its
+ *              model)
+ *   a dot      10px across, in the line's colour
+ *   its answer under the pointer, or when chosen: the deep green, 15px
+ *              across, in a 24px halo of the line's colour
+ *
+ * The colours and sizes for CSS are the --curve-* properties
+ * (trial-collection.css, loaded by everything that draws the curve).
+ */
+/** How far the curve rises, in px: 7px for every 600px of its width, never
+    less than 5px nor more than 16px. */
+export const curveRise = (width: number) => Math.min(16, Math.max(5, (width * 7) / 600));
+/** A dot's radius on the curve, and its halo's, in px (SVG). */
+export const CURVE_DOT = 5;
+export const CURVE_HALO = 12;
 /** Room above and below the line, for the dots and their glow. */
 const ARCH_PAD = 14;
 
@@ -48,6 +70,9 @@ type Arch = {
   height: number;
   /** The whole line, left to right. */
   path: string;
+  /** Where the line starts and ends (0 and `width`, unless it bleeds). */
+  from: number;
+  to: number;
   /** One per trial: its dot, how far along the line it sits (0 – 1), and
       its own stretch of the line (valley, apex, valley). */
   parts: { x: number; y: number; at: number; path: string }[];
@@ -63,8 +88,16 @@ const ease = (x0: number, y0: number, x1: number, y1: number) => {
 /** The arch for a composition `width` wide with a dot above each of
     `centres`. Also drawn, at a smaller scale, under the voucher on
     /first-visit/ (src/sections/first-visit/VoucherRitual.tsx). */
-export function archFor(width: number, centres: number[]): Arch {
-  const rise = width * RISE_PER_WIDTH;
+export function archFor(
+  width: number,
+  centres: number[],
+  /** How far the arch rises, in px: the main curve's, unless given. */
+  rise = curveRise(width),
+  /** How far the line runs on past the composition's own edges, in px,
+      keeping its rhythm (/about/ takes its pillars' wave to the edges of
+      the page). It ends on the first valley or apex at or beyond that. */
+  bleed: { left: number; right: number } = { left: 0, right: 0 },
+): Arch {
   const top = ARCH_PAD;
   const foot = ARCH_PAD + rise;
   // Valley, apex, valley, apex … ending in a valley at the right edge.
@@ -74,6 +107,18 @@ export function archFor(width: number, centres: number[]): Arch {
     const next = centres[index + 1];
     stops.push([next === undefined ? width : (centre + next) / 2, foot]);
   });
+  // Past the edges: the same half-wave, apex then valley, as far as asked.
+  const half = centres.length > 1 ? (centres[1] - centres[0]) / 2 : width / 2;
+  let lead = 0;
+  if (half > 0) {
+    while (stops[0][0] > -bleed.left) {
+      stops.unshift([stops[0][0] - half, lead % 2 ? foot : top]);
+      lead++;
+    }
+    for (let step = 0; stops[stops.length - 1][0] < width + bleed.right; step++) {
+      stops.push([stops[stops.length - 1][0] + half, step % 2 ? foot : top]);
+    }
+  }
   const run = (from: number, to: number) => {
     let d = `M${stops[from][0].toFixed(1)} ${stops[from][1].toFixed(1)}`;
     for (let index = from; index < to; index++) {
@@ -81,15 +126,19 @@ export function archFor(width: number, centres: number[]): Arch {
     }
     return d;
   };
+  const from = stops[0][0];
+  const to = stops[stops.length - 1][0];
   return {
     width,
     height: rise + ARCH_PAD * 2,
     path: run(0, stops.length - 1),
+    from,
+    to,
     parts: centres.map((centre, index) => ({
       x: centre,
       y: top,
-      at: centre / width,
-      path: run(index * 2, index * 2 + 2),
+      at: (centre - from) / (to - from),
+      path: run(lead + index * 2, lead + index * 2 + 2),
     })),
   };
 }
@@ -266,8 +315,8 @@ export function TrialCollection<Item extends TrialCollectionItem>({
                 style={{ "--at": part.at.toFixed(3) } as CSSProperties}
               >
                 <path className="trials-arch-part" d={part.path} />
-                <circle className="trials-arch-glow" cx={part.x} cy={part.y} r={10} />
-                <circle className="trials-arch-dot" cx={part.x} cy={part.y} r={3.5} />
+                <circle className="trials-arch-glow" cx={part.x} cy={part.y} r={CURVE_HALO} />
+                <circle className="trials-arch-dot" cx={part.x} cy={part.y} r={CURVE_DOT} />
               </g>
             ))}
           </svg>

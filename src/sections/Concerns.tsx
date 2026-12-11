@@ -71,8 +71,10 @@ import { SIZES, mediaColor, mediaEntry, responsive } from "@/lib/media";
 import { RelaxationShowcase } from "@/sections/concerns/RelaxationShowcase";
 
 /** The Botanical Veil grounds (public/images/backgrounds), used as they are. */
-const GROUND = "/images/backgrounds/leaf-ground-08.png";
-const GROUND_RELAXATION = "/images/backgrounds/leaf-ground-03.png";
+// Both toned to the deep greens of the official KOMO leaves (the owner,
+// 11 December 2026).
+const GROUND = "/images/backgrounds/leaf-ground-08-komo.png";
+const GROUND_RELAXATION = "/images/backgrounds/leaf-ground-03-komo.png";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 

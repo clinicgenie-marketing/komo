@@ -3,15 +3,21 @@
  * /locations/one-holland-village/ (P1-08), one layout for both.
  *
  *   1. The opening (SplitHero, the treatment pages' hero): a way back to
- *      Locations, status, H1, paragraph, address, action.
- *   2. The outlet's photographs: the homepage's viewer (src/sections/
+ *      Locations, status, H1, paragraph, action; at its lower right corner
+ *      the building in a large circle, running off the screen's edge and
+ *      down into the next section, with the address in a glass box on its
+ *      edge (the owner's drawing, 11 December 2026). Phones: the building
+ *      small beside the address, in the copy.
+ *   2. Getting here ("Your journey to KOMO"): the Arrival Journey, or the
+ *      building in a circle before the heading, the address and "Get
+ *      directions" beside the street map, then one card per mode of travel.
+ *   3. The outlet's photographs: the homepage's viewer (src/sections/
  *      Outlets.tsx, `only`), without the outlet names, curve or address.
- *   3. Getting here: the building in a circle before the heading, the
- *      address and "Get directions" beside the street map, then one card
- *      per mode of travel.
- *   4. The step inside (The Quiet Sanctuary, QuietSanctuary.tsx): the
- *      outlet's interior across the full width, its words and its first
- *      visit prices in a floating card, a filmstrip of its spaces.
+ *   4. The homepage's "The KOMO experience" (CareJourney.tsx): the six
+ *      steps of a visit, one photograph each, moved by the scroll. In
+ *      place of the step inside, The Quiet Sanctuary; that section
+ *      (QuietSanctuary.tsx) and its copy (`sanctuary`, outletPages.ts)
+ *      are kept, not shown.
  *   5. "Which sessions can I request here?": the homepage's trial
  *      collection.
  *   6. Before you travel, in the homepage's closing invitation (the green,
@@ -19,8 +25,8 @@
  *   Then the footer.
  *
  * One Holland Village's page is the template: every outlet page is this one
- * layout, these six sections in this order (the owner, 10 December 2026). As the individual treatment pages
- * (IndividualTreatment.tsx): one continuous ivory canvas from the hero to
+ * layout, these six sections in this order (the owner, 11 December 2026).
+ * As the individual treatment pages (IndividualTreatment.tsx): one continuous ivory canvas from the hero to
  * the closing invitation. No section has a gradient, a tinted band or a
  * leaf ground, and on wide screens every section, the hero included, is one
  * screen tall (outlet-page.css, --op-screen).
@@ -28,7 +34,7 @@
  * Copy: src/content/outletPages.ts. Styles: src/styles/outlet-page.css
  * (with the directory's, locations-page.css).
  * ------------------------------------------------------------------------- */
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { SplitHero } from "@/components/SplitHero";
@@ -43,22 +49,29 @@ import {
   type OutletSessions,
 } from "@/content/outletPages";
 import { linkProps } from "@/content/routes";
-import { mediaColor, responsive } from "@/lib/media";
+import { mediaColor, mediaEntry, responsive } from "@/lib/media";
 import { ArrivalJourney } from "@/sections/ArrivalJourney";
+import { CareJourney } from "@/sections/CareJourney";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { Outlets } from "@/sections/Outlets";
-import { QuietSanctuary } from "@/sections/QuietSanctuary";
 import { SiteHeader } from "@/sections/SiteHeader";
 import { fill, ui } from "@/content/ui";
 
 /** The hero's way back, as the treatment pages' "Back to Treatments". */
 const LOCATIONS_BACK = { label: ui.locations.back, href: "/locations/" };
 
+/** The arrival maps are drawn from OpenStreetMap's street data: its
+    licence asks for this credit wherever they are shown. */
+const MAP_CREDIT = { label: "© OpenStreetMap", href: "https://www.openstreetmap.org/copyright" };
+
 /** Drawn widths (outlet-page.css). */
 const SIDE_SIZES = "(max-width: 860px) 100vw, 50vw";
 const THUMB_SIZES = "(max-width: 860px) 33vw, 17vw";
 const TRIAL_SIZES = "(max-width: 860px) 280px, (max-width: 1280px) 28vw, 340px";
+/** The hero's landmark: small beside the address on phones, a large circle
+    at the hero's corner on wide screens. */
+const LANDMARK_SIZES = "min(72vw, 1200px)";
 
 function Photo({
   image,
@@ -80,6 +93,85 @@ function Photo({
         loading="lazy"
         decoding="async"
       />
+    </div>
+  );
+}
+
+/** Where the building's name comes to rest in the hero's circle (shares of
+    the circle): its upper part, clear of the address box and of the corner
+    the circle runs off. */
+const LANDMARK_AT = { x: 0.5, y: 0.29 };
+/** The circle's right runs off the screen (outlet-page.css): the photograph
+    need only cover it this far across. Its foot is in view, in the next
+    section. */
+const LANDMARK_SEEN = { x: 0.9, y: 1 };
+
+/** The hero's landmark: the outlet's building in a circle, with its
+    address. It is in the page twice, one shown at a time (outlet-page.css):
+    in the copy, small beside the address, on phones and upright tablets;
+    and `corner`, over the hero's lower right corner on wide screens, where
+    it must lie outside the copy: the copy recedes as the hero scrolls
+    away, and the circle, which reaches into the next section, must not.
+    In the corner the photograph is placed, not simply cropped: drawn
+    `zoom` times the circle's height, with the point `hero` names (the
+    building's name on its facade) brought to LANDMARK_AT, as far as the
+    photograph's own edges allow. */
+function Landmark({
+  building,
+  address,
+  corner = false,
+}: {
+  building: OutletPageCopy["building"];
+  address?: string;
+  corner?: boolean;
+}) {
+  const { image, focus, hero } = building;
+  const entry = mediaEntry(image.src);
+  const zoom = hero?.zoom ?? 1;
+  const height = zoom;
+  const width = zoom * (entry ? entry.width / entry.height : 16 / 9);
+  const within = (value: number, least: number) => Math.min(0, Math.max(least, value));
+  const placed = hero
+    ? ({
+        "--op-lm-w": `${(width * 100).toFixed(1)}%`,
+        "--op-lm-h": `${(height * 100).toFixed(1)}%`,
+        "--op-lm-l": `${(within(LANDMARK_AT.x - hero.x * width, LANDMARK_SEEN.x - width) * 100).toFixed(1)}%`,
+        "--op-lm-t": `${(within(LANDMARK_AT.y - hero.y * height, LANDMARK_SEEN.y - height) * 100).toFixed(1)}%`,
+      } as CSSProperties)
+    : undefined;
+  return (
+    <div className={corner ? "op-landmark op-landmark--corner" : "op-landmark"}>
+      <div
+        className="op-landmark-photo"
+        data-placed={corner && hero ? "" : undefined}
+        style={{ backgroundColor: mediaColor(image.src), ...placed }}
+      >
+        <img
+          {...responsive(image.src, corner ? LANDMARK_SIZES : "96px")}
+          alt={image.alt}
+          style={{ objectPosition: focus }}
+          // Only the one that is shown is fetched.
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      {address ? (
+        <p className="op-landmark-address">
+          <Pin />
+          <span>
+            {/* A unit number ("#03-03A") never breaks at its hyphen. */}
+            {address.split(/(#[\w-]+)/).map((part, index) =>
+              index % 2 ? (
+                <span className="op-landmark-unit" key={part}>
+                  {part}
+                </span>
+              ) : (
+                part
+              ),
+            )}
+          </span>
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -294,8 +386,9 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
           eyebrow={hero.eyebrow}
           title={hero.h1}
           lead={hero.lead}
-          note={hero.note}
           back={LOCATIONS_BACK}
+          aside={<Landmark building={page.building} address={hero.note} />}
+          corner={<Landmark building={page.building} address={hero.note} corner />}
           photo={{ image: hero.image, focus: hero.focus }}
         >
           <a className="session-request" {...linkProps(hero.primary.href)}>
@@ -303,13 +396,7 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
           </a>
         </SplitHero>
 
-        {/* 2. The outlet's photographs: the homepage's viewer (Find your
-            KOMO) for this outlet alone, just the photographs: one large
-            photograph playing on its own, the glass dock of thumbnails
-            beneath, full screen from the corner button. */}
-        <Outlets only={page.outletId} />
-
-        {/* 3. Getting here. With the outlet's Arrival Journey settings (One
+        {/* 2. Getting here. With the outlet's Arrival Journey settings (One
             Holland Village): the Arrival Journey, its ways of travelling the
             outlet's own routes. Otherwise the earlier section: the building
             in a circle before the heading, the address and the directions
@@ -323,7 +410,8 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
             directions={page.directions}
             question={page.arrival.question}
             map={{
-              image: page.map,
+              image: page.arrival.map,
+              credit: MAP_CREDIT,
               destination: page.arrival.destination,
               focus: page.arrival.focus,
             }}
@@ -392,10 +480,11 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
           </section>
         )}
 
-        {/* 4. The step inside (The Quiet Sanctuary): the outlet's interior
-            across the full width, its words and first visit prices in a
-            floating card. */}
-        {page.sanctuary ? <QuietSanctuary {...page.sanctuary} /> : null}
+        {/* 3. The outlet's photographs: the homepage's viewer (Find your
+            KOMO) for this outlet alone, just the photographs: one large
+            photograph playing on its own, the glass dock of thumbnails
+            beneath, full screen from the corner button. */}
+        <Outlets only={page.outletId} />
 
         {/* Any other paragraph section of the outlet's copy (none now). */}
         {others.map((section) => (
@@ -407,6 +496,11 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
             photos={section.photos}
           />
         ))}
+
+        {/* 4. The homepage's "The KOMO experience" (CareJourney.tsx), the
+            six steps of a visit, as it is there and on Your First Visit. Its
+            scroll hold draws the trial sessions up to its foot. */}
+        <CareJourney />
 
         {/* 5. The trial sessions, each request opening the visit form with
             this outlet chosen. */}

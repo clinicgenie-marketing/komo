@@ -83,22 +83,9 @@ export const signatureTrial: OrchardTrial = {
   page: "/treatments/scalp-care/signature/",
 };
 
+// In this order: Waterfall first, then Advanced (the owner, 11 December
+// 2026), then Moisturising Cuticle.
 export const orchardTrials: OrchardTrial[] = [
-  {
-    id: "advanced",
-    ...fromMenu("advanced-scalp-care"),
-    nameLines: ["Advanced", "Scalp Care"],
-    description: "A targeted treatment for moderate to persistent scalp concerns.",
-    trialPrice: "S$88 trial",
-    usualPrice: "Usual S$368",
-    image: images.sessions.advanced,
-    focus: "50% 45%",
-    cta: {
-      label: "Choose Advanced",
-      href: orchardTrialRequest("scalp-care", OFFICIAL_NAMES["advanced-scalp-care"]),
-    },
-    page: "/treatments/scalp-care/advanced/",
-  },
   {
     id: "waterfall",
     ...fromMenu("aromatic-waterfall-relaxing-scalp-spa"),
@@ -117,6 +104,21 @@ export const orchardTrials: OrchardTrial[] = [
       ),
     },
     page: "/treatments/head-spa/waterfall/",
+  },
+  {
+    id: "advanced",
+    ...fromMenu("advanced-scalp-care"),
+    nameLines: ["Advanced", "Scalp Care"],
+    description: "A targeted treatment for moderate to persistent scalp concerns.",
+    trialPrice: "S$88 trial",
+    usualPrice: "Usual S$368",
+    image: images.sessions.advanced,
+    focus: "50% 45%",
+    cta: {
+      label: "Choose Advanced",
+      href: orchardTrialRequest("scalp-care", OFFICIAL_NAMES["advanced-scalp-care"]),
+    },
+    page: "/treatments/scalp-care/advanced/",
   },
   {
     id: "moisturising-cuticle",

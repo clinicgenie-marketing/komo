@@ -422,34 +422,34 @@
   overflow: visible;
 }
 
+/* The site's main curve and its dots (trial-collection.css). */
 .dg-line-path {
   fill: none;
-  stroke: var(--dg-quiet);
+  stroke: var(--curve-line);
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
   stroke-linecap: round;
-  stroke-opacity: 0.55;
-  stroke-width: 1.2;
+  stroke-width: var(--curve-weight);
 }
 
 .dg-line-anchor {
-  fill: var(--dg-quiet);
+  fill: var(--curve-line);
 }
 
-/* The chosen dot: larger, in the deep green, a translucent halo round it.
-   It rides the line's own path, so between two anchors it follows the
-   curve. */
+/* The chosen dot: larger, in the deep green, a halo of the line's colour
+   round it. It rides the line's own path, so between two anchors it
+   follows the curve. */
 .dg-dot {
-  background: var(--green);
+  background: var(--curve-ink);
   border-radius: 50%;
-  box-shadow: 0 0 0 7px rgb(from var(--green) r g b / 0.12);
-  height: 11px;
+  box-shadow: 0 0 0 calc((var(--curve-halo) - var(--curve-dot-on)) / 2) var(--curve-halo-tint);
+  height: var(--curve-dot-on);
   left: 0;
   offset-rotate: 0deg;
   position: absolute;
   top: 0;
   transition: offset-distance var(--dg-switch) var(--dg-ease);
-  width: 11px;
+  width: var(--curve-dot-on);
 }
 
 @supports not (offset-path: path("M0 0L1 1")) {

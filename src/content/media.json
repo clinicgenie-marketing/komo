@@ -31,58 +31,58 @@
     }
   },
   "/images/placeholders/hero-2.jpg": {
-    "width": 2720,
-    "height": 1530,
+    "width": 2688,
+    "height": 1520,
     "color": "#e8d8c8",
-    "hash": "b9d761be",
+    "hash": "8d1eb3dc",
     "webp": [
       [
         768,
-        "/media/hero-2-768.b9d761be.webp"
+        "/media/hero-2-768.8d1eb3dc.webp"
       ],
       [
         1024,
-        "/media/hero-2-1024.b9d761be.webp"
+        "/media/hero-2-1024.8d1eb3dc.webp"
       ],
       [
         1440,
-        "/media/hero-2-1440.b9d761be.webp"
+        "/media/hero-2-1440.8d1eb3dc.webp"
       ],
       [
         1920,
-        "/media/hero-2-1920.b9d761be.webp"
+        "/media/hero-2-1920.8d1eb3dc.webp"
       ],
       [
         2560,
-        "/media/hero-2-2560.b9d761be.webp"
+        "/media/hero-2-2560.8d1eb3dc.webp"
       ]
     ]
   },
   "/images/placeholders/hero-3.jpg": {
-    "width": 2720,
-    "height": 1530,
+    "width": 2688,
+    "height": 1520,
     "color": "#e8d8b8",
-    "hash": "0112207c",
+    "hash": "f89bb3e6",
     "webp": [
       [
         768,
-        "/media/hero-3-768.0112207c.webp"
+        "/media/hero-3-768.f89bb3e6.webp"
       ],
       [
         1024,
-        "/media/hero-3-1024.0112207c.webp"
+        "/media/hero-3-1024.f89bb3e6.webp"
       ],
       [
         1440,
-        "/media/hero-3-1440.0112207c.webp"
+        "/media/hero-3-1440.f89bb3e6.webp"
       ],
       [
         1920,
-        "/media/hero-3-1920.0112207c.webp"
+        "/media/hero-3-1920.f89bb3e6.webp"
       ],
       [
         2560,
-        "/media/hero-3-2560.0112207c.webp"
+        "/media/hero-3-2560.f89bb3e6.webp"
       ]
     ]
   },
@@ -250,6 +250,18 @@
       ]
     ]
   },
+  "/images/backgrounds/leaf-ground-03-komo.png": {
+    "width": 1672,
+    "height": 941,
+    "color": "#e8e8d8",
+    "hash": "8da71d01",
+    "webp": [
+      [
+        1672,
+        "/media/leaf-ground-03-komo-1672.8da71d01.webp"
+      ]
+    ]
+  },
   "/images/backgrounds/leaf-ground-07.png": {
     "width": 1672,
     "height": 941,
@@ -262,6 +274,18 @@
       ]
     ]
   },
+  "/images/backgrounds/leaf-ground-07-komo.png": {
+    "width": 1672,
+    "height": 941,
+    "color": "#f8e8e8",
+    "hash": "ff98bc3b",
+    "webp": [
+      [
+        1672,
+        "/media/leaf-ground-07-komo-1672.ff98bc3b.webp"
+      ]
+    ]
+  },
   "/images/backgrounds/leaf-ground-08.png": {
     "width": 1672,
     "height": 941,
@@ -271,6 +295,18 @@
       [
         1672,
         "/media/leaf-ground-08-1672.706005bc.webp"
+      ]
+    ]
+  },
+  "/images/backgrounds/leaf-ground-08-komo.png": {
+    "width": 1672,
+    "height": 941,
+    "color": "#e8e8d8",
+    "hash": "e7f2b9e2",
+    "webp": [
+      [
+        1672,
+        "/media/leaf-ground-08-komo-1672.e7f2b9e2.webp"
       ]
     ]
   },
@@ -351,30 +387,6 @@
       [
         2560,
         "/media/komo-series-expand-2560.55cb21c2.webp"
-      ]
-    ]
-  },
-  "/images/scenes/spa-consultation.jpg": {
-    "width": 3096,
-    "height": 1479,
-    "color": "#d8d8c8",
-    "hash": "18946221",
-    "webp": [
-      [
-        480,
-        "/media/spa-consultation-480.18946221.webp"
-      ],
-      [
-        768,
-        "/media/spa-consultation-768.18946221.webp"
-      ],
-      [
-        1024,
-        "/media/spa-consultation-1024.18946221.webp"
-      ],
-      [
-        1440,
-        "/media/spa-consultation-1440.18946221.webp"
       ]
     ]
   },
@@ -462,27 +474,239 @@
       ]
     ]
   },
-  "/images/scenes/scalp-consultation.png": {
-    "width": 1536,
-    "height": 1024,
-    "color": "#d8c8c8",
-    "hash": "8e404b9f",
+  "/images/about/pillar-health.jpg": {
+    "width": 1018,
+    "height": 1018,
+    "color": "#c8b8a8",
+    "hash": "2fcf6866",
+    "webp": [
+      [
+        128,
+        "/media/pillar-health-128.2fcf6866.webp"
+      ],
+      [
+        224,
+        "/media/pillar-health-224.2fcf6866.webp"
+      ],
+      [
+        336,
+        "/media/pillar-health-336.2fcf6866.webp"
+      ],
+      [
+        560,
+        "/media/pillar-health-560.2fcf6866.webp"
+      ],
+      [
+        880,
+        "/media/pillar-health-880.2fcf6866.webp"
+      ]
+    ]
+  },
+  "/images/about/pillar-joy.jpg": {
+    "width": 848,
+    "height": 848,
+    "color": "#b8a898",
+    "hash": "7ecbc3db",
+    "webp": [
+      [
+        128,
+        "/media/pillar-joy-128.7ecbc3db.webp"
+      ],
+      [
+        224,
+        "/media/pillar-joy-224.7ecbc3db.webp"
+      ],
+      [
+        336,
+        "/media/pillar-joy-336.7ecbc3db.webp"
+      ],
+      [
+        560,
+        "/media/pillar-joy-560.7ecbc3db.webp"
+      ],
+      [
+        848,
+        "/media/pillar-joy-848.7ecbc3db.webp"
+      ]
+    ]
+  },
+  "/images/about/pillar-beauty.jpg": {
+    "width": 933,
+    "height": 933,
+    "color": "#b8a898",
+    "hash": "5567cf0f",
+    "webp": [
+      [
+        128,
+        "/media/pillar-beauty-128.5567cf0f.webp"
+      ],
+      [
+        224,
+        "/media/pillar-beauty-224.5567cf0f.webp"
+      ],
+      [
+        336,
+        "/media/pillar-beauty-336.5567cf0f.webp"
+      ],
+      [
+        560,
+        "/media/pillar-beauty-560.5567cf0f.webp"
+      ],
+      [
+        880,
+        "/media/pillar-beauty-880.5567cf0f.webp"
+      ]
+    ]
+  },
+  "/images/about/pillar-vitality.jpg": {
+    "width": 806,
+    "height": 806,
+    "color": "#c8b8a8",
+    "hash": "cc270928",
+    "webp": [
+      [
+        128,
+        "/media/pillar-vitality-128.cc270928.webp"
+      ],
+      [
+        224,
+        "/media/pillar-vitality-224.cc270928.webp"
+      ],
+      [
+        336,
+        "/media/pillar-vitality-336.cc270928.webp"
+      ],
+      [
+        560,
+        "/media/pillar-vitality-560.cc270928.webp"
+      ],
+      [
+        806,
+        "/media/pillar-vitality-806.cc270928.webp"
+      ]
+    ]
+  },
+  "/images/about/lens-monitor.png": {
+    "width": 500,
+    "height": 500,
+    "color": "#e8e8e8",
+    "hash": "9f85b915",
+    "webp": [
+      [
+        128,
+        "/media/lens-monitor-128.9f85b915.webp"
+      ],
+      [
+        224,
+        "/media/lens-monitor-224.9f85b915.webp"
+      ],
+      [
+        336,
+        "/media/lens-monitor-336.9f85b915.webp"
+      ],
+      [
+        500,
+        "/media/lens-monitor-500.9f85b915.webp"
+      ]
+    ]
+  },
+  "/images/about/lens-camera.png": {
+    "width": 560,
+    "height": 560,
+    "color": "#e8e8e8",
+    "hash": "8035300b",
+    "webp": [
+      [
+        128,
+        "/media/lens-camera-128.8035300b.webp"
+      ],
+      [
+        224,
+        "/media/lens-camera-224.8035300b.webp"
+      ],
+      [
+        336,
+        "/media/lens-camera-336.8035300b.webp"
+      ],
+      [
+        560,
+        "/media/lens-camera-560.8035300b.webp"
+      ]
+    ]
+  },
+  "/images/about/botanical-beaker.png": {
+    "width": 1408,
+    "height": 1012,
+    "color": "#080808",
+    "hash": "0e1c856e",
     "webp": [
       [
         480,
-        "/media/scalp-consultation-480.8e404b9f.webp"
+        "/media/botanical-beaker-480.0e1c856e.webp"
       ],
       [
         768,
-        "/media/scalp-consultation-768.8e404b9f.webp"
+        "/media/botanical-beaker-768.0e1c856e.webp"
       ],
       [
         1024,
-        "/media/scalp-consultation-1024.8e404b9f.webp"
+        "/media/botanical-beaker-1024.0e1c856e.webp"
+      ],
+      [
+        1408,
+        "/media/botanical-beaker-1408.0e1c856e.webp"
+      ]
+    ]
+  },
+  "/images/about/botanical-bowls.png": {
+    "width": 1208,
+    "height": 1005,
+    "color": "#080808",
+    "hash": "727d459d",
+    "webp": [
+      [
+        128,
+        "/media/botanical-bowls-128.727d459d.webp"
+      ],
+      [
+        224,
+        "/media/botanical-bowls-224.727d459d.webp"
+      ],
+      [
+        336,
+        "/media/botanical-bowls-336.727d459d.webp"
+      ],
+      [
+        560,
+        "/media/botanical-bowls-560.727d459d.webp"
+      ],
+      [
+        880,
+        "/media/botanical-bowls-880.727d459d.webp"
+      ]
+    ]
+  },
+  "/images/about/botanical-leaves.png": {
+    "width": 1545,
+    "height": 1185,
+    "color": "#080808",
+    "hash": "1f007734",
+    "webp": [
+      [
+        480,
+        "/media/botanical-leaves-480.1f007734.webp"
+      ],
+      [
+        768,
+        "/media/botanical-leaves-768.1f007734.webp"
+      ],
+      [
+        1024,
+        "/media/botanical-leaves-1024.1f007734.webp"
       ],
       [
         1440,
-        "/media/scalp-consultation-1440.8e404b9f.webp"
+        "/media/botanical-leaves-1440.1f007734.webp"
       ]
     ]
   },
@@ -539,58 +763,54 @@
     ]
   },
   "/images/scenes/problem-oily-roots.jpg": {
-    "width": 1448,
-    "height": 1086,
-    "color": "#b89888",
-    "hash": "48c87f00",
+    "width": 2336,
+    "height": 1752,
+    "color": "#988878",
+    "hash": "7c76e819",
     "webp": [
       [
         480,
-        "/media/problem-oily-roots-480.48c87f00.webp"
+        "/media/problem-oily-roots-480.7c76e819.webp"
       ],
       [
         768,
-        "/media/problem-oily-roots-768.48c87f00.webp"
+        "/media/problem-oily-roots-768.7c76e819.webp"
       ],
       [
         1024,
-        "/media/problem-oily-roots-1024.48c87f00.webp"
+        "/media/problem-oily-roots-1024.7c76e819.webp"
       ],
       [
         1440,
-        "/media/problem-oily-roots-1440.48c87f00.webp"
+        "/media/problem-oily-roots-1440.7c76e819.webp"
       ],
       [
-        1448,
-        "/media/problem-oily-roots-1448.48c87f00.webp"
+        1920,
+        "/media/problem-oily-roots-1920.7c76e819.webp"
       ]
     ]
   },
   "/images/scenes/problem-flaky-scalp.jpg": {
-    "width": 1448,
-    "height": 1086,
+    "width": 1184,
+    "height": 864,
     "color": "#c8c8b8",
-    "hash": "c7409eab",
+    "hash": "3f527051",
     "webp": [
       [
         480,
-        "/media/problem-flaky-scalp-480.c7409eab.webp"
+        "/media/problem-flaky-scalp-480.3f527051.webp"
       ],
       [
         768,
-        "/media/problem-flaky-scalp-768.c7409eab.webp"
+        "/media/problem-flaky-scalp-768.3f527051.webp"
       ],
       [
         1024,
-        "/media/problem-flaky-scalp-1024.c7409eab.webp"
+        "/media/problem-flaky-scalp-1024.3f527051.webp"
       ],
       [
-        1440,
-        "/media/problem-flaky-scalp-1440.c7409eab.webp"
-      ],
-      [
-        1448,
-        "/media/problem-flaky-scalp-1448.c7409eab.webp"
+        1184,
+        "/media/problem-flaky-scalp-1184.3f527051.webp"
       ]
     ]
   },
@@ -734,34 +954,6 @@
       ]
     ]
   },
-  "/images/scenes/journey-care.jpg": {
-    "width": 2400,
-    "height": 1095,
-    "color": "#988868",
-    "hash": "72378b34",
-    "webp": [
-      [
-        480,
-        "/media/journey-care-480.72378b34.webp"
-      ],
-      [
-        768,
-        "/media/journey-care-768.72378b34.webp"
-      ],
-      [
-        1024,
-        "/media/journey-care-1024.72378b34.webp"
-      ],
-      [
-        1440,
-        "/media/journey-care-1440.72378b34.webp"
-      ],
-      [
-        1920,
-        "/media/journey-care-1920.72378b34.webp"
-      ]
-    ]
-  },
   "/images/scenes/considered-care-products.jpg": {
     "width": 2746,
     "height": 1440,
@@ -875,30 +1067,30 @@
     ]
   },
   "/images/scenes/first-look-scanning.jpg": {
-    "width": 2720,
-    "height": 1530,
+    "width": 2400,
+    "height": 1095,
     "color": "#e8e8e8",
-    "hash": "7b859b51",
+    "hash": "a926a4da",
     "webp": [
       [
         768,
-        "/media/first-look-scanning-768.7b859b51.webp"
+        "/media/first-look-scanning-768.a926a4da.webp"
       ],
       [
         1024,
-        "/media/first-look-scanning-1024.7b859b51.webp"
+        "/media/first-look-scanning-1024.a926a4da.webp"
       ],
       [
         1440,
-        "/media/first-look-scanning-1440.7b859b51.webp"
+        "/media/first-look-scanning-1440.a926a4da.webp"
       ],
       [
         1920,
-        "/media/first-look-scanning-1920.7b859b51.webp"
+        "/media/first-look-scanning-1920.a926a4da.webp"
       ],
       [
-        2560,
-        "/media/first-look-scanning-2560.7b859b51.webp"
+        2400,
+        "/media/first-look-scanning-2400.a926a4da.webp"
       ]
     ]
   },
@@ -906,27 +1098,27 @@
     "width": 2795,
     "height": 1530,
     "color": "#e8e8e8",
-    "hash": "7f4aa8c9",
+    "hash": "429295af",
     "webp": [
       [
         768,
-        "/media/first-look-imaging-768.7f4aa8c9.webp"
+        "/media/first-look-imaging-768.429295af.webp"
       ],
       [
         1024,
-        "/media/first-look-imaging-1024.7f4aa8c9.webp"
+        "/media/first-look-imaging-1024.429295af.webp"
       ],
       [
         1440,
-        "/media/first-look-imaging-1440.7f4aa8c9.webp"
+        "/media/first-look-imaging-1440.429295af.webp"
       ],
       [
         1920,
-        "/media/first-look-imaging-1920.7f4aa8c9.webp"
+        "/media/first-look-imaging-1920.429295af.webp"
       ],
       [
         2560,
-        "/media/first-look-imaging-2560.7f4aa8c9.webp"
+        "/media/first-look-imaging-2560.429295af.webp"
       ]
     ]
   },
@@ -1011,30 +1203,30 @@
     ]
   },
   "/images/scenes/first-look-discussion.jpg": {
-    "width": 3096,
-    "height": 1479,
+    "width": 2400,
+    "height": 1095,
     "color": "#d8d8c8",
-    "hash": "028cdf98",
+    "hash": "6805a496",
     "webp": [
       [
         768,
-        "/media/first-look-discussion-768.028cdf98.webp"
+        "/media/first-look-discussion-768.6805a496.webp"
       ],
       [
         1024,
-        "/media/first-look-discussion-1024.028cdf98.webp"
+        "/media/first-look-discussion-1024.6805a496.webp"
       ],
       [
         1440,
-        "/media/first-look-discussion-1440.028cdf98.webp"
+        "/media/first-look-discussion-1440.6805a496.webp"
       ],
       [
         1920,
-        "/media/first-look-discussion-1920.028cdf98.webp"
+        "/media/first-look-discussion-1920.6805a496.webp"
       ],
       [
-        2560,
-        "/media/first-look-discussion-2560.028cdf98.webp"
+        2400,
+        "/media/first-look-discussion-2400.6805a496.webp"
       ]
     ]
   },
@@ -1042,27 +1234,27 @@
     "width": 2400,
     "height": 1095,
     "color": "#d8d8d8",
-    "hash": "0796c8f6",
+    "hash": "69ed88b4",
     "webp": [
       [
         768,
-        "/media/first-look-cleansing-768.0796c8f6.webp"
+        "/media/first-look-cleansing-768.69ed88b4.webp"
       ],
       [
         1024,
-        "/media/first-look-cleansing-1024.0796c8f6.webp"
+        "/media/first-look-cleansing-1024.69ed88b4.webp"
       ],
       [
         1440,
-        "/media/first-look-cleansing-1440.0796c8f6.webp"
+        "/media/first-look-cleansing-1440.69ed88b4.webp"
       ],
       [
         1920,
-        "/media/first-look-cleansing-1920.0796c8f6.webp"
+        "/media/first-look-cleansing-1920.69ed88b4.webp"
       ],
       [
         2400,
-        "/media/first-look-cleansing-2400.0796c8f6.webp"
+        "/media/first-look-cleansing-2400.69ed88b4.webp"
       ]
     ]
   },
@@ -1097,28 +1289,28 @@
   "/images/scenes/first-look-care.jpg": {
     "width": 2400,
     "height": 1095,
-    "color": "#988868",
-    "hash": "081b18ad",
+    "color": "#181818",
+    "hash": "ced48691",
     "webp": [
       [
         768,
-        "/media/first-look-care-768.081b18ad.webp"
+        "/media/first-look-care-768.ced48691.webp"
       ],
       [
         1024,
-        "/media/first-look-care-1024.081b18ad.webp"
+        "/media/first-look-care-1024.ced48691.webp"
       ],
       [
         1440,
-        "/media/first-look-care-1440.081b18ad.webp"
+        "/media/first-look-care-1440.ced48691.webp"
       ],
       [
         1920,
-        "/media/first-look-care-1920.081b18ad.webp"
+        "/media/first-look-care-1920.ced48691.webp"
       ],
       [
         2400,
-        "/media/first-look-care-2400.081b18ad.webp"
+        "/media/first-look-care-2400.ced48691.webp"
       ]
     ]
   },
@@ -1475,6 +1667,62 @@
       [
         1448,
         "/media/komo-great-world-map-1448.2b45ac8d.webp"
+      ]
+    ]
+  },
+  "/images/location/orchard/komo-orchard-arrival-map.png": {
+    "width": 1600,
+    "height": 1600,
+    "color": "#f8f8e8",
+    "hash": "eeadf33a",
+    "webp": [
+      [
+        480,
+        "/media/komo-orchard-arrival-map-480.eeadf33a.webp"
+      ],
+      [
+        768,
+        "/media/komo-orchard-arrival-map-768.eeadf33a.webp"
+      ],
+      [
+        1024,
+        "/media/komo-orchard-arrival-map-1024.eeadf33a.webp"
+      ],
+      [
+        1440,
+        "/media/komo-orchard-arrival-map-1440.eeadf33a.webp"
+      ],
+      [
+        1600,
+        "/media/komo-orchard-arrival-map-1600.eeadf33a.webp"
+      ]
+    ]
+  },
+  "/images/location/holland-village/komo-holland-village-arrival-map.png": {
+    "width": 1600,
+    "height": 1600,
+    "color": "#f8f8e8",
+    "hash": "1180cc66",
+    "webp": [
+      [
+        480,
+        "/media/komo-holland-village-arrival-map-480.1180cc66.webp"
+      ],
+      [
+        768,
+        "/media/komo-holland-village-arrival-map-768.1180cc66.webp"
+      ],
+      [
+        1024,
+        "/media/komo-holland-village-arrival-map-1024.1180cc66.webp"
+      ],
+      [
+        1440,
+        "/media/komo-holland-village-arrival-map-1440.1180cc66.webp"
+      ],
+      [
+        1600,
+        "/media/komo-holland-village-arrival-map-1600.1180cc66.webp"
       ]
     ]
   },

@@ -21,6 +21,177 @@
   padding: var(--loc-section) var(--pad);
 }
 
+/* ---- 1. The hero's landmark (the owner's drawing, 11 December 2026): the
+   outlet's building in a circle with its address. In the page twice, one
+   shown at a time (OutletPage.tsx, Landmark).
+
+   Phones and upright tablets (the hero's stacked composition): in the
+   copy, where the address line was: the building small, the address
+   beside it.
+
+   The wide composition (.op-landmark--corner, a child of the hero itself):
+   the building in a large circle at the hero's lower right corner. A
+   little of its right runs off the screen; its foot reaches down out of
+   the hero, over the top of the next section. The address in a box of the
+   site's linen glass (index.css, .care-pane) on the circle's lower left
+   edge. ---- */
+.op-landmark {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.op-landmark--corner {
+  display: none;
+}
+
+.op-landmark-photo {
+  aspect-ratio: 1;
+  border: 3px solid var(--soft-cream);
+  border-radius: 50%;
+  box-shadow: 0 10px 26px rgb(20 28 22 / 0.12);
+  flex: none;
+  overflow: hidden;
+  width: 72px;
+}
+
+.op-landmark-address {
+  color: var(--body-text, var(--charcoal));
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.op-landmark-address .pin {
+  display: none;
+}
+
+.op-landmark-unit {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fvi-copy > .op-landmark {
+    animation-delay: 0.8s;
+  }
+
+  /* The corner's arrives with the copy (first-invitation.css, fvi-rise). */
+  .op-landmark--corner {
+    animation: fvi-rise 0.8s var(--fvi-ease) 0.8s backwards;
+  }
+}
+
+@media (min-width: 861px) and (orientation: landscape), (min-width: 1101px) {
+  /* The circle reaches down out of the hero: nothing is cut at the hero's
+     foot (its photograph keeps to its own frame, first-invitation.css),
+     and the hero is drawn over the section beneath it. Still cut at the
+     screen's sides. */
+  .op .fvi.tt-hero {
+    overflow: visible;
+    overflow-x: clip;
+    z-index: 2;
+  }
+
+  .op-landmark {
+    display: none;
+  }
+
+  .op-landmark--corner {
+    /* The circle: about three tenths of the screen's width, never more
+       than 58% of its height. */
+    --op-lm: clamp(260px, min(31vw, 58svh), 520px);
+    /* How far it reaches below the hero: three tenths of itself (the
+       drawing), but never as far as the next section's heading, which
+       begins beneath that section's own room (--op-top) and its eyebrow. */
+    --op-lm-under: min(var(--op-lm) * 0.3, var(--op-top) + 8px);
+    bottom: calc(-1 * var(--op-lm-under));
+    display: block;
+    height: var(--op-lm);
+    margin: 0;
+    position: absolute;
+    right: calc(var(--op-lm) * -0.12);
+    width: var(--op-lm);
+  }
+
+  .op-landmark-photo {
+    border-width: 6px;
+    box-shadow: 0 18px 50px rgb(20 28 22 / 0.16);
+    position: relative;
+    width: 100%;
+  }
+
+  /* The photograph placed in the circle, not simply cropped: the
+     building's name in its upper part (the component sets where). */
+  .op .op-landmark-photo[data-placed] img {
+    height: var(--op-lm-h);
+    left: var(--op-lm-l);
+    max-width: none;
+    position: absolute;
+    top: var(--op-lm-t);
+    width: var(--op-lm-w);
+  }
+
+  .op-landmark-address {
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    align-items: start;
+    background: rgb(from var(--cream) r g b / 0.84);
+    border: 1px solid rgb(255 255 255 / 0.5);
+    border-radius: 16px;
+    /* Inside the hero, just above its foot. */
+    bottom: calc(var(--op-lm-under) + clamp(16px, 4svh, 44px));
+    box-shadow: 0 18px 50px rgb(20 28 22 / 0.12);
+    box-sizing: border-box;
+    color: var(--green);
+    display: flex;
+    /* Smaller with the circle, so the box keeps to three lines and stays
+       beneath the building's name. */
+    font-size: clamp(13.5px, calc(var(--op-lm) * 0.033), 15px);
+    gap: 10px;
+    max-width: none;
+    padding: 12px 16px 12px 14px;
+    position: absolute;
+    /* Its right edge two fifths of the way across the circle (the
+       drawing); on a small circle, where the box is large beside it, only
+       over the circle's rim, so the building's name stays clear. The box
+       grows out to the left, over the photograph. */
+    right: calc(
+      var(--op-lm) - clamp(56px, var(--op-lm) * 1.6 - 440px, var(--op-lm) * 0.41)
+    );
+    width: clamp(236px, calc(var(--op-lm) * 0.62), 300px);
+  }
+
+  .op-landmark-address .pin {
+    display: block;
+    margin-top: 3px;
+  }
+}
+
+/* 4. The homepage's "The KOMO experience" (index.css, .care) on this page's
+   warm ivory, top to foot, as on Your First Visit (first-visit-page.css):
+   its homepage colours (palette-ivory.css) would show as a band. */
+html[data-palette] .op .care,
+.op .care {
+  --care-top: var(--warm-ivory);
+  --care-foot: var(--warm-ivory);
+}
+
+/* Desktop, where the experience's photograph runs edge to edge straight
+   after the photographs' dock (the owner, 11 December 2026): no fade of
+   the ground over the photograph's top (index.css, .care::before), it
+   starts at a clean edge; and more room between the dock and that edge. */
+@media (min-width: 1024px) {
+  .op .care::before {
+    content: none;
+  }
+
+  .op .outlets.outlets--single {
+    margin-bottom: clamp(56px, 9svh, 110px);
+  }
+}
+
 /* Words on one side, a photograph on the other. A section with words only
    keeps a reading width. */
 .op-split {
@@ -147,14 +318,14 @@
   box-shadow: 0 18px 50px rgb(20 28 22 / 0.08);
 }
 
-.op :is(.op-side-photo, .op-side-thumb, .op-map-photo, .op-head-building) img {
+.op :is(.op-side-photo, .op-side-thumb, .op-map-photo, .op-head-building, .op-landmark-photo) img {
   display: block;
   height: 100%;
   object-fit: cover;
   width: 100%;
 }
 
-/* ---- 2. The outlet's photographs: the homepage viewer for this outlet
+/* ---- 3. The outlet's photographs: the homepage viewer for this outlet
    alone (Outlets.tsx, `only`; index.css, .outlet-*): no outlet names, so
    no curve and no room for it; as wide as the page's content. ---- */
 /* (Stronger than palette-ivory.css's linen for the homepage section: the
@@ -179,6 +350,12 @@
   --trials-quiet: var(--charcoal);
   --trials-line: var(--accent-eucalyptus);
   max-width: calc(1240px + 2 * var(--pad));
+  /* On desktop the experience's scroll hold draws this section up over its
+     own foot (index.css, --care-out), so this section is drawn over it,
+     as Find your KOMO is on the homepage: otherwise that section's ground
+     would cover the heading here. */
+  position: relative;
+  z-index: 1;
 }
 
 .op-center {
@@ -186,7 +363,7 @@
   text-align: center;
 }
 
-/* ---- 3. Getting here: the building in a circle before the heading, the
+/* ---- 2. Getting here: the building in a circle before the heading, the
    address and "Get directions", then the cards (two by two) beside the
    street map. ---- */
 .op-getting-head {
@@ -421,7 +598,7 @@
     align-content: center;
   }
 
-  /* 2. The photographs: the frame takes the screen's height (less the
+  /* 3. The photographs: the frame takes the screen's height (less the
      section's room and the dock beneath it), never taller than 8 : 5. */
   .op .outlets.outlets--single {
     display: flex;
@@ -454,7 +631,7 @@
     max-width: clamp(140px, calc(52svh - var(--op-top) - var(--op-pad) - 90px), 340px);
   }
 
-  /* 3. Getting here: the heading and the map follow the screen's height
+  /* 2. Getting here: the heading and the map follow the screen's height
      too, so the four cards stay on the screen with them. */
   .op-getting-here .loc-title {
     font-size: clamp(28px, min(3vw, 4.9svh), 44px);

@@ -4,8 +4,12 @@
  * travel cards:
  *
  *   Left   the outlet's street map, large. The outlet's own marker has one
- *          quiet halo; each way of travelling may bring its own markers and
- *          route, drawn over the map in the map's own pixels.
+ *          quiet halo. Each way of travelling's arrival points (the MRT
+ *          exit, the bus stop, the taxi point, the car park) are on it,
+ *          all at once: that way's own icon, the selector's, in cream on a
+ *          green circle (the owner, 11 December 2026). The chosen way's
+ *          stand out; choosing one on the map chooses that way. A way may
+ *          also bring a route, drawn in the map's own pixels.
  *   Right  the eyebrow, the heading, the address and arrival paragraph and
  *          "Get directions"; then "How are you arriving?", one selector per
  *          way of travelling on a single organic line (the trial
@@ -17,10 +21,11 @@
  * positions and routes all come from the outlet's own copy
  * (src/content/outletPages.ts).
  *
- * THE MAP SHOWS ONLY WHAT IS VERIFIED. A marker or a route is drawn only
- * where the outlet's copy supplies its position on that map. Where it
- * supplies none, the map stays as it is and the directions carry the
- * journey in words: no position is ever guessed here.
+ * THE MAP SHOWS ONLY WHAT IS KNOWN. A marker or a route is drawn only
+ * where the outlet's copy supplies its position on that map (for the
+ * arrival maps, OpenStreetMap's own position for the place:
+ * scripts/arrival-maps.py). Where it supplies none, the directions carry
+ * the journey in words: no position is ever guessed here.
  *
  * The selector is a tab list (arrows, Home and End move the choice; nothing
  * changes on hover and nothing rotates by itself). The chosen dot travels
@@ -30,7 +35,8 @@
  *
  * Entrance, once (useTrialReveal: data-reveal "wait", then "in"), CSS only:
  * the words; the map out of a light frost with its halo; the line drawn
- * across with its selectors; then the chosen way's marker and route.
+ * across with its selectors; then the arrival points, one after another,
+ * and the chosen way's route.
  * Reduced motion: everything at once. Styles: src/styles/arrival-journey.css.
  * ------------------------------------------------------------------------- */
 import {
@@ -44,7 +50,7 @@ import {
 import { Arrow } from "@/components/Arrow";
 import { Pin } from "@/components/Pin";
 import { TravelIcon } from "@/components/TravelIcon";
-import { archFor, useTrialReveal } from "@/components/TrialCollection";
+import { archFor, CURVE_DOT, useTrialReveal } from "@/components/TrialCollection";
 import type { ImageSlot } from "@/content/images";
 import { mediaColor, mediaEntry, responsive } from "@/lib/media";
 import "@/styles/arrival-journey.css";
@@ -68,8 +74,8 @@ export type ArrivalWay = {
   text: string[];
   /** This way's own navigation link, where there is a real destination. */
   nav?: { label: string; href: string };
-  /** VERIFIED positions only (see the note above): this way's arrival
-      points on the map, each with the name it is known by. */
+  /** Known positions only (see the note above): this way's arrival points
+      on the map, each with the name it is known by (its tooltip). */
   markers?: (MapPoint & { label: string })[];
   /** VERIFIED geometry only: the route from the arrival point to the
       outlet, as an SVG path in the map picture's own pixels. */
@@ -78,6 +84,8 @@ export type ArrivalWay = {
 
 export type ArrivalMap = {
   image: ImageSlot;
+  /** The credit the map's source asks for, set small in its corner. */
+  credit?: { label: string; href: string };
   /** The outlet's own marker on the picture: where its halo is centred. */
   destination: MapPoint;
   /** Which part of the picture stays in view where its frame is narrower
@@ -197,8 +205,9 @@ export function ArrivalJourney({
         </div>
 
         {/* The map: one picture and, over it in its own pixels, the outlet's
-            halo and each way's verified markers and route. Decoration for
-            assistive technology: the directions say everything in words. */}
+            halo, each way's route and every way's arrival points.
+            Decoration for assistive technology: the directions say
+            everything in words. */}
         <figure className="aj-map">
           <div
             className="aj-map-frame"
@@ -233,46 +242,66 @@ export function ArrivalJourney({
                   r={mapWidth * 0.022}
                 />
                 {ways.map((way, index) =>
-                  way.route || way.markers?.length ? (
+                  way.route ? (
                     <g key={way.id} className="aj-map-way" data-on={index === chosen || undefined}>
-                      {way.route ? (
-                        <>
-                          {/* The dashed route, uncovered from its start by a
-                              solid copy of itself, so it is drawn towards
-                              the outlet. */}
-                          <mask
-                            id={`${maskId}-${way.id}`}
-                            maskUnits="userSpaceOnUse"
-                            x={0}
-                            y={0}
-                            width={mapWidth}
-                            height={mapHeight}
-                          >
-                            <path
-                              className="aj-map-reveal"
-                              d={way.route}
-                              pathLength={1}
-                              strokeWidth={mapWidth * 0.012}
-                            />
-                          </mask>
-                          <path
-                            className="aj-map-route"
-                            d={way.route}
-                            mask={`url(#${maskId}-${way.id})`}
-                          />
-                        </>
-                      ) : null}
-                      {way.markers?.map((marker) => (
-                        <g key={marker.label} className="aj-map-marker">
-                          <circle cx={marker.x} cy={marker.y} r={mapWidth * 0.013} />
-                          <circle cx={marker.x} cy={marker.y} r={mapWidth * 0.0045} />
-                        </g>
-                      ))}
+                      {/* The dashed route, uncovered from its start by a
+                          solid copy of itself, so it is drawn towards
+                          the outlet. */}
+                      <mask
+                        id={`${maskId}-${way.id}`}
+                        maskUnits="userSpaceOnUse"
+                        x={0}
+                        y={0}
+                        width={mapWidth}
+                        height={mapHeight}
+                      >
+                        <path
+                          className="aj-map-reveal"
+                          d={way.route}
+                          pathLength={1}
+                          strokeWidth={mapWidth * 0.012}
+                        />
+                      </mask>
+                      <path
+                        className="aj-map-route"
+                        d={way.route}
+                        mask={`url(#${maskId}-${way.id})`}
+                      />
                     </g>
                   ) : null,
                 )}
               </svg>
+              {/* Every way's arrival points, each the way's own icon on a
+                  green circle: a fixed size on the screen, whatever size
+                  the map is drawn. For pointers, choosing one chooses its
+                  way, as its selector does for everyone. */}
+              {ways.flatMap((way, index) =>
+                (way.markers ?? []).map((marker, place) => (
+                  <span
+                    key={`${way.id}-${marker.label}`}
+                    className="aj-map-pin"
+                    data-on={index === chosen || undefined}
+                    title={marker.label}
+                    aria-hidden="true"
+                    style={
+                      {
+                        left: `${(marker.x / mapWidth) * 100}%`,
+                        top: `${(marker.y / mapHeight) * 100}%`,
+                        "--i": index + place * 0.5,
+                      } as CSSProperties
+                    }
+                    onClick={() => setChosen(index)}
+                  >
+                    <TravelIcon label={way.by} />
+                  </span>
+                )),
+              )}
             </div>
+            {map.credit ? (
+              <a className="aj-map-credit" href={map.credit.href} target="_blank" rel="noreferrer">
+                {map.credit.label}
+              </a>
+            ) : null}
           </div>
           {/* Which way the map and the directions are set to. The same
               words as the directions' own heading, so not read twice. */}
@@ -331,7 +360,7 @@ export function ArrivalJourney({
                       className="aj-line-anchor"
                       cx={part.x}
                       cy={part.y}
-                      r={3}
+                      r={CURVE_DOT}
                       style={{ "--i": index } as CSSProperties}
                     />
                   ))}

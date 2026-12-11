@@ -936,7 +936,6 @@
   }
 }
 
-
 /* ---------------------------------------------------------------------------
  * 01 Hero: three photographs blended in place, concerns, then steam into
  * Section 02. Sticky stage over a scroll track; the sequence itself is one
@@ -4695,7 +4694,6 @@ a.outlet-map:focus-visible {
     margin-top: 6px;
   }
 
-
   /* The thumbnails at the dock's own height (the owner, 9 December 2026):
      wider, so the rest are a sideways scroll away, and no name beneath
      them; the fine line under the current one stays. */
@@ -5457,7 +5455,9 @@ a.outlet-map:focus-visible {
 }
 
 /* ---------------------------------------------------------------------------
- * 09 Footer: static, straight top edge, four top-aligned columns
+ * 09 Footer (src/sections/Footer.tsx). Shared by every width: the green,
+ * the lockup, the link rows. Wider screens: the Editorial Signature, below.
+ * Phones: the Editorial Directory, after it.
  * ------------------------------------------------------------------------- */
 .site-footer {
   background: var(--green);
@@ -5466,19 +5466,13 @@ a.outlet-map:focus-visible {
   position: relative;
 }
 
-/* Centred: the wordmark, a fine rule, the three groups as centred
-   columns, the legal links beneath. The green runs full width; the
-   content stays together in the middle. */
 .footer-inner {
-  align-items: center;
   display: flex;
   flex-direction: column;
   margin-inline: auto;
-  max-width: 1120px;
   /* One whole with The Final Ritual above: a modest top gap only. */
   padding: clamp(24px, 4svh, 48px) var(--pad) 28px;
   position: relative;
-  text-align: center;
 }
 
 /* Brand: the wordmark with "Singapore" beneath it. */
@@ -5501,14 +5495,23 @@ a.outlet-map:focus-visible {
   text-transform: uppercase;
 }
 
+/* The brand line beneath the lockup: the heading face, light, quieter
+   than the wordmark (no serif or italic face is loaded on this site). */
+.footer-tagline {
+  color: rgb(from var(--soft-cream, var(--cream)) r g b / 0.92);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(17px, 1.45vw, 21px);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  margin-top: 20px;
+}
+
 .footer-nav {
   border-top: 1px solid rgb(from var(--cream) r g b / 0.18);
   display: grid;
   gap: 32px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: clamp(36px, 6svh, 56px);
-  padding-top: clamp(32px, 5svh, 48px);
-  width: min(880px, 100%);
 }
 
 .footer-group h2 {
@@ -5551,26 +5554,20 @@ a.outlet-map:focus-visible {
   outline-offset: 4px;
 }
 
-/* Legal links: one row beneath the groups, wrapping when space runs out. */
+/* Legal links: one row, wrapping when space runs out. */
 .footer-legal {
   border-top: 1px solid rgb(from var(--cream) r g b / 0.18);
   display: flex;
   flex-wrap: wrap;
   gap: 0 28px;
-  justify-content: center;
-  margin-top: clamp(32px, 5svh, 56px);
-  padding-top: 14px;
-  width: min(880px, 100%);
 }
 
-/* The closing line: copyright, then the site's maker (linked), on one
-   centred row that wraps to two on narrow screens. */
+/* The closing lines: copyright, then the site's maker (linked). */
 .footer-copyright {
   display: flex;
   flex-wrap: wrap;
   font-size: 13px;
   gap: 4px 20px;
-  justify-content: center;
   line-height: 1.5;
   margin-top: 10px;
   opacity: 0.82;
@@ -5585,6 +5582,260 @@ a.outlet-map:focus-visible {
 
 .footer-copyright a:hover {
   color: var(--sunlit-sand, #dfd3bd);
+}
+
+/* The maidenhair: wider screens only (below). */
+.footer-fern {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------------
+ * Wider screens: the Editorial Signature (V1.0, 11 December 2026). One left
+ * axis. The brand (lockup and brand line) takes two fifths; Explore, About
+ * and Visit share the rest, all four starting on one upper line. No rule
+ * above the groups: one fine rule above the legal row (copyright left, the
+ * legal links centred, the maker right; wrapping where it must). Height
+ * follows the content. Tablets (761 to 1023px): the brand sits above the
+ * three groups.
+ * ------------------------------------------------------------------------- */
+@media (min-width: 761px) {
+  .site-footer {
+    --footer-gap: clamp(24px, 3.4vw, 56px);
+    --footer-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --footer-ink: rgb(from var(--soft-cream, var(--cream)) r g b / 0.86);
+    /* Above and below each link's words (touch screens take more, below). */
+    --footer-link-pad: 7px;
+  }
+
+  .footer-inner {
+    column-gap: var(--footer-gap);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: calc(1400px + 2 * var(--pad));
+    padding: clamp(56px, 8svh, 80px) var(--pad) 32px;
+    row-gap: 40px;
+  }
+
+  /* On the shared closing ground (data-closing: FinalRitual.tsx,
+     OrchardTrials.tsx) the section above sets its own foot against this
+     top gap, so it stays as it was. */
+  html[data-closing] .footer-inner {
+    padding-top: clamp(24px, 4svh, 48px);
+  }
+
+  /* After The Final Ritual's invitation, whose foot already gives most of
+     the space: the two together come to about 104px from the closing
+     branch to the footer's first line (not /contact/'s bare ground). */
+  html[data-closing]:has(.ritual:not(.ritual--bare)) .footer-inner {
+    padding-top: max(0px, 104px - clamp(72px, 10svh, 128px));
+  }
+
+  .footer-identity {
+    justify-self: start;
+    min-width: 0;
+  }
+
+  .footer-wordmark {
+    width: clamp(160px, 14vw, 216px);
+  }
+
+  .footer-tagline {
+    text-wrap: balance;
+  }
+
+  .footer-nav {
+    align-items: start;
+    border-top: 0;
+    column-gap: var(--footer-gap);
+  }
+
+  .footer-group h2 {
+    color: var(--soft-cream, var(--cream));
+    font-size: clamp(20px, 1.5vw, 22px);
+    /* Its capitals level with the top of the wordmark. */
+    margin-top: -0.14em;
+  }
+
+  /* The directory's links: soft ivory, a 14px step between lines. On
+     hover or keyboard focus a fine line draws beneath from the left and
+     the link brightens; nothing moves. */
+  .footer-group a,
+  .footer-legal a {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0
+      calc(100% - var(--footer-link-pad) + 3px) / 0 1px;
+    color: var(--footer-ink);
+    display: inline-block;
+    min-height: 0;
+    padding-block: var(--footer-link-pad);
+    transition:
+      color 0.28s ease,
+      background-size 0.28s var(--footer-ease);
+  }
+
+  .footer-group a {
+    font-size: 15px;
+  }
+
+  .footer-group a[href]:is(:hover, :focus-visible),
+  .footer-legal a[href]:is(:hover, :focus-visible) {
+    background-size: 100% 1px;
+    color: var(--soft-cream, var(--cream));
+  }
+
+  /* A page not open yet (routes.ts, [data-pending]): still held back, but
+     readable here. */
+  .site-footer :is(.footer-group, .footer-legal) a[data-pending] {
+    color: var(--soft-cream, var(--cream));
+    opacity: 0.62;
+  }
+
+  /* The legal strip: the footer's one rule, then one row. */
+  .footer-base {
+    align-items: center;
+    border-top: 1px solid rgb(from var(--soft-cream, var(--cream)) r g b / 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 32px;
+    justify-content: space-between;
+    margin-top: clamp(8px, 2svh, 24px);
+    /* The row keeps clear of Back to top, pinned at the bottom right
+       (.back-to-top: 48px wide, 28px from the edge from 861px, 20px
+       below), where the page padding is narrower than that; the rule
+       still runs the full width. */
+    padding-inline-end: max(0px, 28px + 48px + 12px - var(--pad));
+    padding-top: 16px;
+  }
+
+  .footer-legal {
+    border-top: 0;
+    order: 2;
+  }
+
+  .footer-legal a {
+    font-size: 13.5px;
+  }
+
+  /* Its two lines take their own places in the row. */
+  .footer-copyright {
+    display: contents;
+  }
+
+  .footer-rights,
+  .footer-maker {
+    color: var(--footer-ink);
+    font-size: 13px;
+    line-height: 1.5;
+    padding-block: 7px;
+  }
+
+  .footer-rights {
+    order: 1;
+  }
+
+  .footer-maker {
+    margin-left: auto;
+    order: 3;
+  }
+
+  /* The maidenhair (the site's ground, as .fvi-fern and .dg-fern): its
+     lower-left branch, turned to a soft light on the green and faded out
+     well before the words. Low at the left beside the brand; the same
+     branch mirrored along the right edge, beside the directory. Behind
+     the content; never takes the pointer. */
+  .footer-fern {
+    aspect-ratio: 5 / 4;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 240% auto;
+    display: block;
+    filter: grayscale(1) invert(1) brightness(2.2) contrast(1.6) blur(1px);
+    mix-blend-mode: screen;
+    opacity: 0.16;
+    pointer-events: none;
+    position: absolute;
+    width: clamp(220px, 27vw, 460px);
+  }
+
+  .footer-fern--left {
+    bottom: 0;
+    left: 0;
+    -webkit-mask-image: radial-gradient(ellipse 100% 100% at 0 100%, #000 30%, transparent 80%);
+    mask-image: radial-gradient(ellipse 100% 100% at 0 100%, #000 30%, transparent 80%);
+  }
+
+  .footer-fern--right {
+    bottom: 22%;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 0 60%, #000 20%, transparent 84%);
+    mask-image: radial-gradient(ellipse 80% 60% at 0 60%, #000 20%, transparent 84%);
+    opacity: 0.13;
+    right: -4%;
+    scale: -1 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Small laptops: the brand takes a little less than two fifths, so the
+     directory's longest label stays on one line. */
+  .footer-inner {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 3fr);
+    row-gap: 0;
+  }
+
+  .footer-base {
+    grid-column: 1 / -1;
+    margin-top: clamp(48px, 6svh, 64px);
+  }
+}
+
+/* Touch screens at these widths (tablets on their side, touch laptops):
+   every link a 44px target. */
+@media (min-width: 761px) and (pointer: coarse) {
+  .site-footer {
+    --footer-link-pad: 12px;
+  }
+
+  .footer-group h2 {
+    margin-bottom: 4px;
+  }
+
+  .footer-copyright a {
+    display: inline-block;
+    margin-block: -12px;
+    padding-block: 12px;
+  }
+}
+
+/* Room for all three on one line: the legal links sit at the true centre. */
+@media (min-width: 1200px) {
+  .footer-inner {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .footer-base {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .footer-maker {
+    justify-self: end;
+  }
+}
+
+/* The entrance, once, as the footer comes into view (Footer.tsx sets
+   data-reveal; never under reduced motion): the brand, Explore, About,
+   Visit, then the rule and the legal row, 80ms apart, a short rise and a
+   fade. The links work throughout. */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .site-footer[data-reveal="wait"] .footer-step {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  .site-footer[data-reveal="in"] .footer-step {
+    transition:
+      opacity 0.6s ease calc(var(--step, 0) * 80ms),
+      translate 0.6s var(--footer-ease) calc(var(--step, 0) * 80ms);
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -5614,8 +5865,15 @@ a.outlet-map:focus-visible {
 
   .footer-brand {
     align-items: flex-start;
-    align-self: flex-start;
     gap: 8px;
+  }
+
+  /* The brand line beneath the lockup, on the same left axis, at the
+     phone copy width (--copy-w, 600px and below). */
+  .footer-tagline {
+    font-size: 16px;
+    margin-top: 16px;
+    max-width: var(--copy-w, 100%);
   }
 
   .footer-wordmark {
@@ -5668,7 +5926,6 @@ a.outlet-map:focus-visible {
   .footer-legal {
     border-top: var(--footer-rule);
     gap: 0 20px;
-    justify-content: flex-start;
     margin-top: 24px;
     padding-inline-end: var(--footer-clear);
     padding-top: 8px;
@@ -5685,7 +5942,6 @@ a.outlet-map:focus-visible {
     flex-direction: column;
     font-size: 13px;
     gap: 4px;
-    justify-content: flex-start;
     padding-inline-end: var(--footer-clear);
   }
 
@@ -5696,7 +5952,6 @@ a.outlet-map:focus-visible {
     padding-block: 12px;
   }
 }
-
 
 /* Heavy zoom (under 300px of layout width): the two columns would be too
    narrow to read, so Explore and About stack. */
@@ -5855,12 +6110,7 @@ a.outlet-map:focus-visible {
 }
 
 /* Shared mechanics. */
-:is(
-  .session-request,
-  .arrange-button,
-  .header-cta,
-  .range-card-go
-) {
+:is(.session-request, .arrange-button, .header-cta, .range-card-go) {
   -webkit-tap-highlight-color: transparent;
   isolation: isolate;
   overflow: hidden;
@@ -5872,12 +6122,7 @@ a.outlet-map:focus-visible {
     border-color 0.3s ease;
 }
 
-:is(
-  .session-request,
-  .arrange-button,
-  .header-cta,
-  .range-card-go
-) {
+:is(.session-request, .arrange-button, .header-cta, .range-card-go) {
   /* Height of the wave band on the water's surface. */
   --wave-h: 18px;
 }
@@ -5887,12 +6132,7 @@ a.outlet-map:focus-visible {
    mask). Rising, it climbs past the top edge while sliding half a wave-length
    sideways, so the wave travels across the button as it fills; then it is
    still. Transform (rise) and translate (travel) move on their own curves. */
-:is(
-  .session-request,
-  .arrange-button,
-  .header-cta,
-  .range-card-go
-)::before {
+:is(.session-request, .arrange-button, .header-cta, .range-card-go)::before {
   background: var(--water);
   content: "";
   height: calc(100% + var(--wave-h));
@@ -5931,12 +6171,7 @@ a.outlet-map:focus-visible {
 
 /* Risen: the whole layer above the bottom edge, the wave just above the
    top edge (the pill is filled), half a wave-length further along. */
-:is(
-    .session-request,
-    .arrange-button,
-    .header-cta,
-    .range-card-go
-  ):focus-visible::before {
+:is(.session-request, .arrange-button, .header-cta, .range-card-go):focus-visible::before {
   transform: translate3d(0, -100%, 0);
   transition:
     transform var(--btn-rise) var(--btn-rise-ease),
@@ -5945,12 +6180,9 @@ a.outlet-map:focus-visible {
 }
 
 @media (hover: hover) {
-  :is(
-      .session-request,
-      .arrange-button,
-      .header-cta,
-      .range-card-go
-    ):hover:not([aria-disabled="true"])::before {
+  :is(.session-request, .arrange-button, .header-cta, .range-card-go):hover:not(
+      [aria-disabled="true"]
+    )::before {
     transform: translate3d(0, -100%, 0);
     transition:
       transform var(--btn-rise) var(--btn-rise-ease),
@@ -5961,12 +6193,7 @@ a.outlet-map:focus-visible {
 
 /* Touch: no lasting hover; a tap fills the button briefly while pressed. */
 @media (hover: none) {
-  :is(
-      .session-request,
-      .arrange-button,
-      .header-cta,
-      .range-card-go
-    ):active::before {
+  :is(.session-request, .arrange-button, .header-cta, .range-card-go):active::before {
     transform: translate3d(0, -100%, 0);
     transition:
       transform 0.3s var(--btn-ease),
@@ -5976,12 +6203,9 @@ a.outlet-map:focus-visible {
 }
 
 /* Pressed: a slight compression, released smoothly. */
-:is(
-    .session-request,
-    .arrange-button,
-    .header-cta,
-    .range-card-go
-  ):active:not([aria-disabled="true"]) {
+:is(.session-request, .arrange-button, .header-cta, .range-card-go):active:not(
+    [aria-disabled="true"]
+  ) {
   scale: 0.98;
   transition-duration: 0.12s;
 }
@@ -5994,38 +6218,21 @@ a.outlet-map:focus-visible {
 }
 
 /* The arrow leads: it eases 3px right. */
-:is(
-    .session-request,
-    .arrange-button,
-    .header-cta,
-    .range-card-go
-  )
-  .arrow {
+:is(.session-request, .arrange-button, .header-cta, .range-card-go) .arrow {
   transition:
     rotate 0.3s ease,
     translate 0.6s var(--btn-ease);
 }
 
 /* Entering, the arrow moves with the water. */
-:is(
-    .session-request,
-    .arrange-button,
-    .header-cta,
-    .range-card-go
-  ):is(:hover, :focus-visible)
+:is(.session-request, .arrange-button, .header-cta, .range-card-go):is(:hover, :focus-visible)
   .arrow {
   transition:
     rotate 0.3s ease,
     translate 0.8s var(--btn-ease) 0.1s;
 }
 
-:is(
-    .session-request,
-    .arrange-button,
-    .header-cta,
-    .range-card-go
-  ):focus-visible
-  .arrow {
+:is(.session-request, .arrange-button, .header-cta, .range-card-go):focus-visible .arrow {
   translate: 3px 0;
 }
 
@@ -6287,38 +6494,17 @@ html .range-card[data-on] .range-card-go {
 /* Reduced motion: no rising water and nothing moves; hover and focus are a
    simple colour change (primary: the water colour; secondary: its tint). */
 @media (prefers-reduced-motion: reduce) {
-  :is(
-    .session-request,
-    .arrange-button,
-    .header-cta,
-    .range-card-go
-  )::before {
+  :is(.session-request, .arrange-button, .header-cta, .range-card-go)::before {
     display: none;
   }
 
-  :is(
-    .session-request,
-    .arrange-button,
-    .header-cta,
-    .range-card-go
-  ),
-  :is(
-      .session-request,
-      .arrange-button,
-      .header-cta,
-      .range-card-go
-    )
-    .arrow,
+  :is(.session-request, .arrange-button, .header-cta, .range-card-go),
+  :is(.session-request, .arrange-button, .header-cta, .range-card-go) .arrow,
   :is(.session-detail-link, .hero-approach-link, .treatments-skip) .arrow {
     transition: none;
   }
 
-  :is(
-    .session-request,
-    .arrange-button,
-    .header-cta,
-    .range-card-go
-  ):is(:hover, :focus-visible) {
+  :is(.session-request, .arrange-button, .header-cta, .range-card-go):is(:hover, :focus-visible) {
     background-color: var(--water);
   }
 
@@ -6339,12 +6525,7 @@ html .range-card[data-on] .range-card-go {
     animation: none;
   }
 
-  :is(
-    .session-request,
-    .arrange-button,
-    .header-cta,
-    .range-card-go
-  ):active {
+  :is(.session-request, .arrange-button, .header-cta, .range-card-go):active {
     scale: none;
   }
 }
@@ -6375,8 +6556,10 @@ html .range-card[data-on] .range-card-go {
   /* leaf-ground-08: the fronds hang from the top left corner. Anchored
      there, they stay whole at every screen shape. */
   object-position: 0 0;
-  /* The leaves at half strength over the ivory, so the green stays quiet. */
-  opacity: var(--concerns-leaf, 0.5);
+  /* The leaves, in the deep greens of the official KOMO leaves, at 80%
+     over the ivory (as the treatment pages' ground; the owner,
+     11 December 2026). */
+  opacity: var(--concerns-leaf, 0.8);
   position: absolute;
   transition: opacity 1s ease;
   width: 100%;
@@ -6392,7 +6575,7 @@ html .range-card[data-on] .range-card-go {
 }
 
 .concerns-stage[data-ground="relaxation"] .concerns-botanical--relaxation {
-  opacity: var(--concerns-leaf, 0.5);
+  opacity: var(--concerns-leaf, 0.8);
 }
 
 /* Under the Relaxation picture the first one fades out, so the two never
@@ -7645,7 +7828,10 @@ html .range-card[data-on] .range-card-go {
    scene just under the treatment photograph's rising edge. It starts at
    the foot of the screen and travels with the edge. */
 .range-seam {
-  background: linear-gradient(rgb(from var(--charcoal, #303b31) r g b / 0.22), rgb(from var(--charcoal, #303b31) r g b / 0));
+  background: linear-gradient(
+    rgb(from var(--charcoal, #303b31) r g b / 0.22),
+    rgb(from var(--charcoal, #303b31) r g b / 0)
+  );
   height: 18svh;
   left: 0;
   pointer-events: none;
@@ -7686,11 +7872,7 @@ html .range-card[data-on] .range-card-go {
    bottles. On a taller screen both are as above. */
 .range-stage[data-layout="wide"] {
   --frame-top: min((100svh - var(--fh)) * 0.45, (100svh - var(--fh)) * 0.6);
-  --dock-gap: clamp(
-    16px,
-    100svh - var(--frame-top) - var(--fh) * 0.76 - var(--dock-h),
-    10svh
-  );
+  --dock-gap: clamp(16px, 100svh - var(--frame-top) - var(--fh) * 0.76 - var(--dock-h), 10svh);
 }
 
 .range-stage[data-layout="stack"] {
@@ -8059,21 +8241,26 @@ html .range-card[data-on] .range-card-go {
   z-index: 2;
 }
 
-/* Hero 1's foliage, softly blurred, at the outer upper-left edge. */
+/* A bunch of leaves (a cut-out: images.about.botanicalLeaves) from the
+   outer upper-left corner: its stems run off the page there, its leaves
+   fan down and in. */
 .range-foliage {
-  aspect-ratio: 2 / 1.2;
-  background-position: 0 0;
-  background-repeat: no-repeat;
-  background-size: 300% auto;
-  filter: blur(5px);
-  left: -2%;
-  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 0 0, #000 50%, transparent 82%);
-  mask-image: radial-gradient(ellipse 100% 100% at 0 0, #000 50%, transparent 82%);
+  display: block;
+  height: auto;
+  left: calc(var(--range-foliage-w) * -0.14);
+  max-width: none;
   pointer-events: none;
   position: absolute;
-  top: -2%;
-  width: clamp(150px, 22vw, 340px);
-  z-index: 3;
+  top: calc(var(--range-foliage-w) * -0.16);
+  user-select: none;
+  width: var(--range-foliage-w);
+  /* Under the heading's words, which stay clear of it on wide screens. */
+  z-index: 2;
+}
+
+.range-stage,
+.range-cards {
+  --range-foliage-w: clamp(150px, 17vw, 330px);
 }
 
 .range-head {
@@ -8295,8 +8482,8 @@ html .range-card[data-on] .range-card-go {
 }
 
 @media (max-width: 720px) {
-  .range-foliage {
-    width: 120px;
+  .range-stage {
+    --range-foliage-w: 130px;
   }
 
   /* The bottles stand close together here: smaller targets, still tappable. */
@@ -8362,7 +8549,10 @@ html .range-card[data-on] .range-card-go {
     to bottom,
     rgb(from var(--closing-shade-tone) r g b / 0) 0%,
     /* A little shade arrives early (the brief's 0.05 at 35% left the small
-       eyebrow and lead under 4.5 : 1 on the picture's lighter passages). */ rgb(from var(--closing-shade-tone) r g b / 0.12) 14%,
+       eyebrow and lead under 4.5 : 1 on the picture's lighter passages). */ rgb(
+        from var(--closing-shade-tone) r g b / 0.12
+      )
+      14%,
     rgb(from var(--closing-shade-tone) r g b / 0.16) 35%,
     rgb(from var(--closing-shade-tone) r g b / 0.38) 58%,
     rgb(from var(--closing-shade-tone) r g b / 0.6) 78%,
@@ -9727,7 +9917,11 @@ html[data-closing] .site-footer.site-footer {
    top keeps the header's green controls readable. */
 .page-hero-shade {
   background:
-    linear-gradient(rgb(from var(--warm-ivory) r g b / 0.72) 0, rgb(from var(--warm-ivory) r g b / 0.4) 9%, rgb(from var(--warm-ivory) r g b / 0) 24%),
+    linear-gradient(
+      rgb(from var(--warm-ivory) r g b / 0.72) 0,
+      rgb(from var(--warm-ivory) r g b / 0.4) 9%,
+      rgb(from var(--warm-ivory) r g b / 0) 24%
+    ),
     linear-gradient(
       90deg,
       rgb(from var(--warm-ivory) r g b / 0.95) 0,
@@ -9962,7 +10156,7 @@ html[data-closing] .site-footer.site-footer {
   .outlet-where > .outlet-address + .outlet-route,
   .review-name + .review-source,
   .trials-offer > .trials-offer-main + .trials-offer-usual,
-  .footer-inner > .footer-legal + .footer-copyright,
+  .footer-base > .footer-legal + .footer-copyright,
   .faqa-answer > p + .faqa-link,
   .fvp-request-head > .fvp-title + .fvp-lead,
   .fvp-other > h3 + ul,
@@ -10015,8 +10209,7 @@ html[data-closing] .site-footer.site-footer {
   main .tc-treatment-body > p + p,
   .tc-treatment-body > p + .tc-detail-link,
   .op-way > .op-way-key + .op-way-tags,
-  .op-way > .op-way-tags + .op-way-text,
-  .abt-meet-inner > .abt-title + .abt-lead {
+  .op-way > .op-way-tags + .op-way-text {
     margin-top: 16px;
   }
 
@@ -10043,18 +10236,13 @@ html[data-closing] .site-footer.site-footer {
   }
 
   .fvi-copy > .fvi-lead + .fvi-action,
-  .fvv-copy > .fvp-lead + .fvp-action,
-  .abt-meet-inner > .abt-lead + .session-request {
+  .fvv-copy > .fvp-lead + .fvp-action {
     margin-top: 32px;
   }
 
   /* Set by a gap or a bottom margin rather than a top margin. */
   .range-head {
     gap: 8px;
-  }
-
-  .abt-section.abt-split {
-    row-gap: 24px;
   }
 
   main .tp-entry-head {
@@ -10184,7 +10372,8 @@ html[data-closing] .site-footer.site-footer {
    between Chinese characters, and 11.5-13px reads small in Chinese. Here
    they keep a light tracking everywhere and are 15px on desktop (the
    owner, 10 December 2026). The English site is unchanged. */
-:lang(zh) :is(
+:lang(zh)
+  :is(
     .hero-eyebrow,
     .hero-concern-eyebrow,
     .cshow-eyebrow,
@@ -10200,7 +10389,8 @@ html[data-closing] .site-footer.site-footer {
 }
 
 @media (min-width: 1024px) {
-  :lang(zh) :is(
+  :lang(zh)
+    :is(
       .hero-eyebrow,
       .hero-concern-eyebrow,
       .cshow-eyebrow,

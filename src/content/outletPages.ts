@@ -72,8 +72,18 @@ export type OutletPageCopy = {
   /** The outlet's photographs (the homepage gallery), with their labels. */
   gallery: { label: string; photos: { image: ImageSlot; caption: string }[] };
   map: ImageSlot;
-  /** The building in a circle, before Getting here's heading. */
-  building: { image: ImageSlot; focus: string };
+  /** The building in a circle: large at the hero's lower right corner,
+      the address (`hero.note`) in a box on its edge; small before Getting
+      here's heading where an outlet has no Arrival Journey. `focus`: the
+      crop in a small circle. `hero`: for the hero's large circle, where
+      the building's name is in the photograph (x, y: shares of its width
+      and height) and how many times the circle's height the photograph is
+      drawn (src/pages/OutletPage.tsx, Landmark). */
+  building: {
+    image: ImageSlot;
+    focus: string;
+    hero?: { x: number; y: number; zoom?: number };
+  };
   directions: { label: string; href: string };
   /** Getting here: H2, the address paragraph, one card per mode of travel. */
   gettingHere: { id: string; heading: string; lead: string; routes: TravelRoute[] };
@@ -81,9 +91,10 @@ export type OutletPageCopy = {
       that composition, the routes as its selector, on every outlet's page
       (the owner, 10 December 2026). Without it, the four travel cards. */
   arrival?: OutletArrival;
-  /** The step inside, after Getting here (src/sections/QuietSanctuary.tsx):
-      the outlet's own interior, its words and its first visit prices. Only
-      an outlet with approved photographs of its interior has one. */
+  /** The step inside (src/sections/QuietSanctuary.tsx): the outlet's own
+      interior, its words and its first visit prices. NOT SHOWN since 11
+      December 2026: the pages show the homepage's "The KOMO experience"
+      in its place (src/pages/OutletPage.tsx). Kept for its return. */
   sanctuary?: OutletSanctuary;
   /** The trial sessions, after the step inside. */
   sessions: OutletSessions;
@@ -137,8 +148,12 @@ export type OutletArrival = {
   eyebrow: string;
   /** The selector's heading. */
   question: string;
-  /** The outlet's own marker on its street map (`map`), in the picture's
-      own pixels: measured from the picture, where its halo is centred. */
+  /** The arrival map: the outlet's streets drawn to scale from
+      OpenStreetMap (scripts/arrival-maps.py; src/content/images.ts,
+      arrivalMaps). */
+  map: ImageSlot;
+  /** The tip of the outlet's own marker on that map, in the picture's own
+      pixels (the script prints it): where its halo is centred. */
   destination: { x: number; y: number };
   /** Which part of the map stays in view where it is cropped (0 to 1
       across, 0 to 1 down). */
@@ -165,11 +180,12 @@ export type TravelRoute = {
   facts?: string[];
   /** This way's own navigation link. */
   nav?: Cta;
-  /** VERIFIED positions only, in the map picture's own pixels: this way's
-      arrival points (the exit, the stop, the drop-off, the car park
-      entrance), each with its name. None are supplied yet: the map is a
-      drawn illustration, not to scale, and no position on it has been
-      confirmed. Never estimate one. */
+  /** This way's arrival points on the arrival map (the exit, the stop, the
+      taxi point, the car park entrance), in the picture's own pixels, each
+      with its name: shown as this way's icon in a green circle. The
+      positions are OpenStreetMap's own for these places, placed by the
+      script that draws the map (scripts/arrival-maps.py, which notes the
+      source of each). Never estimate one: take it from the script. */
   markers?: { x: number; y: number; label: string }[];
   /** VERIFIED geometry only: the route from the arrival point to the
       outlet, an SVG path in the map picture's own pixels. None yet. */
@@ -334,16 +350,24 @@ export const orchardPage: OutletPageCopy = {
   gallery: { label: "Inside KOMO Orchard", photos: galleryOf("orchard") },
   map: images.outlets.maps.orchard,
   // The building's name on its facade, at the photograph's right.
-  building: { image: images.outlets.orchardGallery[0], focus: "92% 50%" },
+  building: {
+    image: images.outlets.orchardGallery[0],
+    focus: "92% 50%",
+    // LANDMARK ORCHARD, on the stone beside the glass. The name is low in
+    // the photograph, so it is drawn large enough to fill the circle
+    // beneath it.
+    hero: { x: 0.765, y: 0.6, zoom: 1.78 },
+  },
   directions: { label: DIRECTIONS, href: ORCHARD_MAP_URL },
   arrival: {
     ...ARRIVAL_WORDS,
-    // The tip of the K marker in komo-orchard-map.png (1448 × 1086), read
-    // from the picture itself.
-    destination: { x: 688, y: 688 },
-    // Cropped, the map keeps Angullia Park on one side and ION Orchard and
-    // Orchard MRT on the other: a little right of centre.
-    focus: { x: 0.64, y: 0.55 },
+    map: images.outlets.arrivalMaps.orchard,
+    // The tip of the K marker (1600 × 1600; scripts/arrival-maps.py).
+    destination: { x: 956, y: 823 },
+    // Cropped, the map keeps the bus stop on Orchard Road, the taxi stand
+    // and the car park off Angullia Park, the marker and Exit 11: a little
+    // left of centre.
+    focus: { x: 0.43, y: 0.53 },
   },
   gettingHere: {
     id: "getting-here",
@@ -360,6 +384,8 @@ export const orchardPage: OutletPageCopy = {
         // The lines' names: the homepage's directions (src/content/outlets.ts).
         facts: ["North-South and Thomson-East Coast Lines", "NS22 / TE14", "2–3 min walk"],
         nav: { label: "Plan my MRT journey", href: transitTo(ORCHARD_PLACE) },
+        // Exit 11, on Orchard Boulevard behind the building.
+        markers: [{ x: 897, y: 1116, label: "Orchard MRT, Exit 11" }],
       },
       {
         by: "By bus",
@@ -369,6 +395,7 @@ export const orchardPage: OutletPageCopy = {
         label: "Bus",
         facts: ["Bus services 7, 36, 77, 105, 106, 111"],
         nav: { label: "Plan my bus journey", href: transitTo(ORCHARD_PLACE) },
+        markers: [{ x: 501, y: 504, label: "Royal Thai Embassy stop, 09179" }],
       },
       {
         by: "By taxi or private hire",
@@ -376,6 +403,8 @@ export const orchardPage: OutletPageCopy = {
         tags: ["LANDMARK Orchard"],
         text: "Inside the mall, take the lift or escalator to #03-03A.",
         label: "Taxi",
+        // The taxi stand on Angullia Park, at the building's corner.
+        markers: [{ x: 638, y: 772, label: "Taxi stand, Angullia Park" }],
         nav: {
           label: "Open in Google Maps",
           href: driveTo("LANDMARK+Orchard+501+Orchard+Road+Singapore+238880"),
@@ -387,6 +416,8 @@ export const orchardPage: OutletPageCopy = {
         tags: ["Mall parking rates"],
         text: "Take the mall lift to Level 3, unit #03-03A.",
         label: "Car",
+        // Where the driveway off Angullia Park goes down to the car park.
+        markers: [{ x: 768, y: 841, label: "Car park via Angullia Park" }],
         // To the building: the copy gives no address for the car park's
         // own entrance, so none is made up.
         nav: {
@@ -436,16 +467,22 @@ export const hollandVillagePage: OutletPageCopy = {
   gallery: { label: "Inside KOMO One Holland Village", photos: galleryOf("hollandVillage") },
   map: images.outlets.maps.hollandVillage,
   // The HOLLAND VILLAGE sign above the courtyard.
-  building: { image: images.outlets.hollandVillageGallery[0], focus: "50% 40%" },
+  building: {
+    image: images.outlets.hollandVillageGallery[0],
+    focus: "50% 40%",
+    // The HOLLAND VILLAGE sign, above the courtyard.
+    hero: { x: 0.53, y: 0.44, zoom: 1.3 },
+  },
   directions: { label: DIRECTIONS, href: HOLLAND_VILLAGE_MAP_URL },
   arrival: {
     ...ARRIVAL_WORDS,
-    // The tip of the K marker in komo-holland-village-map.png (1448 × 1086),
-    // read from the picture itself.
-    destination: { x: 596, y: 617 },
-    // Cropped, the map keeps the loop of Holland Village Way and every
-    // street name: a little left of centre.
-    focus: { x: 0.43, y: 0.5 },
+    map: images.outlets.arrivalMaps.hollandVillage,
+    // The tip of the K marker (1600 × 1600; scripts/arrival-maps.py).
+    destination: { x: 736, y: 1045 },
+    // Cropped, the map keeps the car park's entrance on one side and the
+    // MRT exit on the other, the bus stops on Holland Road above: a little
+    // right of centre and below it.
+    focus: { x: 0.56, y: 0.58 },
   },
   gettingHere: {
     id: "getting-here",
@@ -461,6 +498,8 @@ export const hollandVillagePage: OutletPageCopy = {
         // The line's name: the homepage's directions (src/content/outlets.ts).
         facts: ["Circle Line", "CC21", "3–5 min walk"],
         nav: { label: "Plan my MRT journey", href: transitTo(HOLLAND_VILLAGE_PLACE) },
+        // Exit B, on Holland Avenue at Lorong Liput.
+        markers: [{ x: 1238, y: 945, label: "Holland Village MRT, Exit B" }],
       },
       {
         by: "By bus",
@@ -470,6 +509,11 @@ export const hollandVillagePage: OutletPageCopy = {
         label: "Bus",
         facts: ["Bus services 7, 61, 75, 77, 165, 970"],
         nav: { label: "Plan my bus journey", href: transitTo(HOLLAND_VILLAGE_PLACE) },
+        // The two stops on Holland Road, one each side.
+        markers: [
+          { x: 750, y: 534, label: "Holland Village stop, 11261" },
+          { x: 748, y: 383, label: "Opp Holland Village stop, 11269" },
+        ],
       },
       {
         by: "By taxi or private hire",
@@ -477,6 +521,8 @@ export const hollandVillagePage: OutletPageCopy = {
         tags: ["Drop-off point"],
         text: "Set it as your destination, then go up to Level 3.",
         label: "Taxi",
+        // The lay-by on Holland Village Way, at the mall's entrance.
+        markers: [{ x: 520, y: 995, label: "Drop-off point, Holland Village Way" }],
         nav: {
           label: "Open in Google Maps",
           href: driveTo("One+Holland+Village+7+Holland+Village+Way+Singapore+275748"),
@@ -488,6 +534,8 @@ export const hollandVillagePage: OutletPageCopy = {
         tags: ["Singapore 278942", "Mall parking rates"],
         text: "Navigate here for the car park, then take the lift to Level 3, unit #03-11.",
         label: "Car",
+        // The basement car park's ramp, off Holland Village Way.
+        markers: [{ x: 429, y: 648, label: "Car park entrance, Holland Village Way" }],
         nav: {
           label: "Navigate to the car park",
           href: driveTo("9A+Holland+Drive+Singapore+278942"),

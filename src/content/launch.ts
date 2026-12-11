@@ -188,8 +188,9 @@ export const SITE_PAGES: SitePage[] = [
     entry: "about/index.html",
     key: "about",
     launch: 2,
-    // Links off (the owner, 9 December 2026).
-    linksOff: true,
+    // Links on with the About page brief of 11 December 2026 ("connect
+    // the About KOMO navigation entry"); they were off from 9 December
+    // (`linksOff: true`). To grey them again, set that back.
   },
   {
     code: "P00x",

@@ -30,11 +30,12 @@
      close beside each photograph (the owner's drawing). */
   --uc-reach: 8px;
   /* Open: the band the line crosses, between the row and the spread. The
-     line is the trial collection's arch, which falls 16px for every 600px
-     of the page's width from each dot: the band holds the dots (--uc-dot
-     below the row), that fall, and clear space above the spread. */
+     line is the site's main curve (TrialCollection.tsx, curveRise), which
+     falls 7px for every 600px of the page's width from each dot, between
+     5px and 16px: the band holds the dots (--uc-dot below the row), that
+     fall, and clear space above the spread. */
   --uc-dot: 14px;
-  --uc-band: calc(var(--uc-dot) + 100vw * 16 / 600 + 22px);
+  --uc-band: calc(var(--uc-dot) + clamp(5px, 100vw * 7 / 600, 16px) + 22px);
   /* Open: between the photograph and its treatments. */
   --uc-gutter: clamp(40px, 6vw, 88px);
   /* Open: the height of the row's small photographs. */
@@ -134,17 +135,16 @@
   z-index: 0;
 }
 
-/* The site's organic line (destination-gallery.css, .dg-line-path). Each
-   layout's line is a new element, so it is drawn in again. */
+/* The site's main curve (trial-collection.css, --curve-*). Each layout's
+   line is a new element, so it is drawn in again. */
 .uc-line path {
   animation: uc-draw 0.4s var(--uc-move) 0.2s backwards;
   fill: none;
-  stroke: var(--uc-quiet);
+  stroke: var(--curve-line);
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
   stroke-linecap: round;
-  stroke-opacity: 0.55;
-  stroke-width: 1.2;
+  stroke-width: var(--curve-weight);
 }
 
 .uc-line .uc-line-branch {
@@ -227,18 +227,20 @@
   transition: opacity 0.5s ease;
 }
 
-/* The dot on the line. */
+/* The dot on the line: the main curve's (trial-collection.css). Chosen,
+   focused or under the pointer it turns to the deep green and grows by a
+   ring of it, in a halo of the line's colour. */
 .uc-anchor {
-  background: var(--uc-quiet);
+  background: var(--curve-line);
   border-radius: 50%;
-  height: 7px;
+  height: var(--curve-dot);
   pointer-events: none;
   position: absolute;
   transition:
     background-color 0.15s ease,
     box-shadow 0.35s ease,
     scale 0.35s var(--uc-ease);
-  width: 7px;
+  width: var(--curve-dot);
   z-index: 2;
 }
 
@@ -355,9 +357,10 @@
 
 .uc-item:is([data-open], [data-arriving]) .uc-anchor,
 .uc-item:has(.uc-toggle:focus-visible) .uc-anchor {
-  background: var(--green);
-  box-shadow: 0 0 0 7px rgb(from var(--green) r g b / 0.12);
-  scale: 1.15;
+  background: var(--curve-ink);
+  box-shadow:
+    0 0 0 calc((var(--curve-dot-on) - var(--curve-dot)) / 2) var(--curve-ink),
+    0 0 0 calc((var(--curve-halo) - var(--curve-dot)) / 2) var(--curve-halo-tint);
 }
 
 .uc-item:not([data-open]):has(.uc-toggle:focus-visible) .uc-cover img {
@@ -375,9 +378,10 @@
   }
 
   .uc-item:has(:is(.uc-photo, .uc-label):hover) .uc-anchor {
-    background: var(--green);
-    box-shadow: 0 0 0 7px rgb(from var(--green) r g b / 0.12);
-    scale: 1.15;
+    background: var(--curve-ink);
+    box-shadow:
+      0 0 0 calc((var(--curve-dot-on) - var(--curve-dot)) / 2) var(--curve-ink),
+      0 0 0 calc((var(--curve-halo) - var(--curve-dot)) / 2) var(--curve-halo-tint);
   }
 
   .uc-item:not([data-open]):has(:is(.uc-photo, .uc-label):hover) .uc-cover img {
@@ -463,18 +467,18 @@
      down: --uc-at, set by the component); the last where the line comes to
      rest on the wide photograph's upper edge. */
   .uc-item:is([data-k="1"], [data-k="3"]) .uc-anchor {
-    left: calc(100% + var(--uc-reach) - 3.5px);
-    top: calc(100cqw / var(--uc-ar) * var(--uc-at) - 3.5px);
+    left: calc(100% + var(--uc-reach) - var(--curve-dot) / 2);
+    top: calc(100cqw / var(--uc-ar) * var(--uc-at) - var(--curve-dot) / 2);
   }
 
   .uc-item:is([data-k="2"], [data-k="4"]) .uc-anchor {
-    right: calc(100% + var(--uc-reach) - 3.5px);
-    top: calc(100cqw / var(--uc-ar) * var(--uc-at) - 3.5px);
+    right: calc(100% + var(--uc-reach) - var(--curve-dot) / 2);
+    top: calc(100cqw / var(--uc-ar) * var(--uc-at) - var(--curve-dot) / 2);
   }
 
   .uc-item[data-k="5"] .uc-anchor {
-    left: calc(28.3% - 3.5px);
-    top: calc(-1 * var(--uc-reach) - 3.5px);
+    left: calc(28.3% - var(--curve-dot) / 2);
+    top: calc(-1 * var(--uc-reach) - var(--curve-dot) / 2);
   }
 
   /* A closed category shows no treatments (they stay in the page). */
@@ -516,7 +520,7 @@
   }
 
   .uc-stage[data-open] .uc-item:not([data-open]) .uc-anchor {
-    bottom: calc(-1 * var(--uc-dot) - 3.5px);
+    bottom: calc(-1 * var(--uc-dot) - var(--curve-dot) / 2);
     left: 4px;
     right: auto;
     top: auto;
@@ -565,16 +569,16 @@
      its treatments; the line comes down from it. */
   .uc-stage[data-open] .uc-item[data-open] .uc-anchor {
     bottom: auto;
-    left: calc((100% - var(--uc-gutter)) * 0.45 + var(--uc-gutter) / 2 - 3.5px);
+    left: calc((100% - var(--uc-gutter)) * 0.45 + var(--uc-gutter) / 2 - var(--curve-dot) / 2);
     right: auto;
     /* --uc-drop: how far below the row's dots the line lies here (set by
        the component from the line it has drawn). */
-    top: calc(var(--uc-dot) - var(--uc-band) - 3.5px + var(--uc-drop, 0px));
+    top: calc(var(--uc-dot) - var(--uc-band) - var(--curve-dot) / 2 + var(--uc-drop, 0px));
   }
 
   /* A small dot on that line beside each treatment. */
   .uc-item[data-open] .uc-entry::before {
-    background: var(--uc-quiet);
+    background: var(--curve-line);
     border-radius: 50%;
     content: "";
     height: 5px;
@@ -698,9 +702,10 @@
   }
 
   .uc-anchor {
-    left: calc(var(--pad) / -2 - 3.5px);
+    left: calc(var(--pad) / -2 - var(--curve-dot) / 2);
     top: calc(
-      100cqw * var(--uc-pw) / var(--uc-ar-m) + 16px + 24px * var(--leading-title) / 2 - 3.5px
+      100cqw * var(--uc-pw) / var(--uc-ar-m) + 16px + 24px * var(--leading-title) / 2 -
+        var(--curve-dot) / 2
     );
   }
 
@@ -760,7 +765,7 @@
     .uc-anchor {
       top: calc(
         100cqw * var(--uc-pw) / max(var(--uc-ar-m), 1.7) + 16px + 24px * var(--leading-title) / 2 -
-          3.5px
+          var(--curve-dot) / 2
       );
     }
   }

@@ -223,8 +223,8 @@ export default {
     "午饭刚过，头皮又出油了",
   "Washed this morning, heavy again by lunch. We know how tiring that feels. Tell us how soon the oil returns, and Oil Balancing, our gentle oily scalp treatment, can meet you there.":
     "早上才洗过，午饭时又变得沉重。我们明白这有多累人。告诉我们出油的速度，我们温和的“控油平衡”头皮护理，就从这里为您照护。",
-  "Woman pressing her fingers into her oily hair roots, eyes lowered":
-    "一位女士垂着眼，手指按在油腻的发根上",
+  "Woman pressing her fingers into her oily hair roots, looking away":
+    "一位女士望向一旁，手指按在油腻的发根上",
   "See Signature Scalp Care":
     "查看经典头皮护理",
   "Scalp comfort":
@@ -905,6 +905,14 @@ export default {
     "自驾",
   "Car park via Angullia Park":
     "经 Angullia Park 进入停车场",
+  "Taxi stand, Angullia Park":
+    "出租车站，Angullia Park",
+  "Opp Holland Village stop, 11269":
+    "Opp Holland Village 车站，11269",
+  "Drop-off point, Holland Village Way":
+    "下客处，Holland Village Way",
+  "Car park entrance, Holland Village Way":
+    "停车场入口，Holland Village Way",
   "Mall parking rates":
     "按商场停车收费",
   "Take the mall lift to Level 3, unit #03-03A.":
@@ -1091,10 +1099,10 @@ export default {
     "KOMO 顾问将头皮镜头贴近客人的发缝，特写画面显示在旁边的屏幕上",
   "A KOMO therapist mists a guest's scalp with Scalp Balancing Essence as she rests":
     "客人休息时，KOMO 护理师用 Scalp Balancing Essence 喷洒她的头皮",
-  "A woman in a patterned top presses one hand into her limp, oily roots, her eyes lowered":
-    "一位身穿印花上衣的女士垂着眼，一只手按在塌软油腻的发根上",
-  "A man looks down at white flakes on the shoulder of his black shirt":
-    "一位男士低头看着黑色衬衫肩上的白色头皮屑",
+  "A woman in a floral dress stands in a lift lobby, one hand pressed into her limp, oily roots":
+    "一位身穿碎花连衣裙的女士站在电梯厅里，一只手按在塌软油腻的发根上",
+  "A man looks down at white flakes on the shoulder of his dark green shirt":
+    "一位男士低头看着深绿色衬衫肩上的白色头皮屑",
   "A woman in a sage vest top parts her hair at a round mirror with both hands, worried by how wide her parting looks":
     "一位身穿鼠尾草绿背心的女士对着圆镜用双手拨开头发，担心发缝看起来太宽",
   "An amber scalp essence bottle with a dropper":

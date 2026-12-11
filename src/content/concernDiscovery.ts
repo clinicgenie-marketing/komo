@@ -121,7 +121,7 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
     ],
     image: {
       ...images.concerns.problemOily,
-      alt: "Woman pressing her fingers into her oily hair roots, eyes lowered",
+      alt: "Woman pressing her fingers into her oily hair roots, looking away",
     },
     focus: "55% 30%",
     care: {

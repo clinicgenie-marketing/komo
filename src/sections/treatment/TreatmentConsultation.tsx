@@ -50,8 +50,9 @@ const SIZES: Record<Slot, string> = {
 const MOBILE = "(max-width: 860px)";
 
 /** A variant of the homepage "What brings you to KOMO?" ground
-    (Concerns.tsx uses leaf-ground-08): fronds down the right side. */
-const GROUND = "/images/backgrounds/leaf-ground-07.png";
+    (Concerns.tsx uses leaf-ground-08): fronds down the right side, toned
+    to the greens of the official KOMO leaves (the owner, 11 December 2026). */
+const GROUND = "/images/backgrounds/leaf-ground-07-komo.png";
 
 /** How long the pointer may be between the dot, line and box. */
 const CLOSE_DELAY = 200;
