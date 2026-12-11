@@ -211,10 +211,14 @@ export const images = {
   concerns: {
     // The problem each of the first four tabs opens on (public/images/
     // ALL NEW IMAGES/conditions; oily roots and flaky scalp from
-    // public/images/11 dec update, 11 December 2026).
+    // public/images/11 dec update, 11 December 2026; oily roots replaced by
+    // the owner's café photograph, 11 December 2026, its colour unaltered,
+    // the background behind her blurred a little more (a hand-traced,
+    // feathered outline keeps her, her chair, the table and cup sharp). Its
+    // source is 1152px wide).
     problemOily: komo(
       "scenes/problem-oily-roots.jpg",
-      "A woman in a floral dress stands in a lift lobby, one hand pressed into her limp, oily roots",
+      "A young woman in a cream suit sits at a café table with a coffee, one hand combing through her hair",
     ),
     problemFlaky: komo(
       "scenes/problem-flaky-scalp.jpg",

@@ -763,30 +763,26 @@
     ]
   },
   "/images/scenes/problem-oily-roots.jpg": {
-    "width": 2336,
-    "height": 1752,
-    "color": "#988878",
-    "hash": "7c76e819",
+    "width": 1152,
+    "height": 864,
+    "color": "#382818",
+    "hash": "a04fe7ac",
     "webp": [
       [
         480,
-        "/media/problem-oily-roots-480.7c76e819.webp"
+        "/media/problem-oily-roots-480.a04fe7ac.webp"
       ],
       [
         768,
-        "/media/problem-oily-roots-768.7c76e819.webp"
+        "/media/problem-oily-roots-768.a04fe7ac.webp"
       ],
       [
         1024,
-        "/media/problem-oily-roots-1024.7c76e819.webp"
+        "/media/problem-oily-roots-1024.a04fe7ac.webp"
       ],
       [
-        1440,
-        "/media/problem-oily-roots-1440.7c76e819.webp"
-      ],
-      [
-        1920,
-        "/media/problem-oily-roots-1920.7c76e819.webp"
+        1152,
+        "/media/problem-oily-roots-1152.a04fe7ac.webp"
       ]
     ]
   },
