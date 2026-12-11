@@ -34,7 +34,7 @@
  * Copy: src/content/outletPages.ts. Styles: src/styles/outlet-page.css
  * (with the directory's, locations-page.css).
  * ------------------------------------------------------------------------- */
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { SplitHero } from "@/components/SplitHero";
@@ -69,9 +69,9 @@ const MAP_CREDIT = { label: "© OpenStreetMap", href: "https://www.openstreetmap
 const SIDE_SIZES = "(max-width: 860px) 100vw, 50vw";
 const THUMB_SIZES = "(max-width: 860px) 33vw, 17vw";
 const TRIAL_SIZES = "(max-width: 860px) 280px, (max-width: 1280px) 28vw, 340px";
-/** The hero's landmark: small beside the address on phones, a large circle
-    at the hero's corner on wide screens. */
-const LANDMARK_SIZES = "min(72vw, 1200px)";
+/** The cursor's photograph: drawn up to about twice the circle's width
+    (300px at most), so this covers it. */
+const LANDMARK_SIZES = "800px";
 
 function Photo({
   image,
@@ -97,60 +97,182 @@ function Photo({
   );
 }
 
-/** Where the building's name comes to rest in the hero's circle (shares of
-    the circle): its upper part, clear of the address box and of the corner
-    the circle runs off. */
-const LANDMARK_AT = { x: 0.5, y: 0.29 };
-/** The circle's right runs off the screen (outlet-page.css): the photograph
-    need only cover it this far across. Its foot is in view, in the next
-    section. */
-const LANDMARK_SEEN = { x: 0.9, y: 1 };
+/** Where the building's name sits in the cursor's circle (shares of the
+    circle): a little above its centre. */
+const LANDMARK_AT = { x: 0.5, y: 0.42 };
 
-/** The hero's landmark: the outlet's building in a circle, with its
-    address. It is in the page twice, one shown at a time (outlet-page.css):
-    in the copy, small beside the address, on phones and upright tablets;
-    and `corner`, over the hero's lower right corner on wide screens, where
-    it must lie outside the copy: the copy recedes as the hero scrolls
-    away, and the circle, which reaches into the next section, must not.
-    In the corner the photograph is placed, not simply cropped: drawn
-    `zoom` times the circle's height, with the point `hero` names (the
-    building's name on its facade) brought to LANDMARK_AT, as far as the
-    photograph's own edges allow. */
+/** Where the hero's circle is the cursor: the wide composition, with a
+    mouse or trackpad, motion allowed (outlet-page.css). */
+const FOLLOW_WIDE = "(min-width: 861px) and (orientation: landscape), (min-width: 1101px)";
+const FOLLOW_POINTER =
+  "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+
+/** The building as the hero's cursor (the owner, 11 December 2026): no
+    resting place of its own. When the pointer comes over the hero the
+    circle grows in beneath it, the arrow hidden, and trails it with a
+    little lag, kept inside the hero; meeting an edge it squashes against
+    it and wobbles back to round. Over a link or button it shrinks and
+    steps aside, and the arrow returns, so the action stays clear. When the
+    pointer leaves, it shrinks away. Clicks pass through it. */
+function useLandmarkCursor(cornerRef: RefObject<HTMLDivElement | null>, enabled: boolean) {
+  useEffect(() => {
+    const circle = enabled ? cornerRef.current : null;
+    const hero = circle?.closest<HTMLElement>(".fvi");
+    if (!circle || !hero) return;
+    const wide = window.matchMedia(FOLLOW_WIDE);
+    const fine = window.matchMedia(FOLLOW_POINTER);
+    const allowed = () => wide.matches && fine.matches;
+
+    let frame = 0;
+    let last = 0;
+    let inside = false;
+    let overAction = false;
+    let pointer = { x: 0, y: 0 };
+    // The circle's centre (relative to the hero) and its scale (0: gone).
+    let at: { x: number; y: number } | null = null;
+    let grow = 0;
+    // The squash: each axis's stretch from round, and its speed.
+    const squash = { x: 0, y: 0, vx: 0, vy: 0 };
+    // The circle's own speed (pixels a second), for the spring.
+    const velocity = { x: 0, y: 0 };
+    const pinned = { x: 0, y: 0 };
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 1 / 60);
+      last = now;
+      const box = hero.getBoundingClientRect();
+      const full = circle.offsetWidth;
+      // Over an action it steps aside, below and right of the arrow.
+      const aside = overAction ? 30 : 0;
+      const goal = { x: pointer.x - box.left + aside, y: pointer.y - box.top + aside };
+      if (!at) {
+        at = { ...goal };
+        velocity.x = velocity.y = 0;
+      }
+
+      const before = { ...at };
+      // The drag: a soft spring, so it glides after the pointer, a beat
+      // behind, and settles with the faintest overshoot. Stepped in small
+      // slices so a slow frame cannot throw it.
+      for (let left = dt; left > 0; left -= 1 / 240) {
+        const step = Math.min(left, 1 / 240);
+        for (const axis of ["x", "y"] as const) {
+          velocity[axis] += ((goal[axis] - at[axis]) * 70 - velocity[axis] * 14) * step;
+          at[axis] += velocity[axis] * step;
+        }
+      }
+      const goalGrow = inside ? (overAction ? 0.3 : 1) : 0;
+      grow += (goalGrow - grow) * (1 - Math.exp(-dt * 9));
+
+      // The walls: the hero's edges.
+      const r = (full * grow) / 2;
+      const walls = { x: [r, box.width - r], y: [r, box.height - r] } as const;
+      for (const axis of ["x", "y"] as const) {
+        const [low, high] = walls[axis];
+        const wall = at[axis] < low ? -1 : at[axis] > high ? 1 : 0;
+        if (wall && inside) {
+          const speed = Math.abs(at[axis] - before[axis]) / dt;
+          if (!pinned[axis] && speed > 60) {
+            // Flattened against the wall, swelling along it.
+            const amount = Math.min(0.28, 0.08 + speed / 5000);
+            squash[axis] = -amount;
+            squash[axis === "x" ? "y" : "x"] = amount * 0.6;
+          }
+          pinned[axis] = wall;
+          at[axis] = wall < 0 ? low : high;
+          if (Math.sign(velocity[axis]) === wall) velocity[axis] = 0;
+        } else if (!wall || !inside) {
+          pinned[axis] = 0;
+        }
+      }
+
+      // The wobble back to round: a soft spring.
+      for (const axis of ["x", "y"] as const) {
+        const v = axis === "x" ? "vx" : "vy";
+        squash[v] += (-420 * squash[axis] - 14 * squash[v]) * dt;
+        squash[axis] += squash[v] * dt;
+      }
+
+      // Squashed against a wall, its edge stays on the wall.
+      const shift = {
+        x: pinned.x * r * -Math.min(0, squash.x),
+        y: pinned.y * r * -Math.min(0, squash.y),
+      };
+      circle.style.translate = `${(at.x + shift.x - full / 2).toFixed(2)}px ${(at.y + shift.y - full / 2).toFixed(2)}px`;
+      circle.style.scale = `${(grow * (1 + squash.x)).toFixed(4)} ${(grow * (1 + squash.y)).toFixed(4)}`;
+
+      if (!inside && grow < 0.01) {
+        circle.style.scale = "0";
+        hero.removeAttribute("data-follow");
+        at = null;
+        grow = 0;
+        frame = 0;
+        last = 0;
+        return;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const run = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+
+    const move = (event: PointerEvent) => {
+      if (!allowed() || event.pointerType !== "mouse") return;
+      pointer = { x: event.clientX, y: event.clientY };
+      overAction = !!(event.target as Element).closest("a, button, [role='button']");
+      hero.toggleAttribute("data-over-action", overAction);
+      if (!inside) {
+        inside = true;
+        hero.setAttribute("data-follow", "");
+      }
+      run();
+    };
+    const leave = () => {
+      if (!inside) return;
+      inside = false;
+      hero.removeAttribute("data-over-action");
+      run();
+    };
+    const change = () => {
+      if (!allowed()) leave();
+    };
+
+    hero.addEventListener("pointermove", move);
+    hero.addEventListener("pointerleave", leave);
+    wide.addEventListener("change", change);
+    fine.addEventListener("change", change);
+    return () => {
+      hero.removeEventListener("pointermove", move);
+      hero.removeEventListener("pointerleave", leave);
+      wide.removeEventListener("change", change);
+      fine.removeEventListener("change", change);
+      cancelAnimationFrame(frame);
+      circle.style.translate = "";
+      circle.style.scale = "";
+      hero.removeAttribute("data-follow");
+      hero.removeAttribute("data-over-action");
+    };
+  }, [cornerRef, enabled]);
+}
+
+/** The hero's landmark on phones and upright tablets: the outlet's
+    building, small, beside its address, in the copy (outlet-page.css). */
 function Landmark({
   building,
   address,
-  corner = false,
 }: {
   building: OutletPageCopy["building"];
   address?: string;
-  corner?: boolean;
 }) {
-  const { image, focus, hero } = building;
-  const entry = mediaEntry(image.src);
-  const zoom = hero?.zoom ?? 1;
-  const height = zoom;
-  const width = zoom * (entry ? entry.width / entry.height : 16 / 9);
-  const within = (value: number, least: number) => Math.min(0, Math.max(least, value));
-  const placed = hero
-    ? ({
-        "--op-lm-w": `${(width * 100).toFixed(1)}%`,
-        "--op-lm-h": `${(height * 100).toFixed(1)}%`,
-        "--op-lm-l": `${(within(LANDMARK_AT.x - hero.x * width, LANDMARK_SEEN.x - width) * 100).toFixed(1)}%`,
-        "--op-lm-t": `${(within(LANDMARK_AT.y - hero.y * height, LANDMARK_SEEN.y - height) * 100).toFixed(1)}%`,
-      } as CSSProperties)
-    : undefined;
+  const { image, focus } = building;
   return (
-    <div className={corner ? "op-landmark op-landmark--corner" : "op-landmark"}>
-      <div
-        className="op-landmark-photo"
-        data-placed={corner && hero ? "" : undefined}
-        style={{ backgroundColor: mediaColor(image.src), ...placed }}
-      >
+    <div className="op-landmark">
+      <div className="op-landmark-photo" style={{ backgroundColor: mediaColor(image.src) }}>
         <img
-          {...responsive(image.src, corner ? LANDMARK_SIZES : "96px")}
+          {...responsive(image.src, "96px")}
           alt={image.alt}
           style={{ objectPosition: focus }}
-          // Only the one that is shown is fetched.
+          // Only on phones and upright tablets is it shown and fetched.
           loading="lazy"
           decoding="async"
         />
@@ -172,6 +294,49 @@ function Landmark({
           </span>
         </p>
       ) : null}
+    </div>
+  );
+}
+
+/** On wide screens the building is the hero's cursor (useLandmarkCursor):
+    a plain circle of the photograph, no border, shadow or address. The
+    photograph is placed in it, not simply cropped: drawn `zoom` times the
+    circle's height, with the point `hero` names (the building's name on
+    its facade) brought to LANDMARK_AT, as far as the photograph's own
+    edges allow. Decoration: the building is named in the words. */
+function LandmarkCursor({ building }: { building: OutletPageCopy["building"] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLandmarkCursor(ref, true);
+  const { image, focus, hero } = building;
+  const entry = mediaEntry(image.src);
+  const zoom = hero?.zoom ?? 1;
+  const height = zoom;
+  const width = zoom * (entry ? entry.width / entry.height : 16 / 9);
+  const within = (value: number, least: number) => Math.min(0, Math.max(least, value));
+  const placed = hero
+    ? ({
+        "--op-lm-w": `${(width * 100).toFixed(1)}%`,
+        "--op-lm-h": `${(height * 100).toFixed(1)}%`,
+        "--op-lm-l": `${(within(LANDMARK_AT.x - hero.x * width, 1 - width) * 100).toFixed(1)}%`,
+        "--op-lm-t": `${(within(LANDMARK_AT.y - hero.y * height, 1 - height) * 100).toFixed(1)}%`,
+      } as CSSProperties)
+    : undefined;
+  return (
+    <div
+      ref={ref}
+      className="op-cursor"
+      aria-hidden="true"
+      data-placed={hero ? "" : undefined}
+      style={{ backgroundColor: mediaColor(image.src), ...placed }}
+    >
+      <img
+        {...responsive(image.src, LANDMARK_SIZES)}
+        alt=""
+        style={{ objectPosition: focus }}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+      />
     </div>
   );
 }
@@ -388,7 +553,7 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
           lead={hero.lead}
           back={LOCATIONS_BACK}
           aside={<Landmark building={page.building} address={hero.note} />}
-          corner={<Landmark building={page.building} address={hero.note} corner />}
+          corner={<LandmarkCursor building={page.building} />}
           photo={{ image: hero.image, focus: hero.focus }}
         >
           <a className="session-request" {...linkProps(hero.primary.href)}>

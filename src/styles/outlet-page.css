@@ -21,29 +21,22 @@
   padding: var(--loc-section) var(--pad);
 }
 
-/* ---- 1. The hero's landmark (the owner's drawing, 11 December 2026): the
-   outlet's building in a circle with its address. In the page twice, one
-   shown at a time (OutletPage.tsx, Landmark).
+/* ---- 1. The hero's landmark (OutletPage.tsx).
 
    Phones and upright tablets (the hero's stacked composition): in the
    copy, where the address line was: the building small, the address
    beside it.
 
-   The wide composition (.op-landmark--corner, a child of the hero itself):
-   the building in a large circle at the hero's lower right corner. A
-   little of its right runs off the screen; its foot reaches down out of
-   the hero, over the top of the next section. The address in a box of the
-   site's linen glass (index.css, .care-pane) on the circle's lower left
-   edge. ---- */
+   The wide composition: no landmark of its own. The building is the
+   hero's cursor (.op-cursor, the owner, 11 December 2026): a plain circle
+   of the photograph, no border or shadow, that appears beneath the pointer
+   over the hero and trails it (useLandmarkCursor sets where and how big).
+   ---- */
 .op-landmark {
   align-items: center;
   display: flex;
   gap: 14px;
   margin-top: 16px;
-}
-
-.op-landmark--corner {
-  display: none;
 }
 
 .op-landmark-photo {
@@ -72,100 +65,66 @@
   white-space: nowrap;
 }
 
+.op-cursor {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .fvi-copy > .op-landmark {
     animation-delay: 0.8s;
   }
-
-  /* The corner's arrives with the copy (first-invitation.css, fvi-rise). */
-  .op-landmark--corner {
-    animation: fvi-rise 0.8s var(--fvi-ease) 0.8s backwards;
-  }
 }
 
 @media (min-width: 861px) and (orientation: landscape), (min-width: 1101px) {
-  /* The circle reaches down out of the hero: nothing is cut at the hero's
-     foot (its photograph keeps to its own frame, first-invitation.css),
-     and the hero is drawn over the section beneath it. Still cut at the
-     screen's sides. */
-  .op .fvi.tt-hero {
-    overflow: visible;
-    overflow-x: clip;
-    z-index: 2;
-  }
-
   .op-landmark {
     display: none;
   }
 
-  .op-landmark--corner {
-    /* The circle: about three tenths of the screen's width, never more
-       than 58% of its height. */
-    --op-lm: clamp(260px, min(31vw, 58svh), 520px);
-    /* How far it reaches below the hero: three tenths of itself (the
-       drawing), but never as far as the next section's heading, which
-       begins beneath that section's own room (--op-top) and its eyebrow. */
-    --op-lm-under: min(var(--op-lm) * 0.3, var(--op-top) + 8px);
-    bottom: calc(-1 * var(--op-lm-under));
-    display: block;
-    height: var(--op-lm);
-    margin: 0;
-    position: absolute;
-    right: calc(var(--op-lm) * -0.12);
-    width: var(--op-lm);
-  }
+  /* Where the circle can be the cursor: a mouse or trackpad, motion
+     allowed. Elsewhere the wide hero has no circle at all. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .op-cursor {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: block;
+      left: 0;
+      overflow: hidden;
+      pointer-events: none;
+      position: absolute;
+      scale: 0;
+      top: 0;
+      width: clamp(200px, 18vw, 300px);
+      will-change: translate, scale;
+      z-index: 3;
+    }
 
-  .op-landmark-photo {
-    border-width: 6px;
-    box-shadow: 0 18px 50px rgb(20 28 22 / 0.16);
-    position: relative;
-    width: 100%;
-  }
+    .op-cursor img {
+      height: 100%;
+      object-fit: cover;
+      width: 100%;
+    }
 
-  /* The photograph placed in the circle, not simply cropped: the
-     building's name in its upper part (the component sets where). */
-  .op .op-landmark-photo[data-placed] img {
-    height: var(--op-lm-h);
-    left: var(--op-lm-l);
-    max-width: none;
-    position: absolute;
-    top: var(--op-lm-t);
-    width: var(--op-lm-w);
-  }
+    /* The photograph placed in the circle, not simply cropped: the
+       building's name a little above the centre (the component sets
+       where). */
+    .op .op-cursor[data-placed] img {
+      height: var(--op-lm-h);
+      left: var(--op-lm-l);
+      max-width: none;
+      position: absolute;
+      top: var(--op-lm-t);
+      width: var(--op-lm-w);
+    }
 
-  .op-landmark-address {
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    backdrop-filter: blur(18px) saturate(140%);
-    align-items: start;
-    background: rgb(from var(--cream) r g b / 0.84);
-    border: 1px solid rgb(255 255 255 / 0.5);
-    border-radius: 16px;
-    /* Inside the hero, just above its foot. */
-    bottom: calc(var(--op-lm-under) + clamp(16px, 4svh, 44px));
-    box-shadow: 0 18px 50px rgb(20 28 22 / 0.12);
-    box-sizing: border-box;
-    color: var(--green);
-    display: flex;
-    /* Smaller with the circle, so the box keeps to three lines and stays
-       beneath the building's name. */
-    font-size: clamp(13.5px, calc(var(--op-lm) * 0.033), 15px);
-    gap: 10px;
-    max-width: none;
-    padding: 12px 16px 12px 14px;
-    position: absolute;
-    /* Its right edge two fifths of the way across the circle (the
-       drawing); on a small circle, where the box is large beside it, only
-       over the circle's rim, so the building's name stays clear. The box
-       grows out to the left, over the photograph. */
-    right: calc(
-      var(--op-lm) - clamp(56px, var(--op-lm) * 1.6 - 440px, var(--op-lm) * 0.41)
-    );
-    width: clamp(236px, calc(var(--op-lm) * 0.62), 300px);
-  }
+    /* The arrow hidden while the circle is the cursor; back over a link
+       or button. */
+    .op .fvi[data-follow] {
+      cursor: none;
+    }
 
-  .op-landmark-address .pin {
-    display: block;
-    margin-top: 3px;
+    .op .fvi[data-follow][data-over-action] {
+      cursor: auto;
+    }
   }
 }
 
@@ -649,7 +608,6 @@ html[data-palette] .op .care,
   .op-ways {
     margin-top: clamp(24px, 4svh, 56px);
   }
-
 }
 
 /* ---- Narrow screens: one column; the words first, then the picture. ---- */
