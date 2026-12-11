@@ -14,7 +14,12 @@ export const FOOTER_NAME = tr("KOMO Wellness Singapore");
 /** Set beneath the wordmark. */
 export const FOOTER_PLACE = tr("Singapore");
 
-export type FooterLink = { label: string; href: string };
+export type FooterLink = {
+  label: string;
+  href: string;
+  /** Shown, never a link (as the header menu's, src/content/header.ts). */
+  disabled?: boolean;
+};
 /** `wide`: on phones the group spans the full width beneath the others,
     its links in a row (the Editorial Directory, 10 December 2026). */
 export type FooterGroup = { title: string; links: FooterLink[]; wide?: boolean };
@@ -23,7 +28,9 @@ const allFooterGroups: FooterGroup[] = [
   {
     title: "Explore",
     links: [
-      { label: "All Services", href: "/treatments/" }, // header menu "Treatments"
+      // Shown, not a link, until the Treatments page is ready to go live
+      // (the owner, 11 December 2026). To open it, remove `disabled`.
+      { label: "All Services", href: "/treatments/", disabled: true }, // header menu "Treatments"
       { label: "Products & Ingredients", href: "/products-and-ingredients/" }, // as Section 05
       { label: "Guides", href: "/guides/" }, // UNCONFIRMED
     ],

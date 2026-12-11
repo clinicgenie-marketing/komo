@@ -52,7 +52,13 @@ export function SiteFooter() {
               <ul>
                 {group.links.map((link) => (
                   <li key={link.label}>
-                    <a {...sharedLinkProps(link.href)}>{link.label}</a>
+                    <a
+                      {...(link.disabled
+                        ? { "aria-disabled": true, "data-pending": link.href }
+                        : sharedLinkProps(link.href))}
+                    >
+                      {link.label}
+                    </a>
                   </li>
                 ))}
               </ul>
