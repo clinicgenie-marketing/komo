@@ -24,7 +24,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { BackToTop } from "@/components/BackToTop";
 import { Motif } from "@/components/Motif";
-import { sharedLinkProps } from "@/content/routes";
+import { PREVIEW_LINKS, sharedLinkProps } from "@/content/routes";
 import {
   FOOTER_COPYRIGHT_HOLDER,
   FOOTER_MAKER,
@@ -111,7 +111,7 @@ export function SiteFooter() {
                 {group.links.map((link) => (
                   <li key={link.label}>
                     <a
-                      {...(link.disabled
+                      {...(link.disabled && !PREVIEW_LINKS
                         ? { "aria-disabled": true, "data-pending": link.href }
                         : sharedLinkProps(link.href))}
                     >

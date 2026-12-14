@@ -1,0 +1,216 @@
+/* ===========================================================================
+ * /about/scalp-imaging/ (Phase 2 build pack, P2-11; src/pages/
+ * ScalpImaging.tsx). PRIVATE REVIEW. Scoped to .sim, on the concern
+ * articles' own styles (concern-pages.css, .shc): their stage, gutters,
+ * headings, captions, closing links and opening. Colours, type and links
+ * are the site's (index.css, palette-ivory.css).
+ *
+ * Spacing on phones is on the 8px grid. The mobile copy width (--copy-w)
+ * holds each group of heading and paragraph; photographs are not held to
+ * it.
+ * ======================================================================== */
+.sim {
+  /* The concern articles' fine sage line (.shc-line). */
+  --sim-rule: color-mix(in srgb, var(--accent-eucalyptus) 55%, var(--sage));
+}
+
+/* ---- 02 From your parting to the screen: three stills on one line ---- */
+.sim-steps {
+  padding-block: clamp(56px, 10vh, 112px) var(--shc-section);
+}
+
+.sim-steps-list {
+  --sim-gap: clamp(24px, 3vw, 48px);
+  column-gap: var(--sim-gap);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: clamp(40px, 6vh, 64px) 0 0;
+  padding: 0;
+}
+
+.sim-still {
+  aspect-ratio: 3 / 2;
+  border-radius: 20px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.sim-still img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--sim-focus, 50% 50%);
+  scale: var(--sim-zoom, 1);
+  transform-origin: var(--sim-focus, 50% 50%);
+  width: 100%;
+}
+
+/* The caption, on the line: a point at its start, and the line carried
+   across the gap to the next still. */
+.sim-step-words {
+  border-top: 1px solid var(--sim-rule);
+  margin-top: 32px;
+  padding-top: 28px;
+  position: relative;
+}
+
+.sim-step-words::before {
+  background: var(--soft-cream);
+  border: 1px solid var(--accent-eucalyptus);
+  border-radius: 50%;
+  content: "";
+  height: 9px;
+  left: 0;
+  position: absolute;
+  top: -5px;
+  width: 9px;
+}
+
+.sim-step:not(:last-child) .sim-step-words::after {
+  border-top: 1px solid var(--sim-rule);
+  content: "";
+  left: 100%;
+  position: absolute;
+  top: -1px;
+  width: var(--sim-gap);
+}
+
+/* ---- 03 What can an image tell me?: the words, a screen detail ---- */
+.sim-read {
+  padding-bottom: var(--shc-section);
+}
+
+.sim-read-grid {
+  align-items: center;
+  column-gap: var(--shc-gap);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+.sim-read-text {
+  font-size: clamp(17px, 1.3vw, 19px);
+  line-height: var(--leading-copy);
+  margin-top: clamp(20px, 3vh, 32px);
+  max-width: 30em;
+  text-wrap: pretty;
+}
+
+/* The scope line: plain text on a fine rule, quieter than the paragraph
+   and never hidden. */
+.sim-scope {
+  border-top: 1px solid var(--sim-rule);
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: var(--leading-copy);
+  margin-top: clamp(24px, 4vh, 40px);
+  max-width: 30em;
+  padding-top: 20px;
+  text-wrap: pretty;
+}
+
+/* /about/'s circular detail (about-page.css, .abt-lens-detail). Its source
+   is 500px, so it stays small. */
+.sim-lens {
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  justify-self: center;
+  margin: 0;
+  overflow: hidden;
+  width: clamp(200px, 20vw, 280px);
+}
+
+.sim-lens img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Once, as each section comes into view (useTrialReveal). Reduced motion,
+   or no script: simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .sim-steps[data-reveal="wait"] :is(.shc-title, .sim-step),
+  .sim-read-grid[data-reveal="wait"] :is(.sim-read-copy, .sim-lens) {
+    opacity: 0;
+    translate: 0 16px;
+  }
+
+  .sim-steps[data-reveal="in"] :is(.shc-title, .sim-step),
+  .sim-read-grid[data-reveal="in"] :is(.sim-read-copy, .sim-lens) {
+    transition:
+      opacity 0.8s var(--shc-ease) calc(0.15s + var(--sim-step, 0) * 0.14s),
+      translate 0.8s var(--shc-ease) calc(0.15s + var(--sim-step, 0) * 0.14s);
+  }
+
+  .sim-steps[data-reveal="in"] .shc-title {
+    transition-delay: 0s;
+  }
+
+  .sim-read-grid[data-reveal="in"] .sim-lens {
+    transition-delay: 0.3s;
+  }
+}
+
+/* ---- Phones and upright tablets: one still beneath another, each with
+   its caption; the screen detail above its words. ---- */
+@media (max-width: 860px), (orientation: portrait) and (max-width: 1100px) {
+  .sim-steps {
+    padding-block: 56px 72px;
+  }
+
+  .sim-steps-list {
+    display: block;
+    margin-top: 32px;
+  }
+
+  .sim-step + .sim-step {
+    margin-top: 48px;
+  }
+
+  .sim-still {
+    border-radius: 16px;
+  }
+
+  .sim-step-words {
+    border-top: 0;
+    margin-top: 20px;
+    padding-top: 0;
+  }
+
+  .sim-step-words::before,
+  .sim-step:not(:last-child) .sim-step-words::after {
+    content: none;
+  }
+
+  .sim-read {
+    padding-bottom: 72px;
+  }
+
+  .sim-read-grid {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .sim-lens {
+    width: 200px;
+  }
+
+  .sim-read-text {
+    margin-top: 16px;
+    max-width: none;
+  }
+
+  .sim-scope {
+    margin-top: 24px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .sim-read-text,
+  .sim-scope {
+    font-size: 17px;
+  }
+}

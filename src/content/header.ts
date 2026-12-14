@@ -18,8 +18,12 @@ export type MenuLink = {
   href: string;
   /** Shown, never a link (the owner, 9 December 2026). */
   disabled?: boolean;
+  /** Its page is in private review: listed in the private preview only,
+      and on the public site once the page is opened (routes.ts,
+      publicLinks). */
+  review?: boolean;
   /** Pages listed beneath it, smaller. */
-  children?: { label: string; href: string }[];
+  children?: { label: string; href: string; review?: boolean }[];
 };
 
 // Every item is shown; one whose page is not live yet is greyed and not a
@@ -39,9 +43,32 @@ export const menuLinks: MenuLink[] = publicLinks([
       },
     ],
   },
+  // Second, after the treatments, as the approved menu order has it
+  // (docs/content/KOMO_Homepage_Content.md, Section 01). The Phase 2 build
+  // pack's concern pages, in private review. No approved Chinese wording
+  // yet: the labels stay in English on the Chinese site.
+  {
+    label: "Scalp & Hair Concerns",
+    href: "/scalp-hair-concerns/",
+    review: true,
+    children: [
+      { label: "Oily Scalp & Buildup", href: "/scalp-hair-concerns/oily-scalp/", review: true },
+      {
+        label: "Dry, Flaky or Itchy Scalp",
+        href: "/scalp-hair-concerns/flaky-itchy-scalp/",
+        review: true,
+      },
+    ],
+  },
   { label: "Products & Ingredients", href: "/products-and-ingredients/" },
   { label: "Your First Visit", href: "/first-visit/" },
-  { label: "About KOMO", href: "/about/" },
+  {
+    label: "About KOMO",
+    href: "/about/",
+    // The Phase 2 build pack's P2-11, in private review: listed in the
+    // private preview only.
+    children: [{ label: "How Scalp Imaging Works", href: "/about/scalp-imaging/", review: true }],
+  },
   { label: "Locations", href: "/locations/" },
 ]);
 

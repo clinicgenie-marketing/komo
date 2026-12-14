@@ -23,6 +23,30 @@
  * Reduced motion: heading, name, bottle, ingredients, label detail,
  * paragraph and links in reading order, with no pinning.
  * The product name is exposed to screen readers once, in full.
+ *
+ * As a page's opening (`opening`, the Ritual Library in private review):
+ * the page's eyebrow, H1, lead and link stand in the scene's first frame,
+ * to the left of the bottle, and fade as the scroll begins; on phones, on
+ * short screens and with reduced motion they are in the page above the
+ * stage instead. They take the place of the scene's own heading. `pace`
+ * sets how much scrolling the scene takes; `info` drops the closing
+ * paragraph where the page carries it elsewhere.
+ *
+ * `finale` (the owner, 14 December 2026): a photograph the scene ends on.
+ * From the label, the stage stays pinned and the zoom carries on into the
+ * bottle; the photograph opens from the centre of the bottle, in front of
+ * it, growing to fill the stage as the bottle fades, and rests there before
+ * the page scrolls on. With reduced motion it follows in reading order.
+ *
+ * `ground` (the owner, 14 December 2026): another picture for the stage's
+ * leaf ground, in place of the scene's own: the site's updated leaf
+ * ground, already in the greens of the official KOMO leaves. It runs up
+ * to the very top of the page, behind the header and the opening's words:
+ * the distance from the stage's resting place to the top of the page is
+ * measured here (--ground-rise, on the section) and the styles raise the
+ * picture by it.
+ *
+ * Without these props the scene is exactly as it was.
  * ------------------------------------------------------------------------- */
 import { linkProps } from "@/content/routes";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
@@ -37,6 +61,35 @@ import { headerHeight } from "@/lib/stage";
 gsap.registerPlugin(ScrollTrigger);
 
 const SCENE_QUERY = "(prefers-reduced-motion: no-preference) and (min-height: 480px)";
+/** Where the page opening stands inside the first frame (as
+    src/styles/products-page.css, .product-opening); elsewhere it is in the
+    page above the stage. */
+const OPENING_BESIDE = "(min-width: 861px) and (min-height: 560px)";
+
+/** The photograph a scene ends on (`finale`). */
+export type ScenePhoto = { src: string; width: number; height: number; alt: string };
+
+function Finale({ photo }: { photo: ScenePhoto }) {
+  return (
+    <figure className="product-finale">
+      <img
+        src={photo.src}
+        alt={photo.alt}
+        width={photo.width}
+        height={photo.height}
+        decoding="async"
+      />
+    </figure>
+  );
+}
+
+/** A page's opening, shown with the scene's first frame. */
+export type SceneOpening = {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  anchor?: { label: string; href: string };
+};
 
 const labelBox = bottle.kind === "image" ? bottle.label : PLACEHOLDER_LABEL;
 
@@ -232,7 +285,15 @@ function ProductInfo({ links }: { links: boolean }) {
 
 /* --------------------------------- Scene ---------------------------------- */
 
-function ProductScene() {
+function ProductScene({
+  pace,
+  finale,
+  ground,
+}: {
+  pace: number;
+  finale?: ScenePhoto;
+  ground?: string;
+}) {
   const stageRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -248,6 +309,11 @@ function ProductScene() {
         el: stage.querySelector<HTMLElement>(`.ingredient-${ingredient.key}`)!,
       }));
       if (!bottleEl || items.some((item) => !item.el)) return;
+      // The page opening, where there is one: beside the bottle in the
+      // first frame on wide screens (it is outside the pinned stage, so it
+      // also travels up with the page).
+      const opening = stage.parentElement?.querySelector<HTMLElement>(".product-opening");
+      const openingBeside = () => window.matchMedia(OPENING_BESIDE).matches;
 
       const W = () => stage.clientWidth;
       const H = () => stage.clientHeight;
@@ -307,8 +373,15 @@ function ProductScene() {
       );
 
       const tl = gsap.timeline({ defaults: { ease: "none" } });
-      tl.addLabel("start")
-        .to({}, { duration: 0.4 })
+      tl.addLabel("start");
+      // The opening fades as the scroll begins, before the name arrives.
+      if (opening)
+        tl.to(opening, {
+          autoAlpha: () => (openingBeside() ? 0 : 1),
+          duration: 0.9,
+          ease: "power1.in",
+        });
+      tl.to({}, { duration: 0.4 })
         .to(scalp, { x: 0, autoAlpha: 1, duration: 1, ease: "power2.out" })
         .to({}, { duration: 0.4 })
         .to(balancing, { x: 0, autoAlpha: 1, duration: 1, ease: "power2.out" })
@@ -381,12 +454,51 @@ function ProductScene() {
         // Room to pause on the readable label before normal scroll resumes.
         .to({}, { duration: 1.2 });
 
+      // The finale: on into the bottle, keeping the label's centre where it
+      // is, while the photograph opens from that centre (--iris, its mask)
+      // and grows to fill the stage; the bottle fades beneath it.
+      const finaleEl = stage.querySelector<HTMLElement>(".product-finale");
+      if (finaleEl) {
+        const DEEPER = 2.4;
+        tl.addLabel("through")
+          .to(
+            bottleEl,
+            {
+              scale: () => zoom().scale * DEEPER,
+              x: () => zoom().x * DEEPER,
+              y: () => zoom().y * DEEPER,
+              duration: 1.7,
+              ease: "power2.in",
+              force3D: false,
+            },
+            "through",
+          )
+          // It reaches its full size first and opens fully last, so its own
+          // edges are never seen arriving.
+          .fromTo(
+            finaleEl,
+            { scale: 0.8 },
+            { scale: 1, duration: 1, ease: "power2.out" },
+            "through+=0.45",
+          )
+          .fromTo(
+            finaleEl,
+            { autoAlpha: 0, "--iris": 0 },
+            { autoAlpha: 1, "--iris": 1, duration: 1.5, ease: "power1.inOut" },
+            "through+=0.45",
+          )
+          // The label gives way as the photograph comes through it.
+          .to(bottleEl, { autoAlpha: 0, duration: 0.9, ease: "power1.in" }, "through+=0.75")
+          // Room to rest on the photograph before normal scroll resumes.
+          .to({}, { duration: 0.7 });
+      }
+
       ScrollTrigger.create({
         animation: tl,
         trigger: stage,
         pin: true,
         start: () => `top top+=${headerHeight()}`,
-        end: () => `+=${window.innerHeight * 0.6 * tl.duration()}`,
+        end: () => `+=${window.innerHeight * pace * tl.duration()}`,
         scrub: 0.5,
         anticipatePin: 1,
         invalidateOnRefresh: true,
@@ -394,15 +506,40 @@ function ProductScene() {
     }, stage);
 
     return () => ctx.revert();
-  }, []);
+  }, [pace]);
+
+  // The page's own leaf ground reaches the top of the page: how far above
+  // the stage's resting place that is. Measured on the pin's spacer while
+  // the stage is pinned (the spacer keeps its place in the page), and again
+  // whenever the layout above it changes (fonts, the screen's size).
+  useEffect(() => {
+    const stage = stageRef.current;
+    const section = stage?.closest<HTMLElement>(".product");
+    if (!ground || !stage || !section) return;
+    const measure = () => {
+      const parent = stage.parentElement;
+      const rest = parent?.classList.contains("pin-spacer") ? parent : stage;
+      const rise = Math.max(0, Math.round(rest.getBoundingClientRect().top + window.scrollY));
+      section.style.setProperty("--ground-rise", `${rise}px`);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.body);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+      section.style.removeProperty("--ground-rise");
+    };
+  }, [ground]);
 
   return (
     <div className="product-stage" ref={stageRef}>
       {/* Soft leaf ground: decoration only, toned to the brand greens and
           faded into the page at its edges (index.css .product-ground). */}
       <img
-        className="product-ground"
-        {...responsive("/images/product/ivory-botanical-leaf-ground.png", SIZES.full)}
+        className={ground ? "product-ground product-ground--page" : "product-ground"}
+        {...responsive(ground ?? "/images/product/ivory-botanical-leaf-ground.png", SIZES.full)}
         alt=""
         aria-hidden="true"
         decoding="async"
@@ -417,6 +554,7 @@ function ProductScene() {
           <Bottle />
         </div>
       </div>
+      {finale ? <Finale photo={finale} /> : null}
     </div>
   );
 }
@@ -424,8 +562,25 @@ function ProductScene() {
 /* --------------------------------- Section -------------------------------- */
 
 /** `links`: the two links beneath the paragraph. Both lead to
-    /products-and-ingredients/, so that page itself leaves them out. */
-export function SingleBottleProduct({ links = true }: { links?: boolean }) {
+    /products-and-ingredients/, so that page itself leaves them out.
+    `opening`, `pace` (0.6: the scene's own length; each unit of its
+    timeline takes that share of a screen of scrolling), `info` and
+    `finale`: see the note at the top of this file. */
+export function SingleBottleProduct({
+  links = true,
+  opening,
+  pace = 0.6,
+  info = true,
+  finale,
+  ground,
+}: {
+  links?: boolean;
+  opening?: SceneOpening;
+  pace?: number;
+  info?: boolean;
+  finale?: ScenePhoto;
+  ground?: string;
+}) {
   const [scene, setScene] = useState(() => window.matchMedia(SCENE_QUERY).matches);
   const id = useId();
 
@@ -439,7 +594,7 @@ export function SingleBottleProduct({ links = true }: { links?: boolean }) {
   return (
     <section
       id="product"
-      className={`product tone-light ${scene ? "is-scene" : "is-flow"}`}
+      className={`product tone-light ${scene ? "is-scene" : "is-flow"}${opening ? " has-opening" : ""}${finale ? " has-finale" : ""}`}
       aria-labelledby={`${id}-heading`}
       style={
         bottle.kind === "image"
@@ -451,11 +606,29 @@ export function SingleBottleProduct({ links = true }: { links?: boolean }) {
           : undefined
       }
     >
-      <h2 id={`${id}-heading`} className="product-heading">
-        {product.heading}
-      </h2>
+      {opening ? (
+        // The page's own opening, in place of the scene's heading.
+        <div className="product-opening">
+          <div className="product-opening-words">
+            <p className="hero-eyebrow">{opening.eyebrow}</p>
+            <h1 id={`${id}-heading`} className="product-opening-title">
+              {opening.title}
+            </h1>
+            <p className="product-opening-lead">{opening.lead}</p>
+          </div>
+          {opening.anchor ? (
+            <a className="session-detail-link product-opening-link" href={opening.anchor.href}>
+              {opening.anchor.label} <Arrow down />
+            </a>
+          ) : null}
+        </div>
+      ) : (
+        <h2 id={`${id}-heading`} className="product-heading">
+          {product.heading}
+        </h2>
+      )}
       {scene ? (
-        <ProductScene />
+        <ProductScene pace={pace} finale={finale} ground={ground} />
       ) : (
         <div className="product-flow">
           <ProductName />
@@ -466,9 +639,10 @@ export function SingleBottleProduct({ links = true }: { links?: boolean }) {
             <Ingredients />
             <LabelDetail />
           </div>
+          {finale ? <Finale photo={finale} /> : null}
         </div>
       )}
-      <ProductInfo links={links} />
+      {info ? <ProductInfo links={links} /> : null}
     </section>
   );
 }

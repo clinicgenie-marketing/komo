@@ -48,6 +48,17 @@ export type RangeProduct = {
   spot?: { x: number; y: number };
   /** Its page (unconfirmed route, see above). */
   href: string;
+  /**
+   * The product's own verified record, for the Ritual Library and the
+   * range pages (src/content/ritualLibrary.ts). NONE SUPPLIED YET for any
+   * product: the price list has no ingredients, directions or cautions, so
+   * these stay empty and nothing is written in their place.
+   */
+  ingredients?: string[];
+  howToUse?: string[];
+  careNotes?: string[];
+  /** An approved cut-out of this exact bottle. */
+  bottle?: { src: string; width: number; height: number; alt: string };
 };
 
 const productHref = (slug: string) => `/products/${slug}/`;
@@ -119,6 +130,14 @@ export const rangeProducts: RangeProduct[] = (
       size: "100 ml",
       price: "S$160.00",
       description: "Soothing Repair and Nourishing Care.",
+      // The one supplied cut-out ("KOMO Scalp Soothing Essence
+      // Bottle_transparent.png", trimmed to the bottle: 571×1379).
+      bottle: {
+        src: "/images/product/scalp-soothing-essence.png",
+        width: 571,
+        height: 1379,
+        alt: "A white KOMO Scalp Soothing Essence bottle with a grey pump, 100 ml",
+      },
     },
     {
       slug: "scalp-purifying-essence",
