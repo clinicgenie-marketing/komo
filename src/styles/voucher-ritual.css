@@ -319,16 +319,23 @@
   position: relative;
 }
 
+/* The site's smaller curve: its ends fade into the ground
+   (trial-collection.css). The dots stand outside the line's own box. */
+.fvv .fvv-arch svg {
+  -webkit-mask-image: var(--curve-fade);
+  mask-image: var(--curve-fade);
+}
+
+/* The main curve's dot (trial-collection.css). */
 .fvv-dot {
-  background: var(--green);
+  background: var(--curve-line);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px rgb(from var(--sage) r g b / 0.6);
-  height: 7px;
+  height: var(--curve-dot);
   left: calc(var(--at) * 100%);
-  margin: -3.5px 0 0 -3.5px;
+  margin: calc(var(--curve-dot) / -2) 0 0 calc(var(--curve-dot) / -2);
   position: absolute;
   top: var(--fvv-dot-top);
-  width: 7px;
+  width: var(--curve-dot);
 }
 
 .fvv-steps {

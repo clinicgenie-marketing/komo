@@ -66,20 +66,23 @@ const PHOTO_SIZES = "(max-width: 1023px) 100vw, 140vw";
  */
 type Focus = { clear: number; y?: number; stacked: string };
 
+// Set for the photographs of 11 December 2026 (public/images/11 dec
+// update): Scanning, Discussion and Care moved across so the screen and
+// both faces stay in the frame.
 const FOCUS: Record<string, Focus> = {
   // The consultant with the scalp camera; the screen on the right.
-  Scanning: { clear: 0.27, stacked: "46% 40%" },
+  Scanning: { clear: 0.31, stacked: "46% 40%" },
   // The consultant showing the guest her scalp image on a tablet; the palm
   // on the right.
   Imaging: { clear: 0.24, y: 0.3, stacked: "50% 40%" },
   // The consultant leaning in, the guest writing on the right.
-  Discussion: { clear: 0.2, stacked: "48% 40%" },
+  Discussion: { clear: 0.26, stacked: "48% 40%" },
   // The guest's face at the basin and the therapist's hands.
   Cleansing: { clear: 0.33, stacked: "56% 40%" },
   // The gua sha in the therapist's hands, over the eye pillow.
   Massage: { clear: 0.3, stacked: "52% 40%" },
   // The hand on the bottle and the guest's face.
-  Care: { clear: 0.28, stacked: "58% 40%" },
+  Care: { clear: 0.34, stacked: "58% 40%" },
 };
 const DEFAULT_FOCUS: Focus = { clear: 0.3, stacked: "50% 50%" };
 

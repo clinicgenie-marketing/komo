@@ -13,6 +13,9 @@ import { POLICY_PREVIEW, publicLinks } from "@/content/routes";
 export const FOOTER_NAME = tr("KOMO Wellness Singapore");
 /** Set beneath the wordmark. */
 export const FOOTER_PLACE = tr("Singapore");
+/** The official brand line, beneath the logo: these exact words, in
+    English on both sites (no approved Chinese wording has been supplied). */
+export const FOOTER_TAGLINE = "Where Science Meets Refinement";
 
 export type FooterLink = {
   label: string;

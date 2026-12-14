@@ -50,6 +50,8 @@ export function SplitHero({
   title,
   lead,
   note,
+  aside,
+  corner,
   back,
   photo,
   children,
@@ -64,6 +66,13 @@ export function SplitHero({
   lead: string;
   /** A smaller paragraph beneath the lead. */
   note?: string;
+  /** Anything else of the page's own between the copy and the actions (the
+      outlet pages' landmark: src/pages/OutletPage.tsx). */
+  aside?: ReactNode;
+  /** Something of the page's own laid over the hero itself, outside the
+      copy, so it does not recede with the words as the hero scrolls away
+      (the outlet pages' landmark on wide screens). */
+  corner?: ReactNode;
   /** A quiet way back, above the eyebrow. */
   back?: { label: string; href: string };
   photo: SplitHeroPhoto;
@@ -143,8 +152,10 @@ export function SplitHero({
         )}
         <p className="fvi-lead">{lead}</p>
         {note ? <p className="fvi-note">{note}</p> : null}
+        {aside}
         {children ? <div className="fvi-action">{children}</div> : null}
       </div>
+      {corner}
     </section>
   );
 }

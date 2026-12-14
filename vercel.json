@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/treatments/scalp-spa", "destination": "/treatments/head-spa/", "permanent": true },
+    { "source": "/treatments/scalp-spa/", "destination": "/treatments/head-spa/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

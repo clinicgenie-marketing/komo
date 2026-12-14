@@ -1,31 +1,74 @@
 /* ===========================================================================
- * /about/ — About KOMO (src/pages/About.tsx).
- * Everything here is scoped to .abt; colours, type and buttons are the
- * homepage's (index.css, palette-ivory.css).
+ * /about/ — About KOMO Wellness (src/pages/About.tsx).
+ *
+ * One warm cream canvas from the hero to the Final Ritual. Everything here
+ * is scoped to .abt; colours, type, buttons and links are the site's
+ * (index.css, palette-ivory.css); each section's composition is this
+ * page's own, described above its rules. Photographs keep KOMO's 24px
+ * corners.
+ *
+ * Heights follow the content throughout. Each section's words come before
+ * its photograph in the markup; wide screens set them side by side.
  * ======================================================================== */
 .abt {
   --abt-max: 1200px;
-  --abt-gap: clamp(28px, 5vw, 72px);
-  --abt-line: rgb(from var(--green) r g b / 0.16);
+  --abt-gap: clamp(40px, 6vw, 104px);
+  --abt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --abt-radius: 24px;
   background: var(--warm-ivory);
   color: var(--body-text, var(--charcoal));
   padding-top: calc(var(--header-top) + var(--header-h));
 }
 
-.abt :is(h1, h2, h3) {
+.abt :is(h1, h2) {
   color: var(--green);
   font-family: "Manrope", sans-serif;
   text-wrap: balance;
 }
 
-.abt :is(.abt-opening, .abt-section) {
+.abt-section {
   margin-inline: auto;
   max-width: calc(var(--abt-max) + 2 * var(--pad));
-  padding-inline: var(--pad);
+  padding: clamp(72px, 12vh, 140px) var(--pad);
 }
 
-.abt-section {
-  padding-block: clamp(52px, 10vh, 112px);
+/* ---- The words of a section: eyebrow, heading, paragraphs ---- */
+.abt-eyebrow + .abt-title {
+  margin-top: clamp(12px, 1.8vh, 18px);
+}
+
+.abt-title {
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+}
+
+.abt-body {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: var(--leading-copy);
+  margin-top: clamp(14px, 2vh, 20px);
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.abt-title + .abt-body {
+  margin-top: clamp(20px, 3vh, 28px);
+}
+
+/* The actions beneath a section's words: outside the copy wrapper. */
+.abt-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: clamp(24px, 3.6vh, 36px);
+}
+
+/* A text link alone sits closer to its paragraph: its own height (44px,
+   for touch) already holds it off. */
+.abt-actions:not(:has(.session-request)) {
+  margin-top: clamp(10px, 1.6vh, 18px);
 }
 
 .abt .session-detail-link {
@@ -37,224 +80,1273 @@
   min-height: 44px;
 }
 
-/* Links whose page is not built yet: readable, not clickable. */
+/* Links whose page is not live: readable, not clickable. */
 .abt [data-pending] {
   cursor: default;
 }
 
-.abt-title {
-  font-size: clamp(28px, 3vw, 44px);
-  font-weight: 300;
-  letter-spacing: var(--tracking-title);
-  line-height: var(--leading-display);
-}
-
-.abt-lead {
-  font-size: clamp(17px, 1.3vw, 20px);
-  line-height: var(--leading-copy);
-  max-width: 34em;
-  text-wrap: pretty;
-}
-
+/* ---- Photographs: KOMO's 24px corners, each with its own crop
+   (--abt-focus, --abt-zoom: src/content/aboutPage.ts) ---- */
 .abt-photo {
-  border-radius: 24px;
+  border-radius: var(--abt-radius);
+  margin: 0;
   overflow: hidden;
-  width: 100%;
+  position: relative;
 }
 
 .abt-photo img {
+  display: block;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--abt-focus, 50% 50%);
+  /* A closer crop: drawn larger about the same point. */
+  scale: var(--abt-zoom, 1);
+  transform-origin: var(--abt-focus, 50% 50%);
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+   Hero: The Framed Conversation (V1.0, 11 December 2026; About.tsx, Hero).
+   One composition on the cream, three layers: a KOMO leaf branch entering
+   at the upper left; the eyebrow, H1 and introduction, centred; one
+   panoramic photograph beneath at the page's inner width, with KOMO's
+   24px corners and no border, shadow or card. Height follows the content.
+   The cream runs on into the philosophy with no divider.
+   ------------------------------------------------------------------------ */
+.abt-hero {
+  background: var(--warm-ivory);
+  isolation: isolate;
+  /* Up under the header, so the leaf reaches the screen's top corner. */
+  margin-top: calc(-1 * (var(--header-top) + var(--header-h)));
+  overflow: clip;
+  /* The foot is the philosophy's own top padding. */
+  padding: calc(var(--header-top) + var(--header-h) + clamp(28px, 5svh, 56px)) var(--pad) 0;
+  position: relative;
+  text-align: center;
+}
+
+/* The leaf: the upper-left branch of the site's leaf ground, toned to the
+   muted greens and laid on the cream (multiply, the picture's own ivory
+   lifted to white first, as .fvi-fern and .dg-fern), fading out well
+   before the words. Decoration; never takes the pointer. */
+.abt-hero-leaf {
+  aspect-ratio: 5 / 3;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  background-size: 240% auto;
+  filter: saturate(0.8) brightness(1.05);
+  left: 0;
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 0 0, #000 34%, transparent 78%);
+  mask-image: radial-gradient(ellipse 100% 100% at 0 0, #000 34%, transparent 78%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: clamp(240px, 36vw, 640px);
+  z-index: -1;
+}
+
+/* The strip behind the header at the page's top (About.tsx). */
+.abt-hero-top {
+  height: calc(var(--header-top) + var(--header-h));
+  inset: 0 0 auto;
+  position: absolute;
+  z-index: -1;
+}
+
+.abt-hero-copy {
+  margin-inline: auto;
+  max-width: 880px;
+}
+
+/* The H1: the display face at the site's hero weight, held to two lines
+   or so, clear of the leaf. */
+.abt-hero-title {
+  font-size: clamp(34px, min(4.4vw, 7.6svh), 64px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+  margin: clamp(16px, 2.4vh, 24px) auto 0;
+  max-width: 13em;
+}
+
+/* The introduction: the site's hero paragraph, at a reading width. */
+.abt-hero-lead {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: var(--leading-copy);
+  margin: 12px auto 0;
+  max-width: 44em;
+  text-wrap: pretty;
+}
+
+.abt-hero-title + .abt-hero-lead {
+  margin-top: clamp(20px, 2.8vh, 24px);
+}
+
+/* The panorama: about 2.4:1, the consultant and the guest its subject. */
+.abt-hero-photo {
+  aspect-ratio: 2.4 / 1;
+  margin: clamp(40px, 6svh, 56px) auto 0;
+  max-width: 1680px;
+}
+
+/* Tablets: a little deeper, so the two figures stay a good size. */
+@media (max-width: 1023px) {
+  .abt-hero-photo {
+    aspect-ratio: 2 / 1;
+    margin-top: 40px;
+  }
+}
+
+/* Phones: the words on the page's left axis, sharing one wrapper at the
+   site's mobile copy width (index.css, --copy-w: 90% of the inner width);
+   the photograph beneath at the full inner width, 4:3, cropped to hold
+   both faces (aboutPage.hero.photo.mobileFocus). The leaf smaller and
+   quieter, in the corner above the words. */
+@media (max-width: 600px) {
+  .abt-hero {
+    padding-top: calc(var(--header-top) + var(--header-h) + 32px);
+    text-align: left;
+  }
+
+  .abt-hero-leaf {
+    opacity: 0.6;
+    width: 200px;
+  }
+
+  .abt-hero-copy {
+    margin-inline: 0;
+    max-width: var(--copy-w);
+  }
+
+  .abt-hero-title {
+    margin: 16px 0 0;
+  }
+
+  .abt-hero-lead {
+    margin: 16px 0 0;
+  }
+
+  .abt-hero-title + .abt-hero-lead {
+    margin-top: 24px;
+  }
+
+  .abt-hero-photo {
+    aspect-ratio: 4 / 3;
+    margin-top: 32px;
+  }
+
+  .abt-hero-photo img {
+    object-position: var(--abt-focus-tall, 50% 50%);
+  }
+}
+
+/* The entrance, once, on arrival (CSS alone): the eyebrow, the H1 and the
+   introduction rise 12px and fade in, 120ms apart; the photograph is
+   unveiled from its top edge through a soft mask. Everything is in the
+   page and readable without it. */
+@media (prefers-reduced-motion: no-preference) {
+  .abt-hero-copy > * {
+    animation: abt-hero-rise 0.6s var(--abt-ease) both;
+  }
+
+  .abt-hero-copy > :nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .abt-hero-copy > :nth-child(3) {
+    animation-delay: 0.24s;
+  }
+
+  .abt-hero-copy > :nth-child(n + 4) {
+    animation-delay: 0.36s;
+  }
+
+  .abt-hero-photo {
+    animation: abt-hero-unveil 1.1s var(--abt-ease) 0.3s both;
+    -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent);
+    mask-image: linear-gradient(to bottom, #000 68%, transparent);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    /* At rest the mask's solid part covers the whole photograph. */
+    -webkit-mask-size: 100% 150%;
+    mask-size: 100% 150%;
+  }
+}
+
+@keyframes abt-hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@keyframes abt-hero-unveil {
+  from {
+    -webkit-mask-size: 100% 0%;
+    mask-size: 100% 0%;
+  }
+}
+
+/* Scrolling (wide screens, where scroll timelines exist; no script): the
+   photograph moves a little inside its frame, under 3% of its height,
+   and the leaf drifts a few pixels as the hero leaves. Elsewhere both are
+   still. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  @supports (animation-timeline: view()) {
+    .abt-hero {
+      view-timeline: --abt-hero block;
+    }
+
+    .abt-hero-photo {
+      view-timeline: --abt-hero-photo block;
+    }
+
+    .abt-hero-photo img {
+      animation: abt-hero-parallax linear both;
+      animation-timeline: --abt-hero-photo;
+      height: 106%;
+      /* Half the extra height, as a share of the frame's width (2.4:1). */
+      margin-top: -1.25%;
+    }
+
+    .abt-hero-leaf {
+      animation: abt-hero-drift linear both;
+      animation-range: exit 0% exit 100%;
+      animation-timeline: --abt-hero;
+    }
+  }
+}
+
+@keyframes abt-hero-parallax {
+  from {
+    translate: 0 -2.6%;
+  }
+
+  to {
+    translate: 0 2.6%;
+  }
+}
+
+@keyframes abt-hero-drift {
+  to {
+    rotate: -1.2deg;
+    translate: 0 14px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Philosophy: The Circle of Wellbeing (V2.0, 11 December 2026). One
+   composition on the page's cream, with no card or band of its own:
+
+     the words      eyebrow, heading and two paragraphs, centred;
+     the still life a leafy branch with a glass beaker and a KOMO vial
+                    (a cut-out on the cream; the owner, 11 December 2026,
+                    in place of the leaf ground) at the upper right,
+                    clear of the words;
+     the pillars    four equal circles in a row (two by two from 860px
+                    down), a fine sage wave beneath each row with a dot
+                    exactly under each portrait, and the pillar's name
+                    under its dot (About.tsx, Pillars);
+     the line       the original KOMO philosophy line, centred.
+
+   Its foot is the next section's own top padding, so the cream runs on
+   with no divider. Heights follow the content.
+   ------------------------------------------------------------------------ */
+.abt-section.abt-philosophy {
+  /* Its own stacking context, so the still life can lie beneath the
+     words. */
+  isolation: isolate;
+  max-width: none;
+  /* Cut at the page's sides only: the still life reaches up over the
+     hero's photograph. */
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-bottom: 0;
+  position: relative;
+  text-align: center;
+}
+
+/* ---- The words ---- */
+.abt-philosophy .abt-copy {
+  margin-inline: auto;
+  max-width: 960px;
+}
+
+.abt-philosophy .abt-eyebrow + .abt-title {
+  margin-top: 24px;
+}
+
+.abt-philosophy .abt-title {
+  font-size: clamp(30px, 3.5vw, 50px);
+  margin-inline: auto;
+  max-width: 12.5em;
+}
+
+.abt-philosophy .abt-body {
+  font-size: clamp(17px, 1.35vw, 20px);
+  margin-inline: auto;
+  max-width: 42em;
+}
+
+.abt-philosophy .abt-title + .abt-body {
+  margin-top: clamp(24px, 3.4vh, 32px);
+}
+
+@media (min-width: 601px) {
+  .abt-philosophy .abt-body + .abt-body {
+    margin-top: clamp(16px, 2.4vh, 24px);
+  }
+}
+
+/* ---- The still life (About.tsx, Botanical): a cut-out standing on the
+   cream at the upper right, a little past the page's edge. Its upper left
+   is empty, so the heading has its room; its sprig ends above the first
+   paragraph. Decoration: it takes no pointer. ---- */
+.abt-botanical {
+  display: block;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Raised so its upper leaves overlap the lower right corner of the hero's
+   photograph (the owner, 11 December 2026). */
+.abt-philosophy-botanical {
+  --abt-still-w: clamp(220px, 27vw, 500px);
+  position: absolute;
+  right: -3%;
+  top: calc(var(--abt-still-w) * -0.42);
+  transform-origin: 100% 0;
+  width: var(--abt-still-w);
+  /* Under the words; the section is painted after the hero, so it still
+     lies over the photograph. */
+  z-index: -1;
+}
+
+/* ---- The pillars ---- */
+.abt-pillars {
+  margin-top: clamp(40px, 6vh, 56px);
+}
+
+/* The gallery: the list and, laid over it, its waves. Four portraits of
+   at most 320px and their gaps. */
+.abt-pillars-stage {
+  --abt-pillar-gap: clamp(12px, 1.4vw, 24px);
+  margin-inline: auto;
+  max-width: calc(4 * 320px + 3 * var(--abt-pillar-gap));
+  position: relative;
+}
+
+.abt-pillars-list {
+  display: grid;
+  gap: 40px var(--abt-pillar-gap);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.abt-pillar {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.abt-pillar-photo {
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+/* Until its approved portrait is in the project (aboutPage.ts): a plain
+   circle in a warm neutral of the palette. */
+.abt-pillar-photo[data-placeholder] {
+  background: color-mix(in srgb, var(--sunlit-sand) 45%, var(--warm-ivory));
+}
+
+.abt-pillar-photo img {
+  display: block;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--abt-focus, 50% 30%);
+  transition: scale 0.9s var(--abt-ease);
+  width: 100%;
+}
+
+/* Its name, under its dot: the portrait, 24px, the dot, 24px, the name
+   (About.tsx, DOT_GAP). A paragraph of its own width (not the copy's). */
+.abt-pillar-name {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(20px, 2.1vw, 32px);
+  font-weight: 400;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.2;
+  margin-top: 48px;
+}
+
+/* The waves: decoration, over the gallery; they take no pointer. Each
+   line runs past the gallery to both edges of the page (About.tsx sets its
+   left and width); its overshoot is cut there. */
+.abt-pillars-waves {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.abt-pillars-wave {
+  display: block;
+  left: 0;
+  max-width: none;
+  overflow: clip;
+  overflow-clip-margin: 0px;
+  position: absolute;
+}
+
+.abt-wave-line {
+  fill: none;
+  stroke: var(--accent-eucalyptus);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.abt-wave-dot,
+.abt-wave-halo {
+  fill: var(--accent-eucalyptus);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* A dot grows by a ring of its own colour under the pointer (not by its
+   scale, which the entrance times). */
+.abt-wave-dot {
+  stroke: var(--accent-eucalyptus);
+  stroke-width: 0;
+  transition:
+    fill 0.4s ease,
+    stroke 0.4s ease,
+    stroke-width 0.4s var(--abt-ease),
+    opacity 0.3s ease,
+    scale 0.4s var(--abt-ease);
+}
+
+.abt-wave-halo {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Under a mouse (the portraits are not links: no pointer, no focus): the
+   portrait draws a little closer inside its circle, which keeps its size,
+   and its dot answers. The name is always in view. */
+@media (hover: hover) {
+  .abt-pillar:hover .abt-pillar-photo img {
+    scale: 1.035;
+  }
+}
+
+.abt-pillars-wave g[data-on] .abt-wave-dot {
+  fill: var(--green);
+  stroke: var(--green);
+  stroke-width: 2.5px;
+}
+
+.abt-pillars-wave g[data-on] .abt-wave-halo {
+  opacity: 0.26;
+}
+
+/* ---- The original KOMO line: a paragraph, smaller than the heading ---- */
+.abt-tagline {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(19px, 1.75vw, 26px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.4;
+  margin: clamp(32px, 5vh, 40px) auto 0;
+  max-width: 24em;
+  text-wrap: balance;
+}
+
+/* ---- The pillars' entrance, once, as they come into view (their own
+   useTrialReveal, apart from the words'): the portraits from Health to
+   Vitality (opacity only), the wave drawn left to right, each dot and its
+   name as the line reaches it, then the closing line. ---- */
+.abt-pillars[data-reveal="wait"] :is(.abt-pillar-photo, .abt-pillar-name, .abt-tagline) {
+  opacity: 0;
+}
+
+.abt-pillars[data-reveal="wait"] .abt-wave-line {
+  stroke-dashoffset: 1;
+}
+
+.abt-pillars[data-reveal="wait"] .abt-wave-dot {
+  opacity: 0;
+  scale: 0.3;
+}
+
+.abt-pillars[data-reveal="in"] .abt-pillar-photo {
+  transition: opacity 0.8s ease calc(var(--i, 0) * 0.15s);
+}
+
+/* A second row (phones) follows the first. */
+.abt-pillars[data-reveal="in"] .abt-wave-line {
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.45, 0, 0.3, 1)
+    calc(0.35s + var(--row, 0) * 0.45s);
+}
+
+.abt-pillars[data-reveal="in"] .abt-wave-dot {
+  transition:
+    fill 0.4s ease,
+    stroke 0.4s ease,
+    stroke-width 0.4s var(--abt-ease),
+    opacity 0.3s ease calc(0.35s + var(--row, 0) * 0.45s + var(--at, 0) * 1.1s),
+    scale 0.45s var(--abt-ease) calc(0.35s + var(--row, 0) * 0.45s + var(--at, 0) * 1.1s);
+}
+
+.abt-pillars[data-reveal="in"] .abt-pillar-name {
+  transition: opacity 0.6s ease calc(0.45s + var(--row, 0) * 0.45s + var(--at, 0) * 1.1s);
+}
+
+.abt-pillars[data-reveal="in"] .abt-tagline {
+  transition: opacity 0.9s ease 1.7s;
+}
+
+/* The still life drifts a little as the section passes (wide screens,
+   where scroll timelines exist; the hero's own drift). */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  @supports (animation-timeline: view()) {
+    .abt-philosophy {
+      view-timeline: --abt-philosophy block;
+    }
+
+    .abt-philosophy-botanical {
+      animation: abt-hero-drift linear both;
+      animation-range: entry 0% exit 100%;
+      animation-timeline: --abt-philosophy;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abt-pillar-photo img,
+  .abt-wave-dot,
+  .abt-wave-halo {
+    transition: none;
+  }
+
+  .abt-pillar:hover .abt-pillar-photo img {
+    scale: none;
+  }
+}
+
+/* ---- From 860px down: the pillars two by two (Health, Joy; Beauty,
+   Vitality), a wave under each row. The still life is smaller and stands
+   above the words: the section's top padding is its height (0.72 of its
+   width) and a little air. ---- */
+@media (max-width: 860px) {
+  .abt-section.abt-philosophy {
+    --abt-botanical-w: clamp(170px, 48vw, 300px);
+    padding-bottom: 16px;
+    padding-top: calc(var(--abt-botanical-w) * 0.72 + 32px);
+  }
+
+  .abt-philosophy-botanical {
+    top: 12px;
+    width: var(--abt-botanical-w);
+  }
+
+  .abt-pillars-stage {
+    --abt-pillar-gap: clamp(24px, 6vw, 48px);
+    max-width: calc(2 * 260px + var(--abt-pillar-gap));
+  }
+
+  .abt-pillars-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .abt-pillar-name {
+    font-size: 22px;
+  }
+}
+
+/* Phones: the words on the left axis, in the shared copy wrapper; the
+   pillars and the closing line stay centred. */
+@media (max-width: 600px) {
+  .abt-philosophy .abt-copy {
+    margin-inline: 0;
+    max-width: var(--copy-w);
+    text-align: left;
+  }
+
+  .abt-philosophy .abt-title,
+  .abt-philosophy .abt-body {
+    margin-inline: 0;
+  }
+
+  .abt-pillars {
+    margin-top: 40px;
+  }
+
+  .abt-tagline {
+    font-size: 20px;
+    margin-top: 40px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   At the basin: The Art of Touch (V1.0, 11 December 2026). On the page's
+   cream, with no card, rule or shadow:
+
+     the words        eyebrow, heading, paragraphs and one text link, on
+                      the left (about 40%);
+     the photograph   the therapist's hands at the basin, 4:3, KOMO's 24px
+                      corners, on the right (about 60%);
+     the still life   three bowls and a wooden scoop before broad leaves
+                      (a cut-out on the cream; the owner, 11 December
+                      2026, in place of the leaf ground), above the words.
+
+   Markup order (About.tsx): the still life, the words, the photograph,
+   the link; the order on phones. The section after it keeps its own top padding, so
+   this one has no foot of its own. Heights follow the content.
+   ------------------------------------------------------------------------ */
+.abt-section.abt-basin {
+  max-width: none;
+  padding-bottom: 0;
+}
+
+/* The still life: at the head of the words' column, on their left edge. */
+.abt-basin-botanical {
+  margin-bottom: clamp(24px, 3.4vh, 32px);
+  width: clamp(130px, 17vw, 240px);
+}
+
+.abt-touch {
+  margin-inline: auto;
+  max-width: var(--abt-max);
+}
+
+.abt-basin-photo {
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 861px) {
+  /* The still life, the words and the link share the left column as one
+     block, level with the photograph's middle: the photograph spans all
+     three rows; the spare rows above and below take up any difference in
+     height. */
+  .abt-touch {
+    column-gap: clamp(48px, 5.5vw, 80px);
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: 1fr auto auto auto 1fr;
+  }
+
+  .abt-touch > .abt-basin-botanical {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .abt-touch > .abt-copy {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  /* 32 to 40px from the last paragraph to the link's words (the link is
+     44px tall, for touch, with some 12px above its words). */
+  .abt-touch > .abt-actions {
+    grid-column: 1;
+    grid-row: 4;
+    margin-top: clamp(20px, 3vh, 28px);
+  }
+
+  .abt-touch > .abt-basin-photo {
+    align-self: center;
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+}
+
+/* Under a mouse the photograph draws a little closer inside its frame,
+   which keeps its size and corners. */
+.abt-basin-photo img {
+  transition: scale 1.2s var(--abt-ease);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .abt-basin-photo:hover img {
+    scale: 1.035;
+  }
+}
+
+/* The photograph's own entrance (About.tsx, Basin), a moment after the
+   words: unveiled from its top edge through the hero's soft mask. */
+.abt-basin .abt-basin-photo[data-reveal="wait"] {
+  opacity: 0;
+}
+
+.abt-basin .abt-basin-photo[data-reveal="in"] {
+  animation: abt-hero-unveil 1.1s var(--abt-ease) 0.3s both;
+  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent);
+  mask-image: linear-gradient(to bottom, #000 68%, transparent);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 150%;
+  mask-size: 100% 150%;
+  transition-delay: 0.3s;
+}
+
+/* From 860px down: one column. The still life, the words, the photograph
+   at the full inner width, then the link. */
+@media (max-width: 860px) {
+  .abt-section.abt-basin {
+    padding-bottom: 16px;
+  }
+
+  .abt-basin-botanical {
+    margin-bottom: 24px;
+    width: clamp(120px, 36vw, 200px);
+  }
+
+  .abt-touch > .abt-basin-photo {
+    margin-top: clamp(32px, 8vw, 48px);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The invitation: A Place for Yourself (V1.0, 11 December 2026), the
+   hero's counterpart on the same cream, with no leaves, card, rule or
+   shadow:
+
+     the words        eyebrow, heading and one line, centred;
+     the photograph   the Orchard storefront as a panorama (2.4:1, as the
+                      hero's), about 90% of the screen, KOMO's 24px
+                      corners;
+     the invitation   one paragraph, centred, then the outlined button to
+                      the outlets and a text link to the first visit.
+
+   The section before it keeps its own foot, so this one starts without
+   top padding of its own; its foot leads into the Final Ritual's curve.
+   Heights follow the content.
+   ------------------------------------------------------------------------ */
+.abt-section.abt-meet {
+  max-width: none;
+  /* The Final Ritual's curve adds its own depth of cream beneath (up to
+     84px at the centre). */
+  padding-bottom: clamp(40px, 6vh, 64px);
+  padding-top: 0;
+  text-align: center;
+}
+
+.abt-meet .abt-copy {
+  margin-inline: auto;
+  max-width: 960px;
+}
+
+.abt-meet .abt-eyebrow + .abt-title {
+  margin-top: clamp(16px, 2.4vh, 24px);
+}
+
+.abt-meet .abt-title {
+  margin-inline: auto;
+}
+
+.abt-meet .abt-body {
+  font-size: clamp(17px, 1.35vw, 20px);
+  margin-inline: auto;
+  max-width: 38em;
+}
+
+.abt-meet .abt-title + .abt-body {
+  margin-top: clamp(24px, 3.4vh, 32px);
+}
+
+.abt-meet-photo {
+  aspect-ratio: 2.4 / 1;
+  margin: clamp(40px, 6vh, 56px) auto 0;
+  max-width: 1680px;
+}
+
+.abt-meet-invite {
+  margin-top: clamp(32px, 5vh, 40px);
+}
+
+.abt-meet .abt-meet-welcome {
+  margin-top: 0;
+}
+
+/* The two links: the outlined button (the site's secondary button) and
+   the text link (its tertiary), side by side; where they do not fit, the
+   button above the link. */
+.abt-meet-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  justify-content: center;
+  margin-top: clamp(24px, 3.6vh, 32px);
+}
+
+/* Under a mouse the photograph draws a little closer inside its frame,
+   which keeps its size and corners. It is not a link: no pointer. */
+.abt-meet-photo img {
+  transition: scale 1.2s var(--abt-ease);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .abt-meet-photo:hover img {
+    scale: 1.035;
+  }
+}
+
+/* The photograph's and the invitation's own entrances (About.tsx, Meet),
+   apart from the words': the photograph is unveiled from its top edge
+   through the hero's soft mask; the invitation fades in, then the button
+   and the link rise in turn (the hero's rise, as animations, so the
+   button keeps its own transitions). */
+.abt-meet .abt-meet-photo[data-reveal="wait"],
+.abt-meet-invite[data-reveal="wait"] :is(.abt-meet-welcome, .abt-meet-actions > *) {
+  opacity: 0;
+}
+
+.abt-meet .abt-meet-photo[data-reveal="in"] {
+  animation: abt-hero-unveil 1.1s var(--abt-ease) both;
+  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent);
+  mask-image: linear-gradient(to bottom, #000 68%, transparent);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 150%;
+  mask-size: 100% 150%;
+}
+
+.abt-meet-invite[data-reveal="in"] .abt-meet-welcome {
+  transition: opacity 0.8s ease;
+}
+
+.abt-meet-invite[data-reveal="in"] .abt-meet-actions > * {
+  animation: abt-hero-rise 0.6s var(--abt-ease) 0.25s both;
+}
+
+.abt-meet-invite[data-reveal="in"] .abt-meet-actions > :nth-child(2) {
+  animation-delay: 0.38s;
+}
+
+/* Scrolling (wide screens, where scroll timelines exist): the photograph
+   moves a little inside its frame, as the hero's does. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  @supports (animation-timeline: view()) {
+    .abt-meet-photo {
+      view-timeline: --abt-meet-photo block;
+    }
+
+    .abt-meet-photo img {
+      animation: abt-hero-parallax linear both;
+      animation-timeline: --abt-meet-photo;
+      height: 106%;
+      /* Half the extra height, as a share of the frame's width (2.4:1). */
+      margin-top: -1.25%;
+    }
+  }
+}
+
+/* Tablets: a taller frame, so the sign and the desk keep their size; the
+   crop leans right, to keep the whole reception desk. */
+@media (max-width: 1023px) {
+  .abt-meet-photo {
+    aspect-ratio: 2 / 1;
+  }
+
+  .abt-meet-photo img {
+    object-position: 82% 50%;
+  }
+}
+
+/* Above phones the button keeps its own width beside the link (the
+   site's buttons fill their row on narrow screens). */
+@media (min-width: 601px) {
+  .abt-meet-actions .arrange-button {
+    width: auto;
+  }
+}
+
+@media (max-width: 860px) {
+  .abt-section.abt-meet {
+    padding-bottom: 40px;
+    padding-top: 16px;
+  }
+}
+
+/* Phones: the words and the invitation on the left axis at the shared
+   copy width; the photograph (4:3, the sign and the reception desk) and
+   the links at the full inner width, the links from the left. */
+@media (max-width: 600px) {
+  .abt-section.abt-meet {
+    text-align: left;
+  }
+
+  .abt-meet .abt-copy {
+    margin-inline: 0;
+    max-width: var(--copy-w);
+  }
+
+  .abt-meet .abt-title,
+  .abt-meet .abt-body {
+    margin-inline: 0;
+  }
+
+  .abt-meet .abt-meet-welcome {
+    max-width: var(--copy-w);
+  }
+
+  .abt-meet-photo {
+    aspect-ratio: 4 / 3;
+    margin-top: 32px;
+  }
+
+  .abt-meet-photo img {
+    object-position: var(--abt-focus-tall, 50% 50%);
+    transform-origin: var(--abt-focus-tall, 50% 50%);
+  }
+
+  .abt-meet-invite {
+    margin-top: 32px;
+  }
+
+  .abt-meet-actions {
+    gap: 8px 24px;
+    justify-content: flex-start;
+    margin-top: 24px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Scalp imaging: The Connected Observation (V1.0, 11 December 2026). On the
+   page's cream, with no leaf, card, rule or shadow:
+
+     the photograph   a consultation, on the left (about 58%), KOMO's 24px
+                      corners;
+     the words        eyebrow, heading and the first paragraph on the right
+                      (about 42%);
+     the details      two equal circles side by side, with one fine wave
+                      beneath them and a dot exactly under each (About.tsx,
+                      Details);
+     the close        the second paragraph.
+
+   Markup order (About.tsx): the words (both paragraphs), the photograph,
+   the details; the order below 1024px. Wide screens place the details
+   between the two paragraphs by grid rows: the words' wrapper is dissolved
+   (display: contents) and its four children are laid out directly, so
+   nothing is written twice. Heights follow the content.
+   ------------------------------------------------------------------------ */
+.abt-observe {
+  display: flex;
+  flex-direction: column;
+}
+
+.abt-lens-main {
+  aspect-ratio: 3 / 2;
+  margin-top: clamp(32px, 8vw, 48px);
+}
+
+/* The two circles and their wave: one block as wide as the row, so the
+   wave runs half a circle past each dot and fades there. */
+.abt-lens-details {
+  --abt-detail-gap: clamp(24px, 6vw, 40px);
+  --abt-lens-start: 0s;
+  margin-inline: auto;
+  margin-top: clamp(24px, 6vw, 32px);
+  max-width: calc(2 * 200px + var(--abt-detail-gap));
+  width: 100%;
+}
+
+.abt-lens-row {
+  display: grid;
+  gap: var(--abt-detail-gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.abt-lens-detail {
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.abt-lens-detail img {
   display: block;
   height: 100%;
   object-fit: cover;
   width: 100%;
 }
 
-.abt-caption {
-  font-size: 13px;
-  letter-spacing: 0.02em;
-  margin-top: 12px;
-  opacity: 0.8;
+/* The wave: decoration, drawn in the row's own pixels. Its outer ends
+   fade into the cream. */
+/* The model of the site's smaller curve (trial-collection.css). */
+.abt-lens-wave {
+  display: block;
+  -webkit-mask-image: var(--curve-fade);
+  mask-image: var(--curve-fade);
+  overflow: visible;
+  pointer-events: none;
 }
 
-/* ---- Opening: the heading and the photograph each have their own space ---- */
-.abt-opening {
-  align-items: center;
-  display: grid;
-  gap: var(--abt-gap);
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  padding-block: clamp(28px, 6vh, 64px) clamp(20px, 4vh, 40px);
-}
-
-.abt-h1 {
-  font-size: clamp(38px, 5vw, 72px);
-  font-weight: 300;
-  letter-spacing: var(--tracking-title);
-  line-height: var(--leading-display);
-}
-
-.abt-intro {
-  font-size: clamp(18px, 1.5vw, 22px);
-  line-height: var(--leading-title);
-  margin-top: clamp(18px, 3vh, 30px);
-  max-width: 24em;
-  text-wrap: pretty;
-}
-
-/* The storefront is a wide photograph: its sign and reception stay in frame. */
-.abt-opening-photo {
-  aspect-ratio: 3 / 2;
-  box-shadow: 0 18px 50px rgb(20 28 22 / 0.12);
-  max-height: 62svh;
-}
-
-.abt-opening-photo img {
-  object-position: 54% 50%;
-}
-
-/* ---- 1. Time for your scalp, your hair and yourself ---- */
-.abt-split {
-  display: grid;
-  gap: 20px var(--abt-gap);
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-}
-
-.abt-split-body {
-  padding-top: 6px;
-}
-
-/* F08: the verified local detail, across both columns. */
-.abt-local {
-  align-items: center;
-  border-top: 1px solid var(--abt-line);
-  display: grid;
-  gap: 20px var(--abt-gap);
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  margin-top: clamp(24px, 5vh, 48px);
-  padding-top: clamp(24px, 5vh, 48px);
-}
-
-.abt-local-photo {
-  aspect-ratio: 4 / 3;
-}
-
-.abt-local-text {
-  grid-column: 2;
-}
-
-.abt-local-heading {
-  font-size: clamp(20px, 1.8vw, 26px);
-  font-weight: 400;
-  line-height: var(--leading-title);
-  margin-bottom: 10px;
-}
-
-/* ---- 2. Three purposes: the Harmony Composition, which carries its own
-   styles (src/styles/harmony-composition.css). ---- */
-/* ---- 3. Understanding scalp images: one visible scope panel ---- */
-.abt-scope {
-  align-items: center;
-  border: 1px solid var(--abt-line);
-  border-radius: 28px;
-  display: grid;
-  gap: var(--abt-gap);
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  padding: clamp(16px, 2.4vw, 32px);
-}
-
-.abt-scope-photo {
-  aspect-ratio: 1;
-  border-radius: 18px;
-}
-
-/* Keeps the camera at the parting and the screen in frame. */
-.abt-scope-photo img {
-  object-position: 42% 50%;
-}
-
-.abt-scope-text {
-  padding-block: clamp(4px, 1vw, 16px);
-  padding-right: clamp(0px, 2vw, 32px);
-}
-
-.abt-scope-text p {
-  font-size: clamp(16px, 1.2vw, 18px);
-  line-height: var(--leading-copy);
-  margin-top: 16px;
-  max-width: 36em;
-  text-wrap: pretty;
-}
-
-/* ---- 4. Meet KOMO in person ---- */
-.abt-meet {
-  background: var(--sage-soft);
-  padding: clamp(56px, 10vh, 112px) var(--pad);
-}
-
-.abt-meet-inner {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  margin-inline: auto;
-  max-width: 660px;
-  text-align: center;
-}
-
-.abt-meet .abt-lead {
-  font-size: clamp(16px, 1.2vw, 18px);
-  margin-top: 12px;
-}
-
-.abt-meet .session-request {
-  margin-top: 28px;
-}
-
-.abt-meet-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 28px;
-  justify-content: center;
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
-}
-
-/* ---- Narrow screens: one column, same order ---- */
-@media (max-width: 860px) {
-  .abt-opening,
-  .abt-split,
-  .abt-local,
-  .abt-scope {
-    grid-template-columns: minmax(0, 1fr);
+@media (min-width: 1024px) {
+  /* The photograph spans every row and sits level with the middle of the
+     right-hand column; the spare rows above and below take up any
+     difference in height. */
+  .abt-observe {
+    --abt-start: 0.25s;
+    column-gap: clamp(48px, 5.5vw, 80px);
+    display: grid;
+    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+    grid-template-rows: 1fr repeat(5, auto) 1fr;
   }
 
-  .abt-opening {
-    gap: 28px;
+  .abt-observe > .abt-copy {
+    display: contents;
   }
 
-  .abt-opening-photo {
-    max-height: none;
+  .abt-observe > .abt-copy > * {
+    grid-column: 2;
   }
 
-  .abt-local-text {
-    grid-column: auto;
+  .abt-observe > .abt-copy > .abt-eyebrow {
+    grid-row: 2;
   }
 
-  .abt-scope {
-    gap: 20px;
+  .abt-observe > .abt-copy > .abt-title {
+    grid-row: 3;
   }
 
-  .abt-scope-photo {
+  /* The two paragraphs, with the details between them. */
+  .abt-observe > .abt-copy > .abt-body:nth-child(3) {
+    grid-row: 4;
+  }
+
+  .abt-observe > .abt-copy > .abt-body:nth-child(4) {
+    grid-row: 6;
+  }
+
+  .abt-observe > .abt-lens-details {
+    --abt-lens-start: 0.55s;
+    grid-column: 2;
+    grid-row: 5;
+    margin-inline: 0;
+    margin-top: clamp(24px, 3.4vh, 32px);
+  }
+
+  .abt-observe > .abt-lens-main {
+    align-self: center;
+    aspect-ratio: 11 / 10;
+    grid-column: 1;
+    grid-row: 1 / -1;
+    margin-top: 0;
+  }
+}
+
+/* Phones: the photograph a little taller. */
+@media (max-width: 600px) {
+  .abt-lens-main {
     aspect-ratio: 4 / 3;
   }
+}
 
-  .abt-scope-text {
-    padding: 0 4px 8px;
+/* Under a mouse (the photographs are not links: no pointer, no focus):
+   a photograph draws a little closer inside its frame, which keeps its
+   size and shape, and a circle's dot answers. */
+.abt-lens-main img,
+.abt-lens-detail img {
+  transition: scale 1.2s var(--abt-ease);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .abt-lens-main:hover img,
+  .abt-lens-detail:hover img {
+    scale: 1.035;
   }
 }
 
-/* The Final Ritual follows the sage closing band here, so its mist takes
-   the band's colour rather than the page's ivory. */
-.abt-meet + .ritual {
-  --ritual-mist: var(--sage-soft);
+.abt-lens-wave g[data-on] .abt-wave-dot {
+  fill: var(--green);
+  stroke: var(--green);
+  stroke-width: 2.5px;
+}
+
+.abt-lens-wave g[data-on] .abt-wave-halo {
+  opacity: 0.26;
+}
+
+/* ---- Entrance (About.tsx, ScalpImaging: three scopes, each once) ----
+   The photograph is unveiled from its top edge through the hero's soft
+   mask; the eyebrow, heading and first paragraph follow (the shared
+   entrance below); then the two circles, left before right, the wave drawn
+   left to right with each dot as the line reaches it, and the second
+   paragraph last. */
+.abt-lens-section .abt-lens-main[data-reveal="wait"] {
+  opacity: 0;
+}
+
+.abt-lens-section .abt-lens-main[data-reveal="in"] {
+  animation: abt-hero-unveil 1.1s var(--abt-ease) both;
+  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent);
+  mask-image: linear-gradient(to bottom, #000 68%, transparent);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 150%;
+  mask-size: 100% 150%;
+}
+
+.abt-lens-details[data-reveal="wait"] .abt-lens-detail {
+  opacity: 0;
+  scale: 0.97;
+}
+
+.abt-lens-details[data-reveal="wait"] .abt-wave-line {
+  stroke-dashoffset: 1;
+}
+
+.abt-lens-details[data-reveal="wait"] .abt-wave-dot {
+  opacity: 0;
+  scale: 0.3;
+}
+
+.abt-lens-details[data-reveal="in"] .abt-lens-detail {
+  transition:
+    opacity 0.8s ease calc(var(--abt-lens-start) + var(--i, 0) * 0.2s),
+    scale 0.9s var(--abt-ease) calc(var(--abt-lens-start) + var(--i, 0) * 0.2s);
+}
+
+.abt-lens-details[data-reveal="in"] .abt-wave-line {
+  transition: stroke-dashoffset 1s cubic-bezier(0.45, 0, 0.3, 1) calc(var(--abt-lens-start) + 0.3s);
+}
+
+.abt-lens-details[data-reveal="in"] .abt-wave-dot {
+  transition:
+    fill 0.4s ease,
+    stroke 0.4s ease,
+    stroke-width 0.4s var(--abt-ease),
+    opacity 0.3s ease calc(var(--abt-lens-start) + 0.3s + var(--at, 0) * 0.9s),
+    scale 0.45s var(--abt-ease) calc(var(--abt-lens-start) + 0.3s + var(--at, 0) * 0.9s);
+}
+
+/* Wide screens: the second paragraph is beneath the details, so it waits
+   for them and fades in once the wave is drawn. */
+@media (min-width: 1024px) {
+  .abt-observe:has(> .abt-lens-details[data-reveal="wait"]) > .abt-copy > .abt-body:nth-child(4) {
+    opacity: 0;
+  }
+
+  .abt-observe:has(> .abt-lens-details[data-reveal="in"]) > .abt-copy > .abt-body:nth-child(4) {
+    transition: opacity 0.9s ease 1.6s;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Entrance, once, as a section comes into view (useTrialReveal:
+   data-reveal "wait", then "in"), as the treatment pages': a photograph
+   out of a light cream frost (opacity only), then the words line by line.
+   The finished page is the
+   default: nothing here applies with reduced motion or without the script
+   (the attribute is never set).
+   ------------------------------------------------------------------------ */
+.abt-photo::after {
+  background: var(--soft-cream);
+  content: "";
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.abt-section[data-reveal="wait"] .abt-photo {
+  opacity: 0;
+}
+
+.abt-section[data-reveal="wait"] .abt-photo::after {
+  opacity: 0.6;
+}
+
+.abt-section[data-reveal="wait"] :is(.abt-copy > *, .abt-actions) {
+  opacity: 0;
+  translate: 0 12px;
+}
+
+.abt-section[data-reveal="in"] .abt-photo {
+  transition: opacity 0.5s ease;
+}
+
+.abt-section[data-reveal="in"] .abt-photo::after {
+  transition: opacity 0.9s ease 0.15s;
+}
+
+/* The words: beside a photograph they begin a moment after it. */
+.abt-section[data-reveal="in"] :is(.abt-copy > *, .abt-actions) {
+  transition:
+    opacity 0.7s ease calc(var(--abt-start, 0s) + var(--i, 0) * 0.12s),
+    translate 0.8s var(--abt-ease) calc(var(--abt-start, 0s) + var(--i, 0) * 0.12s);
+}
+
+.abt-copy > :nth-child(2) {
+  --i: 1;
+}
+
+.abt-copy > :nth-child(3) {
+  --i: 2;
+}
+
+.abt-copy > :nth-child(4) {
+  --i: 3;
+}
+
+.abt-actions {
+  --i: 4;
+}
+
+/* ---------------------------------------------------------------------------
+   Tablets and phones: one column, the words first, then the photograph.
+   ------------------------------------------------------------------------ */
+@media (max-width: 860px) {
+  .abt-section {
+    padding-block: clamp(56px, 12vw, 96px);
+  }
+}
+
+/* Phones: the eyebrow, heading and paragraphs of each section share one
+   wrapper at the site's mobile copy width (index.css, --copy-w: 90% of the
+   inner width). Photographs and actions keep the full inner width. Spacing
+   on the site's phone scale: 16 / 24 / 16, then 32 to an action. */
+@media (max-width: 600px) {
+  .abt-copy {
+    max-width: var(--copy-w);
+  }
+
+  .abt-eyebrow + .abt-title {
+    margin-top: 16px;
+  }
+
+  .abt-title + .abt-body,
+  .abt-philosophy .abt-title + .abt-body {
+    margin-top: 24px;
+  }
+
+  .abt-body + .abt-body {
+    margin-top: 16px;
+  }
+
+  .abt-actions {
+    margin-top: 32px;
+  }
+
+  .abt-actions:not(:has(.session-request)) {
+    margin-top: 16px;
+  }
 }

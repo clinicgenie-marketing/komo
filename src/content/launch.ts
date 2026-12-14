@@ -152,12 +152,15 @@ export const SITE_PAGES: SitePage[] = [
     key: "treatmentsDeepScalpCare",
     launch: 2,
   },
+  // The site plan's name and address (the owner, 11 December 2026): the
+  // menu's Scalp SPA category, at /treatments/scalp-spa/ until then
+  // (redirected: vercel.json).
   {
     code: "P003c",
-    name: "Scalp Spa",
-    path: "/treatments/scalp-spa/",
-    entry: "treatments/scalp-spa/index.html",
-    key: "treatmentsScalpSpa",
+    name: "Head Spa",
+    path: "/treatments/head-spa/",
+    entry: "treatments/head-spa/index.html",
+    key: "treatmentsHeadSpa",
     launch: 2,
   },
   {
@@ -168,6 +171,16 @@ export const SITE_PAGES: SitePage[] = [
     key: "treatmentsHairCare",
     launch: 2,
   },
+  // The menu's Featured Treatment category. Its copy is provisional (no
+  // brief yet: src/content/treatmentSubpages.ts).
+  {
+    code: "P003e",
+    name: "Featured Treatments",
+    path: "/treatments/featured-treatments/",
+    entry: "treatments/featured-treatments/index.html",
+    key: "treatmentsFeaturedTreatments",
+    launch: 2,
+  },
   {
     code: "P002",
     name: "About KOMO",
@@ -175,8 +188,9 @@ export const SITE_PAGES: SitePage[] = [
     entry: "about/index.html",
     key: "about",
     launch: 2,
-    // Links off (the owner, 9 December 2026).
-    linksOff: true,
+    // Links on with the About page brief of 11 December 2026 ("connect
+    // the About KOMO navigation entry"); they were off from 9 December
+    // (`linksOff: true`). To grey them again, set that back.
   },
   {
     code: "P00x",

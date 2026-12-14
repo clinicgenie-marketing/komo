@@ -47,7 +47,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Droplets, Leaf, Waves } from "lucide-react";
 import { Arrow } from "@/components/Arrow";
 import { images } from "@/content/images";
-import { SIZES, mediaUrl, responsive } from "@/lib/media";
+import { SIZES, responsive } from "@/lib/media";
 import {
   productRange,
   rangeCategories,
@@ -95,7 +95,9 @@ const sessionItem = (session: MenuSession, answer: Concern["answer"] | null) => 
         {session.name}
         {answers ? <span className="session-answer-tag">{ANSWER_TAG}</span> : null}
       </h3>
-      {session.minutes ? <p className="session-choice-time">{fill(ui.minutes, { n: session.minutes })}</p> : null}
+      {session.minutes ? (
+        <p className="session-choice-time">{fill(ui.minutes, { n: session.minutes })}</p>
+      ) : null}
       {session.focus ? <p className="session-choice-body">{session.focus}</p> : null}
       {session.choice ? (
         <>
@@ -1067,13 +1069,19 @@ export function SessionsAndRange() {
             </div>
             {/* Leaving: the stage's foot melts into the next section's ground. */}
             <div className="range-fade" aria-hidden="true" />
-            {/* Hero 1's foliage, softly blurred, at the outer upper-left edge. */}
-            <div
+            {/* A bunch of leaves (in the style of the still lifes on /about/),
+                its stems in the outer upper-left corner. Decoration. */}
+            <img
               className="range-foliage"
+              {...responsive(
+                images.about.botanicalLeaves.src,
+                "(max-width: 720px) 130px, min(17vw, 330px)",
+              )}
+              alt=""
               aria-hidden="true"
-              // Drawn at 300% of a box up to 340px wide, then blurred: a
-              // 1024px derivative is indistinguishable from the original.
-              style={{ backgroundImage: `url("${mediaUrl(images.hero.first.src, 1020, 1)}")` }}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
             />
             <div className="range-head">
               <h2 className="range-heading" id={`${id}-range-heading`}>

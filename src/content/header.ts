@@ -32,8 +32,11 @@ export const menuLinks: MenuLink[] = publicLinks([
     children: [
       { label: "Signature Scalp Care", href: "/treatments/scalp-care/signature/" },
       { label: "Advanced Scalp Care", href: "/treatments/scalp-care/advanced/" },
-      { label: "Aromatic Waterfall Relaxing Scalp Spa", href: "/treatments/head-spa/waterfall/" },
-      { label: "Moisturising Cuticle Hair Care", href: "/treatments/hair-care/moisturising-cuticle/" },
+      { label: "Aromatic Waterfall Relaxing Scalp SPA", href: "/treatments/head-spa/waterfall/" },
+      {
+        label: "Moisturising Cuticle Hair Care",
+        href: "/treatments/hair-care/moisturising-cuticle/",
+      },
     ],
   },
   { label: "Products & Ingredients", href: "/products-and-ingredients/" },

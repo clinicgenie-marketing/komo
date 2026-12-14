@@ -21,6 +21,12 @@
  * labels. Change it here only with an approved change to the source file.
  * Section numbers (03.01 …) are internal and never shown.
  *
+ * FACTS: each treatment's steps, targeted concerns, quote (the sheet's
+ * introductory statement), care options and listed time are not written
+ * here. They are read from the treatment menu (src/content/treatments.ts,
+ * from docs/content/KOMO_Treatment_Content.csv, the latest official
+ * treatment content), so a page cannot differ from the menu.
+ *
  * Adding a treatment: a new entry below (copy, photographs, hotspots,
  * options, comparison, closing), an HTML entry and a main.tsx that renders
  * <IndividualTreatmentPage page={individualTreatments.<id>} />, and its
@@ -31,6 +37,7 @@ import { localise } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 import { orchardTrialRequest, orchardTrials, signatureTrial } from "@/content/orchardTrials";
 import { productRange } from "@/content/productRange";
+import { OFFICIAL_NAMES, menuSession, stepsHeading, type SessionId } from "@/content/treatments";
 import { SELECTOR_ID } from "@/content/firstVisitPage";
 import type { FinalRitualInvitation } from "@/sections/FinalRitual";
 
@@ -213,6 +220,27 @@ const closingFor = (name: string, short: string, cta: TreatmentCta): FinalRitual
   cta,
 });
 
+/** From the treatment menu (src/content/treatments.ts): a page's Targeted
+    Concerns, its steps and its listed time. */
+const concernsOf = (id: SessionId) => ({
+  heading: "Targeted Concerns",
+  items: menuSession(id).concerns,
+});
+
+const stepsOf = (id: SessionId) => ({
+  eyebrow: "The treatment, step by step",
+  heading: stepsHeading(menuSession(id)),
+  items: menuSession(id).steps,
+});
+
+const minutesOf = (id: SessionId) => `${menuSession(id).minutes} minutes`;
+
+const SIGNATURE = "signature-scalp-care";
+const ADVANCED = "advanced-scalp-care";
+const WATERFALL = "aromatic-waterfall-relaxing-scalp-spa";
+const MERIDIAN = "meridian-hydro-restoring-scalp-spa";
+const CUTICLE = "moisturising-cuticle-hair-care";
+
 export const individualTreatments = {
   signature: {
     id: "signature",
@@ -226,20 +254,16 @@ export const individualTreatments = {
       // owner, 9 December 2026): its own visit request.
       cta: {
         label: "Get my Signature Voucher",
-        href: orchardTrialRequest("scalp-care", "Signature Scalp Care"),
+        href: orchardTrialRequest("scalp-care", OFFICIAL_NAMES[SIGNATURE]),
       },
       // The male guest at rest as the essence is misted at his parting (the
       // owner, 8 December 2026: the Signature page shows the male guest).
       photo: { image: images.sessions.signatureHero, focus: "30% 40%", mobileFocus: "45% 40%" },
     },
-    // As the benchmark (the Advanced page). DRAFT until Signature's sheet is
-    // supplied: the pills from its care options, the quote its approved
-    // trial description.
-    concerns: {
-      heading: "Targeted Concerns",
-      items: ["Oil Balance", "Hydration", "Scalp Comfort"],
-    },
-    quote: "Six scalp treatment options, matched gently to how your scalp feels.",
+    // As the benchmark (the Advanced page): the sheet's targeted concerns
+    // and its statement for Signature.
+    concerns: concernsOf(SIGNATURE),
+    quote: menuSession(SIGNATURE).statement,
     consultation: {
       eyebrow: "Understanding your scalp",
       heading: "What happens during a scalp consultation?",
@@ -288,18 +312,13 @@ export const individualTreatments = {
         "Signature offers six options. Greasy roots by lunchtime? Ask about Oil Balancing. Dryness or discomfort after a wash? Ask your consultant to explain Hydrating and Soothing. You can decide together at the visit.",
         "Before the session begins, ask to see the suggested formula and hear why it suits the preference you described.",
       ],
-      options: [
-        "Hydrating",
-        "Oil Balancing",
-        "Soothing",
-        "Refreshing",
-        "Purifying",
-        "Strengthening",
-      ],
+      options: menuSession(SIGNATURE).choice!.options,
       // Full width (TreatmentPersonalisation): the consultant talks the male
       // guest through two KOMO formulas (also /first-visit/'s Considered Care).
       photo: { image: images.sessions.consideredCare, focus: "50% 45%", mobileFocus: "55% 45%" },
     },
+    // The sheet's steps, word for word (as every treatment page).
+    steps: stepsOf(SIGNATURE),
     comparison: {
       // From the 03.04 brief (the copy document gives the section no eyebrow).
       eyebrow: "Finding your ritual",
@@ -312,14 +331,14 @@ export const individualTreatments = {
         // The hands and the mist at the scalp: the same session photograph
         // as 03.03 above, cropped to the touch itself.
         // The treatments' own photographs (images.sessions), as everywhere.
-        trialItem("signature", "45 minutes", { toggle: "Signature" }),
-        trialItem("waterfall", "50 minutes", { toggle: "Waterfall" }),
+        trialItem("signature", minutesOf(SIGNATURE), { toggle: "Signature" }),
+        trialItem("waterfall", minutesOf(WATERFALL), { toggle: "Waterfall" }),
       ],
       cta: { label: "Compare the three first visits", href: COMPARE_FIRST_VISITS },
     },
-    closing: closingFor("Signature Scalp Care", "Signature", {
+    closing: closingFor(OFFICIAL_NAMES[SIGNATURE], "Signature", {
       label: "Choose Signature · S$58",
-      href: orchardTrialRequest("scalp-care", "Signature Scalp Care"),
+      href: orchardTrialRequest("scalp-care", OFFICIAL_NAMES[SIGNATURE]),
     }),
   },
 
@@ -328,21 +347,17 @@ export const individualTreatments = {
     route: "/treatments/head-spa/waterfall/",
     hero: {
       h1: "Head Spa at KOMO Outlets",
-      title: "Aromatic Waterfall Relaxing Scalp Spa",
-      intro:
-        "This treatment improves your circulation, micro mist eases tightness, and aromatherapy softens emotional stress.",
+      title: OFFICIAL_NAMES[WATERFALL],
+      // The sheet's description, its first paragraph.
+      intro: menuSession(WATERFALL).description[0],
       cta: { label: "Get my S$58 Waterfall voucher", href: VOUCHER_DESTINATION },
       // Warm water falling onto the guest's hair at the basin.
       photo: { image: images.sessions.waterfall, focus: "60% 45%", mobileFocus: "62% 45%" },
     },
     // From the Waterfall sheet (the owner, 9 December 2026), in the
     // benchmark's layout (the Advanced page).
-    concerns: {
-      heading: "Targeted Concerns",
-      items: ["Scalp Tightness", "Stress", "Anxiety", "Poor Sleep"],
-    },
-    quote:
-      "A soothing and restorative scalp spa designed to release your tension and calm your senses.",
+    concerns: concernsOf(WATERFALL),
+    quote: menuSession(WATERFALL).statement,
     // 04.02
     consultation: {
       eyebrow: "The session",
@@ -358,30 +373,17 @@ export const individualTreatments = {
       // The owner's words, 10 December 2026.
       heading: "Which KOMO head spa includes scalp gua sha?",
       paragraphs: [
-        "Settle into Meridian Hydro Restoring Scalp Spa for a meridian head massage, scalp gua sha and a fine, hydrating mist. The 60-minute ritual is S$368 à la carte.",
+        "Settle into Meridian Hydro Restoring Scalp SPA for a meridian head massage, scalp gua sha and a fine, hydrating mist. The 60-minute ritual is S$368 à la carte.",
         "If you prefer warm water massage and steam, explore the 50-minute Waterfall session.",
       ],
       photo: { image: images.journey.massage, focus: "50% 40%", mobileFocus: "58% 40%" },
       cta: {
         label: "Ask about Meridian at your outlet",
-        href: `/contact/?service=scalp-spa&outlet=wheelock&message=${encodeURIComponent("Meridian Hydro Restoring Scalp Spa")}#visit-form`,
+        href: `/contact/?service=scalp-spa&outlet=wheelock&message=${encodeURIComponent(OFFICIAL_NAMES[MERIDIAN])}#visit-form`,
       },
     },
     // The sheet's steps, word for word.
-    steps: {
-      eyebrow: "The treatment, step by step",
-      heading: "Eight steps in 50 minutes",
-      items: [
-        "Aromatherapy Relaxation",
-        "Scalp Acupressure Relaxation",
-        "Dual Purifying Cleanse",
-        "Waterfall Hydro-Massage",
-        "Warm Scalp & Hair Steaming",
-        "Gentle Blow-Dry",
-        "Soothing Head Massage",
-        "Calming Finishing Ritual",
-      ],
-    },
+    steps: stepsOf(WATERFALL),
     // 04.04: against Advanced, as the benchmark (Signature has left the
     // first visit trials).
     comparison: {
@@ -391,15 +393,15 @@ export const individualTreatments = {
         "Choose Waterfall to release tension and calm your senses at the basin, or Advanced for targeted care of persistent scalp concerns.",
       ],
       items: [
-        trialItem("waterfall", "50 minutes", { toggle: "Waterfall" }),
-        trialItem("advanced", "60 minutes", { toggle: "Advanced" }),
+        trialItem("waterfall", minutesOf(WATERFALL), { toggle: "Waterfall" }),
+        trialItem("advanced", minutesOf(ADVANCED), { toggle: "Advanced" }),
       ],
       cta: { label: "Compare the three first visits", href: COMPARE_FIRST_VISITS },
     },
     // 04.05
-    closing: closingFor("Aromatic Waterfall Relaxing Scalp Spa", "Waterfall", {
+    closing: closingFor(OFFICIAL_NAMES[WATERFALL], "Waterfall", {
       label: "Choose Waterfall · S$58",
-      href: orchardTrialRequest("scalp-spa", "Aromatic Waterfall Relaxing Scalp Spa"),
+      href: orchardTrialRequest("scalp-spa", OFFICIAL_NAMES[WATERFALL]),
     }),
   },
 
@@ -408,9 +410,9 @@ export const individualTreatments = {
     route: "/treatments/hair-care/moisturising-cuticle/",
     hero: {
       h1: "Hair Care at KOMO Outlets",
-      title: "Moisturising Cuticle Hair Care",
-      intro:
-        "This treatment replenishes moisture-binding polysaccharides, helps seal raised cuticles, and smooths frizz for a softer, more moisturised, silkier finish.",
+      title: OFFICIAL_NAMES[CUTICLE],
+      // The sheet's description, its first paragraph.
+      intro: menuSession(CUTICLE).description[0],
       cta: { label: "Get my S$88 hair care voucher", href: VOUCHER_DESTINATION },
       // The treatment's own photograph: hands working through damp curls,
       // seated at the round mirror. Held to its right, so her hair and the
@@ -423,9 +425,8 @@ export const individualTreatments = {
     },
     // From the Moisturising Cuticle sheet (the owner, 9 December 2026), in
     // the benchmark's layout (the Advanced page).
-    concerns: { heading: "Targeted Concerns", items: ["Frizz", "Dryness"] },
-    quote:
-      "A moisturising and smoothing treatment designed to repair lifted or damaged cuticles and refine surface texture.",
+    concerns: concernsOf(CUTICLE),
+    quote: menuSession(CUTICLE).statement,
     // 05.02: the dry ends she notices.
     consultation: {
       // The owner's words, 10 December 2026.
@@ -451,20 +452,7 @@ export const individualTreatments = {
       },
     },
     // The sheet's steps, word for word.
-    steps: {
-      eyebrow: "The treatment, step by step",
-      heading: "Eight steps in 65 minutes",
-      items: [
-        "Aromatherapy Relaxation",
-        "Scalp Acupressure Relaxation",
-        "Dual Purifying Cleanse",
-        "Moisturising Hair Curling",
-        "Warm Scalp & Hair Steaming",
-        "Gentle Blow-Dry",
-        "Soothing Head Massage",
-        "Calming Finishing Ritual",
-      ],
-    },
+    steps: stepsOf(CUTICLE),
     // 05.03
     comparison: {
       eyebrow: "Finding your ritual",
@@ -473,16 +461,16 @@ export const individualTreatments = {
         "Choose Hair Care for rough, dry ends, Advanced for persistent scalp concerns, or Waterfall for a warm waterfall massage.",
       ],
       items: [
-        trialItem("moisturising-cuticle", "65 minutes", { toggle: "Hair Care" }),
-        trialItem("advanced", "60 minutes", { toggle: "Advanced" }),
-        trialItem("waterfall", "50 minutes", { toggle: "Waterfall" }),
+        trialItem("moisturising-cuticle", minutesOf(CUTICLE), { toggle: "Hair Care" }),
+        trialItem("advanced", minutesOf(ADVANCED), { toggle: "Advanced" }),
+        trialItem("waterfall", minutesOf(WATERFALL), { toggle: "Waterfall" }),
       ],
       cta: { label: "Compare first visit trials", href: COMPARE_FIRST_VISITS },
     },
     // 05.05
-    closing: closingFor("Moisturising Cuticle Hair Care", "Moisturising Hair Care", {
+    closing: closingFor(OFFICIAL_NAMES[CUTICLE], "Moisturising Hair Care", {
       label: "Choose Moisturising Hair Care · S$88",
-      href: orchardTrialRequest("hair-care", "Moisturising Cuticle Hair Care"),
+      href: orchardTrialRequest("hair-care", OFFICIAL_NAMES[CUTICLE]),
     }),
   },
 } satisfies Record<string, IndividualTreatment>;
@@ -491,9 +479,13 @@ export const individualTreatments = {
  * Advanced Scalp Care  /treatments/scalp-care/advanced/
  *
  * From the Advanced Scalp Care sheet (the owner, 9 December 2026): select
- * one from four, 60 min, the ten steps, the four options and the sheet's
- * description; S$88 first visit, usual S$368. Signature's consultation
- * photographs, without their hotspots (those quote Signature's copy).
+ * one from four, 60 min, the four options and the sheet's description;
+ * S$88 first visit, usual S$368. Signature's consultation photographs,
+ * without their hotspots (those quote Signature's copy).
+ *
+ * Its steps are the treatment menu's nine (KOMO_Treatment_Content.csv,
+ * 11 December 2026). The earlier sheet listed ten, with "LED Light
+ * Therapy" eighth: the latest official content does not have that step.
  */
 export const advancedScalpCare: IndividualTreatment = {
   id: "advanced",
@@ -508,16 +500,13 @@ export const advancedScalpCare: IndividualTreatment = {
     photo: { image: images.sessions.advanced, focus: "55% 45%", mobileFocus: "55% 45%" },
   },
   // The sheet's Targeted Concerns and its quote.
-  concerns: {
-    heading: "Targeted Concerns",
-    items: ["Advanced Balancing", "Precision Care", "Microbiome Balance"],
-  },
-  quote: "A targeted treatment created for moderate to persistent scalp concerns.",
+  concerns: concernsOf(ADVANCED),
+  quote: menuSession(ADVANCED).statement,
   consultation: {
     eyebrow: "Understanding your scalp",
     heading: "What happens during Advanced Scalp Care?",
     paragraphs: [
-      "Over 60 minutes, the session moves through ten steps, from scalp acupressure relaxation and a dual purifying cleanse to targeted scalp essence care and a calming finishing ritual. The care chosen for your scalp guides each one.",
+      "Over 60 minutes, the session moves through nine steps, from scalp acupressure relaxation and a dual purifying cleanse to targeted scalp essence care and a calming finishing ritual. The care chosen for your scalp guides each one.",
     ],
     photos: {
       main: { image: images.mirror.partingMale, focus: "60% 50%" },
@@ -532,31 +521,11 @@ export const advancedScalpCare: IndividualTreatment = {
       "Advanced offers four directions. Based on your scalp’s condition, one is selected and built into a single advanced protocol.",
       "Through deeper infusion and gentle activation, supported by refined technology, the care goes beyond short-term relief, so your scalp can feel calmer, clearer and more balanced over time.",
     ],
-    options: [
-      "Oil Rebalancing",
-      "Sensitivity Relief",
-      "Dandruff Control & Itch Relief",
-      "Hair Thinning Control",
-    ],
+    options: menuSession(ADVANCED).choice!.options,
     photo: { image: images.sessions.consideredCare, focus: "50% 45%", mobileFocus: "55% 45%" },
   },
   // The sheet's steps, word for word.
-  steps: {
-    eyebrow: "The treatment, step by step",
-    heading: "Ten steps in 60 minutes",
-    items: [
-      "Scalp Acupressure Relaxation",
-      "Dual Purifying Cleanse",
-      "Softening Hair Conditioning",
-      "Gentle Blow-Dry",
-      "Targeted Scalp Essence Care",
-      "Soothing Head Massage",
-      "Scalp Revitalising Gua Sha",
-      "LED Light Therapy",
-      "Ampoule Infusion Therapy",
-      "Calming Finishing Ritual",
-    ],
-  },
+  steps: stepsOf(ADVANCED),
   comparison: {
     eyebrow: "Finding your ritual",
     heading: "Advanced or Waterfall?",
@@ -564,14 +533,14 @@ export const advancedScalpCare: IndividualTreatment = {
       "Choose Advanced for targeted care of persistent scalp concerns, or Waterfall for a warm waterfall massage and steam.",
     ],
     items: [
-      trialItem("advanced", "60 minutes", { toggle: "Advanced" }),
-      trialItem("waterfall", "50 minutes", { toggle: "Waterfall" }),
+      trialItem("advanced", minutesOf(ADVANCED), { toggle: "Advanced" }),
+      trialItem("waterfall", minutesOf(WATERFALL), { toggle: "Waterfall" }),
     ],
     cta: { label: "Compare the three first visits", href: COMPARE_FIRST_VISITS },
   },
-  closing: closingFor("Advanced Scalp Care", "Advanced", {
+  closing: closingFor(OFFICIAL_NAMES[ADVANCED], "Advanced", {
     label: "Choose Advanced · S$88",
-    href: orchardTrialRequest("scalp-care", "Advanced Scalp Care"),
+    href: orchardTrialRequest("scalp-care", OFFICIAL_NAMES[ADVANCED]),
   }),
 };
 

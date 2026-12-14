@@ -57,7 +57,7 @@ import {
 } from "react";
 import { Arrow } from "@/components/Arrow";
 import { Pin } from "@/components/Pin";
-import { archFor, useTrialReveal } from "@/components/TrialCollection";
+import { archFor, CURVE_DOT, useTrialReveal } from "@/components/TrialCollection";
 import type { ImageSlot } from "@/content/images";
 import { linkProps } from "@/content/routes";
 import { mediaColor, mediaEntry, mediaUrl, responsive } from "@/lib/media";
@@ -313,7 +313,7 @@ function Navigator({
                 className="dg-line-anchor"
                 cx={part.x}
                 cy={part.y}
-                r={3}
+                r={CURVE_DOT}
                 style={{ "--i": index } as CSSProperties}
               />
             ))}

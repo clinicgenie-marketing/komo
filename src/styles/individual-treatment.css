@@ -216,7 +216,9 @@
   object-fit: cover;
   /* leaf-ground-07: the fronds hang down the right side. */
   object-position: 100% 0;
-  opacity: var(--concerns-leaf, 0.5);
+  /* Stronger than the homepage's ground: these leaves carry the deep greens
+     of the official KOMO leaves (the owner, 11 December 2026). */
+  opacity: 0.8;
   position: absolute;
   width: 100%;
 }

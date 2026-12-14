@@ -47,12 +47,12 @@ addresses and unit numbers · Google, WhatsApp, Google Maps · customer reviews
 |---|---|
 | Scalp Care (category) | 头皮护理 |
 | Deep Scalp Care | 深层头皮护理 |
-| Scalp Spa / Head Spa | 头部 SPA |
+| Scalp SPA / Head Spa | 头部 SPA |
 | Hair Care | 护发 |
 | Signature Scalp Care | 经典头皮护理 |
 | Advanced Scalp Care | 进阶头皮护理 |
-| Aromatic Waterfall Relaxing Scalp Spa | 芳香瀑布舒缓头皮 SPA |
-| Meridian Hydro Restoring Scalp Spa | 经络水润修护头皮 SPA |
+| Aromatic Waterfall Relaxing Scalp SPA | 芳香瀑布舒缓头皮 SPA |
+| Meridian Hydro Restoring Scalp SPA | 经络水润修护头皮 SPA |
 | Moisturising Cuticle Hair Care | 滋润毛鳞片护发 |
 | treatment / session | 护理 |
 | first visit (noun) | 首次到访 |

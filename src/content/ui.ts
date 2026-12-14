@@ -64,6 +64,14 @@ export const ui = {
   menu: "Menu",
   /** Beside the sound toggle, for screen readers. */
   ambience: ": waterfall ambience",
+  /** The treatment catalogue on /treatments/ (TreatmentCollection.tsx). */
+  collection: {
+    /** A category's treatment count, by number: [2] is "Two treatments". */
+    count: ["", "One treatment", "Two treatments", "Three treatments", "Four treatments"],
+    close: "Close",
+    /** "{name}" is the category's name. */
+    closeNamed: "Close {name}",
+  },
   /** "{n} min". */
   minutes: "{n} min",
   /** "{n} of {total}" (carousel dots); "Step {n} of {total}: …". */

@@ -1,6 +1,7 @@
 /* ===========================================================================
  * Treatment category subpages (src/pages/TreatmentCategory.tsx):
- * /treatments/scalp-care/, /deep-scalp-care/, /scalp-spa/, /hair-care/.
+ * /treatments/scalp-care/, /deep-scalp-care/, /head-spa/, /hair-care/,
+ * /featured-treatments/.
  * Everything here is scoped to .tc; colours, type, buttons and the opening
  * (.page-hero) are the site's (index.css, palette-ivory.css).
  * ======================================================================== */
