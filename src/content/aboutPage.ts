@@ -119,7 +119,7 @@ export const aboutPage = {
         ".",
       ],
     ] as AboutText[],
-    // The Organic Narrative (About Us V3.0, 02.02): two photographs.
+    // The Organic Narrative (About Us V3.0, 02.02): one photograph.
     // The waiting lounge at One Holland Village, an open outlet: the KOMO
     // name on the wall, the armchairs and the lit oak shelves. The
     // photograph is 1.41:1; the page shows a 4:5 crop in a tall arch that
@@ -128,14 +128,6 @@ export const aboutPage = {
     photo: {
       image: images.outlets.hollandVillageGallery[2],
       focus: "74% 50%",
-    } as AboutPhoto,
-    // The care that takes place there: a therapist's hands in the lather
-    // at the basin, drawn as a circle over the arch's lower right. The
-    // photograph is 1.49:1; the circle is cropped closer about the hands.
-    detail: {
-      image: images.basin.basin,
-      focus: "56% 56%",
-      zoom: 1.2,
     } as AboutPhoto,
   },
 

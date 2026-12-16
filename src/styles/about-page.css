@@ -450,9 +450,9 @@
 /* ---- The photographs' stage: every part is placed in shares of it, so
    the composition keeps its proportions at any width. ---- */
 .abt-story-media {
-  aspect-ratio: 124 / 138;
+  aspect-ratio: 106 / 125;
   margin-top: clamp(32px, 8vw, 48px);
-  max-width: 560px;
+  max-width: 479px;
   position: relative;
 }
 
@@ -462,56 +462,19 @@
    own proportions (cover). */
 .abt-story-arch {
   aspect-ratio: 4 / 5;
-  left: 4.839%;
+  left: 5.66%;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cpath d='M0 48C0 21 22 0 50 0C78 0 100 21 100 48V100C100 114 90 123 74 124C58 125 42 119 26 120C10 121 0 114 0 100Z'/%3E%3C/svg%3E")
     0 0 / 100% 100% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cpath d='M0 48C0 21 22 0 50 0C78 0 100 21 100 48V100C100 114 90 123 74 124C58 125 42 119 26 120C10 121 0 114 0 100Z'/%3E%3C/svg%3E")
     0 0 / 100% 100% no-repeat;
   position: absolute;
   top: 0;
-  width: 80.645%;
+  width: 94.34%;
 }
 
 .abt-story-photo {
   border-radius: 0;
   height: 100%;
-}
-
-/* The circle: its centre 98, 108 on the stage, 36 across, so it lies over
-   the arch's lower right and a little past its edge. The narrow cream
-   edge parts the two photographs; no border or shadow of its own. */
-.abt-story-detail {
-  aspect-ratio: 1;
-  border-radius: 50%;
-  box-shadow: 0 0 0 clamp(4px, 0.5vw, 7px) var(--warm-ivory);
-  left: 64.516%;
-  position: absolute;
-  top: 65.217%;
-  width: 29.032%;
-}
-
-/* The line (About.tsx, STORY_LINE): the site's fine curve and dot
-   (trial-collection.css). Decoration; never takes the pointer. */
-.abt-story-line {
-  height: 100%;
-  inset: 0;
-  overflow: visible;
-  pointer-events: none;
-  position: absolute;
-  width: 100%;
-}
-
-/* 1px on the screen at any size of the stage. */
-.abt-story-line path {
-  fill: none;
-  stroke: var(--accent-eucalyptus);
-  stroke-linecap: round;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.abt-story-line circle {
-  fill: var(--accent-eucalyptus);
 }
 
 /* The leaf: the hero's leaf picture, toned and laid on the cream in the
@@ -525,16 +488,16 @@
   background-repeat: no-repeat;
   background-size: 240% auto;
   filter: saturate(0.8) brightness(1.05);
-  left: -19%;
+  left: -22.2%;
   -webkit-mask-image: radial-gradient(ellipse 34% 42% at 66% 58%, #000 45%, transparent 100%);
   mask-image: radial-gradient(ellipse 34% 42% at 66% 58%, #000 45%, transparent 100%);
   mix-blend-mode: multiply;
   opacity: 0.9;
   pointer-events: none;
   position: absolute;
-  top: -10%;
+  top: -11.04%;
   transform: scaleX(-1);
-  width: 64%;
+  width: 74.9%;
 }
 
 /* ---- The words. One column: the paragraphs follow the photographs. ---- */
@@ -628,24 +591,10 @@
   --abt-start: 0.44s;
 }
 
-.abt-story .abt-story-media[data-reveal="wait"] :is(.abt-story-photo, .abt-story-detail) {
+.abt-story .abt-story-media[data-reveal="wait"] .abt-story-photo {
   opacity: 0;
 }
 
-.abt-story .abt-story-media[data-reveal="wait"] .abt-story-detail {
-  translate: 0 10px;
-}
-
-/* One dash longer than the line at any size, drawn back to hide it. */
-.abt-story .abt-story-media[data-reveal] .abt-story-line path {
-  stroke-dasharray: 2000;
-}
-
-.abt-story .abt-story-media[data-reveal="wait"] .abt-story-line path {
-  stroke-dashoffset: 2000;
-}
-
-.abt-story .abt-story-media[data-reveal="wait"] .abt-story-line circle,
 .abt-story .abt-story-media[data-reveal="wait"] .abt-story-leaf {
   opacity: 0;
 }
@@ -658,21 +607,6 @@
   mask-repeat: no-repeat;
   -webkit-mask-size: 100% 150%;
   mask-size: 100% 150%;
-}
-
-.abt-story .abt-story-media[data-reveal="in"] .abt-story-detail {
-  transition:
-    opacity 0.7s ease 0.85s,
-    translate 0.8s var(--abt-ease) 0.85s;
-}
-
-.abt-story .abt-story-media[data-reveal="in"] .abt-story-line path {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.4s var(--abt-ease) 1.05s;
-}
-
-.abt-story .abt-story-media[data-reveal="in"] .abt-story-line circle {
-  transition: opacity 0.4s ease 1.8s;
 }
 
 .abt-story .abt-story-media[data-reveal="in"] .abt-story-leaf {

@@ -153,7 +153,6 @@ const SIZES = {
   story: "(max-width: 600px) 130vw, 920px",
   // Its circle: under a third of the composition's width, a square crop
   // of a 1.49:1 photograph, drawn closer.
-  storyDetail: "(max-width: 600px) 60vw, 360px",
   // At the basin's shape: a 7:8 crop of a 2.19:1 photograph, so it is
   // drawn about 2.5 times its frame (some 0.8 of the inner width on
   // phones; at most some 530px beside the words).
@@ -611,34 +610,24 @@ function Pillars({
   );
 }
 
-/** The fine line of Our story's composition, in the stage's own units
-    (124 by 138; the arch is 100 wide and begins at 6; the circle's centre
-    is 98, 108 and its radius 18: about-page.css). From beside the arch's
-    left edge it runs down and under the arch, then round the circle, 5
-    clear of it, to a dot at the circle's upper right. */
-const STORY_LINE =
-  "M1 46C-1 84 4 120 22 130C33.7 136.5 70 131 98 131C110.7 131 121 120.7 121 108C121 102.6 119.1 97.3 115.6 93.2";
-const STORY_DOT = { x: 115.6, y: 93.2, r: 0.9 };
-
 /**
  * Our story, The Organic Narrative (V1.0, About Us V3.0, 02.02): on wide
  * screens the photographs on the left and the words on the right, set
- * about the middle of the photographs. The photographs are one
- * composition: an open outlet in a tall arch, a treatment detail in a
- * circle over the arch's lower right, a fine line round them both and a
- * KOMO leaf branch at the arch's upper left. The leaf and the line are
- * decoration (hidden from assistive technology).
+ * about the middle of the photograph. The composition: an open outlet in
+ * a tall arch, with a KOMO leaf branch at the arch's upper left (the
+ * leaf is decoration, hidden from assistive technology). The treatment
+ * circle and the fine line round it were removed (the owner, 16 December
+ * 2026).
  *
  * In the markup the eyebrow and heading, then the photographs, then the
  * paragraphs: the order on phones and tablets (about-page.css).
  *
  * Two entrances, each once, as it comes into view (useTrialReveal): the
- * words, and the photographs (the arch unveiled, then the circle, then
- * the line drawn). With reduced motion, or without the script, everything
+ * words, and the photograph (the arch unveiled, the leaf faded in). With reduced motion, or without the script, everything
  * is simply there.
  */
 function Story() {
-  const { eyebrow, heading, paragraphs, photo, detail } = page.story;
+  const { eyebrow, heading, paragraphs, photo } = page.story;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
@@ -662,16 +651,6 @@ function Story() {
           <div className="abt-story-arch">
             <Photo photo={photo} sizes={SIZES.story} className="abt-story-photo" />
           </div>
-          <Photo photo={detail} sizes={SIZES.storyDetail} className="abt-story-detail" />
-          <svg
-            className="abt-story-line"
-            viewBox="0 0 124 138"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d={STORY_LINE} />
-            <circle cx={STORY_DOT.x} cy={STORY_DOT.y} r={STORY_DOT.r} />
-          </svg>
         </div>
         <div className="abt-copy abt-story-body">
           {paragraphs.map((paragraph, index) => (
