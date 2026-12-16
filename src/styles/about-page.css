@@ -2221,3 +2221,21 @@
     margin-top: 16px;
   }
 }
+
+/* Your first visit: the feeling each trial answers, above its name, in
+   the card's third row (under the line and its dot; trial-collection.css). */
+.abt-first .abt-first-feeling {
+  color: var(--water-ritual, var(--green));
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(17px, 1.3vw, 19px);
+  font-style: italic;
+  font-weight: 300;
+  grid-row: 3;
+  line-height: 1.4;
+  margin-top: clamp(18px, 2.6vh, 26px);
+}
+
+.abt-first .trials-grid[data-arch] .abt-first-feeling {
+  margin-top: 8px;
+}
+

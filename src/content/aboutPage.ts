@@ -284,13 +284,35 @@ export const aboutPage = {
    * own action. Nothing about a trial is written here.
    */
   firstVisit: {
+    // Copy from the owner, 16 December 2026.
     eyebrow: "Your first visit",
-    heading: "A considered beginning to scalp and hair care.",
+    heading: "What brings you to KOMO?",
     paragraphs: [
-      "Your first visit is a chance to explore KOMO’s approach, discuss your concerns and discover the care options available to you. Find out what to expect and explore the introductory treatments before choosing your next step.",
+      "Start with how you feel today. Your consultant can explain the treatment and price before you decide.",
     ],
-    link: { label: "Discover your first visit", href: "/first-visit/" } as AboutLink,
+    link: { label: "Explore your first visit", href: "/first-visit/" } as AboutLink,
     trials: orchardTrials,
+    /** This page's own words on each trial card, by the trial's id: the
+        feeling it answers (above the name), its line and its action. The
+        name, prices, length and photograph stay the trial set's
+        (src/content/orchardTrials.ts), as on every other page. */
+    cards: {
+      waterfall: {
+        feeling: "I would like to unwind.",
+        description: "Warm water, aromatherapy and a gentle scalp massage.",
+        action: "Choose Waterfall",
+      },
+      advanced: {
+        feeling: "My scalp needs attention.",
+        description: "For concerns such as oily roots and scalp buildup.",
+        action: "Choose Scalp Care",
+      },
+      "moisturising-cuticle": {
+        feeling: "My hair feels dry and frizzy.",
+        description: "Conditioning for dry lengths and rough ends.",
+        action: "Choose Hair Care",
+      },
+    } as Record<string, { feeling: string; description: string; action: string }>,
   },
 
   /**

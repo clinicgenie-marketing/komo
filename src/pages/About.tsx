@@ -942,7 +942,7 @@ function Meet() {
  * everything is simply there.
  */
 function FirstVisit() {
-  const { eyebrow, heading, paragraphs, link, trials } = page.firstVisit;
+  const { eyebrow, heading, paragraphs, link, trials, cards } = page.firstVisit;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const selectorRef = useRef<HTMLDivElement>(null);
@@ -955,25 +955,31 @@ function FirstVisit() {
         <TrialCollection items={trials} sizes={SIZES.trial}>
           {(trial) => (
             <>
+              {cards[trial.id] ? (
+                <p className="abt-first-feeling">{cards[trial.id].feeling}</p>
+              ) : null}
               <h3 className="trials-name">
                 {trial.nameLines[0]}
                 <br />
                 {trial.nameLines[1]}
               </h3>
-              <p className="trials-description">{trial.description}</p>
+              <p className="trials-description">
+                {cards[trial.id]?.description ?? trial.description}
+              </p>
               <div className="trials-price trials-offer">
                 <p className="trials-offer-main">
                   <strong>{trial.trialPrice.split(" ")[0]}</strong>
                   <span>{ui.firstVisitPrice}</span>
                 </p>
                 <p className="trials-offer-usual">
-                  {trial.usualPrice} · {trial.duration.replace(/\bmin$/, "minutes")}
+                  {trial.usualPrice.replace(/^Usual\b/, "Usual price")} ·{" "}
+                  {trial.duration.replace(/\bmin$/, "minutes")}
                 </p>
               </div>
               <div className="trials-action">
                 {/* To the treatment's own page, as on the homepage. */}
                 <a className="arrange-button arrange-button--outline" {...linkProps(trial.page)}>
-                  {trial.cta.label}
+                  {cards[trial.id]?.action ?? trial.cta.label}
                   <Arrow />
                 </a>
               </div>
