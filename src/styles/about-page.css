@@ -2076,23 +2076,13 @@
   max-width: var(--abt-max);
 }
 
-/* The eyebrow, with a short fine line each side (decoration: generated,
-   so not in the document). */
+/* The eyebrow, centred, without the fine lines either side (removed,
+   the owner, 16 December 2026). */
 .abt-people .abt-eyebrow {
   align-items: center;
   display: flex;
-  gap: 14px;
   justify-content: center;
   opacity: 1;
-}
-
-.abt-people .abt-eyebrow::before,
-.abt-people .abt-eyebrow::after {
-  background: var(--accent-eucalyptus);
-  content: "";
-  flex: none;
-  height: 1px;
-  width: clamp(24px, 2.4vw, 36px);
 }
 
 /* The heading: a step above the page's section headings. */
@@ -2163,8 +2153,8 @@
   }
 }
 
-/* Phones: the words on the left axis, at the shared copy width, without
-   the eyebrow's lines; the photograph deeper again. */
+/* Phones: the words on the left axis, at the shared copy width; the
+   photograph deeper again. */
 @media (max-width: 600px) {
   .abt-section.abt-people {
     text-align: left;
@@ -2172,11 +2162,6 @@
 
   .abt-people .abt-eyebrow {
     justify-content: flex-start;
-  }
-
-  .abt-people .abt-eyebrow::before,
-  .abt-people .abt-eyebrow::after {
-    content: none;
   }
 
   .abt-people .abt-title,
