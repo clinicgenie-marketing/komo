@@ -882,7 +882,7 @@ function People() {
  * everything is simply there.
  */
 function Basin() {
-  const { eyebrow, heading, paragraphs, link, photo } = page.basin;
+  const { eyebrow, heading, steps, note, link, photo } = page.basin;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
@@ -891,7 +891,28 @@ function Basin() {
   return (
     <section ref={sectionRef} className="abt-section abt-basin" aria-labelledby={id}>
       <div className="abt-touch">
-        <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={paragraphs} />
+        <div className="abt-copy">
+          <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p>
+          <h2 className="abt-title" id={id}>
+            {heading}
+          </h2>
+          <ol className="abt-steps">
+            {steps.map((step, index) => (
+              <li key={step.title} className="abt-step">
+                <h3 className="abt-step-title">
+                  <span className="abt-step-number">{String(index + 1).padStart(2, "0")}.</span>{" "}
+                  {step.title}
+                </h3>
+                {step.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="abt-body">
+                    {paragraph}
+                  </p>
+                ))}
+              </li>
+            ))}
+          </ol>
+          <p className="abt-note">{note}</p>
+        </div>
         <div className="abt-actions">
           <a className="session-detail-link" {...linkProps(link.href)}>
             {link.label} <Arrow />

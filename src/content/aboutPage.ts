@@ -53,6 +53,9 @@ export type AboutPhoto = {
 
 export type AboutLink = { label: string; href: string };
 
+/** A numbered step: its title and one or more paragraphs. */
+export type AboutStep = { title: string; paragraphs: string[] };
+
 /** A paragraph: plain words, or words with links set in them. */
 export type AboutText = string | (string | AboutLink)[];
 
@@ -171,16 +174,39 @@ export const aboutPage = {
     tagline: "Where Science Meets Refinement",
   },
 
+  /**
+   * The KOMO approach (copy from the owner, 16 December 2026), in the
+   * place of At the basin: the eyebrow and heading, three numbered steps
+   * (each a title and one or two paragraphs), the note that scalp imaging
+   * is not a medical diagnosis, then the link, beside the basin
+   * photograph (About.tsx, Basin).
+   */
   basin: {
-    eyebrow: "At the basin",
-    heading: "The art of scalp and hair care.",
-    paragraphs: [
-      "From the temperature of the water to the gentle rhythm of touch, the experience at the basin is shaped by small, considered details. Each ritual makes room for attentive scalp and hair care while offering time away from the pace of the day.",
-      // The 11 December brief's, word for word: what a visit holds.
-      "In our Waterfall head spa, warm water moves gently over your scalp while your therapist settles into a slow massage. Other visits have a different focus. You might come in for a scalp cleanse or for conditioning through dry lengths.",
-      "Depending on the treatment selected, your experience may include cleansing, scalp or hair care products and techniques suited to the intended purpose of the session. Your consultant can explain the steps and help you understand the available options before you begin.",
-    ],
-    link: { label: "Explore our scalp and hair treatments", href: "/treatments/" } as AboutLink,
+    eyebrow: "The KOMO approach",
+    heading: "A closer look. A more personal experience.",
+    steps: [
+      {
+        title: "See your scalp",
+        paragraphs: [
+          "AI assisted scalp imaging gives you a magnified view of your scalp.",
+          "Together with your consultant, you can explore visible signs of oiliness and buildup alongside your daily hair care routine.",
+        ],
+      },
+      {
+        title: "Discover our botanicals",
+        paragraphs: [
+          "KOMO develops its own botanical formulations, from cleansing shampoos to scalp essences, with different scalp and hair needs in mind.",
+        ],
+      },
+      {
+        title: "Make it personal",
+        paragraphs: [
+          "Oily roots and dry ends can need different things. Your consultant helps you choose the products and treatments that make sense for you.",
+        ],
+      },
+    ] as AboutStep[],
+    note: "Scalp imaging supports your consultation and does not provide a medical diagnosis.",
+    link: { label: "Explore our treatments", href: "/treatments/" } as AboutLink,
     // The Intimate Ritual (V1.0, About Us V3.0, 02.04): the therapist's
     // hands in a guest's lathered hair at the basin. The photograph is a
     // wide one (2.19:1); the shape shows a 7:8 crop of its middle that

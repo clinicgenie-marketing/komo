@@ -1204,6 +1204,45 @@
   max-width: var(--abt-max);
 }
 
+/* ---- The KOMO approach: three numbered steps, each a small title over
+   its paragraphs, then the note in a smaller size. ---- */
+.abt-steps {
+  display: grid;
+  gap: clamp(20px, 3vh, 28px);
+  list-style: none;
+  margin: clamp(24px, 3.6vh, 36px) 0 0;
+  padding: 0;
+}
+
+.abt-step-title {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 400;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+}
+
+.abt-step-number {
+  color: var(--accent-eucalyptus);
+}
+
+.abt-step-title + .abt-body {
+  margin-top: 8px;
+}
+
+.abt-step .abt-body + .abt-body {
+  margin-top: 8px;
+}
+
+.abt-note {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: clamp(20px, 3vh, 28px);
+  max-width: 34em;
+  opacity: 0.85;
+}
+
 /* ---- The composition's stage ---- */
 .abt-basin-media {
   aspect-ratio: 100 / 114.3;
