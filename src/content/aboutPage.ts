@@ -71,14 +71,14 @@ export type AboutPillar = {
 
 export const aboutPage = {
   hero: {
-    // The page's one H1, set as the eyebrow (V2.0, 02.01).
-    h1: "About KOMO Wellness | Scalp and Hair Care in Singapore",
+    // The page's one H1, set as the eyebrow (shown in capitals by the
+    // eyebrow style). Hero copy from the owner, 16 December 2026.
+    h1: "About KOMO Wellness Singapore",
     // The large line beneath it: a paragraph, not a second H1.
-    headline: "Thoughtful care, from scalp to hair.",
+    headline: "For your scalp, your hair and a little time to yourself.",
     paragraphs: [
-      // The first sentence is the 11 December brief's, word for word.
-      "At KOMO Wellness in Singapore, we bring scalp care, hair care and head spa rituals together. We take time to understand your concerns, your daily routines and how your scalp and hair feel, so each visit begins with a more informed understanding of your needs.",
-      "Our approach brings attention to both the experience of care and the details that make it personal to you.",
+      "Founded in Singapore, KOMO Wellness specialises in scalp treatments, hair care and head spa experiences.",
+      "We bring together AI scalp imaging, botanical ingredients and the gentle rhythm of massage.",
     ],
     // The consultant beside a guest as she writes. Wide screens show the
     // whole width as a panorama (2.4:1; a little is cropped above and
