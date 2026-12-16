@@ -93,31 +93,17 @@ export const aboutPage = {
 
   /**
    * Our story (V2.0, 02.02), between the hero and the philosophy: the
-   * words beside a photograph of an open outlet and a treatment detail.
-   *
-   * The first two paragraphs and the opening of the fourth are V2.0's
-   * interim story. The third is KOMO's own account of its philosophy and
-   * approach (Brand Introduction, April 2026, pp. 2, 3 and 6), without
-   * its figures. The fourth names the two open outlets
-   * (src/content/outlets.ts), each linked to its own page.
-   *
-   * Still to come from KOMO, then to be written in here: when and where
-   * KOMO began, why it was founded, and its outlets beyond Singapore.
+   * words beside a photograph of an open outlet. The owner's copy of
+   * 16 December 2026 replaces the earlier four paragraphs (and with them
+   * the links to the two outlets' pages).
    */
   story: {
+    // Copy from the owner, 16 December 2026.
     eyebrow: "Our story",
-    heading: "The story behind KOMO.",
+    heading: "It starts with understanding you.",
     paragraphs: [
-      "At KOMO, we believe scalp and hair care begins with understanding. Rather than approaching every visit in the same way, we make space for a conversation about your concerns, your routines and what you hope to take away from your experience.",
-      "This considered approach connects consultation, observation and the experience at the basin. It brings the practical details of scalp and hair care together with time set aside for yourself.",
-      "Our philosophy is that scalp wellness is not about addressing a single concern. It is about caring for the scalp over time, through long-term care, ongoing adjustment and a more balanced way of living. To do that, we bring together AI assisted scalp analysis, botanical ingredients and a consistent standard of care at every visit.",
-      [
-        "In Singapore, our spaces are designed around this philosophy, offering a setting where you can explore the care options available to you at your own pace. You can find KOMO Wellness at ",
-        { label: "LANDMARK Orchard", href: "/locations/landmark-orchard/" },
-        " on Orchard Road and at ",
-        { label: "One Holland Village", href: "/locations/one-holland-village/" },
-        ".",
-      ],
+      "You might know exactly when your roots start to feel oily. Or you might simply love the feeling of a good head massage.",
+      "Both are good reasons to visit KOMO.",
     ] as AboutText[],
     // The Organic Narrative (About Us V3.0, 02.02): one photograph.
     // The waiting lounge at One Holland Village, an open outlet: the KOMO
