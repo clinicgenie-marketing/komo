@@ -2070,21 +2070,6 @@
   text-align: center;
 }
 
-/* The review label: the site's preview tag (first-visit-page.css,
-   .fvp-preview-tag). */
-.abt-held-note {
-  background: var(--sunlit-sand);
-  border-radius: 100px;
-  color: var(--body-text, var(--charcoal));
-  display: table;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  margin: 0 auto 32px;
-  max-width: var(--abt-max);
-  padding: 6px 14px;
-}
-
 /* ---- The words: centred ---- */
 .abt-people-intro {
   margin-inline: auto;

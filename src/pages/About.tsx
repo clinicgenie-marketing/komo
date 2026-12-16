@@ -820,8 +820,8 @@ const SHOW_HELD = import.meta.env.DEV || import.meta.env.VITE_PREVIEW_CONTENT ==
 
 /**
  * Our people, The Human Connection (V1.0, About Us V3.0, 02.06). HELD
- * (aboutPage.people): rendered only where SHOW_HELD is true, under a
- * label that says so. The eyebrow, heading and both paragraphs centred;
+ * (aboutPage.people): rendered only where SHOW_HELD is true, with no
+ * review label (removed, the owner, 16 December 2026). The eyebrow, heading and both paragraphs centred;
  * beneath them one wide photograph of the team from edge to edge of the
  * screen, its upper and lower edges each a shallow curve
  * (about-page.css). No reviews.
@@ -836,7 +836,7 @@ const SHOW_HELD = import.meta.env.DEV || import.meta.env.VITE_PREVIEW_CONTENT ==
  * script, everything is simply there.
  */
 function People() {
-  const { held, eyebrow, heading, paragraphs, photo } = page.people;
+  const { eyebrow, heading, paragraphs, photo } = page.people;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -844,11 +844,6 @@ function People() {
   useTrialReveal(frameRef);
   return (
     <section ref={sectionRef} className="abt-section abt-people" aria-labelledby={id}>
-      {held ? (
-        <p className="abt-held-note">
-          Held from the public site: awaiting KOMO’s approved team photograph.
-        </p>
-      ) : null}
       <div className="abt-people-intro">
         <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={paragraphs} />
       </div>
