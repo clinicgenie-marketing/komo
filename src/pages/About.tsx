@@ -27,30 +27,16 @@
  *                line and the brand line. Below 1200px: the words, the
  *                branch, the pillars two by two with a wave under each
  *                row, then the two lines.
- *   At the basin The Intimate Ritual (V1.0, About Us V3.0, 02.04): the
- *                words and one text link on the left (about 42%); on the
- *                right the therapist's hands at the basin in a large
- *                irregular organic shape, a close view of falling water
- *                in a circle over its lower left, and one fine line
- *                sweeping over and round them. No leaf, no still life.
- *                Phones and tablets: the words, the link, then the
- *                photographs.
- *   Scalp imaging The Science of Care (V1.0, About Us V3.0, 02.05): the
- *                eyebrow and heading centred; three photographs as one
- *                composition (the consultation at the screen, large, on
- *                the left; the view on the screen and the consultant
- *                showing an image, stacked on the right) joined by a
- *                fine branching line with three dots; then both
- *                paragraphs, centred. The cream turns softly to pale
- *                sage behind the photographs and back. No leaf. Phones:
- *                the small photographs side by side under the large one.
- *   Our people   The Human Connection (V1.0, About Us V3.0, 02.06). HELD:
- *                in no public build until KOMO supplies an approved
- *                photograph of its team (aboutPage.people). The words
- *                centred; beneath them one wide photograph from edge to
- *                edge, its upper and lower edges each a shallow curve.
- *                No reviews. Shown, labelled, with a placeholder for the
- *                photograph, on the development server only.
+ *   The KOMO approach (16 December 2026, in At the basin's place and
+ *                layout): the words, three numbered steps, the scalp
+ *                imaging note and the treatments link on the left; the
+ *                basin photograph in a large organic shape on the right.
+ *   At the basin (16 December 2026, in the layout of The Science of
+ *                Care): the eyebrow and heading centred; three
+ *                photographs (the waterfall at the basin, large; the same
+ *                moment closer and the massage, stacked) joined by a fine
+ *                branching line; then the words and the Waterfall link.
+ *   (Our people was removed, the owner, 16 December 2026.)
  *   Meet KOMO    The Destination Showcase (V1.0, About Us V3.0, 02.07):
  *                the homepage's "Find your KOMO" section itself
  *                (src/sections/Outlets.tsx, with its outlets from
@@ -81,6 +67,7 @@
  * Canonical address, Open Graph and structured data: written into the
  * built page by vite.config.ts (aboutSeo), from src/content/aboutSeo.ts.
  * ------------------------------------------------------------------------- */
+import { orchardWhatsAppHref } from "@/content/contact";
 import {
   Fragment,
   useId,
@@ -170,10 +157,6 @@ const SIZES = {
   // The consultant showing an image: a 1.83:1 photograph in a frame of
   // about 1.6:1.
   scienceProcess: "(max-width: 359px) 96vw, (max-width: 699px) 52vw, min(35vw, 420px)",
-  // Our people's photograph, from edge to edge of the screen: as the
-  // hero's, for a photograph of about 2.2:1 (2:1 on tablets, 4:3 on
-  // phones). Set again for the photograph KOMO supplies.
-  people: "(max-width: 600px) 165vw, (max-width: 1023px) 110vw, 100vw",
   // The panorama, as the hero's. The photograph is 2.5:1: a little wider
   // than its 2.4:1 frame, 1.25 times a tablet's 2:1 frame and 1.9 times a
   // phone's 4:3 frame.
@@ -668,7 +651,7 @@ function Story() {
  * composition on the cream. In the markup, and so for a screen reader
  * and on phones: the words (eyebrow, heading, paragraph) with a KOMO
  * branch beneath them, the four pillars in order (Health, Joy, Beauty,
- * Vitality), then the original KOMO line and the brand line. Wide
+ * Vitality), then the original KOMO line. Wide
  * screens set the words in the middle of the pillars by grid placement
  * alone (about-page.css): nothing is written twice.
  *
@@ -676,12 +659,12 @@ function Story() {
  *
  * Three entrances, each once, as it comes into view (useTrialReveal): the
  * words; the pillars from Health to Vitality, then their line and its
- * dots; the two closing lines (round the circle they follow the pillars'
- * own entrance). With reduced motion, or without the script, everything
+ * dots; the closing line (round the circle it follows the pillars' own
+ * entrance). With reduced motion, or without the script, everything
  * is simply there.
  */
 function Philosophy() {
-  const { eyebrow, heading, paragraphs, pillars, tagline, brandLine } = page.philosophy;
+  const { eyebrow, heading, paragraphs, pillars, tagline } = page.philosophy;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const pillarsRef = useRef<HTMLDivElement>(null);
@@ -708,7 +691,6 @@ function Philosophy() {
       </div>
       <div className="abt-closing" ref={closingRef}>
         <p className="abt-tagline">{tagline}</p>
-        <p className="hero-eyebrow abt-brandline">{brandLine}</p>
       </div>
     </section>
   );
@@ -737,11 +719,12 @@ const SCIENCE_LINES = {
 } as const;
 
 /**
- * Scalp imaging, The Science of Care (V1.0, About Us V3.0, 02.05): the
- * eyebrow and heading centred; beneath them three photographs as one
- * composition (the consultation at the screen, large, on the left; the
- * view on the screen and the consultant showing an image, stacked on the
- * right) joined by a fine branching line; then both paragraphs, centred.
+ * At the basin (the owner's copy, 16 December 2026) in the layout of The
+ * Science of Care (V1.0, About Us V3.0, 02.05): the eyebrow and heading
+ * centred; beneath them three photographs as one composition (the
+ * waterfall at the basin, large, on the left; the same moment closer and
+ * the massage, stacked on the right) joined by a fine branching line;
+ * then the paragraphs and the Waterfall link, centred.
  * The page's cream turns softly to pale sage behind the photographs and
  * back (about-page.css).
  *
@@ -756,7 +739,7 @@ const SCIENCE_LINES = {
  * everything is simply there.
  */
 function ScalpImaging() {
-  const { eyebrow, heading, paragraphs, photos } = page.imaging;
+  const { eyebrow, heading, paragraphs, link, photos } = page.imaging;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
@@ -807,58 +790,13 @@ function ScalpImaging() {
               <Text text={paragraph} />
             </p>
           ))}
+          <div className="abt-actions">
+            <a className="session-detail-link" {...linkProps(link.href)}>
+              {link.label} <Arrow />
+            </a>
+          </div>
         </div>
       </div>
-    </section>
-  );
-}
-
-/** True where held sections are shown for review: the development server
-    and the reviewer export (as the preview reviews: src/content/reviews.ts).
-    False in every public build. */
-const SHOW_HELD = import.meta.env.DEV || import.meta.env.VITE_PREVIEW_CONTENT === "true";
-
-/**
- * Our people, The Human Connection (V1.0, About Us V3.0, 02.06). HELD
- * (aboutPage.people): rendered only where SHOW_HELD is true, with no
- * review label (removed, the owner, 16 December 2026). The eyebrow, heading and both paragraphs centred;
- * beneath them one wide photograph of the team from edge to edge of the
- * screen, its upper and lower edges each a shallow curve
- * (about-page.css). No reviews.
- *
- * The photograph is KOMO's to supply (aboutPage.people.photo). Until it
- * is, the frame holds a labelled placeholder where held sections are
- * shown for review; a public build never draws a frame without its
- * photograph.
- *
- * Two entrances, each once, as it comes into view (useTrialReveal): the
- * words, then the photograph. With reduced motion, or without the
- * script, everything is simply there.
- */
-function People() {
-  const { eyebrow, heading, paragraphs, photo } = page.people;
-  const id = useId();
-  const sectionRef = useRef<HTMLElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
-  useTrialReveal(sectionRef);
-  useTrialReveal(frameRef);
-  return (
-    <section ref={sectionRef} className="abt-section abt-people" aria-labelledby={id}>
-      <div className="abt-people-intro">
-        <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={paragraphs} />
-      </div>
-      {photo || SHOW_HELD ? (
-        <div className="abt-people-frame" ref={frameRef}>
-          {photo ? (
-            <Photo photo={photo} sizes={SIZES.people} className="abt-people-photo" />
-          ) : (
-            <div className="abt-people-awaiting">
-              <span>Development placeholder</span>
-              <span>KOMO team photograph required</span>
-            </div>
-          )}
-        </div>
-      ) : null}
     </section>
   );
 }
@@ -883,7 +821,7 @@ function People() {
  * everything is simply there.
  */
 function Basin() {
-  const { eyebrow, heading, paragraphs, link, photo } = page.basin;
+  const { eyebrow, heading, steps, note, link, photo } = page.basin;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
@@ -892,7 +830,34 @@ function Basin() {
   return (
     <section ref={sectionRef} className="abt-section abt-basin" aria-labelledby={id}>
       <div className="abt-touch">
-        <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={paragraphs} />
+        <div className="abt-copy">
+          <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p>
+          <h2 className="abt-title" id={id}>
+            {heading}
+          </h2>
+          <ol className="abt-steps">
+            {steps.map((step, index) => (
+              <li
+                key={step.title}
+                className="abt-step"
+                style={{ "--step": index } as CSSProperties}
+              >
+                <span className="abt-step-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="abt-step-text">
+                  <h3 className="abt-step-title">{step.title}</h3>
+                  {step.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="abt-body">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="abt-note">{note}</p>
+        </div>
         <div className="abt-actions">
           <a className="session-detail-link" {...linkProps(link.href)}>
             {link.label} <Arrow />
@@ -926,7 +891,7 @@ function Basin() {
  * motion, or without the script, everything is simply there.
  */
 function Meet() {
-  const { eyebrow, heading, intro, welcome, primary, secondary } = page.meet;
+  const { eyebrow, heading, lead, welcome, primary, whatsapp } = page.meet;
   const id = useId();
   const wordsRef = useRef<HTMLDivElement>(null);
   const inviteRef = useRef<HTMLDivElement>(null);
@@ -939,22 +904,24 @@ function Meet() {
       leadOnly
       words={
         <div className="abt-meet-words" ref={wordsRef}>
-          <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={[intro]} />
+          <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={[]} />
         </div>
       }
     >
       <div className="abt-meet-invite" ref={inviteRef}>
-        {welcome.map((paragraph, index) => (
-          <p key={index} className="abt-body abt-meet-welcome">
-            <Text text={paragraph} />
-          </p>
-        ))}
+        <p className="abt-meet-welcome abt-meet-lead">{lead}</p>
+        <p className="abt-body abt-meet-welcome">{welcome}</p>
         <div className="abt-meet-actions">
-          <a className="arrange-button arrange-button--outline" {...linkProps(primary.href)}>
+          <a className="arrange-button" {...linkProps(primary.href)}>
             {primary.label} <Arrow />
           </a>
-          <a className="session-detail-link" {...linkProps(secondary.href)}>
-            {secondary.label} <Arrow />
+          <a
+            className="session-detail-link"
+            href={orchardWhatsAppHref(whatsapp.message)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {whatsapp.label} <Arrow />
           </a>
         </div>
       </div>
@@ -981,7 +948,7 @@ function Meet() {
  * everything is simply there.
  */
 function FirstVisit() {
-  const { eyebrow, heading, paragraphs, link, trials } = page.firstVisit;
+  const { eyebrow, heading, paragraphs, link, trials, cards } = page.firstVisit;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const selectorRef = useRef<HTMLDivElement>(null);
@@ -994,25 +961,31 @@ function FirstVisit() {
         <TrialCollection items={trials} sizes={SIZES.trial}>
           {(trial) => (
             <>
+              {cards[trial.id] ? (
+                <p className="abt-first-feeling">{cards[trial.id].feeling}</p>
+              ) : null}
               <h3 className="trials-name">
                 {trial.nameLines[0]}
                 <br />
                 {trial.nameLines[1]}
               </h3>
-              <p className="trials-description">{trial.description}</p>
+              <p className="trials-description">
+                {cards[trial.id]?.description ?? trial.description}
+              </p>
               <div className="trials-price trials-offer">
                 <p className="trials-offer-main">
                   <strong>{trial.trialPrice.split(" ")[0]}</strong>
                   <span>{ui.firstVisitPrice}</span>
                 </p>
                 <p className="trials-offer-usual">
-                  {trial.usualPrice} · {trial.duration.replace(/\bmin$/, "minutes")}
+                  {trial.usualPrice.replace(/^Usual\b/, "Usual price")} ·{" "}
+                  {trial.duration.replace(/\bmin$/, "minutes")}
                 </p>
               </div>
               <div className="trials-action">
                 {/* To the treatment's own page, as on the homepage. */}
                 <a className="arrange-button arrange-button--outline" {...linkProps(trial.page)}>
-                  {trial.cta.label}
+                  {cards[trial.id]?.action ?? trial.cta.label}
                   <Arrow />
                 </a>
               </div>
@@ -1043,20 +1016,17 @@ export function AboutPage() {
         {/* Philosophy */}
         <Philosophy />
 
-        {/* At the basin */}
+        {/* The KOMO approach (in At the basin's layout) */}
         <Basin />
 
-        {/* Scalp imaging */}
+        {/* At the basin (in The Science of Care's layout) */}
         <ScalpImaging />
-
-        {/* Our people: held from the public site (aboutPage.people). */}
-        {page.people.held && !SHOW_HELD ? null : <People />}
-
-        {/* Invitation */}
-        <Meet />
 
         {/* The first visit: the three trials */}
         <FirstVisit />
+
+        {/* Invitation */}
+        <Meet />
 
         {/* The shared Final Ritual, as on the other pages: with the footer
             beneath it, one continuous botanical ground (FinalRitual.tsx). */}

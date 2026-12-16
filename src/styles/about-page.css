@@ -892,21 +892,6 @@
   text-wrap: balance;
 }
 
-.abt-brandline {
-  margin: 20px auto 0;
-  opacity: 1;
-}
-
-.abt-brandline::before {
-  background: var(--accent-eucalyptus);
-  border-radius: 50%;
-  content: "";
-  display: block;
-  height: 5px;
-  margin: 0 auto 20px;
-  width: 5px;
-}
-
 /* ---- From 1200px: the Living Circle. The gallery and its list take the
    composition's own grid (subgrid), so the words and the pillars share
    its columns and rows while the list stays one list:
@@ -1088,10 +1073,6 @@
     translate 0.8s var(--abt-ease);
 }
 
-.abt-closing[data-reveal="in"] > .abt-brandline {
-  transition-delay: 0.14s;
-}
-
 @media (min-width: 1200px) {
   .abt-pillars-stage {
     --abt-pillars-start: 0.4s;
@@ -1118,10 +1099,6 @@
     transition:
       opacity 0.7s ease 2.5s,
       translate 0.8s var(--abt-ease) 2.5s;
-  }
-
-  .abt-philosophy:has(.abt-pillars-stage[data-reveal="in"]) .abt-closing > .abt-brandline {
-    transition-delay: 2.64s;
   }
 }
 
@@ -1225,6 +1202,103 @@
 .abt-touch {
   margin-inline: auto;
   max-width: var(--abt-max);
+}
+
+/* ---- The KOMO approach: three numbered steps as the treatment pages set
+   theirs (individual-treatment.css, .tt-steps-list): a light number in
+   the brand green beside each step, a hairline between them, the steps
+   entering one after another. Then the note, as the scalp imaging page
+   sets its scope line (scalp-imaging.css, .sim-scope): full size, with a
+   rule above. ---- */
+.abt-steps {
+  list-style: none;
+  margin: clamp(24px, 3.6vh, 36px) 0 0;
+  padding: 0;
+}
+
+.abt-step {
+  align-items: baseline;
+  border-bottom: 1px solid rgb(from var(--green) r g b / 0.14);
+  display: flex;
+  gap: 18px;
+  padding: 18px 0;
+}
+
+.abt-step:first-child {
+  padding-top: 0;
+}
+
+/* The note's rule follows the last step, so the last has none of its own. */
+.abt-step:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.abt-step-number {
+  color: var(--green);
+  flex: none;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(22px, 2vw, 28px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: 1;
+  min-width: 2ch;
+  opacity: 0.75;
+}
+
+.abt-step-text {
+  min-width: 0;
+}
+
+.abt-step-title {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 400;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+}
+
+.abt-step .abt-body {
+  margin-top: 8px;
+}
+
+.abt-note {
+  border-top: 1px solid color-mix(in srgb, var(--accent-eucalyptus) 55%, var(--sage));
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: var(--leading-copy);
+  margin-top: clamp(24px, 4vh, 40px);
+  max-width: 30em;
+  padding-top: 20px;
+  text-wrap: pretty;
+}
+
+/* Entrance: the list itself stays; its steps rise one after another. */
+.abt-basin[data-reveal] .abt-copy > .abt-steps {
+  opacity: 1;
+  translate: none;
+}
+
+.abt-basin[data-reveal="wait"] .abt-step {
+  opacity: 0;
+  translate: 0 12px;
+}
+
+.abt-basin[data-reveal="in"] .abt-step {
+  transition:
+    opacity 0.6s ease calc(0.35s + var(--step, 0) * 0.12s),
+    translate 0.7s var(--abt-ease) calc(0.35s + var(--step, 0) * 0.12s);
+}
+
+@media (max-width: 720px) {
+  .abt-step {
+    padding: 14px 0;
+  }
+
+  .abt-step:first-child {
+    padding-top: 0;
+  }
 }
 
 /* ---- The composition's stage ---- */
@@ -1433,6 +1507,20 @@
 
 .abt-meet .abt-meet-welcome + .abt-meet-welcome {
   margin-top: 16px;
+}
+
+/* The short line above the sentence, in the heading's typeface. */
+.abt-meet .abt-meet-lead {
+  color: var(--water-ritual, var(--green));
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+}
+
+.abt-meet .abt-meet-lead + .abt-meet-welcome {
+  margin-top: 12px;
 }
 
 /* The two links: the outlined button (the site's secondary button) and
@@ -1756,6 +1844,17 @@
   margin-top: 0;
 }
 
+/* The Waterfall link, centred beneath the words. */
+.abt-science-text > .abt-actions {
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .abt-science-text > .abt-actions {
+    justify-content: flex-start;
+  }
+}
+
 /* Phones: the words on the left axis, at the shared copy width. */
 @media (max-width: 600px) {
   .abt-science-inner > .abt-copy,
@@ -1775,6 +1874,53 @@
 
   .abt-science-text {
     margin-top: 32px;
+  }
+}
+
+/* ---- From 1024px: side by side (the owner, 16 December 2026). The
+   gallery on the left; the eyebrow, heading, words and link on the right,
+   left-aligned and level with the gallery's middle. ---- */
+@media (min-width: 1024px) {
+  .abt-science-inner {
+    column-gap: clamp(48px, 5vw, 80px);
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    grid-template-rows: 1fr auto auto 1fr;
+  }
+
+  .abt-science-inner > .abt-copy {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: left;
+  }
+
+  .abt-science .abt-eyebrow,
+  .abt-science .abt-title {
+    margin-inline: 0;
+  }
+
+  .abt-science-gallery {
+    align-self: center;
+    grid-column: 1;
+    grid-row: 1 / -1;
+    margin: 0;
+    max-width: none;
+    width: 100%;
+  }
+
+  .abt-science-text {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: clamp(20px, 3vh, 28px);
+    text-align: left;
+  }
+
+  .abt-science-text > .abt-body {
+    margin-inline: 0;
+  }
+
+  .abt-science-text > .abt-actions {
+    justify-content: flex-start;
   }
 }
 
@@ -2030,189 +2176,6 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Our people: The Human Connection (V1.0, About Us V3.0, 02.06). HELD: in
-   no public build (aboutPage.people.held; About.tsx, People) until KOMO
-   supplies an approved photograph of its team; these rules only show on
-   the development server and the reviewer export.
-
-     the words        eyebrow (a short fine line each side), heading and
-                      both paragraphs, centred;
-     the photograph   one wide photograph of the team from edge to edge of
-                      the screen, its upper and lower edges each one
-                      shallow, uneven curve (a mask on its frame, so the
-                      page shows through with no seam). Until the
-                      photograph is supplied the frame holds a labelled
-                      placeholder, never shown in a public build.
-
-   The ground: the page's cream turns faintly to Pale Grey Green behind
-   the photograph and back to cream before the section ends. No leaf,
-   card, rule, shadow or reviews.
-
-   After scalp imaging, which keeps its own foot, so this section starts
-   without top padding. Markup order (About.tsx): eyebrow, heading,
-   paragraphs, photograph; the order on every screen. Heights follow the
-   content.
-   ------------------------------------------------------------------------ */
-.abt-section.abt-people {
-  /* The eyebrow in the heading's olive green, as in the sections above. */
-  --eyebrow-ink: var(--h2-ink);
-  background: linear-gradient(
-    to bottom,
-    rgb(from var(--color-muted) r g b / 0) 0%,
-    rgb(from var(--color-muted) r g b / 0.2) 22%,
-    rgb(from var(--color-muted) r g b / 0.7) 42%,
-    rgb(from var(--color-muted) r g b / 0.7) 64%,
-    rgb(from var(--color-muted) r g b / 0.2) 86%,
-    rgb(from var(--color-muted) r g b / 0) 100%
-  );
-  max-width: none;
-  padding-top: 0;
-  text-align: center;
-}
-
-/* ---- The words: centred ---- */
-.abt-people-intro {
-  margin-inline: auto;
-  max-width: var(--abt-max);
-}
-
-/* The eyebrow, with a short fine line each side (decoration: generated,
-   so not in the document). */
-.abt-people .abt-eyebrow {
-  align-items: center;
-  display: flex;
-  gap: 14px;
-  justify-content: center;
-  opacity: 1;
-}
-
-.abt-people .abt-eyebrow::before,
-.abt-people .abt-eyebrow::after {
-  background: var(--accent-eucalyptus);
-  content: "";
-  flex: none;
-  height: 1px;
-  width: clamp(24px, 2.4vw, 36px);
-}
-
-/* The heading: a step above the page's section headings. */
-.abt-people .abt-title {
-  font-size: clamp(28px, 3.6vw, 56px);
-  margin-inline: auto;
-  max-width: 16em;
-}
-
-.abt-people .abt-body {
-  margin-inline: auto;
-  max-width: 38em;
-}
-
-/* ---- The photograph's frame: from one edge of the screen to the other
-   (out through the section's own side padding). Its height follows the
-   screen (about 2.5:1 on a laptop) between 2.3:1 and 2.8:1. The mask
-   cuts the upper edge to one shallow curve, highest a little left of
-   the middle, and the lower edge to another, lowest a little right of
-   it; each is under a tenth of the frame's height, so they flatten as
-   the frame does. ---- */
-.abt-people-frame {
-  height: clamp(100vw / 2.8, 62svh, 100vw / 2.3);
-  margin: clamp(40px, 6vh, 64px) calc(-1 * var(--pad)) 0;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 9C22 1.5 42 -0.5 58 1C74 2.4 90 5 100 6.5V92C84 97.5 66 100 50 99.4C32 98.7 14 96 0 93.5Z'/%3E%3C/svg%3E")
-    0 0 / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 9C22 1.5 42 -0.5 58 1C74 2.4 90 5 100 6.5V92C84 97.5 66 100 50 99.4C32 98.7 14 96 0 93.5Z'/%3E%3C/svg%3E")
-    0 0 / 100% 100% no-repeat;
-  position: relative;
-}
-
-/* The photograph fills its frame: no corners of its own, and none of the
-   page's shared veil (it has its own entrance, below). */
-.abt-section.abt-people .abt-people-frame .abt-people-photo {
-  border-radius: 0;
-  height: 100%;
-  opacity: 1;
-}
-
-.abt-section.abt-people .abt-people-frame .abt-people-photo::after {
-  content: none;
-}
-
-/* The placeholder, where held sections are shown for review only: a
-   plain ground with its label. */
-.abt-people-awaiting {
-  align-items: center;
-  background: color-mix(in srgb, var(--sage) 60%, var(--warm-ivory));
-  color: var(--body-text, var(--charcoal));
-  display: flex;
-  flex-direction: column;
-  font-size: 12px;
-  font-weight: 600;
-  gap: 4px;
-  height: 100%;
-  justify-content: center;
-  letter-spacing: 0.06em;
-  padding: 0 var(--pad);
-  text-align: center;
-}
-
-/* Tablets: a little deeper, so the people stay a good size. */
-@media (max-width: 1023px) {
-  .abt-people-frame {
-    aspect-ratio: 2 / 1;
-    height: auto;
-    margin-top: 40px;
-  }
-}
-
-/* Phones: the words on the left axis, at the shared copy width, without
-   the eyebrow's lines; the photograph deeper again. */
-@media (max-width: 600px) {
-  .abt-section.abt-people {
-    text-align: left;
-  }
-
-  .abt-people .abt-eyebrow {
-    justify-content: flex-start;
-  }
-
-  .abt-people .abt-eyebrow::before,
-  .abt-people .abt-eyebrow::after {
-    content: none;
-  }
-
-  .abt-people .abt-title,
-  .abt-people .abt-body {
-    margin-inline: 0;
-  }
-
-  .abt-people-frame {
-    aspect-ratio: 4 / 3;
-    margin-top: 32px;
-  }
-}
-
-/* ---- Entrance (About.tsx, People: two scopes, each once) ----
-   The eyebrow, heading and paragraphs rise in turn (the shared entrance
-   below); then the photograph appears and settles, a touch closer at
-   first. */
-.abt-people .abt-people-frame[data-reveal="wait"] {
-  opacity: 0;
-}
-
-.abt-people .abt-people-frame[data-reveal="in"] {
-  transition: opacity 1s ease 0.2s;
-}
-
-.abt-people .abt-people-frame[data-reveal="in"] .abt-people-photo img {
-  animation: abt-people-settle 1.6s var(--abt-ease) 0.2s backwards;
-}
-
-@keyframes abt-people-settle {
-  from {
-    scale: 1.025;
-  }
-}
-
-/* ---------------------------------------------------------------------------
    Entrance, once, as a section comes into view (useTrialReveal:
    data-reveal "wait", then "in"), as the treatment pages': a photograph
    out of a light cream frost (opacity only), then the words line by line.
@@ -2316,3 +2279,21 @@
     margin-top: 16px;
   }
 }
+
+/* Your first visit: the feeling each trial answers, above its name, in
+   the card's third row (under the line and its dot; trial-collection.css). */
+.abt-first .abt-first-feeling {
+  color: var(--water-ritual, var(--green));
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(17px, 1.3vw, 19px);
+  font-style: italic;
+  font-weight: 300;
+  grid-row: 3;
+  line-height: 1.4;
+  margin-top: clamp(18px, 2.6vh, 26px);
+}
+
+.abt-first .trials-grid[data-arch] .abt-first-feeling {
+  margin-top: 8px;
+}
+
