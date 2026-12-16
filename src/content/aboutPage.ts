@@ -201,14 +201,6 @@ export const aboutPage = {
     // both hands. The guest's shoulders and the trolley of bottles are
     // outside it.
     photo: { image: images.journey.cleansing, focus: "61.4% 50%" } as AboutPhoto,
-    // Its circle: warm water falling over a guest's curls, drawn three
-    // times closer about the point where the water meets her hair. The
-    // Waterfall close view, as on the Waterfall page.
-    detail: {
-      image: images.sessions.waterfallCloseup,
-      focus: "50% 51%",
-      zoom: 3,
-    } as AboutPhoto,
   },
 
   /**

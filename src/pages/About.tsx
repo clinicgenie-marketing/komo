@@ -159,7 +159,6 @@ const SIZES = {
   basin: "(max-width: 600px) 180vw, 1340px",
   // Its circle: about a quarter of the composition's width, a square crop
   // of a 4:3 photograph drawn three times closer.
-  basinDetail: "(max-width: 600px) 100vw, 720px",
   // The Science of Care. The large photograph: a 4:3 crop of a 2.19:1
   // photograph, so it is drawn 1.64 times its frame (the inner width on
   // phones; at most some 640px in the gallery).
@@ -869,17 +868,6 @@ function People() {
   );
 }
 
-/** The fine line of At the basin's composition, in the stage's own units
-    (125 by 133, from -23, -8; the shape is 100 by 114.3 from 0, 0; the
-    circle's centre is 2, 102 and its radius 17: about-page.css). From a
-    dot above the shape's upper right it runs in one broad sweep over the
-    shape's top and down its left side, standing a little further off
-    where the shape falls away, then round the circle, 4 clear of it, to
-    end beneath the shape. */
-const BASIN_LINE =
-  "M86 -4C62 -9 28 -6 10 14C-3 28.4 -5 44 -5 58C-5 72 -19 78 -19 100A21 21 0 0 0 20.2 112.5";
-const BASIN_DOT = { x: 86, y: -4, r: 0.9 };
-
 /**
  * At the basin, The Intimate Ritual (V1.0, About Us V3.0, 02.04): the
  * words beside one composition of two photographs.
@@ -891,18 +879,16 @@ const BASIN_DOT = { x: 86, y: -4, r: 0.9 };
  *
  * The composition (.abt-basin-media) is one stage of fixed proportions:
  * the therapist's hands at the basin in a large irregular organic shape
- * (a mask), a close view of falling water in a circle over its lower
- * left, and the line, drawn over the stage. The line and its dot are
- * decoration (hidden from assistive technology); nothing here takes
- * focus but the link.
+ * (a mask). The circle of falling water and the fine line round it were
+ * removed (the owner, 16 December 2026). Nothing here takes focus but
+ * the link.
  *
  * Two entrances, each once, as it comes into view (useTrialReveal): the
- * words and the link; and the composition (the shape, the circle, the
- * dot, then the line). With reduced motion, or without the script,
+ * words and the link; and the photograph in its shape. With reduced motion, or without the script,
  * everything is simply there.
  */
 function Basin() {
-  const { eyebrow, heading, paragraphs, link, photo, detail } = page.basin;
+  const { eyebrow, heading, paragraphs, link, photo } = page.basin;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
@@ -921,16 +907,6 @@ function Basin() {
           <div className="abt-basin-shape">
             <Photo photo={photo} sizes={SIZES.basin} className="abt-basin-photo" />
           </div>
-          <Photo photo={detail} sizes={SIZES.basinDetail} className="abt-basin-detail" />
-          <svg
-            className="abt-basin-line"
-            viewBox="-23 -8 125 133"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d={BASIN_LINE} />
-            <circle cx={BASIN_DOT.x} cy={BASIN_DOT.y} r={BASIN_DOT.r} />
-          </svg>
         </div>
       </div>
     </section>
