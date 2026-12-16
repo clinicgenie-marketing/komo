@@ -27,30 +27,16 @@
  *                line and the brand line. Below 1200px: the words, the
  *                branch, the pillars two by two with a wave under each
  *                row, then the two lines.
- *   At the basin The Intimate Ritual (V1.0, About Us V3.0, 02.04): the
- *                words and one text link on the left (about 42%); on the
- *                right the therapist's hands at the basin in a large
- *                irregular organic shape, a close view of falling water
- *                in a circle over its lower left, and one fine line
- *                sweeping over and round them. No leaf, no still life.
- *                Phones and tablets: the words, the link, then the
- *                photographs.
- *   Scalp imaging The Science of Care (V1.0, About Us V3.0, 02.05): the
- *                eyebrow and heading centred; three photographs as one
- *                composition (the consultation at the screen, large, on
- *                the left; the view on the screen and the consultant
- *                showing an image, stacked on the right) joined by a
- *                fine branching line with three dots; then both
- *                paragraphs, centred. The cream turns softly to pale
- *                sage behind the photographs and back. No leaf. Phones:
- *                the small photographs side by side under the large one.
- *   Our people   The Human Connection (V1.0, About Us V3.0, 02.06). HELD:
- *                in no public build until KOMO supplies an approved
- *                photograph of its team (aboutPage.people). The words
- *                centred; beneath them one wide photograph from edge to
- *                edge, its upper and lower edges each a shallow curve.
- *                No reviews. Shown, labelled, with a placeholder for the
- *                photograph, on the development server only.
+ *   The KOMO approach (16 December 2026, in At the basin's place and
+ *                layout): the words, three numbered steps, the scalp
+ *                imaging note and the treatments link on the left; the
+ *                basin photograph in a large organic shape on the right.
+ *   At the basin (16 December 2026, in the layout of The Science of
+ *                Care): the eyebrow and heading centred; three
+ *                photographs (the waterfall at the basin, large; the same
+ *                moment closer and the massage, stacked) joined by a fine
+ *                branching line; then the words and the Waterfall link.
+ *   (Our people was removed, the owner, 16 December 2026.)
  *   Meet KOMO    The Destination Showcase (V1.0, About Us V3.0, 02.07):
  *                the homepage's "Find your KOMO" section itself
  *                (src/sections/Outlets.tsx, with its outlets from
@@ -170,10 +156,6 @@ const SIZES = {
   // The consultant showing an image: a 1.83:1 photograph in a frame of
   // about 1.6:1.
   scienceProcess: "(max-width: 359px) 96vw, (max-width: 699px) 52vw, min(35vw, 420px)",
-  // Our people's photograph, from edge to edge of the screen: as the
-  // hero's, for a photograph of about 2.2:1 (2:1 on tablets, 4:3 on
-  // phones). Set again for the photograph KOMO supplies.
-  people: "(max-width: 600px) 165vw, (max-width: 1023px) 110vw, 100vw",
   // The panorama, as the hero's. The photograph is 2.5:1: a little wider
   // than its 2.4:1 frame, 1.25 times a tablet's 2:1 frame and 1.9 times a
   // phone's 4:3 frame.
@@ -818,56 +800,6 @@ function ScalpImaging() {
   );
 }
 
-/** True where held sections are shown for review: the development server
-    and the reviewer export (as the preview reviews: src/content/reviews.ts).
-    False in every public build. */
-const SHOW_HELD = import.meta.env.DEV || import.meta.env.VITE_PREVIEW_CONTENT === "true";
-
-/**
- * Our people, The Human Connection (V1.0, About Us V3.0, 02.06). HELD
- * (aboutPage.people): rendered only where SHOW_HELD is true, with no
- * review label (removed, the owner, 16 December 2026). The eyebrow, heading and both paragraphs centred;
- * beneath them one wide photograph of the team from edge to edge of the
- * screen, its upper and lower edges each a shallow curve
- * (about-page.css). No reviews.
- *
- * The photograph is KOMO's to supply (aboutPage.people.photo). Until it
- * is, the frame holds a labelled placeholder where held sections are
- * shown for review; a public build never draws a frame without its
- * photograph.
- *
- * Two entrances, each once, as it comes into view (useTrialReveal): the
- * words, then the photograph. With reduced motion, or without the
- * script, everything is simply there.
- */
-function People() {
-  const { eyebrow, heading, paragraphs, photo } = page.people;
-  const id = useId();
-  const sectionRef = useRef<HTMLElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
-  useTrialReveal(sectionRef);
-  useTrialReveal(frameRef);
-  return (
-    <section ref={sectionRef} className="abt-section abt-people" aria-labelledby={id}>
-      <div className="abt-people-intro">
-        <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={paragraphs} />
-      </div>
-      {photo || SHOW_HELD ? (
-        <div className="abt-people-frame" ref={frameRef}>
-          {photo ? (
-            <Photo photo={photo} sizes={SIZES.people} className="abt-people-photo" />
-          ) : (
-            <div className="abt-people-awaiting">
-              <span>Development placeholder</span>
-              <span>KOMO team photograph required</span>
-            </div>
-          )}
-        </div>
-      ) : null}
-    </section>
-  );
-}
-
 /**
  * At the basin, The Intimate Ritual (V1.0, About Us V3.0, 02.04): the
  * words beside one composition of two photographs.
@@ -1074,9 +1006,6 @@ export function AboutPage() {
 
         {/* Scalp imaging */}
         <ScalpImaging />
-
-        {/* Our people: held from the public site (aboutPage.people). */}
-        {page.people.held && !SHOW_HELD ? null : <People />}
 
         {/* Invitation */}
         <Meet />

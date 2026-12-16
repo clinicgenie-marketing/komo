@@ -253,45 +253,6 @@ export const aboutPage = {
     },
   },
 
-  /**
-   * Our people, The Human Connection (V1.0, About Us V3.0, 02.06). HELD:
-   * not on the public site. `held: true` keeps the section out of every
-   * public build; the development server and the reviewer export show it,
-   * labelled, for review (About.tsx, People).
-   *
-   * It waits on one thing KOMO has not supplied: an approved photograph
-   * of its actual team (a small group, in a KOMO outlet, wide enough for
-   * a frame of about 2.4:1, with a 4:3 crop for phones). No photograph in
-   * the project shows the team, and none is to be generated or borrowed.
-   * When it is in: add it to src/content/images.ts, set `photo` here with
-   * its crops and an alt text that describes what it shows (no names or
-   * credentials unless KOMO approves them), and set `held` to false.
-   *
-   * The Google reviews that stood here in V2.0 are removed from this page
-   * (approved with V3.0); the homepage's are untouched
-   * (src/content/reviews.ts). A "Meet our team" link waits on an Our Team
-   * page (none is built).
-   */
-  people: {
-    // Public (the owner, 16 December 2026), with the team photograph.
-    held: false,
-    eyebrow: "Our people",
-    heading: "The people behind your care.",
-    paragraphs: [
-      "A visit to KOMO begins with a conversation. Our consultants take time to hear your concerns, discuss what they observe and explain the care options available to you.",
-      "From your initial consultation to the experience at the basin, the focus is on making the process clear and giving you space to ask questions and share what matters to you.",
-    ],
-    // The team photograph (supplied 16 December 2026). The wide frame
-    // (about 2.4:1) keeps the upper part of the 3:2 photograph, so every
-    // face and the hands' heart shapes stay in; phones (4:3) see nearly
-    // all of it.
-    photo: {
-      image: images.about.team,
-      focus: "50% 22%",
-      mobileFocus: "50% 30%",
-    } as AboutPhoto | null,
-  },
-
   meet: {
     eyebrow: "Meet KOMO in person",
     heading: "Experience KOMO in Singapore.",
