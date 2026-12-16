@@ -34,6 +34,16 @@
  * itself, just the photographs: no heading, no outlet names or curve, no
  * address beneath (the page has its own). The homepage passes nothing.
  *
+ * `words` (the About page, /about/): the same section whole, under that
+ * page's own words in place of "Find your KOMO". The branch stays, beneath
+ * them; `labelledBy` is the id of the heading among them, `className` is
+ * the page's own class for the section, and the children follow the
+ * outlet's details. The homepage's anchors are left out.
+ *
+ * `leadOnly` (the About page): each outlet by its first photograph alone,
+ * so there is no dock and nothing plays; and no map, address or actions
+ * beneath (the photograph's stage is then the outlets' tab panel).
+ *
  * The section scrolls normally (no pinning). Outlets: APG tabs, with arrow
  * keys, Home and End. Reduced motion: no autoplay, no magnification, and
  * every change is immediate.
@@ -47,6 +57,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
   type PointerEvent as ReactPointerEvent,
+  type ReactNode,
 } from "react";
 import { Maximize2, X } from "lucide-react";
 import { Arrow } from "@/components/Arrow";
@@ -123,7 +134,21 @@ function OutletMap({ map, name, href }: { map: ImageSlot; name: string; href?: s
   );
 }
 
-export function Outlets({ only }: { only?: OutletId } = {}) {
+export function Outlets({
+  only,
+  words,
+  labelledBy,
+  className,
+  leadOnly,
+  children,
+}: {
+  only?: OutletId;
+  leadOnly?: boolean;
+  words?: ReactNode;
+  labelledBy?: string;
+  className?: string;
+  children?: ReactNode;
+} = {}) {
   const id = useId();
   const panelId = `${id}-panel`;
   const sectionRef = useRef<HTMLElement>(null);
@@ -139,7 +164,10 @@ export function Outlets({ only }: { only?: OutletId } = {}) {
   const tabRefs = useRef<Partial<Record<OutletId, HTMLButtonElement | null>>>({});
   const index = outlets.findIndex((outlet) => outlet.id === selected);
   const outlet = outlets[index];
-  const gallery = outletGallery(outlet);
+  // An outlet's photographs here: its gallery, or its first alone.
+  const galleryOf = (item: (typeof outlets)[number]) =>
+    leadOnly ? outletGallery(item).slice(0, 1) : outletGallery(item);
+  const gallery = galleryOf(outlet);
   const count = gallery.length;
   const labelOf = (at: number) => outlet.labels?.[at] ?? `Photograph ${at + 1}`;
 
@@ -355,22 +383,34 @@ export function Outlets({ only }: { only?: OutletId } = {}) {
 
   return (
     <section
-      id={only ? undefined : "visit"}
-      className={only ? "outlets outlets--single" : "outlets"}
+      id={only || words ? undefined : "visit"}
+      className={[only ? "outlets outlets--single" : "outlets", className]
+        .filter(Boolean)
+        .join(" ")}
       ref={sectionRef}
       {...(only
         ? { "aria-label": `${nameParts(outlet.name)[0]} photographs` }
-        : { "aria-labelledby": `${id}-heading` })}
+        : { "aria-labelledby": labelledBy ?? `${id}-heading` })}
     >
       {only ? null : (
         <>
-          {/* The header's booking links land here: each outlet carries its own
-          booking or enquiry action. */}
-          <span id={VISIT_ANCHOR} className="outlets-anchor" aria-hidden="true" />
-          <h2 id={`${id}-heading`} className="outlets-heading">
-            {OUTLETS_HEADING}
-            <Motif name="branch" className="motif-divider" />
-          </h2>
+          {words ? (
+            <>
+              {/* Another page's own words, then the same branch. */}
+              {words}
+              <Motif name="branch" className="motif-divider" />
+            </>
+          ) : (
+            <>
+              {/* The header's booking links land here: each outlet carries its
+                  own booking or enquiry action. */}
+              <span id={VISIT_ANCHOR} className="outlets-anchor" aria-hidden="true" />
+              <h2 id={`${id}-heading`} className="outlets-heading">
+                {OUTLETS_HEADING}
+                <Motif name="branch" className="motif-divider" />
+              </h2>
+            </>
+          )}
 
           <div className="outlet-tabs" role="tablist" aria-label={ui.outlets.tabs} ref={tabsRef}>
             {outlets.map((item) => {
@@ -405,6 +445,11 @@ export function Outlets({ only }: { only?: OutletId } = {}) {
       <div
         className="outlet-stage"
         ref={stageRef}
+        // With no details beneath, the photograph is what the outlets' tabs
+        // control.
+        {...(leadOnly && !only
+          ? { id: panelId, role: "tabpanel", "aria-labelledby": `${id}-tab-${selected}` }
+          : {})}
         // Keyboard focus on a gallery control holds the autoplay (a mouse
         // click's focus does not).
         onFocus={(event) => {
@@ -440,7 +485,7 @@ export function Outlets({ only }: { only?: OutletId } = {}) {
         >
           {shownOutlets.map((item) => {
             const active = item.id === selected;
-            const photos = outletGallery(item);
+            const photos = galleryOf(item);
             return (
               <div
                 key={item.id}
@@ -600,7 +645,7 @@ export function Outlets({ only }: { only?: OutletId } = {}) {
 
       {/* All three share one cell sized by the tallest, so a change never
           moves the page; only the selected one is shown and exposed. */}
-      {only ? null : (
+      {only || leadOnly ? null : (
         <div className="outlet-details">
           {outlets.map((item) => {
             const active = item.id === selected;
@@ -652,6 +697,8 @@ export function Outlets({ only }: { only?: OutletId } = {}) {
           })}
         </div>
       )}
+
+      {children}
 
       {/* Full screen: the same outlet's photographs, large. Arrow keys and a
           swipe step through them; Escape or Close returns. */}

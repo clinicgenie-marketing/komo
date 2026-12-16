@@ -1,41 +1,71 @@
 /* ---------------------------------------------------------------------------
- * /about/ — About KOMO Wellness (P002).
+ * /about/ — About KOMO Wellness (P002), About Page Content V2.0
+ * (15 December 2026).
  *
- * Five sections on the page's warm cream, then the shared closing:
+ * Eight sections on the page's warm cream, then the shared closing:
  *
- *   Hero         The Framed Conversation (V1.0, 11 December 2026): the
- *                eyebrow, H1 and introduction centred on the cream, a
- *                KOMO leaf branch entering at the upper left, and one
- *                panoramic photograph of the consultant and a guest
- *                beneath, rounded, with no frame. Phones: the words on the
+ *   Hero         The Editorial Opening (V1.0, About Us V3.0, 02.01): the
+ *                eyebrow (the page's H1), an oversized headline and the
+ *                introduction centred on the cream, a KOMO leaf branch
+ *                entering at the upper left, and the photograph of the
+ *                consultant and a guest beneath, from edge to edge of the
+ *                screen under one shallow arch. Phones: the words on the
  *                left axis, then the photograph at 4:3.
- *   Philosophy   The Circle of Wellbeing (V2.0, 11 December 2026): the
- *                eyebrow, heading and two paragraphs centred, a
- *                botanical still life (a leafy branch, a beaker and a
- *                KOMO vial) at the upper right; the four pillars (Health,
- *                Joy, Beauty, Vitality) as equal circular portraits over
- *                one fine wave with a dot and a name for each; then the
- *                original KOMO line. Phones: the words on the left axis,
- *                the pillars two by two, a wave under each row.
- *   At the basin The Art of Touch (V1.0, 11 December 2026): the words on
- *                the left (about 40%), one large photograph of the
- *                therapist's hands at the basin on the right (about 60%),
- *                a small botanical still life (bowls and a wooden
- *                scoop) above the words. Phones: the still life, the
- *                words, the photograph, then the text link.
- *   Scalp imaging The Connected Observation (V1.0, 11 December 2026): one
- *                large photograph of a consultation on the left (about
- *                58%); on the right the eyebrow, heading and first
- *                paragraph, two equal circular details with a fine wave
- *                and a dot under each, then the second paragraph. No
- *                leaf. Below 1024px: the words, the photograph, then the
- *                circles and their wave.
- *   Invitation   A Place for Yourself (V1.0, 11 December 2026), the hero's
- *                counterpart: "Meet KOMO in person" centred, one
- *                panoramic photograph of the Orchard storefront, then the
- *                invitation and two links (the outlets, the first visit).
- *                The homepage's close follows (its three trials), and
- *                carries the booking action.
+ *   Our story    The Organic Narrative (V1.0, About Us V3.0, 02.02): an
+ *                open outlet in a tall arch on the left, a treatment
+ *                detail in a circle over its lower right, a fine line
+ *                round them and a KOMO leaf branch; the words on the
+ *                right. Phones and tablets: the heading, the photographs,
+ *                then the paragraphs.
+ *   Philosophy   The Living Circle (V1.0, About Us V3.0, 02.03): the
+ *                eyebrow, heading and paragraph centred with a KOMO
+ *                branch beneath; round them the four pillars as circular
+ *                portraits (Health upper left, Joy upper right, Beauty
+ *                lower left, Vitality lower right), each with its name
+ *                and one sentence beneath, on one fine elliptical line
+ *                with a dot beside each portrait; then the original KOMO
+ *                line and the brand line. Below 1200px: the words, the
+ *                branch, the pillars two by two with a wave under each
+ *                row, then the two lines.
+ *   At the basin The Intimate Ritual (V1.0, About Us V3.0, 02.04): the
+ *                words and one text link on the left (about 42%); on the
+ *                right the therapist's hands at the basin in a large
+ *                irregular organic shape, a close view of falling water
+ *                in a circle over its lower left, and one fine line
+ *                sweeping over and round them. No leaf, no still life.
+ *                Phones and tablets: the words, the link, then the
+ *                photographs.
+ *   Scalp imaging The Science of Care (V1.0, About Us V3.0, 02.05): the
+ *                eyebrow and heading centred; three photographs as one
+ *                composition (the consultation at the screen, large, on
+ *                the left; the view on the screen and the consultant
+ *                showing an image, stacked on the right) joined by a
+ *                fine branching line with three dots; then both
+ *                paragraphs, centred. The cream turns softly to pale
+ *                sage behind the photographs and back. No leaf. Phones:
+ *                the small photographs side by side under the large one.
+ *   Our people   The Human Connection (V1.0, About Us V3.0, 02.06). HELD:
+ *                in no public build until KOMO supplies an approved
+ *                photograph of its team (aboutPage.people). The words
+ *                centred; beneath them one wide photograph from edge to
+ *                edge, its upper and lower edges each a shallow curve.
+ *                No reviews. Shown, labelled, with a placeholder for the
+ *                photograph, on the development server only.
+ *   Meet KOMO    The Destination Showcase (V1.0, About Us V3.0, 02.07):
+ *                the homepage's "Find your KOMO" section itself
+ *                (src/sections/Outlets.tsx, with its outlets from
+ *                src/content/outlets.ts), one photograph for each
+ *                outlet, under this page's own words; then the
+ *                invitation, a line with the contact link and two links
+ *                (the outlets, the first visit).
+ *   First visit  The Shared Ritual Selector (About Us V3.0, 02.08): this
+ *                page's centred words, the site's trial collection (the
+ *                three first visit trials, as on the homepage) and one
+ *                link to /first-visit/.
+ *
+ * The shared Final Ritual closes the page, as on the other pages, and
+ * carries the booking action; its headline here is this page's own
+ * (aboutPage.closing; About Us V3.0, 02.09).
  *
  * In the markup each section's words come before its photograph, which is
  * the order on phones; wide screens place them side by side. On phones
@@ -43,10 +73,16 @@
  * (.abt-copy) at the site's mobile copy width (--copy-w, 90% of the inner
  * width); photographs and actions use the full inner width.
  *
+ * Headings: the hero's eyebrow is the page's one H1; each section's
+ * heading is an H2; the four pillars' names are H3s.
+ *
  * Copy, links and crops: src/content/aboutPage.ts.
  * Styles: src/styles/about-page.css.
+ * Canonical address, Open Graph and structured data: written into the
+ * built page by vite.config.ts (aboutSeo), from src/content/aboutSeo.ts.
  * ------------------------------------------------------------------------- */
 import {
+  Fragment,
   useId,
   useLayoutEffect,
   useRef,
@@ -56,17 +92,25 @@ import {
 } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
-import { archFor, CURVE_DOT, CURVE_HALO, useTrialReveal } from "@/components/TrialCollection";
-import { type ImageSlot } from "@/content/images";
+import { Motif } from "@/components/Motif";
+import {
+  archFor,
+  CURVE_DOT,
+  CURVE_HALO,
+  TrialCollection,
+  useTrialReveal,
+} from "@/components/TrialCollection";
 import {
   aboutPage as page,
-  type AboutDetail,
   type AboutPhoto,
   type AboutPillar,
+  type AboutText,
 } from "@/content/aboutPage";
 import { linkProps } from "@/content/routes";
+import { ui } from "@/content/ui";
 import { mediaColor, mediaEntry, mediaUrl, responsive } from "@/lib/media";
-import { OrchardTrials } from "@/sections/OrchardTrials";
+import { FinalRitual } from "@/sections/FinalRitual";
+import { Outlets } from "@/sections/Outlets";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
 
@@ -78,8 +122,14 @@ const LEAF = "/images/backgrounds/leaf-ground-08-komo.png";
 
 /** From a pillar's portrait down to its dot on the wave, in px. The names
     sit the same distance beneath the dot (about-page.css,
-    .abt-pillar-name). */
+    .abt-pillar-words). */
 const DOT_GAP = 24;
+
+/** The Living Circle's line: how far it runs out past the composition on
+    each side, as a share of the page's side padding, and how far from a
+    portrait's edge its dot sits, in px. */
+const ORBIT_BLEED = 0.5;
+const ORBIT_DOT_GAP = 16;
 
 // The waves here (under the pillars, under the two details) are the site's
 // main curve with its dots (TrialCollection.tsx): this page's pillars are
@@ -87,28 +137,48 @@ const DOT_GAP = 24;
 
 /** How wide each photograph is drawn, its crop included (about-page.css). */
 const SIZES = {
-  // A pillar's portrait: a quarter of the gallery, or half of it where the
-  // pillars stand two by two.
-  pillar: "(max-width: 860px) 45vw, min(22vw, 320px)",
-  // The panorama: the page's inner width (the screen less its gutters),
-  // never more than 1680px. Phones: a 4:3 crop of a 2.19:1 photograph, so
-  // it is drawn about 1.6 times its frame's width.
-  hero: "(max-width: 600px) 150vw, (max-width: 1023px) 100vw, min(92vw, 1680px)",
-  // A 4:3 crop of a 2.19:1 photograph: drawn about 1.65 times its frame
-  // (the wider column, at most some 690px; phones, the inner width).
-  basin: "(max-width: 860px) 150vw, 1140px",
-  // The two still lifes on the cream (about-page.css).
-  botanicalBeaker: "(max-width: 860px) 48vw, min(27vw, 500px)",
-  botanicalBowls: "(max-width: 860px) 42vw, min(17vw, 240px)",
-  // A 1.83:1 photograph in a frame of about 11:10 beside the words (the
-  // wider column, at most some 660px), 3:2 on tablets and 4:3 on phones.
-  lensMain: "(max-width: 600px) 130vw, (max-width: 1023px) 115vw, min(87vw, 1100px)",
-  // The two circles: at most 200px, a square photograph each.
-  lensDetail: "(max-width: 600px) 42vw, 200px",
+  // A pillar's portrait: at most 224px round the Living Circle; half of
+  // the gallery (at most 208px) where the pillars stand two by two.
+  pillar: "(max-width: 1199px) min(42vw, 208px), 224px",
+  // The hero's photograph, from edge to edge of the screen. It is 2.19:1:
+  // tablets crop it to 2:1 (drawn about 1.1 times the screen's width) and
+  // phones to 4:3 (about 1.65 times).
+  hero: "(max-width: 600px) 165vw, (max-width: 1023px) 110vw, 100vw",
+  // A first visit trial's circle (the trial collection): 280px stacked,
+  // 340px at most side by side.
+  trial: "(max-width: 719px) 280px, (max-width: 1280px) 28vw, 340px",
+  // Our story's arch: a 4:5 crop of a 1.41:1 photograph, so it is drawn
+  // about 1.8 times its frame (some 0.8 of the inner width on phones; at
+  // most some 520px beside the words).
+  story: "(max-width: 600px) 130vw, 920px",
+  // Its circle: under a third of the composition's width, a square crop
+  // of a 1.49:1 photograph, drawn closer.
+  storyDetail: "(max-width: 600px) 60vw, 360px",
+  // At the basin's shape: a 7:8 crop of a 2.19:1 photograph, so it is
+  // drawn about 2.5 times its frame (some 0.8 of the inner width on
+  // phones; at most some 530px beside the words).
+  basin: "(max-width: 600px) 180vw, 1340px",
+  // Its circle: about a quarter of the composition's width, a square crop
+  // of a 4:3 photograph drawn three times closer.
+  basinDetail: "(max-width: 600px) 100vw, 720px",
+  // The Science of Care. The large photograph: a 4:3 crop of a 2.19:1
+  // photograph, so it is drawn 1.64 times its frame (the inner width on
+  // phones; at most some 640px in the gallery).
+  scienceMain: "(max-width: 699px) 145vw, min(88vw, 1050px)",
+  // The view on the screen: the same photograph drawn 2.3 times as
+  // close, some 3 times its frame (at most some 375px; side by side on
+  // phones, one under another on the narrowest).
+  scienceObservation: "(max-width: 359px) 265vw, (max-width: 699px) 142vw, min(97vw, 1160px)",
+  // The consultant showing an image: a 1.83:1 photograph in a frame of
+  // about 1.6:1.
+  scienceProcess: "(max-width: 359px) 96vw, (max-width: 699px) 52vw, min(35vw, 420px)",
+  // Our people's photograph, from edge to edge of the screen: as the
+  // hero's, for a photograph of about 2.2:1 (2:1 on tablets, 4:3 on
+  // phones). Set again for the photograph KOMO supplies.
+  people: "(max-width: 600px) 165vw, (max-width: 1023px) 110vw, 100vw",
   // The panorama, as the hero's. The photograph is 2.5:1: a little wider
   // than its 2.4:1 frame, 1.25 times a tablet's 2:1 frame and 1.9 times a
   // phone's 4:3 frame.
-  meet: "(max-width: 600px) 170vw, (max-width: 1023px) 115vw, min(94vw, 1750px)",
 };
 
 function Photo({
@@ -153,43 +223,23 @@ function Photo({
   );
 }
 
-/** A botanical still life standing on the cream: a cut-out with a
-    transparent ground. Decoration (empty alt, hidden from assistive
-    technology); its place and size are the section's (about-page.css). */
-function Botanical({
-  image,
-  sizes,
-  className,
-}: {
-  image: ImageSlot;
-  sizes: string;
-  className: string;
-}) {
-  const entry = mediaEntry(image.src);
-  return (
-    <img
-      className={`abt-botanical ${className}`}
-      {...responsive(image.src, sizes)}
-      width={entry?.width}
-      height={entry?.height}
-      alt=""
-      aria-hidden="true"
-      loading="lazy"
-      decoding="async"
-      draggable={false}
-    />
-  );
-}
-
 /**
- * The hero, The Framed Conversation: one composition on the cream. The
- * leaf is decoration (hidden from assistive technology); the words are
- * the page's H1 and introduction; the photograph is the page's first
- * (not lazy, fetched ahead). Entrance and scroll drift are CSS alone
- * (about-page.css); with reduced motion everything is simply there.
+ * The hero, The Editorial Opening (V1.0, About Us V3.0, 02.01): the
+ * opening spread on the cream. The leaf is decoration (hidden from
+ * assistive technology); the words are the page's H1 (the eyebrow), the
+ * oversized headline and the introduction; the photograph is the page's
+ * first (not lazy, fetched ahead) and runs from edge to edge under a
+ * shallow arch (about-page.css). The entrance is CSS alone; with reduced
+ * motion everything is simply there.
  */
 function Hero() {
-  const { eyebrow, h1, paragraphs, photo } = page.hero;
+  const { h1, headline, paragraphs, photo } = page.hero;
+  // The headline's phrases (it breaks after its comma): each holds
+  // together as a line where the screen is wide enough. The words are
+  // unchanged.
+  const phrases = headline
+    .split(", ")
+    .map((phrase, index, all) => (index < all.length - 1 ? `${phrase},` : phrase));
   return (
     <section className="abt-hero" aria-labelledby="abt-h1" data-header-tone="dark">
       <div
@@ -202,10 +252,19 @@ function Hero() {
           the bar it turns solid as usual. */}
       <div className="abt-hero-top" data-header-clear="" aria-hidden="true" />
       <div className="abt-hero-copy">
-        <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p>
-        <h1 className="abt-hero-title" id="abt-h1">
+        {/* The page's one H1 is the eyebrow; the large line beneath it is
+            a paragraph in the display face, not a second heading. */}
+        <h1 className="hero-eyebrow abt-eyebrow" id="abt-h1">
           {h1}
         </h1>
+        <p className="abt-hero-title">
+          {phrases.map((phrase, index) => (
+            <Fragment key={phrase}>
+              {index > 0 && " "}
+              <span>{phrase}</span>
+            </Fragment>
+          ))}
+        </p>
         {paragraphs.map((paragraph) => (
           <p key={paragraph} className="abt-hero-lead">
             {paragraph}
@@ -214,6 +273,25 @@ function Hero() {
       </div>
       <Photo photo={photo} sizes={SIZES.hero} className="abt-hero-photo" lead />
     </section>
+  );
+}
+
+/** A paragraph's words: plain, or with its links set in them (a link
+    whose page is not live is shown as words: linkProps). */
+function Text({ text }: { text: AboutText }) {
+  if (typeof text === "string") return <>{text}</>;
+  return (
+    <>
+      {text.map((part, index) =>
+        typeof part === "string" ? (
+          <Fragment key={index}>{part}</Fragment>
+        ) : (
+          <a key={index} className="abt-link" {...linkProps(part.href)}>
+            {part.label}
+          </a>
+        ),
+      )}
+    </>
   );
 }
 
@@ -229,7 +307,7 @@ function Copy({
   id: string;
   eyebrow: string;
   heading: string;
-  paragraphs: string[];
+  paragraphs: AboutText[];
   headingRef?: RefObject<HTMLHeadingElement | null>;
 }) {
   return (
@@ -238,9 +316,9 @@ function Copy({
       <h2 className="abt-title" id={id} ref={headingRef}>
         {heading}
       </h2>
-      {paragraphs.map((paragraph) => (
-        <p key={paragraph} className="abt-body">
-          {paragraph}
+      {paragraphs.map((paragraph, index) => (
+        <p key={index} className="abt-body">
+          <Text text={paragraph} />
         </p>
       ))}
     </div>
@@ -260,49 +338,132 @@ type Wave = {
   pillars: number[];
 };
 
+/** The Living Circle's line, in the gallery's own pixels: an ellipse
+    through the centres of the four portraits, and a dot beside each. */
+type Orbit = {
+  width: number;
+  height: number;
+  cx: number;
+  cy: number;
+  rx: number;
+  ry: number;
+  dots: { x: number; y: number }[];
+};
+
 /**
- * The four pillars: equal circular portraits in one row (two by two on
- * phones and upright tablets), a fine wave beneath each row with a dot
- * exactly under each portrait, and each pillar's name under its dot.
+ * The ellipse through the four portraits' centres (two rows of two, set
+ * symmetrically), `rx` wide from its centre, and the place of each dot: on
+ * the line, ORBIT_DOT_GAP clear of its portrait, on the side towards the
+ * top (upper portraits) or the foot (lower portraits) of the ellipse.
+ */
+function orbitFor(
+  width: number,
+  height: number,
+  portraits: { x: number; y: number; r: number }[],
+  rx: number,
+): Orbit | null {
+  const cx = portraits.reduce((sum, { x }) => sum + x, 0) / portraits.length;
+  const cy = portraits.reduce((sum, { y }) => sum + y, 0) / portraits.length;
+  const dx = Math.abs(portraits[0].x - cx);
+  const dy = Math.abs(portraits[0].y - cy);
+  if (!dy || dx >= rx) return null;
+  const ry = dy / Math.sqrt(1 - (dx / rx) ** 2);
+  const dots = portraits.map(({ x, y, r }) => {
+    // Along the line from the portrait's centre towards the ellipse's top
+    // or foot, to the first point clear of the portrait.
+    let t = Math.atan2((y - cy) / ry, (x - cx) / rx);
+    const goal = y < cy ? -Math.PI / 2 : Math.PI / 2;
+    const step = x < cx === y < cy ? 0.002 : -0.002;
+    let at = { x, y };
+    for (let n = 0; n < 2000 && Math.abs(t - goal) > 0.002; n++) {
+      t += step;
+      at = { x: cx + rx * Math.cos(t), y: cy + ry * Math.sin(t) };
+      if (Math.hypot(at.x - x, at.y - y) >= r + ORBIT_DOT_GAP) break;
+    }
+    return at;
+  });
+  return { width, height, cx, cy, rx, ry, dots };
+}
+
+/**
+ * The four pillars: equal circular portraits, each with its name (an H3)
+ * and one sentence on what it means here beneath it. In the markup they
+ * are one list, in order: Health, Joy, Beauty, Vitality.
  *
- * The wave is the trial collection's arch (archFor), drawn in the
- * gallery's own pixels from the measured centres of the portraits, so a
- * dot is always on the line and under its portrait; measured again
- * whenever the gallery or its section changes size. The line runs on,
- * in the same rhythm, to both edges of the page (the section is as wide as
- * the page and clips what passes its edges). It is decoration (hidden from
- * assistive technology) and stays inside this section. The names are real
- * text in the list.
+ * Wide screens (the Living Circle, about-page.css): the list shares its
+ * section's grid, so the portraits stand round the words (Health upper
+ * left, Joy upper right, Beauty lower left, Vitality lower right), and
+ * one fine ellipse runs through their centres, behind them, with a dot
+ * beside each. Narrower screens: two by two, a fine wave beneath each row
+ * with a dot exactly under each portrait (the trial collection's arch,
+ * archFor), the line running on to both edges of the page.
+ *
+ * Both lines are drawn in the gallery's own pixels from the measured
+ * places of the portraits, and measured again whenever the gallery or its
+ * section changes size; which one is drawn follows the layout the styles
+ * have chosen (the gallery is a grid only round the circle). They are
+ * decoration (hidden from assistive technology). The names and sentences
+ * are real text in the list.
  *
  * The portraits are not links: nothing here takes focus. Under a mouse a
- * portrait draws a little closer inside its circle and its dot answers.
+ * portrait draws a little closer inside its circle and, on the wave, its
+ * dot answers.
  */
-function Pillars({ pillars }: { pillars: AboutPillar[] }) {
+function Pillars({
+  pillars,
+  stageRef,
+}: {
+  pillars: AboutPillar[];
+  stageRef: RefObject<HTMLDivElement | null>;
+}) {
   const listRef = useRef<HTMLUListElement>(null);
   const [waves, setWaves] = useState<Wave[]>([]);
+  const [orbit, setOrbit] = useState<Orbit | null>(null);
   const [active, setActive] = useState<number | null>(null);
 
   useLayoutEffect(() => {
     const list = listRef.current;
-    if (!list) return;
+    const stage = stageRef.current;
+    if (!list || !stage) return;
     const section = list.closest<HTMLElement>(".abt-section");
     const measure = () => {
       const box = list.getBoundingClientRect();
       const photos = Array.from(list.querySelectorAll<HTMLElement>(".abt-pillar-photo"));
       if (!photos.length || !box.width) return;
-      // The section is the page's full width: the line runs to its edges.
+      const rects = photos.map((photo) => photo.getBoundingClientRect());
+
+      // Round the circle: one ellipse, and no waves.
+      if (getComputedStyle(stage).display === "grid" && rects.length === 4) {
+        const pad = section ? parseFloat(getComputedStyle(section).paddingLeft) || 0 : 0;
+        setWaves([]);
+        setOrbit(
+          orbitFor(
+            box.width,
+            box.height,
+            rects.map((rect) => ({
+              x: rect.left - box.left + rect.width / 2,
+              y: rect.top - box.top + rect.height / 2,
+              r: rect.width / 2,
+            })),
+            box.width / 2 + pad * ORBIT_BLEED,
+          ),
+        );
+        return;
+      }
+
+      // Two by two: a wave under each row. The section is the page's full
+      // width: the line runs to its edges.
       const page = section?.getBoundingClientRect() ?? box;
       const bleed = {
         left: Math.max(0, Math.ceil(box.left - page.left)),
         right: Math.max(0, Math.ceil(page.right - box.right)),
       };
-      // The portraits, row by row.
       const rows = new Map<number, { index: number; rect: DOMRect }[]>();
-      photos.forEach((photo, index) => {
-        const rect = photo.getBoundingClientRect();
+      rects.forEach((rect, index) => {
         const key = Math.round(rect.top - box.top);
         rows.set(key, [...(rows.get(key) ?? []), { index, rect }]);
       });
+      setOrbit(null);
       setWaves(
         [...rows.values()].map((row) => {
           const arch = archFor(
@@ -326,20 +487,20 @@ function Pillars({ pillars }: { pillars: AboutPillar[] }) {
     observer.observe(list);
     if (section) observer.observe(section);
     return () => observer.disconnect();
-  }, []);
+  }, [stageRef]);
 
-  /** Where a pillar's dot is: its row, and how far along the wave (0–1).
-      Its dot and its name arrive as the line reaches them. */
+  /** Where a pillar's dot is on its wave: its row, and how far along
+      (0–1). Its dot arrives as the line reaches it. */
   const placeOf = (index: number) => {
     for (let row = 0; row < waves.length; row++) {
       const at = waves[row].pillars.indexOf(index);
       if (at >= 0) return { row, at: waves[row].arch.parts[at].at };
     }
-    return { row: 0, at: (index + 0.5) / pillars.length };
+    return { row: Math.floor(index / 2), at: ((index % 2) + 0.5) / 2 };
   };
 
   return (
-    <div className="abt-pillars-stage">
+    <div className="abt-pillars-stage" ref={stageRef}>
       <ul className="abt-pillars-list" ref={listRef}>
         {pillars.map((pillar, index) => {
           const { row, at } = placeOf(index);
@@ -367,8 +528,9 @@ function Pillars({ pillars }: { pillars: AboutPillar[] }) {
                     : undefined
                 }
               >
-                {/* The name beneath says what the portrait stands for: the
-                    picture itself is decoration (empty alt). */}
+                {/* The name and sentence beneath say what the portrait stands
+                    for: the picture itself is decoration (empty alt), and
+                    no one's identity is described. */}
                 {image ? (
                   <img
                     {...responsive(image.src, SIZES.pillar)}
@@ -381,11 +543,45 @@ function Pillars({ pillars }: { pillars: AboutPillar[] }) {
                   />
                 ) : null}
               </div>
-              <p className="abt-pillar-name">{pillar.name}</p>
+              <div className="abt-pillar-words">
+                <h3 className="abt-pillar-name">{pillar.name}</h3>
+                <p className="abt-pillar-text">{pillar.description}</p>
+              </div>
             </li>
           );
         })}
       </ul>
+      {orbit ? (
+        <svg
+          className="abt-orbit"
+          viewBox={`0 0 ${orbit.width} ${orbit.height}`}
+          width={orbit.width}
+          height={orbit.height}
+          aria-hidden="true"
+          focusable="false"
+        >
+          {/* From its left end, over the top: Health, Joy, Vitality, Beauty. */}
+          <path
+            className="abt-orbit-line"
+            pathLength={1}
+            d={
+              `M${orbit.cx - orbit.rx} ${orbit.cy}` +
+              `A${orbit.rx} ${orbit.ry} 0 1 1 ${orbit.cx + orbit.rx} ${orbit.cy}` +
+              `A${orbit.rx} ${orbit.ry} 0 1 1 ${orbit.cx - orbit.rx} ${orbit.cy}`
+            }
+          />
+          {orbit.dots.map((dot, index) => (
+            <circle
+              key={pillars[index].id}
+              className="abt-orbit-dot"
+              cx={dot.x}
+              cy={dot.y}
+              r={CURVE_DOT}
+              style={{ "--i": index } as CSSProperties}
+            />
+          ))}
+        </svg>
+      ) : null}
       <div className="abt-pillars-waves" aria-hidden="true">
         {waves.map((wave, row) => (
           <svg
@@ -415,206 +611,74 @@ function Pillars({ pillars }: { pillars: AboutPillar[] }) {
   );
 }
 
-/**
- * Philosophy, The Circle of Wellbeing: one composition on the cream. Two
- * entrances, each once, as it comes into view (useTrialReveal): the words,
- * then the pillars with their wave and the closing line, so the pillars
- * do not play out below the fold. With reduced motion, or without the
- * script, everything is simply there.
- */
-function Philosophy() {
-  const { eyebrow, heading, paragraphs, pillars, tagline, botanical } = page.philosophy;
-  const id = useId();
-  const sectionRef = useRef<HTMLElement>(null);
-  const pillarsRef = useRef<HTMLDivElement>(null);
-  useTrialReveal(sectionRef);
-  useTrialReveal(pillarsRef);
-  return (
-    <section ref={sectionRef} className="abt-section abt-philosophy" aria-labelledby={id}>
-      <Botanical
-        image={botanical}
-        sizes={SIZES.botanicalBeaker}
-        className="abt-philosophy-botanical"
-      />
-      <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={paragraphs} />
-      <div className="abt-pillars" ref={pillarsRef}>
-        <Pillars pillars={pillars} />
-        <p className="abt-tagline">{tagline}</p>
-      </div>
-    </section>
-  );
-}
+/** The fine line of Our story's composition, in the stage's own units
+    (124 by 138; the arch is 100 wide and begins at 6; the circle's centre
+    is 98, 108 and its radius 18: about-page.css). From beside the arch's
+    left edge it runs down and under the arch, then round the circle, 5
+    clear of it, to a dot at the circle's upper right. */
+const STORY_LINE =
+  "M1 46C-1 84 4 120 22 130C33.7 136.5 70 131 98 131C110.7 131 121 120.7 121 108C121 102.6 119.1 97.3 115.6 93.2";
+const STORY_DOT = { x: 115.6, y: 93.2, r: 0.9 };
 
 /**
- * The two circular details of scalp imaging, side by side and equal, with
- * one fine wave beneath them and a dot exactly under each.
+ * Our story, The Organic Narrative (V1.0, About Us V3.0, 02.02): on wide
+ * screens the photographs on the left and the words on the right, set
+ * about the middle of the photographs. The photographs are one
+ * composition: an open outlet in a tall arch, a treatment detail in a
+ * circle over the arch's lower right, a fine line round them both and a
+ * KOMO leaf branch at the arch's upper left. The leaf and the line are
+ * decoration (hidden from assistive technology).
  *
- * The wave is the trial collection's arch (archFor), as under the four
- * pillars, drawn in the row's own pixels from the measured centres of the
- * circles, so each dot is on the line and under its photograph; measured
- * again whenever the row changes size. It is decoration (hidden from
- * assistive technology) and belongs to these two photographs only.
+ * In the markup the eyebrow and heading, then the photographs, then the
+ * paragraphs: the order on phones and tablets (about-page.css).
  *
- * The photographs are not links: nothing here takes focus. Under a mouse a
- * photograph draws a little closer inside its circle and its dot answers.
- */
-function Details({
-  details,
-  blockRef,
-}: {
-  details: AboutDetail[];
-  blockRef: RefObject<HTMLDivElement | null>;
-}) {
-  const rowRef = useRef<HTMLDivElement>(null);
-  const [arch, setArch] = useState<ReturnType<typeof archFor> | null>(null);
-  const [active, setActive] = useState<number | null>(null);
-
-  useLayoutEffect(() => {
-    const row = rowRef.current;
-    if (!row) return;
-    const measure = () => {
-      const box = row.getBoundingClientRect();
-      if (!box.width) return;
-      const centres = Array.from(row.children).map((frame) => {
-        const rect = frame.getBoundingClientRect();
-        return rect.left - box.left + rect.width / 2;
-      });
-      setArch(archFor(box.width, centres));
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(row);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div className="abt-lens-details" ref={blockRef}>
-      <div className="abt-lens-row" ref={rowRef}>
-        {details.map(({ id, image }, index) => {
-          const entry = mediaEntry(image.src);
-          return (
-            <figure
-              key={id}
-              className="abt-lens-detail"
-              style={{ backgroundColor: mediaColor(image.src), "--i": index } as CSSProperties}
-              onPointerEnter={(event) => {
-                if (event.pointerType === "mouse") setActive(index);
-              }}
-              onPointerLeave={() => setActive((current) => (current === index ? null : current))}
-            >
-              <img
-                {...responsive(image.src, SIZES.lensDetail)}
-                width={entry?.width}
-                height={entry?.height}
-                alt={image.alt}
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-              />
-            </figure>
-          );
-        })}
-      </div>
-      {arch ? (
-        <svg
-          className="abt-lens-wave"
-          viewBox={`0 0 ${arch.width} ${arch.height}`}
-          width={arch.width}
-          height={arch.height}
-          aria-hidden="true"
-          focusable="false"
-          // The dots sit at the arch's apexes (parts[].y), DOT_GAP under
-          // the circles.
-          style={{ marginTop: DOT_GAP - arch.parts[0].y }}
-        >
-          <path className="abt-wave-line" d={arch.path} pathLength={1} />
-          {arch.parts.map((part, index) => (
-            <g
-              key={details[index].id}
-              data-on={active === index || undefined}
-              style={{ "--at": part.at.toFixed(3) } as CSSProperties}
-            >
-              <circle className="abt-wave-halo" cx={part.x} cy={part.y} r={CURVE_HALO} />
-              <circle className="abt-wave-dot" cx={part.x} cy={part.y} r={CURVE_DOT} />
-            </g>
-          ))}
-        </svg>
-      ) : null}
-    </div>
-  );
-}
-
-/**
- * Scalp imaging, The Connected Observation: one large photograph of a
- * consultation beside the words, with two circular details and their fine
- * wave between the two paragraphs.
- *
- * In the markup: the words (eyebrow, heading, both paragraphs), the main
- * photograph, then the details. That is the order on phones and upright
- * tablets. Wide screens lay the photograph on the left and set the
- * details between the two paragraphs on the right, by grid placement
- * alone (about-page.css): nothing is written twice.
- *
- * Three entrances, each once, as it comes into view (useTrialReveal): the
- * words, the main photograph (the hero's soft unveiling) and the details
- * with their wave. With reduced motion, or without the script, everything
+ * Two entrances, each once, as it comes into view (useTrialReveal): the
+ * words, and the photographs (the arch unveiled, then the circle, then
+ * the line drawn). With reduced motion, or without the script, everything
  * is simply there.
  */
-function ScalpImaging() {
-  const { eyebrow, heading, paragraphs, photos } = page.imaging;
+function Story() {
+  const { eyebrow, heading, paragraphs, photo, detail } = page.story;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
-  const photoRef = useRef<HTMLElement>(null);
-  const detailsRef = useRef<HTMLDivElement>(null);
+  const mediaRef = useRef<HTMLDivElement>(null);
   useTrialReveal(sectionRef);
-  useTrialReveal(photoRef);
-  useTrialReveal(detailsRef);
-
+  useTrialReveal(mediaRef);
   return (
-    <section ref={sectionRef} className="abt-section abt-lens-section" aria-labelledby={id}>
-      <div className="abt-observe">
-        <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={paragraphs} />
-        <Photo
-          photo={photos.main}
-          sizes={SIZES.lensMain}
-          className="abt-lens-main"
-          figureRef={photoRef}
-        />
-        <Details details={photos.details} blockRef={detailsRef} />
-      </div>
-    </section>
-  );
-}
-
-/**
- * At the basin, The Art of Touch: the words beside one large photograph.
- * In the markup the words, then the photograph, then the text link: the
- * order on phones. Wide screens set the words and the link in the left
- * column and the photograph in the right (about-page.css).
- *
- * The still life above the words is decoration (hidden from assistive
- * technology). Two
- * entrances, each once, as it comes into view (useTrialReveal): the words
- * and the link, and the photograph (the hero's soft unveiling). With
- * reduced motion, or without the script, everything is simply there.
- */
-function Basin() {
-  const { eyebrow, heading, paragraphs, link, photo, botanical } = page.basin;
-  const id = useId();
-  const sectionRef = useRef<HTMLElement>(null);
-  const photoRef = useRef<HTMLElement>(null);
-  useTrialReveal(sectionRef);
-  useTrialReveal(photoRef);
-  return (
-    <section ref={sectionRef} className="abt-section abt-basin" aria-labelledby={id}>
-      <div className="abt-touch">
-        <Botanical image={botanical} sizes={SIZES.botanicalBowls} className="abt-basin-botanical" />
-        <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={paragraphs} />
-        <Photo photo={photo} sizes={SIZES.basin} className="abt-basin-photo" figureRef={photoRef} />
-        <div className="abt-actions">
-          <a className="session-detail-link" {...linkProps(link.href)}>
-            {link.label} <Arrow />
-          </a>
+    <section ref={sectionRef} className="abt-section abt-story" aria-labelledby={id}>
+      <div className="abt-story-grid">
+        <div className="abt-copy abt-story-head">
+          <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p>
+          <h2 className="abt-title" id={id}>
+            {heading}
+          </h2>
+        </div>
+        <div className="abt-story-media" ref={mediaRef}>
+          <div
+            className="abt-story-leaf"
+            aria-hidden="true"
+            style={{ backgroundImage: `url("${mediaUrl(LEAF, 1672, 1)}")` }}
+          />
+          <div className="abt-story-arch">
+            <Photo photo={photo} sizes={SIZES.story} className="abt-story-photo" />
+          </div>
+          <Photo photo={detail} sizes={SIZES.storyDetail} className="abt-story-detail" />
+          <svg
+            className="abt-story-line"
+            viewBox="0 0 124 138"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d={STORY_LINE} />
+            <circle cx={STORY_DOT.x} cy={STORY_DOT.y} r={STORY_DOT.r} />
+          </svg>
+        </div>
+        <div className="abt-copy abt-story-body">
+          {paragraphs.map((paragraph, index) => (
+            <p key={index} className="abt-body">
+              <Text text={paragraph} />
+            </p>
+          ))}
         </div>
       </div>
     </section>
@@ -622,33 +686,319 @@ function Basin() {
 }
 
 /**
- * The invitation, A Place for Yourself: the page's close before the Final
- * Ritual, echoing the hero. The words are centred (phones: on the left
- * axis); the photograph is the Orchard storefront as a panorama; beneath
- * it the invitation and two links, the outlined button to the outlets and
- * a text link to the first visit. No booking action here: the closing
- * trials that follow have it.
+ * Philosophy, The Living Circle (V1.0, About Us V3.0, 02.03): one
+ * composition on the cream. In the markup, and so for a screen reader
+ * and on phones: the words (eyebrow, heading, paragraph) with a KOMO
+ * branch beneath them, the four pillars in order (Health, Joy, Beauty,
+ * Vitality), then the original KOMO line and the brand line. Wide
+ * screens set the words in the middle of the pillars by grid placement
+ * alone (about-page.css): nothing is written twice.
+ *
+ * The branch is the site's own KOMO branch motif (Motif), decoration.
  *
  * Three entrances, each once, as it comes into view (useTrialReveal): the
- * words, the photograph (the hero's soft unveiling) and the invitation
- * with its links. With reduced motion, or without the script, everything
+ * words; the pillars from Health to Vitality, then their line and its
+ * dots; the two closing lines (round the circle they follow the pillars'
+ * own entrance). With reduced motion, or without the script, everything
  * is simply there.
  */
-function Meet() {
-  const { eyebrow, heading, intro, welcome, primary, secondary, photo } = page.meet;
+function Philosophy() {
+  const { eyebrow, heading, paragraphs, pillars, tagline, brandLine } = page.philosophy;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
-  const photoRef = useRef<HTMLElement>(null);
-  const inviteRef = useRef<HTMLDivElement>(null);
+  const pillarsRef = useRef<HTMLDivElement>(null);
+  const closingRef = useRef<HTMLDivElement>(null);
   useTrialReveal(sectionRef);
-  useTrialReveal(photoRef);
+  useTrialReveal(pillarsRef);
+  useTrialReveal(closingRef);
+  return (
+    <section ref={sectionRef} className="abt-section abt-philosophy" aria-labelledby={id}>
+      <div className="abt-circle">
+        <div className="abt-copy abt-circle-copy">
+          <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p>
+          <h2 className="abt-title" id={id}>
+            {heading}
+          </h2>
+          {paragraphs.map((paragraph, index) => (
+            <p key={index} className="abt-body">
+              <Text text={paragraph} />
+            </p>
+          ))}
+          <Motif name="branch" className="abt-circle-branch" />
+        </div>
+        <Pillars pillars={pillars} stageRef={pillarsRef} />
+      </div>
+      <div className="abt-closing" ref={closingRef}>
+        <p className="abt-tagline">{tagline}</p>
+        <p className="hero-eyebrow abt-brandline">{brandLine}</p>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * The Science of Care's branching line, in the gallery's own units (its
+ * width is 100; about-page.css places the photographs in the same units).
+ * One stem leaves a dot on the edge of the large photograph, level with
+ * the screen in it, and runs to a dot on the edge of the first small
+ * photograph; a shoot leaves the stem for the second. `wide` is the
+ * gallery with the two small photographs stacked on the right; `narrow`
+ * is the phone's, with them side by side beneath. Decoration only.
+ */
+const SCIENCE_LINES = {
+  wide: {
+    viewBox: "0 0 100 44.25",
+    stem: "M59 26C60.6 26.1 61.7 24.6 62.3 21.6C63 17.6 63.2 11.2 65.5 11",
+    shoot: "M60.3 25.66C61.6 25.5 62.2 27.2 62.8 28.9C63.4 30.6 64.1 31.4 65.5 31.5",
+  },
+  narrow: {
+    viewBox: "0 0 100 116",
+    stem: "M72 75C71.6 79.4 60 80.4 46 80C36 79.7 24.6 79.6 24 84",
+    shoot: "M71.3 77.6C72.6 80.2 76.6 80.6 77 84",
+  },
+} as const;
+
+/**
+ * Scalp imaging, The Science of Care (V1.0, About Us V3.0, 02.05): the
+ * eyebrow and heading centred; beneath them three photographs as one
+ * composition (the consultation at the screen, large, on the left; the
+ * view on the screen and the consultant showing an image, stacked on the
+ * right) joined by a fine branching line; then both paragraphs, centred.
+ * The page's cream turns softly to pale sage behind the photographs and
+ * back (about-page.css).
+ *
+ * In the markup: eyebrow, heading, the three photographs in that order,
+ * the paragraphs. That is the order on every screen. The line and its
+ * dots are decoration (hidden from assistive technology); the
+ * photographs are not links and nothing here takes focus.
+ *
+ * Three entrances, each once, as it comes into view (useTrialReveal): the
+ * heading; the photographs, each clearing from a light frost, then the
+ * line; the paragraphs. With reduced motion, or without the script,
+ * everything is simply there.
+ */
+function ScalpImaging() {
+  const { eyebrow, heading, paragraphs, photos } = page.imaging;
+  const id = useId();
+  const sectionRef = useRef<HTMLElement>(null);
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+  useTrialReveal(sectionRef);
+  useTrialReveal(galleryRef);
+  useTrialReveal(textRef);
+
+  return (
+    <section ref={sectionRef} className="abt-section abt-science" aria-labelledby={id}>
+      <div className="abt-science-inner">
+        <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={[]} />
+        <div className="abt-science-gallery" ref={galleryRef}>
+          <Photo
+            photo={photos.main}
+            sizes={SIZES.scienceMain}
+            className="abt-science-photo abt-science-main"
+          />
+          <Photo
+            photo={photos.observation}
+            sizes={SIZES.scienceObservation}
+            className="abt-science-photo abt-science-observation"
+          />
+          <Photo
+            photo={photos.process}
+            sizes={SIZES.scienceProcess}
+            className="abt-science-photo abt-science-process"
+          />
+          {(["wide", "narrow"] as const).map((key) => (
+            <svg
+              key={key}
+              className={`abt-science-line abt-science-line-${key}`}
+              viewBox={SCIENCE_LINES[key].viewBox}
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path data-to="observation" d={SCIENCE_LINES[key].stem} />
+              <path data-to="process" d={SCIENCE_LINES[key].shoot} />
+            </svg>
+          ))}
+          <span className="abt-science-dot" data-at="origin" aria-hidden="true" />
+          <span className="abt-science-dot" data-at="observation" aria-hidden="true" />
+          <span className="abt-science-dot" data-at="process" aria-hidden="true" />
+        </div>
+        <div className="abt-science-text" ref={textRef}>
+          {paragraphs.map((paragraph, index) => (
+            <p key={index} className="abt-body">
+              <Text text={paragraph} />
+            </p>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** True where held sections are shown for review: the development server
+    and the reviewer export (as the preview reviews: src/content/reviews.ts).
+    False in every public build. */
+const SHOW_HELD = import.meta.env.DEV || import.meta.env.VITE_PREVIEW_CONTENT === "true";
+
+/**
+ * Our people, The Human Connection (V1.0, About Us V3.0, 02.06). HELD
+ * (aboutPage.people): rendered only where SHOW_HELD is true, under a
+ * label that says so. The eyebrow, heading and both paragraphs centred;
+ * beneath them one wide photograph of the team from edge to edge of the
+ * screen, its upper and lower edges each a shallow curve
+ * (about-page.css). No reviews.
+ *
+ * The photograph is KOMO's to supply (aboutPage.people.photo). Until it
+ * is, the frame holds a labelled placeholder where held sections are
+ * shown for review; a public build never draws a frame without its
+ * photograph.
+ *
+ * Two entrances, each once, as it comes into view (useTrialReveal): the
+ * words, then the photograph. With reduced motion, or without the
+ * script, everything is simply there.
+ */
+function People() {
+  const { held, eyebrow, heading, paragraphs, photo } = page.people;
+  const id = useId();
+  const sectionRef = useRef<HTMLElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  useTrialReveal(sectionRef);
+  useTrialReveal(frameRef);
+  return (
+    <section ref={sectionRef} className="abt-section abt-people" aria-labelledby={id}>
+      {held ? (
+        <p className="abt-held-note">
+          Held from the public site: awaiting KOMO’s approved team photograph.
+        </p>
+      ) : null}
+      <div className="abt-people-intro">
+        <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={paragraphs} />
+      </div>
+      {photo || SHOW_HELD ? (
+        <div className="abt-people-frame" ref={frameRef}>
+          {photo ? (
+            <Photo photo={photo} sizes={SIZES.people} className="abt-people-photo" />
+          ) : (
+            <div className="abt-people-awaiting">
+              <span>Development placeholder</span>
+              <span>KOMO team photograph required</span>
+            </div>
+          )}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+/** The fine line of At the basin's composition, in the stage's own units
+    (125 by 133, from -23, -8; the shape is 100 by 114.3 from 0, 0; the
+    circle's centre is 2, 102 and its radius 17: about-page.css). From a
+    dot above the shape's upper right it runs in one broad sweep over the
+    shape's top and down its left side, standing a little further off
+    where the shape falls away, then round the circle, 4 clear of it, to
+    end beneath the shape. */
+const BASIN_LINE =
+  "M86 -4C62 -9 28 -6 10 14C-3 28.4 -5 44 -5 58C-5 72 -19 78 -19 100A21 21 0 0 0 20.2 112.5";
+const BASIN_DOT = { x: 86, y: -4, r: 0.9 };
+
+/**
+ * At the basin, The Intimate Ritual (V1.0, About Us V3.0, 02.04): the
+ * words beside one composition of two photographs.
+ *
+ * In the markup: the words (eyebrow, heading, paragraphs), the text
+ * link, then the composition. That is the order on phones and tablets.
+ * Wide screens set the words and the link in the left column and the
+ * composition in the right (about-page.css).
+ *
+ * The composition (.abt-basin-media) is one stage of fixed proportions:
+ * the therapist's hands at the basin in a large irregular organic shape
+ * (a mask), a close view of falling water in a circle over its lower
+ * left, and the line, drawn over the stage. The line and its dot are
+ * decoration (hidden from assistive technology); nothing here takes
+ * focus but the link.
+ *
+ * Two entrances, each once, as it comes into view (useTrialReveal): the
+ * words and the link; and the composition (the shape, the circle, the
+ * dot, then the line). With reduced motion, or without the script,
+ * everything is simply there.
+ */
+function Basin() {
+  const { eyebrow, heading, paragraphs, link, photo, detail } = page.basin;
+  const id = useId();
+  const sectionRef = useRef<HTMLElement>(null);
+  const mediaRef = useRef<HTMLDivElement>(null);
+  useTrialReveal(sectionRef);
+  useTrialReveal(mediaRef);
+  return (
+    <section ref={sectionRef} className="abt-section abt-basin" aria-labelledby={id}>
+      <div className="abt-touch">
+        <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={paragraphs} />
+        <div className="abt-actions">
+          <a className="session-detail-link" {...linkProps(link.href)}>
+            {link.label} <Arrow />
+          </a>
+        </div>
+        <div className="abt-basin-media" ref={mediaRef}>
+          <div className="abt-basin-shape">
+            <Photo photo={photo} sizes={SIZES.basin} className="abt-basin-photo" />
+          </div>
+          <Photo photo={detail} sizes={SIZES.basinDetail} className="abt-basin-detail" />
+          <svg
+            className="abt-basin-line"
+            viewBox="-23 -8 125 133"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d={BASIN_LINE} />
+            <circle cx={BASIN_DOT.x} cy={BASIN_DOT.y} r={BASIN_DOT.r} />
+          </svg>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Meet KOMO in person: The Destination Showcase (V1.0, About Us V3.0,
+ * 02.07). The homepage's "Find your KOMO" section itself
+ * (src/sections/Outlets.tsx: the outlets' names, the curve and the
+ * photograph, from src/content/outlets.ts), with one photograph for each
+ * outlet, its first (`leadOnly`: no dock of the others, and no map,
+ * address or actions beneath; the owner, 15 December 2026), under this
+ * page's own words in place of its heading, and with this page's
+ * invitation beneath: a paragraph, a line with the contact link (to the
+ * visit request form) and two links, the outlined button to the outlets
+ * and a text link to the first visit.
+ *
+ * Two entrances of this page's own, each once, as it comes into view
+ * (useTrialReveal): the words, and the invitation with its links. The
+ * showcase between them behaves as it does on the homepage. With reduced
+ * motion, or without the script, everything is simply there.
+ */
+function Meet() {
+  const { eyebrow, heading, intro, welcome, primary, secondary } = page.meet;
+  const id = useId();
+  const wordsRef = useRef<HTMLDivElement>(null);
+  const inviteRef = useRef<HTMLDivElement>(null);
+  useTrialReveal(wordsRef);
   useTrialReveal(inviteRef);
   return (
-    <section ref={sectionRef} className="abt-section abt-meet" aria-labelledby={id}>
-      <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={[intro]} />
-      <Photo photo={photo} sizes={SIZES.meet} className="abt-meet-photo" figureRef={photoRef} />
+    <Outlets
+      className="abt-meet"
+      labelledBy={id}
+      leadOnly
+      words={
+        <div className="abt-meet-words" ref={wordsRef}>
+          <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={[intro]} />
+        </div>
+      }
+    >
       <div className="abt-meet-invite" ref={inviteRef}>
-        <p className="abt-body abt-meet-welcome">{welcome}</p>
+        {welcome.map((paragraph, index) => (
+          <p key={index} className="abt-body abt-meet-welcome">
+            <Text text={paragraph} />
+          </p>
+        ))}
         <div className="abt-meet-actions">
           <a className="arrange-button arrange-button--outline" {...linkProps(primary.href)}>
             {primary.label} <Arrow />
@@ -657,6 +1007,73 @@ function Meet() {
             {secondary.label} <Arrow />
           </a>
         </div>
+      </div>
+    </Outlets>
+  );
+}
+
+/**
+ * Your first visit: the Shared Ritual Selector (About Us V3.0, 02.08).
+ * This page's own words, centred (phones: on the left axis), then the
+ * site's trial collection (src/components/TrialCollection.tsx, as on the
+ * homepage, /first-visit/ and the outlet pages): the three first visit
+ * trials from the trial set (src/content/orchardTrials.ts), each a
+ * circular photograph over its dot on the one fine line, then its name,
+ * description, first visit price, usual price and length, and its own
+ * action. The words under each dot are set as the homepage sets them
+ * (src/sections/OrchardTrials.tsx), and each action leads where the
+ * homepage's does: the treatment's own page. Beneath, this page's link to
+ * /first-visit/, as a text link: the three trials keep the only buttons.
+ *
+ * Two entrances, each once, as it comes into view (useTrialReveal): this
+ * page's words, then the collection's own Organic Reveal
+ * (trial-collection.css). With reduced motion, or without the script,
+ * everything is simply there.
+ */
+function FirstVisit() {
+  const { eyebrow, heading, paragraphs, link, trials } = page.firstVisit;
+  const id = useId();
+  const sectionRef = useRef<HTMLElement>(null);
+  const selectorRef = useRef<HTMLDivElement>(null);
+  useTrialReveal(sectionRef);
+  useTrialReveal(selectorRef);
+  return (
+    <section ref={sectionRef} className="abt-section abt-first" aria-labelledby={id}>
+      <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={paragraphs} />
+      <div className="abt-first-selector trials-host" ref={selectorRef}>
+        <TrialCollection items={trials} sizes={SIZES.trial}>
+          {(trial) => (
+            <>
+              <h3 className="trials-name">
+                {trial.nameLines[0]}
+                <br />
+                {trial.nameLines[1]}
+              </h3>
+              <p className="trials-description">{trial.description}</p>
+              <div className="trials-price trials-offer">
+                <p className="trials-offer-main">
+                  <strong>{trial.trialPrice.split(" ")[0]}</strong>
+                  <span>{ui.firstVisitPrice}</span>
+                </p>
+                <p className="trials-offer-usual">
+                  {trial.usualPrice} · {trial.duration.replace(/\bmin$/, "minutes")}
+                </p>
+              </div>
+              <div className="trials-action">
+                {/* To the treatment's own page, as on the homepage. */}
+                <a className="arrange-button arrange-button--outline" {...linkProps(trial.page)}>
+                  {trial.cta.label}
+                  <Arrow />
+                </a>
+              </div>
+            </>
+          )}
+        </TrialCollection>
+      </div>
+      <div className="abt-actions abt-first-actions">
+        <a className="session-detail-link" {...linkProps(link.href)}>
+          {link.label} <Arrow />
+        </a>
       </div>
     </section>
   );
@@ -670,6 +1087,9 @@ export function AboutPage() {
         {/* Hero */}
         <Hero />
 
+        {/* Our story */}
+        <Story />
+
         {/* Philosophy */}
         <Philosophy />
 
@@ -679,13 +1099,18 @@ export function AboutPage() {
         {/* Scalp imaging */}
         <ScalpImaging />
 
+        {/* Our people: held from the public site (aboutPage.people). */}
+        {page.people.held && !SHOW_HELD ? null : <People />}
+
         {/* Invitation */}
         <Meet />
 
-        {/* The homepage's close (the owner, 11 December 2026): its three
-            trials, each with its booking action; with the footer beneath
-            it, one continuous green ground (OrchardTrials.tsx). */}
-        <OrchardTrials />
+        {/* The first visit: the three trials */}
+        <FirstVisit />
+
+        {/* The shared Final Ritual, as on the other pages: with the footer
+            beneath it, one continuous botanical ground (FinalRitual.tsx). */}
+        <FinalRitual invitation={page.closing} />
       </main>
       <SiteFooter />
     </LazyMotion>
