@@ -253,28 +253,24 @@ export const aboutPage = {
     },
   },
 
+  /**
+   * Visit us (copy from the owner, 16 December 2026): the eyebrow and
+   * heading above the homepage's "Find your KOMO" showcase (with one
+   * photograph for each outlet: src/sections/Outlets.tsx,
+   * src/content/outlets.ts); beneath it a short line, one sentence and
+   * two actions: the visit request form and WhatsApp (Orchard's number,
+   * src/content/contact.ts).
+   */
   meet: {
-    eyebrow: "Meet KOMO in person",
-    heading: "Experience KOMO in Singapore.",
-    // Above the outlets (the homepage's "Find your KOMO" showcase, with
-    // one photograph for each outlet: src/sections/Outlets.tsx,
-    // src/content/outlets.ts). Its
-    // second sentence is the 11 December brief's, word for word: the two
-    // open outlets by name.
-    intro:
-      "Discover KOMO’s scalp and hair care spaces in Singapore. Find us at LANDMARK Orchard or One Holland Village.",
-    // Beneath the showcase, before the two links. The last line carries
-    // the page's contact link, to the visit request form.
-    welcome: [
-      "Whether you are exploring care for a specific concern or simply making time for yourself, your first visit is an opportunity to become familiar with our approach. Our team can talk you through the available treatments and help you understand what to expect before your visit.",
-      [
-        "If you would like to speak with us before visiting, ",
-        { label: "contact KOMO", href: "/contact/" },
-        ".",
-      ],
-    ] as AboutText[],
-    primary: { label: "Find your KOMO", href: "/locations/" } as AboutLink,
-    secondary: { label: "Your first visit", href: "/first-visit/" } as AboutLink,
+    eyebrow: "Visit us",
+    heading: "Find your KOMO in Singapore.",
+    lead: "A little time for yourself.",
+    welcome: "Unsure which treatment to choose? We’re happy to help.",
+    primary: { label: "Request a visit", href: "/contact/" } as AboutLink,
+    whatsapp: {
+      label: "Chat with us on WhatsApp",
+      message: "Hello KOMO, I’d like some help choosing a treatment.",
+    },
   },
 
   /**

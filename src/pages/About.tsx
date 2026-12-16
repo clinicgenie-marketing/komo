@@ -67,6 +67,7 @@
  * Canonical address, Open Graph and structured data: written into the
  * built page by vite.config.ts (aboutSeo), from src/content/aboutSeo.ts.
  * ------------------------------------------------------------------------- */
+import { orchardWhatsAppHref } from "@/content/contact";
 import {
   Fragment,
   useId,
@@ -884,7 +885,7 @@ function Basin() {
  * motion, or without the script, everything is simply there.
  */
 function Meet() {
-  const { eyebrow, heading, intro, welcome, primary, secondary } = page.meet;
+  const { eyebrow, heading, lead, welcome, primary, whatsapp } = page.meet;
   const id = useId();
   const wordsRef = useRef<HTMLDivElement>(null);
   const inviteRef = useRef<HTMLDivElement>(null);
@@ -897,22 +898,24 @@ function Meet() {
       leadOnly
       words={
         <div className="abt-meet-words" ref={wordsRef}>
-          <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={[intro]} />
+          <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={[]} />
         </div>
       }
     >
       <div className="abt-meet-invite" ref={inviteRef}>
-        {welcome.map((paragraph, index) => (
-          <p key={index} className="abt-body abt-meet-welcome">
-            <Text text={paragraph} />
-          </p>
-        ))}
+        <p className="abt-meet-welcome abt-meet-lead">{lead}</p>
+        <p className="abt-body abt-meet-welcome">{welcome}</p>
         <div className="abt-meet-actions">
-          <a className="arrange-button arrange-button--outline" {...linkProps(primary.href)}>
+          <a className="arrange-button" {...linkProps(primary.href)}>
             {primary.label} <Arrow />
           </a>
-          <a className="session-detail-link" {...linkProps(secondary.href)}>
-            {secondary.label} <Arrow />
+          <a
+            className="session-detail-link"
+            href={orchardWhatsAppHref(whatsapp.message)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {whatsapp.label} <Arrow />
           </a>
         </div>
       </div>

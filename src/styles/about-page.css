@@ -1451,6 +1451,20 @@
   margin-top: 16px;
 }
 
+/* The short line above the sentence, in the heading's typeface. */
+.abt-meet .abt-meet-lead {
+  color: var(--water-ritual, var(--green));
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+}
+
+.abt-meet .abt-meet-lead + .abt-meet-welcome {
+  margin-top: 12px;
+}
+
 /* The two links: the outlined button (the site's secondary button) and
    the text link (its tertiary), side by side; where they do not fit, the
    button above the link. */
