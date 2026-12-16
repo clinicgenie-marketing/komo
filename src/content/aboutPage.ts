@@ -121,7 +121,8 @@ export const aboutPage = {
     eyebrow: "Our philosophy",
     heading: "Care in Harmony",
     paragraphs: [
-      "We see scalp and hair wellness as part of a wider sense of wellbeing. Expressed through four pillars: Health, Joy, Beauty and Vitality. Together, they guide how we consider your individual needs, the experience of your visit and the role of care in your everyday life.",
+      // Copy from the owner, 16 December 2026 (with the pillars' lines).
+      "Our philosophy brings together four things we believe belong in everyday life.",
     ],
     /**
      * The four pillars, in this order (The Living Circle V1.0: Health
@@ -141,28 +142,28 @@ export const aboutPage = {
         id: "health",
         name: "Health",
         description:
-          "Paying attention to the condition and comfort of your scalp and hair, with care informed by your individual needs.",
+          "Understanding your scalp and what it needs.",
         photo: { image: images.about.pillarHealth },
       },
       {
         id: "joy",
         name: "Joy",
         description:
-          "Making room for moments of ease and enjoyment within the routines of everyday life.",
+          "Finding a little time for yourself.",
         photo: { image: images.about.pillarJoy },
       },
       {
         id: "beauty",
         name: "Beauty",
         description:
-          "Appreciating the individuality of your hair and the confidence that comes with caring for yourself.",
+          "Feeling comfortable and confident in your own hair.",
         photo: { image: images.about.pillarBeauty },
       },
       {
         id: "vitality",
         name: "Vitality",
         description:
-          "Encouraging thoughtful, consistent care as part of your ongoing approach to wellbeing.",
+          "Making scalp wellness part of your everyday routine.",
         photo: { image: images.about.pillarVitality },
       },
     ] as AboutPillar[],

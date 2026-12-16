@@ -892,21 +892,6 @@
   text-wrap: balance;
 }
 
-.abt-brandline {
-  margin: 20px auto 0;
-  opacity: 1;
-}
-
-.abt-brandline::before {
-  background: var(--accent-eucalyptus);
-  border-radius: 50%;
-  content: "";
-  display: block;
-  height: 5px;
-  margin: 0 auto 20px;
-  width: 5px;
-}
-
 /* ---- From 1200px: the Living Circle. The gallery and its list take the
    composition's own grid (subgrid), so the words and the pillars share
    its columns and rows while the list stays one list:
@@ -1088,10 +1073,6 @@
     translate 0.8s var(--abt-ease);
 }
 
-.abt-closing[data-reveal="in"] > .abt-brandline {
-  transition-delay: 0.14s;
-}
-
 @media (min-width: 1200px) {
   .abt-pillars-stage {
     --abt-pillars-start: 0.4s;
@@ -1118,10 +1099,6 @@
     transition:
       opacity 0.7s ease 2.5s,
       translate 0.8s var(--abt-ease) 2.5s;
-  }
-
-  .abt-philosophy:has(.abt-pillars-stage[data-reveal="in"]) .abt-closing > .abt-brandline {
-    transition-delay: 2.64s;
   }
 }
 

@@ -668,7 +668,7 @@ function Story() {
  * composition on the cream. In the markup, and so for a screen reader
  * and on phones: the words (eyebrow, heading, paragraph) with a KOMO
  * branch beneath them, the four pillars in order (Health, Joy, Beauty,
- * Vitality), then the original KOMO line and the brand line. Wide
+ * Vitality), then the original KOMO line. Wide
  * screens set the words in the middle of the pillars by grid placement
  * alone (about-page.css): nothing is written twice.
  *
@@ -676,12 +676,12 @@ function Story() {
  *
  * Three entrances, each once, as it comes into view (useTrialReveal): the
  * words; the pillars from Health to Vitality, then their line and its
- * dots; the two closing lines (round the circle they follow the pillars'
- * own entrance). With reduced motion, or without the script, everything
+ * dots; the closing line (round the circle it follows the pillars' own
+ * entrance). With reduced motion, or without the script, everything
  * is simply there.
  */
 function Philosophy() {
-  const { eyebrow, heading, paragraphs, pillars, tagline, brandLine } = page.philosophy;
+  const { eyebrow, heading, paragraphs, pillars, tagline } = page.philosophy;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const pillarsRef = useRef<HTMLDivElement>(null);
@@ -708,7 +708,6 @@ function Philosophy() {
       </div>
       <div className="abt-closing" ref={closingRef}>
         <p className="abt-tagline">{tagline}</p>
-        <p className="hero-eyebrow abt-brandline">{brandLine}</p>
       </div>
     </section>
   );
