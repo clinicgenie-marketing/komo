@@ -476,27 +476,18 @@
   height: 100%;
 }
 
-/* The leaf: the hero's leaf picture, toned and laid on the cream in the
-   same way (multiply), smaller and quieter. Here its other sprig (the
-   picture's lower right), turned to reach in from the left behind the
-   arch's upper left shoulder, and faded out on every side, so it has no
-   edge of its own. The arch lies over it. Decoration. */
+/* The leaf: the botanical still life this page used before (a leafy
+   branch, a beaker and a KOMO-tagged vial, cut out on a transparent
+   ground: images.about.botanicalBeaker). It reaches in from the left
+   behind the arch's upper left shoulder, which lies over it. Decoration. */
 .abt-story-leaf {
-  aspect-ratio: 5 / 3;
-  background-position: 100% 100%;
-  background-repeat: no-repeat;
-  background-size: 240% auto;
-  filter: saturate(0.8) brightness(1.05);
-  left: -22.2%;
-  -webkit-mask-image: radial-gradient(ellipse 34% 42% at 66% 58%, #000 45%, transparent 100%);
-  mask-image: radial-gradient(ellipse 34% 42% at 66% 58%, #000 45%, transparent 100%);
-  mix-blend-mode: multiply;
-  opacity: 0.9;
+  height: auto;
+  left: -16%;
+  max-width: none;
   pointer-events: none;
   position: absolute;
-  top: -11.04%;
-  transform: scaleX(-1);
-  width: 74.9%;
+  top: -8%;
+  width: 52%;
 }
 
 /* ---- The words. One column: the paragraphs follow the photographs. ---- */
