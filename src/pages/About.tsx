@@ -93,6 +93,7 @@ import {
   type AboutPillar,
   type AboutText,
 } from "@/content/aboutPage";
+import { images } from "@/content/images";
 import { linkProps } from "@/content/routes";
 import { ui } from "@/content/ui";
 import { mediaColor, mediaEntry, mediaUrl, responsive } from "@/lib/media";
@@ -106,6 +107,11 @@ import { SiteHeader } from "@/sections/SiteHeader";
 // leaf-ground-08 toned to the deep greens of the official KOMO leaves (the
 // owner, 11 December 2026).
 const LEAF = "/images/backgrounds/leaf-ground-08-komo.png";
+
+/** Our story's leaf: the KOMO bunch of leaves cut out on a transparent
+    ground (src/content/images.ts, about.botanicalLeaves), its stems
+    pointing up and left, behind the arch's upper left shoulder. */
+const STORY_LEAF = images.about.botanicalLeaves;
 
 /** From a pillar's portrait down to its dot on the wave, in px. The names
     sit the same distance beneath the dot (about-page.css,
@@ -124,6 +130,8 @@ const ORBIT_DOT_GAP = 16;
 
 /** How wide each photograph is drawn, its crop included (about-page.css). */
 const SIZES = {
+  // Our story's leaf, about two fifths of the story's stage.
+  storyLeaf: "(max-width: 860px) 40vw, min(20vw, 240px)",
   // A pillar's portrait: at most 224px round the Living Circle; half of
   // the gallery (at most 208px) where the pillars stand two by two.
   pillar: "(max-width: 1199px) min(42vw, 208px), 224px",
@@ -625,10 +633,16 @@ function Story() {
           </h2>
         </div>
         <div className="abt-story-media" ref={mediaRef}>
-          <div
+          <img
             className="abt-story-leaf"
+            {...responsive(STORY_LEAF.src, SIZES.storyLeaf)}
+            width={mediaEntry(STORY_LEAF.src)?.width}
+            height={mediaEntry(STORY_LEAF.src)?.height}
+            alt=""
             aria-hidden="true"
-            style={{ backgroundImage: `url("${mediaUrl(LEAF, 1672, 1)}")` }}
+            loading="lazy"
+            decoding="async"
+            draggable={false}
           />
           <div className="abt-story-arch">
             <Photo photo={photo} sizes={SIZES.story} className="abt-story-photo" />
