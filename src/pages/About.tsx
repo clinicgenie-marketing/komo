@@ -1010,17 +1010,17 @@ export function AboutPage() {
         {/* Philosophy */}
         <Philosophy />
 
-        {/* At the basin */}
+        {/* The KOMO approach (in At the basin's layout) */}
         <Basin />
 
-        {/* Scalp imaging */}
+        {/* At the basin (in The Science of Care's layout) */}
         <ScalpImaging />
-
-        {/* Invitation */}
-        <Meet />
 
         {/* The first visit: the three trials */}
         <FirstVisit />
+
+        {/* Invitation */}
+        <Meet />
 
         {/* The shared Final Ritual, as on the other pages: with the footer
             beneath it, one continuous botanical ground (FinalRitual.tsx). */}
