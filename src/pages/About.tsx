@@ -736,11 +736,12 @@ const SCIENCE_LINES = {
 } as const;
 
 /**
- * Scalp imaging, The Science of Care (V1.0, About Us V3.0, 02.05): the
- * eyebrow and heading centred; beneath them three photographs as one
- * composition (the consultation at the screen, large, on the left; the
- * view on the screen and the consultant showing an image, stacked on the
- * right) joined by a fine branching line; then both paragraphs, centred.
+ * At the basin (the owner's copy, 16 December 2026) in the layout of The
+ * Science of Care (V1.0, About Us V3.0, 02.05): the eyebrow and heading
+ * centred; beneath them three photographs as one composition (the
+ * waterfall at the basin, large, on the left; the same moment closer and
+ * the massage, stacked on the right) joined by a fine branching line;
+ * then the paragraphs and the Waterfall link, centred.
  * The page's cream turns softly to pale sage behind the photographs and
  * back (about-page.css).
  *
@@ -755,7 +756,7 @@ const SCIENCE_LINES = {
  * everything is simply there.
  */
 function ScalpImaging() {
-  const { eyebrow, heading, paragraphs, photos } = page.imaging;
+  const { eyebrow, heading, paragraphs, link, photos } = page.imaging;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
@@ -806,6 +807,11 @@ function ScalpImaging() {
               <Text text={paragraph} />
             </p>
           ))}
+          <div className="abt-actions">
+            <a className="session-detail-link" {...linkProps(link.href)}>
+              {link.label} <Arrow />
+            </a>
+          </div>
         </div>
       </div>
     </section>

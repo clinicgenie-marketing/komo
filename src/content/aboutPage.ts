@@ -217,42 +217,39 @@ export const aboutPage = {
   },
 
   /**
-   * Scalp imaging, The Science of Care (V1.0, About Us V3.0, 02.05): the
-   * approved About page words (eyebrow, heading and both paragraphs, in
-   * full) with three photographs. The second paragraph holds the
-   * statement that the observations are not a medical diagnosis.
+   * At the basin (copy from the owner, 16 December 2026), in the place of
+   * Understanding scalp images: the eyebrow and heading centred, the
+   * three-photograph composition of The Science of Care, now of the
+   * Waterfall head spa and the basin, then the words and a link to the
+   * Waterfall page (About.tsx, ScalpImaging).
    */
   imaging: {
-    eyebrow: "A considered look",
-    heading: "Understanding scalp images",
+    eyebrow: "At the basin",
+    heading: "Let the day slow down.",
     paragraphs: [
-      "Some details of the scalp are difficult to see on your own. Scalp imaging offers a closer visual look, helping you and your consultant discuss visible characteristics of your scalp alongside your concerns and everyday hair care habits.",
-      "These observations form part of the consultation and help guide a conversation about suitable care options. They are not a medical diagnosis, but a way to make your scalp and hair care experience more informed and personal.",
+      "Warm water flows gently over your scalp. Your therapist settles into a slow, soothing massage.",
+      "For a little while, there is nowhere else you need to be.",
+      "Experience it for yourself with our Aromatic Waterfall Head Spa.",
     ],
-    // V2.0's "Learn about scalp imaging" link is left out: there is no
-    // Scalp Imaging page yet (src/content/launch.ts). Add it here, and to
-    // About.tsx, when that page is public.
-    // The Science of Care: approved photographs the site already uses,
-    // each with this page's crop. The files are not changed.
+    link: {
+      label: "Discover the Waterfall Head Spa",
+      href: "/treatments/head-spa/waterfall/",
+    } as AboutLink,
+    // Approved photographs the site already uses, each with this page's
+    // crop. The files are not changed.
     photos: {
-      // The large photograph: the consultant holds the scalp camera to a
-      // guest's hair at the consultation desk, the close view on the
-      // screen beside them. The photograph is 2.19:1; the 4:3 crop keeps
-      // the consultant, the guest and the screen.
-      main: { image: images.journey.scanning, focus: "70% 50%" } as AboutPhoto,
-      // What is seen: the screen at the consultation desk, with its
-      // magnified view of hair and scalp. The same photograph, drawn
-      // 2.3 times as close around the screen (some 770px of its 2400px),
-      // below the lit chart on the wall. There is no separate approved
-      // magnified scalp image.
+      // The large photograph: warm water falling from the waterfall head
+      // onto a guest's curls at the basin (the Waterfall page's hero).
+      main: { image: images.sessions.waterfall, focus: "50% 50%" } as AboutPhoto,
+      // The same moment, closer: drawn 1.6 times as close about the point
+      // where the water meets her hair.
       observation: {
-        image: { ...images.journey.scanning, alt: images.about.lensMonitor.alt },
-        focus: "87.5% 71.4%",
-        zoom: 2.3,
+        image: images.sessions.waterfallCloseup,
+        focus: "38% 42%",
+        zoom: 1.6,
       } as AboutPhoto,
-      // Looking together: the consultant shows the guest a magnified
-      // scalp image on a tablet (this section's former main photograph).
-      process: { image: images.journey.imaging, focus: "60% 50%" } as AboutPhoto,
+      // The massage that follows: a therapist at the guest's hairline.
+      process: { image: images.basin.massage, focus: "50% 50%" } as AboutPhoto,
     },
   },
 

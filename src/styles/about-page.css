@@ -1772,6 +1772,17 @@
   margin-top: 0;
 }
 
+/* The Waterfall link, centred beneath the words. */
+.abt-science-text > .abt-actions {
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .abt-science-text > .abt-actions {
+    justify-content: flex-start;
+  }
+}
+
 /* Phones: the words on the left axis, at the shared copy width. */
 @media (max-width: 600px) {
   .abt-science-inner > .abt-copy,
