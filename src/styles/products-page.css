@@ -1,11 +1,823 @@
 /* ===========================================================================
  * /products-and-ingredients/ (src/pages/ProductsAndIngredients.tsx).
- * Scoped to .prd; colours, type and the bottle scene itself are the
- * homepage's (index.css, palette-ivory.css).
+ * Scoped to .prd; colours, type, links and the bottle scene itself are the
+ * site's (index.css, palette-ivory.css).
+ *
+ * Beneath the scene, IN PRIVATE REVIEW: the KOMO Ritual Library
+ * (src/sections/products/RitualLibrary.tsx), ".prd-…" below.
+ *
+ * Spacing on phones is on the 8px grid. The mobile copy width (--copy-w,
+ * index.css: 90% of the screen less the two gutters) holds each group of
+ * heading and paragraph; photographs, selectors and links are not held to
+ * it.
  * ======================================================================== */
 .prd {
+  --prd-stage: 1560px;
+  --prd-gap: clamp(32px, 5vw, 88px);
+  --prd-section: clamp(72px, 12vh, 140px);
+  --prd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The fine sage line and its points: the homepage concern line's own
+     colours (palette-ivory.css, .cnav-line and .cnav-dot). */
+  --prd-rule: color-mix(in srgb, var(--accent-eucalyptus) 55%, var(--sage));
   background: var(--warm-ivory);
   color: var(--body-text, var(--charcoal));
   /* Clear of the fixed header. */
   padding-top: calc(var(--header-top) + var(--header-h));
+}
+
+/* The page's stage and gutters. */
+.prd-wrap {
+  box-sizing: border-box;
+  margin-inline: auto;
+  max-width: var(--prd-stage);
+  padding-inline: var(--pad);
+}
+
+/* A section's heading: the site's own size and weight (.tt-title,
+   .loc-title); its colour is the palette's. */
+.prd-title {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+  text-wrap: balance;
+}
+
+/* A gap in the supplied content, marked for the reviewer (private preview
+   only; the policy drafts' review frame, small). */
+.prd-note {
+  background: var(--sage-soft);
+  border: 1px dashed var(--green);
+  border-radius: 10px;
+  color: var(--body-text, var(--charcoal));
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 6px 12px;
+}
+
+.prd-note-label {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin-right: 4px;
+  text-transform: uppercase;
+}
+
+/* ---- The opening: the page's eyebrow, H1, lead and link, with the bottle
+   scene (src/sections/product-detail/SingleBottleScene.tsx, `opening`).
+   Here, in the page above the stage: phones, short screens and reduced
+   motion. One group at the mobile copy width; the link is outside it. ---- */
+.prd .product-opening {
+  padding: 0 var(--pad) 32px;
+}
+
+/* The page's opening title: the split hero's own colour and scale. */
+.prd .product-opening-title {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(30px, 8.4vw, 40px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+  margin-top: 16px;
+  text-wrap: balance;
+}
+
+.prd .product-opening-lead {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: var(--leading-copy);
+  margin-top: 24px;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.prd .product-opening-link {
+  margin-top: 32px;
+}
+
+/* The scene playing, the opening above it: the stage is drawn up beneath
+   the words, so the bottle (centred in the stage, with room above it for
+   its name) is in the first screen and not a screen of cream away. The
+   words have left by the time the name arrives. */
+.prd .product.is-scene .product-opening {
+  margin-bottom: calc((100svh - var(--header-h)) * -0.16);
+  position: relative;
+  z-index: 4;
+}
+
+/* Wide screens, the scene playing: the opening stands in the stage's first
+   frame, in the space to the left of the bottle (the stage is one screen
+   beneath the header and the bottle 62% of its height, index.css), and
+   fades as the scroll begins (the scene's timeline). */
+@media (min-width: 861px) and (min-height: 560px) {
+  .prd .product.is-scene.has-opening {
+    padding-top: 0;
+    position: relative;
+  }
+
+  .prd .product.is-scene .product-opening {
+    --stage-h: calc(100svh - var(--header-h));
+    --bottle-w: calc(var(--stage-h) * 0.62 * var(--bottle-ratio));
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    height: var(--stage-h);
+    justify-content: center;
+    left: 0;
+    margin-bottom: 0;
+    /* Raised a little, clear of the contour rings in the stage's corner. */
+    padding: 0 0 calc(var(--stage-h) * 0.22) var(--pad);
+    position: absolute;
+    top: 0;
+    width: calc(50% - var(--bottle-w) / 2 - clamp(32px, 4vw, 72px));
+    z-index: 4;
+  }
+
+  .prd .product.is-scene .product-opening-title {
+    font-size: clamp(32px, min(3.7vw, 7svh), 58px);
+  }
+}
+
+/* The stage's leaf ground, replaced (the owner, 14 December 2026): the
+   site's updated one, already in the greens of the official KOMO leaves,
+   so the older ground's toning-down is off; at 80% over the ivory, as the
+   homepage draws it. It runs all the way to the top of the page, behind
+   the header and the opening's words: raised by the stage's distance from
+   the top (--ground-rise, measured in SingleBottleScene.tsx), with no fade
+   at its top. The scene's other masks stay: the middle is clear for the
+   bottle and the foot fades out. */
+.prd .product-ground--page {
+  --ground-fade: linear-gradient(180deg, #000 0, #000 86%, transparent);
+  bottom: 0;
+  filter: none;
+  height: calc(100% + var(--ground-rise, 0px));
+  opacity: 0.8;
+  top: calc(var(--ground-rise, 0px) * -1);
+}
+
+/* The branch at the upper left hangs in behind the opening's words. A soft
+   veil of the page's ivory lies between them, so the words read clearly
+   and the leaves still show around them; it leaves with the words. */
+.prd .product.is-scene.has-opening .product-opening-words {
+  isolation: isolate;
+  position: relative;
+}
+
+.prd .product.is-scene.has-opening .product-opening-words::before {
+  background: var(--warm-ivory);
+  content: "";
+  filter: blur(26px);
+  /* Within the page's gutters, so it never widens the page. */
+  inset: -28px calc(var(--pad) * -0.6) -20px;
+  opacity: 0.86;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+/* Upright screens show a narrow slice of the wide picture: anchored at its
+   top left, where the branch hangs in, so the leaves stay in view. */
+@media (max-width: 860px), (orientation: portrait) and (max-width: 1100px) {
+  .prd .product-ground--page {
+    object-position: 0 0;
+  }
+}
+
+/* The pinned stage sits one header's height below the top of the screen,
+   and clipped the zoomed bottle there: once the header had slid away, the
+   bottle ended in a hard edge with a band of cream above it (the owner,
+   14 December 2026). The stage still clips its sides and foot, but paints
+   up to the top of the screen, so the bottle runs off the top as it does
+   off the bottom. Its own layout is untouched. */
+@supports (overflow: clip) {
+  .prd .product.is-scene.has-opening .product-stage {
+    /* As far up as the leaf ground rises, where the page has one. */
+    clip-path: inset(calc(max(var(--ground-rise, 0px), var(--header-h)) * -1) 0 0 0);
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+}
+
+/* ---- 01 The collection: the range photograph the scene ends on (its
+   `finale`). The stage stays pinned and the zoom carries on into the
+   bottle; the photograph opens from the centre, in front of the bottle,
+   through a soft round mask (--iris, 0 to 1, the scene's timeline) and
+   fills the stage. Its top and foot ease into the cream, so the page
+   scrolls on from it without an edge. ---- */
+.prd .product-stage .product-finale {
+  --iris: 0;
+  display: grid;
+  inset: 0;
+  margin: 0;
+  -webkit-mask-image: radial-gradient(
+    ellipse farthest-corner at 50% 50%,
+    #000 calc(var(--iris) * 170% - 50%),
+    transparent calc(var(--iris) * 170%)
+  );
+  mask-image: radial-gradient(
+    ellipse farthest-corner at 50% 50%,
+    #000 calc(var(--iris) * 170% - 50%),
+    transparent calc(var(--iris) * 170%)
+  );
+  /* Out of sight until the timeline brings it in. */
+  opacity: 0;
+  place-items: center;
+  pointer-events: none;
+  position: absolute;
+  visibility: hidden;
+  z-index: 5;
+}
+
+/* The whole stage on wide screens; on upright ones a band across the
+   middle, wide enough to keep every bottle in frame. */
+.prd .product-stage .product-finale img {
+  display: block;
+  height: min(100cqh, 110cqw);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  object-fit: cover;
+  object-position: 50% 54%;
+  width: 100%;
+}
+
+/* On upright screens the photograph is a band across the middle of the
+   stage, with cream beneath it; the library is drawn up over that cream so
+   it follows the photograph and not a stretch of empty stage. */
+.prd .product.is-scene.has-finale + .prd-browse {
+  margin-top: calc(max(0px, (100svh - var(--header-h) - 110vw) / 2) * -1);
+  position: relative;
+  z-index: 1;
+}
+
+/* Reduced motion and short screens (no pinned scene): the photograph
+   follows in reading order, the full width of the page. */
+.prd .product-flow .product-finale {
+  aspect-ratio: 12 / 5;
+  grid-column: 1 / -1;
+  margin: clamp(24px, 4vh, 48px) 0 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+  max-height: min(80svh, 760px);
+  overflow: hidden;
+  width: 100%;
+}
+
+.prd .product-flow .product-finale img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 54%;
+  width: 100%;
+}
+
+/* ---- 02 Browse by ritual ---- */
+.prd-browse {
+  padding-block: clamp(40px, 7vh, 88px) var(--prd-section);
+  scroll-margin-top: calc(var(--header-top) + var(--header-h));
+}
+
+/* The seven selectors, in order, on the fine line. */
+.prd-tabs {
+  border-bottom: 1px solid var(--prd-rule);
+  column-gap: clamp(20px, 3.4vw, 64px);
+  display: flex;
+  margin-top: clamp(24px, 4vh, 40px);
+}
+
+.prd-tab {
+  color: var(--green);
+  cursor: pointer;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(18px, 1.7vw, 26px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+  min-height: 56px;
+  opacity: 0.6;
+  padding: 8px 0 12px;
+  position: relative;
+  transition: opacity 0.3s ease;
+}
+
+.prd-tab:hover {
+  opacity: 0.9;
+}
+
+.prd-tab[aria-selected="true"] {
+  opacity: 1;
+}
+
+/* The selected one: a green stroke drawn along the line beneath it. */
+.prd-tab::after {
+  background: var(--green);
+  bottom: -1px;
+  content: "";
+  height: 1.5px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition: scale 0.5s var(--prd-ease);
+}
+
+.prd-tab[aria-selected="true"]::after {
+  scale: 1 1;
+}
+
+.prd-tab:focus-visible {
+  outline-offset: 2px;
+}
+
+/* The photograph across the stage; beneath it the collection's entries,
+   left, and the chosen bottle, right. */
+.prd-panel {
+  column-gap: var(--prd-gap);
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  margin-top: clamp(24px, 4vh, 40px);
+  row-gap: clamp(40px, 6vh, 64px);
+}
+
+/* The frame: a window on the photograph. The canvas inside is the whole
+   photograph, scaled (--prd-zoom, 1 fills the frame) and placed so that
+   the point (--prd-x, --prd-y) is at the centre, never past an edge. */
+.prd-shot {
+  aspect-ratio: 5 / 2;
+  border-radius: 24px;
+  container-type: size;
+  grid-column: 1 / -1;
+  margin: 0;
+  max-height: min(64svh, 600px);
+  overflow: hidden;
+  position: relative;
+}
+
+.prd-shot-canvas {
+  --w: calc(var(--prd-zoom) * max(100cqw, 100cqh * var(--prd-ratio)));
+  --h: calc(var(--w) / var(--prd-ratio));
+  height: var(--h);
+  left: clamp(100cqw - var(--w), 50cqw - var(--prd-x) * var(--w), 0px);
+  position: absolute;
+  top: clamp(100cqh - var(--h), 50cqh - var(--prd-y) * var(--h), 0px);
+  width: var(--w);
+}
+
+.prd-shot-canvas img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* A point on each bottle the catalogue places (the guide's product
+   marker); the chosen product's is filled. */
+.prd-mark {
+  background: var(--soft-cream);
+  border: 1px solid var(--accent-eucalyptus);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--soft-cream) 45%, transparent);
+  height: 11px;
+  position: absolute;
+  translate: -50% -50%;
+  width: 11px;
+}
+
+.prd-mark[data-on] {
+  background: var(--green);
+  border-color: var(--soft-cream);
+  scale: 1.3;
+}
+
+/* The collection's entries. */
+.prd-entries-title {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+}
+
+.prd-entries .prd-note {
+  margin-top: 24px;
+}
+
+.prd-entry-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.prd-entry-list li + li {
+  margin-top: 4px;
+}
+
+/* Each entry: a row to press. Its words line up with the heading above;
+   the selected one rests on the light botanical green (the guide's
+   selected state) and its name is set a weight heavier. */
+.prd-entry {
+  border-radius: 12px;
+  color: var(--green);
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+  margin-inline: -16px;
+  min-height: 56px;
+  padding: 10px 16px;
+  text-align: left;
+  transition: background-color 0.3s ease;
+  width: calc(100% + 32px);
+}
+
+.prd-entry:hover {
+  background: color-mix(in srgb, var(--leaf-lime) 35%, transparent);
+}
+
+.prd-entry[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--leaf-lime) 70%, transparent);
+}
+
+.prd-entry-name {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.prd-entry[aria-pressed="true"] .prd-entry-name {
+  font-weight: 500;
+}
+
+.prd-entry-line {
+  color: var(--body-text, var(--charcoal));
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.prd-entry:focus-visible {
+  outline-offset: 2px;
+}
+
+/* ---- 03 Inside the bottle: the chosen product's own record ---- */
+.prd-detail {
+  scroll-margin-top: calc(var(--header-top) + var(--header-h) + 24px);
+}
+
+.prd-detail-body {
+  margin-top: 16px;
+}
+
+/* With a bottle (or, in review, the place for one): it stands beside the
+   words. */
+.prd-detail-body[data-bottle] {
+  column-gap: clamp(24px, 3vw, 48px);
+  display: grid;
+  grid-template-columns: clamp(96px, 10vw, 152px) minmax(0, 1fr);
+}
+
+.prd-detail-bottle {
+  margin: 0;
+}
+
+.prd-detail-bottle img {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+/* In review: where the bottle will stand. */
+.prd-detail-bottle--none {
+  align-content: center;
+  aspect-ratio: 571 / 1379;
+  border: 1px dashed var(--prd-rule);
+  border-radius: 16px;
+  display: grid;
+  justify-items: center;
+  padding: 8px;
+}
+
+.prd-detail-bottle--none .prd-note {
+  background: none;
+  border: 0;
+  font-size: 12px;
+  padding: 0;
+  text-align: center;
+}
+
+.prd-detail-bottle--none .prd-note-label {
+  display: block;
+  margin: 0 0 4px;
+}
+
+.prd-detail-name {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(26px, 2.6vw, 40px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+  text-wrap: balance;
+}
+
+/* The line printed on the label. */
+.prd-detail-line {
+  color: var(--green);
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.45;
+  margin-top: 12px;
+}
+
+.prd-detail-text {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: var(--leading-copy);
+  margin-top: 12px;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.prd-detail-size {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  margin-top: 16px;
+  opacity: 0.85;
+  text-transform: uppercase;
+}
+
+/* Ingredients, How to use, Care notes: each on the fine line. */
+.prd-parts {
+  margin: clamp(24px, 4vh, 40px) 0 0;
+}
+
+.prd-part {
+  border-top: 1px solid var(--prd-rule);
+  column-gap: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr);
+  padding-block: 16px;
+}
+
+.prd-part:last-child {
+  border-bottom: 1px solid var(--prd-rule);
+}
+
+.prd-part dt {
+  color: var(--green);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  padding-top: 3px;
+  text-transform: uppercase;
+}
+
+.prd-part dd {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: var(--leading-copy);
+  margin: 0;
+}
+
+.prd-part ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.prd-part li + li {
+  margin-top: 8px;
+}
+
+/* ---- 04 Explore a range, on the closing ground (index.css, .ritual):
+   each range's link over its one line, side by side. ---- */
+.prd-ranges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px clamp(40px, 7vw, 112px);
+  justify-content: center;
+  list-style: none;
+  margin: clamp(28px, 5svh, 48px) 0 0;
+  padding: 0;
+}
+
+.prd-ranges li {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The closing ground's own cream link, at a comfortable height for a
+   finger. */
+.prd-ranges .ritual-link {
+  font-size: 17px;
+  margin-top: 0;
+  min-height: 44px;
+}
+
+/* Keyboard focus on the green: the cream indicator, not the bronze of the
+   light surfaces (the colour guide, section 8). */
+.prd .prd-ranges .ritual-link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+.prd-range-text {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-top: 4px;
+  max-width: 20em;
+  opacity: 0.85;
+}
+
+/* A link whose page is not built yet (the public build only). */
+.prd [data-pending] {
+  cursor: default;
+}
+
+/* ---- Motion. Once, as each part comes into view (useTrialReveal); the
+   photograph moves between collections. Reduced motion, or no script:
+   simply there. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .prd-browse[data-reveal="wait"] :is(.prd-title, .prd-tabs, .prd-panel) {
+    opacity: 0;
+    translate: 0 16px;
+  }
+
+  .prd-browse[data-reveal="in"] :is(.prd-title, .prd-tabs, .prd-panel) {
+    transition:
+      opacity 0.9s var(--prd-ease),
+      translate 0.9s var(--prd-ease);
+  }
+
+  .prd-browse[data-reveal="in"] .prd-tabs {
+    transition-delay: 0.12s;
+  }
+
+  .prd-browse[data-reveal="in"] .prd-panel {
+    transition-delay: 0.24s;
+  }
+
+  .prd-shot-canvas {
+    transition:
+      left 1s var(--prd-ease),
+      top 1s var(--prd-ease),
+      width 1s var(--prd-ease),
+      height 1s var(--prd-ease);
+  }
+
+  .prd-mark {
+    animation: prd-mark-in 0.6s ease 0.5s backwards;
+    transition:
+      background-color 0.3s ease,
+      scale 0.3s ease;
+  }
+
+  /* A collection's own photograph, once supplied, arrives softly. */
+  .prd-shot-canvas img {
+    animation: prd-photo-in 0.6s ease backwards;
+  }
+}
+
+@keyframes prd-mark-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes prd-photo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- Phones and upright tablets: one column, in reading order. ---- */
+@media (max-width: 860px), (orientation: portrait) and (max-width: 1100px) {
+  .prd .product-flow .product-finale {
+    aspect-ratio: 4 / 3;
+    margin-top: 24px;
+  }
+
+  .prd-browse {
+    padding-block: 40px 72px;
+  }
+
+  /* The seven selectors stay in view: they wrap onto a second row, each
+     with its own stroke. */
+  .prd-tabs {
+    border-bottom: 0;
+    column-gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    row-gap: 0;
+  }
+
+  .prd-tab {
+    font-size: 20px;
+    min-height: 48px;
+    padding-block: 8px;
+  }
+
+  .prd-tab::after {
+    bottom: 6px;
+  }
+
+  .prd-panel {
+    display: block;
+    margin-top: 16px;
+  }
+
+  .prd-shot {
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+    max-height: max(52svh, 280px);
+  }
+
+  .prd-entries {
+    margin-top: 32px;
+  }
+
+  .prd-detail {
+    margin-top: 48px;
+  }
+
+  /* The bottle above the words, small. */
+  .prd-detail-body[data-bottle] {
+    display: block;
+  }
+
+  .prd-detail-bottle {
+    margin-bottom: 24px;
+    width: 96px;
+  }
+
+  /* In review: a line, not a frame. */
+  .prd-detail-bottle--none {
+    aspect-ratio: auto;
+    border: 0;
+    display: block;
+    padding: 0;
+    width: auto;
+  }
+
+  .prd-detail-bottle--none .prd-note {
+    background: var(--sage-soft);
+    border: 1px dashed var(--green);
+    font-size: 13px;
+    padding: 6px 12px;
+    text-align: left;
+  }
+
+  .prd-detail-bottle--none .prd-note-label {
+    display: inline;
+    margin: 0 4px 0 0;
+  }
+
+  .prd-part {
+    display: block;
+  }
+
+  .prd-part dd {
+    margin-top: 8px;
+  }
+}
+
+/* Portrait phones: the closing ground is content-led here (a heading and
+   two links are much shorter than the invitation it was sized for). */
+@media (max-width: 760px) and (orientation: portrait) {
+  .prd .ritual {
+    min-height: 0;
+    padding-bottom: 72px;
+  }
+}
+
+/* The narrowest phones: the seven selectors still in two rows. */
+@media (max-width: 350px) {
+  .prd-tabs {
+    column-gap: 12px;
+  }
+
+  .prd-tab {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* 17px body copy. */
+  .prd .product-opening-lead,
+  .prd-detail-text,
+  .prd-part dd {
+    font-size: 17px;
+  }
+
+  .prd-detail-line {
+    font-size: 18px;
+  }
+
+  /* A heading and its paragraph, together at the mobile copy width. */
+  .prd-words {
+    max-width: min(100%, var(--copy-w));
+  }
+
+  .prd-ranges {
+    flex-direction: column;
+    gap: 24px;
+  }
 }

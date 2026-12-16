@@ -1,0 +1,587 @@
+/* ===========================================================================
+ * The Scalp & Hair Concerns pages (Phase 2 build pack): the hub at
+ * /scalp-hair-concerns/ (src/pages/ConcernsHub.tsx) and its articles
+ * (src/pages/ConcernArticle.tsx, .shc--article). PRIVATE REVIEW.
+ * Everything here is scoped to .shc; colours, type, links and buttons are
+ * the site's (index.css, palette-ivory.css), and the opening is the split
+ * hero's own (first-invitation.css, individual-treatment.css).
+ *
+ * Spacing on phones is on the 8px grid. The mobile copy width (--copy-w,
+ * index.css: 90% of the screen less the two gutters) holds each group of
+ * heading and paragraph; photographs and links are not held to it.
+ * ======================================================================== */
+.shc {
+  /* The widest the two rows run; past it they stay centred. */
+  --shc-stage: 1560px;
+  --shc-gap: clamp(40px, 6vw, 104px);
+  /* The treatment pages' section spacing (.tt-section). */
+  --shc-section: clamp(72px, 12vh, 140px);
+  --shc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--warm-ivory);
+  color: var(--body-text, var(--charcoal));
+  padding-top: calc(var(--header-top) + var(--header-h));
+}
+
+/* ---- 01 Introduction: the split hero, the whole screen ----
+   This page's <main> leaves the header's offset as well as its height, so
+   the hero rises by both to run under the bar (as /locations/). */
+.shc > .fvi.tt-hero {
+  margin-top: calc(-1 * (var(--header-top) + var(--header-h)));
+}
+
+/* The wide composition (the hero's own condition, first-invitation.css):
+   the whole screen, as the site's other heroes (the owner, 14 December
+   2026; it was about two thirds). As tall as its words need, never
+   shorter than --fvi-h. */
+@media (min-width: 861px) and (orientation: landscape), (min-width: 1101px) {
+  .shc > .fvi.tt-hero {
+    --fvi-h: max(100svh, 600px);
+    /* The photograph covers its frame from its own focal point, so a face
+       near the top of the picture is not cut. */
+    --fvi-img-h: calc(var(--fvi-h) + var(--fvi-over));
+    height: auto;
+    min-height: var(--fvi-h);
+  }
+
+  .shc > .fvi.tt-hero .fvi-copy {
+    height: auto;
+    min-height: var(--fvi-h);
+    padding-top: calc(var(--header-top) + var(--header-h) + clamp(24px, 5svh, 56px));
+  }
+
+  /* Should the words ever stand taller than --fvi-h, the photograph
+     still fills its frame. */
+  .shc > .fvi.tt-hero .fvi-photo img {
+    min-height: calc(100% + var(--fvi-over));
+  }
+
+  /* A long question, not a name: a step under the full hero's display
+     size, so it sets in two or three lines. */
+  .shc > .fvi.tt-hero .fvi-title {
+    font-size: clamp(32px, min(3.5vw, 6.6svh), 54px);
+  }
+
+  /* Clear of the photograph: the cream is still four fifths solid at 38%
+     of the screen's width, and these photographs are busy at their left
+     (plants, a room), so the paragraph ends there. */
+  .shc > .fvi.tt-hero .fvi-lead {
+    max-width: min(26em, 38vw - var(--pad));
+  }
+}
+
+/* ---- 02 Choose a concern ---- */
+.shc-paths {
+  padding-block: clamp(40px, 7vh, 72px) var(--shc-section);
+}
+
+.shc-paths-heading {
+  box-sizing: border-box;
+  margin-inline: auto;
+  max-width: var(--shc-stage);
+  padding-inline: var(--pad);
+}
+
+.shc-rows {
+  display: grid;
+  list-style: none;
+  margin: clamp(24px, 4vh, 40px) auto 0;
+  max-width: var(--shc-stage);
+  padding: 0;
+  row-gap: var(--shc-section);
+}
+
+/* A row: the photograph from the screen's edge to a little past the
+   middle, its words beside it. No card, border, radius or shadow: the
+   photograph eases into the cream on the side of its words. */
+.shc-row {
+  align-items: center;
+  column-gap: var(--shc-gap);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.shc-row-photo {
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 58%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 58%, transparent 100%);
+  max-height: min(78svh, 640px);
+  overflow: clip;
+  width: 100%;
+}
+
+.shc-row-photo img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--shc-focus, 50% 50%);
+  width: 100%;
+}
+
+.shc-row-copy {
+  padding-inline-end: var(--pad);
+}
+
+/* The next row turns round: words first, the photograph to the right
+   edge. The order in the page (photograph, words) is unchanged. */
+.shc-row--flip {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+
+.shc-row--flip .shc-row-photo {
+  -webkit-mask-image: linear-gradient(270deg, #000 0, #000 58%, transparent 100%);
+  mask-image: linear-gradient(270deg, #000 0, #000 58%, transparent 100%);
+  order: 2;
+}
+
+.shc-row--flip .shc-row-copy {
+  padding-inline: var(--pad) 0;
+}
+
+/* Screens wider than the stage: the photograph no longer reaches the
+   screen's edge, so its outer side eases into the cream as well. */
+@media (min-width: 1561px) {
+  .shc-row-photo {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 58%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 58%, transparent 100%);
+  }
+
+  .shc-row--flip .shc-row-photo {
+    -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 9%, #000 58%, transparent 100%);
+    mask-image: linear-gradient(270deg, transparent 0, #000 9%, #000 58%, transparent 100%);
+  }
+}
+
+/* The visitor's words: the section headings' own size and weight
+   (.tt-title, .loc-title). */
+.shc-row-quote {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(26px, 2.7vw, 40px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+  max-width: 15em;
+  text-wrap: balance;
+}
+
+.shc-row-text {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: var(--leading-copy);
+  margin-top: clamp(16px, 2.4vh, 24px);
+  max-width: 30em;
+  text-wrap: pretty;
+}
+
+/* The site's lined text link (index.css, .session-detail-link). */
+.shc .shc-row-link {
+  color: var(--green);
+  font-size: 15px;
+  margin-top: clamp(12px, 2vh, 20px);
+}
+
+/* An article that is not live yet: readable, not a link (routes.ts). */
+.shc [data-pending] {
+  cursor: default;
+}
+
+/* Each row arrives once as it comes into view (useTrialReveal): the
+   photograph clears, then the words rise. Reduced motion, or no script:
+   simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .shc-row[data-reveal="wait"] .shc-row-photo {
+    opacity: 0;
+  }
+
+  .shc-row[data-reveal="wait"] .shc-row-copy {
+    opacity: 0;
+    translate: 0 16px;
+  }
+
+  .shc-row[data-reveal="in"] .shc-row-photo {
+    transition: opacity 1s var(--shc-ease);
+  }
+
+  .shc-row[data-reveal="in"] .shc-row-copy {
+    transition:
+      opacity 0.8s var(--shc-ease) 0.15s,
+      translate 0.8s var(--shc-ease) 0.15s;
+  }
+}
+
+/* ---- Phones and upright tablets (the hero's own condition): each row is
+   its photograph, edge to edge, then its words in the page's gutters. ---- */
+@media (max-width: 860px), (orientation: portrait) and (max-width: 1100px) {
+  /* The opening fills the first screen (the owner, 14 December 2026):
+     the photograph about half of it, the words beneath; taller where the
+     words need it. */
+  .shc > .fvi.tt-hero {
+    --fvi-photo-h: clamp(280px, 50svh, 560px);
+    min-height: 100svh;
+  }
+
+  /* The hub's words are shorter than an article's, so its photograph
+     takes more of the screen and no empty band is left beneath them. */
+  .shc:not(.shc--article) > .fvi.tt-hero {
+    --fvi-photo-h: clamp(280px, 58svh, 640px);
+  }
+
+  .shc > .fvi.tt-hero .fvi-title {
+    font-size: clamp(28px, 8vw, 36px);
+    max-width: none;
+  }
+
+  .shc-paths {
+    padding-block: 48px 72px;
+  }
+
+  /* On the gutter, as the words beneath it (the mobile copy width, which
+     holds every h2 here, would otherwise centre it). */
+  .shc-paths-heading {
+    margin-inline: var(--pad);
+    padding-inline: 0;
+  }
+
+  .shc-rows {
+    margin-top: 24px;
+    row-gap: 64px;
+  }
+
+  .shc-row,
+  .shc-row--flip {
+    display: block;
+  }
+
+  /* Both rows alike: the photograph's foot eases into the cream. */
+  .shc-row-photo,
+  .shc-row--flip .shc-row-photo {
+    aspect-ratio: 4 / 3;
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 80%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0, #000 80%, transparent 100%);
+    /* Never a thin strip on a phone held sideways. */
+    max-height: max(56svh, 300px);
+  }
+
+  .shc-row-copy,
+  .shc-row--flip .shc-row-copy {
+    margin-top: 16px;
+    padding-inline: var(--pad);
+  }
+
+  .shc-row-quote {
+    font-size: clamp(26px, 7vw, 32px);
+    max-width: none;
+  }
+
+  .shc-row-text {
+    margin-top: 16px;
+  }
+
+  .shc .shc-row-link {
+    margin-top: 16px;
+    /* The longer label wraps on the narrowest phones rather than run past
+       the edge (as the treatment links do, index.css). */
+    max-width: 100%;
+    text-wrap: balance;
+    white-space: normal;
+  }
+}
+
+/* Upright tablets: the same composition on a much taller screen, so the
+   photograph takes more of it and the words still end near its foot. */
+@media (min-width: 601px) and (max-width: 860px),
+  (min-width: 601px) and (orientation: portrait) and (max-width: 1100px) {
+  .shc > .fvi.tt-hero,
+  .shc:not(.shc--article) > .fvi.tt-hero {
+    --fvi-photo-h: clamp(320px, 60svh, 720px);
+  }
+}
+
+/* Phones: body copy at 17px (the build pack's mobile default); the words
+   of each row as one group at the mobile copy width. */
+@media (max-width: 600px) {
+  .shc > .fvi.tt-hero .fvi-lead,
+  .shc-row-text,
+  .shc .ritual-lead {
+    font-size: 17px;
+  }
+
+  .shc-words {
+    max-width: min(100%, var(--copy-w));
+  }
+
+  /* The link's drawn line sits under one line of text only, and the longer
+     label wraps on the narrowest phones: here a plain fine underline, which
+     follows every line. */
+  .shc .shc-row-link {
+    animation: none;
+    background-image: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+
+  .shc-row-text {
+    max-width: none;
+  }
+}
+
+/* ===========================================================================
+ * The concern articles (src/pages/ConcernArticle.tsx): the hub's opening
+ * and row, with a section of observations between them and the next step
+ * on the closing ground.
+ * ======================================================================== */
+
+/* The rows' stage and the page's gutters, so every section's words start
+   on the same left edge as the opening's. */
+.shc-wrap {
+  box-sizing: border-box;
+  margin-inline: auto;
+  max-width: var(--shc-stage);
+  padding-inline: var(--pad);
+}
+
+/* A section's heading: the site's own size and weight (.tt-title,
+   .loc-title); its colour is the palette's. */
+.shc-title {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+  text-wrap: balance;
+}
+
+/* ---- 02 What to notice: observations along one fine sage line ---- */
+.shc-notice {
+  padding-block: clamp(56px, 10vh, 112px) var(--shc-section);
+}
+
+/* The line and its points: the homepage concern line's own colours
+   (palette-ivory.css, .cnav-line and .cnav-dot). */
+.shc-line {
+  --shc-rule: color-mix(in srgb, var(--accent-eucalyptus) 55%, var(--sage));
+  border-top: 1px solid var(--shc-rule);
+  column-gap: var(--shc-gap);
+  display: grid;
+  grid-template-columns: repeat(var(--shc-points, 3), minmax(0, 1fr));
+  list-style: none;
+  margin: clamp(40px, 6vh, 64px) 0 0;
+  padding: 0;
+}
+
+.shc-point {
+  padding-top: 32px;
+  position: relative;
+}
+
+.shc-point::before {
+  background: var(--soft-cream);
+  border: 1px solid var(--accent-eucalyptus);
+  border-radius: 50%;
+  content: "";
+  height: 9px;
+  left: 0;
+  position: absolute;
+  top: -5px;
+  width: 9px;
+}
+
+.shc-point-label {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(20px, 1.7vw, 26px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+}
+
+.shc-point-text {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: var(--leading-copy);
+  margin-top: 12px;
+  max-width: 24em;
+  text-wrap: pretty;
+}
+
+/* Two observations as columns (P2-09, What you feel. What you see.): each
+   label is half of the section's heading, at the heading's size, so the
+   line stands at the top of the section with no heading above it. */
+.shc-line--pair {
+  margin-top: 0;
+}
+
+.shc-line--pair .shc-point {
+  padding-top: 40px;
+}
+
+.shc-line--pair .shc-point-label {
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: var(--leading-display);
+}
+
+.shc-line--pair .shc-point-text {
+  font-size: clamp(17px, 1.3vw, 19px);
+  margin-top: 16px;
+  max-width: 26em;
+}
+
+/* Once, as the section comes into view (useTrialReveal): the heading,
+   then each observation in turn. Reduced motion, or no script: simply
+   there. */
+@media (prefers-reduced-motion: no-preference) {
+  .shc-notice[data-reveal="wait"] :is(.shc-title, .shc-point) {
+    opacity: 0;
+    translate: 0 16px;
+  }
+
+  .shc-notice[data-reveal="in"] :is(.shc-title, .shc-point) {
+    transition:
+      opacity 0.8s var(--shc-ease) calc(0.15s + var(--shc-step, 0) * 0.12s),
+      translate 0.8s var(--shc-ease) calc(0.15s + var(--shc-step, 0) * 0.12s);
+  }
+
+  .shc-notice[data-reveal="in"] .shc-title {
+    transition-delay: 0s;
+  }
+}
+
+/* ---- 03 At KOMO: the hub's row, on its own ---- */
+.shc-consult {
+  padding-bottom: var(--shc-section);
+}
+
+.shc-consult .shc-row {
+  margin-inline: auto;
+  max-width: var(--shc-stage);
+}
+
+/* A scene with something to see across its whole width (the consultant,
+   the guest, the screen): only its inner edge eases into the cream. Wide
+   screens only; on phones its foot eases, as every row's. */
+@media (min-width: 861px) and (orientation: landscape), (min-width: 1101px) {
+  .shc-row--scene.shc-row--flip .shc-row-photo {
+    -webkit-mask-image: linear-gradient(270deg, #000 0, #000 82%, transparent 100%);
+    mask-image: linear-gradient(270deg, #000 0, #000 82%, transparent 100%);
+  }
+}
+
+@media (min-width: 1561px) {
+  .shc-row--scene.shc-row--flip .shc-row-photo {
+    -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 7%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(270deg, transparent 0, #000 7%, #000 82%, transparent 100%);
+  }
+}
+
+/* ---- 04 The next step, on the closing ground (index.css, .ritual):
+   each link under its small label, side by side. ---- */
+.shc-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px clamp(40px, 7vw, 112px);
+  justify-content: center;
+  list-style: none;
+  margin: clamp(28px, 5svh, 48px) 0 0;
+  padding: 0;
+}
+
+.shc-next li {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.shc-next-label {
+  opacity: 0.8;
+}
+
+/* The closing ground's own cream link, at a comfortable height for a
+   finger. */
+.shc-next .ritual-link {
+  margin-top: 4px;
+  min-height: 44px;
+}
+
+/* Keyboard focus on the green: the cream indicator, not the bronze of the
+   light surfaces (the colour guide, section 8). */
+.shc .shc-next .ritual-link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+/* ---- Phones and upright tablets: the line runs down the left and the
+   observations stack in reading order. ---- */
+@media (max-width: 860px), (orientation: portrait) and (max-width: 1100px) {
+  .shc-notice {
+    padding-block: 56px 72px;
+  }
+
+  .shc-line {
+    border-left: 1px solid var(--shc-rule);
+    border-top: 0;
+    display: block;
+    margin-top: 32px;
+  }
+
+  .shc-point {
+    padding: 0 0 0 24px;
+  }
+
+  .shc-point + .shc-point {
+    margin-top: 32px;
+  }
+
+  /* On the line, level with the label's first line. */
+  .shc-point::before {
+    left: -5px;
+    top: 0.55em;
+  }
+
+  .shc-point-text {
+    margin-top: 8px;
+    max-width: none;
+  }
+
+  /* The pair, stacked: what you feel, then what you see. */
+  .shc-line--pair .shc-point {
+    padding-top: 0;
+  }
+
+  .shc-line--pair .shc-point + .shc-point {
+    margin-top: 40px;
+  }
+
+  .shc-line--pair .shc-point::before {
+    top: 12px;
+  }
+
+  .shc-line--pair .shc-point-text {
+    margin-top: 12px;
+    max-width: none;
+  }
+
+  .shc-consult {
+    padding-bottom: 72px;
+  }
+}
+
+/* Portrait phones: the closing ground is content-led here (a heading and
+   two links are much shorter than the invitation it was sized for, which
+   left a long empty stretch above the footer). */
+@media (max-width: 760px) and (orientation: portrait) {
+  .shc--article .ritual {
+    min-height: 0;
+    padding-bottom: 72px;
+  }
+}
+
+@media (max-width: 600px) {
+  .shc-point-text {
+    font-size: 17px;
+  }
+
+  .shc-next {
+    flex-direction: column;
+    gap: 24px;
+  }
+}

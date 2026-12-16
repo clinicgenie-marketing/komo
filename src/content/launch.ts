@@ -202,6 +202,45 @@ export const SITE_PAGES: SitePage[] = [
     // Links off (the owner, 9 December 2026).
     linksOff: true,
   },
+
+  // Phase 2 build pack (docs/KOMO_Phase_2_Build_Pack): in private review.
+  // `launch: 3` keeps each one out of the public build, its links and the
+  // sitemap while LAUNCH_PHASE is 2; `pnpm dev` and `pnpm build:all` have
+  // them. To publish one after approval, set its `launch` to the current
+  // phase. In the private preview alone, links to them work
+  // (src/content/routes.ts, PREVIEW_LINKS).
+  {
+    code: "P2-07",
+    name: "Scalp & Hair Concerns",
+    path: "/scalp-hair-concerns/",
+    entry: "scalp-hair-concerns/index.html",
+    key: "scalpHairConcerns",
+    launch: 3,
+  },
+  {
+    code: "P2-08",
+    name: "Oily Scalp & Buildup",
+    path: "/scalp-hair-concerns/oily-scalp/",
+    entry: "scalp-hair-concerns/oily-scalp/index.html",
+    key: "concernOilyScalp",
+    launch: 3,
+  },
+  {
+    code: "P2-09",
+    name: "Dry, Flaky or Itchy Scalp",
+    path: "/scalp-hair-concerns/flaky-itchy-scalp/",
+    entry: "scalp-hair-concerns/flaky-itchy-scalp/index.html",
+    key: "concernFlakyItchyScalp",
+    launch: 3,
+  },
+  {
+    code: "P2-11",
+    name: "How Scalp Imaging Works",
+    path: "/about/scalp-imaging/",
+    entry: "about/scalp-imaging/index.html",
+    key: "aboutScalpImaging",
+    launch: 3,
+  },
 ];
 
 /**

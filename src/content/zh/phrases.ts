@@ -29,8 +29,6 @@ export default {
     "新加坡",
   "Explore":
     "探索",
-  "All Services":
-    "全部服务",
   "Guides":
     "指南",
   "About":

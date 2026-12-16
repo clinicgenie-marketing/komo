@@ -4,7 +4,7 @@ import { m, useMotionValueEvent, useReducedMotion, useScroll, type Variants } fr
 import { Phone } from "lucide-react";
 import { Arrow } from "@/components/Arrow";
 import { WhatsAppMark } from "@/components/WhatsAppMark";
-import { isBuilt, isLive, menuLinkProps, sharedLinkProps } from "@/content/routes";
+import { PREVIEW_LINKS, isBuilt, isLive, menuLinkProps, sharedLinkProps } from "@/content/routes";
 import {
   HEADER_CALL,
   HEADER_CTA,
@@ -604,10 +604,14 @@ export function SiteHeader() {
                 >
                   <a
                     className="menu-link"
-                    {...(link.disabled
+                    {...(link.locked || (link.disabled && !PREVIEW_LINKS)
                       ? { "aria-disabled": true, "data-pending": link.href }
                       : menuLinkProps(link.href))}
-                    onClick={!link.disabled && isLive(link.href) ? () => setPanel(null) : undefined}
+                    onClick={
+                      !link.locked && (!link.disabled || PREVIEW_LINKS) && isLive(link.href)
+                        ? () => setPanel(null)
+                        : undefined
+                    }
                   >
                     {link.label}
                   </a>
@@ -617,8 +621,12 @@ export function SiteHeader() {
                         <li key={child.href}>
                           <a
                             className="menu-sublink"
-                            {...menuLinkProps(child.href)}
-                            onClick={isLive(child.href) ? () => setPanel(null) : undefined}
+                            {...(child.locked
+                              ? { "aria-disabled": true, "data-pending": child.href }
+                              : menuLinkProps(child.href))}
+                            onClick={
+                              !child.locked && isLive(child.href) ? () => setPanel(null) : undefined
+                            }
                           >
                             {child.label}
                           </a>

@@ -22,6 +22,10 @@ export type FooterLink = {
   href: string;
   /** Shown, never a link (as the header menu's, src/content/header.ts). */
   disabled?: boolean;
+  /** Its page is in private review: listed in the private preview only,
+      and on the public site once the page is opened (routes.ts,
+      publicLinks). */
+  review?: boolean;
 };
 /** `wide`: on phones the group spans the full width beneath the others,
     its links in a row (the Editorial Directory, 10 December 2026). */
@@ -33,7 +37,12 @@ const allFooterGroups: FooterGroup[] = [
     links: [
       // Shown, not a link, until the Treatments page is ready to go live
       // (the owner, 11 December 2026). To open it, remove `disabled`.
-      { label: "All Services", href: "/treatments/", disabled: true }, // header menu "Treatments"
+      // "Treatments", as the header menu (the owner, 14 December 2026;
+      // "All Services" before).
+      { label: "Treatments", href: "/treatments/", disabled: true },
+      // The approved order (docs/content/KOMO_Homepage_Content.md,
+      // Section 11). In private review (the Phase 2 build pack).
+      { label: "Scalp & Hair Concerns", href: "/scalp-hair-concerns/", review: true },
       { label: "Products & Ingredients", href: "/products-and-ingredients/" }, // as Section 05
       { label: "Guides", href: "/guides/" }, // UNCONFIRMED
     ],
