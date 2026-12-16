@@ -837,16 +837,22 @@ function Basin() {
           </h2>
           <ol className="abt-steps">
             {steps.map((step, index) => (
-              <li key={step.title} className="abt-step">
-                <h3 className="abt-step-title">
-                  <span className="abt-step-number">{String(index + 1).padStart(2, "0")}.</span>{" "}
-                  {step.title}
-                </h3>
-                {step.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="abt-body">
-                    {paragraph}
-                  </p>
-                ))}
+              <li
+                key={step.title}
+                className="abt-step"
+                style={{ "--step": index } as CSSProperties}
+              >
+                <span className="abt-step-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="abt-step-text">
+                  <h3 className="abt-step-title">{step.title}</h3>
+                  {step.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="abt-body">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
               </li>
             ))}
           </ol>

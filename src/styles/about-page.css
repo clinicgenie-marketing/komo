@@ -1204,14 +1204,51 @@
   max-width: var(--abt-max);
 }
 
-/* ---- The KOMO approach: three numbered steps, each a small title over
-   its paragraphs, then the note in a smaller size. ---- */
+/* ---- The KOMO approach: three numbered steps as the treatment pages set
+   theirs (individual-treatment.css, .tt-steps-list): a light number in
+   the brand green beside each step, a hairline between them, the steps
+   entering one after another. Then the note, as the scalp imaging page
+   sets its scope line (scalp-imaging.css, .sim-scope): full size, with a
+   rule above. ---- */
 .abt-steps {
-  display: grid;
-  gap: clamp(20px, 3vh, 28px);
   list-style: none;
   margin: clamp(24px, 3.6vh, 36px) 0 0;
   padding: 0;
+}
+
+.abt-step {
+  align-items: baseline;
+  border-bottom: 1px solid rgb(from var(--green) r g b / 0.14);
+  display: flex;
+  gap: 18px;
+  padding: 18px 0;
+}
+
+.abt-step:first-child {
+  padding-top: 0;
+}
+
+/* The note's rule follows the last step, so the last has none of its own. */
+.abt-step:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.abt-step-number {
+  color: var(--green);
+  flex: none;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(22px, 2vw, 28px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: 1;
+  min-width: 2ch;
+  opacity: 0.75;
+}
+
+.abt-step-text {
+  min-width: 0;
 }
 
 .abt-step-title {
@@ -1223,24 +1260,45 @@
   line-height: var(--leading-title);
 }
 
-.abt-step-number {
-  color: var(--accent-eucalyptus);
-}
-
-.abt-step-title + .abt-body {
-  margin-top: 8px;
-}
-
-.abt-step .abt-body + .abt-body {
+.abt-step .abt-body {
   margin-top: 8px;
 }
 
 .abt-note {
-  font-size: 13px;
-  line-height: 1.6;
-  margin-top: clamp(20px, 3vh, 28px);
-  max-width: 34em;
-  opacity: 0.85;
+  border-top: 1px solid color-mix(in srgb, var(--accent-eucalyptus) 55%, var(--sage));
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: var(--leading-copy);
+  margin-top: clamp(24px, 4vh, 40px);
+  max-width: 30em;
+  padding-top: 20px;
+  text-wrap: pretty;
+}
+
+/* Entrance: the list itself stays; its steps rise one after another. */
+.abt-basin[data-reveal] .abt-copy > .abt-steps {
+  opacity: 1;
+  translate: none;
+}
+
+.abt-basin[data-reveal="wait"] .abt-step {
+  opacity: 0;
+  translate: 0 12px;
+}
+
+.abt-basin[data-reveal="in"] .abt-step {
+  transition:
+    opacity 0.6s ease calc(0.35s + var(--step, 0) * 0.12s),
+    translate 0.7s var(--abt-ease) calc(0.35s + var(--step, 0) * 0.12s);
+}
+
+@media (max-width: 720px) {
+  .abt-step {
+    padding: 14px 0;
+  }
+
+  .abt-step:first-child {
+    padding-top: 0;
+  }
 }
 
 /* ---- The composition's stage ---- */
