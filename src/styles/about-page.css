@@ -476,18 +476,18 @@
   height: 100%;
 }
 
-/* The leaf: the KOMO bunch of leaves, cut out on a transparent ground
-   (images.about.botanicalLeaves), as it was used on this page before.
-   Its stems point up and left; it reaches in from the left behind the
-   arch's upper left shoulder, which lies over it. Decoration. */
+/* The leaf: the botanical still life this page used before (a leafy
+   branch, a beaker and a KOMO-tagged vial, cut out on a transparent
+   ground: images.about.botanicalBeaker). It reaches in from the left
+   behind the arch's upper left shoulder, which lies over it. Decoration. */
 .abt-story-leaf {
   height: auto;
-  left: -12%;
+  left: -16%;
   max-width: none;
   pointer-events: none;
   position: absolute;
-  top: -6%;
-  width: 42%;
+  top: -8%;
+  width: 52%;
 }
 
 /* ---- The words. One column: the paragraphs follow the photographs. ---- */

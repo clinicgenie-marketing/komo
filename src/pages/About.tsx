@@ -108,10 +108,11 @@ import { SiteHeader } from "@/sections/SiteHeader";
 // owner, 11 December 2026).
 const LEAF = "/images/backgrounds/leaf-ground-08-komo.png";
 
-/** Our story's leaf: the KOMO bunch of leaves cut out on a transparent
-    ground (src/content/images.ts, about.botanicalLeaves), its stems
-    pointing up and left, behind the arch's upper left shoulder. */
-const STORY_LEAF = images.about.botanicalLeaves;
+/** Our story's leaf: the botanical still life this page used before (a
+    leafy branch with a glass beaker and a KOMO-tagged vial, cut out on a
+    transparent ground: src/content/images.ts, about.botanicalBeaker),
+    behind the arch's upper left shoulder. */
+const STORY_LEAF = images.about.botanicalBeaker;
 
 /** From a pillar's portrait down to its dot on the wave, in px. The names
     sit the same distance beneath the dot (about-page.css,
@@ -130,8 +131,8 @@ const ORBIT_DOT_GAP = 16;
 
 /** How wide each photograph is drawn, its crop included (about-page.css). */
 const SIZES = {
-  // Our story's leaf, about two fifths of the story's stage.
-  storyLeaf: "(max-width: 860px) 40vw, min(20vw, 240px)",
+  // Our story's leaf, about half the story's stage.
+  storyLeaf: "(max-width: 860px) 50vw, min(24vw, 300px)",
   // A pillar's portrait: at most 224px round the Living Circle; half of
   // the gallery (at most 208px) where the pillars stand two by two.
   pillar: "(max-width: 1199px) min(42vw, 208px), 224px",
