@@ -263,7 +263,8 @@ export const aboutPage = {
    * page (none is built).
    */
   people: {
-    held: true,
+    // Public (the owner, 16 December 2026), with the team photograph.
+    held: false,
     eyebrow: "Our people",
     heading: "The people behind your care.",
     paragraphs: [
