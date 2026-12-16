@@ -153,14 +153,12 @@ const SIZES = {
   story: "(max-width: 600px) 130vw, 920px",
   // Its circle: under a third of the composition's width, a square crop
   // of a 1.49:1 photograph, drawn closer.
-  storyDetail: "(max-width: 600px) 60vw, 360px",
   // At the basin's shape: a 7:8 crop of a 2.19:1 photograph, so it is
   // drawn about 2.5 times its frame (some 0.8 of the inner width on
   // phones; at most some 530px beside the words).
   basin: "(max-width: 600px) 180vw, 1340px",
   // Its circle: about a quarter of the composition's width, a square crop
   // of a 4:3 photograph drawn three times closer.
-  basinDetail: "(max-width: 600px) 100vw, 720px",
   // The Science of Care. The large photograph: a 4:3 crop of a 2.19:1
   // photograph, so it is drawn 1.64 times its frame (the inner width on
   // phones; at most some 640px in the gallery).
@@ -611,34 +609,24 @@ function Pillars({
   );
 }
 
-/** The fine line of Our story's composition, in the stage's own units
-    (124 by 138; the arch is 100 wide and begins at 6; the circle's centre
-    is 98, 108 and its radius 18: about-page.css). From beside the arch's
-    left edge it runs down and under the arch, then round the circle, 5
-    clear of it, to a dot at the circle's upper right. */
-const STORY_LINE =
-  "M1 46C-1 84 4 120 22 130C33.7 136.5 70 131 98 131C110.7 131 121 120.7 121 108C121 102.6 119.1 97.3 115.6 93.2";
-const STORY_DOT = { x: 115.6, y: 93.2, r: 0.9 };
-
 /**
  * Our story, The Organic Narrative (V1.0, About Us V3.0, 02.02): on wide
  * screens the photographs on the left and the words on the right, set
- * about the middle of the photographs. The photographs are one
- * composition: an open outlet in a tall arch, a treatment detail in a
- * circle over the arch's lower right, a fine line round them both and a
- * KOMO leaf branch at the arch's upper left. The leaf and the line are
- * decoration (hidden from assistive technology).
+ * about the middle of the photograph. The composition: an open outlet in
+ * a tall arch, with a KOMO leaf branch at the arch's upper left (the
+ * leaf is decoration, hidden from assistive technology). The treatment
+ * circle and the fine line round it were removed (the owner, 16 December
+ * 2026).
  *
  * In the markup the eyebrow and heading, then the photographs, then the
  * paragraphs: the order on phones and tablets (about-page.css).
  *
  * Two entrances, each once, as it comes into view (useTrialReveal): the
- * words, and the photographs (the arch unveiled, then the circle, then
- * the line drawn). With reduced motion, or without the script, everything
+ * words, and the photograph (the arch unveiled, the leaf faded in). With reduced motion, or without the script, everything
  * is simply there.
  */
 function Story() {
-  const { eyebrow, heading, paragraphs, photo, detail } = page.story;
+  const { eyebrow, heading, paragraphs, photo } = page.story;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
@@ -662,16 +650,6 @@ function Story() {
           <div className="abt-story-arch">
             <Photo photo={photo} sizes={SIZES.story} className="abt-story-photo" />
           </div>
-          <Photo photo={detail} sizes={SIZES.storyDetail} className="abt-story-detail" />
-          <svg
-            className="abt-story-line"
-            viewBox="0 0 124 138"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d={STORY_LINE} />
-            <circle cx={STORY_DOT.x} cy={STORY_DOT.y} r={STORY_DOT.r} />
-          </svg>
         </div>
         <div className="abt-copy abt-story-body">
           {paragraphs.map((paragraph, index) => (
@@ -842,8 +820,8 @@ const SHOW_HELD = import.meta.env.DEV || import.meta.env.VITE_PREVIEW_CONTENT ==
 
 /**
  * Our people, The Human Connection (V1.0, About Us V3.0, 02.06). HELD
- * (aboutPage.people): rendered only where SHOW_HELD is true, under a
- * label that says so. The eyebrow, heading and both paragraphs centred;
+ * (aboutPage.people): rendered only where SHOW_HELD is true, with no
+ * review label (removed, the owner, 16 December 2026). The eyebrow, heading and both paragraphs centred;
  * beneath them one wide photograph of the team from edge to edge of the
  * screen, its upper and lower edges each a shallow curve
  * (about-page.css). No reviews.
@@ -858,7 +836,7 @@ const SHOW_HELD = import.meta.env.DEV || import.meta.env.VITE_PREVIEW_CONTENT ==
  * script, everything is simply there.
  */
 function People() {
-  const { held, eyebrow, heading, paragraphs, photo } = page.people;
+  const { eyebrow, heading, paragraphs, photo } = page.people;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -866,11 +844,6 @@ function People() {
   useTrialReveal(frameRef);
   return (
     <section ref={sectionRef} className="abt-section abt-people" aria-labelledby={id}>
-      {held ? (
-        <p className="abt-held-note">
-          Held from the public site: awaiting KOMO’s approved team photograph.
-        </p>
-      ) : null}
       <div className="abt-people-intro">
         <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={paragraphs} />
       </div>
@@ -890,17 +863,6 @@ function People() {
   );
 }
 
-/** The fine line of At the basin's composition, in the stage's own units
-    (125 by 133, from -23, -8; the shape is 100 by 114.3 from 0, 0; the
-    circle's centre is 2, 102 and its radius 17: about-page.css). From a
-    dot above the shape's upper right it runs in one broad sweep over the
-    shape's top and down its left side, standing a little further off
-    where the shape falls away, then round the circle, 4 clear of it, to
-    end beneath the shape. */
-const BASIN_LINE =
-  "M86 -4C62 -9 28 -6 10 14C-3 28.4 -5 44 -5 58C-5 72 -19 78 -19 100A21 21 0 0 0 20.2 112.5";
-const BASIN_DOT = { x: 86, y: -4, r: 0.9 };
-
 /**
  * At the basin, The Intimate Ritual (V1.0, About Us V3.0, 02.04): the
  * words beside one composition of two photographs.
@@ -912,18 +874,16 @@ const BASIN_DOT = { x: 86, y: -4, r: 0.9 };
  *
  * The composition (.abt-basin-media) is one stage of fixed proportions:
  * the therapist's hands at the basin in a large irregular organic shape
- * (a mask), a close view of falling water in a circle over its lower
- * left, and the line, drawn over the stage. The line and its dot are
- * decoration (hidden from assistive technology); nothing here takes
- * focus but the link.
+ * (a mask). The circle of falling water and the fine line round it were
+ * removed (the owner, 16 December 2026). Nothing here takes focus but
+ * the link.
  *
  * Two entrances, each once, as it comes into view (useTrialReveal): the
- * words and the link; and the composition (the shape, the circle, the
- * dot, then the line). With reduced motion, or without the script,
+ * words and the link; and the photograph in its shape. With reduced motion, or without the script,
  * everything is simply there.
  */
 function Basin() {
-  const { eyebrow, heading, paragraphs, link, photo, detail } = page.basin;
+  const { eyebrow, heading, paragraphs, link, photo } = page.basin;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
@@ -942,16 +902,6 @@ function Basin() {
           <div className="abt-basin-shape">
             <Photo photo={photo} sizes={SIZES.basin} className="abt-basin-photo" />
           </div>
-          <Photo photo={detail} sizes={SIZES.basinDetail} className="abt-basin-detail" />
-          <svg
-            className="abt-basin-line"
-            viewBox="-23 -8 125 133"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d={BASIN_LINE} />
-            <circle cx={BASIN_DOT.x} cy={BASIN_DOT.y} r={BASIN_DOT.r} />
-          </svg>
         </div>
       </div>
     </section>
