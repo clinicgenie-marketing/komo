@@ -412,6 +412,15 @@ export const images = {
       alt: "A KOMO consultant holds the scalp camera to the top of a guest's hair",
       placeholder: false,
     },
+    // /about/, Our people: the team photograph (supplied 16 December
+    // 2026): seven of the team in an outlet corridor, in uniform and
+    // aprons, making heart shapes with their hands, all in matching latte-toned
+    // masks but the one in front. 1536 by 1024.
+    team: {
+      src: "/images/about/team.jpg",
+      alt: "KOMO's team stand together in a bright outlet corridor, several in KOMO aprons, making heart shapes with their hands",
+      placeholder: false,
+    },
     // /about/, the two botanical still lifes that stand on the cream in
     // place of the leaf grounds (the owner, 11 December 2026): cut-outs
     // with a transparent ground, trimmed to their visible edges and

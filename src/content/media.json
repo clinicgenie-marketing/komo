@@ -634,6 +634,34 @@
       ]
     ]
   },
+  "/images/about/team.jpg": {
+    "width": 1536,
+    "height": 1024,
+    "color": "#d8c8c8",
+    "hash": "90f32086",
+    "webp": [
+      [
+        480,
+        "/media/team-480.90f32086.webp"
+      ],
+      [
+        768,
+        "/media/team-768.90f32086.webp"
+      ],
+      [
+        1024,
+        "/media/team-1024.90f32086.webp"
+      ],
+      [
+        1440,
+        "/media/team-1440.90f32086.webp"
+      ],
+      [
+        1536,
+        "/media/team-1536.90f32086.webp"
+      ]
+    ]
+  },
   "/images/about/botanical-beaker.png": {
     "width": 1408,
     "height": 1012,

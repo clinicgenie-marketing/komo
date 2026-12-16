@@ -122,6 +122,8 @@ export const sources = [
   { src: "/images/about/lens-camera.png", profile: "thumb" },
   // /about/ the two botanical still lifes on the cream (cut-outs with a
   // transparent ground: src/content/images.ts).
+  // /about/ Our people: the team photograph, from edge to edge of the screen.
+  { src: "/images/about/team.jpg", profile: "scene" },
   { src: "/images/about/botanical-beaker.png", profile: "card" },
   { src: "/images/about/botanical-bowls.png", profile: "thumb" },
   // The homepage product range's corner: a bunch of leaves (generated 11

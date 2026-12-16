@@ -286,10 +286,15 @@ export const aboutPage = {
       "A visit to KOMO begins with a conversation. Our consultants take time to hear your concerns, discuss what they observe and explain the care options available to you.",
       "From your initial consultation to the experience at the basin, the focus is on making the process clear and giving you space to ask questions and share what matters to you.",
     ],
-    // The team photograph: none until KOMO supplies it (above). While it
-    // is null the frame holds a labelled placeholder where held sections
-    // are shown for review, and nothing at all in a public build.
-    photo: null as AboutPhoto | null,
+    // The team photograph (supplied 16 December 2026). The wide frame
+    // (about 2.4:1) keeps the upper part of the 3:2 photograph, so every
+    // face and the hands' heart shapes stay in; phones (4:3) see nearly
+    // all of it.
+    photo: {
+      image: images.about.team,
+      focus: "50% 22%",
+      mobileFocus: "50% 30%",
+    } as AboutPhoto | null,
   },
 
   meet: {

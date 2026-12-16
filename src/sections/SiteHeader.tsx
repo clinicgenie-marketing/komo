@@ -604,11 +604,11 @@ export function SiteHeader() {
                 >
                   <a
                     className="menu-link"
-                    {...(link.disabled && !PREVIEW_LINKS
+                    {...(link.locked || (link.disabled && !PREVIEW_LINKS)
                       ? { "aria-disabled": true, "data-pending": link.href }
                       : menuLinkProps(link.href))}
                     onClick={
-                      (!link.disabled || PREVIEW_LINKS) && isLive(link.href)
+                      !link.locked && (!link.disabled || PREVIEW_LINKS) && isLive(link.href)
                         ? () => setPanel(null)
                         : undefined
                     }
@@ -621,8 +621,12 @@ export function SiteHeader() {
                         <li key={child.href}>
                           <a
                             className="menu-sublink"
-                            {...menuLinkProps(child.href)}
-                            onClick={isLive(child.href) ? () => setPanel(null) : undefined}
+                            {...(child.locked
+                              ? { "aria-disabled": true, "data-pending": child.href }
+                              : menuLinkProps(child.href))}
+                            onClick={
+                              !child.locked && isLive(child.href) ? () => setPanel(null) : undefined
+                            }
                           >
                             {child.label}
                           </a>
