@@ -204,13 +204,12 @@
 }
 
 /* The headline (a paragraph: the page's H1 is the eyebrow above it): the
-   site's display face and weight, oversized. Its two phrases are a line
-   each wherever the second fits (About.tsx); narrower, they wrap as
-   ordinary words. */
+   site's display face and weight, at the size of the other pages' hero
+   titles (first-invitation.css .fvi-title, index.css .page-hero-title). */
 .abt-hero-title {
   color: var(--green);
   font-family: "Manrope", sans-serif;
-  font-size: clamp(34px, min(6.6vw, 11.5svh), 108px);
+  font-size: clamp(34px, min(4.4vw, 8.6svh), 72px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
   line-height: var(--leading-display);
