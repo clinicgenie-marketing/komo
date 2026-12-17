@@ -5720,7 +5720,7 @@ a.outlet-map:focus-visible {
 /* KOMO's social accounts (src/components/SocialLinks.tsx): a row of
    round icon links. Colours from the context: on the footer's green, soft
    cream glyphs in a fine cream ring; elsewhere, the page's green. */
-.social-links {
+.follow-row {
   --social-ink: var(--green);
   --social-ring: rgb(from var(--green) r g b / 0.22);
   --social-fill: rgb(from var(--green) r g b / 0.08);
@@ -5732,7 +5732,7 @@ a.outlet-map:focus-visible {
   padding: 0;
 }
 
-.social-link {
+.follow-link {
   align-items: center;
   border: 1px solid var(--social-ring);
   border-radius: 999px;
@@ -5746,22 +5746,22 @@ a.outlet-map:focus-visible {
   width: 40px;
 }
 
-.social-link:hover {
+.follow-link:hover {
   background: var(--social-fill);
   border-color: var(--social-ink);
 }
 
-.social-link:focus-visible {
+.follow-link:focus-visible {
   outline: 2px solid var(--social-ink);
   outline-offset: 3px;
 }
 
-.social-mark {
+.follow-mark {
   height: 17px;
   width: 17px;
 }
 
-.footer-social {
+.footer-follow {
   --social-ink: var(--soft-cream, var(--cream));
   --social-ring: rgb(from var(--cream) r g b / 0.3);
   --social-fill: rgb(from var(--cream) r g b / 0.1);
@@ -6246,7 +6246,7 @@ a.outlet-map:focus-visible {
   margin-inline: auto;
 }
 
-.site-footer .footer-social {
+.site-footer .footer-follow {
   justify-content: center;
 }
 
@@ -6299,8 +6299,8 @@ a.outlet-map:focus-visible {
 }
 
 /* The Contact page shows the social icons just above the footer
-   (Contact.tsx, .fvp-social): not twice in a row. */
-main.fvp ~ .site-footer .footer-social {
+   (Contact.tsx, .fvp-follow): not twice in a row. */
+main.fvp ~ .site-footer .footer-follow {
   display: none;
 }
 

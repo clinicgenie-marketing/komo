@@ -641,9 +641,9 @@ export function ContactPage() {
           </div>
           {/* KOMO's social accounts (src/content/social.ts), beneath the
               other ways to get in touch (the owner's change list, item 3). */}
-          <div className="fvp-social">
+          <div className="fvp-follow">
             <p>{tr("Follow KOMO")}</p>
-            <SocialLinks className="fvp-social-links" />
+            <SocialLinks className="fvp-follow-row" />
           </div>
         </FinalRitual>
       </main>

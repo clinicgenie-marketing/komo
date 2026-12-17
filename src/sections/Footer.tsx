@@ -98,7 +98,7 @@ export function SiteFooter() {
           </a>
           <p className="footer-tagline">{FOOTER_TAGLINE}</p>
           {/* KOMO's social accounts (src/content/social.ts). */}
-          <SocialLinks className="footer-social" />
+          <SocialLinks className="footer-follow" />
         </div>
 
         <nav className="footer-nav" aria-label={ui.footerNav}>
