@@ -5572,23 +5572,69 @@ a.outlet-map:focus-visible {
   z-index: 1;
 }
 
+/* The panel: the site's soft sage mist (--color-muted), a large rounded
+   field like the photo frames, its stems faint in the corners. Solid
+   colour, no gradient. */
+.press-panel {
+  background: var(--color-muted);
+  border-radius: clamp(20px, 2.4vw, 32px);
+  isolation: isolate;
+  margin: 0 auto;
+  max-width: 1320px;
+  overflow: hidden;
+  padding: clamp(40px, 6vh, 68px) clamp(20px, 4vw, 64px) clamp(40px, 6vh, 64px);
+  position: relative;
+}
+
+.press-stem {
+  color: var(--green);
+  opacity: 0.09;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.press-stem-left {
+  left: clamp(-30px, -1.5vw, -10px);
+  top: clamp(-40px, -3vw, -16px);
+  width: clamp(60px, 6vw, 96px);
+}
+
+.press-stem-right {
+  bottom: clamp(-150px, -10vw, -60px);
+  right: clamp(-150px, -9vw, -50px);
+  width: clamp(160px, 18vw, 300px);
+}
+
 .press-heading {
-  font-size: clamp(22px, 2vw, 28px);
+  font-size: clamp(30px, 3vw, 44px);
   font-weight: 300;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
   text-wrap: balance;
 }
 
+.press-branch {
+  display: block;
+}
+
 .press-list {
-  border-top: 1px solid rgb(from var(--green) r g b / 0.16);
   display: grid;
-  gap: 28px clamp(20px, 2.6vw, 40px);
+  gap: 28px 0;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   list-style: none;
-  margin: clamp(24px, 3.4vh, 36px) auto 0;
+  margin: clamp(28px, 4vh, 44px) auto 0;
   max-width: 1240px;
-  padding: clamp(24px, 3.4vh, 36px) 0 0;
+  padding: 0;
+}
+
+/* Fine upright rules between the publications. */
+.press-list > li {
+  padding: 4px clamp(12px, 1.6vw, 24px);
+}
+
+.press-list > li + li {
+  border-left: 1px solid rgb(from var(--green) r g b / 0.18);
 }
 
 .press-item {
@@ -5631,6 +5677,15 @@ a.outlet-map:focus-visible {
 @media (max-width: 1023px) {
   .press-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Two columns: a rule only between the pair. */
+  .press-list > li + li {
+    border-left: 0;
+  }
+
+  .press-list > li:nth-child(even) {
+    border-left: 1px solid rgb(from var(--green) r g b / 0.18);
   }
 
   /* The fifth on its own row, centred. */
