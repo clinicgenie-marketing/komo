@@ -71,29 +71,26 @@
 }
 
 /* Within the page (OrchardTrials `closing={false}`, the homepage): the
-   ground is this section's alone, and the ivory of the section beneath
-   rises into the green as the same shallow curve, mirrored. */
+   ground is this section's alone, and its edges are straight, with no
+   ivory curve at the top or foot (the owner, 17 December 2026). */
 .trials--inline {
   /* The picture covers this section alone, with no edge inside it. */
   background:
-    linear-gradient(var(--trials-mist) 0, var(--trials-mist) 2px, transparent 6px) no-repeat,
     var(--closing-shade) 0 0 / 100% 100% no-repeat,
     var(--closing-image, none) center / cover no-repeat,
     var(--green);
-  margin-block: -1px;
-  padding-bottom: calc(var(--trials-rim) + clamp(64px, 10svh, 112px));
+  margin-block: 0;
+  padding-block: clamp(80px, 12svh, 136px);
 }
 
-.trials-foot-rim {
-  background: var(--trials-mist);
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  bottom: calc(var(--trials-rim) * -1);
-  height: calc(var(--trials-rim) * 2);
-  left: -12%;
-  pointer-events: none;
-  position: absolute;
-  right: -12%;
-  z-index: 0;
+.trials--inline::before {
+  content: none;
+}
+
+/* The water fades in from the very top: there is no curve to clear. */
+.trials--inline .trials-water {
+  -webkit-mask-image: linear-gradient(#000 0, #000 82%, transparent 96%);
+  mask-image: linear-gradient(#000 0, #000 82%, transparent 96%);
 }
 
 /* A soft veil of the footer's own deep green behind the photographs and

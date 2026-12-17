@@ -21,6 +21,7 @@
  * are not built yet render as plain text (src/content/routes.ts). Styles:
  * the form's, shared with /first-visit/ (src/styles/first-visit-page.css).
  * ------------------------------------------------------------------------- */
+import { SocialLinks } from "@/components/SocialLinks";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
 import { LazyMotion, domAnimation } from "motion/react";
@@ -41,7 +42,7 @@ import {
   outletOptions,
   serviceOptions,
 } from "@/content/contactPage";
-import { isZh } from "@/content/i18n";
+import { isZh, tr } from "@/content/i18n";
 import { linkProps } from "@/content/routes";
 import { SIZES, responsive } from "@/lib/media";
 import { FinalRitual } from "@/sections/FinalRitual";
@@ -637,6 +638,12 @@ export function ContactPage() {
                 </a>
               </li>
             </ul>
+          </div>
+          {/* KOMO's social accounts (src/content/social.ts), beneath the
+              other ways to get in touch (the owner's change list, item 3). */}
+          <div className="fvp-social">
+            <p>{tr("Follow KOMO")}</p>
+            <SocialLinks className="fvp-social-links" />
           </div>
         </FinalRitual>
       </main>

@@ -5513,6 +5513,57 @@ a.outlet-map:focus-visible {
   margin-top: 20px;
 }
 
+/* KOMO's social accounts (src/components/SocialLinks.tsx): a row of
+   round icon links. Colours from the context: on the footer's green, soft
+   cream glyphs in a fine cream ring; elsewhere, the page's green. */
+.social-links {
+  --social-ink: var(--green);
+  --social-ring: rgb(from var(--green) r g b / 0.22);
+  --social-fill: rgb(from var(--green) r g b / 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social-link {
+  align-items: center;
+  border: 1px solid var(--social-ring);
+  border-radius: 999px;
+  color: var(--social-ink);
+  display: inline-flex;
+  height: 40px;
+  justify-content: center;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+  width: 40px;
+}
+
+.social-link:hover {
+  background: var(--social-fill);
+  border-color: var(--social-ink);
+}
+
+.social-link:focus-visible {
+  outline: 2px solid var(--social-ink);
+  outline-offset: 3px;
+}
+
+.social-mark {
+  height: 17px;
+  width: 17px;
+}
+
+.footer-social {
+  --social-ink: var(--soft-cream, var(--cream));
+  --social-ring: rgb(from var(--cream) r g b / 0.3);
+  --social-fill: rgb(from var(--cream) r g b / 0.1);
+  margin-top: 22px;
+}
+
 .footer-nav {
   border-top: 1px solid rgb(from var(--cream) r g b / 0.18);
   display: grid;
@@ -5969,6 +6020,72 @@ a.outlet-map:focus-visible {
   .site-footer .footer-group + .footer-group:not([data-wide]) {
     margin-top: 24px;
   }
+}
+
+/* The footer's brand, centred (the owner, 17 December 2026): the KOMO
+   wordmark, "Singapore", the brand line and the social icons on one
+   centre line across the top, the link columns centred beneath. Last in
+   the footer's rules, so it holds at every width. */
+.site-footer .footer-identity {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / -1;
+  justify-self: center;
+  text-align: center;
+}
+
+.site-footer .footer-brand {
+  align-items: center;
+}
+
+.site-footer .footer-tagline {
+  margin-inline: auto;
+}
+
+.site-footer .footer-social {
+  justify-content: center;
+}
+
+@media (min-width: 761px) {
+  .site-footer .footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(40px, 5svh, 56px);
+  }
+
+  .site-footer .footer-nav {
+    border-top: 1px solid rgb(from var(--cream) r g b / 0.18);
+    justify-content: center;
+    padding-top: clamp(32px, 4svh, 44px);
+    text-align: center;
+  }
+
+  .site-footer .footer-base {
+    grid-column: 1;
+  }
+}
+
+/* Phones: the brand centred above the rule; the directory beneath keeps
+   its two columns, now centred too. */
+@media (max-width: 760px) {
+  .site-footer .footer-nav {
+    text-align: center;
+  }
+
+  /* Each column on its own centred row (two are left: About, Visit). */
+  .site-footer .footer-group {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer .footer-group ul {
+    justify-content: center;
+  }
+}
+
+/* The Contact page shows the social icons just above the footer
+   (Contact.tsx, .fvp-social): not twice in a row. */
+main.fvp ~ .site-footer .footer-social {
+  display: none;
 }
 
 /* ---------------------------------------------------------------------------
@@ -9363,29 +9480,9 @@ html[data-closing] .site-footer.site-footer {
     padding-block: 0;
   }
 
-  /* The top edge: the products' backdrop fades down into the photograph
-     as it slides in, so the two never meet at a hard line. On the
-     section, not the held view, so it slides away with the section's top
-     as the scroll lock takes hold. Above the photographs, beneath the
-     pane. */
-  .care::before {
-    background: linear-gradient(
-      var(--care-top) 0,
-      rgb(from var(--care-top) r g b / 0.72) 30%,
-      rgb(from var(--care-top) r g b / 0.28) 65%,
-      rgb(from var(--care-top) r g b / 0) 100%
-    );
-    content: "";
-    height: 22svh;
-    left: 0;
-    pointer-events: none;
-    position: absolute;
-    right: 0;
-    /* A little over the products section's foot, covering the faint line
-       where the two meet. */
-    top: -2px;
-    z-index: 1;
-  }
+  /* No fade over the photograph's top edge: the trial prices' green now
+     sits straight above it (the owner, 17 December 2026: the white
+     gradient that scrolled over the photograph is removed). */
 
   /* One row, at least a screen tall (taller where the pane needs it). The
      row carries the height and the frame is stretched to it: when the
@@ -10141,13 +10238,16 @@ html[data-closing] .site-footer.site-footer {
 }
 
 /* The footer's columns when a launch phase leaves fewer than three: one
-   column is centred, two share the width. */
+   column is centred, two sit side by side at the centre, under the
+   centred brand (the owner, 17 December 2026; they shared the width
+   before). */
 .site-footer .footer-nav:has(> .footer-group:only-child) {
   grid-template-columns: minmax(0, 1fr);
 }
 
 .site-footer .footer-nav:has(> .footer-group:first-child:nth-last-child(2)) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 240px));
+  justify-content: center;
 }
 
 /* ---------------------------------------------------------------------------

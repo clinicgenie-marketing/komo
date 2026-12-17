@@ -21,6 +21,7 @@
  *
  * Destinations: src/content/footer.ts.
  * ------------------------------------------------------------------------- */
+import { SocialLinks } from "@/components/SocialLinks";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { BackToTop } from "@/components/BackToTop";
 import { Motif } from "@/components/Motif";
@@ -96,6 +97,8 @@ export function SiteFooter() {
             </span>
           </a>
           <p className="footer-tagline">{FOOTER_TAGLINE}</p>
+          {/* KOMO's social accounts (src/content/social.ts). */}
+          <SocialLinks className="footer-social" />
         </div>
 
         <nav className="footer-nav" aria-label={ui.footerNav}>

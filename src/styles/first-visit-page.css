@@ -217,6 +217,29 @@
   padding: 0;
 }
 
+/* KOMO's social accounts, beneath the other ways to get in touch: cream
+   on the closing green (index.css, .social-links). */
+.fvp-social {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: clamp(20px, 3svh, 32px);
+}
+
+.fvp-social p {
+  color: rgb(from var(--cream) r g b / 0.86);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.fvp-social-links {
+  --social-ink: var(--soft-cream, var(--cream));
+  --social-ring: rgb(from var(--cream) r g b / 0.3);
+  --social-fill: rgb(from var(--cream) r g b / 0.1);
+  justify-content: center;
+}
+
 /* The closing section's own cream link (index.css .ritual-link), at a
    comfortable height for a finger. */
 .fvp-other .ritual-link {

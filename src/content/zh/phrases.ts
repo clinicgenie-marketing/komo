@@ -35,6 +35,8 @@ export default {
     "关于",
   "Our Team":
     "我们的团队",
+  "Follow KOMO":
+    "关注 KOMO",
   "Scalp Imaging":
     "头皮影像检测",
   "Visit":

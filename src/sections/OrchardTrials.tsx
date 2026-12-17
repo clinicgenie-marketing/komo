@@ -43,7 +43,7 @@ const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
  * `closing` (the default): the page's close, its ground running on into
  * the footer. False: a section within the page (the homepage, above The
  * KOMO experience, the owner, 17 December 2026): the same green ground,
- * sized to itself, with the ivory curve at its foot as well as its top.
+ * sized to itself, with straight edges (no ivory curve).
  */
 export function OrchardTrials({ closing = true }: { closing?: boolean }) {
   const id = useId();
@@ -110,7 +110,6 @@ export function OrchardTrials({ closing = true }: { closing?: boolean }) {
       data-header-tone="light"
     >
       <canvas className="trials-water" ref={waterRef} aria-hidden="true" />
-      {closing ? null : <span className="trials-foot-rim" aria-hidden="true" />}
       <div className="trials-inner">
         <header className="trials-head">
           <h2 className="trials-heading" id={`${id}-heading`}>
