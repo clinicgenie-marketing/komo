@@ -61,30 +61,35 @@ const PHOTO_SIZES = "(max-width: 1023px) 100vw, 140vw";
  * an edge of the frame uncovered (index.css, .care-photo). `y`: where the
  * spare height is cropped, if any (0 top, 1 bottom).
  *
+ * `x` (the owner, 17 December 2026): where the people are, 0 to 1 across
+ * the photograph. On desktop that point is placed a little right of the
+ * frame's middle (index.css, .care-photo), as near as the frame allows;
+ * this replaces `clear` there. Change `x` to move a photograph.
+ *
  * Phones and tablets: `stacked`, the crop (object-position) in the frame
  * there.
  */
-type Focus = { clear: number; y?: number; stacked: string };
+type Focus = { clear: number; x: number; y?: number; stacked: string };
 
 // Set for the photographs of 11 December 2026 (public/images/11 dec
 // update): Scanning, Discussion and Care moved across so the screen and
 // both faces stay in the frame.
 const FOCUS: Record<string, Focus> = {
   // The consultant with the scalp camera; the screen on the right.
-  Scanning: { clear: 0.31, stacked: "46% 40%" },
+  Scanning: { clear: 0.31, x: 0.43, stacked: "46% 40%" },
   // The consultant showing the guest her scalp image on a tablet; the palm
   // on the right.
-  Imaging: { clear: 0.24, y: 0.3, stacked: "50% 40%" },
+  Imaging: { clear: 0.24, x: 0.53, y: 0.3, stacked: "50% 40%" },
   // The consultant leaning in, the guest writing on the right.
-  Discussion: { clear: 0.26, stacked: "48% 40%" },
+  Discussion: { clear: 0.26, x: 0.5, stacked: "48% 40%" },
   // The guest's face at the basin and the therapist's hands.
-  Cleansing: { clear: 0.33, stacked: "56% 40%" },
+  Cleansing: { clear: 0.33, x: 0.55, stacked: "56% 40%" },
   // The gua sha in the therapist's hands, over the eye pillow.
-  Massage: { clear: 0.3, stacked: "52% 40%" },
+  Massage: { clear: 0.3, x: 0.52, stacked: "52% 40%" },
   // The hand on the bottle and the guest's face.
-  Care: { clear: 0.34, stacked: "58% 40%" },
+  Care: { clear: 0.34, x: 0.55, stacked: "58% 40%" },
 };
-const DEFAULT_FOCUS: Focus = { clear: 0.3, stacked: "50% 50%" };
+const DEFAULT_FOCUS: Focus = { clear: 0.3, x: 0.5, stacked: "50% 50%" };
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
@@ -374,6 +379,7 @@ export function CareJourney() {
                       {
                         "--care-ratio": entry ? entry.width / entry.height : 16 / 9,
                         "--care-clear": focus.clear,
+                        "--care-x": focus.x,
                         "--care-y": focus.y ?? 0.4,
                         "--care-focus-stacked": focus.stacked,
                       } as CSSProperties
