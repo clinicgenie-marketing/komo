@@ -6022,16 +6022,15 @@ a.outlet-map:focus-visible {
   }
 }
 
-/* The footer's brand, centred (the owner, 17 December 2026): the KOMO
-   wordmark, "Singapore", the brand line and the social icons on one
-   centre line across the top, the link columns centred beneath. Last in
-   the footer's rules, so it holds at every width. */
+/* The footer's brand, centred on its own axis (the owner, 17 December
+   2026): the KOMO wordmark, "Singapore", the brand line and the social
+   icons on one centre line. On desktop (1024px and up) the block keeps
+   its place on the left, beside About and Visit, as before; narrower, it
+   sits centred above them. Last in the footer's rules, so it holds. */
 .site-footer .footer-identity {
   align-items: center;
   display: flex;
   flex-direction: column;
-  grid-column: 1 / -1;
-  justify-self: center;
   text-align: center;
 }
 
@@ -6047,7 +6046,20 @@ a.outlet-map:focus-visible {
   justify-content: center;
 }
 
-@media (min-width: 761px) {
+@media (max-width: 1023px) {
+  .site-footer .footer-identity {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer .footer-identity {
+    justify-self: start;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1023px) {
   .site-footer .footer-inner {
     grid-template-columns: minmax(0, 1fr);
     row-gap: clamp(40px, 5svh, 56px);
@@ -10248,6 +10260,14 @@ html[data-closing] .site-footer.site-footer {
 .site-footer .footer-nav:has(> .footer-group:first-child:nth-last-child(2)) {
   grid-template-columns: repeat(2, minmax(0, 240px));
   justify-content: center;
+}
+
+/* Desktop: beside the brand, the two share the width, as before. */
+@media (min-width: 1024px) {
+  .site-footer .footer-nav:has(> .footer-group:first-child:nth-last-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: normal;
+  }
 }
 
 /* ---------------------------------------------------------------------------
