@@ -77,11 +77,14 @@ export const aboutPage = {
     // The page's one H1, set as the eyebrow (shown in capitals by the
     // eyebrow style). Hero copy from the owner, 16 December 2026.
     h1: "About KOMO Wellness Singapore",
-    // The large line beneath it: a paragraph, not a second H1.
-    headline: "For your scalp, your hair and a little time to yourself.",
+    // The large line beneath it: a paragraph, not a second H1. Its two
+    // lines, as the owner set them (17 December 2026: "For" dropped, two
+    // lines).
+    headline: ["Your scalp, your hair", "and a little time to yourself."],
+    // One paragraph (the owner, 17 December 2026: the second sentence
+    // moved up to follow the first).
     paragraphs: [
-      "Founded in Singapore, KOMO Wellness specialises in scalp treatments, hair care and head spa experiences.",
-      "We bring together AI scalp imaging, botanical ingredients and the gentle rhythm of massage.",
+      "Founded in Singapore, KOMO Wellness specialises in scalp treatments, hair care and head spa experiences. We bring together AI scalp imaging, botanical ingredients and the gentle rhythm of massage.",
     ],
     // The consultant beside a guest as she writes. Wide screens show the
     // whole width as a panorama (2.4:1; a little is cropped above and
@@ -170,8 +173,8 @@ export const aboutPage = {
         photo: { image: images.about.pillarVitality },
       },
     ] as AboutPillar[],
-    /** The original KOMO philosophy line, word for word. */
-    tagline: "Where Science Meets Refinement",
+    // The closing line "Where Science Meets Refinement" was removed here
+    // (the owner, 17 December 2026); the footer keeps it.
   },
 
   /**

@@ -71,6 +71,7 @@ import { orchardWhatsAppHref } from "@/content/contact";
 import {
   Fragment,
   useId,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -119,10 +120,8 @@ const STORY_LEAF = images.about.botanicalBeaker;
     .abt-pillar-words). */
 const DOT_GAP = 24;
 
-/** The Living Circle's line: how far it runs out past the composition on
-    each side, as a share of the page's side padding, and how far from a
-    portrait's edge its dot sits, in px. */
-const ORBIT_BLEED = 0.5;
+/** The Living Circle's line: how far from a portrait's edge its dot
+    sits, in px. */
 const ORBIT_DOT_GAP = 16;
 
 // The waves here (under the pillars, under the two details) are the site's
@@ -224,12 +223,37 @@ function Photo({
  */
 function Hero() {
   const { h1, headline, paragraphs, photo } = page.hero;
-  // The headline's phrases (it breaks after its comma): each holds
-  // together as a line where the screen is wide enough. The words are
-  // unchanged.
-  const phrases = headline
-    .split(", ")
-    .map((phrase, index, all) => (index < all.length - 1 ? `${phrase},` : phrase));
+  const photoRef = useRef<HTMLElement>(null);
+
+  // The photograph's parallax: as the page scrolls, the picture moves a
+  // little slower than its frame (about-page.css, .abt-hero-photo img and
+  // --abt-shift: -1 as the frame enters at the screen's foot, 1 as it
+  // leaves at the top). Not with reduced motion.
+  useEffect(() => {
+    const figure = photoRef.current;
+    if (!figure || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = figure.getBoundingClientRect();
+      const view = window.innerHeight;
+      if (rect.bottom < 0 || rect.top > view) return;
+      const progress = (view - rect.top) / (view + rect.height);
+      figure.style.setProperty("--abt-shift", (progress * 2 - 1).toFixed(4));
+    };
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", request);
+      window.removeEventListener("resize", request);
+    };
+  }, []);
+
   return (
     <section className="abt-hero" aria-labelledby="abt-h1" data-header-tone="dark">
       <div
@@ -248,10 +272,10 @@ function Hero() {
           {h1}
         </h1>
         <p className="abt-hero-title">
-          {phrases.map((phrase, index) => (
-            <Fragment key={phrase}>
+          {headline.map((line, index) => (
+            <Fragment key={line}>
               {index > 0 && " "}
-              <span>{phrase}</span>
+              <span>{line}</span>
             </Fragment>
           ))}
         </p>
@@ -261,7 +285,13 @@ function Hero() {
           </p>
         ))}
       </div>
-      <Photo photo={photo} sizes={SIZES.hero} className="abt-hero-photo" lead />
+      <Photo
+        photo={photo}
+        sizes={SIZES.hero}
+        className="abt-hero-photo"
+        figureRef={photoRef}
+        lead
+      />
     </section>
   );
 }
@@ -341,23 +371,24 @@ type Orbit = {
 };
 
 /**
- * The ellipse through the four portraits' centres (two rows of two, set
- * symmetrically), `rx` wide from its centre, and the place of each dot: on
- * the line, ORBIT_DOT_GAP clear of its portrait, on the side towards the
- * top (upper portraits) or the foot (lower portraits) of the ellipse.
+ * The circle through the four portraits' centres (two rows of two, set
+ * symmetrically on its diagonals: the owner, 17 December 2026, in place
+ * of the earlier wide ellipse), and the place of each dot: on the line,
+ * ORBIT_DOT_GAP clear of its portrait, on the side towards the top (upper
+ * portraits) or the foot (lower portraits) of the circle.
  */
 function orbitFor(
   width: number,
   height: number,
   portraits: { x: number; y: number; r: number }[],
-  rx: number,
 ): Orbit | null {
   const cx = portraits.reduce((sum, { x }) => sum + x, 0) / portraits.length;
   const cy = portraits.reduce((sum, { y }) => sum + y, 0) / portraits.length;
   const dx = Math.abs(portraits[0].x - cx);
   const dy = Math.abs(portraits[0].y - cy);
-  if (!dy || dx >= rx) return null;
-  const ry = dy / Math.sqrt(1 - (dx / rx) ** 2);
+  if (!dx || !dy) return null;
+  const rx = Math.hypot(dx, dy);
+  const ry = rx;
   const dots = portraits.map(({ x, y, r }) => {
     // Along the line from the portrait's centre towards the ellipse's top
     // or foot, to the first point clear of the portrait.
@@ -422,9 +453,8 @@ function Pillars({
       if (!photos.length || !box.width) return;
       const rects = photos.map((photo) => photo.getBoundingClientRect());
 
-      // Round the circle: one ellipse, and no waves.
+      // Round the circle: one circle, and no waves.
       if (getComputedStyle(stage).display === "grid" && rects.length === 4) {
-        const pad = section ? parseFloat(getComputedStyle(section).paddingLeft) || 0 : 0;
         setWaves([]);
         setOrbit(
           orbitFor(
@@ -435,7 +465,6 @@ function Pillars({
               y: rect.top - box.top + rect.height / 2,
               r: rect.width / 2,
             })),
-            box.width / 2 + pad * ORBIT_BLEED,
           ),
         );
         return;
@@ -679,14 +708,12 @@ function Story() {
  * is simply there.
  */
 function Philosophy() {
-  const { eyebrow, heading, paragraphs, pillars, tagline } = page.philosophy;
+  const { eyebrow, heading, paragraphs, pillars } = page.philosophy;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const pillarsRef = useRef<HTMLDivElement>(null);
-  const closingRef = useRef<HTMLDivElement>(null);
   useTrialReveal(sectionRef);
   useTrialReveal(pillarsRef);
-  useTrialReveal(closingRef);
   return (
     <section ref={sectionRef} className="abt-section abt-philosophy" aria-labelledby={id}>
       <div className="abt-circle">
@@ -703,9 +730,6 @@ function Philosophy() {
           <Motif name="branch" className="abt-circle-branch" />
         </div>
         <Pillars pillars={pillars} stageRef={pillarsRef} />
-      </div>
-      <div className="abt-closing" ref={closingRef}>
-        <p className="abt-tagline">{tagline}</p>
       </div>
     </section>
   );
