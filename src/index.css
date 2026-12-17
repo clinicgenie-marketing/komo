@@ -5513,6 +5513,104 @@ a.outlet-map:focus-visible {
   margin-top: 20px;
 }
 
+/* As featured in (src/sections/MediaMentions.tsx): a slim strip on the
+   reviews' ivory, between them and the closing invitation. The names in
+   the heading face, light; each award beneath, quieter. A fine rule
+   above the list; no cards or boxes. */
+.press {
+  background: var(--warm-ivory);
+  color: var(--green);
+  /* The reviews' own foot gives the space above. */
+  margin-top: -1px;
+  padding: 0 var(--pad) clamp(56px, 9vh, 104px);
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+.press-heading {
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.press-list {
+  border-top: 1px solid rgb(from var(--green) r g b / 0.16);
+  display: grid;
+  gap: 28px clamp(20px, 2.6vw, 40px);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  margin: clamp(24px, 3.4vh, 36px) auto 0;
+  max-width: 1240px;
+  padding: clamp(24px, 3.4vh, 36px) 0 0;
+}
+
+.press-item {
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.press-name {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(17px, 1.3vw, 19px);
+  font-weight: 400;
+  line-height: 1.3;
+  text-wrap: balance;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.25s ease;
+}
+
+.press-item:hover .press-name,
+.press-item:focus-visible .press-name {
+  text-decoration-color: currentColor;
+}
+
+.press-item:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 6px;
+}
+
+.press-mention {
+  color: rgb(from var(--green) r g b / 0.78);
+  font-size: 13px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+@media (max-width: 1023px) {
+  .press-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The fifth on its own row, centred. */
+  .press-list > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: 50%;
+  }
+}
+
+@media (max-width: 600px) {
+  .press-list {
+    gap: 22px 16px;
+  }
+
+  .press-name {
+    font-size: 16px;
+  }
+
+  .press-mention {
+    font-size: 12px;
+  }
+}
+
 /* KOMO's social accounts (src/components/SocialLinks.tsx): a row of
    round icon links. Colours from the context: on the footer's green, soft
    cream glyphs in a fine cream ring; elsewhere, the page's green. */

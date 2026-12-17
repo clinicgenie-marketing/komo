@@ -6,6 +6,7 @@
  * Feature" render without links for now; `href` keeps each existing
  * destination ready (unconfirmed where marked).
  */
+import { pressMentions } from "@/content/press";
 import { localise, tr } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 
@@ -37,8 +38,8 @@ export const categories: { id: SessionCategory; label: string }[] = [
   { id: "spa", label: "Head spa" },
 ];
 
-// The award feature URL is unconfirmed.
-const AWARD_FEATURE_URL: string | null = null;
+// The award feature (the owner's change list, 16 December 2026).
+const AWARD_FEATURE_URL: string | null = pressMentions[0].href;
 
 export const sessions: Session[] = [
   {

@@ -6,6 +6,7 @@ import { SessionsAndRange } from "@/sections/SessionsAndRange";
 import { CareJourney } from "@/sections/CareJourney";
 import { Outlets } from "@/sections/Outlets";
 import { Reviews } from "@/sections/Reviews";
+import { MediaMentions } from "@/sections/MediaMentions";
 import { OrchardTrials } from "@/sections/OrchardTrials";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
@@ -53,6 +54,8 @@ export default function App() {
         <CareJourney />
         <Outlets />
         <Reviews />
+        {/* As featured in (the owner, 17 December 2026). */}
+        <MediaMentions />
         {/* The page's close: The Final Ritual with the About page's own
             invitation (the owner, 17 December 2026). */}
         <FinalRitual invitation={aboutPage.closing} />

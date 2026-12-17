@@ -33,6 +33,7 @@
  * `entry` in src/content/launch.ts. Optional parts (hotspots,
  * supporting photographs, options, comparison) are simply left out.
  */
+import { PRESS_AWARDS, type PressAward } from "@/content/press";
 import { localise } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 import { orchardTrialRequest, orchardTrials, signatureTrial } from "@/content/orchardTrials";
@@ -118,6 +119,8 @@ export type IndividualTreatment = {
     title: string;
     intro: string;
     cta: TreatmentCta;
+    /** An award or press note under the button (src/content/press.ts). */
+    award?: PressAward;
     photo: TreatmentPhoto;
   };
   /** 03.02 */
@@ -351,6 +354,7 @@ export const individualTreatments = {
       // The sheet's description, its first paragraph.
       intro: menuSession(WATERFALL).description[0],
       cta: { label: "Get my S$58 Waterfall voucher", href: VOUCHER_DESTINATION },
+      award: PRESS_AWARDS.waterfall,
       // Warm water falling onto the guest's hair at the basin.
       photo: { image: images.sessions.waterfall, focus: "60% 45%", mobileFocus: "62% 45%" },
     },
@@ -496,6 +500,7 @@ export const advancedScalpCare: IndividualTreatment = {
     intro:
       "Based on your scalp’s condition, one focused solution is selected from four advanced directions and built into a single advanced protocol.",
     cta: { label: "Get my S$88 Advanced voucher", href: VOUCHER_DESTINATION },
+    award: PRESS_AWARDS.advanced,
     // Scalp essence applied along the parting with a fine airbrush.
     photo: { image: images.sessions.advanced, focus: "55% 45%", mobileFocus: "55% 45%" },
   },

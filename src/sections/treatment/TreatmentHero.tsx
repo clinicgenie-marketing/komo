@@ -29,6 +29,16 @@ export function TreatmentHero({ hero }: { hero: IndividualTreatment["hero"] }) {
       <a className="session-request" {...linkProps(hero.cta.href)}>
         {hero.cta.label} <Arrow />
       </a>
+      {/* An award or press note under the button, where one is listed
+          (src/content/press.ts). */}
+      {hero.award ? (
+        <p className="tt-award">
+          {hero.award.text}{" "}
+          <a href={hero.award.href} target="_blank" rel="noopener noreferrer">
+            {hero.award.label}
+          </a>
+        </p>
+      ) : null}
     </SplitHero>
   );
 }

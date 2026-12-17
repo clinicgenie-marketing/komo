@@ -1282,3 +1282,21 @@ g[data-on] > .tt-spot-bridge {
     opacity 0.8s ease,
     translate 0.9s var(--tt-ease);
 }
+
+/* An award or press note under the hero's button (TreatmentHero.tsx,
+   src/content/press.ts): quiet, beneath the action, its link underlined. */
+.tt-award {
+  color: rgb(from var(--green) r g b / 0.8);
+  font-size: 14px;
+  line-height: 1.55;
+  margin-top: 16px;
+  max-width: 34em;
+}
+
+.tt-award a {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}

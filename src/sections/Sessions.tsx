@@ -130,8 +130,13 @@ function SessionPanel({
             ) : null}
             {session.award ? (
               <p className="session-award">
-                {session.award.text} {/* No destination yet (homepage only). */}
-                <a href={session.award.href ?? undefined}>{session.award.label}</a>
+                {session.award.text}{" "}
+                <a
+                  href={session.award.href ?? undefined}
+                  {...(session.award.href ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  {session.award.label}
+                </a>
               </p>
             ) : null}
             <div className="session-actions">
