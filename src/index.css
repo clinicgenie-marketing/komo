@@ -1538,10 +1538,24 @@
 }
 
 /* "Find my KOMO Trial" (the lined text link) with "from S$58" as a small
-   caption just under its underline. The row aligns to the top so the
-   button and the link stay level with the caption below. */
+   caption just under its underline. The two together are centred on the
+   button's height, in line with it (the owner, 17 December 2026). */
 .hero-copy .hero-actions {
-  align-items: flex-start;
+  align-items: center;
+}
+
+/* On desktop the link is only as tall as its words and underline, so the
+   link and the price together are the button's height and sit level with
+   it. */
+@media (min-width: 1024px) {
+  .hero-copy .hero-secondary-group .hero-secondary {
+    /* Room for its underline (0.8em under the words' middle). */
+    min-height: 32px;
+  }
+
+  .hero-copy .hero-secondary-group .hero-secondary-note {
+    margin-top: -2px;
+  }
 }
 
 .hero-secondary-note {

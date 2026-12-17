@@ -1019,6 +1019,14 @@
   }
 }
 
+/* More air between the circle and The KOMO approach (the owner, 17
+   December 2026): about 210px in all on a desktop screen. */
+@media (min-width: 1200px) {
+  .abt-section.abt-philosophy {
+    padding-bottom: clamp(72px, 10vh, 120px);
+  }
+}
+
 /* ---- The entrances, each once, as it comes into view (useTrialReveal).
    The words rise line by line (the shared rules at the foot of this
    file), the branch after them. The pillars rise one by one from Health
