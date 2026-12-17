@@ -1042,6 +1042,10 @@
    the left for the heading, the words and the close-ups (the owner, 17
    December 2026). 100% is the scene's width; 100vw the frame's. */
 @media (orientation: landscape), (min-width: 1101px) {
+  /* hero-2 the same (the owner, 17 December 2026): right-aligned, her
+     foam ran under the approach words; moved right with hero-3, which it
+     fades into. */
+  .hero-photo-second,
   .hero-photo-third {
     translate: max(0px, 0.7 * (100% - 100vw)) 0;
   }

@@ -587,6 +587,26 @@ export function Hero() {
         if (on) concerns.dataset.active = "";
         else delete concerns.dataset.active;
       };
+      // A safety net (the owner, 17 December 2026: coming back up, the
+      // left side sometimes stayed hidden). Once the entrance has played,
+      // anything of the block still hidden while hero-3 is on screen, and
+      // not on its way in, fades back in. Run on every scroll update inside
+      // hero-3 and once more just after arriving there.
+      let healLater: gsap.core.Tween | null = null;
+      const heal = () => {
+        if (!played || tl.time() < THIRD_IN || tl.time() >= CONCERNS_OUT) return;
+        if (reveal?.isActive()) return;
+        const hidden = [...presence, ...headEls, ...textEls, ...thumbEls].filter(
+          (el) => !gsap.isTweening(el) && parseFloat(getComputedStyle(el).opacity) < 0.99,
+        );
+        if (!hidden.length) return;
+        gsap.to(hidden, { autoAlpha: 1, y: 0, duration: 0.3, ease: "sine.out" });
+        gsap.set(thumbEls, { "--reveal": 1 });
+        gsap.set(spotEls, { autoAlpha: 1, scale: 1, "--ring": 1 });
+        gsap.set(tipEls, { autoAlpha: 1 });
+        gsap.set(lineEls, { "--draw": 1 });
+        for (const card of cardEls) card.dataset.revealed = "";
+      };
       tl.eventCallback("onUpdate", () => {
         syncFilm();
         syncLiving();
@@ -612,11 +632,16 @@ export function Hero() {
           ready = true;
         }
         const inThird = t >= THIRD_IN;
-        if (inThird === shown) return;
+        if (inThird === shown) {
+          if (inThird) heal();
+          return;
+        }
         shown = inThird;
         wait?.kill();
         wait = null;
         presenceFade?.kill();
+        healLater?.kill();
+        if (inThird) healLater = gsap.delayedCall(0.6, heal);
         if (inThird) {
           if (played) {
             // Returning: the completed layout, at once.
@@ -784,6 +809,7 @@ export function Hero() {
       onScroll();
       return () => {
         readyTimer?.kill();
+        healLater?.kill();
         flowObserver.disconnect();
         stage?.style.removeProperty("--hero-flow");
         stage?.style.removeProperty("--hero-rise");
