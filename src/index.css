@@ -472,28 +472,35 @@
   }
 }
 
-/* Call: filled, so it reads over photographs as well as plain grounds.
-   The primary button's colours (Deep Forest Green, linen icon, Olive Green
-   under the pointer); over dark grounds, the inverse (linen, green icon). */
+/* Call: the secondary glass, as Book Now wears it (glass tinted with
+   Botanical Mist, a fine Eucalyptus edge, a soft highlight along its top,
+   deep green icon), so it reads over photographs as well as plain grounds.
+   The tint deepens under the pointer; over dark grounds, linen with a
+   green icon. */
 .header-icon--call,
-.site-header .header-icon--call {
-  background: var(--green);
-  border-color: transparent;
-  box-shadow: 0 4px 14px rgb(from var(--green) r g b / 0.18);
-  color: var(--cream);
+.site-header .header-icon--call,
+.float-contact .header-icon--call {
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+  background: rgb(from var(--sage, #d8dfd0) r g b / 0.62);
+  border-color: rgb(from var(--accent-eucalyptus, #849581) r g b / 0.55);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 4px 14px rgb(from var(--green) r g b / 0.08);
+  color: var(--green);
   filter: none;
 }
 
 .header-icon--call:focus-visible {
-  border-color: transparent;
+  border-color: var(--green);
   outline-color: var(--green);
 }
 
 @media (hover: hover) {
   .header-icon--call:hover,
   .site-header .header-icon--call:hover {
-    background: var(--water-ritual, var(--green));
-    border-color: transparent;
+    background: rgb(from var(--sage, #d8dfd0) r g b / 0.9);
+    border-color: var(--accent-eucalyptus, #849581);
   }
 }
 
