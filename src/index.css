@@ -333,7 +333,10 @@
 /* Logos are single-colour SVG masks filled with currentColor, so each
    placement only needs a `color`. Sources: public/images/komo-*.svg */
 .wordmark {
-  aspect-ratio: 4335 / 1053;
+  /* The SVG's view box has 24 units of room on every side (the owner, 17
+     December 2026: the letters ran to its edge and the footer's showed
+     cropped). */
+  aspect-ratio: 4383 / 1101;
   background: currentColor;
   display: block;
   -webkit-mask: url("/images/brand/komo-wordmark.svg") center / contain no-repeat;
