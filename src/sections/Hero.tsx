@@ -126,7 +126,9 @@ function SoundToggle({ sectionRef }: { sectionRef: React.RefObject<HTMLElement |
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Scroll length of the sequence in svh; keep in step with --hero-scroll. */
+/** Length of the timeline, in its own units (the times above). The scroll
+    distance it is stretched over is --hero-scroll (index.css): 930svh at
+    full pace, shortened there by --hero-pace. */
 const TRACK = 930;
 /** Timeline point where hero-3 counts as settled (the concerns may begin):
     as its fade (267–327) completes, so the entrance plays by itself where

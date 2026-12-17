@@ -26,6 +26,8 @@ export type FooterLink = {
       and on the public site once the page is opened (routes.ts,
       publicLinks). */
   review?: boolean;
+  /** Left out in every build (routes.ts, publicLinks). */
+  hidden?: boolean;
 };
 /** `wide`: on phones the group spans the full width beneath the others,
     its links in a row (the Editorial Directory, 10 December 2026). */
@@ -39,20 +41,23 @@ const allFooterGroups: FooterGroup[] = [
       // (the owner, 11 December 2026). To open it, remove `disabled`.
       // "Treatments", as the header menu (the owner, 14 December 2026;
       // "All Services" before).
-      { label: "Treatments", href: "/treatments/", disabled: true },
+      // Phase 02: hidden from the footer (the owner, 17 December 2026), as
+      // are Scalp & Hair Concerns, Products & Ingredients and Scalp Imaging
+      // below. Remove `hidden` to list one again.
+      { label: "Treatments", href: "/treatments/", disabled: true, hidden: true },
       // The approved order (docs/content/KOMO_Homepage_Content.md,
       // Section 11). In private review (the Phase 2 build pack).
-      { label: "Scalp & Hair Concerns", href: "/scalp-hair-concerns/", review: true },
-      { label: "Products & Ingredients", href: "/products-and-ingredients/" }, // as Section 05
-      { label: "Guides", href: "/guides/" }, // UNCONFIRMED
+      { label: "Scalp & Hair Concerns", href: "/scalp-hair-concerns/", review: true, hidden: true },
+      { label: "Products & Ingredients", href: "/products-and-ingredients/", hidden: true }, // as Section 05
+      // "Guides" removed (the owner, 17 December 2026).
     ],
   },
   {
     title: "About",
     links: [
       { label: "About KOMO", href: "/about/" }, // header menu
-      { label: "Our Team", href: "/about/our-team/" }, // UNCONFIRMED
-      { label: "Scalp Imaging", href: "/about/scalp-imaging/" }, // as Section 04 (unconfirmed)
+      // "Our Team" removed (the owner, 17 December 2026).
+      { label: "Scalp Imaging", href: "/about/scalp-imaging/", hidden: true }, // as Section 04 (unconfirmed)
     ],
   },
   {

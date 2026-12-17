@@ -39,7 +39,13 @@ const PHOTO_SIZES = "(max-width: 719px) 92vw, (max-width: 1280px) 31vw, 380px";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
-export function OrchardTrials() {
+/**
+ * `closing` (the default): the page's close, its ground running on into
+ * the footer. False: a section within the page (the homepage, above The
+ * KOMO experience, the owner, 17 December 2026): the same green ground,
+ * sized to itself, with the ivory curve at its foot as well as its top.
+ */
+export function OrchardTrials({ closing = true }: { closing?: boolean }) {
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const waterRef = useRef<HTMLCanvasElement>(null);
@@ -52,7 +58,7 @@ export function OrchardTrials() {
   useEffect(() => {
     const section = sectionRef.current;
     const footer = document.querySelector<HTMLElement>(".site-footer");
-    if (!section || !footer) return;
+    if (!closing || !section || !footer) return;
     const root = document.documentElement;
     root.style.setProperty("--closing-image", `url("${mediaUrl(GROUND, 1672, 1)}")`);
     const size = () => {
@@ -73,7 +79,7 @@ export function OrchardTrials() {
         root.style.removeProperty(name),
       );
     };
-  }, []);
+  }, [closing]);
 
   // The Final Ritual's interactive water, over the green
   // (src/lib/waterRipple.ts): pointer movement draws ripples, a click or
@@ -91,14 +97,20 @@ export function OrchardTrials() {
 
   return (
     <section
-      className="trials trials-host"
+      className={closing ? "trials trials-host" : "trials trials-host trials--inline"}
       id="orchard-trials"
       ref={sectionRef}
+      style={
+        closing
+          ? undefined
+          : ({ "--closing-image": `url("${mediaUrl(GROUND, 1672, 1)}")` } as React.CSSProperties)
+      }
       aria-labelledby={`${id}-heading`}
       // Light header controls over the green.
       data-header-tone="light"
     >
       <canvas className="trials-water" ref={waterRef} aria-hidden="true" />
+      {closing ? null : <span className="trials-foot-rim" aria-hidden="true" />}
       <div className="trials-inner">
         <header className="trials-head">
           <h2 className="trials-heading" id={`${id}-heading`}>

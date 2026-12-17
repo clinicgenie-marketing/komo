@@ -942,11 +942,17 @@
  * scrubbed timeline in src/sections/Hero.tsx.
  * ------------------------------------------------------------------------- */
 :root {
-  /* Scroll distance of the sequence. Keep in step with TRACK in Hero.tsx. */
-  --hero-scroll: 930svh;
+  /* Scroll distance of the sequence. The timeline (Hero.tsx) runs in 930
+     units (TRACK) stretched over this distance, so every step keeps its
+     place in the sequence at any length. Shortened by 40 % (the owner,
+     17 December 2026; 930svh before): change the 0.6 here to lengthen or
+     shorten the whole hero, steam included. */
+  --hero-pace: 0.6;
+  --hero-scroll: calc(930svh * var(--hero-pace));
   /* How long Section 02's stage is held on screen over the hero's last
-     stretch (from before full steam cover until the steam has cleared). */
-  --steam-pin: 150svh;
+     stretch (from before full steam cover until the steam has cleared):
+     150 of the timeline's 930 units, at the same pace. */
+  --steam-pin: calc(150svh * var(--hero-pace));
   /* Lower edge of the hero copy; Section 02's heading settles on the same line. */
   --hero-copy-bottom: clamp(56px, 13svh, 150px);
 }

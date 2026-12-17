@@ -7,7 +7,9 @@ import { CareJourney } from "@/sections/CareJourney";
 import { Outlets } from "@/sections/Outlets";
 import { Reviews } from "@/sections/Reviews";
 import { OrchardTrials } from "@/sections/OrchardTrials";
+import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
+import { aboutPage } from "@/content/aboutPage";
 // 00 Header: shared with the other pages (src/sections/SiteHeader.tsx).
 import { SiteHeader } from "@/sections/SiteHeader";
 import { ui } from "@/content/ui";
@@ -45,12 +47,15 @@ export default function App() {
         <Hero />
         <Concerns />
         <SessionsAndRange />
+        {/* The trial prices, above The KOMO experience (the owner,
+            17 December 2026; the page's close before). */}
+        <OrchardTrials closing={false} />
         <CareJourney />
         <Outlets />
         <Reviews />
-        {/* The page's close. It replaces The Final Ritual
-            (src/sections/FinalRitual.tsx, kept but no longer mounted). */}
-        <OrchardTrials />
+        {/* The page's close: The Final Ritual with the About page's own
+            invitation (the owner, 17 December 2026). */}
+        <FinalRitual invitation={aboutPage.closing} />
       </main>
       <SiteFooter />
     </LazyMotion>

@@ -4,9 +4,8 @@
  * server only, never built for the live site (src/content/routes.ts,
  * POLICY_PREVIEW).
  *
- * A plain reading page: the shared header and footer, the H1, an internal
- * review frame (the brief's outstanding facts, set apart from the copy),
- * then the brief's public copy in one reading column. Text links only; no
+ * A plain reading page: the shared header and footer, the H1, then the
+ * brief's public copy in one reading column. Text links only; no
  * photograph and no entrance animation.
  *
  * Copy, links and review notes: src/content/policyPages.ts.
@@ -20,59 +19,6 @@ import { POLICY_PREVIEW, linkProps } from "@/content/routes";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
-
-function ReviewNote({ page }: { page: Page }) {
-  const { review } = page;
-  return (
-    <aside className="pol-review" aria-labelledby="pol-review-heading">
-      <p className="pol-review-label">Internal review note · private preview only</p>
-      <h2 className="pol-review-heading" id="pol-review-heading">
-        {page.id}: not approved for publication
-      </h2>
-      <p>{review.status}</p>
-      <p>{review.revision}</p>
-      <p>
-        <strong>{review.awaits}</strong>
-      </p>
-
-      <h3>Release dependencies</h3>
-      <ul>
-        {review.dependencies.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-
-      <h3>Required modules awaiting approved facts</h3>
-      {review.modules.map((module) => (
-        <dl key={module.module}>
-          <div>
-            <dt>Position</dt>
-            <dd>{module.position}</dd>
-          </div>
-          <div>
-            <dt>Proposed module</dt>
-            <dd>{module.module}</dd>
-          </div>
-          <div>
-            <dt>Dependency</dt>
-            <dd>{module.dependency}</dd>
-          </div>
-          <div>
-            <dt>Content needed</dt>
-            <dd>{module.needed}</dd>
-          </div>
-        </dl>
-      ))}
-
-      <h3>Notes for review</h3>
-      <ul>
-        {review.notes.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    </aside>
-  );
-}
 
 export function PolicyPage({ page }: { page: Page }) {
   // Defence in depth: these drafts are not build inputs, and render nothing
@@ -89,7 +35,9 @@ export function PolicyPage({ page }: { page: Page }) {
             {page.h1}
           </h1>
 
-          <ReviewNote page={page} />
+          {/* The internal review box (the brief's outstanding facts) is no
+              longer shown above the copy (the owner, 17 December 2026);
+              its notes stay in src/content/policyPages.ts. */}
 
           {page.sections.map((section) => (
             <section key={section.heading} className="pol-section">

@@ -25,8 +25,10 @@ export type MenuLink = {
   /** Never a link, in every build, the private preview included: shown as
       greyed text (the owner, 16 December 2026). */
   locked?: boolean;
+  /** Left out of the menu in every build (routes.ts, publicLinks). */
+  hidden?: boolean;
   /** Pages listed beneath it, smaller. */
-  children?: { label: string; href: string; review?: boolean; locked?: boolean }[];
+  children?: { label: string; href: string; review?: boolean; locked?: boolean; hidden?: boolean }[];
 };
 
 // Every item is shown; one whose page is not live yet is greyed and not a
@@ -35,7 +37,9 @@ export const menuLinks: MenuLink[] = publicLinks([
   {
     label: "Treatments",
     href: "/treatments/",
-    disabled: true,
+    // Greyed in every build, the private preview included (the owner,
+    // 17 December 2026); its four treatments beneath stay links.
+    locked: true,
     children: [
       { label: "Signature Scalp Care", href: "/treatments/scalp-care/signature/" },
       { label: "Advanced Scalp Care", href: "/treatments/scalp-care/advanced/" },
@@ -55,6 +59,9 @@ export const menuLinks: MenuLink[] = publicLinks([
     href: "/scalp-hair-concerns/",
     review: true,
     locked: true,
+    // Phase 02: off the menu (the owner, 17 December 2026), its two
+    // pages with it. Remove `hidden` to list it again.
+    hidden: true,
     children: [
       {
         label: "Oily Scalp & Buildup",
@@ -70,7 +77,13 @@ export const menuLinks: MenuLink[] = publicLinks([
       },
     ],
   },
-  { label: "Products & Ingredients", href: "/products-and-ingredients/", locked: true },
+  // Phase 02: off the menu (the owner, 17 December 2026).
+  {
+    label: "Products & Ingredients",
+    href: "/products-and-ingredients/",
+    locked: true,
+    hidden: true,
+  },
   { label: "Your First Visit", href: "/first-visit/" },
   {
     label: "About KOMO",
@@ -83,6 +96,8 @@ export const menuLinks: MenuLink[] = publicLinks([
         href: "/about/scalp-imaging/",
         review: true,
         locked: true,
+        // Phase 02: off the menu (the owner, 17 December 2026).
+        hidden: true,
       },
     ],
   },

@@ -70,6 +70,32 @@
   z-index: -1;
 }
 
+/* Within the page (OrchardTrials `closing={false}`, the homepage): the
+   ground is this section's alone, and the ivory of the section beneath
+   rises into the green as the same shallow curve, mirrored. */
+.trials--inline {
+  /* The picture covers this section alone, with no edge inside it. */
+  background:
+    linear-gradient(var(--trials-mist) 0, var(--trials-mist) 2px, transparent 6px) no-repeat,
+    var(--closing-shade) 0 0 / 100% 100% no-repeat,
+    var(--closing-image, none) center / cover no-repeat,
+    var(--green);
+  margin-block: -1px;
+  padding-bottom: calc(var(--trials-rim) + clamp(64px, 10svh, 112px));
+}
+
+.trials-foot-rim {
+  background: var(--trials-mist);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  bottom: calc(var(--trials-rim) * -1);
+  height: calc(var(--trials-rim) * 2);
+  left: -12%;
+  pointer-events: none;
+  position: absolute;
+  right: -12%;
+  z-index: 0;
+}
+
 /* A soft veil of the footer's own deep green behind the photographs and
    words, so no botanical detail competes with them. It is clear under the
    heading and thins to nothing at the foot: no edge, band or box. */

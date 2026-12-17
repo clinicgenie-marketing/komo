@@ -103,13 +103,13 @@ export function linkProps(href: string) {
     review, so the entry is shown only where the page is linked (the
     private preview, and the public site once the page is opened in
     src/content/launch.ts); the public navigation is unchanged until then. */
-type ListedLink = { href: string; review?: boolean; children?: ListedLink[] };
+type ListedLink = { href: string; review?: boolean; hidden?: boolean; children?: ListedLink[] };
 
 /** A list of links (a menu, a footer column). Every link is kept: one whose
     page is not live is shown disabled by linkProps. The exception is an
     entry marked `review`, left out until its page is linked. */
 export function publicLinks<T extends ListedLink>(links: T[]): T[] {
-  const shown = (link: ListedLink) => !link.review || isLive(link.href);
+  const shown = (link: ListedLink) => !link.hidden && (!link.review || isLive(link.href));
   return links
     .filter(shown)
     .map((link) => (link.children ? { ...link, children: link.children.filter(shown) } : link));
