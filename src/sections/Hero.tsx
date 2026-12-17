@@ -137,8 +137,14 @@ const THIRD_IN = 320;
 /** Timeline point where the steam begins; the scroll holds here until the
     three concern cards are in (see the hold in the timeline effect). */
 const STEAM_AT = 505;
+/** hero-3's timed animation (the heading, the three concerns, the reading
+    time before the steam) runs at this share of its designed length:
+    0.5 = twice as fast (the owner, 17 December 2026). 1 restores it. The
+    times written in the comments and code below are the designed ones. */
+const THIRD_PACE = 0.5;
+
 /** Reading time after the last card lands, before the steam may begin. */
-const READ_MS = 900;
+const READ_MS = 900 * THIRD_PACE;
 
 /** Length of each frame's fade, in svh of scroll. */
 const FADE = 60;
@@ -537,7 +543,7 @@ export function Hero() {
       let reveal: gsap.core.Timeline | null = null;
       const playReveal = () => {
         reveal?.kill();
-        reveal = buildReveal();
+        reveal = buildReveal().timeScale(1 / THIRD_PACE);
         reveal.eventCallback("onComplete", () => {
           played = true;
           readyTimer?.kill();
@@ -622,12 +628,12 @@ export function Hero() {
             presenceFade = gsap.to(headEls, {
               autoAlpha: 1,
               y: 0,
-              duration: 0.7,
-              delay: 0.95,
-              stagger: 0.1,
+              duration: 0.7 * THIRD_PACE,
+              delay: 0.95 * THIRD_PACE,
+              stagger: 0.1 * THIRD_PACE,
               ease: "power3.out",
             });
-            wait = gsap.delayedCall(1.5, () => {
+            wait = gsap.delayedCall(1.5 * THIRD_PACE, () => {
               if (tl.time() < CONCERNS_OUT) playReveal();
             });
           }
