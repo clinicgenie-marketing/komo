@@ -82,9 +82,13 @@ export const aboutPage = {
     // lines).
     headline: ["Your scalp, your hair", "and a little time to yourself."],
     // One paragraph (the owner, 17 December 2026: the second sentence
-    // moved up to follow the first).
-    paragraphs: [
-      "Founded in Singapore, KOMO Wellness specialises in scalp treatments, hair care and head spa experiences. We bring together AI scalp imaging, botanical ingredients and the gentle rhythm of massage.",
+    // moved up to follow the first), in the owner's three lines: "head spa"
+    // begins the second, "the gentle rhythm of massage." is the third.
+    // Wide screens keep these lines; narrower ones let it flow.
+    lead: [
+      "Founded in Singapore, KOMO Wellness specialises in scalp treatments, hair care and",
+      "head spa experiences. We bring together AI scalp imaging, botanical ingredients and",
+      "the gentle rhythm of massage.",
     ],
     // The consultant beside a guest as she writes. Wide screens show the
     // whole width as a panorama (2.4:1; a little is cropped above and

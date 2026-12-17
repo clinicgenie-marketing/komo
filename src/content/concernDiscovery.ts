@@ -120,7 +120,7 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
       "Washed this morning, heavy again by lunch. We know how tiring that feels. Tell us how soon the oil returns, and Oil Balancing, our gentle oily scalp treatment, can meet you there.",
     ],
     image: {
-      ...images.concerns.problemOily,
+      ...images.concerns.problemOilyGreen,
       alt: "Woman at a café table running her fingers through her hair roots, looking away",
     },
     focus: "50% 30%",

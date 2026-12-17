@@ -814,6 +814,30 @@
       ]
     ]
   },
+  "/images/scenes/problem-oily-roots-green.jpg": {
+    "width": 1152,
+    "height": 864,
+    "color": "#382818",
+    "hash": "8d7f4b6b",
+    "webp": [
+      [
+        480,
+        "/media/problem-oily-roots-green-480.8d7f4b6b.webp"
+      ],
+      [
+        768,
+        "/media/problem-oily-roots-green-768.8d7f4b6b.webp"
+      ],
+      [
+        1024,
+        "/media/problem-oily-roots-green-1024.8d7f4b6b.webp"
+      ],
+      [
+        1152,
+        "/media/problem-oily-roots-green-1152.8d7f4b6b.webp"
+      ]
+    ]
+  },
   "/images/scenes/problem-flaky-scalp.jpg": {
     "width": 1184,
     "height": 864,

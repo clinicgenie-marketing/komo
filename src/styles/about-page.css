@@ -248,6 +248,19 @@
   margin-top: clamp(20px, 3vh, 32px);
 }
 
+/* Its three lines (aboutPage.ts, hero.lead), kept where the screen is
+   wide enough; narrower screens let the paragraph flow. */
+@media (min-width: 1024px) {
+  .abt-hero-lead {
+    max-width: none;
+  }
+
+  .abt-hero-lead span {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
 /* The photograph: from one edge of the screen to the other (out through
    the hero's own side padding), with no corners or frame. About 2.6:1, a
    little shallower than the photograph itself (2.19:1), so both figures,
@@ -382,17 +395,17 @@
   }
 }
 
-/* The parallax (About.tsx, Hero): the picture is drawn 16% taller than
-   its frame and moves through that margin as the page scrolls, a little
-   slower than the frame (--abt-shift, -1 to 1). Still with reduced
-   motion. */
+/* The parallax (About.tsx, Hero): the picture is drawn 40% taller than
+   its frame and moves through that margin inside the arched frame as the
+   page scrolls, slower than the frame (--abt-shift, -1 to 1: 18% of the
+   frame's height up or down). Still with reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   .abt-hero-photo img {
-    height: 116%;
+    height: 140%;
     left: 0;
     position: absolute;
-    top: -8%;
-    translate: 0 calc(var(--abt-shift, 0) * 6%);
+    top: -20%;
+    translate: 0 calc(var(--abt-shift, 0) * 13%);
     will-change: translate;
   }
 }
@@ -675,6 +688,12 @@
   opacity: 1;
 }
 
+/* "Our philosophy" sits close above "Care in Harmony" (the owner, 17
+   December 2026). */
+.abt-philosophy .abt-eyebrow + .abt-title {
+  margin-top: 2px;
+}
+
 .abt-circle {
   margin-inline: auto;
   max-width: 1360px;
@@ -900,9 +919,11 @@
    portrait (right-aligned on the left, left-aligned on the right). The
    words and the gallery share one grid cell; the list stays one list. ---- */
 @media (min-width: 1200px) {
+  /* The faces drawn in towards the title (the owner, 17 December 2026):
+     a smaller circle, the portraits a larger share of it. */
   .abt-circle {
-    --abt-ring: clamp(560px, 50vw, 720px);
-    --abt-portrait: calc(var(--abt-ring) * 0.28);
+    --abt-ring: clamp(520px, 43vw, 620px);
+    --abt-portrait: calc(var(--abt-ring) * 0.32);
     display: grid;
     place-items: center;
   }

@@ -222,7 +222,7 @@ function Photo({
  * motion everything is simply there.
  */
 function Hero() {
-  const { h1, headline, paragraphs, photo } = page.hero;
+  const { h1, headline, lead, photo } = page.hero;
   const photoRef = useRef<HTMLElement>(null);
 
   // The photograph's parallax: as the page scrolls, the picture moves a
@@ -279,11 +279,14 @@ function Hero() {
             </Fragment>
           ))}
         </p>
-        {paragraphs.map((paragraph) => (
-          <p key={paragraph} className="abt-hero-lead">
-            {paragraph}
-          </p>
-        ))}
+        <p className="abt-hero-lead">
+          {lead.map((line, index) => (
+            <Fragment key={line}>
+              {index > 0 && " "}
+              <span>{line}</span>
+            </Fragment>
+          ))}
+        </p>
       </div>
       <Photo
         photo={photo}

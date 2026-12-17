@@ -138,6 +138,7 @@ export const sources = [
   // 02 What brings you to KOMO?: the Oil balance and Hair changes concerns,
   // and the Waterfall service on the Relaxation tab.
   { src: "/images/scenes/problem-oily-roots.jpg", profile: "scene" },
+  { src: "/images/scenes/problem-oily-roots-green.jpg", profile: "scene" },
   { src: "/images/scenes/problem-flaky-scalp.jpg", profile: "scene" },
   { src: "/images/scenes/problem-parting.jpg", profile: "scene" },
   { src: "/images/scenes/problem-dry-ends.jpg", profile: "scene" },

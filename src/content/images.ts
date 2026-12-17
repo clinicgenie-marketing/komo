@@ -220,6 +220,13 @@ export const images = {
       "scenes/problem-oily-roots.jpg",
       "A young woman in a cream suit sits at a café table with a coffee, one hand combing through her hair",
     ),
+    // The same café scene in the owner's new photograph (17 December 2026:
+    // a deep green top under the cream suit), for the oil balance tab of
+    // "What brings you to KOMO?" (concernDiscovery.ts). 1152px wide.
+    problemOilyGreen: komo(
+      "scenes/problem-oily-roots-green.jpg",
+      "A young woman in a cream suit sits at a café table, one hand combing through her hair",
+    ),
     problemFlaky: komo(
       "scenes/problem-flaky-scalp.jpg",
       "A man looks down at white flakes on the shoulder of his dark green shirt",
