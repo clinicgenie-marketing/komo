@@ -985,7 +985,9 @@
    so they stay on the hairline and basin for every crop. */
 .hero-scene {
   --ratio: 16 / 9;
-  --fx: 30%;
+  /* Right-aligned (the owner, 17 December 2026): a narrower window crops
+     the photographs' left side, under the words, and keeps their right. */
+  --fx: 100%;
   --fy: 50%;
   aspect-ratio: var(--ratio);
   left: var(--fx);
@@ -1031,6 +1033,18 @@
 .hero-photo-close {
   scale: var(--hero-close, 1.2);
   transform-origin: 68.3% 29.5%;
+}
+
+/* Desktop: the scene is right-aligned (.hero-scene, --fx 100%), which
+   suits hero-1 and hero-2, but hero-3's guest is in the middle of her
+   photograph and would slide under the concerns. hero-3 alone is moved
+   back to its earlier framing (as if --fx were 30%), keeping the space on
+   the left for the heading, the words and the close-ups (the owner, 17
+   December 2026). 100% is the scene's width; 100vw the frame's. */
+@media (orientation: landscape), (min-width: 1101px) {
+  .hero-photo-third {
+    translate: max(0px, 0.7 * (100% - 100vw)) 0;
+  }
 }
 
 /* Reduced motion: hero-3 and the concerns follow in normal flow. */
@@ -1439,8 +1453,12 @@
     top: 0;
   }
 
+  /* hero-2's words higher up (the owner, 17 December 2026): their top
+     about a seventh of the way down the screen, always clear of the
+     header bar. */
   .hero-approach {
-    bottom: calc(var(--hero-copy-bottom) + 10svh);
+    bottom: auto;
+    top: max(calc(var(--header-top) + var(--header-h) + 40px), 15svh);
   }
 
   /* hero-1 and hero-2 on hero-3's left margin (.hero-concern-list). */
@@ -9641,11 +9659,12 @@ html[data-closing] .site-footer.site-footer {
     --care-h: calc(var(--care-w) / var(--care-ratio, 1.78));
     bottom: auto;
     height: var(--care-h);
-    left: clamp(
-      100cqw - var(--care-w),
-      var(--care-edge) + var(--care-rail-w) + 24px - var(--care-clear, 0.3) * var(--care-w),
-      0px
-    );
+    /* Right-aligned (the owner, 17 December 2026): as the window
+       narrows, the photograph keeps its right edge and loses its left,
+       under the pane, so the guest on the right stays whole. (Earlier:
+       slid so --care-clear fell just right of the pane, which cut the
+       right side.) */
+    left: calc(100cqw - var(--care-w));
     /* (Preflight caps an image at its container's width.) */
     max-width: none;
     right: auto;
