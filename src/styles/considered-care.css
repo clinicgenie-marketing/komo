@@ -45,7 +45,9 @@
   display: block;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 45%;
+  /* Further right in the photograph (the owner, 17 December 2026), so
+     the guest sits further left in the frame, the consultant still in. */
+  object-position: 85% 45%;
   width: 100%;
 }
 

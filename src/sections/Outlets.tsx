@@ -432,8 +432,12 @@ export function Outlets({
                   onClick={() => selectOutlet(item.id)}
                   onKeyDown={onTabKey}
                 >
-                  <span className="outlet-tab-name">{name}</span>
-                  {note ? <span className="outlet-tab-note">{note}</span> : null}
+                  {/* The note sits above the name (index.css), so every
+                      outlet's name lies on one line. */}
+                  <span className="outlet-tab-name">
+                    {note ? <span className="outlet-tab-note">{note}</span> : null}
+                    {name}
+                  </span>
                 </button>
               );
             })}

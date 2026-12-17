@@ -4147,17 +4147,23 @@ h3.visit-copy {
   translate: 0 10px;
 }
 
-/* Great World: quieter than the open outlets, "Coming soon" beneath. */
-.outlet-tab[data-soon] .outlet-tab-name {
-  font-size: 0.9em;
+/* Great World: its name on the same line and at the same size as the
+   open outlets, "Coming soon" just above it (the owner, 17 December
+   2026), out of the flow so it does not push the name down. */
+.outlet-tab-name {
+  position: relative;
 }
 
 .outlet-tab-note {
+  bottom: calc(100% + 2px);
   font-family: "DM Sans", sans-serif;
   font-size: 13px;
+  left: 50%;
   letter-spacing: 0.04em;
   line-height: 1.3;
-  margin-top: 2px;
+  position: absolute;
+  translate: -50% 0;
+  white-space: nowrap;
 }
 
 .outlet-tab-line {
