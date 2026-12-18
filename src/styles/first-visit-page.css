@@ -1431,6 +1431,45 @@ html[data-palette] .fvp .care,
   margin-top: 6px;
 }
 
+/* Over the care journey's photograph as it drifts down while leaving (its
+   parallax, index.css), so the photograph never covers these notes. */
+.care + .fvp-notes {
+  background: var(--warm-ivory);
+  position: relative;
+  z-index: 1;
+}
+
+/* Find KOMO in Singapore: each outlet with its photograph (a rounded
+   rectangle), name and address, two side by side (the owner, 18 December
+   2026). */
+.fvp-places {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 16px 0 14px;
+  padding: 0;
+}
+
+.fvp-place-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.fvp-notes-list .fvp-place-name {
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.fvp-notes-list .fvp-place-address {
+  font-size: 14px;
+  margin-top: 2px;
+}
+
 @media (max-width: 860px) {
   .fvp-notes-list {
     grid-template-columns: minmax(0, 1fr);

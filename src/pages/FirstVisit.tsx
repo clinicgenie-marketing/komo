@@ -47,7 +47,8 @@ import {
   type GuideLink,
 } from "@/content/firstVisitPage";
 import { linkProps } from "@/content/routes";
-import { mediaUrl } from "@/lib/media";
+import { mediaUrl, responsive } from "@/lib/media";
+import { outletById } from "@/content/outlets";
 import { CareJourney } from "@/sections/CareJourney";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { ConsideredCare, GUIDE_ICONS } from "@/sections/first-visit/ConsideredCare";
@@ -56,6 +57,9 @@ import { VoucherRitual } from "@/sections/first-visit/VoucherRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
 import { SHOW_USUAL_PRICES } from "@/content/orchardTrials";
+
+/** Drawn width of an outlet's photograph in "Find KOMO in Singapore". */
+const PLACE_SIZES = "(max-width: 860px) 46vw, 320px";
 
 /** Drawn width of a trial's photograph: a circle, three across, one once
     stacked (first-visit-page.css, .fvp-selector). */
@@ -440,6 +444,29 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
                 {note.body.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
+                {note.places ? (
+                  <ul className="fvp-places">
+                    {note.places.map((place) => {
+                      const outlet = outletById(place.outlet);
+                      const photo = outlet.more?.[0] ?? outlet.photo;
+                      return (
+                        <li key={place.outlet}>
+                          {photo ? (
+                            <img
+                              className="fvp-place-photo"
+                              {...responsive(photo.src, PLACE_SIZES)}
+                              alt={photo.alt}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          ) : null}
+                          <p className="fvp-place-name">{outlet.name}</p>
+                          <p className="fvp-place-address">{place.address}</p>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : null}
                 {note.link ? (
                   <a className="session-detail-link" {...guideLink(note.link)}>
                     {note.link.label} <Arrow />

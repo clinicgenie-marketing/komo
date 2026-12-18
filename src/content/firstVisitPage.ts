@@ -250,7 +250,14 @@ export type GuideCard = {
   link: GuideLink;
 };
 
-export type GuideNote = { heading: string; body: string[]; link?: GuideLink };
+export type GuideNote = {
+  heading: string;
+  body: string[];
+  link?: GuideLink;
+  /** Each outlet with its photograph, name and address, in place of the
+      body (the owner, 18 December 2026). */
+  places?: { outlet: "orchard" | "hollandVillage"; address: string }[];
+};
 
 /** Orchard's WhatsApp, the one the header already opens (src/content/contact.ts). */
 const WHATSAPP = ORCHARD_WHATSAPP ? `https://wa.me/${ORCHARD_WHATSAPP}` : null;
@@ -348,8 +355,10 @@ const guideCopy = {
   notes: [
     {
       heading: "Find KOMO in Singapore",
-      body: [
-        "LANDMARK Orchard, 501 Orchard Road, Level 3, #03-03A. One Holland Village, 7 Holland Village Way, Level 3, #03-11.",
+      body: [],
+      places: [
+        { outlet: "orchard", address: "501 Orchard Road, Level 3, #03-03A" },
+        { outlet: "hollandVillage", address: "7 Holland Village Way, Level 3, #03-11" },
       ],
       link: { label: "See directions and opening hours", href: "/locations/" },
     },
