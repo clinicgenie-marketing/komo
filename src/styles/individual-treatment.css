@@ -1348,8 +1348,10 @@ g[data-on] > .tt-spot-bridge {
 .tt-steps-note {
   margin-inline: auto;
   margin-top: clamp(28px, 4vh, 40px);
-  max-width: 40em;
+  /* On one line on wide screens (the owner, 18 December 2026). */
+  max-width: 60em;
   text-align: center;
+  text-wrap: balance;
 }
 
 /* Short answers: one to three across, each under a fine rule. */
@@ -1396,6 +1398,22 @@ g[data-on] > .tt-spot-bridge {
 
 .tt-answer .tt-answer-link {
   font-weight: 500;
+}
+
+/* Beside a photograph, the first answer needs no rule above it (the
+   owner, 18 December 2026). */
+.tt-answers-split .tt-answer:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* The photograph on the right where the page asks; first on phones. */
+@media (min-width: 861px) {
+  .tt-answers-split[data-reverse] .tt-answers-figure {
+    margin-left: 0;
+    margin-right: auto;
+    order: 2;
+  }
 }
 
 /* Beside a photograph: the consultation photograph's shape, 5:4, up to

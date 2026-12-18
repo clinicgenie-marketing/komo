@@ -10,6 +10,7 @@
  * no entrance of its own. Data: src/content/individualTreatments.ts.
  * ------------------------------------------------------------------------- */
 import type { CSSProperties } from "react";
+import { QuestionList } from "@/sections/GuideParts";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import type {
   TreatmentAnswer,
@@ -88,6 +89,21 @@ function Aside({ aside }: { aside: NonNullable<Section["aside"]> }) {
 
 export function TreatmentAnswers({ section }: { section: Section }) {
   const { items, aside } = section;
+  if (section.accordion) {
+    return (
+      <section className="tt-section tt-answers tt-answers--questions">
+        <div className="tt-wrap">
+          <QuestionList
+            items={items.map((item) => ({
+              question: item.heading,
+              answer: (item.paragraphs ?? []).join(" "),
+              link: item.link ? { label: item.link.label, href: item.link.href } : undefined,
+            }))}
+          />
+        </div>
+      </section>
+    );
+  }
   const list = (
     <div
       className="tt-answers-list"
@@ -103,7 +119,7 @@ export function TreatmentAnswers({ section }: { section: Section }) {
     <section className="tt-section tt-answers">
       {aside ? (
         // The picture first: on the left on wide screens, above on phones.
-        <div className="tt-wrap tt-split tt-answers-split">
+        <div className="tt-wrap tt-split tt-answers-split" data-reverse={aside.reverse || undefined}>
           <Aside aside={aside} />
           {list}
         </div>

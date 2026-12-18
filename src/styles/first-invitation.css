@@ -47,6 +47,12 @@
   z-index: -3;
 }
 
+/* Wide screens only: the page's enlargement (phones keep the whole crop,
+   below). */
+.fvi {
+  --fvi-zoom: var(--fvi-zoom-wide, 1);
+}
+
 .fvi-photo img {
   display: block;
   height: var(--fvi-img-h);
@@ -55,6 +61,9 @@
   max-width: none;
   object-fit: cover;
   object-position: var(--fvi-focus, 50% 50%);
+  /* Enlarged from its right edge where the page asks (SplitHero's zoom). */
+  scale: var(--fvi-zoom, 1);
+  transform-origin: 100% 50%;
   width: 100%;
 }
 
@@ -107,7 +116,7 @@
 }
 
 .fvi[data-photo="wait"] .fvi-photo img {
-  scale: 1.035;
+  scale: calc(var(--fvi-zoom, 1) * 1.035);
 }
 
 .fvi[data-photo="in"] .fvi-frost {
@@ -276,6 +285,10 @@
     height: var(--fvi-photo-h);
     position: relative;
     width: 100%;
+  }
+
+  .fvi {
+    --fvi-zoom: 1;
   }
 
   .fvi-photo img {

@@ -39,6 +39,9 @@ export type SplitHeroPhoto = {
   focus?: string;
   /** The crop's centre on phones and upright tablets. */
   mobileFocus?: string;
+  /** Wide screens: enlarge the photograph from its right edge, for a
+      subject that should sit further left than the crop alone allows. */
+  zoom?: number;
   /** An upright alternative for phones and upright tablets. */
   mobileImage?: { src: string; alt: string };
 };
@@ -81,7 +84,7 @@ export function SplitHero({
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const photoRef = useRef<HTMLImageElement>(null);
-  const { image, focus, mobileFocus, mobileImage } = photo;
+  const { image, focus, mobileFocus, mobileImage, zoom } = photo;
   const entry = mediaEntry(image.src);
   usePhotoFrost(sectionRef, photoRef);
 
@@ -95,6 +98,7 @@ export function SplitHero({
         {
           "--fvi-focus": focus ?? "50% 50%",
           "--fvi-focus-tall": mobileFocus ?? focus ?? "50% 50%",
+          ...(zoom ? { "--fvi-zoom-wide": zoom } : {}),
         } as CSSProperties
       }
     >

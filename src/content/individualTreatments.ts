@@ -69,6 +69,8 @@ export type TreatmentPhoto = {
   mobileFocus?: string;
   /** … or another photograph altogether. */
   mobileImage?: ImageSlot;
+  /** Wide screens: enlarged from the right edge (SplitHero's zoom). */
+  zoom?: number;
 };
 
 /** Where a hotspot's box opens, relative to its dot. "auto": beside it,
@@ -141,7 +143,13 @@ export type TreatmentAnswer = {
 export type TreatmentAnswers = {
   kind: "answers";
   items: TreatmentAnswer[];
-  aside?: { photo: TreatmentPhoto } | { placeholder: string };
+  /** Shown as the site's question accordion (as on the home and outlet
+      pages) instead of side-by-side answers. */
+  accordion?: boolean;
+  aside?: ({ photo: TreatmentPhoto } | { placeholder: string }) & {
+    /** Wide screens: the photograph on the right (still first on phones). */
+    reverse?: boolean;
+  };
 };
 
 /** One section of a page, in its order: a template section or answers. */
@@ -322,7 +330,7 @@ const chinesePages: Record<PageKey, IndividualTreatment> = {
       },
       // The male guest at rest as the essence is misted at his parting (the
       // owner, 8 December 2026: the Signature page shows the male guest).
-      photo: { image: images.sessions.signatureHero, focus: "30% 40%", mobileFocus: "45% 40%" },
+      photo: { image: images.sessions.signatureHero, focus: "55% 40%", mobileFocus: "45% 40%" },
     },
     // As the benchmark (the Advanced page): the sheet's targeted concerns
     // and its statement for Signature.
@@ -417,7 +425,7 @@ const chinesePages: Record<PageKey, IndividualTreatment> = {
       cta: { label: "Get my S$58 Waterfall voucher", href: VOUCHER_DESTINATION },
       award: PRESS_AWARDS.waterfall,
       // Warm water falling onto the guest's hair at the basin.
-      photo: { image: images.sessions.waterfall, focus: "60% 45%", mobileFocus: "62% 45%" },
+      photo: { image: images.sessions.waterfall, focus: "85% 45%", mobileFocus: "62% 45%" },
     },
     // From the Waterfall sheet (the owner, 9 December 2026), in the
     // benchmark's layout (the Advanced page).
@@ -484,7 +492,10 @@ const chinesePages: Record<PageKey, IndividualTreatment> = {
       // hands stand clear of the words.
       photo: {
         image: images.sessions.moisturisingCuticleHero,
-        focus: "85% 50%",
+        // Further left than the crop allows: enlarged from the right on
+        // wide screens (the owner, 18 December 2026).
+        focus: "100% 50%",
+        zoom: 1.2,
         mobileFocus: "62% 50%",
       },
     },
@@ -564,7 +575,7 @@ const chineseAdvanced: IndividualTreatment = {
     cta: { label: "Get my S$88 Advanced voucher", href: VOUCHER_DESTINATION },
     award: PRESS_AWARDS.advanced,
     // Scalp essence applied along the parting with a fine airbrush.
-    photo: { image: images.sessions.advanced, focus: "55% 45%", mobileFocus: "55% 45%" },
+    photo: { image: images.sessions.advanced, focus: "55% 22%", mobileFocus: "55% 45%" },
   },
   // The sheet's Targeted Concerns and its quote.
   concerns: concernsOf(ADVANCED),
@@ -646,6 +657,13 @@ const answers = (
   aside?: TreatmentAnswers["aside"],
 ): TreatmentAnswers => ({ kind: "answers", items, aside });
 
+/** Questions in the site's shared accordion (the owner, 18 December 2026). */
+const questions = (items: TreatmentAnswer[]): TreatmentAnswers => ({
+  kind: "answers",
+  items,
+  accordion: true,
+});
+
 /** The same on every treatment page: the time, the outlets, the reviews. */
 const VISIT = answers([
   {
@@ -702,7 +720,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       intro:
         "A double cleanse, conditioner and a head massage, finished with an essence chosen for your scalp. Allow 45 minutes for the treatment.",
       cta: { label: "Ask about the Signature price", href: SIGNATURE_ENQUIRY },
-      photo: { image: images.sessions.signatureHero, focus: "30% 40%", mobileFocus: "45% 40%" },
+      photo: { image: images.sessions.signatureHero, focus: "55% 40%", mobileFocus: "45% 40%" },
     },
     concerns: concernsOf(SIGNATURE),
     quote: menuSession(SIGNATURE).statement,
@@ -819,7 +837,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       cta: { label: "Book Waterfall Head Spa", href: book("scalp-spa", WATERFALL) },
       terms: FIRST_VISIT_TERMS,
       // The guide's opening photograph: water flowing over a reclined guest.
-      photo: { image: images.sessions.waterfall, focus: "60% 45%", mobileFocus: "62% 45%" },
+      photo: { image: images.sessions.waterfall, focus: "85% 45%", mobileFocus: "62% 45%" },
     },
     concerns: concernsOf(WATERFALL),
     quote: menuSession(WATERFALL).statement,
@@ -928,7 +946,10 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       terms: FIRST_VISIT_TERMS,
       photo: {
         image: images.sessions.moisturisingCuticleHero,
-        focus: "85% 50%",
+        // Further left than the crop allows: enlarged from the right on
+        // wide screens (the owner, 18 December 2026).
+        focus: "100% 50%",
+        zoom: 1.2,
         mobileFocus: "62% 50%",
       },
     },
@@ -987,12 +1008,13 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
             ],
           },
         ],
-        { photo: { image: images.concerns.problemDryEnds, focus: "50% 40%" } },
+        // The photograph on the right (the owner, 18 December 2026).
+        { photo: { image: images.concerns.problemDryEnds, focus: "50% 40%" }, reverse: true },
       ),
       "steps",
       "concerns",
       "quote",
-      answers([
+      questions([
         {
           heading: "Which hair treatment should I choose?",
           paragraphs: [
@@ -1033,7 +1055,7 @@ const englishAdvanced: IndividualTreatment = {
       "Choose one focus with your consultant. This 60 minute session includes a scalp essence, massage, gua sha and an ampoule. First visit S$88.",
     cta: { label: "Book Advanced Scalp Care", href: book("scalp-care", ADVANCED) },
     terms: FIRST_VISIT_TERMS,
-    photo: { image: images.sessions.advanced, focus: "55% 45%", mobileFocus: "55% 45%" },
+    photo: { image: images.sessions.advanced, focus: "55% 22%", mobileFocus: "55% 45%" },
   },
   concerns: concernsOf(ADVANCED),
   quote: menuSession(ADVANCED).statement,
