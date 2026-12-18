@@ -12,6 +12,11 @@
   background: var(--soft-cream, var(--warm-ivory));
   color: var(--green);
   padding: clamp(64px, 11vh, 120px) var(--pad);
+  /* Over the care journey's photograph as it drifts down while leaving
+     (its parallax, index.css), as the reviews were when they followed it:
+     the photograph slides beneath this section, never over its words. */
+  position: relative;
+  z-index: 1;
 }
 
 .home-notes-inner {
