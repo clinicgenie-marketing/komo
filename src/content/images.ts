@@ -31,6 +31,11 @@ const komo = (file: string, alt: string): ImageSlot => ({
 });
 
 export const images = {
+  // First Visit, How do I book? (supplied 18 December 2026).
+  firstVisitBooking: komo(
+    "first-visit/komo-booking-on-phone.jpg",
+    "A guest in a cream blouse sitting by a bright window, smiling as she books on her phone",
+  ),
   // 02 Hero
   hero: {
     // Supplied photograph: water falling on a guest's scalp at the basin.

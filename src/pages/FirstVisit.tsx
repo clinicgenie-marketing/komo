@@ -460,6 +460,7 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
                 heading={note.heading}
                 paragraphs={note.body}
                 placeholder={note.placeholder}
+                photo={note.photo}
               >
                 {note.action ? (
                   <a className="session-request" {...guideLink(note.action)}>

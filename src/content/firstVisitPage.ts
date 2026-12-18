@@ -261,6 +261,8 @@ export type GuideNote = {
   rating?: { score: number; count: string };
   /** A photograph still to come, beside the words. */
   placeholder?: string;
+  /** The photograph beside the words. */
+  photo?: ImageSlot;
   /** The note's button. */
   action?: GuideLink;
 };
@@ -390,7 +392,7 @@ const guideCopy = {
       body: [
         "Send KOMO a visit request. Check the outlet and treatment before you send it. Look for confirmation of the date, time and location before travelling.",
       ],
-      placeholder: "A guest at the KOMO reception desk",
+      photo: images.firstVisitBooking,
       action: { label: "Book now", href: "/contact/#visit-form" },
     },
   ] as GuideNote[],

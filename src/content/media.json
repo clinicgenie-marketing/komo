@@ -2025,5 +2025,29 @@
         "/media/komo-great-world-building-exterior-1672.84179dc0.webp"
       ]
     ]
+  },
+  "/images/first-visit/komo-booking-on-phone.jpg": {
+    "width": 1152,
+    "height": 864,
+    "color": "#989888",
+    "hash": "9de1445f",
+    "webp": [
+      [
+        480,
+        "/media/komo-booking-on-phone-480.9de1445f.webp"
+      ],
+      [
+        768,
+        "/media/komo-booking-on-phone-768.9de1445f.webp"
+      ],
+      [
+        1024,
+        "/media/komo-booking-on-phone-1024.9de1445f.webp"
+      ],
+      [
+        1152,
+        "/media/komo-booking-on-phone-1152.9de1445f.webp"
+      ]
+    ]
   }
 }

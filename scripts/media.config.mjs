@@ -228,4 +228,6 @@ export const sources = [
     src: "/images/location/great-world/komo-great-world-building-exterior.png",
     profile: "scene",
   },
+  // First Visit, How do I book? (supplied 18 December 2026).
+  { src: "/images/first-visit/komo-booking-on-phone.jpg", profile: "scene" },
 ];
