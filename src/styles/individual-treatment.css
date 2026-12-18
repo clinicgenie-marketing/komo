@@ -812,13 +812,14 @@ g[data-on] > .tt-spot-bridge {
   max-width: 30em;
 }
 
-/* Every first visit compared, centred beneath the photograph and the
-   details. */
-.tt-choose-foot {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  margin-top: clamp(32px, 6vh, 64px);
+/* The comparison followed by questions: one shorter gap between them
+   (the owner, 18 December 2026). */
+.tt-choose:has(+ .tt-answers--questions) {
+  padding-bottom: clamp(40px, 6vh, 72px);
+}
+
+.tt-choose + .tt-answers--questions {
+  padding-top: 0;
 }
 
 /* The chosen treatment's action, under its description; it fades across
@@ -856,6 +857,7 @@ g[data-on] > .tt-spot-bridge {
   display: inline-flex;
   font-size: 15px;
   font-weight: 500;
+  align-self: flex-start;
   gap: 0.5em;
   margin-top: clamp(20px, 3vh, 28px);
   text-decoration: underline;
@@ -977,10 +979,6 @@ g[data-on] > .tt-spot-bridge {
 
 .tt-choose-info {
   --tt-copy-start: 0.35s;
-}
-
-.tt-choose-foot {
-  --tt-copy-start: 0.75s;
 }
 
 /* Out, with the scroll. */

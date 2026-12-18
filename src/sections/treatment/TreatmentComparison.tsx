@@ -178,16 +178,16 @@ export function TreatmentComparison({
                 </div>
               ))}
             </div>
+
+            {/* Every session compared, under the chosen one's Book button
+                (the owner, 18 December 2026). */}
+            <a className="tt-choose-more" {...linkProps(section.cta.href)}>
+              {section.cta.label}
+              <Arrow />
+            </a>
           </div>
         </div>
 
-        {/* Every first visit compared, centred beneath. */}
-        <div className="tt-copy tt-choose-foot">
-          <a className="tt-choose-more" {...linkProps(section.cta.href)}>
-            {section.cta.label}
-            <Arrow />
-          </a>
-        </div>
       </div>
     </section>
   );
