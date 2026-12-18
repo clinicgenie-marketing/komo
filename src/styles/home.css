@@ -157,18 +157,39 @@
 }
 
 /* KOMO in the press: the sentence, its publication names as links. */
-.press .press-intro {
-  font-size: clamp(16px, 1.2vw, 18px);
-  line-height: var(--leading-copy);
-  margin: clamp(16px, 3vh, 28px) auto 0;
-  max-width: 40em;
-  text-align: center;
-  text-wrap: pretty;
+/* KOMO in the press: the guide's two features as two parts, side by side
+   with the list's fine rule between (index.css, .press-list). */
+.press .press-list--pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 760px;
+  width: 100%;
 }
 
-.press-intro a {
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 1px;
+.press .press-list--pair > li {
+  padding-block: 8px;
+  padding-inline: clamp(16px, 3vw, 48px);
+}
+
+/* (On narrow screens too: one rule, between the pair.) */
+.press .press-list--pair > li + li {
+  border-left: 1px solid rgb(from var(--green) r g b / 0.18);
+}
+
+.press .press-list--pair .press-item {
+  align-items: center;
+  gap: 10px;
+}
+
+.press-read {
+  border-bottom: 1px solid rgb(from var(--green) r g b / 0.45);
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.5;
+  padding-bottom: 2px;
+  transition: border-color 0.25s ease;
+}
+
+.press-item:is(:hover, :focus-visible) .press-read {
+  border-color: currentColor;
 }
 
 /* Find KOMO in Singapore: the two addresses and the link, under the

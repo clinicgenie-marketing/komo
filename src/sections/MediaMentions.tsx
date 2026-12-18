@@ -29,23 +29,29 @@ export function MediaMentions() {
           {PHASE1_HOME ? home.press.heading : PRESS_HEADING}
           <Motif name="branch" className="motif-divider press-branch" />
         </h2>
-        {/* English: the Phase 1 field guide's two homepage features, in its
-            one sentence, each publication's name a link to the article; the
-            full list is the About page's. Chinese: the list as before. */}
+        {/* English: the Phase 1 field guide's two homepage features, in
+            two parts side by side with a fine rule between (the owner,
+            18 December 2026): the publication, then what to read there;
+            each a link to the article. The full list is the About page's.
+            Chinese: the list as before. */}
         {PHASE1_HOME ? (
-          <p className="press-intro">
-            {home.press.parts.map((part, index) => {
-              if (typeof part === "string") return part;
-              const href = articleOf(part.publication);
-              return href ? (
-                <a key={index} href={href} target="_blank" rel="noopener noreferrer">
-                  {part.publication}
+          <ul className="press-list press-list--pair">
+            {home.press.features.map((item) => (
+              <li key={item.publication}>
+                <a
+                  className="press-item"
+                  href={articleOf(item.publication)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="press-name">{item.publication}</span>
+                  <span className="press-read">
+                    {item.text} <span aria-hidden="true">→</span>
+                  </span>
                 </a>
-              ) : (
-                part.publication
-              );
-            })}
-          </p>
+              </li>
+            ))}
+          </ul>
         ) : (
           <ul className="press-list">
             {pressMentions.map((item) => (

@@ -141,14 +141,13 @@ export const home = {
   /** The two homepage features (trust page 86); the full list is About's. */
   press: {
     heading: "KOMO in the press",
-    /** The sentence, its two publication names as links (press.ts). */
-    parts: [
-      "Read about Waterfall Head Spa in ",
-      { publication: "Harper’s BAZAAR Singapore" },
-      " and Advanced Scalp Care in ",
-      { publication: "Vogue Singapore" },
-      ".",
-    ] as (string | { publication: string })[],
+    /** The guide's sentence in its two parts (the owner, 18 December
+        2026): each publication, what to read there, and its article
+        (press.ts). */
+    features: [
+      { publication: "Harper’s BAZAAR Singapore", text: "Read about Waterfall Head Spa" },
+      { publication: "Vogue Singapore", text: "Read about Advanced Scalp Care" },
+    ],
   },
 
   outlets: {
