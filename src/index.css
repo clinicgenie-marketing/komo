@@ -5601,10 +5601,12 @@ a.outlet-map:focus-visible {
   z-index: -1;
 }
 
+/* Mirrored, and at the corner sprig's size (the owner, 18 December 2026). */
 .press-stem-left {
-  left: clamp(-30px, -1.5vw, -10px);
-  top: clamp(-40px, -3vw, -16px);
-  width: clamp(60px, 6vw, 96px);
+  left: clamp(-24px, -1vw, -8px);
+  scale: -1 1;
+  top: clamp(-60px, -3.5vw, -20px);
+  width: clamp(80px, 9vw, 150px);
 }
 
 .press-stem-right {
