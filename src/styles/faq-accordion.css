@@ -35,10 +35,11 @@
   opacity: 0;
 }
 
-/* The open row's pane: the icon leaf's own sage, flat (the owner,
-   18 December 2026), with a soft shadow beneath. */
+/* The open row's pane: Pale Grey Green (--color-muted, the brand guide's
+   UI-panel green, as the press panel), flat, the same as the icon's leaf
+   (the owner, 18 December 2026), with a soft shadow beneath. */
 .faqa-item::after {
-  background: rgb(from var(--sage) r g b / 0.7);
+  background: var(--color-muted);
   border-radius: inherit;
   box-shadow: 0 18px 44px -22px rgb(from var(--green) r g b / 0.22);
   content: "";
@@ -95,7 +96,7 @@
    clears away and the icon alone sits on the glass. */
 .faqa-tile {
   align-items: center;
-  background: rgb(from var(--sage) r g b / 0.7);
+  background: var(--color-muted);
   border: 1px solid transparent;
   border-radius: var(--leaf-shape);
   color: var(--green);
