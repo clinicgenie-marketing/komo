@@ -579,7 +579,8 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
 
         {/* 2. The field guide's: the address and, at Orchard, its reviews,
             beside the offer. */}
-        {notes ? <LocationNotes id="op-glance" notes={notes.glance} /> : null}
+        {/* At Orchard: what guests say as the section's title, the
+            building, then the address (the owner, 18 December 2026). */}
         {notes?.reviews ? (
           <div className="op-parts op-parts--reviews">
             <GuestRating
@@ -589,8 +590,18 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
               count={notes.reviews.count}
               link={notes.reviews.link}
             />
+            {notes.reviews.photo ? (
+              <img
+                className="op-building"
+                {...responsive(notes.reviews.photo.src, "(max-width: 860px) 92vw, 760px")}
+                alt={notes.reviews.photo.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            ) : null}
           </div>
         ) : null}
+        {notes ? <LocationNotes id="op-glance" notes={notes.glance} /> : null}
 
         {/* 3. The trial sessions: on the English site the field guide's
             three offer cards, each to its treatment's page; on the Chinese

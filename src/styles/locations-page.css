@@ -253,7 +253,7 @@
   text-align: center;
 }
 
-.loc-notes[data-count="1"] .session-detail-link {
+.loc-notes[data-count="1"] :is(.loc-lead, .session-detail-link) {
   margin-inline: auto;
 }
 
@@ -346,9 +346,29 @@
   padding: 0 var(--pad) clamp(48px, 8vh, 96px);
 }
 
-/* Close under the address it belongs with. */
-.loc-notes + .op-parts--reviews {
-  margin-top: calc(clamp(48px, 8vh, 96px) * -0.45);
+/* Orchard: what guests say as the title, the building beneath, then the
+   address close under it. */
+.op-parts--reviews {
+  padding: clamp(56px, 9vh, 104px) var(--pad) 0;
+}
+
+.op-building {
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+  display: block;
+  margin: clamp(28px, 4vh, 44px) auto 0;
+  max-width: 760px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.op-parts--reviews + .loc-notes {
+  padding-top: clamp(28px, 4vh, 44px);
+}
+
+.op-parts--reviews + .loc-notes .loc-note {
+  border-top: 0;
+  padding-top: 0;
 }
 
 .op-parts--questions {

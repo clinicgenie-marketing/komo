@@ -125,7 +125,7 @@ export type OutletPageCopy = {
     glance: LocationNote[];
     /** Orchard's Google rating, drawn as First Visit's and Locations'
         (GuideParts.tsx GuestRating; the owner, 18 December 2026). */
-    reviews?: LocationsNotes["reviews"];
+    reviews?: LocationsNotes["reviews"] & { photo?: ImageSlot };
     visit: LocationNote[];
     travel: LocationNote[];
     /** The timing questions, before the closing, in the homepage's
@@ -588,6 +588,9 @@ export const orchardPage: OutletPageCopy = {
         score: 4.9,
         count: "534 Google reviews",
         link: { label: "Read Orchard reviews on Google", href: ORCHARD_REVIEWS_URL, external: true },
+        // Under the rating, before the address: the building (the owner,
+        // 18 December 2026).
+        photo: images.outlets.orchardGallery[0],
       },
       visit: [
         FIRST_VISIT_TERMS,
