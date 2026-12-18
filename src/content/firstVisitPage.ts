@@ -257,6 +257,12 @@ export type GuideNote = {
   /** Each outlet with its photograph, name and address, in place of the
       body (the owner, 18 December 2026). */
   places?: { outlet: "orchard" | "hollandVillage"; address: string }[];
+  /** A Google rating, shown as on the homepage: score, stars, count. */
+  rating?: { score: number; count: string };
+  /** A photograph still to come, beside the words. */
+  placeholder?: string;
+  /** The note's button. */
+  action?: GuideLink;
 };
 
 /** Orchard's WhatsApp, the one the header already opens (src/content/contact.ts). */
@@ -363,10 +369,12 @@ const guideCopy = {
       link: { label: "See directions and opening hours", href: "/locations/" },
     },
     {
-      heading: "What guests say about Orchard",
-      // The approved compact Orchard line (owner's decision, 18 December
-      // 2026); One Holland Village shows no score.
-      body: ["4.9 out of 5 from 534 Google reviews."],
+      // "KOMO Orchard" (the owner, 18 December 2026); One Holland Village
+      // shows no score. The rating as on the homepage: 4.9, the stars,
+      // (534 Google reviews), itself the link to the reviews.
+      heading: "What guests say about KOMO Orchard",
+      body: [],
+      rating: { score: 4.9, count: "534 Google reviews" },
       link: {
         label: "Read LANDMARK Orchard reviews on Google",
         // The Orchard listing on Google Maps until its own reviews link is
@@ -382,6 +390,8 @@ const guideCopy = {
       body: [
         "Send KOMO a visit request. Check the outlet and treatment before you send it. Look for confirmation of the date, time and location before travelling.",
       ],
+      placeholder: "A guest at the KOMO reception desk",
+      action: { label: "Book now", href: "/contact/#visit-form" },
     },
   ] as GuideNote[],
 

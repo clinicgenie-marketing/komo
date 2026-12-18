@@ -1439,35 +1439,108 @@ html[data-palette] .fvp .care,
   z-index: 1;
 }
 
-/* Find KOMO in Singapore: each outlet with its photograph (a rounded
-   rectangle), name and address, two side by side (the owner, 18 December
-   2026). */
+/* Find KOMO, what guests say, how to book: three parts one under another,
+   each titled as the page's other sections (the owner, 18 December 2026). */
+.fvp-notes {
+  display: grid;
+  gap: clamp(56px, 10vh, 104px);
+}
+
+.fvp-note--find,
+.fvp-note--guests {
+  text-align: center;
+}
+
+/* Each outlet: its photograph (a rounded rectangle, both framed alike),
+   name and address; two side by side, centred. */
 .fvp-places {
   display: grid;
-  gap: 16px;
+  gap: clamp(20px, 3vw, 40px);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   list-style: none;
-  margin: 16px 0 14px;
+  margin: clamp(24px, 4vh, 40px) auto clamp(20px, 3vh, 28px);
+  max-width: 960px;
   padding: 0;
 }
 
 .fvp-place-photo {
   aspect-ratio: 4 / 3;
-  border-radius: 16px;
+  border-radius: 20px;
   display: block;
   object-fit: cover;
   width: 100%;
 }
 
-.fvp-notes-list .fvp-place-name {
+.fvp .fvp-place-name {
   font-family: "Manrope", sans-serif;
-  font-size: 16px;
-  margin-top: 10px;
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 300;
+  margin-top: 14px;
 }
 
-.fvp-notes-list .fvp-place-address {
-  font-size: 14px;
-  margin-top: 2px;
+.fvp .fvp-place-address {
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+/* What guests say: the homepage's rating line (4.9, the Google stars, the
+   count underlined), itself the link to the reviews. */
+.fvp-rating {
+  align-items: center;
+  color: var(--green);
+  display: inline-flex;
+  font-size: 17px;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.fvp-rating-count {
+  border-bottom: 1px solid rgb(from var(--green) r g b / 0.45);
+  padding-bottom: 2px;
+  transition: border-color 0.25s ease;
+}
+
+.fvp-rating:is(:hover, :focus-visible) .fvp-rating-count {
+  border-color: currentColor;
+}
+
+.fvp-rating-stars {
+  font-size: 17px;
+}
+
+/* How do I book: the photograph on the left, the words and the button on
+   the right (as A closer look at your scalp on the homepage). */
+.fvp-note--book {
+  align-items: center;
+  display: grid;
+  gap: clamp(28px, 5vw, 80px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: 0 auto;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.fvp-book-photo {
+  border-radius: 20px;
+}
+
+.fvp-book-words .fvp-lead {
+  max-width: 34em;
+}
+
+.fvp-book-action {
+  margin-top: clamp(20px, 3vh, 28px);
+}
+
+.fvp-book-words .session-detail-link {
+  display: table;
+  margin-top: 14px;
+}
+
+@media (max-width: 860px) {
+  .fvp-note--book {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 860px) {

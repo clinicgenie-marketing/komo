@@ -35,6 +35,8 @@ import { Fragment, useEffect, useRef, useState, type CSSProperties, type Ref } f
 import { Check } from "lucide-react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
+import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
+import { Stars } from "@/components/ui/glass-testimonial-swiper";
 import { Motif } from "@/components/Motif";
 import { TrialCollection, useTrialReveal } from "@/components/TrialCollection";
 import {
@@ -59,7 +61,7 @@ import { SiteHeader } from "@/sections/SiteHeader";
 import { SHOW_USUAL_PRICES } from "@/content/orchardTrials";
 
 /** Drawn width of an outlet's photograph in "Find KOMO in Singapore". */
-const PLACE_SIZES = "(max-width: 860px) 46vw, 320px";
+const PLACE_SIZES = "(max-width: 860px) 46vw, 460px";
 
 /** Drawn width of a trial's photograph: a circle, three across, one once
     stacked (first-visit-page.css, .fvp-selector). */
@@ -436,15 +438,19 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
 
         <CareJourney />
 
+        {/* Find KOMO, what guests say, how to book: three parts one under
+            another (the owner, 18 December 2026). */}
         <div className="fvp-section fvp-notes">
-          <ul className="fvp-notes-list">
-            {guide.notes.map((note) => (
-              <li key={note.heading}>
-                <h2 className="fvp-notes-heading">{note.heading}</h2>
-                {note.body.map((line) => (
-                  <p key={line}>{line}</p>
-                ))}
-                {note.places ? (
+          {guide.notes.map((note) => {
+            const link = note.link ? (
+              <a className="session-detail-link" {...guideLink(note.link)}>
+                {note.link.label} <Arrow />
+              </a>
+            ) : null;
+            if (note.places) {
+              return (
+                <section key={note.heading} className="fvp-note fvp-note--find">
+                  <h2 className="fvp-title">{note.heading}</h2>
                   <ul className="fvp-places">
                     {note.places.map((place) => {
                       const outlet = outletById(place.outlet);
@@ -466,15 +472,44 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
                       );
                     })}
                   </ul>
-                ) : null}
-                {note.link ? (
-                  <a className="session-detail-link" {...guideLink(note.link)}>
-                    {note.link.label} <Arrow />
+                  {link}
+                </section>
+              );
+            }
+            if (note.rating && note.link) {
+              return (
+                <section key={note.heading} className="fvp-note fvp-note--guests">
+                  <h2 className="fvp-title">{note.heading}</h2>
+                  <a className="fvp-rating" {...guideLink(note.link)}>
+                    <Stars rating={note.rating.score} className="fvp-rating-stars" />
+                    <span className="fvp-rating-count">({note.rating.count})</span>
+                    <span className="sr-only">: {note.link.label}</span>
                   </a>
+                </section>
+              );
+            }
+            return (
+              <section key={note.heading} className="fvp-note fvp-note--book">
+                {note.placeholder ? (
+                  <PhotoPlaceholder className="fvp-book-photo" label={note.placeholder} ratio="4 / 3" />
                 ) : null}
-              </li>
-            ))}
-          </ul>
+                <div className="fvp-book-words">
+                  <h2 className="fvp-title">{note.heading}</h2>
+                  {note.body.map((line) => (
+                    <p key={line} className="fvp-lead">
+                      {line}
+                    </p>
+                  ))}
+                  {note.action ? (
+                    <a className="session-request fvp-book-action" {...guideLink(note.action)}>
+                      {note.action.label} <Arrow />
+                    </a>
+                  ) : null}
+                  {link}
+                </div>
+              </section>
+            );
+          })}
         </div>
 
         {/* The close, in the Final Ritual's own markup and motion (as its
