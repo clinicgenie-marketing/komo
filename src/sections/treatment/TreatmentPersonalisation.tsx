@@ -19,6 +19,7 @@ import type { IndividualTreatment } from "@/content/individualTreatments";
 import { linkProps } from "@/content/routes";
 import { mediaColor, mediaEntry, responsive } from "@/lib/media";
 import { travel, useScrollFrame } from "./useScrollFrame";
+import { GROUND } from "./TreatmentConsultation";
 
 const SIZES = "100vw";
 
@@ -39,6 +40,83 @@ export function TreatmentPersonalisation({
     const image = imageRef.current;
     if (image) image.style.translate = `0 ${((0.5 - travel(rect, viewport)) * 6).toFixed(2)}%`;
   });
+
+  const card = (
+      <div className="tt-copy tt-wide-card">
+        {section.eyebrow ? <p className="hero-eyebrow tt-eyebrow">{section.eyebrow}</p> : null}
+        <h2 className="tt-title" id={headingId}>
+          {section.heading}
+        </h2>
+        {section.paragraphs.map((paragraph, index) => {
+          const numbered = index < (section.numbered ?? 0);
+          // Numbered points need no rule between them; one rule after them.
+          const rule = index > 0 && !(numbered && index < (section.numbered ?? 0));
+          return (
+          <Fragment key={paragraph}>
+            {rule ? <span className="tt-rule" aria-hidden="true" /> : null}
+            {numbered ? (
+              <p className="tt-body tt-point">
+                <span className="tt-point-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>{paragraph}</span>
+              </p>
+            ) : (
+              <p className="tt-body">{paragraph}</p>
+            )}
+            {/* The options as boxes, after the first paragraph (the
+                benchmark: the Advanced Scalp Care page). */}
+            {index === 0 && section.options?.length ? (
+              <ul className="tt-option-boxes">
+                {section.options.map((option) => (
+                  <li key={option}>{option}</li>
+                ))}
+              </ul>
+            ) : null}
+          </Fragment>
+          );
+        })}
+        {section.cta ? (
+          <a className="arrange-button tt-wide-cta" {...linkProps(section.cta.href)}>
+            {section.cta.label}
+            <Arrow />
+          </a>
+        ) : null}
+      </div>
+  );
+
+  // Beside its photograph on the leaf ground, which flows on from the
+  // opening section above (the owner, 18 December 2026).
+  if (section.layout === "split") {
+    return (
+      <section
+        ref={sectionRef}
+        className="tt-section tt-lens-section tt-personal-split"
+        aria-labelledby={headingId}
+      >
+        <div className="tt-lens-ground tt-personal-ground" aria-hidden="true">
+          <img {...responsive(GROUND, "100vw")} alt="" decoding="async" draggable={false} />
+        </div>
+        <div className="tt-wrap tt-split">
+          {card}
+          <figure
+            className="tt-lens-photo tt-lens-photo--main tt-personal-photo"
+            style={{ backgroundColor: mediaColor(photo.image.src) }}
+          >
+            <img
+              {...responsive(photo.image.src, "(max-width: 860px) 88vw, 600px")}
+              width={entry?.width}
+              height={entry?.height}
+              alt={photo.image.alt}
+              style={{ objectPosition: photo.focus }}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section ref={sectionRef} className="tt-wide-section" aria-labelledby={headingId}>
@@ -64,47 +142,7 @@ export function TreatmentPersonalisation({
         />
       </div>
       <div className="tt-wide-inner">
-        <div className="tt-copy tt-wide-card">
-          {section.eyebrow ? <p className="hero-eyebrow tt-eyebrow">{section.eyebrow}</p> : null}
-          <h2 className="tt-title" id={headingId}>
-            {section.heading}
-          </h2>
-          {section.paragraphs.map((paragraph, index) => {
-            const numbered = index < (section.numbered ?? 0);
-            // Numbered points need no rule between them; one rule after them.
-            const rule = index > 0 && !(numbered && index < (section.numbered ?? 0));
-            return (
-            <Fragment key={paragraph}>
-              {rule ? <span className="tt-rule" aria-hidden="true" /> : null}
-              {numbered ? (
-                <p className="tt-body tt-point">
-                  <span className="tt-point-number" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span>{paragraph}</span>
-                </p>
-              ) : (
-                <p className="tt-body">{paragraph}</p>
-              )}
-              {/* The options as boxes, after the first paragraph (the
-                  benchmark: the Advanced Scalp Care page). */}
-              {index === 0 && section.options?.length ? (
-                <ul className="tt-option-boxes">
-                  {section.options.map((option) => (
-                    <li key={option}>{option}</li>
-                  ))}
-                </ul>
-              ) : null}
-            </Fragment>
-            );
-          })}
-          {section.cta ? (
-            <a className="arrange-button tt-wide-cta" {...linkProps(section.cta.href)}>
-              {section.cta.label}
-              <Arrow />
-            </a>
-          ) : null}
-        </div>
+        {card}
       </div>
     </section>
   );

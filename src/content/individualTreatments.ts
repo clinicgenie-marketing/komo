@@ -200,6 +200,10 @@ export type IndividualTreatment = {
     /** The first this many paragraphs numbered 01, 02 … instead of ruled
         apart (the owner, 18 December 2026). */
     numbered?: number;
+    /** "split": the card beside the photograph on the leaf ground, which
+        flows on from the opening section above (the owner, 18 December
+        2026). Otherwise the photograph full width, the card over it. */
+    layout?: "split";
     photo: TreatmentPhoto;
     /** Optional: an action in the card, where the copy gives one. */
     cta?: TreatmentCta;
@@ -749,6 +753,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       paragraphs: [
         "Choose from Hydrating, Oil Balancing, Soothing, Refreshing, Purifying and Strengthening. Mention how soon your roots feel oily, whether you use styling products and which fragrances you prefer.",
       ],
+      layout: "split",
       photo: { image: images.sessions.consideredCare, focus: "50% 45%", mobileFocus: "55% 45%" },
     },
     steps: sessionSteps(
@@ -1094,6 +1099,7 @@ const englishAdvanced: IndividualTreatment = {
       "Ask what cosmetic scalp care can and cannot address.",
     ],
     numbered: 4,
+    layout: "split",
     photo: { image: images.sessions.consideredCare, focus: "50% 45%", mobileFocus: "55% 45%" },
   },
   steps: sessionSteps(
