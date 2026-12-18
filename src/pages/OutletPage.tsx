@@ -50,6 +50,8 @@ import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { LocationNotes } from "@/components/LocationNotes";
+import { GuestRating, QuestionList } from "@/sections/GuideParts";
+import { CalendarClock, Clock } from "lucide-react";
 import { SplitHero } from "@/components/SplitHero";
 import { Pin } from "@/components/Pin";
 import { TravelIcon, travelMode } from "@/components/TravelIcon";
@@ -578,6 +580,17 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
         {/* 2. The field guide's: the address and, at Orchard, its reviews,
             beside the offer. */}
         {notes ? <LocationNotes id="op-glance" notes={notes.glance} /> : null}
+        {notes?.reviews ? (
+          <div className="op-parts op-parts--reviews">
+            <GuestRating
+              id={notes.reviews.id}
+              heading={notes.reviews.heading}
+              score={notes.reviews.score}
+              count={notes.reviews.count}
+              link={notes.reviews.link}
+            />
+          </div>
+        ) : null}
 
         {/* 3. The trial sessions: on the English site the field guide's
             three offer cards, each to its treatment's page; on the Chinese
@@ -702,8 +715,15 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
             six steps of a visit, as it is there and on Your First Visit. */}
         <CareJourney />
 
-        {/* 10. The field guide's "How much time should I allow?". */}
-        {notes ? <LocationNotes id="op-time" notes={notes.time} /> : null}
+        {/* 10. The field guide's timing questions, in the homepage's
+            question list (the owner, 18 December 2026). */}
+        {notes ? (
+          <div className="op-parts op-parts--questions" id="op-time">
+            <QuestionList
+              items={notes.questions.map((item, index) => ({ ...item, icon: QUESTION_ICONS[index] }))}
+            />
+          </div>
+        ) : null}
 
         {/* 11. The closing: "Ready to visit" (the field guide's; Before you
             travel on the Chinese site), as the homepage's closing invitation
@@ -729,3 +749,6 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
     </LazyMotion>
   );
 }
+
+/** A time to keep, then the time a visit takes: one per question. */
+const QUESTION_ICONS = [CalendarClock, Clock];

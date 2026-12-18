@@ -54,6 +54,7 @@ import {
   WHATSAPP,
   guide,
   type LocationNote,
+  type LocationsNotes,
 } from "@/content/locationsPage";
 
 export type Cta = { label: string; href: string };
@@ -122,9 +123,14 @@ export type OutletPageCopy = {
       the closing. */
   notes?: {
     glance: LocationNote[];
+    /** Orchard's Google rating, drawn as First Visit's and Locations'
+        (GuideParts.tsx GuestRating; the owner, 18 December 2026). */
+    reviews?: LocationsNotes["reviews"];
     visit: LocationNote[];
     travel: LocationNote[];
-    time: LocationNote[];
+    /** The timing questions, before the closing, in the homepage's
+        question list (GuideParts.tsx QuestionList). */
+    questions: LocationsNotes["questions"];
   };
   /** "A closer look at your scalp" (the field guide's), with the outlet's
       own consultation room (English only). */
@@ -424,10 +430,10 @@ const FIRST_VISIT_TERMS: LocationNote = {
   link: { label: "Read first visit terms", href: "/booking-terms/" },
 };
 
-const HOW_MUCH_TIME: LocationNote = {
-  id: "op-how-much-time",
-  heading: "How much time should I allow?",
-  text: "The minutes shown cover the treatment. If you have somewhere to be afterwards, check the full appointment length with your outlet before booking.",
+const HOW_MUCH_TIME = {
+  question: "How much time should I allow?",
+  answer:
+    "The minutes shown cover the treatment. If you have somewhere to be afterwards, check the full appointment length with your outlet before booking.",
 };
 
 const closerLook = (photo: ImageSlot, focus?: string) => ({
@@ -574,14 +580,15 @@ export const orchardPage: OutletPageCopy = {
           text: "501 Orchard Road, #03-03A, Singapore 238880. Level 3. From Orchard MRT, take Exit 11.",
           link: { label: "Get Orchard directions", href: ORCHARD_MAP_URL, external: true },
         },
-        {
-          // The review source beside the offer (the guide's "What changes").
-          id: "op-reviews",
-          heading: "LANDMARK Orchard",
-          text: "4.9 out of 5 from 534 Google reviews.",
-          link: { label: "Read Orchard reviews", href: ORCHARD_REVIEWS_URL, external: true },
-        },
       ],
+      // The review source beside the offer (the guide's "What changes").
+      reviews: {
+        id: "op-reviews",
+        heading: "What guests say about KOMO Orchard",
+        score: 4.9,
+        count: "534 Google reviews",
+        link: { label: "Read Orchard reviews on Google", href: ORCHARD_REVIEWS_URL, external: true },
+      },
       visit: [
         FIRST_VISIT_TERMS,
         {
@@ -597,13 +604,15 @@ export const orchardPage: OutletPageCopy = {
           text: "By bus, look for the Royal Thai Embassy stop, 09179. For a taxi, enter 501 Orchard Road. If driving, approach the car park from Angullia Park.",
           link: { label: "Plan my Orchard journey", href: journeyTo(ORCHARD_PLACE), external: true },
         },
-        {
-          id: "op-another-appointment",
-          heading: "Can I visit before another appointment?",
-          text: "Tell us what time you need to leave. Ask the Orchard team to confirm the full appointment length before finalising your plans.",
-        },
       ],
-      time: [HOW_MUCH_TIME],
+      questions: [
+        {
+          question: "Can I visit before another appointment?",
+          answer:
+            "Tell us what time you need to leave. Ask the Orchard team to confirm the full appointment length before finalising your plans.",
+        },
+        HOW_MUCH_TIME,
+      ],
     },
     undefined,
   ),
@@ -783,13 +792,15 @@ export const hollandVillagePage: OutletPageCopy = {
             external: true,
           },
         },
-        {
-          id: "op-particular-time",
-          heading: "Can I ask for a particular time?",
-          text: "Yes. Tell the Holland Village team which session interests you and when you prefer to come in. Wait for confirmation before travelling.",
-        },
       ],
-      time: [HOW_MUCH_TIME],
+      questions: [
+        {
+          question: "Can I ask for a particular time?",
+          answer:
+            "Yes. Tell the Holland Village team which session interests you and when you prefer to come in. Wait for confirmation before travelling.",
+        },
+        HOW_MUCH_TIME,
+      ],
     },
     undefined,
   ),

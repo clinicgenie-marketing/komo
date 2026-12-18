@@ -247,6 +247,14 @@
 
 .loc-notes[data-count="1"] {
   grid-template-columns: minmax(0, 46em);
+  /* A note on its own, centred, as the parts around it (the owner,
+     18 December 2026). */
+  justify-content: center;
+  text-align: center;
+}
+
+.loc-notes[data-count="1"] .session-detail-link {
+  margin-inline: auto;
 }
 
 .loc-notes[data-count="3"] {
@@ -329,4 +337,23 @@
   display: grid;
   gap: clamp(56px, 10vh, 104px);
   padding: clamp(56px, 9vh, 104px) var(--pad) clamp(64px, 10vh, 112px);
+}
+
+/* The outlet pages' shared parts (GuideParts.tsx): Orchard's reviews after
+   the address, the timing questions after The KOMO experience (above its
+   leaving photograph, as First Visit's notes). */
+.op-parts {
+  padding: 0 var(--pad) clamp(48px, 8vh, 96px);
+}
+
+/* Close under the address it belongs with. */
+.loc-notes + .op-parts--reviews {
+  margin-top: calc(clamp(48px, 8vh, 96px) * -0.45);
+}
+
+.op-parts--questions {
+  background: var(--warm-ivory);
+  padding-top: clamp(56px, 9vh, 104px);
+  position: relative;
+  z-index: 1;
 }
