@@ -53,3 +53,9 @@ html[data-palette] .outlets:is(.abt-find, .fvp-find) {
 .outlets:is(.abt-find, .fvp-find) + .ritual {
   --ritual-mist: var(--soft-cream);
 }
+
+/* The heading lets the fade show through (its own soft white, from the
+   palette, drew a hard edge across it). */
+html[data-palette] .outlets:is(.abt-find, .fvp-find) .outlets-heading {
+  background: none;
+}
