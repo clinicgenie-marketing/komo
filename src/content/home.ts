@@ -152,7 +152,12 @@ export const home = {
 
   outlets: {
     heading: "Find KOMO in Singapore",
-    text: "LANDMARK Orchard, 501 Orchard Road, Level 3, #03-03A. One Holland Village, 7 Holland Village Way, Level 3, #03-11.",
+    /** Under each outlet's name, so the names are not said twice (the
+        owner, 18 December 2026). */
+    addresses: {
+      orchard: "501 Orchard Road, Level 3, #03-03A",
+      hollandVillage: "7 Holland Village Way, Level 3, #03-11",
+    },
     link: { label: "See directions and opening hours", href: "/locations/" },
   },
 

@@ -192,8 +192,28 @@
   border-color: currentColor;
 }
 
-/* Find KOMO in Singapore: the two addresses and the link, under the
-   heading (Outlets.tsx `words`). */
+/* Find KOMO in Singapore: the branch above the heading, the link under
+   it, each outlet's address under its name in the tabs (Outlets.tsx
+   `words`, `branchAbove`, `addresses`). */
+.outlets > .outlets-branch-above {
+  margin: 0 auto clamp(10px, 2vh, 18px);
+}
+
+.outlet-tab-address {
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  margin-top: 6px;
+}
+
+@media (max-width: 767px) {
+  .outlet-tab-address {
+    font-size: 12px;
+  }
+}
+
 .outlets > .outlets-guide {
   color: var(--body-text, var(--green));
   font-size: clamp(16px, 1.2vw, 18px);

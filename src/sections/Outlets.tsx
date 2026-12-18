@@ -140,9 +140,16 @@ export function Outlets({
   labelledBy,
   className,
   leadOnly,
+  addresses,
+  branchAbove,
   children,
 }: {
   only?: OutletId;
+  /** A short address under each outlet's name in the tabs (the homepage,
+      the owner, 18 December 2026), keyed by outlet id. */
+  addresses?: Partial<Record<string, string>>;
+  /** With `words`: the branch above them rather than beneath. */
+  branchAbove?: boolean;
   leadOnly?: boolean;
   words?: ReactNode;
   labelledBy?: string;
@@ -330,7 +337,9 @@ export function Outlets({
       // curve, mid-transition or not, never skews the measurement.
       const centre = tab.offsetLeft + name.offsetLeft + name.offsetWidth / 2;
       tabs.style.setProperty("--line-x", `${centre}px`);
-      tabs.style.setProperty("--line-y", `${tab.offsetTop + name.offsetTop + name.offsetHeight}px`);
+      // Beneath the address, where the name has one.
+      const foot = tab.querySelector<HTMLElement>(".outlet-tab-address") ?? name;
+      tabs.style.setProperty("--line-y", `${tab.offsetTop + foot.offsetTop + foot.offsetHeight}px`);
       // The curve dips into the photograph beneath the selected name.
       const offset = tabs.getBoundingClientRect().left - stage.getBoundingClientRect().left;
       stage.style.setProperty("--curve-x", `${centre + offset}px`);
@@ -396,9 +405,11 @@ export function Outlets({
         <>
           {words ? (
             <>
-              {/* Another page's own words, then the same branch. */}
+              {/* Another page's own words, then the same branch (or the
+                  branch first, above them). */}
+              {branchAbove ? <Motif name="branch" className="motif-divider outlets-branch-above" /> : null}
               {words}
-              <Motif name="branch" className="motif-divider" />
+              {branchAbove ? null : <Motif name="branch" className="motif-divider" />}
             </>
           ) : (
             <>
@@ -438,6 +449,9 @@ export function Outlets({
                     {note ? <span className="outlet-tab-note">{note}</span> : null}
                     {name}
                   </span>
+                  {addresses?.[item.id] ? (
+                    <span className="outlet-tab-address">{addresses[item.id]}</span>
+                  ) : null}
                 </button>
               );
             })}

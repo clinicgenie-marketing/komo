@@ -82,6 +82,8 @@ export default function App() {
         {PHASE1_HOME ? (
           <Outlets
             labelledBy="home-outlets-heading"
+            addresses={home.outlets.addresses}
+            branchAbove
             words={
               <>
                 {/* The header's booking links land here (as without words). */}
@@ -90,7 +92,6 @@ export default function App() {
                   {home.outlets.heading}
                 </h2>
                 <p className="outlets-guide">
-                  {home.outlets.text}{" "}
                   <a className="session-detail-link" {...linkProps(home.outlets.link.href)}>
                     {home.outlets.link.label} <Arrow />
                   </a>
