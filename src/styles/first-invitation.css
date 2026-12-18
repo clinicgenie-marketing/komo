@@ -51,6 +51,18 @@
    below). */
 .fvi {
   --fvi-zoom: var(--fvi-zoom-wide, 1);
+  --fvi-drop: var(--fvi-drop-wide, 0px);
+}
+
+/* Lowered where the page asks (SplitHero's drop): the photograph slides
+   down, its top edge fading into the page's cream. */
+.fvi[data-drop] .fvi-photo {
+  background-color: var(--fvi-ivory) !important;
+}
+
+.fvi[data-drop] .fvi-photo img {
+  mask-image: linear-gradient(180deg, transparent 0, #000 calc(var(--fvi-drop) + 50px));
+  translate: 0 var(--fvi-drop);
 }
 
 .fvi-photo img {
@@ -288,6 +300,7 @@
   }
 
   .fvi {
+    --fvi-drop: 0px;
     --fvi-zoom: 1;
   }
 

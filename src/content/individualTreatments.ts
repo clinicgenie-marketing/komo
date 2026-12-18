@@ -71,6 +71,8 @@ export type TreatmentPhoto = {
   mobileImage?: ImageSlot;
   /** Wide screens: enlarged from the right edge (SplitHero's zoom). */
   zoom?: number;
+  /** Wide screens: lowered by this much (SplitHero's drop). */
+  drop?: string;
 };
 
 /** Where a hotspot's box opens, relative to its dot. "auto": beside it,
@@ -1058,7 +1060,13 @@ const englishAdvanced: IndividualTreatment = {
       "Choose one focus with your consultant. This 60 minute session includes a scalp essence, massage, gua sha and an ampoule. First visit S$88.",
     cta: { label: "Book Advanced Scalp Care", href: book("scalp-care", ADVANCED) },
     terms: FIRST_VISIT_TERMS,
-    photo: { image: images.sessions.advancedHero, focus: "62% 30%", mobileFocus: "60% 30%" },
+    // Lowered on wide screens (the owner, 18 December 2026).
+    photo: {
+      image: images.sessions.advancedHero,
+      focus: "62% 30%",
+      mobileFocus: "60% 30%",
+      drop: "11vh",
+    },
   },
   concerns: concernsOf(ADVANCED),
   quote: menuSession(ADVANCED).statement,

@@ -42,6 +42,10 @@ export type SplitHeroPhoto = {
   /** Wide screens: enlarge the photograph from its right edge, for a
       subject that should sit further left than the crop alone allows. */
   zoom?: number;
+  /** Wide screens: lower the photograph by this much (a CSS length), its
+      top edge fading into the page, for a subject that should sit lower
+      than a full-height crop allows. */
+  drop?: string;
   /** An upright alternative for phones and upright tablets. */
   mobileImage?: { src: string; alt: string };
 };
@@ -84,7 +88,7 @@ export function SplitHero({
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const photoRef = useRef<HTMLImageElement>(null);
-  const { image, focus, mobileFocus, mobileImage, zoom } = photo;
+  const { image, focus, mobileFocus, mobileImage, zoom, drop } = photo;
   const entry = mediaEntry(image.src);
   usePhotoFrost(sectionRef, photoRef);
 
@@ -93,12 +97,14 @@ export function SplitHero({
       ref={sectionRef}
       className="fvi tt-hero"
       aria-labelledby={id}
+      data-drop={drop ? "" : undefined}
       data-header-tone="dark"
       style={
         {
           "--fvi-focus": focus ?? "50% 50%",
           "--fvi-focus-tall": mobileFocus ?? focus ?? "50% 50%",
           ...(zoom ? { "--fvi-zoom-wide": zoom } : {}),
+          ...(drop ? { "--fvi-drop-wide": drop } : {}),
         } as CSSProperties
       }
     >
