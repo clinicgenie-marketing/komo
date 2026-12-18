@@ -96,7 +96,12 @@ export function TreatmentAnswers({ section }: { section: Section }) {
           <QuestionList
             items={items.map((item) => ({
               question: item.heading,
-              answer: (item.paragraphs ?? []).join(" "),
+              // A link that finishes a sentence ("see the … .") keeps the
+              // sentence whole; the link itself follows on its own line.
+              answer: [
+                ...(item.paragraphs ?? []),
+                ...(item.link?.after ? [`${item.link.label}${item.link.after}`] : []),
+              ].join(" "),
               link: item.link ? { label: item.link.label, href: item.link.href } : undefined,
             }))}
           />

@@ -795,7 +795,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       "concerns",
       "quote",
       "comparison",
-      answers([
+      questions([
         {
           heading: "Does Signature include the Waterfall ritual?",
           paragraphs: [
@@ -901,7 +901,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       "concerns",
       "quote",
       "comparison",
-      answers([
+      questions([
         {
           heading: "Will my hair be washed and dried?",
           paragraphs: [
@@ -1134,7 +1134,7 @@ const englishAdvanced: IndividualTreatment = {
     "concerns",
     "quote",
     "comparison",
-    answers([
+    questions([
       {
         heading: "Will I receive all four options?",
         paragraphs: [
