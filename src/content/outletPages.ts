@@ -605,7 +605,7 @@ export const orchardPage: OutletPageCopy = {
         {
           id: "op-other-ways",
           heading: "Bus, taxi or car",
-          text: "By bus, look for the Royal Thai Embassy stop, 09179. For a taxi, enter 501 Orchard Road. If driving, approach the car park from Angullia Park.",
+          text: "By bus, look for the Royal Thai Embassy stop, 09179. For a taxi, enter 501 Orchard Road.\nIf driving, approach the car park from Angullia Park.",
           link: { label: "Plan my Orchard journey", href: journeyTo(ORCHARD_PLACE), external: true },
         },
       ],
@@ -790,7 +790,7 @@ export const hollandVillagePage: OutletPageCopy = {
         {
           id: "op-other-ways",
           heading: "Arriving by bus, taxi or car",
-          text: "The Holland Village bus stop is 11261. For a taxi, use 7 Holland Village Way. If driving, check the car park approach via Holland Drive before you set out.",
+          text: "The Holland Village bus stop is 11261. For a taxi, use 7 Holland Village Way.\nIf driving, check the car park approach via Holland Drive before you set out.",
           link: {
             label: "Plan my Holland Village journey",
             href: journeyTo(HOLLAND_VILLAGE_PLACE),

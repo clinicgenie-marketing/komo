@@ -257,6 +257,11 @@
   margin-inline: auto;
 }
 
+/* Room for a whole sentence on each line. */
+.loc-notes[data-count="1"] .loc-lead {
+  max-width: 46em;
+}
+
 .loc-notes[data-count="3"] {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -273,6 +278,9 @@
 
 .loc-note .loc-lead {
   margin-top: 12px;
+  /* A line break written in the words starts a new line ("If driving"
+     on its own; the owner, 18 December 2026). */
+  white-space: pre-line;
 }
 
 .loc-note .session-detail-link {
