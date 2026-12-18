@@ -7,7 +7,8 @@
  *   ScalpAndAppointment  "A closer look at your scalp" beside the scalp
  *                        imaging photograph, then "At your appointment";
  *                        before The KOMO experience, which shows the visit.
- *   HomeQuestions        the three short questions after the outlets.
+ *   HomeQuestions        the three short questions after the outlets, as a
+ *                        list in the site's question accordion.
  *   FollowKomo           "Follow KOMO Singapore" after the close, on the
  *                        same botanical ground as The Final Ritual and the
  *                        footer (FinalRitual.tsx measures it through
@@ -16,6 +17,8 @@
  * Plain composition: no motion of their own.
  * ------------------------------------------------------------------------- */
 import { useId } from "react";
+import { Clock, Droplets, FlaskConical } from "lucide-react";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { SocialLinks } from "@/components/SocialLinks";
 import { home } from "@/content/home";
 import { images } from "@/content/images";
@@ -54,24 +57,20 @@ export function ScalpAndAppointment() {
 }
 
 export function HomeQuestions() {
-  const id = useId();
+  // As a list in the site's question accordion (the First Visit page's;
+  // the owner, 18 December 2026), all closed: one icon per question.
   return (
     <div className="home-questions">
-      <ul className="home-questions-list">
-        {home.questions.map((item, index) => (
-          <li key={item.question}>
-            <section aria-labelledby={`${id}-q${index}`}>
-              <h2 className="home-questions-heading" id={`${id}-q${index}`}>
-                {item.question}
-              </h2>
-              <p className="home-notes-body">{item.answer}</p>
-            </section>
-          </li>
-        ))}
-      </ul>
+      <FaqAccordion
+        className="home-questions-list"
+        items={home.questions.map((item, index) => ({ ...item, icon: QUESTION_ICONS[index] }))}
+      />
     </div>
   );
 }
+
+/** Time, flowing water, a product. */
+const QUESTION_ICONS = [Clock, Droplets, FlaskConical];
 
 export function FollowKomo() {
   const id = useId();
