@@ -6,6 +6,7 @@
  * ------------------------------------------------------------------------- */
 import { useId, useRef } from "react";
 import { useTrialReveal } from "@/components/TrialCollection";
+import { Motif } from "@/components/Motif";
 import type { IndividualTreatment } from "@/content/individualTreatments";
 
 export function TreatmentConcerns({
@@ -20,8 +21,13 @@ export function TreatmentConcerns({
   return (
     <section ref={sectionRef} className="tt-concerns" aria-labelledby={headingId}>
       <div className="tt-wrap tt-concerns-inner">
+        {/* Boxed with the statement beneath, as the homepage's KOMO in the
+            press panel (the owner, 18 December 2026): a faint stem in the
+            corner, the branch under the heading. */}
+        <Motif name="leaves" className="press-stem press-stem-left tt-box-motif" />
         <h2 className="tt-concerns-heading" id={headingId}>
           {section.heading}
+          <Motif name="branch" className="motif-divider press-branch tt-box-motif" />
         </h2>
         <ul className="tt-concerns-list">
           {section.items.map((item) => (

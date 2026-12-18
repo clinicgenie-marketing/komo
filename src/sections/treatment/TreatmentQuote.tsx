@@ -10,6 +10,7 @@
  * ------------------------------------------------------------------------- */
 import { useRef } from "react";
 import { useTrialReveal } from "@/components/TrialCollection";
+import { Motif } from "@/components/Motif";
 
 /** One opening mark: a round bulb with its tail swept up to the right. */
 const MARK =
@@ -23,6 +24,7 @@ export function TreatmentQuote({ quote }: { quote: string }) {
     <section ref={sectionRef} className="tt-section tt-quote">
       <div className="tt-wrap">
         <figure className="tt-quote-figure">
+          <Motif name="corner" className="press-stem press-stem-right tt-box-motif" />
           {/* Decoration: a blockquote is already announced as a quote. */}
           <span className="tt-quote-badge" aria-hidden="true">
             <svg viewBox="0 0 24 24" focusable="false">

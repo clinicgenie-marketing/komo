@@ -1252,18 +1252,34 @@ g[data-on] > .tt-spot-bridge {
   padding-top: clamp(48px, 8vh, 88px);
 }
 
-/* The concerns and the session's statement boxed together (the owner,
-   18 December 2026): one soft white panel, the concerns its top half. */
+/* The concerns and the session's statement boxed together, in the
+   homepage's KOMO in the press panel (index.css, .press-panel): the soft
+   sage, its large rounded corners, faint stems in two corners, the branch
+   under the heading (the owner, 18 December 2026). */
+.tt-box-motif {
+  display: none;
+}
+
 .tt-concerns:has(+ .tt-quote) .tt-concerns-inner {
-  background: var(--soft-cream);
-  border: 1px solid rgb(from var(--green) r g b / 0.12);
-  border-bottom: 0;
-  border-radius: 24px 24px 0 0;
+  background: var(--color-muted);
+  border-radius: clamp(20px, 2.4vw, 32px) clamp(20px, 2.4vw, 32px) 0 0;
+  isolation: isolate;
   margin-inline: auto;
-  max-width: 760px;
+  max-width: 960px;
+  overflow: hidden;
+  padding: clamp(40px, 6vh, 68px) clamp(20px, 4vw, 64px) 0;
+  position: relative;
   /* The quote's width below it: the page column, inside its margins. */
   width: calc(100% - 2 * var(--tt-box-margin, 32px));
-  padding: clamp(32px, 5vh, 48px) clamp(20px, 4vw, 48px) 0;
+}
+
+.tt-concerns:has(+ .tt-quote) .tt-concerns-heading {
+  font-size: clamp(30px, 3vw, 44px);
+}
+
+.tt-concerns:has(+ .tt-quote) .tt-box-motif,
+.tt-concerns + .tt-quote .tt-box-motif {
+  display: block;
 }
 
 html .tt-concerns + .tt-section.tt-quote {
@@ -1271,13 +1287,14 @@ html .tt-concerns + .tt-section.tt-quote {
 }
 
 .tt-concerns + .tt-quote .tt-quote-figure {
-  background: var(--soft-cream);
-  border: 1px solid rgb(from var(--green) r g b / 0.12);
-  border-radius: 0 0 24px 24px;
-  border-top: 0;
-  max-width: 760px;
+  background: var(--color-muted);
+  border-radius: 0 0 clamp(20px, 2.4vw, 32px) clamp(20px, 2.4vw, 32px);
+  isolation: isolate;
+  max-width: 960px;
+  overflow: hidden;
+  padding: clamp(24px, 4vh, 36px) clamp(20px, 4vw, 64px) clamp(40px, 6vh, 64px);
+  position: relative;
   width: 100%;
-  padding: clamp(24px, 4vh, 36px) clamp(20px, 4vw, 48px) clamp(32px, 5vh, 48px);
 }
 
 .tt-concerns-inner {

@@ -782,19 +782,6 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       cta: { label: "Compare both scalp treatments", href: "/treatments/scalp-care/" },
     },
     sections: [
-      // The guide's opening photograph, "Six labelled essence bottles", is
-      // not supplied yet: its placeholder, first after the hero.
-      answers(
-        [
-          {
-            heading: "Is Signature a good place to start?",
-            paragraphs: [
-              "Perhaps your roots feel heavy again by lunchtime, or your scalp feels dry as soon as your hair is washed. Tell us when you first notice the change and how your scalp feels by evening. That gives your consultant a starting point when you compare the six options.",
-            ],
-          },
-        ],
-        { placeholder: "Six labelled essence bottles" },
-      ),
       "personalisation",
       "steps",
       "concerns",
@@ -816,6 +803,20 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         },
       ]),
       "consultation",
+      // The guide's opening photograph, "Six labelled essence bottles", is
+      // not supplied yet: its placeholder. After the closer look at the
+      // scalp, as Advanced's gua sha (the owner, 18 December 2026).
+      answers(
+        [
+          {
+            heading: "Is Signature a good place to start?",
+            paragraphs: [
+              "Perhaps your roots feel heavy again by lunchtime, or your scalp feels dry as soon as your hair is washed. Tell us when you first notice the change and how your scalp feels by evening. That gives your consultant a starting point when you compare the six options.",
+            ],
+          },
+        ],
+        { placeholder: "Six labelled essence bottles" },
+      ),
       VISIT,
     ],
     closing: {
