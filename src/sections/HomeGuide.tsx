@@ -17,7 +17,6 @@
  * Plain composition: no motion of their own.
  * ------------------------------------------------------------------------- */
 import { useId } from "react";
-import { Clock, Droplets, FlaskConical } from "lucide-react";
 import { QuestionList } from "@/sections/GuideParts";
 import "@/styles/follow-komo.css";
 import { SocialLinks } from "@/components/SocialLinks";
@@ -63,13 +62,11 @@ export function HomeQuestions() {
   return (
     <QuestionList
       className="home-questions"
-      items={home.questions.map((item, index) => ({ ...item, icon: QUESTION_ICONS[index] }))}
+      items={home.questions}
     />
   );
 }
 
-/** Time, flowing water, a product. */
-const QUESTION_ICONS = [Clock, Droplets, FlaskConical];
 
 export function FollowKomo() {
   const id = useId();

@@ -26,30 +26,12 @@
  * Styles: src/styles/considered-care.css (this section only).
  * ------------------------------------------------------------------------- */
 import { useRef } from "react";
-import {
-  CalendarCheck,
-  Clock,
-  Droplets,
-  MapPin,
-  ReceiptText,
-  ScanSearch,
-  ShoppingBag,
-  type LucideIcon,
-} from "lucide-react";
 import { FaqAccordion, type FaqItem } from "@/components/FaqAccordion";
 import { useTrialReveal } from "@/components/TrialCollection";
 import { firstVisitPage as page } from "@/content/firstVisitPage";
 import { images } from "@/content/images";
 import { mediaColor, responsive } from "@/lib/media";
 import "@/styles/considered-care.css";
-
-/** One icon per question, in P002's order: the price, home care, time,
-    where. */
-const ICONS = [ReceiptText, ShoppingBag, Clock, MapPin];
-
-/** The Phase 1 field guide's four questions (firstVisitGuide.questions):
-    roots and ends, the closer look, the appointment, time. */
-export const GUIDE_ICONS: LucideIcon[] = [Droplets, ScanSearch, CalendarCheck, Clock];
 
 type Copy = {
   eyebrow: string;
@@ -61,16 +43,14 @@ type Copy = {
     the content's full width below 861px. */
 const PHOTO_SIZES = "(max-width: 860px) 100vw, 30vw";
 
-/** `copy` and `icons`: another set of questions in the same section (the
-    field guide's, on the English page); P002's without them. */
-export function ConsideredCare({
-  copy,
-  icons = ICONS,
-}: { copy?: Copy; icons?: LucideIcon[] } = {}) {
+/** `copy`: another set of questions in the same section (the field
+    guide's, on the English page); P002's without it. Every row carries the
+    site's one question icon (FaqAccordion). */
+export function ConsideredCare({ copy }: { copy?: Copy } = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   useTrialReveal(sectionRef);
   const before = copy ?? page.before;
-  const items: FaqItem[] = before.items.map((item, index) => ({ ...item, icon: icons[index] }));
+  const items: FaqItem[] = before.items;
 
   return (
     <section ref={sectionRef} className="fvc" aria-labelledby="fvp-before-heading">

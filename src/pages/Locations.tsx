@@ -28,7 +28,6 @@ import { useEffect } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { GuestRating, PhotoBeside, QuestionList } from "@/sections/GuideParts";
-import { MapPin, Sparkles, TrainFront } from "lucide-react";
 import { SplitHero } from "@/components/SplitHero";
 import { galleryOutlets as locationOutlets, locationsPage as page } from "@/content/locationsPage";
 import { linkProps } from "@/content/routes";
@@ -105,7 +104,7 @@ export function LocationsPage() {
               photo={page.notes.comingSoon.photo}
             />
             <QuestionList
-              items={page.notes.questions.map((item, index) => ({ ...item, icon: QUESTION_ICONS[index] }))}
+              items={page.notes.questions}
             />
           </div>
         ) : null}
@@ -120,5 +119,3 @@ export function LocationsPage() {
   );
 }
 
-/** A train, a first visit, a place: one per question. */
-const QUESTION_ICONS = [TrainFront, Sparkles, MapPin];

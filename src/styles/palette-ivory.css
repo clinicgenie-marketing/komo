@@ -742,8 +742,9 @@ html[data-palette="ivory"] .concerns .cshow-spot {
 
 /* Every h3 in golden brown (--h3-ink), on the light surfaces, above each
    component's own heading colour (hence the :not(#_) weight). The homepage
-   trials sit on deep green: their names keep their linen. */
-html[data-palette="ivory"] h3:not(.trials *, .ritual *, .site-footer *, #_) {
+   trials sit on deep green, and so does the First Visit page's "Choose a
+   treatment" (the owner, 18 December 2026): their names keep their linen. */
+html[data-palette="ivory"] h3:not(.trials *, .fvp-selector *, .ritual *, .site-footer *, #_) {
   color: var(--h3-ink);
 }
 
@@ -768,7 +769,7 @@ html[data-palette="ivory"]
 }
 
 /* Every h4 in the hero's darkest leaf green (--h4-ink), on light surfaces. */
-html[data-palette="ivory"] h4:not(.trials *, .ritual *, .site-footer *, #_) {
+html[data-palette="ivory"] h4:not(.trials *, .fvp-selector *, .ritual *, .site-footer *, #_) {
   color: var(--h4-ink);
 }
 
@@ -785,13 +786,13 @@ html[data-palette="ivory"] .range-card .range-card-body {
 /* Every h2, and "A closer look at your scalp" (the homepage hero's title),
    in dark sage (--h2-ink), on light surfaces. */
 html[data-palette="ivory"]
-  :is(h2, .hero .hero-title):not(.trials *, .ritual *, .site-footer *, #_) {
+  :is(h2, .hero .hero-title):not(.trials *, .fvp-selector *, .ritual *, .site-footer *, #_) {
   color: var(--h2-ink);
 }
 
 /* Every eyebrow in golden brown (--eyebrow-ink), on light surfaces. */
 html[data-palette="ivory"]
-  :is([class*="eyebrow"], .relax-time):not(.trials *, .ritual *, .site-footer *, #_) {
+  :is([class*="eyebrow"], .relax-time):not(.trials *, .fvp-selector *, .ritual *, .site-footer *, #_) {
   color: var(--eyebrow-ink);
 }
 

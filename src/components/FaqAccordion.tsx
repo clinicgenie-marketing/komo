@@ -22,7 +22,7 @@
  * A link inside an answer never toggles it. Reduced motion: no transitions.
  * ------------------------------------------------------------------------- */
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { ChevronDown, CircleHelp, type LucideIcon } from "lucide-react";
+import { ChevronDown, CircleHelp } from "lucide-react";
 import { Arrow } from "@/components/Arrow";
 import { linkProps } from "@/content/routes";
 import "@/styles/faq-accordion.css";
@@ -31,8 +31,6 @@ export type FaqItem = {
   question: string;
   answer: string;
   link?: { label: string; href: string };
-  /** The row's icon (lucide). A question mark where none is given. */
-  icon?: LucideIcon;
 };
 
 /** How long a change of question takes to settle (faq-accordion.css). */
@@ -91,7 +89,6 @@ export function FaqAccordion({
         const isOpen = open === index;
         const buttonId = `${id}-q${index}`;
         const panelId = `${id}-a${index}`;
-        const Icon = item.icon ?? CircleHelp;
         return (
           <div
             key={item.question}
@@ -109,7 +106,9 @@ export function FaqAccordion({
                 onClick={(event) => choose(index, event.currentTarget)}
               >
                 <span className="faqa-tile" aria-hidden="true">
-                  <Icon strokeWidth={1.4} />
+                  {/* One question mark for every row, site-wide (the owner,
+                      18 December 2026). */}
+                  <CircleHelp strokeWidth={1.4} />
                 </span>
                 <span className="faqa-question-text">{item.question}</span>
                 <ChevronDown className="faqa-chevron" strokeWidth={1.5} aria-hidden="true" />

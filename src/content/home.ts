@@ -52,7 +52,9 @@ export const home = {
   proof: [
     {
       heading: "LANDMARK Orchard",
-      text: null,
+      /* Its address after the title, then the rating (the owner,
+         18 December 2026). */
+      text: "501 Orchard Road, #03-03A, Singapore 238880",
       /* The rating is the link (owner, 18 Dec 2026): the score, the Google
          stars the review cards use, then the count. */
       rating: { score: 4.9, count: "534 Google reviews" },

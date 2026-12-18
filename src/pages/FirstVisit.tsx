@@ -48,11 +48,14 @@ import {
 } from "@/content/firstVisitPage";
 import { linkProps } from "@/content/routes";
 import { mediaUrl } from "@/lib/media";
+
+/** The homepage trials' ground (OrchardTrials.tsx). */
+const TRIALS_GROUND = "/images/home/treatment-bg-3.png";
 import { CareJourney } from "@/sections/CareJourney";
 import { FindKomo } from "@/sections/FindKomo";
 import { GuestRating, PartTextLink, PhotoBeside } from "@/sections/GuideParts";
 import { FinalRitual } from "@/sections/FinalRitual";
-import { ConsideredCare, GUIDE_ICONS } from "@/sections/first-visit/ConsideredCare";
+import { ConsideredCare } from "@/sections/first-visit/ConsideredCare";
 import { FirstInvitation } from "@/sections/first-visit/FirstInvitation";
 import { VoucherRitual } from "@/sections/first-visit/VoucherRitual";
 import { SiteFooter } from "@/sections/Footer";
@@ -278,6 +281,9 @@ function P002FirstVisit() {
         <section
           className="fvp-section fvp-selector trials-host"
           id={SELECTOR_ID}
+          // The homepage's "Choose your first visit" ground: the botanical
+          // picture on deep green (orchard-trials.css, .trials--inline).
+          style={{ "--closing-image": `url("${mediaUrl(TRIALS_GROUND, 1672, 1)}")` } as React.CSSProperties}
           ref={selectorRef}
           aria-labelledby="fvp-selector-heading"
         >
@@ -387,6 +393,9 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
         <section
           className="fvp-section fvp-selector trials-host"
           id={SELECTOR_ID}
+          // The homepage's "Choose your first visit" ground: the botanical
+          // picture on deep green (orchard-trials.css, .trials--inline).
+          style={{ "--closing-image": `url("${mediaUrl(TRIALS_GROUND, 1672, 1)}")` } as React.CSSProperties}
           ref={cardsRef}
           aria-labelledby="fvp-selector-heading"
         >
@@ -430,7 +439,7 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
           </div>
         </section>
 
-        <ConsideredCare copy={guide.questions} icons={GUIDE_ICONS} />
+        <ConsideredCare copy={guide.questions} />
 
         <CareJourney />
 

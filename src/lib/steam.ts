@@ -29,7 +29,13 @@ void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
 `;
 
 const fragment = (octaves: number) => `
+// Full precision where the device has it: at half precision (many phones)
+// the noise hash rounds off, and patches of vapour blink as it drifts.
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 uniform vec2 uRes;
 uniform float uTime;
 uniform float uCover;
@@ -186,16 +192,28 @@ export function createSteam(canvas: HTMLCanvasElement, input: SteamInput): Steam
   gl.clearColor(0, 0, 0, 0);
 
   // A fraction of the screen's pixels; the canvas is stretched by CSS.
+  // On phones the browser bar slides in and out while scrolling, changing
+  // the height by a little: the canvas keeps its size (and the vapour its
+  // shape) through that, so nothing jumps or blanks mid-scroll. A new width
+  // (turning the phone) or a large change sizes it afresh.
   const scale = Math.min(window.devicePixelRatio || 1, 1) * (phone ? 0.35 : 0.5);
+  let sizedW = 0;
+  let sizedH = 0;
   const resize = () => {
-    const w = Math.max(1, Math.round(window.innerWidth * scale));
-    const h = Math.max(1, Math.round(window.innerHeight * scale));
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    if (vw === sizedW && sizedH && Math.abs(vh - sizedH) < sizedH * 0.2) return false;
+    sizedW = vw;
+    sizedH = vh;
+    const w = Math.max(1, Math.round(vw * scale));
+    const h = Math.max(1, Math.round(vh * scale));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
       gl.viewport(0, 0, w, h);
     }
     gl.uniform2f(uRes, w, h);
+    return true;
   };
   resize();
 
@@ -225,8 +243,10 @@ export function createSteam(canvas: HTMLCanvasElement, input: SteamInput): Steam
   };
 
   const onResize = () => {
-    resize();
-    wake();
+    // A resized canvas is blank until drawn: draw at once, not a frame later.
+    if (!resize()) return;
+    cancelAnimationFrame(frame);
+    draw();
   };
   const onLost = (event: Event) => {
     event.preventDefault();

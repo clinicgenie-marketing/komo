@@ -1506,3 +1506,43 @@ html[data-palette] .fvp .care,
   margin-top: 4px;
   min-height: 44px;
 }
+
+/* ---- "Choose a treatment" on the homepage's "Choose your first visit"
+   ground (the owner, 18 December 2026): the botanical picture on deep
+   green, its shade, and the soft deep-green veil behind the photographs
+   (orchard-trials.css, .trials--inline and .trials::after). Light ink,
+   the ivory pill buttons. ---- */
+.fvp .fvp-selector {
+  --trials-ink: var(--soft-cream, var(--cream));
+  --trials-quiet: color-mix(in srgb, var(--soft-cream, var(--cream)) 86%, transparent);
+  --trials-line: var(--sage, var(--sage-soft));
+  --btn-fill: var(--cream);
+  --btn-ink: var(--green);
+  --btn-water: var(--sage-soft);
+  --btn-reflect: rgb(255 255 255 / 0.55);
+  --btn-focus: var(--cream);
+  background:
+    var(--closing-shade) 0 0 / 100% 100% no-repeat,
+    var(--closing-image, none) center / cover no-repeat,
+    var(--green);
+  color: var(--trials-ink);
+  max-width: none;
+  overflow: hidden;
+  padding-block: clamp(80px, 12svh, 136px);
+}
+
+.fvp .fvp-selector::before {
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 14%,
+    color-mix(in srgb, var(--footer-green, var(--green)) 40%, transparent) 34%,
+    color-mix(in srgb, var(--footer-green, var(--green)) 40%, transparent) 86%,
+    transparent 100%
+  );
+  z-index: -1;
+}
+
+html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link) {
+  color: var(--trials-ink);
+}

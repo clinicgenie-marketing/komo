@@ -143,6 +143,9 @@ const STEAM_AT = 505;
     times written in the comments and code below are the designed ones. */
 const THIRD_PACE = 0.5;
 
+/** The least distance (px) between the hold and the steam's start. */
+const HOLD_GAP = 180;
+
 /** Reading time after the last card lands, before the steam may begin. */
 const READ_MS = 900 * THIRD_PACE;
 
@@ -692,8 +695,15 @@ export function Hero() {
       });
 
       // Scroll position where the steam begins (timeline time STEAM_AT).
-      // A few steps short of it, so not a wisp shows while the hold is on.
-      const holdY = () => trigger.start + ((STEAM_AT - 6) / TRACK) * (trigger.end - trigger.start);
+      // The hold sits well short of it: more than one wheel step (about
+      // 100px) plus the scrub's lag, so the first step that reaches the
+      // hold never carries a wisp onto the screen before the page is held
+      // back (the owner, 18 December 2026: the smoke "thumped" in and out
+      // when the hold was only 6 steps, about 30px, short of it).
+      const holdY = () =>
+        trigger.start +
+        (STEAM_AT / TRACK) * (trigger.end - trigger.start) -
+        Math.max(HOLD_GAP, window.innerHeight * 0.2);
       // Jumps skip the hold: an in-page link (header menu, booking), a
       // hash change, or any jump of more than a screen in one step (e.g.
       // a treatment box entering Section 03). Back above the hold, it

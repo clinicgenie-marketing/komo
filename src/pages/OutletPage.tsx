@@ -51,7 +51,6 @@ import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { LocationNotes } from "@/components/LocationNotes";
 import { GuestRating, QuestionList } from "@/sections/GuideParts";
-import { CalendarClock, Clock } from "lucide-react";
 import { SplitHero } from "@/components/SplitHero";
 import { Pin } from "@/components/Pin";
 import { TravelIcon, travelMode } from "@/components/TravelIcon";
@@ -733,7 +732,7 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
         {notes ? (
           <div className="op-parts op-parts--questions" id="op-time">
             <QuestionList
-              items={notes.questions.map((item, index) => ({ ...item, icon: QUESTION_ICONS[index] }))}
+              items={notes.questions}
             />
           </div>
         ) : null}
@@ -763,5 +762,3 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
   );
 }
 
-/** A time to keep, then the time a visit takes: one per question. */
-const QUESTION_ICONS = [CalendarClock, Clock];
