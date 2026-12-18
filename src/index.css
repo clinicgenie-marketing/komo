@@ -5601,11 +5601,17 @@ a.outlet-map:focus-visible {
   z-index: -1;
 }
 
-/* Mirrored, and at the corner sprig's size (the owner, 18 December 2026). */
+/* Mirrored, at the corner sprig's size, and turned so its stalk runs out
+   past the box's left edge: the leaves reach in from outside, with no cut
+   end in view (the owner, 18 December 2026). */
 .press-stem-left {
-  left: clamp(-24px, -1vw, -8px);
+  /* Its stalk's end lies about half its width outside the left edge, so
+     the offset stays well under that (2.5vw against about 5vw). */
+  left: clamp(8px, 2.5vw, 40px);
+  rotate: 50deg;
   scale: -1 1;
-  top: clamp(-60px, -3.5vw, -20px);
+  top: clamp(-40px, -1.5vw, -10px);
+  transform-origin: 50% 35%;
   width: clamp(80px, 9vw, 150px);
 }
 
