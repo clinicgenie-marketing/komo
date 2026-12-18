@@ -12,7 +12,7 @@ import { OrchardTrials } from "@/sections/OrchardTrials";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { aboutPage } from "@/content/aboutPage";
-import { FollowKomo, HomeQuestions, ScalpAndAppointment } from "@/sections/HomeGuide";
+import { HomeQuestions, ScalpAndAppointment } from "@/sections/HomeGuide";
 import { PHASE1_HOME, home } from "@/content/home";
 import "@/styles/home.css";
 // 00 Header: shared with the other pages (src/sections/SiteHeader.tsx).
@@ -84,7 +84,6 @@ export default function App() {
         <FinalRitual invitation={PHASE1_HOME ? home.ready : aboutPage.closing} />
         {/* Follow KOMO Singapore: after the enquiry action, beside the
             footer's links (field guide, trust page 88). */}
-        {PHASE1_HOME ? <FollowKomo /> : null}
       </main>
       <SiteFooter />
     </LazyMotion>

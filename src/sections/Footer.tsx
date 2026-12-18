@@ -22,6 +22,8 @@
  * Destinations: src/content/footer.ts.
  * ------------------------------------------------------------------------- */
 import { SocialLinks } from "@/components/SocialLinks";
+import { PHASE1_HOME } from "@/content/home";
+import { FollowKomo } from "@/sections/HomeGuide";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { BackToTop } from "@/components/BackToTop";
 import { Motif } from "@/components/Motif";
@@ -83,6 +85,10 @@ export function SiteFooter() {
   const fern = { backgroundImage: `url("${mediaUrl(FERN, 1672, 1)}")` };
 
   return (
+    <>
+    {/* "Follow KOMO Singapore" above the footer on every English page, as
+        the homepage first had it (the owner, 18 December 2026). */}
+    {PHASE1_HOME ? <FollowKomo /> : null}
     <footer className="site-footer" ref={footerRef}>
       <div className="footer-fern footer-fern--left" aria-hidden="true" style={fern} />
       <div className="footer-fern footer-fern--right" aria-hidden="true" style={fern} />
@@ -155,5 +161,6 @@ export function SiteFooter() {
       </div>
       <BackToTop />
     </footer>
+    </>
   );
 }

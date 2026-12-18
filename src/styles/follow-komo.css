@@ -1,0 +1,50 @@
+/* ---- Follow KOMO Singapore, between The Final Ritual and the footer: its
+   part of the same botanical ground and shade (FinalRitual.tsx measures
+   where it begins, --closing-part-offset), painted as the footer paints
+   its own part (index.css, html[data-closing] .site-footer). ---- */
+.home-follow {
+  background:
+    var(--closing-shade, linear-gradient(transparent, transparent)) 0 calc(var(--closing-part-offset, 0px) * -1) / 100% var(--closing-h, 100%)
+      no-repeat,
+    var(--closing-image, none) center calc(var(--closing-part-offset, 0px) * -1) /
+      var(--closing-size, cover) no-repeat,
+    var(--green);
+  color: var(--cream);
+  /* 1px into the footer (the same picture there), so a fractional edge
+     never shows as a line. */
+  margin-bottom: -1px;
+  padding: 0 var(--pad) clamp(72px, 10svh, 128px);
+  position: relative;
+  text-align: center;
+}
+
+/* On the green (the palette colours every other h2 in <main> olive, at
+   an id's weight: palette-ivory.css). */
+html .home-follow .home-follow-heading:not(#_):not(#__) {
+  color: var(--cream);
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: var(--leading-display);
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+.home-follow .home-follow-body {
+  color: var(--cream);
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: var(--leading-copy);
+  margin: 14px auto 0;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.home-follow .home-follow-links {
+  justify-content: center;
+}
+
+/* Every page carries the invitation just above its footer (the guide:
+   combine the social invitation with the footer links; on every page, the
+   owner, 18 December 2026), so the footer's own icon row is not shown a
+   second time. */
+.home-follow + .site-footer .footer-follow {
+  display: none;
+}

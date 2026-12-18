@@ -677,10 +677,14 @@ export function ContactPage() {
           )}
           {/* KOMO's social accounts (src/content/social.ts), beneath the
               other ways to get in touch (the owner's change list, item 3). */}
-          <div className="fvp-follow">
-            <p>{tr("Follow KOMO")}</p>
-            <SocialLinks className="fvp-follow-row" />
-          </div>
+          {/* The English site follows with "Follow KOMO Singapore" itself
+              (the footer's FollowKomo). */}
+          {isZh ? (
+            <div className="fvp-follow">
+              <p>{tr("Follow KOMO")}</p>
+              <SocialLinks className="fvp-follow-row" />
+            </div>
+          ) : null}
         </FinalRitual>
       </main>
       <SiteFooter />

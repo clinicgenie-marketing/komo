@@ -19,6 +19,7 @@
 import { useId } from "react";
 import { Clock, Droplets, FlaskConical } from "lucide-react";
 import { QuestionList } from "@/sections/GuideParts";
+import "@/styles/follow-komo.css";
 import { SocialLinks } from "@/components/SocialLinks";
 import { home } from "@/content/home";
 import { images } from "@/content/images";
