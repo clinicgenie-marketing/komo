@@ -41,3 +41,15 @@
   text-wrap: pretty;
 }
 
+
+/* On About and First Visit the section rises out of the page's warm
+   cream above it into its own soft white, with no edge between them, and
+   the green close beneath it takes that white above its curve (the owner,
+   18 December 2026). */
+html[data-palette] .outlets:is(.abt-find, .fvp-find) {
+  background: linear-gradient(var(--warm-ivory), var(--soft-cream) clamp(160px, 24vh, 280px));
+}
+
+.outlets:is(.abt-find, .fvp-find) + .ritual {
+  --ritual-mist: var(--soft-cream);
+}

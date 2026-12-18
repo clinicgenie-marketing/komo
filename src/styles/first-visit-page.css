@@ -1431,23 +1431,27 @@ html[data-palette] .fvp .care,
   margin-top: 6px;
 }
 
-/* Over the care journey's photograph as it drifts down while leaving (its
-   parallax, index.css), so the photograph never covers these notes. */
-.care + .fvp-notes {
-  background: var(--warm-ivory);
-  position: relative;
-  z-index: 1;
-}
-
 /* Find KOMO, what guests say, how to book: three parts one under another,
    each titled as the page's other sections (the owner, 18 December 2026). */
 .fvp-notes {
+  /* Out of Find KOMO's soft white into the page's warm cream, with no
+     edge between them (the owner, 18 December 2026). */
+  background: linear-gradient(var(--soft-cream), var(--warm-ivory) clamp(180px, 28vh, 320px));
   display: grid;
   gap: clamp(56px, 10vh, 104px);
 }
 
 .fvp-note--guests {
   text-align: center;
+}
+
+/* No fine rules above or below these parts (the form's .fvp-note rule
+   shares the name). */
+.fvp-notes > .fvp-note {
+  border-top: 0;
+  font-size: inherit;
+  margin-top: 0;
+  padding-top: 0;
 }
 
 /* What guests say: the homepage's rating line (4.9, the Google stars, the

@@ -1074,7 +1074,7 @@ export function AboutPage() {
         {/* Find KOMO in Singapore: the homepage's locations section, the
             same on every page (the owner, 18 December 2026); the Chinese
             page keeps its own. */}
-        {isZh ? <Meet /> : <FindKomo />}
+        {isZh ? <Meet /> : <FindKomo className="abt-find" />}
 
         {/* The shared Final Ritual, as on the other pages: with the footer
             beneath it, one continuous botanical ground (FinalRitual.tsx). */}
