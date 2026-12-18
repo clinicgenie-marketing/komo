@@ -579,22 +579,24 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
 
         {/* 2. The field guide's: the address and, at Orchard, its reviews,
             beside the offer. */}
-        {/* At Orchard: what guests say as the section's title, the
+        {/* What guests say as the section's title (Orchard only), the
             building, then the address (the owner, 18 December 2026). */}
-        {notes?.reviews ? (
+        {notes?.reviews || notes?.building ? (
           <div className="op-parts op-parts--reviews">
-            <GuestRating
-              id={notes.reviews.id}
-              heading={notes.reviews.heading}
-              score={notes.reviews.score}
-              count={notes.reviews.count}
-              link={notes.reviews.link}
-            />
-            {notes.reviews.photo ? (
+            {notes.reviews ? (
+              <GuestRating
+                id={notes.reviews.id}
+                heading={notes.reviews.heading}
+                score={notes.reviews.score}
+                count={notes.reviews.count}
+                link={notes.reviews.link}
+              />
+            ) : null}
+            {notes.building ? (
               <img
                 className="op-building"
-                {...responsive(notes.reviews.photo.src, "(max-width: 860px) 92vw, 760px")}
-                alt={notes.reviews.photo.alt}
+                {...responsive(notes.building.src, "(max-width: 860px) 92vw, 760px")}
+                alt={notes.building.alt}
                 loading="lazy"
                 decoding="async"
               />
