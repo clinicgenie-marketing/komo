@@ -50,21 +50,23 @@ export default function App() {
     <LazyMotion features={domAnimation} strict>
       <SiteHeader />
       {/* Sections are built one at a time; see docs/homepage/KOMO_HOMEPAGE_BASELINE.md. */}
-      {/* The order follows the Phase 1 field guide (18 December 2026, W01)
-          wherever the scroll scenes allow: the hero hands over to Section 02
-          through its steam, and Sections 02 to 04 are one scene, so the
-          first visit cards come straight after them. Words: content/home.ts.
-          The guide's new sections are on the English site only. */}
+      {/* The order follows the Phase 1 field guide (18 December 2026, W01):
+          on the English site the hero's steam gives way to the first visit
+          cards (the owner, 18 December 2026), then Section 02. The Chinese
+          site keeps its order (the cards after Sections 02 to 04). Words:
+          content/home.ts. The guide's new sections are on the English site
+          only. */}
       <main id="main">
         <Hero />
+        {/* The Orchard listing, KOMO in six markets, Choose your first visit
+            and the first visit terms: the hero's "Compare first visits"
+            lands here. */}
+        {PHASE1_HOME ? <OrchardTrials closing={false} /> : null}
         {/* What have you noticed lately? */}
         <Concerns />
         {/* What's in the bottle? (the product range, after Section 03). */}
         <SessionsAndRange />
-        {/* The Orchard listing, KOMO in six markets, Choose your first visit
-            and the first visit terms: the hero's "Compare first visits"
-            lands here. */}
-        <OrchardTrials closing={false} />
+        {PHASE1_HOME ? null : <OrchardTrials closing={false} />}
         {/* The KOMO experience (not in the guide; kept): the visit in six
             photographs, then the guide's words about it. */}
         <CareJourney />

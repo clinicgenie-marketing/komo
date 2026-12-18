@@ -155,12 +155,54 @@ export function useTrialReveal(
   /** Play the entrance every time the section comes into view, not once:
       once it is wholly off screen it is set back to "wait", out of sight
       (the individual treatment pages, the owner, 8 December 2026). */
-  { repeat = false }: { repeat?: boolean } = {},
+  {
+    repeat = false,
+    held,
+  }: {
+    repeat?: boolean;
+    /** A stage that may be held hidden on screen (position: sticky) until
+        another section reveals it (the homepage's first visits, under the
+        hero's steam): there the entrance waits until it is shown. */
+    held?: RefObject<HTMLElement | null>;
+  } = {},
 ) {
   useLayoutEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
     if (window.matchMedia(REDUCED_MOTION).matches || !("IntersectionObserver" in window)) return;
+    const stage = held?.current;
+    if (stage && getComputedStyle(stage).position === "sticky") {
+      const shown = () => {
+        const style = getComputedStyle(stage);
+        return style.visibility !== "hidden" && Number(style.opacity) > 0.5;
+      };
+      // Already shown (a reload part-way down): no entrance.
+      if (shown()) return;
+      section.dataset.reveal = "wait";
+      // The reveal is scrubbed with easing, so it can finish after the
+      // last scroll event: keep looking for a moment after each one.
+      let frame = 0;
+      let until = 0;
+      const check = () => {
+        frame = 0;
+        if (shown()) {
+          section.dataset.reveal = "in";
+          window.removeEventListener("scroll", onScroll);
+          return;
+        }
+        if (performance.now() < until) frame = requestAnimationFrame(check);
+      };
+      const onScroll = () => {
+        until = performance.now() + 2000;
+        if (!frame) frame = requestAnimationFrame(check);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      return () => {
+        cancelAnimationFrame(frame);
+        window.removeEventListener("scroll", onScroll);
+        delete section.dataset.reveal;
+      };
+    }
     // Already on screen (a reload part-way down): no entrance, so nothing
     // visible ever disappears.
     const rect = section.getBoundingClientRect();
@@ -189,7 +231,7 @@ export function useTrialReveal(
       away?.disconnect();
       delete section.dataset.reveal;
     };
-  }, [sectionRef, repeat]);
+  }, [sectionRef, repeat, held]);
 }
 
 export type TrialCollectionItem = {

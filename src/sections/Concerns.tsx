@@ -543,6 +543,7 @@ export function Concerns() {
       <div
         className="concerns-stage"
         ref={stageRef}
+        data-hero-stage
         data-ground={isRelaxation ? "relaxation" : "standard"}
         data-instant={instant || undefined}
       >

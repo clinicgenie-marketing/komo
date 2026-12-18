@@ -360,9 +360,11 @@ export function Hero() {
       const approachCopy = section.querySelector<HTMLElement>(".hero-approach");
       const concerns = section.querySelector<HTMLElement>(".hero-concerns");
       const cue = section.querySelector<HTMLElement>(".hero-scroll");
-      // Section 02's pinned stage lives in that section; the steam hides the
+      // The next section's held stage ([data-hero-stage]: the first visits
+      // on the English homepage, Section 02 elsewhere); the steam hides the
       // moment it takes the screen.
-      const nextStage = document.querySelector<HTMLElement>(".concerns-stage");
+      const nextStage =
+        section.nextElementSibling?.querySelector<HTMLElement>("[data-hero-stage]") ?? null;
 
       const tl = gsap.timeline({ defaults: { ease: "none" } });
 

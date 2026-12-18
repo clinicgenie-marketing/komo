@@ -56,6 +56,7 @@ export function OrchardTrials({ closing = true }: { closing?: boolean }) {
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const waterRef = useRef<HTMLCanvasElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
 
   // One background for this section and the footer beneath it, drawn once
   // across both (as The Final Ritual did): each paints its own part of the
@@ -91,16 +92,34 @@ export function OrchardTrials({ closing = true }: { closing?: boolean }) {
   // The Final Ritual's interactive water, over the green
   // (src/lib/waterRipple.ts): pointer movement draws ripples, a click or
   // tap drops a larger one. Off entirely for reduced motion.
+  // Held under the hero's steam (the homepage, straight after the hero's
+  // scroll sequence; index.css), the water and the green are the held
+  // stage's, so the ripples are drawn over the stage itself.
   useEffect(() => {
     const section = sectionRef.current;
     const canvas = waterRef.current;
     if (!section || !canvas || window.matchMedia(REDUCED_MOTION).matches) return;
-    const water = createWaterRipple(section, canvas, { hint: true });
+    const stage = stageRef.current;
+    const surface = stage && heldStage(stage) ? stage : section;
+    const water = createWaterRipple(surface, canvas, { hint: true });
     return () => water.destroy();
   }, []);
 
-  // Entrance, once.
-  useTrialReveal(sectionRef);
+  // The stage's height, so a stage taller than the screen is held by its
+  // top edge rather than its foot (orchard-trials.css).
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const observer = new ResizeObserver(() => {
+      stage.style.setProperty("--stage-h", `${stage.offsetHeight}px`);
+    });
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
+
+  // Entrance, once (held under the steam: once the steam has given way to
+  // the green).
+  useTrialReveal(sectionRef, { held: stageRef });
 
   return (
     <section
@@ -116,6 +135,12 @@ export function OrchardTrials({ closing = true }: { closing?: boolean }) {
       // Light header controls over the green.
       data-header-tone="light"
     >
+      {/* After the hero's sequence (the homepage): scroll room over the
+          hero's last stretch, while the stage below is held on screen
+          beneath the steam, then revealed through it (Hero.tsx, index.css).
+          Elsewhere neither has any effect (display: none / contents). */}
+      <div className="trials-overlap" aria-hidden="true" />
+      <div className="trials-stage" ref={stageRef} data-hero-stage>
       <canvas className="trials-water" ref={waterRef} aria-hidden="true" />
       <div className="trials-inner">
         {/* Before the heading (Phase 1 field guide): the Orchard listing
@@ -219,6 +244,10 @@ export function OrchardTrials({ closing = true }: { closing?: boolean }) {
           </div>
         ) : null}
       </div>
+      </div>
     </section>
   );
 }
+
+/** The stage held on screen beneath the hero's steam (index.css). */
+const heldStage = (stage: HTMLElement) => getComputedStyle(stage).position === "sticky";

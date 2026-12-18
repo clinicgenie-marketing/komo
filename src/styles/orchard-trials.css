@@ -93,6 +93,84 @@
   mask-image: linear-gradient(#000 0, #000 82%, transparent 96%);
 }
 
+/* ---- Straight after the hero's scroll sequence (the English homepage,
+   the owner, 18 December 2026): as Section 02 was, the section overlaps
+   the hero's last stretch by one screen plus --steam-pin. Its stage (the
+   green, the water and everything on it) is sticky, so it is held on screen
+   for that whole stretch: hidden until the steam covers everything
+   (Hero.tsx fades it in), then shown as the steam clears. A stage taller
+   than the screen is held by its top edge (--stage-h), so the page then
+   scrolls on through it. Elsewhere the two wrappers have no effect. ---- */
+.trials-overlap {
+  display: none;
+}
+
+.trials-stage {
+  display: contents;
+}
+
+.hero.is-scrubbed + .trials--inline {
+  background: none;
+  margin-top: calc(-1 * (100svh + var(--steam-pin)));
+  /* clip, not hidden: hidden would stop the stage sticking. */
+  overflow: clip;
+  padding: 0;
+  pointer-events: none;
+  /* Links to #orchard-trials land past the steam hold, on the stage at
+     rest (also cancelling the page's header offset). */
+  scroll-margin-top: calc(-1 * (var(--steam-pin) + var(--header-top) + var(--header-h)));
+  will-change: auto;
+  z-index: 2;
+}
+
+.hero.is-scrubbed + .trials--inline::after {
+  content: none;
+}
+
+.hero.is-scrubbed + .trials--inline .trials-overlap {
+  display: block;
+  height: var(--steam-pin);
+}
+
+.hero.is-scrubbed + .trials--inline .trials-stage {
+  background:
+    var(--closing-shade) 0 0 / 100% 100% no-repeat,
+    var(--closing-image, none) center / cover no-repeat,
+    var(--green);
+  bottom: min(0px, calc(100svh - var(--stage-h, 100svh)));
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  justify-content: center;
+  min-height: 100svh;
+  opacity: 0;
+  overflow: hidden;
+  padding: clamp(80px, 12svh, 136px) var(--pad);
+  pointer-events: auto;
+  position: sticky;
+  visibility: hidden;
+}
+
+.hero.is-scrubbed + .trials--inline .trials-stage::after {
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 14%,
+    color-mix(in srgb, var(--footer-green, var(--green)) 40%, transparent) 34%,
+    color-mix(in srgb, var(--footer-green, var(--green)) 40%, transparent) 86%,
+    transparent 100%
+  );
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -2;
+}
+
+.hero.is-scrubbed + .trials--inline .trials-inner {
+  width: 100%;
+}
+
 /* A soft veil of the footer's own deep green behind the photographs and
    words, so no botanical detail competes with them. It is clear under the
    heading and thins to nothing at the foot: no edge, band or box. */
@@ -236,11 +314,13 @@
    visit terms under the cards. Plain words on the green, the trials' own
    linen; each link a quiet line under its words, as The Final Ritual's
    second action. No entrance of their own. ---- */
+/* Two lines, one under the other: each label, then (two spaces on) its
+   rating or link on the same line (the owner, 18 December 2026). */
 .trials-proof {
+  align-items: center;
   display: flex;
-  flex-wrap: wrap;
-  gap: clamp(20px, 3vw, 48px);
-  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
   list-style: none;
   margin: 0 auto clamp(40px, 6svh, 64px);
   padding: 0;
@@ -248,9 +328,12 @@
 }
 
 .trials-proof > li {
-  display: grid;
-  gap: 6px;
-  justify-items: center;
+  align-items: center;
+  column-gap: 2em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 4px;
 }
 
 /* (Two classes: the palette colours every heading in <main> olive.) */

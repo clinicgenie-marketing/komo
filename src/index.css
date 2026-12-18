@@ -7729,6 +7729,29 @@ html .range-card[data-on] .range-card-go {
     top: 0;
   }
 
+  /* The English homepage: the first visits come between the hero and this
+     section (the owner, 18 December 2026), so there is no steam hold here,
+     but the scroll lock stays: the stage is held from the screen's top for
+     --concerns-lock, then the page moves on (Concerns.tsx, scrollLock). */
+  .hero.is-scrubbed ~ .trials + .concerns {
+    --concerns-lock: 250svh;
+    display: block;
+    height: auto;
+    min-height: calc(100svh + var(--concerns-lock));
+    padding: 0;
+  }
+
+  .hero.is-scrubbed ~ .trials + .concerns .concerns-stage {
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    justify-content: center;
+    min-height: 0;
+    padding: 0 var(--pad) clamp(24px, 5vh, 56px);
+    position: sticky;
+    top: 0;
+  }
+
   /* The heading, the concerns and the selected concern stay together,
      centred in the screen, on screens taller than they need. */
   .tshow {
