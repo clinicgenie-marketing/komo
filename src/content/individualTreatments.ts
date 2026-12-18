@@ -782,6 +782,20 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       cta: { label: "Compare both scalp treatments", href: "/treatments/scalp-care/" },
     },
     sections: [
+      // The guide's opening photograph, "Six labelled essence bottles", is
+      // not supplied yet: its placeholder, first after the hero (the
+      // guide's order; the owner, 18 December 2026).
+      answers(
+        [
+          {
+            heading: "Is Signature a good place to start?",
+            paragraphs: [
+              "Perhaps your roots feel heavy again by lunchtime, or your scalp feels dry as soon as your hair is washed. Tell us when you first notice the change and how your scalp feels by evening. That gives your consultant a starting point when you compare the six options.",
+            ],
+          },
+        ],
+        { placeholder: "Six labelled essence bottles" },
+      ),
       "personalisation",
       "steps",
       "concerns",
@@ -803,20 +817,6 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         },
       ]),
       "consultation",
-      // The guide's opening photograph, "Six labelled essence bottles", is
-      // not supplied yet: its placeholder. After the closer look at the
-      // scalp, as Advanced's gua sha (the owner, 18 December 2026).
-      answers(
-        [
-          {
-            heading: "Is Signature a good place to start?",
-            paragraphs: [
-              "Perhaps your roots feel heavy again by lunchtime, or your scalp feels dry as soon as your hair is washed. Tell us when you first notice the change and how your scalp feels by evening. That gives your consultant a starting point when you compare the six options.",
-            ],
-          },
-        ],
-        { placeholder: "Six labelled essence bottles" },
-      ),
       VISIT,
     ],
     closing: {
@@ -1129,6 +1129,20 @@ const englishAdvanced: IndividualTreatment = {
     cta: { label: "Compare scalp care sessions", href: "/treatments/scalp-care/" },
   },
   sections: [
+    // The guide's opening photograph, "the actual ampoule and tool", is not
+    // supplied yet: its placeholder, beside the gua sha answer,
+    // first after the hero (the guide's order; the owner, 18 December 2026).
+    answers(
+      [
+        {
+          heading: "What is scalp gua sha?",
+          paragraphs: [
+            "Your therapist moves a gua sha tool across your scalp. You can ask to see the tool and choose how much pressure feels comfortable.",
+          ],
+        },
+      ],
+      { placeholder: "The ampoule and the gua sha tool used in Advanced Scalp Care" },
+    ),
     "personalisation",
     "steps",
     "concerns",
@@ -1149,20 +1163,6 @@ const englishAdvanced: IndividualTreatment = {
       },
     ]),
     "consultation",
-    // The guide's opening photograph, "the actual ampoule and tool", is not
-    // supplied yet: its placeholder, beside the gua sha answer,
-    // after the closer look at the scalp (the owner, 18 December 2026).
-    answers(
-      [
-        {
-          heading: "What is scalp gua sha?",
-          paragraphs: [
-            "Your therapist moves a gua sha tool across your scalp. You can ask to see the tool and choose how much pressure feels comfortable.",
-          ],
-        },
-      ],
-      { placeholder: "The ampoule and the gua sha tool used in Advanced Scalp Care" },
-    ),
     answers([
       {
         heading: "In the press",
