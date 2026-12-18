@@ -40,10 +40,17 @@ export interface TestimonialStackProps {
   label?: string;
 }
 
-export function Stars({ rating }: { rating: number }) {
+export function Stars({
+  rating,
+  className = "mb-4",
+}: {
+  rating: number;
+  /** Spacing around the row; the review cards keep their mb-4. */
+  className?: string;
+}) {
   const full = Math.round(Math.min(5, Math.max(0, rating)));
   return (
-    <div className="mb-4 flex items-center gap-2">
+    <div className={`${className} flex items-center gap-2`.trim()}>
       <span className="text-base font-semibold tabular-nums" aria-hidden="true">
         {rating.toFixed(1)}
       </span>

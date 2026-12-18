@@ -52,7 +52,10 @@ export const home = {
   proof: [
     {
       heading: "LANDMARK Orchard",
-      text: "4.9 out of 5 from 534 Google reviews.",
+      text: null,
+      /* The rating is the link (owner, 18 Dec 2026): the score, the Google
+         stars the review cards use, then the count. */
+      rating: { score: 4.9, count: "534 Google reviews" },
       link: { label: "Read Orchard reviews", href: ORCHARD_REVIEWS_HREF, external: true },
     },
     {

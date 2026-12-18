@@ -287,6 +287,17 @@
   border-color: var(--trials-ink);
 }
 
+/* The Orchard rating as its link: score and Google stars (the review
+   cards' own), then the count underlined as the link. */
+.trials-proof-stars {
+  font-size: 15px;
+}
+
+.trials-proof-stars span {
+  border: 0;
+  padding: 0;
+}
+
 .trials-proof-link:focus-visible {
   outline: 2px solid var(--trials-ink);
   outline-offset: 3px;

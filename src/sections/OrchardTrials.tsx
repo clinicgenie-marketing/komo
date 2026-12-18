@@ -31,6 +31,7 @@ import "@/styles/orchard-trials.css";
 import { ui } from "@/content/ui";
 import { SHOW_USUAL_PRICES } from "@/content/orchardTrials";
 import { PHASE1_HOME, home } from "@/content/home";
+import { Stars } from "@/components/ui/glass-testimonial-swiper";
 
 /** The one frosted botanical ground shared with the footer
     (public/images/home), served from its optimised copy. */
@@ -132,7 +133,17 @@ export function OrchardTrials({ closing = true }: { closing?: boolean }) {
                     ? { href: item.link.href, target: "_blank", rel: "noopener noreferrer" }
                     : linkProps(item.link.href))}
                 >
-                  <span>{item.link.label}</span> <Arrow />
+                  {"rating" in item && item.rating ? (
+                    <>
+                      <Stars rating={item.rating.score} className="trials-proof-stars" />
+                      <span>({item.rating.count})</span>
+                      <span className="sr-only">: {item.link.label}</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>{item.link.label}</span> <Arrow />
+                    </>
+                  )}
                 </a>
               </li>
             ))}
