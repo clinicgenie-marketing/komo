@@ -199,6 +199,17 @@
   margin: 0 auto clamp(10px, 2vh, 18px);
 }
 
+/* The directions link close under the heading (the owner, 18 December
+   2026). */
+.outlets > .outlets-heading:has(+ .outlets-guide) {
+  margin-bottom: 2px;
+}
+
+/* With addresses under the names, the three outlets spread wider. */
+.outlets:has(.outlet-tab-address) .outlet-tabs {
+  max-width: 1280px;
+}
+
 .outlet-tab-address {
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
@@ -218,7 +229,7 @@
   color: var(--body-text, var(--green));
   font-size: clamp(16px, 1.2vw, 18px);
   line-height: var(--leading-copy);
-  margin: 0 auto clamp(10px, 2vh, 22px);
+  margin: 0 auto clamp(22px, 4vh, 40px);
   padding: 0 var(--pad);
   text-align: center;
   text-wrap: pretty;
