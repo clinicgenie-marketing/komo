@@ -142,6 +142,28 @@
   margin-top: clamp(18px, 2.4vh, 24px);
 }
 
+/* Numbered points (01, 02 …) in place of rules between them (the owner,
+   18 December 2026), numbered as the session's steps are. */
+.tt-point {
+  align-items: baseline;
+  display: flex;
+  gap: 14px;
+}
+
+.tt-point + .tt-point {
+  margin-top: clamp(14px, 2vh, 20px);
+}
+
+.tt-point-number {
+  color: var(--green);
+  flex: none;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.95em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  min-width: 1.6em;
+}
+
 /* ---------------------------------------------------------------------------
    01 The Intimate Ritual: /first-visit/'s hero composition and entrance
    (first-invitation.css, .fvi).
@@ -786,7 +808,7 @@ g[data-on] > .tt-spot-bridge {
    section. */
 .tt-choose-head {
   margin: 0 auto clamp(32px, 6vh, 64px);
-  max-width: 44em;
+  max-width: 58em;
   text-align: center;
 }
 
@@ -799,7 +821,8 @@ g[data-on] > .tt-spot-bridge {
 .tt-choose-head .tt-body {
   font-size: clamp(16px, 1.2vw, 17px);
   margin-top: clamp(14px, 2vh, 20px);
-  max-width: 40em;
+  /* Two lines on wide screens (the owner, 18 December 2026). */
+  max-width: 54em;
   text-wrap: balance;
 }
 
@@ -1227,6 +1250,34 @@ g[data-on] > .tt-spot-bridge {
    ------------------------------------------------------------------------ */
 .tt-concerns {
   padding-top: clamp(48px, 8vh, 88px);
+}
+
+/* The concerns and the session's statement boxed together (the owner,
+   18 December 2026): one soft white panel, the concerns its top half. */
+.tt-concerns:has(+ .tt-quote) .tt-concerns-inner {
+  background: var(--soft-cream);
+  border: 1px solid rgb(from var(--green) r g b / 0.12);
+  border-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  margin-inline: auto;
+  max-width: 760px;
+  /* The quote's width below it: the page column, inside its margins. */
+  width: calc(100% - 2 * var(--tt-box-margin, 32px));
+  padding: clamp(32px, 5vh, 48px) clamp(20px, 4vw, 48px) 0;
+}
+
+html .tt-concerns + .tt-section.tt-quote {
+  padding-top: 0;
+}
+
+.tt-concerns + .tt-quote .tt-quote-figure {
+  background: var(--soft-cream);
+  border: 1px solid rgb(from var(--green) r g b / 0.12);
+  border-radius: 0 0 24px 24px;
+  border-top: 0;
+  max-width: 760px;
+  width: 100%;
+  padding: clamp(24px, 4vh, 36px) clamp(20px, 4vw, 48px) clamp(32px, 5vh, 48px);
 }
 
 .tt-concerns-inner {

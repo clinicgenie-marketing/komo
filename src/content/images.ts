@@ -86,6 +86,12 @@ export const images = {
       "scenes/deep-scalp-care.png",
       "A KOMO therapist applies scalp essence along a guest's parting with a fine airbrush",
     ),
+    // The Advanced Scalp Care page's hero: an ampoule airbrushed along the
+    // guest's parting (the owner, 18 December 2026).
+    advancedHero: komo(
+      "scenes/advanced-hero.jpg",
+      "A KOMO therapist airbrushes an ampoule along a smiling guest's parting",
+    ),
     // The Signature treatment page's hero: the male guest, essence misted.
     signatureHero: komo(
       "scenes/signature-hero.jpg",

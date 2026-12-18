@@ -152,6 +152,9 @@ export const sources = [
   // The Signature treatment page's hero.
   { src: "/images/scenes/signature-hero.jpg", profile: "hero" },
 
+  // The Advanced Scalp Care page's hero (the owner, 18 December 2026).
+  { src: "/images/scenes/advanced-hero.jpg", profile: "hero" },
+
   // The Waterfall treatment page's hero.
   { src: "/images/scenes/waterfall-hero.jpg", profile: "hero" },
   { src: "/images/scenes/waterfall-closeup.jpg", profile: "scene" },

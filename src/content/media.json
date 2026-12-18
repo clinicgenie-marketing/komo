@@ -1058,6 +1058,34 @@
       ]
     ]
   },
+  "/images/scenes/advanced-hero.jpg": {
+    "width": 2596,
+    "height": 1446,
+    "color": "#080808",
+    "hash": "2003de34",
+    "webp": [
+      [
+        768,
+        "/media/advanced-hero-768.2003de34.webp"
+      ],
+      [
+        1024,
+        "/media/advanced-hero-1024.2003de34.webp"
+      ],
+      [
+        1440,
+        "/media/advanced-hero-1440.2003de34.webp"
+      ],
+      [
+        1920,
+        "/media/advanced-hero-1920.2003de34.webp"
+      ],
+      [
+        2560,
+        "/media/advanced-hero-2560.2003de34.webp"
+      ]
+    ]
+  },
   "/images/scenes/waterfall-hero.jpg": {
     "width": 2570,
     "height": 1440,

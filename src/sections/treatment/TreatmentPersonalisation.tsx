@@ -69,10 +69,23 @@ export function TreatmentPersonalisation({
           <h2 className="tt-title" id={headingId}>
             {section.heading}
           </h2>
-          {section.paragraphs.map((paragraph, index) => (
+          {section.paragraphs.map((paragraph, index) => {
+            const numbered = index < (section.numbered ?? 0);
+            // Numbered points need no rule between them; one rule after them.
+            const rule = index > 0 && !(numbered && index < (section.numbered ?? 0));
+            return (
             <Fragment key={paragraph}>
-              {index ? <span className="tt-rule" aria-hidden="true" /> : null}
-              <p className="tt-body">{paragraph}</p>
+              {rule ? <span className="tt-rule" aria-hidden="true" /> : null}
+              {numbered ? (
+                <p className="tt-body tt-point">
+                  <span className="tt-point-number" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>{paragraph}</span>
+                </p>
+              ) : (
+                <p className="tt-body">{paragraph}</p>
+              )}
               {/* The options as boxes, after the first paragraph (the
                   benchmark: the Advanced Scalp Care page). */}
               {index === 0 && section.options?.length ? (
@@ -83,7 +96,8 @@ export function TreatmentPersonalisation({
                 </ul>
               ) : null}
             </Fragment>
-          ))}
+            );
+          })}
           {section.cta ? (
             <a className="arrange-button tt-wide-cta" {...linkProps(section.cta.href)}>
               {section.cta.label}

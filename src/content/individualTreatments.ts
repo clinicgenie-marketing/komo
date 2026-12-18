@@ -195,6 +195,9 @@ export type IndividualTreatment = {
     paragraphs: string[];
     /** The options, set as a grid of boxes after the first paragraph. */
     options?: string[];
+    /** The first this many paragraphs numbered 01, 02 … instead of ruled
+        apart (the owner, 18 December 2026). */
+    numbered?: number;
     photo: TreatmentPhoto;
     /** Optional: an action in the card, where the copy gives one. */
     cta?: TreatmentCta;
@@ -1055,7 +1058,7 @@ const englishAdvanced: IndividualTreatment = {
       "Choose one focus with your consultant. This 60 minute session includes a scalp essence, massage, gua sha and an ampoule. First visit S$88.",
     cta: { label: "Book Advanced Scalp Care", href: book("scalp-care", ADVANCED) },
     terms: FIRST_VISIT_TERMS,
-    photo: { image: images.sessions.advanced, focus: "55% 22%", mobileFocus: "55% 45%" },
+    photo: { image: images.sessions.advancedHero, focus: "62% 30%", mobileFocus: "60% 30%" },
   },
   concerns: concernsOf(ADVANCED),
   quote: menuSession(ADVANCED).statement,
@@ -1081,6 +1084,7 @@ const englishAdvanced: IndividualTreatment = {
       "Changes in fullness. Where have you noticed a difference?",
       "Ask what cosmetic scalp care can and cannot address.",
     ],
+    numbered: 4,
     photo: { image: images.sessions.consideredCare, focus: "50% 45%", mobileFocus: "55% 45%" },
   },
   steps: sessionSteps(
@@ -1116,19 +1120,6 @@ const englishAdvanced: IndividualTreatment = {
     cta: { label: "Compare scalp care sessions", href: "/treatments/scalp-care/" },
   },
   sections: [
-    // The guide's opening photograph, "the actual ampoule and tool", is not
-    // supplied yet: its placeholder, beside the gua sha answer.
-    answers(
-      [
-        {
-          heading: "What is scalp gua sha?",
-          paragraphs: [
-            "Your therapist moves a gua sha tool across your scalp. You can ask to see the tool and choose how much pressure feels comfortable.",
-          ],
-        },
-      ],
-      { placeholder: "The ampoule and the gua sha tool used in Advanced Scalp Care" },
-    ),
     "personalisation",
     "steps",
     "concerns",
@@ -1149,6 +1140,20 @@ const englishAdvanced: IndividualTreatment = {
       },
     ]),
     "consultation",
+    // The guide's opening photograph, "the actual ampoule and tool", is not
+    // supplied yet: its placeholder, beside the gua sha answer,
+    // after the closer look at the scalp (the owner, 18 December 2026).
+    answers(
+      [
+        {
+          heading: "What is scalp gua sha?",
+          paragraphs: [
+            "Your therapist moves a gua sha tool across your scalp. You can ask to see the tool and choose how much pressure feels comfortable.",
+          ],
+        },
+      ],
+      { placeholder: "The ampoule and the gua sha tool used in Advanced Scalp Care" },
+    ),
     answers([
       {
         heading: "In the press",
