@@ -1300,3 +1300,118 @@ g[data-on] > .tt-spot-bridge {
   text-underline-offset: 3px;
   white-space: nowrap;
 }
+
+/* ---------------------------------------------------------------------------
+   The KOMO Phase 1 field guide's pages (18 December 2026): the first visit
+   terms in the hero, the note after the steps, and the short answers
+   (TreatmentAnswers.tsx). The page's own type, tokens and fine rules only;
+   no entrance of their own.
+   ------------------------------------------------------------------------ */
+/* The first visit terms beneath the hero's action, quiet as the award note. */
+.tt-terms {
+  color: rgb(from var(--green) r g b / 0.8);
+  font-size: 14px;
+  line-height: 1.55;
+  margin-top: 18px;
+  max-width: 34em;
+}
+
+.tt-terms-title {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.4;
+}
+
+.tt-terms p {
+  margin-top: 4px;
+}
+
+.tt-terms a,
+.tt-answer-link {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.tt-terms a:focus-visible,
+.tt-answer-link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* The sentence after the steps, centred beneath them. */
+.tt-steps-note {
+  margin-inline: auto;
+  margin-top: clamp(28px, 4vh, 40px);
+  max-width: 40em;
+  text-align: center;
+}
+
+/* Short answers: one to three across, each under a fine rule. */
+.tt-answers {
+  padding-block: clamp(48px, 8vh, 96px);
+}
+
+/* Answers following answers: one gap between them, not two. */
+.tt-answers + .tt-answers {
+  padding-top: 0;
+}
+
+.tt-answers-list {
+  column-gap: clamp(32px, 4vw, 64px);
+  display: grid;
+  grid-template-columns: repeat(var(--tt-cols, 1), minmax(0, 1fr));
+  row-gap: clamp(28px, 4vh, 40px);
+}
+
+/* One answer alone keeps to a reading measure, centred on the page. */
+.tt-answers-list[data-single] {
+  margin-inline: auto;
+  max-width: 44rem;
+}
+
+.tt-answer {
+  border-top: 1px solid rgb(from var(--green) r g b / 0.14);
+  padding-top: clamp(20px, 3vh, 28px);
+}
+
+.tt-answer-title {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+  text-wrap: balance;
+}
+
+.tt-answer .tt-body {
+  margin-top: 14px;
+}
+
+.tt-answer .tt-answer-link {
+  font-weight: 500;
+}
+
+/* Beside a photograph: the consultation photograph's shape, 5:4, up to
+   600px. */
+.tt-answers-figure {
+  aspect-ratio: 5 / 4;
+  margin-left: auto;
+  width: min(100%, 600px);
+}
+
+@media (max-width: 860px) {
+  .tt-answers-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tt-answers-figure {
+    margin-inline: auto;
+  }
+}

@@ -68,6 +68,7 @@ import {
 import { REFLECTION_ENTERED, leaveReflection } from "@/lib/reflection";
 
 import { useTreatment } from "@/lib/treatmentChoice";
+import { PHASE1_HOME, home } from "@/content/home";
 import { concerns, type Concern } from "@/content/concernDiscovery";
 import {
   treatmentBox,
@@ -76,6 +77,13 @@ import {
   treatmentsScrollY,
 } from "@/sections/Concerns";
 import { fill, ui } from "@/content/ui";
+
+/** The range's heading, line and link: the Phase 1 field guide's "What’s
+    in the bottle?" on the English site (src/content/home.ts), the range's
+    own words on the Chinese site. */
+const RANGE_WORDS = PHASE1_HOME
+  ? home.products
+  : { heading: productRange.heading, intro: productRange.intro, link: productRange.link };
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -1059,11 +1067,8 @@ export function SessionsAndRange() {
                   </span>
                 </div>
                 {/* The range's page, beneath the dock. */}
-                <a
-                  className="session-detail-link range-link"
-                  {...linkProps(productRange.link.href)}
-                >
-                  {productRange.link.label} <Arrow />
+                <a className="session-detail-link range-link" {...linkProps(RANGE_WORDS.link.href)}>
+                  {RANGE_WORDS.link.label} <Arrow />
                 </a>
               </nav>
             </div>
@@ -1085,9 +1090,9 @@ export function SessionsAndRange() {
             />
             <div className="range-head">
               <h2 className="range-heading" id={`${id}-range-heading`}>
-                {productRange.heading}
+                {RANGE_WORDS.heading}
               </h2>
-              <p className="range-intro">{productRange.intro}</p>
+              <p className="range-intro">{RANGE_WORDS.intro}</p>
             </div>
           </div>
         </div>

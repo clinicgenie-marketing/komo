@@ -25,7 +25,7 @@ const SIZES = "100vw";
 export function TreatmentPersonalisation({
   section,
 }: {
-  section: IndividualTreatment["personalisation"];
+  section: NonNullable<IndividualTreatment["personalisation"]>;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);

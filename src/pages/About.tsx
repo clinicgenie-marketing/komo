@@ -102,6 +102,7 @@ import { FinalRitual } from "@/sections/FinalRitual";
 import { Outlets } from "@/sections/Outlets";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
+import { SHOW_USUAL_PRICES } from "@/content/orchardTrials";
 
 /** The hero's leaf: the upper-left branch of the site's leaf ground
     (public/images/backgrounds), from its optimised copy. */
@@ -1020,7 +1021,7 @@ function FirstVisit() {
                   <span>{ui.firstVisitPrice}</span>
                 </p>
                 <p className="trials-offer-usual">
-                  {trial.usualPrice.replace(/^Usual\b/, "Usual price")} ·{" "}
+                  {SHOW_USUAL_PRICES && `${trial.usualPrice.replace(/^Usual\b/, "Usual price")} · `}
                   {trial.duration.replace(/\bmin$/, "minutes")}
                 </p>
               </div>

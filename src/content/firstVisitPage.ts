@@ -7,13 +7,19 @@
  * 02.05; 02.06 is the existing Final Ritual and footer). Do not alter it
  * here without an approved change to that document.
  *
+ * The English page now follows the Phase 1 field guide (`firstVisitGuide`,
+ * at the foot of this file); the P002 copy here is the Chinese page's.
+ *
  * NOT IN P002 (working copy for review): everything under `voucher.card`
  * and `pick`, the labels of the voucher preview this page shows until a
  * real voucher system exists. The card issues no reference: it says so.
  */
-import { localise } from "@/content/i18n";
+import { ORCHARD_WHATSAPP } from "@/content/contact";
+import { isZh, localise } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 import { orchardTrials } from "@/content/orchardTrials";
+import { ORCHARD_MAP_URL } from "@/content/outlets";
+import { ORCHARD_GOOGLE_REVIEWS_URL } from "@/content/reviews";
 import type { FinalRitualInvitation } from "@/sections/FinalRitual";
 import type { TreatmentId } from "@/content/treatments";
 
@@ -196,16 +202,8 @@ export const firstVisitPage = {
         answer:
           "Allow 60 minutes for the Advanced session, 50 for Waterfall or 65 for Moisturising Cuticle Hair Care. Ask your outlet about the full appointment time when arranging your visit.",
       },
-      {
-        question: "Where can I use my voucher?",
-        answer:
-          "At any of our KOMO outlets: LANDMARK Orchard, One Holland Village and Great World City.",
-        // Every outlet, not Orchard alone (the owner, 9 December 2026).
-        link: {
-          label: "Find a KOMO outlet",
-          href: "/locations/",
-        },
-      },
+      // "Where can I use my voucher?" is gone: it named Great World City,
+      // which is not open (Phase 1 field guide, 18 December 2026).
     ] as { question: string; answer: string; link?: { label: string; href: string } }[],
   },
 
@@ -229,6 +227,172 @@ export const firstVisitPage = {
     missing: "Choose a trial first.",
   },
 };
+
+/* ---------------------------------------------------------------------------
+ * PHASE 1 FIELD GUIDE (KOMO_Phase_1_Implementation_Guide, 18 December 2026,
+ * W03, pages 19 to 22): the English page's copy, word for word, in the
+ * guide's phone order. Where the guide says "KOMO's booking system" there is
+ * no booking system yet, so those lines speak of the visit request instead
+ * (marked below). English only: the Chinese page keeps the P002 page above
+ * until these words are translated (`firstVisitGuide` is undefined there).
+ * ------------------------------------------------------------------------- */
+export type GuideLink = { label: string; href: string; external?: boolean };
+
+export type GuideCard = {
+  /** The Orchard trial (src/content/orchardTrials.ts) it is: photograph. */
+  id: string;
+  name: string;
+  /** The guest's own words, first. */
+  need: string;
+  body: string;
+  /** "First visit", the price, and the rest of the sentence. */
+  price: [string, string, string];
+  link: GuideLink;
+};
+
+export type GuideNote = { heading: string; body: string[]; link?: GuideLink };
+
+/** Orchard's WhatsApp, the one the header already opens (src/content/contact.ts). */
+const WHATSAPP = ORCHARD_WHATSAPP ? `https://wa.me/${ORCHARD_WHATSAPP}` : null;
+const chat = (label: string): GuideLink | undefined =>
+  WHATSAPP ? { label, href: WHATSAPP, external: true } : undefined;
+
+/** A trial's own page, from the shared Orchard trial. */
+const trialPage = (id: string) => orchardTrials.find((item) => item.id === id)!.page;
+
+const guideCopy = {
+  h1: ["Your first visit to", "KOMO Singapore"],
+  lead: "A head massage, a closer look at your scalp or care for dry ends? Compare three first visits from S$58.",
+  action: { label: "Choose a treatment", href: `#${SELECTOR_ID}` },
+
+  cards: {
+    heading: "Choose a treatment",
+    items: [
+      {
+        id: "waterfall",
+        name: "Waterfall Head Spa",
+        need: "I’d like to unwind.",
+        body: "Enjoy warm running water, steam and a head massage.",
+        price: ["First visit", "S$58", "for 50 minutes."],
+        link: {
+          label: "View Waterfall Head Spa",
+          href: trialPage("waterfall"),
+        },
+      },
+      {
+        id: "advanced",
+        name: "Advanced Scalp Care",
+        need: "My roots feel oily again by lunchtime.",
+        body: "Choose a scalp focus with your consultant. Includes gua sha and an ampoule.",
+        price: ["First visit", "S$88", "for 60 minutes."],
+        link: {
+          label: "View Advanced Scalp Care",
+          href: trialPage("advanced"),
+        },
+      },
+      {
+        id: "moisturising-cuticle",
+        name: "Moisturising Cuticle Hair Care",
+        need: "My ends catch when I brush.",
+        body: "Treat the lengths and ends to conditioning and warm steam.",
+        price: ["First visit", "S$88", "for 65 minutes."],
+        link: {
+          label: "View Moisturising Cuticle Hair Care",
+          href: trialPage("moisturising-cuticle"),
+        },
+      },
+    ] as GuideCard[],
+  },
+
+  terms: {
+    heading: "First visit terms",
+    body: "Check who qualifies, which outlets take part and what the price covers.",
+    // The booking terms page (src/content/routes.ts: in private review, so
+    // the link is inert on the live site until it opens).
+    link: {
+      label: "Read first visit terms",
+      href: "/booking-terms/",
+    } as GuideLink,
+  },
+
+  /** Four short questions, in the page's existing accordion (Considered
+      Care), in the guide's order. */
+  questions: {
+    eyebrow: "Considered Care",
+    heading: "Before you choose",
+    items: [
+      {
+        question: "What if my roots are oily and my ends feel dry?",
+        answer:
+          "Both can happen at once. Choose Advanced if you want to focus on your scalp. Choose Moisturising if it’s the way your ends feel that bothers you most.",
+      },
+      {
+        question: "A closer look at your scalp",
+        answer:
+          "With AI assisted imaging, you can see a magnified view of your scalp alongside your consultant. Tell us how your roots feel between washes. Imaging supports that conversation and does not provide a medical diagnosis.",
+      },
+      {
+        question: "At your appointment",
+        answer:
+          "Start with what you’ve noticed and how much time you have. Your consultant can explain the options and products. At the basin, tell your therapist how warm you like the water and how much pressure feels comfortable.",
+      },
+      {
+        question: "How much time should I allow?",
+        answer:
+          "The minutes shown cover the treatment. If you have somewhere to be afterwards, check the full appointment length with your outlet before booking.",
+      },
+    ] as { question: string; answer: string; link?: GuideLink }[],
+  },
+
+  /** Where, what guests say, and how to book: short notes side by side. */
+  notes: [
+    {
+      heading: "Find KOMO in Singapore",
+      body: [
+        "LANDMARK Orchard, 501 Orchard Road, Level 3, #03-03A. One Holland Village, 7 Holland Village Way, Level 3, #03-11.",
+      ],
+      link: { label: "See directions and opening hours", href: "/locations/" },
+    },
+    {
+      heading: "What guests say about Orchard",
+      // The approved compact Orchard line (owner's decision, 18 December
+      // 2026); One Holland Village shows no score.
+      body: ["4.9 out of 5 from 534 Google reviews."],
+      link: {
+        label: "Read LANDMARK Orchard reviews on Google",
+        // The Orchard listing on Google Maps until its own reviews link is
+        // supplied (src/content/reviews.ts).
+        href: ORCHARD_GOOGLE_REVIEWS_URL ?? ORCHARD_MAP_URL,
+        external: true,
+      },
+    },
+    {
+      heading: "How do I book?",
+      // NOT THE GUIDE'S FIRST SENTENCE ("Open KOMO’s booking system."):
+      // there is no booking system yet; the visit request takes its place.
+      body: [
+        "Send KOMO a visit request. Check the outlet and treatment before you send it. Look for confirmation of the date, time and location before travelling.",
+      ],
+    },
+  ] as GuideNote[],
+
+  closing: {
+    heading: "Ready to visit KOMO?",
+    // NOT THE GUIDE'S WORDS ("Choose your outlet, treatment and time in
+    // KOMO’s booking system."): the visit request, until a booking system
+    // exists.
+    body: "Choose your outlet and treatment in a visit request, and your outlet will confirm a time with you.",
+    cta: { label: "Book now", href: "/contact/#visit-form" } as GuideLink,
+    still: {
+      heading: "Still deciding?",
+      body: "Tell us what you’d like from your visit.",
+      link: chat("Chat on WhatsApp"),
+    },
+  },
+};
+
+/** The field guide's page, on the English site only (see above). */
+export const firstVisitGuide: typeof guideCopy | undefined = isZh ? undefined : guideCopy;
 
 // The Chinese site (src/content/i18n.ts).
 localise({ trials, selectorTrials, SELECTOR_ID, VOUCHER_ID, firstVisitPage });

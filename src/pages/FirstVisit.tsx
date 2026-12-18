@@ -31,27 +31,31 @@
  * that are not built yet render as plain text (src/content/routes.ts).
  * Styles: src/styles/first-visit-page.css.
  * ------------------------------------------------------------------------- */
-import { Fragment, useEffect, useRef, useState, type Ref } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type Ref } from "react";
 import { Check } from "lucide-react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
+import { Motif } from "@/components/Motif";
 import { TrialCollection, useTrialReveal } from "@/components/TrialCollection";
 import {
   SELECTOR_ID,
+  firstVisitGuide,
   firstVisitPage as page,
   selectorTrials,
   trials,
   type FirstVisitTrial,
+  type GuideLink,
 } from "@/content/firstVisitPage";
 import { linkProps } from "@/content/routes";
 import { mediaUrl } from "@/lib/media";
 import { CareJourney } from "@/sections/CareJourney";
 import { FinalRitual } from "@/sections/FinalRitual";
-import { ConsideredCare } from "@/sections/first-visit/ConsideredCare";
+import { ConsideredCare, GUIDE_ICONS } from "@/sections/first-visit/ConsideredCare";
 import { FirstInvitation } from "@/sections/first-visit/FirstInvitation";
 import { VoucherRitual } from "@/sections/first-visit/VoucherRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
+import { SHOW_USUAL_PRICES } from "@/content/orchardTrials";
 
 /** Drawn width of a trial's photograph: a circle, three across, one once
     stacked (first-visit-page.css, .fvp-selector). */
@@ -134,7 +138,7 @@ function Voucher({
               {trial.price.split(" ").slice(1).join(" ")}
             </p>
             <p className="fvp-voucher-usual">
-              {trial.usual} · {trial.duration}
+              {SHOW_USUAL_PRICES && `${trial.usual} · `}{trial.duration}
             </p>
           </div>
           {/* The stub: the outlet. */}
@@ -173,7 +177,24 @@ function Voucher({
   );
 }
 
-export function FirstVisitPage() {
+/**
+ * Arriving from another page at a section ("/first-visit/#trials", every
+ * voucher and compare link): the sections above take their full height
+ * only once built, so the browser's own jump lands at the top. Go there
+ * again once the page has settled (as the homepage, App.tsx).
+ */
+function useHashLanding() {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    const timers = [window.setTimeout(go, 400), window.setTimeout(go, 1200)];
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, []);
+}
+
+/** The Chinese page: P002, as it was (its words are translated). */
+function P002FirstVisit() {
   // The one trial choice on the page, and whether its voucher is showing.
   const [chosen, setChosen] = useState<string | null>(null);
   const [voucherShown, setVoucherShown] = useState(false);
@@ -191,17 +212,7 @@ export function FirstVisitPage() {
     setMissing(false);
   };
 
-  // Arriving from another page at a section ("/first-visit/#trials", every
-  // voucher and compare link): the sections above take their full height
-  // only once built, so the browser's own jump lands at the top. Go there
-  // again once the page has settled (as the homepage, App.tsx).
-  useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    if (!id) return;
-    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
-    const timers = [window.setTimeout(go, 400), window.setTimeout(go, 1200)];
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, []);
+  useHashLanding();
 
   // Once the voucher is on the page, bring keyboard focus to it; from
   // 02.02's "Choose …", also bring the card itself into view (on phones it
@@ -288,7 +299,7 @@ export function FirstVisitPage() {
                       <span>{item.price.split(" ").slice(1).join(" ")}</span>
                     </p>
                     <p className="trials-offer-usual">
-                      {item.usual} · {item.duration}
+                      {SHOW_USUAL_PRICES && `${item.usual} · `}{item.duration}
                     </p>
                   </div>
                   <div className="trials-action">
@@ -331,4 +342,152 @@ export function FirstVisitPage() {
       <SiteFooter />
     </LazyMotion>
   );
+}
+
+type Guide = NonNullable<typeof firstVisitGuide>;
+
+/** A guide link: an outside page opens in a new tab; a page of this site
+    goes through the site's link helper (inert until its page is live). */
+const guideLink = (link: GuideLink) =>
+  link.external ? { href: link.href, target: "_blank", rel: "noreferrer" } : linkProps(link.href);
+
+/**
+ * The English page: the Phase 1 field guide's W03, in its phone order.
+ *   1  The opening (02.01's composition): the H1, the lead with its key
+ *      fact, "Choose a treatment".
+ *   2  Choose a treatment: the three first visit cards (02.02's trial
+ *      collection), each to its treatment's own page; the first visit terms
+ *      beneath them.
+ *   3  Four short questions in 02.04's accordion, in the guide's order.
+ *   4  The six steps of a first visit (the homepage's CareJourney): not in
+ *      the guide, kept beside the appointment questions it illustrates.
+ *   5  Find KOMO, what guests say about Orchard, how to book.
+ *   6  Ready to visit KOMO? and Still deciding? in the Final Ritual's place.
+ * The voucher preview (02.03) is P002's and stays on the Chinese page only.
+ */
+function GuideFirstVisit({ guide }: { guide: Guide }) {
+  const cardsRef = useRef<HTMLElement>(null);
+  useTrialReveal(cardsRef);
+  useHashLanding();
+  // Each card's photograph is its trial's (src/content/orchardTrials.ts).
+  const cards = guide.cards.items.map((card) => {
+    const source = trials.find((item) => item.id === card.id)!;
+    return { ...card, image: source.image, focus: source.focus };
+  });
+  const { closing } = guide;
+
+  return (
+    <LazyMotion features={domAnimation} strict>
+      <SiteHeader />
+      <main id="main" className="fvp">
+        <FirstInvitation copy={guide} />
+
+        <section
+          className="fvp-section fvp-selector trials-host"
+          id={SELECTOR_ID}
+          ref={cardsRef}
+          aria-labelledby="fvp-selector-heading"
+        >
+          <h2 className="fvp-title" id="fvp-selector-heading">
+            {guide.cards.heading}
+          </h2>
+          <TrialCollection items={cards} sizes={TRIAL_PHOTO_SIZES}>
+            {(card) => (
+              <>
+                <h3 className="trials-name">{card.name}</h3>
+                {/* The guest's words first, a little stronger. */}
+                <p className="trials-description">
+                  <strong>{card.need}</strong> {card.body}
+                </p>
+                {/* "First visit S$58 for 50 minutes.": the price large, as
+                    on the homepage's trials; read in order. */}
+                <div className="trials-price trials-offer">
+                  <p className="trials-offer-main">
+                    <span>{card.price[0]}</span> <strong>{card.price[1]}</strong>
+                  </p>
+                  <p className="trials-offer-usual">{card.price[2]}</p>
+                </div>
+                <div className="trials-action">
+                  <a className="arrange-button fvp-trial-choose" {...guideLink(card.link)}>
+                    {card.link.label} <Arrow />
+                  </a>
+                </div>
+              </>
+            )}
+          </TrialCollection>
+
+          {/* Beside the prices: who qualifies and what the price covers. */}
+          <div className="fvp-terms">
+            <h3>{guide.terms.heading}</h3>
+            <p>
+              {guide.terms.body}{" "}
+              <a className="fvp-inline-link" {...guideLink(guide.terms.link)}>
+                {guide.terms.link.label}
+              </a>
+            </p>
+          </div>
+        </section>
+
+        <ConsideredCare copy={guide.questions} icons={GUIDE_ICONS} />
+
+        <CareJourney />
+
+        <div className="fvp-section fvp-notes">
+          <ul className="fvp-notes-list">
+            {guide.notes.map((note) => (
+              <li key={note.heading}>
+                <h2 className="fvp-notes-heading">{note.heading}</h2>
+                {note.body.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+                {note.link ? (
+                  <a className="session-detail-link" {...guideLink(note.link)}>
+                    {note.link.label} <Arrow />
+                  </a>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* The close, in the Final Ritual's own markup and motion (as its
+            invitation draws it), with "Still deciding?" after the action. */}
+        <FinalRitual labelledBy="fvp-closing-heading">
+          <h2 className="ritual-heading" id="fvp-closing-heading">
+            <span className="ritual-line ritual-step" style={{ "--step": 1 } as CSSProperties}>
+              {closing.heading}
+            </span>
+          </h2>
+          <div className="ritual-lead ritual-step" style={{ "--step": 2 } as CSSProperties}>
+            <p>{closing.body}</p>
+          </div>
+          <div className="ritual-action ritual-cta-step">
+            <span className="ritual-ripples" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <a className="session-request ritual-cta" {...guideLink(closing.cta)}>
+              {closing.cta.label} <Arrow />
+            </a>
+          </div>
+          <p className="ritual-micro ritual-micro-step fvp-still">
+            <strong>{closing.still.heading}</strong> {closing.still.body}
+          </p>
+          {closing.still.link ? (
+            <a className="ritual-link ritual-micro-step" {...guideLink(closing.still.link)}>
+              <span>{closing.still.link.label}</span> <Arrow />
+            </a>
+          ) : null}
+          <Motif name="branch" className="ritual-branch ritual-micro-step" />
+        </FinalRitual>
+      </main>
+      <SiteFooter />
+    </LazyMotion>
+  );
+}
+
+/** The field guide's page in English; P002's on the Chinese site. */
+export function FirstVisitPage() {
+  return firstVisitGuide ? <GuideFirstVisit guide={firstVisitGuide} /> : <P002FirstVisit />;
 }

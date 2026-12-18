@@ -230,3 +230,76 @@
     min-height: 48px;
   }
 }
+
+/* ---- The homepage's Phase 1 field guide additions (OrchardTrials.tsx):
+   the Orchard listing and the six markets before the heading, the first
+   visit terms under the cards. Plain words on the green, the trials' own
+   linen; each link a quiet line under its words, as The Final Ritual's
+   second action. No entrance of their own. ---- */
+.trials-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 3vw, 48px);
+  justify-content: center;
+  list-style: none;
+  margin: 0 auto clamp(40px, 6svh, 64px);
+  padding: 0;
+  text-align: center;
+}
+
+.trials-proof > li {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+
+/* (Two classes: the palette colours every heading in <main> olive.) */
+.trials .trials-proof-heading {
+  color: var(--trials-ink);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+
+.trials-proof-text {
+  color: color-mix(in srgb, var(--trials-ink) 94%, transparent);
+  font-size: 15px;
+  line-height: var(--leading-copy);
+}
+
+.trials-proof-link {
+  align-items: center;
+  color: var(--trials-ink);
+  display: inline-flex;
+  font-size: 15px;
+  gap: 8px;
+}
+
+.trials-proof-link span {
+  border-bottom: 1px solid color-mix(in srgb, var(--trials-ink) 55%, transparent);
+  padding-bottom: 2px;
+  transition: border-color 0.3s ease;
+}
+
+.trials-proof-link:is(:hover, :focus-visible) span {
+  border-color: var(--trials-ink);
+}
+
+.trials-proof-link:focus-visible {
+  outline: 2px solid var(--trials-ink);
+  outline-offset: 3px;
+}
+
+.trials-terms {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  margin: clamp(40px, 6svh, 64px) auto 0;
+  text-align: center;
+}
+
+.trials-terms .trials-proof-text {
+  margin-inline: auto;
+}

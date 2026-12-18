@@ -43,6 +43,7 @@ export function TreatmentSteps({
             </li>
           ))}
         </ol>
+        {section.note ? <p className="tt-body tt-steps-note">{section.note}</p> : null}
       </div>
     </section>
   );

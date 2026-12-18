@@ -8,24 +8,36 @@
  *      down into the next section, with the address in a glass box on its
  *      edge (the owner's drawing, 11 December 2026). Phones: the building
  *      small beside the address, in the copy.
- *   2. Getting here ("Your journey to KOMO"): the Arrival Journey, or the
- *      building in a circle before the heading, the address and "Get
- *      directions" beside the street map, then one card per mode of travel.
- *   3. The outlet's photographs: the homepage's viewer (src/sections/
+ *   2. The field guide's notes: the address and, at Orchard, its reviews.
+ *   3. "Which sessions can I request here?": the homepage's trial
+ *      collection (the field guide's three offer cards).
+ *   4. The field guide's notes: first visit terms and the way in.
+ *   5. The outlet's photographs: the homepage's viewer (src/sections/
  *      Outlets.tsx, `only`), without the outlet names, curve or address.
- *   4. The homepage's "The KOMO experience" (CareJourney.tsx): the six
+ *   6. Getting here ("Your journey to KOMO"; the field guide's "from the
+ *      MRT"): the Arrival Journey, or the building in a circle before the
+ *      heading, the address and "Get directions" beside the street map,
+ *      then one card per mode of travel.
+ *   7. The field guide's notes: bus, taxi or car, and a timing question.
+ *   8. The field guide's "A closer look at your scalp", with the outlet's
+ *      consultation room.
+ *   9. The homepage's "The KOMO experience" (CareJourney.tsx): the six
  *      steps of a visit, one photograph each, moved by the scroll. In
  *      place of the step inside, The Quiet Sanctuary; that section
  *      (QuietSanctuary.tsx) and its copy (`sanctuary`, outletPages.ts)
  *      are kept, not shown.
- *   5. "Which sessions can I request here?": the homepage's trial
- *      collection.
- *   6. Before you travel, in the homepage's closing invitation (the green,
- *      FinalRitual) in place of its own words.
+ *  10. The field guide's note: "How much time should I allow?".
+ *  11. "Ready to visit" (Before you travel on the Chinese site), in the
+ *      homepage's closing invitation (the green, FinalRitual) in place of
+ *      its own words.
  *   Then the footer.
  *
- * One Holland Village's page is the template: every outlet page is this one
- * layout, these six sections in this order (the owner, 11 December 2026).
+ * The order is the Phase 1 field guide's (18 December 2026, W15 and W16:
+ * its phone layout, top to bottom); its short sections are rows of notes
+ * (src/components/LocationNotes.tsx), as tall as their words. They are
+ * English only: the Chinese site has the same order without them, and the
+ * earlier words. Before the guide, One Holland Village's page was the
+ * template (the owner, 11 December 2026); it still is for both pages.
  * As the individual treatment pages (IndividualTreatment.tsx): one continuous ivory canvas from the hero to
  * the closing invitation. No section has a gradient, a tinted band or a
  * leaf ground, and on wide screens every section, the hero included, is one
@@ -37,6 +49,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
+import { LocationNotes } from "@/components/LocationNotes";
 import { SplitHero } from "@/components/SplitHero";
 import { Pin } from "@/components/Pin";
 import { TravelIcon, travelMode } from "@/components/TravelIcon";
@@ -57,6 +70,7 @@ import { SiteFooter } from "@/sections/Footer";
 import { Outlets } from "@/sections/Outlets";
 import { SiteHeader } from "@/sections/SiteHeader";
 import { fill, ui } from "@/content/ui";
+import { SHOW_USUAL_PRICES } from "@/content/orchardTrials";
 
 /** The hero's way back, as the treatment pages' "Back to Treatments". */
 const LOCATIONS_BACK = { label: ui.locations.back, href: "/locations/" };
@@ -504,7 +518,7 @@ function Sessions({ sessions }: { sessions: OutletSessions }) {
                 <span>{ui.firstVisitPrice}</span>
               </p>
               <p className="trials-offer-usual">
-                {item.usualPrice} · {item.duration.replace(/\bmin$/, "minutes")}
+                {SHOW_USUAL_PRICES && `${item.usualPrice} · `}{item.duration.replace(/\bmin$/, "minutes")}
               </p>
             </div>
             <div className="trials-action">
@@ -521,7 +535,7 @@ function Sessions({ sessions }: { sessions: OutletSessions }) {
 }
 
 export function OutletPage({ page }: { page: OutletPageCopy }) {
-  const { hero, gettingHere } = page;
+  const { hero, gettingHere, notes } = page;
   // Before you travel closes the page in the green invitation; any other
   // closing section keeps its place on the ivory.
   const travel = page.closing.find((section) => section.id === "before-you-travel");
@@ -561,7 +575,36 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
           </a>
         </SplitHero>
 
-        {/* 2. Getting here. With the outlet's Arrival Journey settings (One
+        {/* 2. The field guide's: the address and, at Orchard, its reviews,
+            beside the offer. */}
+        {notes ? <LocationNotes id="op-glance" notes={notes.glance} /> : null}
+
+        {/* 3. The trial sessions: on the English site the field guide's
+            three offer cards, each to its treatment's page; on the Chinese
+            site each request opens the visit form with this outlet chosen. */}
+        <Sessions sessions={page.sessions} />
+
+        {/* 4. The field guide's: first visit terms and the way in. */}
+        {notes ? <LocationNotes id="op-visit" notes={notes.visit} /> : null}
+
+        {/* 5. The outlet's photographs: the homepage's viewer (Find your
+            KOMO) for this outlet alone, just the photographs: one large
+            photograph playing on its own, the glass dock of thumbnails
+            beneath, full screen from the corner button. */}
+        <Outlets only={page.outletId} />
+
+        {/* Any other paragraph section of the outlet's copy (none now). */}
+        {others.map((section) => (
+          <TextSection
+            key={section.id}
+            section={section}
+            photo={section.photo}
+            focus={section.focus}
+            photos={section.photos}
+          />
+        ))}
+
+        {/* 6. Getting here. With the outlet's Arrival Journey settings (One
             Holland Village): the Arrival Journey, its ways of travelling the
             outlet's own routes. Otherwise the earlier section: the building
             in a circle before the heading, the address and the directions
@@ -645,34 +688,26 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
           </section>
         )}
 
-        {/* 3. The outlet's photographs: the homepage's viewer (Find your
-            KOMO) for this outlet alone, just the photographs: one large
-            photograph playing on its own, the glass dock of thumbnails
-            beneath, full screen from the corner button. */}
-        <Outlets only={page.outletId} />
+        {/* 7. The field guide's: the other ways of arriving, and a question
+            about timing. */}
+        {notes ? <LocationNotes id="op-travel" notes={notes.travel} /> : null}
 
-        {/* Any other paragraph section of the outlet's copy (none now). */}
-        {others.map((section) => (
-          <TextSection
-            key={section.id}
-            section={section}
-            photo={section.photo}
-            focus={section.focus}
-            photos={section.photos}
-          />
-        ))}
+        {/* 8. The field guide's "A closer look at your scalp", beside the
+            outlet's consultation room. */}
+        {page.scalp ? (
+          <TextSection section={page.scalp} photo={page.scalp.photo} focus={page.scalp.focus} />
+        ) : null}
 
-        {/* 4. The homepage's "The KOMO experience" (CareJourney.tsx), the
-            six steps of a visit, as it is there and on Your First Visit. Its
-            scroll hold draws the trial sessions up to its foot. */}
+        {/* 9. The homepage's "The KOMO experience" (CareJourney.tsx), the
+            six steps of a visit, as it is there and on Your First Visit. */}
         <CareJourney />
 
-        {/* 5. The trial sessions, each request opening the visit form with
-            this outlet chosen. */}
-        <Sessions sessions={page.sessions} />
+        {/* 10. The field guide's "How much time should I allow?". */}
+        {notes ? <LocationNotes id="op-time" notes={notes.time} /> : null}
 
-        {/* 6. Before you travel, as the homepage's closing invitation (its
-            words in place of "Let everything else wait a little"); with the
+        {/* 11. The closing: "Ready to visit" (the field guide's; Before you
+            travel on the Chinese site), as the homepage's closing invitation
+            (its words in place of "Let everything else wait a little"); with the
             footer beneath it, one continuous botanical ground
             (FinalRitual.tsx). */}
         <FinalRitual

@@ -95,10 +95,19 @@ export function usePhotoFrost(
   }, [sectionRef, photoRef]);
 }
 
-export function FirstInvitation() {
+/** The Phase 1 field guide's opening (firstVisitGuide): the H1 is the
+    display line, no eyebrow; the lead and action as given. */
+export type FirstInvitationCopy = {
+  h1: string[];
+  lead: string;
+  action: { label: string; href: string };
+};
+
+export function FirstInvitation({ copy }: { copy?: FirstInvitationCopy } = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const photoRef = useRef<HTMLImageElement>(null);
   const { intro } = page;
+  const action = copy?.action ?? intro.action;
   const entry = mediaEntry(intro.image.src);
 
   usePhotoFrost(sectionRef, photoRef);
@@ -163,17 +172,26 @@ export function FirstInvitation() {
       <div className="fvi-copy">
         {/* The H1 is the eyebrow, at the eyebrow's size; the display line
             below it is a paragraph (as on the treatment pages). */}
-        <h1 className="hero-eyebrow fvi-eyebrow" id="fvp-h1">
-          {page.h1}
-        </h1>
-        <p className="fvi-title">
-          {intro.title[0]} <br className="fvi-break" />
-          {intro.title[1]}
-        </p>
-        <p className="fvi-lead">{intro.lead}</p>
+        {copy ? (
+          <h1 className="fvi-title" id="fvp-h1">
+            {copy.h1[0]} <br className="fvi-break" />
+            {copy.h1.slice(1).join(" ")}
+          </h1>
+        ) : (
+          <>
+            <h1 className="hero-eyebrow fvi-eyebrow" id="fvp-h1">
+              {page.h1}
+            </h1>
+            <p className="fvi-title">
+              {intro.title[0]} <br className="fvi-break" />
+              {intro.title[1]}
+            </p>
+          </>
+        )}
+        <p className="fvi-lead">{copy?.lead ?? intro.lead}</p>
         <div className="fvi-action">
-          <a className="session-request" href={intro.action.href} onClick={glide}>
-            {intro.action.label} <Arrow down />
+          <a className="session-request" href={action.href} onClick={glide}>
+            {action.label} <Arrow down />
           </a>
         </div>
       </div>

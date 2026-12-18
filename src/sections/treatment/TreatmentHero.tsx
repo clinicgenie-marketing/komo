@@ -17,10 +17,12 @@ export function TreatmentHero({ hero }: { hero: IndividualTreatment["hero"] }) {
   return (
     // The H1 is the eyebrow (category and outlet), at the eyebrow's size;
     // the treatment's name below it is the display line.
+    // With `heading: "title"` (the field guide's pages) the display line
+    // is the H1 and the eyebrow a quiet line above it.
     <SplitHero
       id="tt-h1"
       eyebrow={hero.h1}
-      headingOn="eyebrow"
+      headingOn={hero.heading === "title" ? "title" : "eyebrow"}
       title={hero.title}
       lead={hero.intro}
       back={TREATMENTS_BACK}
@@ -29,6 +31,16 @@ export function TreatmentHero({ hero }: { hero: IndividualTreatment["hero"] }) {
       <a className="session-request" {...linkProps(hero.cta.href)}>
         {hero.cta.label} <Arrow />
       </a>
+      {/* The first visit terms, beneath the action. */}
+      {hero.terms ? (
+        <div className="tt-terms">
+          <h2 className="tt-terms-title">{hero.terms.heading}</h2>
+          <p>
+            {hero.terms.text}{" "}
+            <a {...linkProps(hero.terms.link.href)}>{hero.terms.link.label}</a>
+          </p>
+        </div>
+      ) : null}
       {/* An award or press note under the button, where one is listed
           (src/content/press.ts). */}
       {hero.award ? (

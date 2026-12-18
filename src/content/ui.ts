@@ -8,9 +8,11 @@ import zh from "@/content/zh/ui";
 
 export const ui = {
   homeLabel: "KOMO Wellness, home",
-  homeTitle: "KOMO Singapore | Scalp Care, Hair Care & Head Spa",
+  // The homepage's search title and description (Phase 1 field guide,
+  // 18 December 2026, W01). The Chinese twins: src/content/zh/ui.ts.
+  homeTitle: "Scalp Treatments and Head Spa in Singapore | KOMO",
   homeDescription:
-    "Explore KOMO scalp care, waterfall head spa and moisturising hair care in Singapore. Compare your options and enquire about your first visit.",
+    "Explore KOMO scalp treatments, relaxing head spa sessions and hair care in Singapore. Compare three first visit options from S$58 and find your outlet.",
   language: "Language",
   mainNav: "Main",
   footerNav: "Footer",

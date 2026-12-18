@@ -14,13 +14,23 @@
  * confirmed (opening hours, telephone, Great World's unit and date) are
  * kept in the copy as internal notes and shown nowhere.
  *
+ * The Phase 1 field guide (18 December 2026, W14) sets the order on the
+ * English site: the opening with "Choose an outlet"; the gallery with the
+ * two open outlets; Orchard's reviews and Great World, apart from the
+ * choice; three short questions; the closing ("Ready to visit KOMO?").
+ * Its short sections are rows of notes (src/components/LocationNotes.tsx).
+ * The Chinese site keeps the earlier page until it is translated.
+ *
  * Copy, outlets and links: src/content/locationsPage.ts.
  * Styles: src/styles/locations-page.css.
  * ------------------------------------------------------------------------- */
 import { useEffect } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
+import { Arrow } from "@/components/Arrow";
+import { LocationNotes } from "@/components/LocationNotes";
 import { SplitHero } from "@/components/SplitHero";
-import { locationOutlets, locationsPage as page } from "@/content/locationsPage";
+import { galleryOutlets as locationOutlets, locationsPage as page } from "@/content/locationsPage";
+import { linkProps } from "@/content/routes";
 import { DestinationGallery } from "@/sections/DestinationGallery";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
@@ -56,9 +66,16 @@ export function LocationsPage() {
           title={page.title}
           lead={page.intro.body}
           photo={{ image: page.intro.image, focus: page.intro.focus }}
-        />
+        >
+          {page.intro.action ? (
+            <a className="session-request" {...linkProps(page.intro.action.href)}>
+              {page.intro.action.label} <Arrow />
+            </a>
+          ) : null}
+        </SplitHero>
 
-        {/* 06.02 to 06.04: the three outlets. */}
+        {/* 06.02 to 06.04: the outlets ("Choose an outlet"; on the English
+            site the two open ones). */}
         <DestinationGallery
           id={page.gallery.id}
           eyebrow={page.gallery.eyebrow}
@@ -69,9 +86,18 @@ export function LocationsPage() {
           labels={page.gallery.labels}
         />
 
-        {/* The closing invitation, here to the first visit (its prices
-            once); with the footer beneath it, one continuous botanical
-            ground (FinalRitual.tsx). */}
+        {/* The field guide's: Orchard's reviews and the studio that is not
+            open yet; then three questions. */}
+        {page.notes ? (
+          <>
+            <LocationNotes id="loc-outlet-notes" notes={page.notes.outlets} />
+            <LocationNotes id="loc-questions" notes={page.notes.questions} />
+          </>
+        ) : null}
+
+        {/* The closing invitation ("Ready to visit KOMO?"; on the Chinese
+            site the first visit, its prices once); with the footer beneath
+            it, one continuous botanical ground (FinalRitual.tsx). */}
         <FinalRitual invitation={page.closing} />
       </main>
       <SiteFooter />

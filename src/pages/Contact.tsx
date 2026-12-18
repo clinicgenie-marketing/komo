@@ -38,9 +38,11 @@ import {
 } from "@/components/ui/select";
 import {
   HELP_SERVICE,
+  contactGuide as guide,
   contactPage as page,
   outletOptions,
   serviceOptions,
+  type ContactGuideLink,
 } from "@/content/contactPage";
 import { isZh, tr } from "@/content/i18n";
 import { linkProps } from "@/content/routes";
@@ -68,9 +70,14 @@ type Errors = Partial<Record<Field, string>>;
 /** Selections a link may carry in the address; anything else is ignored. */
 function initialValues(): Values {
   const params = new URLSearchParams(window.location.search);
-  const pick = (options: { value: string; label: string }[], key: string) => {
+  // An option that cannot be chosen (Great World, not open) is never
+  // preselected.
+  const pick = (options: { value: string; label: string; disabled?: boolean }[], key: string) => {
     const wanted = params.get(key)?.toLowerCase();
-    return options.find((o) => o.value === wanted || o.label.toLowerCase() === wanted)?.value ?? "";
+    return (
+      options.find((o) => !o.disabled && (o.value === wanted || o.label.toLowerCase() === wanted))
+        ?.value ?? ""
+    );
   };
   return {
     outlet: pick(outletOptions, "outlet"),
@@ -296,7 +303,12 @@ function VisitForm() {
             </SelectTrigger>
             <SelectContent position="popper" sideOffset={6} className="arrange-menu">
               {outletOptions.map((option) => (
-                <SelectItem key={option.value} value={option.value} className="arrange-option">
+                <SelectItem
+                  key={option.value}
+                  value={option.value}
+                  disabled={option.disabled}
+                  className="arrange-option"
+                >
                   {option.label}
                 </SelectItem>
               ))}
@@ -548,6 +560,11 @@ function useSanctuary() {
   return ref;
 }
 
+/** A help link: WhatsApp opens in a new tab; a page of this site goes
+    through the site's link helper. */
+const helpLink = (link: ContactGuideLink) =>
+  link.external ? { href: link.href, target: "_blank", rel: "noreferrer" } : linkProps(link.href);
+
 export function ContactPage() {
   const sanctuaryRef = useSanctuary();
   // Arriving at /contact/#visit-form: the form does not exist until the
@@ -563,18 +580,19 @@ export function ContactPage() {
     <LazyMotion features={domAnimation} strict>
       <SiteHeader />
       <main id="main" className="fvp">
-        {/* A. Get in touch */}
+        {/* A. Get in touch (English: the field guide's "Book a visit at KOMO
+            Singapore"; its "Book now" goes to the visit request below). */}
         <PageHero
           id="contact-h1"
-          eyebrow={page.intro.heading}
-          title={page.h1}
-          lead={page.intro.lead}
-          note={page.intro.body}
+          eyebrow={guide ? undefined : page.intro.heading}
+          title={guide?.h1 ?? page.h1}
+          lead={guide?.lead ?? page.intro.lead}
+          note={guide ? undefined : page.intro.body}
           image={page.intro.image}
           focus={page.intro.focus}
         >
-          <a className="session-request" href={page.intro.action.href}>
-            {page.intro.action.label} <Arrow down />
+          <a className="session-request" href={(guide?.action ?? page.intro.action).href}>
+            {(guide?.action ?? page.intro.action).label} <Arrow down />
           </a>
           <a className="session-detail-link" {...linkProps(page.intro.secondary.href)}>
             {page.intro.secondary.label} <Arrow />
@@ -618,27 +636,45 @@ export function ContactPage() {
             10 December 2026): the form floats over its curve, the other
             ways to get in touch sit on the green beneath it, and with the
             footer it is one continuous botanical ground (FinalRitual.tsx). */}
-        <FinalRitual bare labelledBy="fvp-other-heading">
-          <div className="fvp-other">
-            <h2 id="fvp-other-heading">{other.heading}</h2>
-            <ul>
-              <li>
-                <a
-                  className="ritual-link"
-                  {...(other.whatsapp.pending
-                    ? { "aria-disabled": true, "data-pending": other.whatsapp.href }
-                    : { href: other.whatsapp.href, target: "_blank", rel: "noreferrer" })}
-                >
-                  <span>{other.whatsapp.label}</span> <Arrow />
-                </a>
-              </li>
-              <li>
-                <a className="ritual-link" {...linkProps(other.call.href)}>
-                  <span>{other.call.label}</span> <Arrow />
-                </a>
-              </li>
+        <FinalRitual bare labelledBy={guide ? undefined : "fvp-other-heading"}>
+          {guide ? (
+            // English: the field guide's five questions, in its order, in
+            // place of "Prefer to talk?" (the same WhatsApp and outlets).
+            <ul className="fvp-help">
+              {guide.help.map((item) => (
+                <li key={item.heading}>
+                  <h2>{item.heading}</h2>
+                  <p>{item.body}</p>
+                  {item.link ? (
+                    <a className="ritual-link" {...helpLink(item.link)}>
+                      <span>{item.link.label}</span> <Arrow />
+                    </a>
+                  ) : null}
+                </li>
+              ))}
             </ul>
-          </div>
+          ) : (
+            <div className="fvp-other">
+              <h2 id="fvp-other-heading">{other.heading}</h2>
+              <ul>
+                <li>
+                  <a
+                    className="ritual-link"
+                    {...(other.whatsapp.pending
+                      ? { "aria-disabled": true, "data-pending": other.whatsapp.href }
+                      : { href: other.whatsapp.href, target: "_blank", rel: "noreferrer" })}
+                  >
+                    <span>{other.whatsapp.label}</span> <Arrow />
+                  </a>
+                </li>
+                <li>
+                  <a className="ritual-link" {...linkProps(other.call.href)}>
+                    <span>{other.call.label}</span> <Arrow />
+                  </a>
+                </li>
+              </ul>
+            </div>
+          )}
           {/* KOMO's social accounts (src/content/social.ts), beneath the
               other ways to get in touch (the owner's change list, item 3). */}
           <div className="fvp-follow">

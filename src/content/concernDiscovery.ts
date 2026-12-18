@@ -16,6 +16,7 @@
  * and the two ritual names are from the Problems & Concerns brief.
  */
 import { localise, tr } from "@/content/i18n";
+import { home, phase1 } from "@/content/home";
 import { images, type ImageSlot } from "@/content/images";
 import {
   OFFICIAL_NAMES,
@@ -26,7 +27,9 @@ import {
 
 export const CONCERN_DISCOVERY = {
   eyebrow: "Understanding your needs",
-  heading: "What brings you to KOMO?",
+  // The Phase 1 field guide's heading (src/content/home.ts); the Chinese
+  // site keeps the one before it.
+  heading: phase1(home.noticed.heading, "What brings you to KOMO?"),
   lead: "Choose what sounds familiar. We’ll show you what you can explore during a visit.",
   /** The small label above each care recommendation. */
   careEyebrow: "Care to explore",
@@ -115,7 +118,7 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
     kind: "concern",
     id: "oil-balance",
     label: "Oil balance",
-    heading: "My scalp feels oily by lunchtime",
+    heading: phase1(home.noticed.oilBalance.heading, "My scalp feels oily by lunchtime"),
     body: [
       "Washed this morning, heavy again by lunch. We know how tiring that feels. Tell us how soon the oil returns, and Oil Balancing, our gentle oily scalp treatment, can meet you there.",
     ],
@@ -125,7 +128,7 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
     },
     focus: "50% 30%",
     care: {
-      label: "See Signature Scalp Care",
+      label: phase1(home.noticed.oilBalance.care, "See Signature Scalp Care"),
       treatment: "scalp-care",
       href: TREATMENT_PAGES["scalp-care"]!,
     },
@@ -185,7 +188,7 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
     kind: "concern",
     id: "dry-lengths",
     label: "Dry lengths",
-    heading: "My hair feels dry and frizzy at the ends",
+    heading: phase1(home.noticed.dryLengths.heading, "My hair feels dry and frizzy at the ends"),
     body: [
       "Your roots feel fine, but the ends feel rough. That’s alright, we’ll begin right where you feel it, with Moisturising Cuticle Hair Care, our gentle frizzy hair treatment for dry lengths.",
     ],
@@ -196,7 +199,7 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
     focus: "55% 40%",
     // The copy gives this concern no close-up: no hotspot, inset or note.
     care: {
-      label: "Explore Moisturising Cuticle Hair Care",
+      label: phase1(home.noticed.dryLengths.care, "Explore Moisturising Cuticle Hair Care"),
       treatment: "hair-care",
       href: TREATMENT_PAGES["hair-care"]!,
     },
@@ -206,7 +209,10 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
     kind: "relaxation",
     id: "relaxation",
     label: "Relaxation",
-    heading: "I’m here for the massage. Waterfall or gua sha?",
+    heading: phase1(
+      home.noticed.relaxation.heading,
+      "I’m here for the massage. Waterfall or gua sha?",
+    ),
     proposed: {
       heading: "Two ways to unwind.",
       line: "The rhythm of water. The precision of touch.",

@@ -29,6 +29,8 @@ import { mediaUrl } from "@/lib/media";
 import { createWaterRipple } from "@/lib/waterRipple";
 import "@/styles/orchard-trials.css";
 import { ui } from "@/content/ui";
+import { SHOW_USUAL_PRICES } from "@/content/orchardTrials";
+import { PHASE1_HOME, home } from "@/content/home";
 
 /** The one frosted botanical ground shared with the footer
     (public/images/home), served from its optimised copy. */
@@ -45,6 +47,10 @@ const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
  * KOMO experience, the owner, 17 December 2026): the same green ground,
  * sized to itself, with straight edges (no ivory curve).
  */
+/** The homepage's words for the cards (Phase 1 field guide, "Choose your
+    first visit"); the Chinese site keeps the records' own. */
+const guide = PHASE1_HOME ? home.firstVisits : null;
+
 export function OrchardTrials({ closing = true }: { closing?: boolean }) {
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
@@ -111,50 +117,96 @@ export function OrchardTrials({ closing = true }: { closing?: boolean }) {
     >
       <canvas className="trials-water" ref={waterRef} aria-hidden="true" />
       <div className="trials-inner">
+        {/* Before the heading (Phase 1 field guide): the Orchard listing
+            near the offers, and the short link to KOMO around the world. */}
+        {guide ? (
+          <ul className="trials-proof">
+            {home.proof.map((item) => (
+              <li key={item.heading}>
+                {/* Labels, not headings: the section's heading follows. */}
+                <p className="trials-proof-heading">{item.heading}</p>
+                {item.text ? <p className="trials-proof-text">{item.text}</p> : null}
+                <a
+                  className="trials-proof-link"
+                  {...(item.link.external
+                    ? { href: item.link.href, target: "_blank", rel: "noopener noreferrer" }
+                    : linkProps(item.link.href))}
+                >
+                  <span>{item.link.label}</span> <Arrow />
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
         <header className="trials-head">
           <h2 className="trials-heading" id={`${id}-heading`}>
-            {ORCHARD_TRIALS.heading}
+            {guide ? guide.heading : ORCHARD_TRIALS.heading}
           </h2>
           <p className="trials-intro">
-            {ORCHARD_TRIALS.intro[0]}
-            <br />
-            {ORCHARD_TRIALS.intro[1]}
+            {guide ? (
+              guide.intro
+            ) : (
+              <>
+                {ORCHARD_TRIALS.intro[0]}
+                <br />
+                {ORCHARD_TRIALS.intro[1]}
+              </>
+            )}
           </p>
         </header>
 
         <TrialCollection items={orchardTrials} sizes={PHOTO_SIZES}>
-          {(trial) => (
-            <>
-              <h3 className="trials-name">
-                {trial.nameLines[0]}
-                <br />
-                {trial.nameLines[1]}
-              </h3>
-              <p className="trials-description">{trial.description}</p>
-              {/* The offer: the trial price large, "first visit" beside
+          {(trial) => {
+            const words = guide?.cards[trial.id];
+            const nameLines = words?.nameLines ?? trial.nameLines;
+            return (
+              <>
+                <h3 className="trials-name">
+                  {nameLines[0]}
+                  <br />
+                  {nameLines[1]}
+                </h3>
+                <p className="trials-description">{words?.description ?? trial.description}</p>
+                {/* The offer: the trial price large, "first visit" beside
                   it; the usual price and the length beneath. */}
-              <div className="trials-price trials-offer">
-                <p className="trials-offer-main">
-                  <strong>{trial.trialPrice.split(" ")[0]}</strong>
-                  <span>{ui.firstVisitPrice}</span>
-                </p>
-                <p className="trials-offer-usual">
-                  {trial.usualPrice} · {trial.duration.replace(/\bmin$/, "minutes")}
-                </p>
-              </div>
-              <div className="trials-action">
-                {/* To the treatment's own page. */}
-                <a
-                  className="arrange-button arrange-button--outline trials-choose"
-                  {...linkProps(trial.page)}
-                >
-                  {trial.cta.label}
-                  <Arrow />
-                </a>
-              </div>
-            </>
-          )}
+                <div className="trials-price trials-offer">
+                  <p className="trials-offer-main">
+                    <strong>{trial.trialPrice.split(" ")[0]}</strong>
+                    <span>{ui.firstVisitPrice}</span>
+                  </p>
+                  <p className="trials-offer-usual">
+                    {SHOW_USUAL_PRICES && `${trial.usualPrice} · `}
+                    {trial.duration.replace(/\bmin$/, "minutes")}
+                  </p>
+                </div>
+                <div className="trials-action">
+                  {/* To the treatment's own page. */}
+                  <a
+                    className="arrange-button arrange-button--outline trials-choose"
+                    {...linkProps(trial.page)}
+                  >
+                    {words?.action ?? trial.cta.label}
+                    <Arrow />
+                  </a>
+                </div>
+              </>
+            );
+          }}
         </TrialCollection>
+
+        {/* Under the cards (Phase 1 field guide). */}
+        {guide ? (
+          <div className="trials-terms">
+            <h3 className="trials-proof-heading">{guide.terms.heading}</h3>
+            <p className="trials-proof-text">
+              {guide.terms.text}{" "}
+              <a className="trials-proof-link" {...linkProps(guide.terms.link.href)}>
+                <span>{guide.terms.link.label}</span> <Arrow />
+              </a>
+            </p>
+          </div>
+        ) : null}
       </div>
     </section>
   );

@@ -1363,3 +1363,128 @@ html[data-palette] .fvp .care,
   min-height: 0;
   padding-block: calc(var(--request-overlap, 0px) + clamp(20px, 3.2svh, 32px)) 0;
 }
+
+/* ===========================================================================
+ * /first-visit/, the Phase 1 field guide's page (FirstVisit.tsx,
+ * GuideFirstVisit): only what its new sections add. Colours, type and
+ * links are the page's own.
+ * ======================================================================== */
+
+/* First visit terms: under the three cards, centred, quiet. */
+.fvp-terms {
+  margin: clamp(40px, 7vh, 72px) auto 0;
+  max-width: 34em;
+  text-align: center;
+}
+
+.fvp .fvp-terms h3 {
+  font-size: clamp(18px, 1.5vw, 21px);
+  font-weight: 400;
+  letter-spacing: var(--tracking-title);
+}
+
+.fvp-terms p {
+  font-size: 15px;
+  line-height: var(--leading-copy);
+  margin-top: 8px;
+  text-wrap: pretty;
+}
+
+/* Find KOMO, what guests say, how to book: three short notes side by side,
+   each under a fine rule; one under another on phones and tablets. */
+.fvp-notes-list {
+  display: grid;
+  gap: clamp(32px, 4vw, 56px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fvp-notes-list > li {
+  border-top: 1px solid var(--fvp-line);
+  padding-top: clamp(18px, 2.4vh, 26px);
+}
+
+.fvp .fvp-notes-heading {
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+}
+
+.fvp-notes-list p {
+  font-size: 15px;
+  line-height: var(--leading-copy);
+  margin-top: 10px;
+  text-wrap: pretty;
+}
+
+.fvp-notes-list .session-detail-link {
+  margin-top: 6px;
+}
+
+@media (max-width: 860px) {
+  .fvp-notes-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The close: "Still deciding?" set a little stronger than its line. */
+.fvp-still strong {
+  font-weight: 500;
+}
+
+/* /contact/, the field guide's help (Contact.tsx): five short questions on
+   the closing green beneath the form, in place of "Prefer to talk?". Cream
+   on the green, each under a fine rule; three across on wide screens, two
+   on tablets, one on phones. */
+.fvp-help {
+  display: grid;
+  gap: clamp(28px, 3.4vw, 44px) clamp(24px, 3.4vw, 48px);
+  grid-template-columns: minmax(0, 1fr);
+  list-style: none;
+  margin: 0 auto;
+  max-width: calc(var(--fvp-max) + 2 * var(--pad));
+  padding: 0 var(--pad);
+  position: relative;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .fvp-help {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .fvp-help {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.fvp-help > li {
+  border-top: 1px solid rgb(from var(--cream) r g b / 0.24);
+  padding-top: clamp(16px, 2.2vh, 22px);
+}
+
+.fvp .fvp-help h2 {
+  color: var(--cream);
+  font-size: clamp(19px, 1.6vw, 22px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+}
+
+.fvp-help p {
+  color: rgb(from var(--cream) r g b / 0.86);
+  font-size: 15px;
+  line-height: var(--leading-copy);
+  margin-top: 8px;
+  text-wrap: pretty;
+}
+
+.fvp-help .ritual-link {
+  margin-top: 4px;
+  min-height: 44px;
+}

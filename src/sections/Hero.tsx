@@ -965,13 +965,19 @@ export function Hero() {
               {hero.primary.label} <Arrow />
             </a>
             {/* The starting price as a small caption under the button, not
-                in it (the owner, 10 December 2026). */}
-            <div className="hero-secondary-group">
-              <a className="session-detail-link hero-secondary" {...linkProps(hero.secondary.href)}>
-                {hero.secondary.label} <Arrow />
-              </a>
-              <p className="hero-secondary-note">{hero.secondary.note}</p>
-            </div>
+                in it (the owner, 10 December 2026). Only where the copy has
+                a second action (the Phase 1 opening has a single one, content/hero.ts). */}
+            {hero.secondary ? (
+              <div className="hero-secondary-group">
+                <a
+                  className="session-detail-link hero-secondary"
+                  {...linkProps(hero.secondary.href)}
+                >
+                  {hero.secondary.label} <Arrow />
+                </a>
+                <p className="hero-secondary-note">{hero.secondary.note}</p>
+              </div>
+            ) : null}
           </div>
         </div>
         {/* 01b The KOMO approach: over hero-2, after the opening copy. */}

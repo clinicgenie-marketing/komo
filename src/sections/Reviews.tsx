@@ -22,11 +22,18 @@ import { gsap } from "gsap";
 import { Arrow } from "@/components/Arrow";
 import { GoogleMark } from "@/components/GoogleMark";
 import { Stars } from "@/components/ui/glass-testimonial-swiper";
-import { REVIEWS_EYEBROW, REVIEWS_HEADING, reviews } from "@/content/reviews";
+import { REVIEWS_EYEBROW, REVIEWS_HEADING, reviews as allReviews } from "@/content/reviews";
+import { PHASE1_HOME, home } from "@/content/home";
 import { fill, ui } from "@/content/ui";
 
 const ADVANCE_MS = 6000;
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+/** English: the Phase 1 field guide's heading and line (Chinese: as
+    before). Both: the family testimonial waits for its separate privacy
+    review (field guide, trust page 89). */
+const guide = PHASE1_HOME ? home.reviews : null;
+const reviews = allReviews.filter((review) => !home.reviews.held.includes(review.id));
 
 /** A review's first paragraph only, so the cards stay compact. Where later
     paragraphs are left out, an ellipsis says so; the words are never changed. */
@@ -165,8 +172,9 @@ export function Reviews() {
     <section id="reviews" className="reviews" aria-labelledby={`${id}-heading`}>
       <p className="reviews-eyebrow">{REVIEWS_EYEBROW}</p>
       <h2 id={`${id}-heading`} className="reviews-heading">
-        {REVIEWS_HEADING}
+        {guide ? guide.heading : REVIEWS_HEADING}
       </h2>
+      {guide ? <p className="reviews-intro">{guide.intro}</p> : null}
       <div
         className="reviews-carousel"
         role="region"

@@ -3,6 +3,9 @@
  * reach an outlet. "What to expect" stays on /first-visit/
  * (src/content/firstVisitPage.ts).
  *
+ * The English page's opening and help follow the Phase 1 field guide
+ * (`contactGuide`, at the foot of this file).
+ *
  * PROVISIONAL COPY. The page's introduction is a working draft for review;
  * the form's copy is P016's (docs/content/phase 02/P016_Your_First_Visit_r1.1.md),
  * moved here unchanged. Link labels and destinations follow
@@ -13,7 +16,7 @@
  * required and every message below are working assumptions to review.
  * Nothing is sent or stored: see src/pages/Contact.tsx.
  */
-import { localise } from "@/content/i18n";
+import { isZh, localise } from "@/content/i18n";
 import { images } from "@/content/images";
 import { treatments } from "@/content/treatments";
 
@@ -115,11 +118,81 @@ export const serviceOptions = [
   { value: HELP_SERVICE, label: "Help me choose" },
 ];
 
-export const outletOptions = [
+/** The open outlets, then Great World: listed, but it cannot be chosen
+    until it opens (Phase 1 field guide, 18 December 2026: never book an
+    outlet that is not open). A link carrying ?outlet=great-world selects
+    nothing. */
+export const outletOptions: {
+  value: string;
+  label: string;
+  disabled?: boolean;
+}[] = [
   { value: "wheelock", label: "LANDMARK Orchard" },
-  { value: "great-world", label: "Great World" },
   { value: "holland", label: "One Holland Village" },
+  { value: "great-world", label: "Great World (Coming Soon)", disabled: true },
 ];
+
+/* ---------------------------------------------------------------------------
+ * PHASE 1 FIELD GUIDE (KOMO_Phase_1_Implementation_Guide, 18 December 2026,
+ * W19 "Contact and booking", pages 75 to 78): the English page's opening and
+ * help, word for word, in the guide's phone order. The guide replaces the
+ * form with KOMO's booking system; there is no booking system yet, so the
+ * visit request form stays, "Book now" leads to it, and the opening speaks
+ * of the visit request (marked below). English only: the Chinese page keeps
+ * the opening and "Prefer to talk?" above until these are translated
+ * (`contactGuide` is undefined there).
+ * ------------------------------------------------------------------------- */
+export type ContactGuideLink = {
+  label: string;
+  href: string;
+  external?: boolean;
+};
+
+const WHATSAPP = contactPage.form.otherWays.whatsapp;
+/** Left out while the number is unconfirmed (`pending`): never an inactive
+    button on screen (the guide). */
+const chat: ContactGuideLink | undefined = WHATSAPP.pending
+  ? undefined
+  : { label: "Chat on WhatsApp", href: WHATSAPP.href, external: true };
+
+const guideCopy = {
+  h1: "Book a visit at KOMO Singapore",
+  // NOT THE GUIDE'S WORDS ("Choose your treatment, outlet and time in KOMO’s
+  // booking system."): the visit request form, until a booking system exists.
+  lead: "Choose your treatment and outlet in the visit request below. Your outlet will confirm the date and time with you.",
+  action: { label: "Book now", href: `#${contactPage.form.id}` },
+
+  /** After the form, on the closing green, in the guide's order. */
+  help: [
+    {
+      heading: "Where can I visit?",
+      body: "Choose LANDMARK Orchard or One Holland Village.",
+      link: { label: "Get directions", href: "/locations/" },
+    },
+    {
+      heading: "Have a question?",
+      body: "Tell us which service or outlet you’re considering.",
+      link: chat,
+    },
+    {
+      heading: "How do I know my visit is confirmed?",
+      body: "Check your booking confirmation for the outlet, date and time. If it hasn’t arrived, contact the outlet before making another booking.",
+    },
+    {
+      heading: "Need to change a visit?",
+      body: "Contact the outlet shown on your confirmation.",
+      link: { label: "View outlet contacts", href: "/locations/" },
+    },
+    {
+      heading: "Booking page won’t open?",
+      body: "Message the team with your preferred outlet and treatment.",
+      link: chat,
+    },
+  ] as { heading: string; body: string; link?: ContactGuideLink }[],
+};
+
+/** The field guide's words, on the English site only (see above). */
+export const contactGuide: typeof guideCopy | undefined = isZh ? undefined : guideCopy;
 
 // The Chinese site (src/content/i18n.ts).
 localise({ contactPage, HELP_SERVICE, serviceOptions, outletOptions });

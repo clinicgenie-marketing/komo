@@ -11,9 +11,15 @@ import { OrchardTrials } from "@/sections/OrchardTrials";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { aboutPage } from "@/content/aboutPage";
+import { FollowKomo, HomeQuestions, ScalpAndAppointment } from "@/sections/HomeGuide";
+import { PHASE1_HOME, home } from "@/content/home";
+import { linkProps } from "@/content/routes";
+import { Arrow } from "@/components/Arrow";
+import "@/styles/home.css";
 // 00 Header: shared with the other pages (src/sections/SiteHeader.tsx).
 import { SiteHeader } from "@/sections/SiteHeader";
 import { ui } from "@/content/ui";
+import { VISIT_ANCHOR } from "@/content/contact";
 
 export default function App() {
   useEffect(() => {
@@ -44,21 +50,62 @@ export default function App() {
     <LazyMotion features={domAnimation} strict>
       <SiteHeader />
       {/* Sections are built one at a time; see docs/homepage/KOMO_HOMEPAGE_BASELINE.md. */}
+      {/* The order follows the Phase 1 field guide (18 December 2026, W01)
+          wherever the scroll scenes allow: the hero hands over to Section 02
+          through its steam, and Sections 02 to 04 are one scene, so the
+          first visit cards come straight after them. Words: content/home.ts.
+          The guide's new sections are on the English site only. */}
       <main id="main">
         <Hero />
+        {/* What have you noticed lately? */}
         <Concerns />
+        {/* What's in the bottle? (the product range, after Section 03). */}
         <SessionsAndRange />
-        {/* The trial prices, above The KOMO experience (the owner,
-            17 December 2026; the page's close before). */}
+        {/* The Orchard listing, KOMO in six markets, Choose your first visit
+            and the first visit terms: the hero's "Compare first visits"
+            lands here. */}
         <OrchardTrials closing={false} />
+        {/* The KOMO experience (not in the guide; kept): the visit in six
+            photographs, then the guide's words about it. */}
         <CareJourney />
-        <Outlets />
+        {/* A closer look at your scalp, At your appointment. */}
+        {PHASE1_HOME ? <ScalpAndAppointment /> : null}
+        {/* What guests say. */}
         <Reviews />
-        {/* As featured in (the owner, 17 December 2026). */}
+        {/* KOMO in the press: after guest feedback and products, before the
+            outlets (field guide, trust page 86). */}
         <MediaMentions />
-        {/* The page's close: The Final Ritual with the About page's own
-            invitation (the owner, 17 December 2026). */}
-        <FinalRitual invitation={aboutPage.closing} />
+        {/* Find KOMO in Singapore: the section itself is unchanged; the
+            English site gives it the guide's heading and line. */}
+        {PHASE1_HOME ? (
+          <Outlets
+            labelledBy="home-outlets-heading"
+            words={
+              <>
+                {/* The header's booking links land here (as without words). */}
+                <span id={VISIT_ANCHOR} className="outlets-anchor" aria-hidden="true" />
+                <h2 id="home-outlets-heading" className="outlets-heading">
+                  {home.outlets.heading}
+                </h2>
+                <p className="outlets-guide">
+                  {home.outlets.text}{" "}
+                  <a className="session-detail-link" {...linkProps(home.outlets.link.href)}>
+                    {home.outlets.link.label} <Arrow />
+                  </a>
+                </p>
+              </>
+            }
+          />
+        ) : (
+          <Outlets />
+        )}
+        {PHASE1_HOME ? <HomeQuestions /> : null}
+        {/* The page's close: Ready to visit KOMO? (the Chinese site keeps the
+            About page's own invitation, the owner, 17 December 2026). */}
+        <FinalRitual invitation={PHASE1_HOME ? home.ready : aboutPage.closing} />
+        {/* Follow KOMO Singapore: after the enquiry action, beside the
+            footer's links (field guide, trust page 88). */}
+        {PHASE1_HOME ? <FollowKomo /> : null}
       </main>
       <SiteFooter />
     </LazyMotion>

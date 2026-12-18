@@ -139,3 +139,10 @@ export const orchardTrials: OrchardTrial[] = [
 
 // The Chinese site (src/content/i18n.ts).
 localise({ ORCHARD_TRIALS, orchardTrialRequest, signatureTrial, orchardTrials });
+
+/**
+ * Usual ("compare at") prices: hidden until KOMO documents the current rates
+ * and the basis for comparison (Phase 1 field guide, 18 Dec 2026, page 07).
+ * The values stay in the records; set true to show them again.
+ */
+export const SHOW_USUAL_PRICES = false;

@@ -231,6 +231,53 @@
   }
 }
 
+/* ---- Short sections (the Phase 1 field guide's: the three location
+   pages, src/components/LocationNotes.tsx): a row of notes, each a heading,
+   its paragraph and its link, side by side on wide screens with a fine rule
+   above each, one under another on phones. As tall as their words, not a
+   screen each. ---- */
+.loc-notes {
+  display: grid;
+  gap: clamp(32px, 4vw, 56px) var(--loc-gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-inline: auto;
+  max-width: calc(var(--loc-max) + 2 * var(--pad));
+  padding: clamp(48px, 8vh, 96px) var(--pad);
+}
+
+.loc-notes[data-count="1"] {
+  grid-template-columns: minmax(0, 46em);
+}
+
+.loc-notes[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Rows that follow one another read as one band. */
+.loc-notes + .loc-notes {
+  padding-top: 0;
+}
+
+.loc-note {
+  border-top: 1px solid var(--loc-line);
+  padding-top: 24px;
+}
+
+.loc-note .loc-lead {
+  margin-top: 12px;
+}
+
+.loc-note .session-detail-link {
+  margin-top: 10px;
+}
+
+@media (max-width: 860px) {
+  .loc-notes,
+  .loc-notes[data-count] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* An outlet's smaller line beneath the lead (its address and hours). */
 .fvi-note {
   color: var(--body-text, var(--charcoal));

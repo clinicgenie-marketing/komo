@@ -12,6 +12,10 @@
  *      The Steps                  TreatmentSteps (optional, after 03)
  *   04 Finding Your Ritual        TreatmentComparison (optional)
  *   (02–04 in the page's own order, where its copy sets them otherwise)
+ *      Short answers              TreatmentAnswers (the English pages: the
+ *                                 Phase 1 field guide's short sections,
+ *                                 placed by the data's `sections`, which then
+ *                                 sets the whole order between the hero and 05)
  *   05 The Final Ritual           the shared FinalRitual, with the page's own
  *                                 invitation; its ivory dome is the shallow
  *                                 concave cream-to-green curve, and its
@@ -32,6 +36,7 @@ import { TreatmentPersonalisation } from "@/sections/treatment/TreatmentPersonal
 import { TreatmentQuote } from "@/sections/treatment/TreatmentQuote";
 import { TreatmentConcerns } from "@/sections/treatment/TreatmentConcerns";
 import { TreatmentSteps } from "@/sections/treatment/TreatmentSteps";
+import { TreatmentAnswers } from "@/sections/treatment/TreatmentAnswers";
 
 const ORDER: MiddleSection[] = ["concerns", "quote", "consultation", "personalisation", "steps", "comparison"];
 
@@ -42,9 +47,9 @@ export function IndividualTreatmentPage({ page }: { page: IndividualTreatment })
     ) : null,
     quote: page.quote ? <TreatmentQuote key="quote" quote={page.quote} /> : null,
     consultation: <TreatmentConsultation key="consultation" section={page.consultation} />,
-    personalisation: (
+    personalisation: page.personalisation ? (
       <TreatmentPersonalisation key="personalisation" section={page.personalisation} />
-    ),
+    ) : null,
     steps: page.steps ? <TreatmentSteps key="steps" section={page.steps} /> : null,
     comparison: page.comparison ? (
       <TreatmentComparison key="comparison" section={page.comparison} />
@@ -55,7 +60,13 @@ export function IndividualTreatmentPage({ page }: { page: IndividualTreatment })
       <SiteHeader />
       <main id="main" className="tt">
         <TreatmentHero hero={page.hero} />
-        {(page.order ?? ORDER).map((part) => middle[part])}
+        {(page.sections ?? page.order ?? ORDER).map((part, index) =>
+          typeof part === "string" ? (
+            middle[part]
+          ) : (
+            <TreatmentAnswers key={`answers-${index}`} section={part} />
+          ),
+        )}
         <FinalRitual invitation={page.closing} />
       </main>
       <SiteFooter />

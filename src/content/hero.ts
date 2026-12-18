@@ -1,16 +1,31 @@
 /** 01 Hero — copy for the arrival frame (storyboard Section 01). */
 import { localise } from "@/content/i18n";
-export const hero = {
-  /** The page's H1, set in the small eyebrow style above the display line. */
-  h1: "Scalp care and head spa in Singapore",
-  /** Display line: the large type, styled as before but not the H1. */
-  title: "A closer look at your scalp",
-  /** `\n` starts a new line. */
-  lead: "Roots that feel oily by lunch. Ends that catch between your fingers. Or simply the wish for warm water, a scalp massage and a little time with your eyes closed.\n\nAt KOMO Outlets, we start there.",
-  primary: { label: "Explore my concern", href: "/treatments/" },
-  /** `note`: the small caption under the button. */
-  secondary: { label: "Find my KOMO Trial", note: "from S$58", href: "/contact/#visit-form" },
-};
+import { home, phase1 } from "@/content/home";
+
+type HeroAction = { label: string; href: string };
+
+/** English: the Phase 1 field guide's opening (src/content/home.ts), one
+    action. Chinese: the words before it, which have their translation. */
+export const hero: {
+  h1: string;
+  title: string;
+  lead: string;
+  primary: HeroAction;
+  secondary?: HeroAction & { note: string };
+} = phase1(
+  { ...home.hero },
+  {
+    /** The page's H1, set in the small eyebrow style above the display line. */
+    h1: "Scalp care and head spa in Singapore",
+    /** Display line: the large type, styled as before but not the H1. */
+    title: "A closer look at your scalp",
+    /** `\n` starts a new line. */
+    lead: "Roots that feel oily by lunch. Ends that catch between your fingers. Or simply the wish for warm water, a scalp massage and a little time with your eyes closed.\n\nAt KOMO Outlets, we start there.",
+    primary: { label: "Explore my concern", href: "/treatments/" },
+    /** `note`: the small caption under the button. */
+    secondary: { label: "Find my KOMO Trial", note: "from S$58", href: "/contact/#visit-form" },
+  },
+);
 
 /**
  * 01c "Understand your scalp": three concerns over hero-3. Each is a row of

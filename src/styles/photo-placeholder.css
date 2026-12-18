@@ -1,0 +1,23 @@
+/* A photograph the Phase 1 field guide (18 Dec 2026) asks for that KOMO
+   has not supplied yet (src/components/PhotoPlaceholder.tsx). Pale Grey
+   Green panel, Olive Green label: palette tokens only, no gradient. */
+.photo-placeholder {
+  align-items: center;
+  aspect-ratio: var(--ph-ratio, 4 / 3);
+  background: var(--color-muted);
+  border: 1px dashed rgb(from var(--green) r g b / 0.28);
+  border-radius: clamp(14px, 1.6vw, 22px);
+  color: var(--color-muted-foreground);
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  width: 100%;
+}
+
+.photo-placeholder span {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  max-width: 28ch;
+}

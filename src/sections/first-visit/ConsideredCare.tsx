@@ -26,7 +26,16 @@
  * Styles: src/styles/considered-care.css (this section only).
  * ------------------------------------------------------------------------- */
 import { useRef } from "react";
-import { MapPin, ReceiptText, ShoppingBag, Clock } from "lucide-react";
+import {
+  CalendarCheck,
+  Clock,
+  Droplets,
+  MapPin,
+  ReceiptText,
+  ScanSearch,
+  ShoppingBag,
+  type LucideIcon,
+} from "lucide-react";
 import { FaqAccordion, type FaqItem } from "@/components/FaqAccordion";
 import { useTrialReveal } from "@/components/TrialCollection";
 import { firstVisitPage as page } from "@/content/firstVisitPage";
@@ -38,15 +47,30 @@ import "@/styles/considered-care.css";
     where. */
 const ICONS = [ReceiptText, ShoppingBag, Clock, MapPin];
 
+/** The Phase 1 field guide's four questions (firstVisitGuide.questions):
+    roots and ends, the closer look, the appointment, time. */
+export const GUIDE_ICONS: LucideIcon[] = [Droplets, ScanSearch, CalendarCheck, Clock];
+
+type Copy = {
+  eyebrow: string;
+  heading: string;
+  items: { question: string; answer: string; link?: { label: string; href: string } }[];
+};
+
 /** Drawn width: the heading column on desktop (about 31% of the content),
     the content's full width below 861px. */
 const PHOTO_SIZES = "(max-width: 860px) 100vw, 30vw";
 
-export function ConsideredCare() {
+/** `copy` and `icons`: another set of questions in the same section (the
+    field guide's, on the English page); P002's without them. */
+export function ConsideredCare({
+  copy,
+  icons = ICONS,
+}: { copy?: Copy; icons?: LucideIcon[] } = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   useTrialReveal(sectionRef);
-  const { before } = page;
-  const items: FaqItem[] = before.items.map((item, index) => ({ ...item, icon: ICONS[index] }));
+  const before = copy ?? page.before;
+  const items: FaqItem[] = before.items.map((item, index) => ({ ...item, icon: icons[index] }));
 
   return (
     <section ref={sectionRef} className="fvc" aria-labelledby="fvp-before-heading">

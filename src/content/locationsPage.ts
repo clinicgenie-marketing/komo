@@ -21,10 +21,42 @@
  * No opening hours, telephone numbers, opening date or unit number for
  * Great World are in the project: they stay under `awaiting`, an internal
  * note, shown nowhere.
+ *
+ * PHASE 1 FIELD GUIDE (KOMO_Phase_1_Implementation_Guide, 18 December 2026,
+ * W14, pages 59 to 62): its words replace the earlier ones on the English
+ * site, and its order is the page's: the opening, "Choose an outlet" (the
+ * gallery, the two open outlets only), Orchard's reviews, Great World
+ * apart so it can never read as a booking choice (the guide's "River City",
+ * named Great World), three short questions, then the closing. The Chinese
+ * site keeps the earlier words and layout until they are translated
+ * (`guide` below); its new sections are English only, so it omits them.
  */
-import { localise } from "@/content/i18n";
+import { isZh, localise } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
+import { ORCHARD_WHATSAPP } from "@/content/contact";
 import { HOLLAND_VILLAGE_MAP_URL, ORCHARD_MAP_URL } from "@/content/outlets";
+import { ORCHARD_GOOGLE_REVIEWS_URL } from "@/content/reviews";
+
+/** The field guide's words on the English site; the earlier words (which
+    the Chinese phrase book translates) on the Chinese site. */
+export const guide = <T,>(words: T, before: T): T => (isZh ? before : words);
+
+/** A short section: a heading, its paragraph, and an optional link at its
+    end (the guide's "bold teal phrases"). */
+export type LocationNote = {
+  id: string;
+  heading: string;
+  text: string;
+  link?: { label: string; href: string; external?: boolean };
+};
+
+/** The booking destination: the visit request form (no booking system yet). */
+const VISIT_FORM = "/contact/#visit-form";
+/** Orchard's WhatsApp, the only verified number (src/content/contact.ts). */
+export const WHATSAPP = ORCHARD_WHATSAPP ? `https://wa.me/${ORCHARD_WHATSAPP}` : null;
+/** The Orchard Google listing: the reviews link once supplied, its Google
+    Maps listing until then. */
+export const ORCHARD_REVIEWS_URL = ORCHARD_GOOGLE_REVIEWS_URL ?? ORCHARD_MAP_URL;
 
 /** The outlet pages (P1-07, P1-08: src/content/launch.ts). */
 export const ORCHARD_PAGE = "/locations/landmark-orchard/";
@@ -106,6 +138,7 @@ export const locationOutlets: LocationOutlet[] = [
     status: "Accepting visit requests",
     address: ["501 Orchard Road, #03-03A", "Singapore 238880"],
     level: "Level 3",
+    note: guide<string | undefined>("From Orchard MRT, take Exit 11.", undefined),
     photos: [
       // The building's name on the facade.
       { image: images.outlets.orchardGallery[0], label: "The building", focus: "50% 48%" },
@@ -115,7 +148,7 @@ export const locationOutlets: LocationOutlet[] = [
       { image: images.outlets.orchardGallery[3], label: "Consultation room" },
     ],
     page: { label: EXPLORE, href: ORCHARD_PAGE },
-    directions: { label: DIRECTIONS, href: ORCHARD_MAP_URL },
+    directions: { label: guide("Get Orchard directions", DIRECTIONS), href: ORCHARD_MAP_URL },
     trials: true,
     routes: [
       {
@@ -135,9 +168,10 @@ export const locationOutlets: LocationOutlet[] = [
     short: "Holland Village",
     area: "Holland Village",
     eyebrow: "In the heart of Holland Village",
-    status: "Accepting visit requests",
+    status: guide("Now open", "Accepting visit requests"),
     address: ["7 Holland Village Way, #03-11", "Singapore 275748"],
     level: "Level 3",
+    note: guide<string | undefined>("From Holland Village MRT, take Exit B.", undefined),
     photos: [
       { image: images.outlets.hollandVillageGallery[0], label: "The building" },
       { image: images.outlets.hollandVillage, label: "Storefront" },
@@ -145,7 +179,10 @@ export const locationOutlets: LocationOutlet[] = [
       { image: images.outlets.hollandVillageGallery[5], label: "Basin room" },
     ],
     page: { label: EXPLORE, href: HOLLAND_VILLAGE_PAGE },
-    directions: { label: DIRECTIONS, href: HOLLAND_VILLAGE_MAP_URL },
+    directions: {
+      label: guide("Get Holland Village directions", DIRECTIONS),
+      href: HOLLAND_VILLAGE_MAP_URL,
+    },
     trials: true,
     routes: [
       {
@@ -196,14 +233,31 @@ export const locationOutlets: LocationOutlet[] = [
 const listed = (names: string[]) =>
   names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 
+/** The outlets in the gallery. The field guide keeps the studio that is not
+    open out of the choice ("Separate the future studio so it cannot appear
+    as a booking choice"): it has its own short section beneath. */
+export const galleryOutlets = guide(
+  locationOutlets.filter((outlet) => !outlet.comingSoon),
+  locationOutlets,
+);
+
 export const locationsPage = {
-  // The hero's words: the owner's, 10 December 2026. The page's H1 is the
-  // eyebrow line, as on the treatment pages (SplitHero's headingOn); the
-  // display line is the brand's.
-  h1: "KOMO Wellness hair spas in Singapore",
+  // The hero's words: the field guide's (W14); the owner's of 10 December
+  // 2026 on the Chinese site. The page's H1 is the eyebrow line, as on the
+  // treatment pages (SplitHero's headingOn); the display line is the
+  // brand's.
+  h1: guide("KOMO Wellness locations in Singapore", "KOMO Wellness hair spas in Singapore"),
   title: "Find your KOMO",
   intro: {
-    body: "Visit us at LANDMARK Orchard or One Holland Village for personalised scalp care and a little time to unwind. Our Great World City location is coming soon.",
+    body: guide(
+      "Looking for a head spa or scalp treatment? Choose the studio that suits your journey.",
+      "Visit us at LANDMARK Orchard or One Holland Village for personalised scalp care and a little time to unwind. Our Great World City location is coming soon.",
+    ),
+    /** The opening's action, to the gallery (English only). */
+    action: guide<{ label: string; href: string } | undefined>(
+      { label: "Choose an outlet", href: "#destinations" },
+      undefined,
+    ),
     /** The opening photograph: the Holland Village styling floor (the
         owner's choice, 8 December 2026). */
     image: images.outlets.hollandVillageGallery[3],
@@ -213,8 +267,8 @@ export const locationsPage = {
   gallery: {
     id: "destinations",
     eyebrow: "Our destinations",
-    // The owner's words, 10 December 2026.
-    heading: "A closer look at our spaces",
+    // The field guide's; the owner's of 10 December 2026 on the Chinese site.
+    heading: guide("Choose an outlet", "A closer look at our spaces"),
     lead: "Take a look inside our hair spas at LANDMARK Orchard and One Holland Village, and find directions for your visit.",
     /** The outlet shown first (its place in `locationOutlets`). */
     initial: 0,
@@ -227,17 +281,79 @@ export const locationsPage = {
     },
   },
   /** The page's closing invitation (src/sections/FinalRitual.tsx), in the
-      homepage's place: the first visit (the owner, 10 December 2026). Its
-      prices once, and the outlets they are for (those marked `trials`). */
-  closing: {
-    eyebrow: "Your first visit",
-    heading: ["Begin with a moment", "for yourself."],
-    body: [
-      `${FIRST_VISIT_PRICES.map((item) => `${item.label} ${item.price}`).join(". ")}.`,
-      `Available at ${listed(locationOutlets.filter((outlet) => outlet.trials).map((outlet) => outlet.name))}.`,
-    ],
-    cta: { label: "Explore your first visit", href: FIRST_VISIT },
-  },
+      homepage's place. The field guide's on the English site; on the
+      Chinese site the first visit (the owner, 10 December 2026), its prices
+      once and the outlets they are for (those marked `trials`). */
+  closing: guide<{
+    eyebrow?: string;
+    heading: string[];
+    body: string[];
+    cta: { label: string; href: string };
+    link?: { label: string; href: string };
+  }>(
+    // The field guide's "Ready to visit KOMO?" and "Still deciding?". There
+    // is no booking system yet: "Book now" opens the visit request form, so
+    // its sentence names that form (the guide's "in KOMO's booking system").
+    {
+      heading: ["Ready to visit KOMO?"],
+      body: [
+        "Choose your outlet and treatment in the visit request form, and tell us when you’d like to come in.",
+        "Still deciding? Tell us what you’d like from your visit.",
+      ],
+      cta: { label: "Book now", href: VISIT_FORM },
+      link: WHATSAPP ? { label: "Chat on WhatsApp", href: WHATSAPP } : undefined,
+    },
+    {
+      eyebrow: "Your first visit",
+      heading: ["Begin with a moment", "for yourself."],
+      body: [
+        `${FIRST_VISIT_PRICES.map((item) => `${item.label} ${item.price}`).join(". ")}.`,
+        `Available at ${listed(locationOutlets.filter((outlet) => outlet.trials).map((outlet) => outlet.name))}.`,
+      ],
+      cta: { label: "Explore your first visit", href: FIRST_VISIT },
+    },
+  ),
+  /** The field guide's short sections, each list one row, in its order
+      (English only: the Chinese site omits them). After the gallery:
+      Orchard's reviews and the studio that is not open; then three
+      questions before the closing. */
+  notes: guide<{ outlets: LocationNote[]; questions: LocationNote[] } | undefined>(
+    {
+      outlets: [
+        {
+          id: "loc-orchard-reviews",
+          heading: "Orchard guest reviews",
+          text: "4.9 out of 5 from 534 Google reviews.",
+          link: { label: "Read Orchard reviews", href: ORCHARD_REVIEWS_URL, external: true },
+        },
+        {
+          // The guide's "River City is coming soon", named Great World.
+          id: "loc-great-world",
+          heading: "Great World is coming soon",
+          text: "We’re getting our Great World studio ready. For now, you can visit us at LANDMARK Orchard or One Holland Village.",
+        },
+      ],
+      questions: [
+        {
+          id: "loc-which-station",
+          heading: "Which station is closer to my route?",
+          text: "For the North South and Thomson East Coast Lines, choose Orchard. For the Circle Line, choose Holland Village.",
+        },
+        {
+          id: "loc-first-visit",
+          heading: "Planning your first visit?",
+          text: "Compare Waterfall Head Spa, Advanced Scalp Care and Moisturising Cuticle Hair Care.",
+          link: { label: "View first visits", href: FIRST_VISIT },
+        },
+        {
+          id: "loc-either-outlet",
+          heading: "Can I visit either outlet?",
+          text: "Check the outlets listed in your offer terms before choosing a time.",
+        },
+      ],
+    },
+    undefined,
+  ),
 };
 
 // The Chinese site (src/content/i18n.ts).
@@ -247,5 +363,6 @@ localise({
   FIRST_VISIT,
   FIRST_VISIT_TRIALS,
   locationOutlets,
+  galleryOutlets,
   locationsPage,
 });
