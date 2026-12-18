@@ -27,7 +27,8 @@
 import { useEffect } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
-import { LocationNotes } from "@/components/LocationNotes";
+import { GuestRating, PhotoBeside, QuestionList } from "@/sections/GuideParts";
+import { MapPin, Sparkles, TrainFront } from "lucide-react";
 import { SplitHero } from "@/components/SplitHero";
 import { galleryOutlets as locationOutlets, locationsPage as page } from "@/content/locationsPage";
 import { linkProps } from "@/content/routes";
@@ -89,10 +90,24 @@ export function LocationsPage() {
         {/* The field guide's: Orchard's reviews and the studio that is not
             open yet; then three questions. */}
         {page.notes ? (
-          <>
-            <LocationNotes id="loc-outlet-notes" notes={page.notes.outlets} />
-            <LocationNotes id="loc-questions" notes={page.notes.questions} />
-          </>
+          <div className="loc-parts">
+            <GuestRating
+              id={page.notes.reviews.id}
+              heading={page.notes.reviews.heading}
+              score={page.notes.reviews.score}
+              count={page.notes.reviews.count}
+              link={page.notes.reviews.link}
+            />
+            <PhotoBeside
+              id={page.notes.comingSoon.id}
+              heading={page.notes.comingSoon.heading}
+              paragraphs={[page.notes.comingSoon.text]}
+              photo={page.notes.comingSoon.photo}
+            />
+            <QuestionList
+              items={page.notes.questions.map((item, index) => ({ ...item, icon: QUESTION_ICONS[index] }))}
+            />
+          </div>
         ) : null}
 
         {/* The closing invitation ("Ready to visit KOMO?"; on the Chinese
@@ -104,3 +119,6 @@ export function LocationsPage() {
     </LazyMotion>
   );
 }
+
+/** A train, a first visit, a place: one per question. */
+const QUESTION_ICONS = [TrainFront, Sparkles, MapPin];

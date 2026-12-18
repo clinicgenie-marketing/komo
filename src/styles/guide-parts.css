@@ -1,0 +1,93 @@
+/* The field guide's short parts, the same on every page (GuideParts.tsx). */
+
+.guide-title {
+  color: var(--green);
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+  text-wrap: balance;
+}
+
+/* What guests say: a centred title and the homepage's rating line. */
+.guest-rating {
+  text-align: center;
+}
+
+.google-rating {
+  align-items: center;
+  color: var(--green);
+  display: inline-flex;
+  flex-wrap: wrap;
+  font-size: 17px;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.google-rating-stars {
+  font-size: 17px;
+  margin: 0;
+}
+
+.google-rating-count {
+  border-bottom: 1px solid rgb(from var(--green) r g b / 0.45);
+  padding-bottom: 2px;
+  transition: border-color 0.25s ease;
+}
+
+.google-rating:is(:hover, :focus-visible) .google-rating-count {
+  border-color: currentColor;
+}
+
+/* A photograph on the left, the words and actions on the right (as A
+   closer look at your scalp on the homepage); the photograph first on a
+   phone. */
+.photo-beside {
+  align-items: center;
+  display: grid;
+  gap: clamp(28px, 5vw, 80px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: 0 auto;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.photo-beside-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.photo-beside-lead {
+  color: var(--body-text, var(--green));
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: var(--leading-copy);
+  margin-top: 10px;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.photo-beside-words .session-request {
+  margin-top: clamp(20px, 3vh, 28px);
+}
+
+.photo-beside-words .photo-beside-link {
+  display: table;
+  margin-top: 14px;
+}
+
+@media (max-width: 860px) {
+  .photo-beside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Short questions: one centred column in the site's accordion
+   (faq-accordion.css). */
+.question-list .question-list-items {
+  margin: 0 auto;
+  max-width: 820px;
+}

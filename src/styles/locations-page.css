@@ -321,3 +321,12 @@
     animation-delay: 0.8s;
   }
 }
+
+/* The field guide's parts after the gallery (GuideParts.tsx): Orchard's
+   reviews, Great World beside its photograph, the three questions, one
+   under another as on First Visit (the owner, 18 December 2026). */
+.loc-parts {
+  display: grid;
+  gap: clamp(56px, 10vh, 104px);
+  padding: clamp(56px, 9vh, 104px) var(--pad) clamp(64px, 10vh, 112px);
+}

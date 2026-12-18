@@ -35,8 +35,6 @@ import { Fragment, useEffect, useRef, useState, type CSSProperties, type Ref } f
 import { Check } from "lucide-react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
-import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
-import { Stars } from "@/components/ui/glass-testimonial-swiper";
 import { Motif } from "@/components/Motif";
 import { TrialCollection, useTrialReveal } from "@/components/TrialCollection";
 import {
@@ -52,6 +50,7 @@ import { linkProps } from "@/content/routes";
 import { mediaUrl } from "@/lib/media";
 import { CareJourney } from "@/sections/CareJourney";
 import { FindKomo } from "@/sections/FindKomo";
+import { GuestRating, PartTextLink, PhotoBeside } from "@/sections/GuideParts";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { ConsideredCare, GUIDE_ICONS } from "@/sections/first-visit/ConsideredCare";
 import { FirstInvitation } from "@/sections/first-visit/FirstInvitation";
@@ -442,45 +441,33 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
         {/* What guests say, how to book: two parts one under another. */}
         <div className="fvp-section fvp-notes">
           {guide.notes.map((note) => {
-            const link = note.link ? (
-              <a className="session-detail-link" {...guideLink(note.link)}>
-                {note.link.label} <Arrow />
-              </a>
-            ) : null;
             // Find KOMO is the shared section above (FindKomo).
             if (note.places) return null;
             if (note.rating && note.link) {
               return (
-                <section key={note.heading} className="fvp-note fvp-note--guests">
-                  <h2 className="fvp-title">{note.heading}</h2>
-                  <a className="fvp-rating" {...guideLink(note.link)}>
-                    <Stars rating={note.rating.score} className="fvp-rating-stars" />
-                    <span className="fvp-rating-count">({note.rating.count})</span>
-                    <span className="sr-only">: {note.link.label}</span>
-                  </a>
-                </section>
+                <GuestRating
+                  key={note.heading}
+                  heading={note.heading}
+                  score={note.rating.score}
+                  count={note.rating.count}
+                  link={note.link}
+                />
               );
             }
             return (
-              <section key={note.heading} className="fvp-note fvp-note--book">
-                {note.placeholder ? (
-                  <PhotoPlaceholder className="fvp-book-photo" label={note.placeholder} ratio="4 / 3" />
+              <PhotoBeside
+                key={note.heading}
+                heading={note.heading}
+                paragraphs={note.body}
+                placeholder={note.placeholder}
+              >
+                {note.action ? (
+                  <a className="session-request" {...guideLink(note.action)}>
+                    {note.action.label} <Arrow />
+                  </a>
                 ) : null}
-                <div className="fvp-book-words">
-                  <h2 className="fvp-title">{note.heading}</h2>
-                  {note.body.map((line) => (
-                    <p key={line} className="fvp-lead">
-                      {line}
-                    </p>
-                  ))}
-                  {note.action ? (
-                    <a className="session-request fvp-book-action" {...guideLink(note.action)}>
-                      {note.action.label} <Arrow />
-                    </a>
-                  ) : null}
-                  {link}
-                </div>
-              </section>
+                {note.link ? <PartTextLink link={note.link} /> : null}
+              </PhotoBeside>
             );
           })}
         </div>

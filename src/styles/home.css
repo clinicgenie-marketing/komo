@@ -70,13 +70,6 @@
   padding: clamp(48px, 8vh, 96px) var(--pad) clamp(64px, 10vh, 112px);
 }
 
-/* One column of questions, centred, in the site's accordion
-   (faq-accordion.css). */
-.home-questions .home-questions-list {
-  margin: 0 auto;
-  max-width: 820px;
-}
-
 .home-questions + .ritual {
   --ritual-mist: var(--soft-cream, var(--warm-ivory));
 }

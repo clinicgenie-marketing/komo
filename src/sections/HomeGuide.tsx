@@ -18,7 +18,7 @@
  * ------------------------------------------------------------------------- */
 import { useId } from "react";
 import { Clock, Droplets, FlaskConical } from "lucide-react";
-import { FaqAccordion } from "@/components/FaqAccordion";
+import { QuestionList } from "@/sections/GuideParts";
 import { SocialLinks } from "@/components/SocialLinks";
 import { home } from "@/content/home";
 import { images } from "@/content/images";
@@ -60,12 +60,10 @@ export function HomeQuestions() {
   // As a list in the site's question accordion (the First Visit page's;
   // the owner, 18 December 2026), all closed: one icon per question.
   return (
-    <div className="home-questions">
-      <FaqAccordion
-        className="home-questions-list"
-        items={home.questions.map((item, index) => ({ ...item, icon: QUESTION_ICONS[index] }))}
-      />
-    </div>
+    <QuestionList
+      className="home-questions"
+      items={home.questions.map((item, index) => ({ ...item, icon: QUESTION_ICONS[index] }))}
+    />
   );
 }
 

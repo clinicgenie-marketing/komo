@@ -50,6 +50,19 @@ export type LocationNote = {
   link?: { label: string; href: string; external?: boolean };
 };
 
+/** The Locations page's short parts (see `notes`). */
+export type LocationsNotes = {
+  reviews: {
+    id: string;
+    heading: string;
+    score: number;
+    count: string;
+    link: { label: string; href: string; external?: boolean };
+  };
+  comingSoon: { id: string; heading: string; text: string; photo: ImageSlot };
+  questions: { question: string; answer: string; link?: { label: string; href: string } }[];
+};
+
 /** The booking destination: the visit request form (no booking system yet). */
 const VISIT_FORM = "/contact/#visit-form";
 /** Orchard's WhatsApp, the only verified number (src/content/contact.ts). */
@@ -313,42 +326,41 @@ export const locationsPage = {
       cta: { label: "Explore your first visit", href: FIRST_VISIT },
     },
   ),
-  /** The field guide's short sections, each list one row, in its order
-      (English only: the Chinese site omits them). After the gallery:
-      Orchard's reviews and the studio that is not open; then three
-      questions before the closing. */
-  notes: guide<{ outlets: LocationNote[]; questions: LocationNote[] } | undefined>(
+  /** The field guide's short sections, in its order (English only: the
+      Chinese site omits them), drawn as the other pages draw them
+      (src/sections/GuideParts.tsx; the owner, 18 December 2026): after the
+      gallery, Orchard's reviews as First Visit's, the studio that is not
+      open beside its photograph; then three questions in the homepage's
+      accordion before the closing. */
+  notes: guide<LocationsNotes | undefined>(
     {
-      outlets: [
-        {
-          id: "loc-orchard-reviews",
-          heading: "Orchard guest reviews",
-          text: "4.9 out of 5 from 534 Google reviews.",
-          link: { label: "Read Orchard reviews", href: ORCHARD_REVIEWS_URL, external: true },
-        },
-        {
-          // The guide's "River City is coming soon", named Great World.
-          id: "loc-great-world",
-          heading: "Great World is coming soon",
-          text: "We’re getting our Great World studio ready. For now, you can visit us at LANDMARK Orchard or One Holland Village.",
-        },
-      ],
+      reviews: {
+        id: "loc-orchard-reviews",
+        heading: "What guests say about KOMO Orchard",
+        score: 4.9,
+        count: "534 Google reviews",
+        link: { label: "Read Orchard reviews on Google", href: ORCHARD_REVIEWS_URL, external: true },
+      },
+      // The guide's "River City is coming soon", named Great World.
+      comingSoon: {
+        id: "loc-great-world",
+        heading: "Great World is coming soon",
+        text: "We’re getting our Great World studio ready. For now, you can visit us at LANDMARK Orchard or One Holland Village.",
+        photo: images.outlets.greatWorld,
+      },
       questions: [
         {
-          id: "loc-which-station",
-          heading: "Which station is closer to my route?",
-          text: "For the North South and Thomson East Coast Lines, choose Orchard. For the Circle Line, choose Holland Village.",
+          question: "Which station is closer to my route?",
+          answer: "For the North South and Thomson East Coast Lines, choose Orchard. For the Circle Line, choose Holland Village.",
         },
         {
-          id: "loc-first-visit",
-          heading: "Planning your first visit?",
-          text: "Compare Waterfall Head Spa, Advanced Scalp Care and Moisturising Cuticle Hair Care.",
+          question: "Planning your first visit?",
+          answer: "Compare Waterfall Head Spa, Advanced Scalp Care and Moisturising Cuticle Hair Care.",
           link: { label: "View first visits", href: FIRST_VISIT },
         },
         {
-          id: "loc-either-outlet",
-          heading: "Can I visit either outlet?",
-          text: "Check the outlets listed in your offer terms before choosing a time.",
+          question: "Can I visit either outlet?",
+          answer: "Check the outlets listed in your offer terms before choosing a time.",
         },
       ],
     },
