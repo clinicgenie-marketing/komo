@@ -1436,7 +1436,10 @@ html[data-palette] .fvp .care,
 .fvp-notes {
   /* Out of Find KOMO's soft white into the page's warm cream, with no
      edge between them (the owner, 18 December 2026). */
-  background: linear-gradient(var(--soft-cream), var(--warm-ivory) clamp(180px, 28vh, 320px));
+  /* Painted out to both edges of the screen, past the content's width
+     (border-image with an outset; the owner, 18 December 2026). */
+  border-image: linear-gradient(var(--soft-cream), var(--warm-ivory) clamp(180px, 28vh, 320px))
+    fill 0 / 0 / 0 100vw;
   display: grid;
   gap: clamp(56px, 10vh, 104px);
 }

@@ -19,7 +19,6 @@ import type { IndividualTreatment } from "@/content/individualTreatments";
 import { linkProps } from "@/content/routes";
 import { mediaColor, mediaEntry, responsive } from "@/lib/media";
 import { travel, useScrollFrame } from "./useScrollFrame";
-import { GROUND } from "./TreatmentConsultation";
 
 const SIZES = "100vw";
 
@@ -85,8 +84,9 @@ export function TreatmentPersonalisation({
       </div>
   );
 
-  // Beside its photograph on the leaf ground, which flows on from the
-  // opening section above (the owner, 18 December 2026).
+  // Beside its photograph, on the opening section's cream, which runs on
+  // from the section above as one; the words without a box (the owner,
+  // 18 December 2026).
   if (section.layout === "split") {
     return (
       <section
@@ -94,9 +94,9 @@ export function TreatmentPersonalisation({
         className="tt-section tt-lens-section tt-personal-split"
         aria-labelledby={headingId}
       >
-        <div className="tt-lens-ground tt-personal-ground" aria-hidden="true">
-          <img {...responsive(GROUND, "100vw")} alt="" decoding="async" draggable={false} />
-        </div>
+        {/* The opening section's cream only, no leaves: the two read as
+            one section (the owner, 18 December 2026). */}
+        <div className="tt-lens-ground tt-personal-ground" aria-hidden="true" />
         <div className="tt-wrap tt-split">
           {card}
           <figure
