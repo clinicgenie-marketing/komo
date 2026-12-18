@@ -1390,6 +1390,13 @@ html[data-palette] .fvp .care,
   text-wrap: pretty;
 }
 
+/* "Read first visit terms" on its own line, under the sentence (the
+   owner, 18 December 2026). */
+.fvp-terms .fvp-inline-link {
+  display: table;
+  margin: 6px auto 0;
+}
+
 /* Find KOMO, what guests say, how to book: three short notes side by side,
    each under a fine rule; one under another on phones and tablets. */
 .fvp-notes-list {
