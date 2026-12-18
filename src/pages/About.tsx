@@ -100,6 +100,8 @@ import { ui } from "@/content/ui";
 import { mediaColor, mediaEntry, mediaUrl, responsive } from "@/lib/media";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { Outlets } from "@/sections/Outlets";
+import { FindKomo } from "@/sections/FindKomo";
+import { isZh } from "@/content/i18n";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
 import { SHOW_USUAL_PRICES } from "@/content/orchardTrials";
@@ -1069,7 +1071,10 @@ export function AboutPage() {
         <FirstVisit />
 
         {/* Invitation */}
-        <Meet />
+        {/* Find KOMO in Singapore: the homepage's locations section, the
+            same on every page (the owner, 18 December 2026); the Chinese
+            page keeps its own. */}
+        {isZh ? <Meet /> : <FindKomo />}
 
         {/* The shared Final Ritual, as on the other pages: with the footer
             beneath it, one continuous botanical ground (FinalRitual.tsx). */}

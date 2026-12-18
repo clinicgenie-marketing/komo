@@ -1446,41 +1446,8 @@ html[data-palette] .fvp .care,
   gap: clamp(56px, 10vh, 104px);
 }
 
-.fvp-note--find,
 .fvp-note--guests {
   text-align: center;
-}
-
-/* Each outlet: its photograph (a rounded rectangle, both framed alike),
-   name and address; two side by side, centred. */
-.fvp-places {
-  display: grid;
-  gap: clamp(20px, 3vw, 40px);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  list-style: none;
-  margin: clamp(24px, 4vh, 40px) auto clamp(20px, 3vh, 28px);
-  max-width: 960px;
-  padding: 0;
-}
-
-.fvp-place-photo {
-  aspect-ratio: 4 / 3;
-  border-radius: 20px;
-  display: block;
-  object-fit: cover;
-  width: 100%;
-}
-
-.fvp .fvp-place-name {
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(17px, 1.4vw, 20px);
-  font-weight: 300;
-  margin-top: 14px;
-}
-
-.fvp .fvp-place-address {
-  font-size: 15px;
-  margin-top: 4px;
 }
 
 /* What guests say: the homepage's rating line (4.9, the Google stars, the

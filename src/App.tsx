@@ -6,6 +6,7 @@ import { SessionsAndRange } from "@/sections/SessionsAndRange";
 import { CareJourney } from "@/sections/CareJourney";
 import { Outlets } from "@/sections/Outlets";
 import { Reviews } from "@/sections/Reviews";
+import { FindKomo } from "@/sections/FindKomo";
 import { MediaMentions } from "@/sections/MediaMentions";
 import { OrchardTrials } from "@/sections/OrchardTrials";
 import { FinalRitual } from "@/sections/FinalRitual";
@@ -13,13 +14,10 @@ import { SiteFooter } from "@/sections/Footer";
 import { aboutPage } from "@/content/aboutPage";
 import { FollowKomo, HomeQuestions, ScalpAndAppointment } from "@/sections/HomeGuide";
 import { PHASE1_HOME, home } from "@/content/home";
-import { linkProps } from "@/content/routes";
-import { Arrow } from "@/components/Arrow";
 import "@/styles/home.css";
 // 00 Header: shared with the other pages (src/sections/SiteHeader.tsx).
 import { SiteHeader } from "@/sections/SiteHeader";
 import { ui } from "@/content/ui";
-import { VISIT_ANCHOR } from "@/content/contact";
 
 export default function App() {
   useEffect(() => {
@@ -79,29 +77,7 @@ export default function App() {
         <MediaMentions />
         {/* Find KOMO in Singapore: the section itself is unchanged; the
             English site gives it the guide's heading and line. */}
-        {PHASE1_HOME ? (
-          <Outlets
-            labelledBy="home-outlets-heading"
-            addresses={home.outlets.addresses}
-            branchAbove
-            words={
-              <>
-                {/* The header's booking links land here (as without words). */}
-                <span id={VISIT_ANCHOR} className="outlets-anchor" aria-hidden="true" />
-                <h2 id="home-outlets-heading" className="outlets-heading">
-                  {home.outlets.heading}
-                </h2>
-                <p className="outlets-guide">
-                  <a className="session-detail-link" {...linkProps(home.outlets.link.href)}>
-                    {home.outlets.link.label} <Arrow />
-                  </a>
-                </p>
-              </>
-            }
-          />
-        ) : (
-          <Outlets />
-        )}
+        {PHASE1_HOME ? <FindKomo anchor /> : <Outlets />}
         {PHASE1_HOME ? <HomeQuestions /> : null}
         {/* The page's close: Ready to visit KOMO? (the Chinese site keeps the
             About page's own invitation, the owner, 17 December 2026). */}
