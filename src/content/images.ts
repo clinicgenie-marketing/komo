@@ -88,6 +88,10 @@ export const images = {
     ),
     // The Advanced Scalp Care page's hero: an ampoule airbrushed along the
     // guest's parting (the owner, 18 December 2026).
+    signatureEssences: komo(
+      "scenes/signature-essences.jpg",
+      "Five KOMO scalp essence bottles on stones: Purifying, Refreshing, Oil Balancing, Soothing and Strengthening",
+    ),
     advancedHero: komo(
       "scenes/advanced-hero.jpg",
       "A KOMO therapist airbrushes an ampoule along a smiling guest's parting",

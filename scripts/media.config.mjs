@@ -152,6 +152,10 @@ export const sources = [
   // The Signature treatment page's hero.
   { src: "/images/scenes/signature-hero.jpg", profile: "hero" },
 
+  // The Signature page's essence bottles, from KOMO's own website (the
+  // owner, 18 December 2026; 598x400, the best supplied so far).
+  { src: "/images/scenes/signature-essences.jpg", profile: "scene" },
+
   // The Advanced Scalp Care page's hero (the owner, 18 December 2026).
   { src: "/images/scenes/advanced-hero.jpg", profile: "hero" },
 

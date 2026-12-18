@@ -1058,6 +1058,22 @@
       ]
     ]
   },
+  "/images/scenes/signature-essences.jpg": {
+    "width": 598,
+    "height": 400,
+    "color": "#d8e8c8",
+    "hash": "34857d9f",
+    "webp": [
+      [
+        480,
+        "/media/signature-essences-480.34857d9f.webp"
+      ],
+      [
+        598,
+        "/media/signature-essences-598.34857d9f.webp"
+      ]
+    ]
+  },
   "/images/scenes/advanced-hero.jpg": {
     "width": 2596,
     "height": 1446,

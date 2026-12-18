@@ -787,9 +787,9 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       cta: { label: "Compare both scalp treatments", href: "/treatments/scalp-care/" },
     },
     sections: [
-      // The guide's opening photograph, "Six labelled essence bottles", is
-      // not supplied yet: its placeholder, first after the hero (the
-      // guide's order; the owner, 18 December 2026).
+      // The guide's opening photograph, "Six labelled essence bottles":
+      // KOMO's own picture of five of them (Hydrating is not in it), first
+      // after the hero (the guide's order; the owner, 18 December 2026).
       answers(
         [
           {
@@ -799,7 +799,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
             ],
           },
         ],
-        { placeholder: "Six labelled essence bottles" },
+        { photo: { image: images.sessions.signatureEssences, focus: "70% 50%" } },
       ),
       "personalisation",
       "steps",
