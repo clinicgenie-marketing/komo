@@ -22,7 +22,7 @@ import { gsap } from "gsap";
 import { Arrow } from "@/components/Arrow";
 import { GoogleMark } from "@/components/GoogleMark";
 import { Stars } from "@/components/ui/glass-testimonial-swiper";
-import { REVIEWS_EYEBROW, REVIEWS_HEADING, reviews as allReviews } from "@/content/reviews";
+import { REVIEWS_EYEBROW, REVIEWS_HEADING, reviews as allReviews, type GoogleReview } from "@/content/reviews";
 import { PHASE1_HOME, home } from "@/content/home";
 import { fill, ui } from "@/content/ui";
 
@@ -33,7 +33,8 @@ const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
     before). Both: the family testimonial waits for its separate privacy
     review (field guide, trust page 89). */
 const guide = PHASE1_HOME ? home.reviews : null;
-const reviews = allReviews.filter((review) => !home.reviews.held.includes(review.id));
+export const shownReviews = allReviews.filter((review) => !home.reviews.held.includes(review.id));
+const reviews = shownReviews;
 
 /** A review's first paragraph only, so the cards stay compact. Where later
     paragraphs are left out, an ellipsis says so; the words are never changed. */
@@ -49,6 +50,27 @@ const initials = (name: string) =>
     .slice(0, 2)
     .map((part) => part[0].toUpperCase())
     .join("");
+
+/** A review card's contents (the homepage's carousel, and the treatment
+    pages' guest quotes, TreatmentVisit.tsx). */
+export function ReviewCardBody({ review }: { review: GoogleReview }) {
+  return (
+    <>
+      <div className="review-card-head">
+        <span className="review-avatar" aria-hidden="true">
+          {initials(review.name)}
+        </span>
+        <div>
+          <h3 className="review-name">{review.name}</h3>
+          <p className="review-source">Google review</p>
+        </div>
+        <GoogleMark className="review-google" />
+      </div>
+      {review.rating ? <Stars rating={review.rating} /> : null}
+      <blockquote className="review-quote">“{firstParagraph(review.quote)}”</blockquote>
+    </>
+  );
+}
 
 export function Reviews() {
   const id = useId();
@@ -200,18 +222,7 @@ export function Reviews() {
               aria-roledescription="slide"
               aria-label={fill(ui.ofTotal, { n: i + 1, total: reviews.length })}
             >
-              <div className="review-card-head">
-                <span className="review-avatar" aria-hidden="true">
-                  {initials(review.name)}
-                </span>
-                <div>
-                  <h3 className="review-name">{review.name}</h3>
-                  <p className="review-source">Google review</p>
-                </div>
-                <GoogleMark className="review-google" />
-              </div>
-              {review.rating ? <Stars rating={review.rating} /> : null}
-              <blockquote className="review-quote">“{firstParagraph(review.quote)}”</blockquote>
+              <ReviewCardBody review={review} />
             </li>
           ))}
         </ul>

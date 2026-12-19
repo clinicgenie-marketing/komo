@@ -1607,3 +1607,27 @@ html .tt-lens-copy .tt-lens-more-title {
 .tt-visit-rating {
   padding-bottom: clamp(16px, 3vh, 32px);
 }
+
+/* Three of the homepage's Google review cards under the rating, on a soft
+   wash of sage and warm light for their glass to frost (as .reviews). */
+.tt-visit-rating {
+  isolation: isolate;
+  position: relative;
+}
+
+.tt-visit-rating::before {
+  background:
+    radial-gradient(ellipse 34% 40% at 22% 66%, rgb(166 178 154 / 0.45), transparent 70%),
+    radial-gradient(ellipse 30% 38% at 78% 58%, rgb(214 190 160 / 0.5), transparent 70%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.tt-visit-quotes {
+  margin-inline: auto;
+  margin-top: clamp(8px, 2vh, 20px);
+  max-width: 1100px;
+}

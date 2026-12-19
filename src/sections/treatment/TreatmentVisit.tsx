@@ -7,6 +7,7 @@
  *   How much time?           photograph beside the words (PhotoBeside, as
  *                            First Visit's How do I book?)
  *   What guests say          the Orchard rating (GuestRating, as First Visit)
+ *                            and three of the homepage's Google review cards
  *   Find KOMO in Singapore   the homepage's outlets (FindKomo), last, so
  *                            it fades into the invitation as on First Visit
  *
@@ -16,6 +17,10 @@ import { VISIT_RATING, VISIT_TIME } from "@/content/individualTreatments";
 import { FindKomo } from "@/sections/FindKomo";
 import { GuestRating, PhotoBeside } from "@/sections/GuideParts";
 import { MediaMentions } from "@/sections/MediaMentions";
+import { ReviewCardBody, shownReviews } from "@/sections/Reviews";
+
+/** Three of the homepage's Google reviews (the owner, 19 December 2026). */
+const QUOTES = shownReviews.slice(0, 3);
 
 export function TreatmentVisit() {
   return (
@@ -37,6 +42,15 @@ export function TreatmentVisit() {
           count={VISIT_RATING.rating.count}
           link={VISIT_RATING.link}
         />
+        {QUOTES.length ? (
+          <ul className="reviews-track tt-visit-quotes">
+            {QUOTES.map((review) => (
+              <li key={review.id} className="review-card">
+                <ReviewCardBody review={review} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
       <FindKomo className="tt-visit-find" />
     </>
