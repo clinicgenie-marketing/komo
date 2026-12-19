@@ -100,6 +100,8 @@ export type Relaxation = {
   proposed: { heading: string; line: string };
   /** The toggle's two sides, in order; the first is chosen to begin. */
   services: [RelaxationService, RelaxationService];
+  /** The guide's link under the services (English only). */
+  compare?: { label: string; href: string };
 };
 
 /** The AI illustration note, shown with every scalp close-up (none is
@@ -250,6 +252,11 @@ export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
         focus: "58% 45%",
       },
     ],
+    // The field guide's "Compare head spas" (review of 19 December 2026).
+    compare: phase1<Relaxation["compare"]>(
+      { label: home.noticed.relaxation.care, href: TREATMENT_PAGES["scalp-spa"]! },
+      undefined,
+    ),
   },
 ];
 

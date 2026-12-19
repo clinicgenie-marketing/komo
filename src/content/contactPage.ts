@@ -106,7 +106,7 @@ export const contactPage = {
 
 /**
  * The form's choices. `value` is what a link carries in the address
- * (/contact/?service=help#visit-form, ?outlet=great-world), as in the
+ * (/contact/?service=help#visit-form, ?outlet=holland), as in the
  * CSV.
  */
 export const HELP_SERVICE = "help";
@@ -118,19 +118,22 @@ export const serviceOptions = [
   { value: HELP_SERVICE, label: "Help me choose" },
 ];
 
-/** The open outlets, then Great World: listed, but it cannot be chosen
-    until it opens (Phase 1 field guide, 18 December 2026: never book an
-    outlet that is not open). A link carrying ?outlet=great-world selects
-    nothing. */
+/** The open outlets only. Great World is not listed: the field guide puts
+    the coming-soon notice on the Locations page alone, and never books an
+    outlet that is not open (review of 19 December 2026). Orchard's value
+    was "wheelock", the outlet's old name; links carrying it still select
+    Orchard (OLD_OUTLET_VALUES). */
 export const outletOptions: {
   value: string;
   label: string;
   disabled?: boolean;
 }[] = [
-  { value: "wheelock", label: "LANDMARK Orchard" },
+  { value: "landmark-orchard", label: "LANDMARK Orchard" },
   { value: "holland", label: "One Holland Village" },
-  { value: "great-world", label: "Great World (Coming Soon)", disabled: true },
 ];
+
+/** Outlet values older links may still carry, and the value each means now. */
+export const OLD_OUTLET_VALUES: Record<string, string> = { wheelock: "landmark-orchard" };
 
 /* ---------------------------------------------------------------------------
  * PHASE 1 FIELD GUIDE (KOMO_Phase_1_Implementation_Guide, 18 December 2026,

@@ -138,6 +138,11 @@ export function RelaxationShowcase({
             </div>
           ))}
         </div>
+        {relaxation.compare ? (
+          <a className="session-detail-link relax-compare" {...linkProps(relaxation.compare.href)}>
+            {relaxation.compare.label} <Arrow />
+          </a>
+        ) : null}
       </div>
     </div>
   );

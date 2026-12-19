@@ -21,10 +21,14 @@ const TABLE = "komo_visit_requests";
 /** The form's outlets (src/content/contactPage.ts), by the value a link
     carries, with the name the outlet's team reads in the table. */
 const OUTLETS: Record<string, string> = {
-  wheelock: "LANDMARK Orchard",
-  "great-world": "Great World",
+  "landmark-orchard": "LANDMARK Orchard",
   holland: "One Holland Village",
 };
+
+/** Orchard's old value (the outlet's former name), from a page still open
+    in a visitor's browser: stored as the new one. Great World is not open,
+    so it is no longer accepted. */
+const OLD_OUTLETS: Record<string, string> = { wheelock: "landmark-orchard" };
 
 /** A treatment category's id, or "help": the list follows the treatment menu
     (src/content/treatments.ts), so the shape is checked, not the list. */
@@ -70,7 +74,8 @@ export default {
     // Answered as a success, and nothing is stored.
     if (text(body.company, 200)) return json(200, { ok: true });
 
-    const outlet = text(body.outlet, 40);
+    const given = text(body.outlet, 40);
+    const outlet = OLD_OUTLETS[given] ?? given;
     const service = text(body.service, 40);
     const firstName = text(body.firstName, LIMITS.firstName);
     const lastName = text(body.lastName, LIMITS.lastName);

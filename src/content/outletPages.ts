@@ -272,7 +272,7 @@ const PLACES: Record<OutletKey, { name: string; short: string; at: string; form:
     name: "KOMO Orchard",
     short: "Orchard",
     at: "501 Orchard Road, #03-03A, LANDMARK Orchard",
-    form: "wheelock",
+    form: "landmark-orchard",
   },
   hollandVillage: {
     name: "KOMO One Holland Village",

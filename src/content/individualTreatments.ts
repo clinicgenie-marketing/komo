@@ -301,9 +301,13 @@ const closingFor = (name: string, short: string, cta: TreatmentCta): FinalRitual
 
 /** From the treatment menu (src/content/treatments.ts): a page's Targeted
     Concerns, its steps and its listed time. */
+/** Menu concerns the treatment pages leave out: they read as health
+    claims, which the field guide avoids (review of 19 December 2026). */
+const HELD_CONCERNS = ["Anxiety", "Poor Sleep"];
+
 const concernsOf = (id: SessionId) => ({
   heading: "Targeted Concerns",
-  items: menuSession(id).concerns,
+  items: menuSession(id).concerns.filter((item) => !HELD_CONCERNS.includes(item)),
 });
 
 const stepsOf = (id: SessionId) => ({
@@ -467,7 +471,7 @@ const chinesePages: Record<PageKey, IndividualTreatment> = {
       photo: { image: images.journey.massage, focus: "50% 40%", mobileFocus: "58% 40%" },
       cta: {
         label: "Ask about Meridian at your outlet",
-        href: `/contact/?service=scalp-spa&outlet=wheelock&message=${encodeURIComponent(OFFICIAL_NAMES[MERIDIAN])}#visit-form`,
+        href: `/contact/?service=scalp-spa&outlet=landmark-orchard&message=${encodeURIComponent(OFFICIAL_NAMES[MERIDIAN])}#visit-form`,
       },
     },
     // The sheet's steps, word for word.
@@ -956,7 +960,8 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       },
     },
     concerns: concernsOf(CUTICLE),
-    quote: menuSession(CUTICLE).statement,
+    // No menu statement here: "designed to repair lifted or damaged
+    // cuticles" is a result the field guide does not promise (19 December 2026).
     // "At the basin": the treatment worked through damp curls at the basin
     // (the nearest supplied photograph to the guide's "product on the ends").
     consultation: {

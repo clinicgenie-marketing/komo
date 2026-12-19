@@ -175,7 +175,9 @@ export const firstVisitPage = {
       // Every outlet, not one (the owner, 9 December 2026).
       at: "KOMO Outlets",
       // Which they are, on the same line (the owner, 10 December 2026).
-      outlets: ["LANDMARK Orchard", "One Holland Village", "Great World (Coming Soon)"],
+      // Open outlets only: the coming-soon notice is the Locations page's
+      // alone (field guide; review of 19 December 2026).
+      outlets: ["LANDMARK Orchard", "One Holland Village"],
       request: "Tell us when you would like to come",
     },
   },

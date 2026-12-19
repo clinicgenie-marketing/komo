@@ -109,7 +109,7 @@ export const home = {
       care: "Compare scalp treatments",
     },
     dryLengths: { heading: "Ends feel rough after colouring?", care: "Explore hair care" },
-    relaxation: { heading: "Prefer a quiet hour at the basin?" },
+    relaxation: { heading: "Prefer a quiet hour at the basin?", care: "Compare head spas" },
   },
 
   closerLook: {

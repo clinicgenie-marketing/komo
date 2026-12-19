@@ -41,6 +41,7 @@ import {
   contactGuide as guide,
   contactPage as page,
   outletOptions,
+  OLD_OUTLET_VALUES,
   serviceOptions,
   type ContactGuideLink,
 } from "@/content/contactPage";
@@ -73,7 +74,8 @@ function initialValues(): Values {
   // An option that cannot be chosen (Great World, not open) is never
   // preselected.
   const pick = (options: { value: string; label: string; disabled?: boolean }[], key: string) => {
-    const wanted = params.get(key)?.toLowerCase();
+    const given = params.get(key)?.toLowerCase();
+    const wanted = (key === "outlet" && given && OLD_OUTLET_VALUES[given]) || given;
     return (
       options.find((o) => !o.disabled && (o.value === wanted || o.label.toLowerCase() === wanted))
         ?.value ?? ""
