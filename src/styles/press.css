@@ -1,0 +1,37 @@
+/* KOMO in the press (MediaMentions): the homepage and the treatment
+   pages, the same box (the owner, 19 December 2026). Moved from home.css. */
+
+/* KOMO in the press: the guide's two features as two parts, side by side
+   with the list's fine rule between (index.css, .press-list). */
+.press .press-list--pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 760px;
+  width: 100%;
+}
+
+.press .press-list--pair > li {
+  padding-block: 8px;
+  padding-inline: clamp(16px, 3vw, 48px);
+}
+
+/* (On narrow screens too: one rule, between the pair.) */
+.press .press-list--pair > li + li {
+  border-left: 1px solid rgb(from var(--green) r g b / 0.18);
+}
+
+.press .press-list--pair .press-item {
+  align-items: center;
+  gap: 10px;
+}
+
+.press-read {
+  border-bottom: 1px solid rgb(from var(--green) r g b / 0.45);
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.5;
+  padding-bottom: 2px;
+  transition: border-color 0.25s ease;
+}
+
+.press-item:is(:hover, :focus-visible) .press-read {
+  border-color: currentColor;
+}

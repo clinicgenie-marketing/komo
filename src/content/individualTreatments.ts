@@ -186,6 +186,9 @@ export type IndividualTreatment = {
     eyebrow?: string;
     heading: string;
     paragraphs: string[];
+    /** Further questions under the first, in the same box (Waterfall's "Is
+        this the session for me?", the owner, 19 December 2026). */
+    more?: { heading: string; paragraphs: string[] }[];
     photos: { main: TreatmentPhoto; first?: TreatmentPhoto; second?: TreatmentPhoto };
     hotspots?: TreatmentHotspot[];
   };
@@ -246,7 +249,10 @@ export type MiddleSection =
   | "consultation"
   | "personalisation"
   | "steps"
-  | "comparison";
+  | "comparison"
+  /** The shared close before the invitation: the press box, the time
+      (with a photograph), Find KOMO and the Orchard rating. */
+  | "visit";
 
 /**
  * PENDING (CTA destination): no URL issues or preselects a treatment's
@@ -673,32 +679,26 @@ const questions = (items: TreatmentAnswer[]): TreatmentAnswers => ({
   accordion: true,
 });
 
-/** The same on every treatment page: the time, the outlets, the reviews. */
-const VISIT = answers([
-  {
-    heading: "How much time should I allow?",
-    paragraphs: [
-      "The minutes shown cover the treatment. If you have somewhere to be afterwards, check the full appointment length with your outlet before booking.",
-    ],
+/** The same on every treatment page, before Find KOMO (the owner, 19
+    December 2026): the time, beside a guest talking with a consultant. */
+export const VISIT_TIME = {
+  heading: "How much time should I allow?",
+  paragraphs: [
+    "The minutes shown cover the treatment. If you have somewhere to be afterwards, check the full appointment length with your outlet before booking.",
+  ],
+  photo: images.mirror.discussion,
+};
+
+/** The Orchard rating, as on First Visit. */
+export const VISIT_RATING = {
+  heading: "What guests say about KOMO Orchard",
+  rating: { score: 4.9, count: "534 Google reviews" },
+  link: {
+    label: "Read LANDMARK Orchard reviews on Google",
+    href: ORCHARD_GOOGLE_REVIEWS_URL ?? ORCHARD_MAP_URL,
+    external: true,
   },
-  {
-    heading: "Find KOMO in Singapore",
-    paragraphs: [
-      "LANDMARK Orchard, 501 Orchard Road, Level 3, #03-03A. One Holland Village, 7 Holland Village Way, Level 3, #03-11.",
-    ],
-    link: { label: "See directions and opening hours", href: "/locations/" },
-  },
-  {
-    heading: "What guests say about Orchard",
-    // The Orchard listing once it is recorded; until then its Google Maps
-    // search, which opens the listing and its reviews.
-    link: {
-      label: "Read LANDMARK Orchard reviews on Google",
-      href: ORCHARD_GOOGLE_REVIEWS_URL ?? ORCHARD_MAP_URL,
-      external: true,
-    },
-  },
-]);
+};
 
 /** The closing of every page but Signature's. */
 const readyToVisit = (href: string): FinalRitualInvitation => ({
@@ -822,7 +822,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         },
       ]),
       "consultation",
-      VISIT,
+      "visit",
     ],
     closing: {
       heading: ["Still deciding?"],
@@ -856,6 +856,14 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       heading: "What happens at the basin?",
       paragraphs: [
         "Your therapist washes your hair twice. As you recline, a stream of warm water moves over your scalp. You can ask for a change in temperature.",
+      ],
+      more: [
+        {
+          heading: "Is this the session for me?",
+          paragraphs: [
+            "Choose Waterfall if rinsing and massage are the parts of a salon visit you enjoy most. Tell us before you start if you would prefer a gentler touch or a change in water temperature.",
+          ],
+        },
       ],
       photos: { main: { image: images.sessions.waterfallCloseup, focus: "50% 45%" } },
     },
@@ -900,14 +908,6 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     },
     sections: [
       "consultation",
-      answers([
-        {
-          heading: "Is this the session for me?",
-          paragraphs: [
-            "Choose Waterfall if rinsing and massage are the parts of a salon visit you enjoy most. Tell us before you start if you would prefer a gentler touch or a change in water temperature.",
-          ],
-        },
-      ]),
       "steps",
       "concerns",
       "quote",
@@ -926,16 +926,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
           ],
         },
       ]),
-      answers([
-        {
-          heading: "In the press",
-          paragraphs: [
-            "Harper’s BAZAAR Singapore named KOMO’s Aromatic Waterfall Scalp Spa Best Head Spa Experience in its 2026/2027 Spa & Aesthetics Awards.",
-          ],
-          link: { label: "Read the feature", href: PRESS_AWARDS.waterfall.href, external: true },
-        },
-      ]),
-      VISIT,
+      "visit",
     ],
     closing: readyToVisit(book("scalp-spa", WATERFALL)),
   },
@@ -1048,7 +1039,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         },
       ]),
       "personalisation",
-      VISIT,
+      "visit",
     ],
     closing: readyToVisit(book("hair-care", CUTICLE)),
   },
@@ -1169,18 +1160,7 @@ const englishAdvanced: IndividualTreatment = {
       },
     ]),
     "consultation",
-    answers([
-      {
-        heading: "In the press",
-        link: {
-          label: "Read Vogue Singapore’s experience of Advanced Scalp Care",
-          href: PRESS_AWARDS.advanced.href,
-          external: true,
-          after: ".",
-        },
-      },
-    ]),
-    VISIT,
+    "visit",
   ],
   closing: readyToVisit(book("scalp-care", ADVANCED)),
 };

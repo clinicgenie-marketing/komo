@@ -10,6 +10,7 @@ import { useId } from "react";
 import { Motif } from "@/components/Motif";
 import { PRESS_HEADING, pressMentions } from "@/content/press";
 import { PHASE1_HOME, home } from "@/content/home";
+import "@/styles/press.css";
 
 /** A publication's article (press.ts). */
 const articleOf = (publication: string) =>

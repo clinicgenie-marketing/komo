@@ -46,16 +46,16 @@
    cream above it into its own soft white, with no edge between them, and
    the green close beneath it takes that white above its curve (the owner,
    18 December 2026). */
-html[data-palette] .outlets:is(.abt-find, .fvp-find) {
+html[data-palette] .outlets:is(.abt-find, .fvp-find, .tt-visit-find) {
   background: linear-gradient(var(--warm-ivory), var(--soft-cream) clamp(160px, 24vh, 280px));
 }
 
-.outlets:is(.abt-find, .fvp-find) + .ritual {
+.outlets:is(.abt-find, .fvp-find, .tt-visit-find) + .ritual {
   --ritual-mist: var(--soft-cream);
 }
 
 /* The heading lets the fade show through (its own soft white, from the
    palette, drew a hard edge across it). */
-html[data-palette] .outlets:is(.abt-find, .fvp-find) .outlets-heading {
+html[data-palette] .outlets:is(.abt-find, .fvp-find, .tt-visit-find) .outlets-heading {
   background: none;
 }

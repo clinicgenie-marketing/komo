@@ -1,0 +1,44 @@
+/* ---------------------------------------------------------------------------
+ * Individual treatment: the shared close before the invitation, the same on
+ * all four treatment pages and drawn with the site's own parts (the owner,
+ * 19 December 2026: "format consistency"):
+ *
+ *   KOMO in the press        the homepage's press box (MediaMentions)
+ *   How much time?           photograph beside the words (PhotoBeside, as
+ *                            First Visit's How do I book?)
+ *   What guests say          the Orchard rating (GuestRating, as First Visit)
+ *   Find KOMO in Singapore   the homepage's outlets (FindKomo), last, so
+ *                            it fades into the invitation as on First Visit
+ *
+ * Words: src/content/individualTreatments.ts (VISIT_TIME, VISIT_RATING).
+ * ------------------------------------------------------------------------- */
+import { VISIT_RATING, VISIT_TIME } from "@/content/individualTreatments";
+import { FindKomo } from "@/sections/FindKomo";
+import { GuestRating, PhotoBeside } from "@/sections/GuideParts";
+import { MediaMentions } from "@/sections/MediaMentions";
+
+export function TreatmentVisit() {
+  return (
+    <>
+      <div className="tt-visit-press">
+        <MediaMentions />
+      </div>
+      <div className="tt-visit-notes">
+        <PhotoBeside
+          heading={VISIT_TIME.heading}
+          paragraphs={VISIT_TIME.paragraphs}
+          photo={VISIT_TIME.photo}
+        />
+      </div>
+      <div className="tt-visit-notes tt-visit-rating">
+        <GuestRating
+          heading={VISIT_RATING.heading}
+          score={VISIT_RATING.rating.score}
+          count={VISIT_RATING.rating.count}
+          link={VISIT_RATING.link}
+        />
+      </div>
+      <FindKomo className="tt-visit-find" />
+    </>
+  );
+}

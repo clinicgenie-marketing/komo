@@ -427,6 +427,16 @@ export function TreatmentConsultation({
               {paragraph}
             </p>
           ))}
+          {section.more?.map((part) => (
+            <div key={part.heading} className="tt-lens-more">
+              <h3 className="tt-lens-more-title">{part.heading}</h3>
+              {part.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="tt-body">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

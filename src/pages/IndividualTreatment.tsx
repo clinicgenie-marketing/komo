@@ -16,6 +16,8 @@
  *                                 Phase 1 field guide's short sections,
  *                                 placed by the data's `sections`, which then
  *                                 sets the whole order between the hero and 05)
+ *      The visit               TreatmentVisit: the press box, the time,
+ *                                 Find KOMO, the Orchard rating (shared)
  *   05 The Final Ritual           the shared FinalRitual, with the page's own
  *                                 invitation; its ivory dome is the shallow
  *                                 concave cream-to-green curve, and its
@@ -37,6 +39,7 @@ import { TreatmentQuote } from "@/sections/treatment/TreatmentQuote";
 import { TreatmentConcerns } from "@/sections/treatment/TreatmentConcerns";
 import { TreatmentSteps } from "@/sections/treatment/TreatmentSteps";
 import { TreatmentAnswers } from "@/sections/treatment/TreatmentAnswers";
+import { TreatmentVisit } from "@/sections/treatment/TreatmentVisit";
 
 const ORDER: MiddleSection[] = ["concerns", "quote", "consultation", "personalisation", "steps", "comparison"];
 
@@ -54,6 +57,7 @@ export function IndividualTreatmentPage({ page }: { page: IndividualTreatment })
     comparison: page.comparison ? (
       <TreatmentComparison key="comparison" section={page.comparison} />
     ) : null,
+    visit: <TreatmentVisit key="visit" />,
   };
   return (
     <LazyMotion features={domAnimation} strict>
