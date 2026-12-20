@@ -37,9 +37,9 @@ export const menuLinks: MenuLink[] = publicLinks([
   {
     label: "Treatments",
     href: "/treatments/",
-    // Greyed in every build, the private preview included (the owner,
-    // 17 December 2026); its four treatments beneath stay links.
-    locked: true,
+    // A link again (the owner, 20 December 2026): the treatment menu is
+    // the guide's W04 and open in both languages. It was greyed from 17
+    // December; to grey it again, add `locked: true`.
     children: [
       { label: "Signature Scalp Care", href: "/treatments/scalp-care/signature/" },
       { label: "Advanced Scalp Care", href: "/treatments/scalp-care/advanced/" },
