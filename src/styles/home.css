@@ -112,3 +112,11 @@
   position: absolute;
   z-index: 3;
 }
+
+/* KOMO in the press on the homepage: Find KOMO's soft white beneath it, so
+   the two read as one ground, and room above it after the products (the
+   owner, 20 December 2026). */
+html .journey + .press {
+  background: var(--cream);
+  padding-top: clamp(64px, 11vh, 128px);
+}
