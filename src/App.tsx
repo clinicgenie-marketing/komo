@@ -62,8 +62,9 @@ export default function App() {
         {PHASE1_HOME ? <OrchardTrials closing={false} /> : null}
         {/* What have you noticed lately? */}
         <Concerns />
-        {/* What's in the bottle? (the product range, after Section 03). */}
-        <SessionsAndRange />
+        {/* What's in the bottle? Chinese site: here, after Section 02. The
+            English site: after the reviews (field guide order). */}
+        {PHASE1_HOME ? null : <SessionsAndRange />}
         {PHASE1_HOME ? null : <OrchardTrials closing={false} />}
         {/* The KOMO experience (not in the guide; kept): the visit in six
             photographs, then the guide's words about it. */}
@@ -72,6 +73,10 @@ export default function App() {
         {PHASE1_HOME ? <ScalpAndAppointment /> : null}
         {/* What guests say. */}
         <Reviews />
+        {/* What's in the bottle?, after the reviews and before the press
+            (field guide order; the owner, 20 December 2026). The concerns'
+            "Explore" still zooms into its Section 03, wherever it sits. */}
+        {PHASE1_HOME ? <SessionsAndRange /> : null}
         {/* KOMO in the press: after guest feedback and products, before the
             outlets (field guide, trust page 86). */}
         <MediaMentions />

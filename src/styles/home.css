@@ -99,3 +99,16 @@
   margin-top: clamp(18px, 2.6vh, 28px);
   width: fit-content;
 }
+
+/* What's in the bottle? after the reviews (field guide order, the owner,
+   20 December 2026): the reviews' warm ivory fades into the products'
+   photograph instead of meeting it in a straight edge. */
+.reviews + .journey::before {
+  background: linear-gradient(var(--warm-ivory), transparent);
+  content: "";
+  height: clamp(120px, 18vh, 200px);
+  inset: 0 0 auto;
+  pointer-events: none;
+  position: absolute;
+  z-index: 3;
+}
