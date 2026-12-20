@@ -171,15 +171,19 @@ export const SITE_PAGES: SitePage[] = [
     key: "treatmentsHairCare",
     launch: 2,
   },
-  // The menu's Featured Treatment category. Its copy is provisional (no
-  // brief yet: src/content/treatmentSubpages.ts).
+  // The menu's Featured Treatment category, as its own page: RETIRED. The
+  // Phase 1 field guide (W09, 18 December 2026) folds its three sessions
+  // into the treatment menu (/treatments/#featured-treatment, each with its
+  // own anchor); vercel.json sends the old address there (the owner, 20
+  // December 2026). `launch: 99` keeps it out of the public build, its
+  // links and the sitemap; the files stay in case it returns.
   {
     code: "P003e",
     name: "Featured Treatments",
     path: "/treatments/featured-treatments/",
     entry: "treatments/featured-treatments/index.html",
     key: "treatmentsFeaturedTreatments",
-    launch: 2,
+    launch: 99,
   },
   {
     code: "P002",

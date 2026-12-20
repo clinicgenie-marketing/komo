@@ -96,10 +96,9 @@ export const treatmentCategoryLinks: Record<string, { label: string; href: strin
   "deep-scalp-care": { label: "Explore Deep Scalp Care", href: "/treatments/deep-scalp-care/" },
   "hair-care": { label: "Explore Hair Care", href: "/treatments/hair-care/" },
   "scalp-spa": { label: "Explore Scalp SPA", href: "/treatments/head-spa/" },
-  "featured-treatment": {
-    label: "Explore Featured Treatments",
-    href: "/treatments/featured-treatments/",
-  },
+  // Featured Treatment has no page of its own (field guide W09, 20
+  // December 2026): its three sessions are listed here in full, each with
+  // its own anchor (#tension-relief-therapy), so no link leads away.
 };
 
 // The Chinese site (src/content/i18n.ts).

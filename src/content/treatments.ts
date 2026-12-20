@@ -135,7 +135,8 @@ export const TREATMENT_PAGES: Partial<Record<TreatmentId, string>> = {
   "deep-scalp-care": "/treatments/deep-scalp-care/",
   "hair-care": "/treatments/hair-care/",
   "scalp-spa": "/treatments/head-spa/",
-  "featured-treatment": "/treatments/featured-treatments/",
+  // No page of its own (field guide W09): its section of the menu.
+  "featured-treatment": "/treatments/#featured-treatment",
 };
 /** Shown in Section 03 for a treatment with no approved sessions yet. */
 export const SESSIONS_MISSING = tr("Sessions for this treatment will be listed here soon.");

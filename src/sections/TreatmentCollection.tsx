@@ -136,11 +136,21 @@ const FERN = "/images/backgrounds/leaf-ground-09.png";
 const ids = treatmentCategories.map((category) => category.id);
 const isId = (value: unknown): value is TreatmentId => ids.includes(value as TreatmentId);
 
+/** The category an address names: its own id ("#hair-care"), or one of its
+    sessions' ("#tension-relief-therapy", field guide W09). */
+function categoryOf(name: string): TreatmentId | null {
+  if (isId(name)) return name;
+  const owner = treatmentCategories.find((category) =>
+    category.sessions.some((session) => session.id === name),
+  );
+  return owner ? owner.id : null;
+}
+
 /** The category left open in this history entry, or named by the address
     ("#scalp-spa"). */
 function rememberedCategory(): TreatmentId | null {
   const kept = (window.history.state as { ucOpen?: string } | null)?.ucOpen;
-  const named = decodeURIComponent(window.location.hash.slice(1));
+  const named = categoryOf(decodeURIComponent(window.location.hash.slice(1)));
   const id = kept ?? named;
   return isId(id) ? id : null;
 }
@@ -263,7 +273,11 @@ function Sign() {
 function Entry({ session, index }: { session: MenuSession; index: number }) {
   const detail = treatmentDetailLinks[session.name];
   return (
-    <li className="tp-entry uc-entry" style={{ "--i": index + 1 } as CSSProperties}>
+    <li
+      className="tp-entry uc-entry"
+      id={session.id || undefined}
+      style={{ "--i": index + 1 } as CSSProperties}
+    >
       <div className="tp-entry-head">
         <h3 className="tp-entry-name">{session.name}</h3>
         {session.minutes ? (
@@ -418,8 +432,8 @@ export function TreatmentCollection() {
   // A link to a category ("#hair-care") opens it.
   useEffect(() => {
     const onHash = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
-      if (isId(id) && id !== openRef.current) {
+      const id = categoryOf(decodeURIComponent(window.location.hash.slice(1)));
+      if (id && id !== openRef.current) {
         window.clearTimeout(timer.current);
         settle(id);
       }
