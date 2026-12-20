@@ -38,6 +38,7 @@ import { FOOTER_TAGLINE } from "@/content/footer";
 import { images, type ImageSlot } from "@/content/images";
 import { orchardTrials } from "@/content/orchardTrials";
 import { ui } from "@/content/ui";
+import { localise } from "@/content/i18n";
 import type { FinalRitualInvitation } from "@/sections/FinalRitual";
 
 /** A photograph and its crop on this page. */
@@ -340,3 +341,6 @@ export const aboutPage = {
     micro: ui.ritual.micro,
   } satisfies FinalRitualInvitation,
 };
+
+// The Chinese site (src/content/i18n.ts).
+localise({ aboutPage });

@@ -7,17 +7,18 @@
  * The Chinese homepage has no translation of these yet, so it keeps the
  * words it had (`phase1`): a Chinese page never shows English text.
  */
-import { isZh } from "@/content/i18n";
+import { isZh, localise } from "@/content/i18n";
 import { HEADER_CTA_HREF } from "@/content/header";
 import { ORCHARD_MAP_URL } from "@/content/outlets";
 import { ORCHARD_GOOGLE_REVIEWS_URL } from "@/content/reviews";
 
-/** The guide's words on the English site; the words before them on the
-    Chinese site, where `localise` still finds their Chinese. */
-export const phase1 = <T>(english: T, before: T): T => (isZh ? before : english);
+/** The guide's words, in both languages since 20 December 2026 (the
+    owner: "consistency for both language pages"); `before`, the words the
+    Chinese site showed until then, is kept for reference only. */
+export const phase1 = <T>(english: T, _before: T): T => english;
 
-/** True on the English site, where the guide's new sections are shown. */
-export const PHASE1_HOME = !isZh;
+/** The guide's new sections: shown in both languages (20 December 2026). */
+export const PHASE1_HOME = true;
 
 /** The visit request form: where the site's booking buttons go until KOMO
     has a booking system (the header's Book Now opens the same page). */
@@ -198,3 +199,8 @@ export const home = {
       "Instagram @komowellnesssg, Facebook komowellness.sg, TikTok @komowellness.sg and Xiaohongshu.",
   },
 };
+
+// The Chinese site (src/content/i18n.ts): the guide's words, in both
+// languages since 20 December 2026.
+localise({ home });
+void isZh;

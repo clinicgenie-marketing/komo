@@ -1172,8 +1172,11 @@ const englishAdvanced: IndividualTreatment = {
 
 /** The pages, in the page's language: the field guide's copy in English,
     the earlier copy on the Chinese site until it is translated. */
-export const individualTreatments = isZh ? chinesePages : englishPages;
-export const advancedScalpCare = isZh ? chineseAdvanced : englishAdvanced;
+// Both languages follow the guide since 20 December 2026 (the owner); the
+// earlier Chinese pages (chinesePages, chineseAdvanced) are kept unused.
+export const individualTreatments = englishPages;
+export const advancedScalpCare = englishAdvanced;
+void [chinesePages, chineseAdvanced, isZh];
 
 // The Chinese site (src/content/i18n.ts).
-localise({ TREATMENTS_BACK, individualTreatments, advancedScalpCare });
+localise({ TREATMENTS_BACK, individualTreatments, advancedScalpCare, VISIT_TIME, VISIT_RATING });

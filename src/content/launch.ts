@@ -273,6 +273,13 @@ export const ZH_PAGE_KEYS = [
   "trialMoisturisingCuticle",
   "treatmentAdvanced",
   "treatments",
+  // The guide's category pages and About (W02, W05 to W08), so both
+  // languages carry the same pages (the owner, 20 December 2026).
+  "treatmentsScalpCare",
+  "treatmentsDeepScalpCare",
+  "treatmentsHeadSpa",
+  "treatmentsHairCare",
+  "about",
   "locations",
   "locationLandmarkOrchard",
   "locationOneHollandVillage",

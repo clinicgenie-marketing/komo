@@ -681,12 +681,8 @@ export function ContactPage() {
               other ways to get in touch (the owner's change list, item 3). */}
           {/* The English site follows with "Follow KOMO Singapore" itself
               (the footer's FollowKomo). */}
-          {isZh ? (
-            <div className="fvp-follow">
-              <p>{tr("Follow KOMO")}</p>
-              <SocialLinks className="fvp-follow-row" />
-            </div>
-          ) : null}
+          {/* The Chinese site now has the footer's FollowKomo too (both
+              languages follow the guide, 20 December 2026). */}
         </FinalRitual>
       </main>
       <SiteFooter />

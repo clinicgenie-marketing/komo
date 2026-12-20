@@ -39,7 +39,7 @@ import { ORCHARD_GOOGLE_REVIEWS_URL } from "@/content/reviews";
 
 /** The field guide's words on the English site; the earlier words (which
     the Chinese phrase book translates) on the Chinese site. */
-export const guide = <T,>(words: T, before: T): T => (isZh ? before : words);
+export const guide = <T,>(words: T, _before: T): T => words; // both languages, 20 December 2026
 
 /** A short section: a heading, its paragraph, and an optional link at its
     end (the guide's "bold teal phrases"). */

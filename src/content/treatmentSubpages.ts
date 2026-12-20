@@ -34,6 +34,7 @@
  * descriptions and purposes have no place of their own on these pages.
  */
 import { images, type ImageSlot } from "@/content/images";
+import { localise } from "@/content/i18n";
 import { menuSession, sessionLine, treatmentById, type SessionId } from "@/content/treatments";
 
 /** The menu's Featured Treatment category. */
@@ -278,3 +279,6 @@ export const treatmentSubpages: Record<
     },
   },
 };
+
+// The Chinese site (src/content/i18n.ts).
+localise({ SUBPAGE_PARENT, SUBPAGE_VISIT, treatmentSubpages });

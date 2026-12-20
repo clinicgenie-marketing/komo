@@ -59,6 +59,10 @@ export function localise(exports: Record<string, unknown>) {
       if (typeof value === "string") {
         const chinese = phrases[value];
         if (chinese !== undefined) (node as Record<string, unknown>)[key] = chinese;
+        // In development, phrases the book lacks are kept for checking a
+        // newly translated page (window.__zhMissing).
+        else if (import.meta.env.DEV && /[A-Za-z]{3}/.test(value) && !/^[/#.]|^https?:|\.(webp|png|jpe?g|mp4|svg)$/.test(value))
+          ((window as unknown as { __zhMissing?: Set<string> }).__zhMissing ??= new Set()).add(value);
       } else if (isTree(value)) walk(value);
     }
   };

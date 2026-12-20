@@ -5,6 +5,7 @@
  * Styles: src/styles/photo-placeholder.css.
  */
 import "@/styles/photo-placeholder.css";
+import { tr } from "@/content/i18n";
 
 export function PhotoPlaceholder({
   label,
@@ -20,10 +21,12 @@ export function PhotoPlaceholder({
     <div
       className={`photo-placeholder ${className}`.trim()}
       role="img"
-      aria-label={`Photo to come: ${label}`}
+      aria-label={`${tr("Photo to come:")} ${tr(label)}`}
       style={{ ["--ph-ratio" as string]: ratio }}
     >
-      <span>Photo to come: {label}</span>
+      <span>
+        {tr("Photo to come:")} {tr(label)}
+      </span>
     </div>
   );
 }

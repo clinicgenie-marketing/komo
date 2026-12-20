@@ -1072,9 +1072,10 @@ export function AboutPage() {
 
         {/* Invitation */}
         {/* Find KOMO in Singapore: the homepage's locations section, the
-            same on every page (the owner, 18 December 2026); the Chinese
-            page keeps its own. */}
-        {isZh ? <Meet /> : <FindKomo className="abt-find" />}
+            same on every page and in both languages (the owner, 18 and 20
+            December 2026). Great World stays off: its notice is the
+            Locations page's alone (field guide). */}
+        <FindKomo className="abt-find" />
 
         {/* The shared Final Ritual, as on the other pages: with the footer
             beneath it, one continuous botanical ground (FinalRitual.tsx). */}

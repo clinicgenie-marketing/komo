@@ -415,7 +415,7 @@ const guideCopy = {
 };
 
 /** The field guide's page, on the English site only (see above). */
-export const firstVisitGuide: typeof guideCopy | undefined = isZh ? undefined : guideCopy;
+export const firstVisitGuide: typeof guideCopy | undefined = guideCopy; // both languages, 20 December 2026
 
 // The Chinese site (src/content/i18n.ts).
-localise({ trials, selectorTrials, SELECTOR_ID, VOUCHER_ID, firstVisitPage });
+localise({ trials, selectorTrials, SELECTOR_ID, VOUCHER_ID, firstVisitPage, guideCopy });
