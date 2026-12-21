@@ -176,10 +176,13 @@ type Line =
 /** The stacked line: down through the dots, which all stand in one column,
     each stretch bowed a little (`sway`) to one side, then the other. */
 function spine(points: Point[], sway: number) {
+  // From the first dot (Scalp Care), not the section's top (the owner,
+  // 21 December 2026: "start from scalp care instead of connect from hero").
   const [first] = points;
-  let path = `M${first.x.toFixed(1)} 0`;
-  let from: Point = { x: first.x, y: 0 };
+  let path = `M${first.x.toFixed(1)} ${first.y.toFixed(1)}`;
+  let from: Point = first;
   points.forEach((to, index) => {
+    if (index === 0) return;
     const middle = (from.y + to.y) / 2;
     const bow = sway * (index % 2 ? 1 : -1);
     path += ` C${(from.x + bow).toFixed(1)} ${middle.toFixed(1)} ${(to.x + bow).toFixed(1)} ${middle.toFixed(1)} ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
@@ -211,11 +214,18 @@ const STRETCHES: [number, number, number, number][] = [
 ];
 
 function weave(points: Point[], above: number) {
+  // From the first dot (Scalp Care), not the section's top edge (the
+  // owner, 21 December 2026: "start from scalp care instead of connect from
+  // hero"). `above` and LEAN shaped the old lead-in from the top, kept for
+  // reference.
+  void above;
+  void LEAN;
   const [first] = points;
   const at = (value: number) => value.toFixed(1);
-  let from: Point = { x: first.x + LEAN * (first.y + above), y: -above };
+  let from: Point = first;
   let path = `M${at(from.x)} ${at(from.y)}`;
   points.forEach((to, index) => {
+    if (index === 0) return;
     const [ax, ay, bx, by] = STRETCHES[index] ?? [0, 0.5, 0, 0.5];
     const dx = to.x - from.x;
     const dy = to.y - from.y;
