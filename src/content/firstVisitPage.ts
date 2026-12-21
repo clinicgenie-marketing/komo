@@ -281,6 +281,14 @@ const guideCopy = {
   h1: ["Your first visit to", "KOMO Singapore"],
   lead: "A head massage, a closer look at your scalp or care for dry ends? Compare three first visits from S$58.",
   action: { label: "Choose a treatment", href: `#${SELECTOR_ID}` },
+  /** The guide's "Three matching treatment photos" under the opening (the
+      owner, 21 December 2026: About's opening layout, the three photos
+      below): each the hero of that treatment's own page. */
+  photos: [
+    { name: "Waterfall Head Spa", image: images.sessions.waterfall, focus: "66% 50%" },
+    { name: "Advanced Scalp Care", image: images.sessions.advancedHero, focus: "56% 40%" },
+    { name: "Moisturising Cuticle Hair Care", image: images.sessions.moisturisingCuticleHero, focus: "58% 45%" },
+  ],
 
   cards: {
     heading: "Choose a treatment",

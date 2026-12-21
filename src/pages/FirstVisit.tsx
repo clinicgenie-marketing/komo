@@ -57,6 +57,7 @@ import { GuestRating, PartTextLink, PhotoBeside } from "@/sections/GuideParts";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { ConsideredCare } from "@/sections/first-visit/ConsideredCare";
 import { FirstInvitation } from "@/sections/first-visit/FirstInvitation";
+import { FirstVisitOpening } from "@/sections/first-visit/FirstVisitOpening";
 import { VoucherRitual } from "@/sections/first-visit/VoucherRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
@@ -388,7 +389,9 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
     <LazyMotion features={domAnimation} strict>
       <SiteHeader />
       <main id="main" className="fvp">
-        <FirstInvitation copy={guide} />
+        {/* The opening in About's layout, the three photographs beneath
+            (the owner, 21 December 2026). */}
+        <FirstVisitOpening copy={guide} />
 
         <section
           className="fvp-section fvp-selector trials-host"

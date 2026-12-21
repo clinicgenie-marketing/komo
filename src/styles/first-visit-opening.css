@@ -1,0 +1,222 @@
+/* ===========================================================================
+ * /first-visit/ opening (src/sections/first-visit/FirstVisitOpening.tsx):
+ * About's opening (about-page.css, .abt-hero) with the field guide's three
+ * matching treatment photographs beneath the words. The same cream, leaf,
+ * centred measure, type sizes and entrance as About; the photographs in a
+ * row of three, each named, rounded as the site's other photographs.
+ * ======================================================================== */
+.fvo {
+  --fvo-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--warm-ivory);
+  isolation: isolate;
+  /* Up under the header (the page's <main> leaves room for the bar), so
+     the leaf reaches the screen's top corner. */
+  margin-top: calc(-1 * (var(--header-top) + var(--header-h)));
+  overflow: clip;
+  padding: calc(var(--header-top) + var(--header-h) + clamp(28px, 5svh, 56px)) var(--pad)
+    clamp(48px, 8svh, 88px);
+  position: relative;
+  text-align: center;
+}
+
+/* The leaf: About's, the upper-left branch toned to the muted greens and
+   laid on the cream, fading out before the words. */
+.fvo-leaf {
+  aspect-ratio: 5 / 3;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  background-size: 240% auto;
+  filter: saturate(0.8) brightness(1.05);
+  left: 0;
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 0 0, #000 34%, transparent 78%);
+  mask-image: radial-gradient(ellipse 100% 100% at 0 0, #000 34%, transparent 78%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: clamp(240px, 36vw, 640px);
+  z-index: -1;
+}
+
+.fvo-top {
+  height: calc(var(--header-top) + var(--header-h));
+  inset: 0 0 auto;
+  position: absolute;
+  z-index: -1;
+}
+
+.fvo-copy {
+  margin-inline: auto;
+  max-width: 880px;
+}
+
+/* The H1: About's headline size and face. Its two lines (guideCopy.h1)
+   each a line of their own where the screen is wide enough. */
+.fvp .fvo-title {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(34px, min(4.4vw, 8.6svh), 72px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-display);
+  margin: 0 auto;
+  text-wrap: balance;
+}
+
+@media (min-width: 601px) {
+  .fvo-title span {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+/* The lead: About's introduction. */
+.fvo-lead {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: var(--leading-copy);
+  margin: clamp(20px, 3vh, 32px) auto 0;
+  max-width: 36em;
+  text-wrap: pretty;
+}
+
+.fvo-action {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(24px, 3.6vh, 36px);
+}
+
+/* ---- The three photographs ---- */
+.fvo-photos {
+  display: grid;
+  gap: clamp(12px, 1.6vw, 24px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: clamp(40px, 6svh, 64px) auto 0;
+  max-width: 1280px;
+  padding: 0;
+}
+
+.fvo-photo figure {
+  margin: 0;
+}
+
+.fvo-frame {
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: clip;
+}
+
+.fvo-frame img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.fvo-photo figcaption {
+  color: var(--green);
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  margin-top: 12px;
+}
+
+/* Upright tablets: About's narrower headline measure. */
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1100px) {
+  .fvp .fvo-title {
+    font-size: clamp(28px, calc(var(--copy-w) / 12.1), 44px);
+  }
+}
+
+/* Phones: as About, the words on the page's left axis at the site's mobile
+   copy width, the leaf smaller and quieter. The three photographs stay a
+   row: three tall slices, named beneath. */
+@media (max-width: 600px) {
+  .fvo {
+    padding-top: calc(var(--header-top) + var(--header-h) + 32px);
+    text-align: left;
+  }
+
+  .fvo-leaf {
+    opacity: 0.6;
+    width: 200px;
+  }
+
+  .fvo-copy {
+    margin-inline: 0;
+    max-width: var(--copy-w);
+  }
+
+  .fvp .fvo-title {
+    font-size: clamp(28px, calc(var(--copy-w) / 8.9), 38px);
+  }
+
+  .fvo-lead {
+    margin: 16px 0 0;
+  }
+
+  .fvo-action {
+    justify-content: flex-start;
+    margin-top: 24px;
+  }
+
+  .fvo-photos {
+    gap: 8px;
+    margin-top: 32px;
+  }
+
+  .fvo-frame {
+    aspect-ratio: 3 / 4;
+    border-radius: 12px;
+  }
+
+  .fvo-photo figcaption {
+    font-size: 12px;
+    margin-top: 8px;
+  }
+}
+
+/* About's entrance, once: the words rise and fade in, 120ms apart; then
+   the photographs, one after another. Resting state is the visible one. */
+@media (prefers-reduced-motion: no-preference) {
+  .fvo-copy > * {
+    animation: fvo-rise 0.7s var(--fvo-ease) both;
+  }
+
+  .fvo-copy > :nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .fvo-copy > :nth-child(3) {
+    animation-delay: 0.24s;
+  }
+
+  .fvo-photo {
+    animation: fvo-rise 0.9s var(--fvo-ease) both;
+    animation-delay: calc(0.4s + var(--fvo-i, 0) * 0.12s);
+  }
+
+  .fvo-photo:nth-child(2) {
+    --fvo-i: 1;
+  }
+
+  .fvo-photo:nth-child(3) {
+    --fvo-i: 2;
+  }
+
+  .fvo-frame img {
+    transition: scale 0.9s var(--fvo-ease);
+  }
+
+  .fvo-photo:hover .fvo-frame img {
+    scale: 1.03;
+  }
+}
+
+@keyframes fvo-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
