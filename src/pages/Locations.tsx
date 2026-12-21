@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 /* ---------------------------------------------------------------------------
  * /locations/ — the outlet directory (P1-06, Phase 1).
  *
@@ -48,10 +49,13 @@ const outletInHash = () => {
 
 /** The field guide's opening (W14): "Two entrance photos with matching
     labels", the outlets' own storefront photographs (the owner, 21
-    December 2026: "use existing"), each its outlet's page. */
-const ENTRANCES = [
-  { name: "LANDMARK Orchard", href: ORCHARD_PAGE, image: images.outlets.orchard, focus: "62% 50%" },
-  { name: "One Holland Village", href: HOLLAND_VILLAGE_PAGE, image: images.outlets.hollandVillage, focus: "50% 50%" },
+    December 2026: "use existing"), each its outlet's page.
+    The two KOMO signs at the same size and height, centred (the owner, 21
+    December 2026): Orchard's sign centred by its focus; Holland Village's
+    storefront zoomed in about the point that puts its sign where Orchard's is. */
+const ENTRANCES: { name: string; href: string; image: typeof images.outlets.orchard; focus: string; zoom?: number; origin?: string }[] = [
+  { name: "LANDMARK Orchard", href: ORCHARD_PAGE, image: images.outlets.orchard, focus: "74% 50%" },
+  { name: "One Holland Village", href: HOLLAND_VILLAGE_PAGE, image: images.outlets.hollandVillage, focus: "50% 50%", zoom: 1.57, origin: "54.8% 76.7%" },
 ];
 
 function Entrances() {
@@ -67,7 +71,12 @@ function Entrances() {
               <img
                 {...responsive(entrance.image.src, "(max-width: 860px) 45vw, 220px")}
                 alt={entrance.image.alt}
-                style={{ objectPosition: entrance.focus }}
+                style={{
+                  objectPosition: entrance.focus,
+                  ...(entrance.zoom
+                    ? ({ "--entrance-zoom": entrance.zoom, transformOrigin: entrance.origin } as CSSProperties)
+                    : {}),
+                }}
                 decoding="async"
               />
             </span>
