@@ -121,7 +121,7 @@ export function ScalpAndAppointment() {
               />
             ))}
           </div>
-          <div className="home-notes-words" ref={wordsRef}>
+          <div className={`home-notes-words${stage === 2 ? " is-visit" : ""}`} ref={wordsRef}>
             <div className="home-notes-ring" ref={ringRef} aria-hidden="true" />
             <section aria-labelledby={`${id}-scalp`} ref={(el) => { blockRefs.current[0] = el; }}>
               <h2 className="home-notes-heading" id={`${id}-scalp`}>
@@ -129,7 +129,7 @@ export function ScalpAndAppointment() {
               </h2>
               <p className="home-notes-body">{home.closerLook.body}</p>
             </section>
-            <section aria-labelledby={`${id}-visit`} ref={(el) => { blockRefs.current[1] = el; }}>
+            <section className="home-notes-visit" aria-labelledby={`${id}-visit`} ref={(el) => { blockRefs.current[1] = el; }}>
               <h2 className="home-notes-heading" id={`${id}-visit`}>
                 {home.appointment.heading}
               </h2>

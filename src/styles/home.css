@@ -151,6 +151,20 @@
     aspect-ratio: auto;
     height: min(74svh, 680px);
   }
+  /* "At your appointment" waits for the third photograph (the owner,
+     21 December 2026); its place is kept, so nothing moves. */
+  .home-notes-visit {
+    opacity: 0;
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    translate: 0 16px;
+  }
+
+  .is-visit .home-notes-visit {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
