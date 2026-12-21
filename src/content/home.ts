@@ -150,7 +150,12 @@ export const home = {
     features: [
       { publication: "Harper’s BAZAAR Singapore", text: "Read about Waterfall Head Spa" },
       { publication: "Vogue Singapore", text: "Read about Advanced Scalp Care" },
-    ],
+      // All four treatments' features (the owner, 21 December 2026), as
+      // on the treatment pages: these two are placeholders until KOMO
+      // supplies the articles.
+      { publication: "Publication to come", text: "Press feature about Signature Scalp Care to come", placeholder: true },
+      { publication: "Publication to come", text: "Press feature about Moisturising Cuticle Hair Care to come", placeholder: true },
+    ] as { publication: string; text: string; placeholder?: true }[],
   },
 
   outlets: {

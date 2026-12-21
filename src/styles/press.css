@@ -61,3 +61,54 @@
 .press-item--placeholder .press-lead {
   color: var(--color-muted-foreground, var(--green));
 }
+
+/* All four treatments' features side by side on the homepage (the owner,
+   21 December 2026), each above its article's picture; two by two on
+   narrow screens. */
+.press .press-list--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1120px;
+  width: 100%;
+}
+
+.press .press-list--four > li,
+.press .press-list--one > li {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+
+.press .press-list--four .press-item {
+  align-items: center;
+}
+
+/* The article's picture: tall, 2 : 5 (200 x 500 px), centred. */
+.press-photo.photo-placeholder {
+  background: rgb(from var(--warm-ivory) r g b / 0.55);
+  padding: 12px;
+  width: clamp(120px, 12vw, 160px);
+}
+
+.press-photo.photo-placeholder span {
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .press .press-list--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .press .press-list--four > li + li {
+    border-left: 0;
+  }
+}
+
+/* Beside their image placeholders, the features still to come need no
+   dashed line of their own: their muted words say so. */
+.press .press-list--four .press-item--placeholder,
+.press .press-list--one .press-item--placeholder {
+  border: 0;
+  padding: 0;
+}

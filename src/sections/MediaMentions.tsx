@@ -8,9 +8,16 @@
  * ------------------------------------------------------------------------- */
 import { useId } from "react";
 import { Motif } from "@/components/Motif";
+import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { PRESS_HEADING, pressMentions } from "@/content/press";
 import { PHASE1_HOME, home } from "@/content/home";
 import "@/styles/press.css";
+
+/** Each article's picture, until supplied: a tall stand-in, 200 x 500 px
+    (the owner, 21 December 2026). Swap for the real image when it comes. */
+const ArticleImage = () => (
+  <PhotoPlaceholder className="press-photo" ratio="2 / 5" label="Article image, 200 × 500 px" />
+);
 
 /** A publication's article (press.ts). */
 const articleOf = (publication: string) =>
@@ -34,6 +41,7 @@ export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
           </h2>
           <ul className="press-list press-list--pair press-list--one">
             <li>
+              <ArticleImage />
               {feature.placeholder ? (
                 // No article yet: a marked stand-in, no link.
                 <div className="press-item press-item--placeholder">
@@ -77,20 +85,28 @@ export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
             each a link to the article. The full list is the About page's.
             Chinese: the list as before. */}
         {PHASE1_HOME ? (
-          <ul className="press-list press-list--pair">
-            {home.press.features.map((item) => (
-              <li key={item.publication}>
-                <a
-                  className="press-item"
-                  href={articleOf(item.publication)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="press-name">{item.publication}</span>
-                  <span className="press-read">
-                    {item.text} <span aria-hidden="true">→</span>
-                  </span>
-                </a>
+          <ul className="press-list press-list--four">
+            {home.press.features.map((item, index) => (
+              <li key={`${item.publication}-${index}`}>
+                <ArticleImage />
+                {item.placeholder ? (
+                  <div className="press-item press-item--placeholder">
+                    <span className="press-name">{item.publication}</span>
+                    <span className="press-lead">{item.text}</span>
+                  </div>
+                ) : (
+                  <a
+                    className="press-item"
+                    href={articleOf(item.publication)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span className="press-name">{item.publication}</span>
+                    <span className="press-read">
+                      {item.text} <span aria-hidden="true">→</span>
+                    </span>
+                  </a>
+                )}
               </li>
             ))}
           </ul>

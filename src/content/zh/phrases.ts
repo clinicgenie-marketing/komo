@@ -2112,4 +2112,6 @@ export default {
     "关于经典头皮护理的媒体报道待补充",
   "Press feature about Moisturising Cuticle Hair Care to come":
     "关于滋润毛鳞片护发的媒体报道待补充",
+  "Article image, 200 × 500 px":
+    "文章配图，200 × 500 像素",
 } as Record<string, string>;
