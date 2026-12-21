@@ -101,7 +101,7 @@ import { mediaColor, mediaEntry, mediaUrl, responsive } from "@/lib/media";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { Outlets } from "@/sections/Outlets";
 import { FindKomo } from "@/sections/FindKomo";
-import { isZh } from "@/content/i18n";
+import { isZh, tr } from "@/content/i18n";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
 import { SHOW_USUAL_PRICES } from "@/content/orchardTrials";
@@ -878,6 +878,7 @@ function Basin() {
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
+  const [openStep, setOpenStep] = useState<number | null>(null);
   useTrialReveal(sectionRef);
   useTrialReveal(mediaRef);
   return (
@@ -888,26 +889,48 @@ function Basin() {
           <h2 className="abt-title" id={id}>
             {heading}
           </h2>
+          {/* Titles only, each with "Read more"; its words open on a
+              rollover, or a tap or a key (the owner, 21 December 2026). */}
           <ol className="abt-steps">
-            {steps.map((step, index) => (
-              <li
-                key={step.title}
-                className="abt-step"
-                style={{ "--step": index } as CSSProperties}
-              >
-                <span className="abt-step-number" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div className="abt-step-text">
-                  <h3 className="abt-step-title">{step.title}</h3>
-                  {step.paragraphs.map((paragraph) => (
-                    <p key={paragraph} className="abt-body">
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-              </li>
-            ))}
+            {steps.map((step, index) => {
+              const isOpen = openStep === index;
+              const moreId = `${id}-step-${index}`;
+              return (
+                <li
+                  key={step.title}
+                  className="abt-step"
+                  data-open={isOpen ? "" : undefined}
+                  style={{ "--step": index } as CSSProperties}
+                >
+                  <span className="abt-step-number" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="abt-step-text">
+                    <h3 className="abt-step-title">
+                      <button
+                        type="button"
+                        className="abt-step-toggle"
+                        aria-expanded={isOpen}
+                        aria-controls={moreId}
+                        onClick={() => setOpenStep(isOpen ? null : index)}
+                      >
+                        {step.title}
+                        <span className="abt-step-read">{tr("Read more")}</span>
+                      </button>
+                    </h3>
+                    <div className="abt-step-more" id={moreId}>
+                      <div>
+                        {step.paragraphs.map((paragraph) => (
+                          <p key={paragraph} className="abt-body">
+                            {paragraph}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
           <p className="abt-note">{note}</p>
         </div>

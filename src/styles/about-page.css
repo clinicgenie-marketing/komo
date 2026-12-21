@@ -2311,3 +2311,88 @@
   stroke-linejoin: round;
   stroke-width: 1.6;
 }
+
+/* The KOMO approach: titles only, each with "Read more" beneath; a
+   rollover (or a tap, or a key) opens its words (the owner, 21 December
+   2026). */
+.abt-step-toggle {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: block;
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 0;
+  text-align: start;
+  width: 100%;
+}
+
+.abt-step-toggle:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--accent-eucalyptus);
+  outline-offset: 4px;
+}
+
+.abt-step-read {
+  color: var(--accent-eucalyptus);
+  display: block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  margin-top: 6px;
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: opacity 0.3s ease;
+}
+
+.abt-step-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.5s var(--abt-ease),
+    opacity 0.4s ease;
+}
+
+.abt-step-more > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.abt-step[data-open] .abt-step-more,
+.abt-step:focus-within .abt-step-more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.abt-step[data-open] .abt-step-read,
+.abt-step:focus-within .abt-step-read {
+  opacity: 0;
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+@media (hover: hover) {
+  .abt-step:hover .abt-step-more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .abt-step:hover .abt-step-read {
+    height: 0;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abt-step-more,
+  .abt-step-read {
+    transition: none;
+  }
+}

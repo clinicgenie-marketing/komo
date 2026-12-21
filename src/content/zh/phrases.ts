@@ -2144,4 +2144,6 @@ export default {
     "身穿黑色围裙的 KOMO 护理师轻柔地为披着白毛巾的顾客梳理湿发",
   "A KOMO therapist blow-dries a guest’s long hair, the two of them smiling in a softly lit round mirror":
     "KOMO 护理师为顾客吹干长发，两人的笑容映在柔光圆镜中",
+  "Read more":
+    "阅读更多",
 } as Record<string, string>;
