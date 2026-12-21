@@ -19,6 +19,8 @@ import { treatmentsPage as page } from "@/content/treatmentsPage";
 import { PageHero } from "@/components/PageHero";
 import { Motif } from "@/components/Motif";
 import { FinalRitual } from "@/sections/FinalRitual";
+import { FaqSection } from "@/sections/GuideParts";
+import { faqs } from "@/content/faqs";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
 import { TreatmentCollection } from "@/sections/TreatmentCollection";
@@ -87,6 +89,9 @@ export function TreatmentsPage() {
             </ul>
           </div>
         </section>
+        {/* The owner's FAQ document's questions (W04). */}
+        <FaqSection block={faqs.treatments} />
+
         {/* The homepage's closing invitation; with the footer beneath it,
             one continuous botanical ground (FinalRitual.tsx). */}
         <FinalRitual />

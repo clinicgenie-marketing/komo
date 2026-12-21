@@ -50,7 +50,13 @@ import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { LocationNotes } from "@/components/LocationNotes";
-import { QuestionList } from "@/sections/GuideParts";
+import { FaqSection } from "@/sections/GuideParts";
+import { faqs } from "@/content/faqs";
+import "@/styles/considered-care.css";
+
+/* The leaf ground of First Visit's questions (the homepage concern
+   section's, src/sections/Concerns.tsx; the owner, 21 December 2026). */
+const FAQ_GROUND = "/images/backgrounds/leaf-ground-08-komo.png";
 import { LocationReviews } from "@/sections/LocationReviews";
 import { SplitHero } from "@/components/SplitHero";
 import { Pin } from "@/components/Pin";
@@ -722,13 +728,11 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
         {/* 9. The field guide's timing questions, in the homepage's
             question list (the owner, 18 December 2026), before the
             six steps (21 December 2026). */}
-        {notes ? (
-          <div className="op-parts op-parts--questions" id="op-time">
-            <QuestionList
-              items={notes.questions}
-            />
-          </div>
-        ) : null}
+        <FaqSection
+          block={page.outletId === "orchard" ? faqs.orchard : faqs.hollandVillage}
+          className="op-faq"
+          ground={FAQ_GROUND}
+        />
 
         {/* 10. The homepage's "The KOMO experience" (CareJourney.tsx), the
             six steps of a visit, as it is there and on Your First Visit. */}

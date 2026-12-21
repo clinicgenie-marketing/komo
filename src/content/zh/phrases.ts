@@ -2154,4 +2154,198 @@ export default {
     "我们的顾问与护理师会花时间聆听您的需要，用心照顾您的头皮与秀发。",
   "The KOMO team in their aprons, with two colleagues in black and white, standing together before the reception and its lit shelves of KOMO products":
     "身穿围裙的 KOMO 团队与两位分别身着黑、白服装的同事，一同站在接待台与亮灯的 KOMO 产品展架前",
+  "Before your visit":
+    "到访之前",
+  "A few things you may be wondering.":
+    "您可能想了解的几件事。",
+  "What is the difference between a head spa and a scalp treatment?":
+    "头部 SPA 与头皮护理有什么不同？",
+  "A head spa centres on relaxation, with water, massage and time at the basin. Scalp treatments focus more closely on cleansing and caring for your scalp according to how it feels.":
+    "头部 SPA 以放松为主，在洗头台享受水流、按摩与安静的时光。头皮护理则更专注于根据您头皮的感受进行清洁与护理。",
+  "Which KOMO treatment should I try first?":
+    "第一次该先尝试哪项 KOMO 护理？",
+  "If you would like to unwind, explore Waterfall Head Spa. For scalp concerns, consider Advanced Scalp Care. If your lengths feel dry or rough, Moisturising Cuticle Hair Care may be a good place to begin.":
+    "想好好放松，可以了解瀑布头部 SPA。若在意头皮状况，可考虑进阶头皮护理。若发丝干燥粗糙，滋润毛鳞片护发会是不错的开始。",
+  "Our three first-visit treatments range from 50 to 65 minutes. If you have plans afterwards, check with your chosen outlet for the full appointment duration.":
+    "我们的三项首次体验护理为 50 至 65 分钟。如之后另有安排，请向您选择的门店确认整个预约所需时间。",
+  "Our Waterfall Head Spa brings together warm flowing water, gentle steam and a slow head massage.":
+    "我们的瀑布头部 SPA 结合温暖水流、柔和蒸汽与舒缓的头部按摩。",
+  "Can I check a product before my visit?":
+    "到访前可以先了解某款产品吗？",
+  "Of course. Share the product name or ingredient you would like to check with our team before your appointment.":
+    "当然可以。请在预约前把想了解的产品名称或成分告诉我们的团队。",
+  "Getting to know KOMO":
+    "认识 KOMO",
+  "A little more about our care.":
+    "进一步了解我们的护理。",
+  "What makes KOMO’s scalp and hair care different?":
+    "KOMO 的头皮与头发护理有何不同？",
+  "At KOMO, we begin by listening to how your scalp and hair feel. We bring together scalp imaging, selected botanical ingredients and hands-on care, guided by your individual needs and preferences.":
+    "在 KOMO，我们先倾听您头皮与头发的感受，再根据您的个人需要与喜好，结合头皮影像、精选植物成分与专业手法护理。",
+  "How does KOMO use AI-assisted scalp analysis?":
+    "KOMO 如何运用 AI 辅助头皮分析？",
+  "A scalp camera brings a magnified view of your scalp onto a screen. Together with your consultant, you can look at the details and discuss suitable care. The images do not provide a medical diagnosis.":
+    "头皮镜头会把头皮的放大影像呈现在屏幕上。您可以与顾问一起查看细节，并讨论合适的护理。影像不作医疗诊断。",
+  "Who will look after me during my visit?":
+    "到访期间由谁为我服务？",
+  "Your consultant helps you understand your options and the products suggested for you. Your therapist guides you through each step of your treatment and adjusts the pressure to your comfort.":
+    "顾问会帮助您了解可选的护理与建议的产品。护理师会带您完成护理的每个步骤，并按您的舒适度调整力度。",
+  "What ingredients does KOMO use in its treatments?":
+    "KOMO 的护理使用哪些成分？",
+  "We use botanical ingredients in selected scalp and hair care formulas. The products used depend on your chosen treatment. Our team can walk you through the ingredients before your session begins.":
+    "我们在精选的头皮与头发护理配方中使用植物成分，所用产品视您选择的护理而定。护理开始前，团队可以为您逐一介绍成分。",
+  "Before you begin":
+    "开始之前",
+  "Finding your care":
+    "找到适合您的护理",
+  "Choosing what feels right for you.":
+    "选择让您感觉合适的护理。",
+  "How do I choose the right treatment at KOMO?":
+    "如何在 KOMO 选择合适的护理？",
+  "Start with what you notice most. Oily roots or scalp discomfort may lead you towards scalp care. For dry or rough lengths, explore hair care. If you are looking for a quiet moment to unwind, begin with a head spa.":
+    "从您最在意的地方开始。发根出油或头皮不适，可以考虑头皮护理；发丝干燥粗糙，可以了解护发；若想找一段安静的时间放松，不妨从头部 SPA 开始。",
+  "What is the difference between Scalp Care and Deep Scalp Care?":
+    "头皮护理与深层头皮护理有什么不同？",
+  "Scalp Care includes cleansing, selected scalp products and massage. Deep Scalp Care offers more specialised product steps, which may include a tonic or mask, depending on your chosen session.":
+    "头皮护理包括清洁、精选头皮产品与按摩。深层头皮护理则有更专门的产品步骤，视所选疗程可能包括头皮液或头皮膜。",
+  "Which treatment should I choose for relaxation?":
+    "想放松的话该选哪项护理？",
+  "Explore Waterfall Head Spa if you enjoy warm flowing water and gentle massage. If you prefer a massage-focused ritual with scalp gua sha, consider Meridian Hydro Restoring Scalp Spa.":
+    "如果您喜欢温暖水流与轻柔按摩，可以了解瀑布头部 SPA。若偏好以按摩为主、搭配头皮刮痧的仪式，可考虑经络水润修护头皮 SPA。",
+  "Does KOMO offer treatments for product build-up?":
+    "KOMO 有针对产品残留的护理吗？",
+  "Yes. Scalp and Hair Pre Cleanse focuses on oil and residue, while Scalp Exfoliation Cleanse includes an exfoliating step. Tell your consultant about the products you use regularly.":
+    "有的。头皮与头发预清洁着重处理油脂与残留，头皮去角质清洁则包含去角质步骤。请告诉顾问您平日常用的产品。",
+  "Can I speak with someone before choosing a treatment?":
+    "选择护理前可以先咨询吗？",
+  "Of course. Tell our team what you have noticed about your scalp or hair, how much time you have and what you would like from your visit. We can help you compare the options.":
+    "当然可以。告诉我们的团队您留意到的头皮或头发状况、可安排的时间，以及希望从这次到访获得什么，我们会帮您比较各项选择。",
+  "A closer look at scalp care.":
+    "细看头皮护理。",
+  "Which scalp treatment should I choose for oily roots?":
+    "发根容易出油，该选哪项头皮护理？",
+  "If your roots feel heavy soon after washing, tell your consultant how quickly the oiliness returns. Signature offers an everyday cleansing ritual, while Advanced includes additional scalp care steps and gua sha.":
+    "如果洗头后不久发根就觉得厚重，请告诉顾问油感多快回来。经典护理是日常的清洁仪式，进阶护理则包含更多头皮护理步骤与刮痧。",
+  "How often should I have a scalp treatment?":
+    "多久做一次头皮护理比较合适？",
+  "The right frequency depends on how your scalp feels between visits, your washing routine and the care you use at home. Your consultant can help you decide what fits comfortably into your routine.":
+    "合适的频率取决于两次到访之间头皮的感受、您的洗发习惯以及居家护理。顾问可以帮您找到轻松融入日常的安排。",
+  "What do Signature and Advanced Scalp Care have in common?":
+    "经典头皮护理与进阶头皮护理有哪些共同点？",
+  "Both include gentle pressure on the scalp, a double cleanse, conditioning, a head massage and scalp essence. Advanced also includes scalp gua sha and an ampoule.":
+    "两者都包括头皮轻压、双重清洁、护发、头部按摩与头皮精华。进阶护理另含头皮刮痧与安瓶。",
+  "What if my scalp is oily but my hair feels dry?":
+    "头皮出油、头发却干燥怎么办？",
+  "Let us know about both. Your consultant can explain how the scalp is cleansed and how your lengths are conditioned. You may also wish to explore our hair care treatments.":
+    "请把两种情况都告诉我们。顾问会说明头皮如何清洁、发丝如何护理。您也可以了解我们的护发护理。",
+  "How long does a scalp treatment take?":
+    "头皮护理需要多长时间？",
+  "Signature Scalp Care takes 45 minutes, while Advanced Scalp Care takes 60 minutes. Check with your outlet if you need to plan around another appointment.":
+    "经典头皮护理为 45 分钟，进阶头皮护理为 60 分钟。如需配合其他行程，请向门店确认。",
+  "Caring for your hair":
+    "呵护您的头发",
+  "Getting to know your hair a little better.":
+    "更了解您的头发。",
+  "Which KOMO hair treatment is suitable for dry or frizzy hair?":
+    "头发干燥毛躁，适合哪项 KOMO 护发？",
+  "Moisturising Cuticle Hair Care focuses on conditioning dry, rough or frizzy lengths and ends. The treatment includes warm steam and a gentle finish.":
+    "滋润毛鳞片护发着重滋润干燥、粗糙或毛躁的发丝与发尾，护理包含温热蒸汽与轻柔收尾。",
+  "What is the difference between the three hair care treatments?":
+    "三项护发有什么不同？",
+  "Moisturising Cuticle focuses on dryness and texture. Nourishing Cortex is designed for dull lengths and hair that breaks easily. Revitalising Chemical Damage focuses on changes after colouring, perming or heat styling.":
+    "滋润毛鳞片着重干燥与发质手感；滋养发芯适合暗淡、易断的头发；化学损伤焕活则针对染发、烫发或热造型后的变化。",
+  "How do the three hair care treatments begin?":
+    "三项护发如何开始？",
+  "Each begins with aromatherapy, gentle pressure on the scalp and a double cleanse. Your therapist then works through your lengths with the products selected for your treatment.":
+    "每项护发都从香薰、头皮轻压与双重清洁开始，之后护理师会用为您选定的产品护理发丝。",
+  "Can I have a hair treatment after colouring or perming?":
+    "染发或烫发后可以做护发吗？",
+  "Speak with our team before arranging your visit. Let us know when you last coloured or permed your hair, so we can discuss suitable timing and product considerations.":
+    "安排到访前请先与我们的团队联系。告诉我们您上次染发或烫发的时间，以便讨论合适的时机与产品注意事项。",
+  "How long does a hair treatment take?":
+    "护发需要多长时间？",
+  "Moisturising Cuticle Hair Care takes 65 minutes. Nourishing Cortex and Revitalising Chemical Damage Hair Care each take 70 minutes.":
+    "滋润毛鳞片护发为 65 分钟，滋养发芯护发与化学损伤焕活护发各为 70 分钟。",
+  "Planning your visit":
+    "规划您的到访",
+  "Finding your way to KOMO.":
+    "前往 KOMO 的路线。",
+  "Where can I find KOMO Wellness in Singapore?":
+    "KOMO Wellness 在新加坡哪里？",
+  "You can visit KOMO Wellness at LANDMARK Orchard on Orchard Road and at One Holland Village. Both studios are located on Level 3.":
+    "您可以前往乌节路的 LANDMARK Orchard 或 One Holland Village 的 KOMO Wellness，两家门店都位于三楼。",
+  "How do I choose between the Orchard and Holland Village outlets?":
+    "Orchard 与 Holland Village 门店该怎么选？",
+  "Choose the location that fits most naturally into your day. Orchard is convenient for the city centre, while Holland Village is easily reached from the Circle Line. You can explore each studio before booking.":
+    "选择最方便融入您一天行程的地点即可。Orchard 靠近市中心，Holland Village 则可经环线轻松抵达。预约前可以先了解两家门店。",
+  "Which MRT station is closest to each KOMO outlet?":
+    "离各家 KOMO 门店最近的是哪个地铁站？",
+  "For LANDMARK Orchard, alight at Orchard MRT and take Exit 11. For One Holland Village, alight at Holland Village MRT and take Exit B.":
+    "前往 LANDMARK Orchard，请在 Orchard 地铁站下车，从 11 号出口出站。前往 One Holland Village，请在 Holland Village 地铁站下车，从 B 出口出站。",
+  "Can I use my first-visit offer at either outlet?":
+    "首次体验优惠可以在任一门店使用吗？",
+  "Check the participating outlets listed in your first-visit terms before selecting your appointment. Our team can help you confirm which offers are available at your preferred location.":
+    "选择预约前，请查看首次体验条款中列出的参与门店。我们的团队可以帮您确认您想去的门店提供哪些优惠。",
+  "Visiting us in Orchard":
+    "到访 Orchard 门店",
+  "Before you arrive.":
+    "到达之前。",
+  "Where is KOMO Wellness located at LANDMARK Orchard?":
+    "KOMO Wellness 在 LANDMARK Orchard 的哪里？",
+  "You will find us on Level 3, unit #03-03A, at 501 Orchard Road, Singapore 238880. Take the lift or escalator to Level 3 and look for the KOMO entrance.":
+    "我们位于 501 Orchard Road, Singapore 238880 三楼 #03-03A 单位。乘电梯或扶梯到三楼，找到 KOMO 入口即可。",
+  "How do I get to KOMO from Orchard MRT?":
+    "如何从 Orchard 地铁站前往 KOMO？",
+  "Take Exit 11 and follow the signs towards LANDMARK Orchard. The walk from the exit takes approximately two to three minutes, with additional time to reach our studio on Level 3.":
+    "从 11 号出口出站，按指示牌前往 LANDMARK Orchard。从出口步行约两至三分钟，再预留一些时间上到三楼门店。",
+  "Can I fit a treatment in before another appointment?":
+    "其他约会之前可以安排一次护理吗？",
+  "Let our Orchard team know when you need to leave. We can help you compare treatment durations and confirm how much time to set aside.":
+    "请告诉 Orchard 团队您需要离开的时间，我们会帮您比较各项护理的时长，并确认需要预留多少时间。",
+  "How much time should I allow for my visit to Orchard?":
+    "到访 Orchard 门店需要预留多长时间？",
+  "Our first-visit treatments take between 50 and 65 minutes. Allow time for your consultation and arrival, particularly if you are visiting us for the first time.":
+    "首次体验护理为 50 至 65 分钟。请为咨询与抵达预留时间，首次到访尤其如此。",
+  "Visiting us in Holland Village":
+    "到访 Holland Village 门店",
+  "Where is KOMO Wellness at One Holland Village?":
+    "KOMO Wellness 在 One Holland Village 的哪里？",
+  "Our studio is on Level 3, unit #03-11, at 7 Holland Village Way, Singapore 275748. Take the lift or escalator to Level 3 once you arrive at the mall.":
+    "门店位于 7 Holland Village Way, Singapore 275748 三楼 #03-11 单位。到达商场后，乘电梯或扶梯到三楼即可。",
+  "How do I get to KOMO from Holland Village MRT?":
+    "如何从 Holland Village 地铁站前往 KOMO？",
+  "Alight at Holland Village MRT on the Circle Line and take Exit B towards Lorong Liput and Holland Village Way. Allow approximately three to five minutes to reach the mall.":
+    "在环线 Holland Village 地铁站下车，从 B 出口往 Lorong Liput 与 Holland Village Way 方向走，约三至五分钟到达商场。",
+  "Can I request a particular appointment time?":
+    "可以指定预约时间吗？",
+  "Yes. Let our Holland Village team know which treatment interests you and when you would prefer to visit. Your appointment is subject to availability and confirmation.":
+    "可以。请告诉 Holland Village 团队您感兴趣的护理与希望到访的时间。预约视空档而定，并以确认为准。",
+  "How much time should I set aside for my visit?":
+    "到访需要预留多长时间？",
+  "First-visit treatments range from 50 to 65 minutes. If you are meeting someone afterwards, ask our team about the full appointment length before finalising your plans.":
+    "首次体验护理为 50 至 65 分钟。如之后约了人，请在确定行程前向团队了解整个预约所需时间。",
+  "Here to help":
+    "随时为您提供帮助",
+  "A little help with your booking.":
+    "预约小帮手。",
+  "How do I book an appointment with KOMO Wellness?":
+    "如何预约 KOMO Wellness？",
+  "Open our booking system and choose your preferred outlet, treatment and available time. Review your appointment details before completing your booking.":
+    "打开我们的预约系统，选择您想去的门店、护理与可预约时间。完成预约前，请核对预约详情。",
+  "Can I speak with the KOMO team before booking?":
+    "预约前可以先和 KOMO 团队聊聊吗？",
+  "Of course. Message us on WhatsApp with your preferred outlet and any questions about our treatments. We can help you explore your options before you decide.":
+    "当然可以。通过 WhatsApp 告诉我们您想去的门店以及对护理的任何疑问，我们会在您决定前帮您了解各项选择。",
+  "How do I know my appointment is confirmed?":
+    "如何知道预约已确认？",
+  "Your booking confirmation should show your appointment date, time and outlet. If you have not received confirmation, contact the relevant studio before making another booking.":
+    "预约确认会列明预约日期、时间与门店。如尚未收到确认，请先联系相关门店，再考虑重新预约。",
+  "How can I change an existing appointment?":
+    "如何更改已有预约？",
+  "Contact the outlet listed in your booking confirmation. Share your appointment details and preferred alternative time so our team can check availability.":
+    "请联系预约确认中列出的门店，提供预约详情与希望改约的时间，以便团队查看空档。",
+  "What should I do if the booking page will not open?":
+    "预约页面打不开怎么办？",
+  "Send us a WhatsApp message with your preferred outlet and treatment. Our team can help you with the next steps.":
+    "请通过 WhatsApp 告诉我们您想去的门店与护理，团队会协助您完成后续步骤。",
 } as Record<string, string>;

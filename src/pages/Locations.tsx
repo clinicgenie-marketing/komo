@@ -43,6 +43,7 @@ import { DestinationGallery } from "@/sections/DestinationGallery";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
+import { faqs } from "@/content/faqs";
 
 /** Arriving at /locations/#loc-<outlet>: the gallery opens on that outlet. */
 const outletInHash = () => {
@@ -141,13 +142,14 @@ export function LocationsPage() {
         {/* What guests say: the homepage's reviews by outlet, in place of
             the Orchard rating (the owner, 21 December 2026). */}
         {page.notes ? <LocationReviews id={page.notes.reviews.id} /> : null}
-        {page.notes ? (
-          <div className="loc-parts">
-            <QuestionList
-              items={page.notes.questions}
-            />
-          </div>
-        ) : null}
+        {/* The owner's FAQ document's questions (W14), both languages. */}
+        <div className="loc-parts">
+          <QuestionList
+            eyebrow={faqs.locations.eyebrow}
+            heading={faqs.locations.heading}
+            items={faqs.locations.items}
+          />
+        </div>
 
         {/* The closing invitation ("Ready to visit KOMO?"; on the Chinese
             site the first visit, its prices once); with the footer beneath

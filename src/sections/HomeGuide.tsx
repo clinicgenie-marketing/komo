@@ -21,6 +21,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { QuestionList } from "@/sections/GuideParts";
 import "@/styles/follow-komo.css";
 import { SocialLinks } from "@/components/SocialLinks";
+import { faqs } from "@/content/faqs";
 import { home } from "@/content/home";
 import { images } from "@/content/images";
 import { SIZES, mediaUrl, responsive } from "@/lib/media";
@@ -146,7 +147,9 @@ export function HomeQuestions() {
   return (
     <QuestionList
       className="home-questions"
-      items={home.questions}
+      eyebrow={faqs.home.eyebrow}
+      heading={faqs.home.heading}
+      items={faqs.home.items}
     />
   );
 }

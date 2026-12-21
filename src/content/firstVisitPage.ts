@@ -14,6 +14,7 @@
  * and `pick`, the labels of the voucher preview this page shows until a
  * real voucher system exists. The card issues no reference: it says so.
  */
+import { faqs } from "@/content/faqs";
 import { ORCHARD_WHATSAPP } from "@/content/contact";
 import { isZh, localise } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
@@ -343,37 +344,8 @@ const guideCopy = {
   /** The guide's five questions (W03, "Making your first visit a little
       easier."), in the page's existing accordion; no eyebrow (the owner,
       21 December 2026: "check with the guide"). */
-  questions: {
-    eyebrow: "",
-    heading: "Making your first visit a little easier.",
-    items: [
-      {
-        question: "What can I expect during my first visit to KOMO?",
-        answer:
-          "We begin with a conversation about your scalp, hair and everyday routine. Your consultant will explain the care suggested for you, and your therapist will guide you through your chosen treatment.",
-      },
-      {
-        question: "What is included in my first-visit treatment?",
-        answer:
-          "Each first-visit option follows a different ritual. Waterfall focuses on relaxation, Advanced on scalp care, and Moisturising on the lengths and ends of your hair. You can review the treatment steps and offer terms before booking.",
-      },
-      {
-        question: "What if my roots are oily and my ends feel dry?",
-        answer:
-          "Both can happen at the same time. Choose Advanced Scalp Care if your scalp is your main concern, or Moisturising Cuticle Hair Care if your ends need more attention.",
-      },
-      {
-        question: "How much time should I allow for my first visit?",
-        answer:
-          "Waterfall takes 50 minutes, Advanced takes 60 minutes and Moisturising takes 65 minutes. Allow additional time for your consultation and check the full appointment duration with your outlet.",
-      },
-      {
-        question: "How do I book my first visit?",
-        answer:
-          "Choose your preferred treatment, outlet and available time through KOMO’s booking system. Check your appointment confirmation before making your way to the studio.",
-      },
-    ] as { question: string; answer: string; link?: GuideLink }[],
-  },
+  // The owner's FAQ document (src/content/faqs.ts, W03).
+  questions: faqs.firstVisit,
 
   /** Where, what guests say, and how to book: short notes side by side. */
   notes: [

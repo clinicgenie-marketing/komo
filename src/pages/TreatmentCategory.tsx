@@ -20,8 +20,16 @@ import { linkProps } from "@/content/routes";
 import { treatmentDetailLinks } from "@/content/treatmentsPage";
 import { mediaColor, responsive } from "@/lib/media";
 import { FinalRitual } from "@/sections/FinalRitual";
+import { FaqSection } from "@/sections/GuideParts";
+import { faqs, type FaqBlock } from "@/content/faqs";
+
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
+
+const CATEGORY_FAQS: Record<string, FaqBlock> = {
+  "/treatments/scalp-care/": faqs.scalpCare,
+  "/treatments/hair-care/": faqs.hairCare,
+};
 
 /** The opening photograph is drawn across the whole screen (as PageHero). */
 const HERO_SIZES = "(max-width: 860px) 220vw, 100vw";
@@ -161,6 +169,10 @@ export function TreatmentCategoryPage({ page }: { page: TreatmentSubpage }) {
             </div>
           </div>
         </section>
+
+        {/* The owner's FAQ document's questions (W05 Scalp Care, W08 Hair
+            Care); the other categories have none. */}
+        {CATEGORY_FAQS[page.route] ? <FaqSection block={CATEGORY_FAQS[page.route]} /> : null}
 
         {/* The homepage's closing invitation; with the footer beneath it,
             one continuous botanical ground (FinalRitual.tsx). */}

@@ -114,10 +114,56 @@ export function PartTextLink({ link }: { link: PartLink }) {
   );
 }
 
-export function QuestionList({ items, className = "" }: { items: readonly FaqItem[]; className?: string }) {
+/** `eyebrow`, `heading`: the owner's FAQ document's (src/content/faqs.ts),
+    centred above the questions. */
+export function QuestionList({
+  items,
+  className = "",
+  eyebrow,
+  heading,
+}: {
+  items: readonly FaqItem[];
+  className?: string;
+  eyebrow?: string;
+  heading?: string;
+}) {
   return (
     <div className={`question-list ${className}`.trim()}>
+      {heading ? (
+        <header className="question-list-head">
+          {eyebrow ? <p className="hero-eyebrow question-list-eyebrow">{eyebrow}</p> : null}
+          <h2 className="guide-title question-list-title">{heading}</h2>
+        </header>
+      ) : null}
       <FaqAccordion className="question-list-items" items={items} />
     </div>
+  );
+}
+
+/** A page's questions as a section of their own (pages without a place
+    for them before; the owner's FAQ document, 21 December 2026). */
+export function FaqSection({
+  block,
+  className = "",
+  ground,
+}: {
+  block: { eyebrow: string; heading: string; items: readonly FaqItem[] };
+  className?: string;
+  /** The leaf ground of First Visit's questions (considered-care.css,
+      .fvc-botanical): the picture's path. */
+  ground?: string;
+}) {
+  return (
+    <section
+      className={`faq-section${ground ? " fvc--botanical" : ""} ${className}`.trim()}
+      aria-label={block.heading}
+    >
+      {ground ? (
+        <div className="fvc-botanical" aria-hidden="true">
+          <img {...responsive(ground, "100vw")} alt="" decoding="async" draggable={false} />
+        </div>
+      ) : null}
+      <QuestionList eyebrow={block.eyebrow} heading={block.heading} items={block.items} />
+    </section>
   );
 }

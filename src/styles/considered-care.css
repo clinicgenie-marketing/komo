@@ -186,21 +186,21 @@
 
 .fvc-botanical::after {
   background:
+    /* The top settles out of Find KOMO's own soft cream (the owner,
+       21 December 2026): no line between them. */
+    linear-gradient(
+      to bottom,
+      var(--fvc-top, var(--soft-cream)) 0,
+      color-mix(in srgb, var(--fvc-top, var(--soft-cream)) 70%, transparent) clamp(60px, 8svh, 100px),
+      transparent clamp(200px, 30svh, 320px)
+    ),
     radial-gradient(
       70% 60% at 50% 56%,
       color-mix(in srgb, var(--soft-cream, var(--cream)) 58%, transparent) 0,
       color-mix(in srgb, var(--soft-cream, var(--cream)) 30%, transparent) 55%,
       transparent 100%
     ),
-    linear-gradient(to top, var(--warm-ivory) 0, transparent 14%),
-    /* The top settles out of Find KOMO's own soft cream (the owner,
-       21 December 2026): no line between them. */
-    linear-gradient(
-      to bottom,
-      var(--soft-cream) 0,
-      color-mix(in srgb, var(--soft-cream) 70%, transparent) clamp(60px, 8svh, 100px),
-      transparent clamp(200px, 30svh, 320px)
-    );
+    linear-gradient(to top, var(--warm-ivory) 0, transparent 14%);
   content: "";
   inset: 0;
   position: absolute;

@@ -769,3 +769,9 @@ html[data-palette] .op .care,
     margin-bottom: calc(var(--fvp-rim) * -1);
   }
 }
+
+/* The questions on First Visit's leaf ground (the owner, 21 December 2026;
+   considered-care.css .fvc--botanical), settling out of the ivory above. */
+.op .op-faq {
+  --fvc-top: var(--warm-ivory);
+}

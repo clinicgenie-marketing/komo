@@ -52,6 +52,7 @@ import { FinalRitual } from "@/sections/FinalRitual";
 import { QuestionList } from "@/sections/GuideParts";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
+import { faqs } from "@/content/faqs";
 
 /** The request section's botanical ground: maidenhair leaves in the corners
     of a soft ivory field, quiet through the middle (public/images/backgrounds). */
@@ -637,11 +638,9 @@ export function ContactPage() {
         {guide ? (
           <section className="ct-questions" aria-label={tr("Questions about booking")}>
             <QuestionList
-              items={guide.help.map((item) => ({
-                question: item.heading,
-                answer: item.body,
-                link: item.link,
-              }))}
+              eyebrow={faqs.contact.eyebrow}
+              heading={faqs.contact.heading}
+              items={faqs.contact.items}
             />
           </section>
         ) : null}

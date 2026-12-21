@@ -105,6 +105,8 @@ import { isZh, tr } from "@/content/i18n";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
 import { SHOW_USUAL_PRICES } from "@/content/orchardTrials";
+import { FaqSection } from "@/sections/GuideParts";
+import { faqs } from "@/content/faqs";
 
 /** The hero's leaf: the upper-left branch of the site's leaf ground
     (public/images/backgrounds), from its optimised copy. */
@@ -1130,6 +1132,9 @@ export function AboutPage() {
         {/* Our team (in place of "What brings you to KOMO?", the owner,
             21 December 2026; FirstVisit below is kept, unused) */}
         <Team />
+
+        {/* The owner's FAQ document's questions (W02), after the story. */}
+        <FaqSection block={faqs.about} className="abt-faq" />
 
         {/* Invitation */}
         {/* Find KOMO in Singapore: the homepage's locations section, the
