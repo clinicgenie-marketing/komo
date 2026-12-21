@@ -53,8 +53,8 @@ export const locationReviews: LocationReview[] = [
     photo: images.outlets.hollandVillage,
     // Close on the storefront, no white wall either side (the owner,
     // 21 December 2026).
-    zoom: 1.42,
-    origin: "52% 62%",
+    zoom: 1.75,
+    origin: "52% 56%",
     rating: { score: 5, count: tr("63 Google reviews") },
     review: {
       name: "Reiya Ing",
