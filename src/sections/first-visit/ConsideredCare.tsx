@@ -49,11 +49,16 @@ const PHOTO_SIZES = "(max-width: 860px) 100vw, 30vw";
 export function ConsideredCare({
   copy,
   ground,
+  botanical,
 }: {
   copy?: Copy;
   /** The trials' botanical ground behind a rounded white panel (the
       owner, 21 December 2026): the picture's URL, set as --closing-image. */
   ground?: string;
+  /** The homepage's "What have you noticed lately?" ground instead: the
+      leaf picture at the top left on warm ivory, a light veil, no panel
+      (the owner, 21 December 2026): the picture's path. */
+  botanical?: string;
 } = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   useTrialReveal(sectionRef);
@@ -63,10 +68,15 @@ export function ConsideredCare({
   return (
     <section
       ref={sectionRef}
-      className={ground ? "fvc fvc--ground" : "fvc"}
+      className={botanical ? "fvc fvc--botanical" : ground ? "fvc fvc--ground" : "fvc"}
       style={ground ? ({ "--closing-image": `url("${ground}")` } as React.CSSProperties) : undefined}
       aria-labelledby="fvp-before-heading"
     >
+      {botanical ? (
+        <div className="fvc-botanical" aria-hidden="true">
+          <img {...responsive(botanical, "100vw")} alt="" decoding="async" draggable={false} />
+        </div>
+      ) : null}
       <div className="fvp-section fvc-inner">
         <div className="fvc-head">
           {before.eyebrow ? <p className="hero-eyebrow fvc-eyebrow">{before.eyebrow}</p> : null}

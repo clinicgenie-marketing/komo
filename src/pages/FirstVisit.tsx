@@ -57,6 +57,8 @@ import { PartTextLink, PhotoBeside } from "@/sections/GuideParts";
 import { LocationReviews } from "@/sections/LocationReviews";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { ConsideredCare } from "@/sections/first-visit/ConsideredCare";
+/* The homepage concern section's leaf ground (src/sections/Concerns.tsx). */
+const CONCERNS_GROUND = "/images/backgrounds/leaf-ground-08-komo.png";
 import { FirstInvitation } from "@/sections/first-visit/FirstInvitation";
 import { FirstVisitOpening } from "@/sections/first-visit/FirstVisitOpening";
 import { VoucherRitual } from "@/sections/first-visit/VoucherRitual";
@@ -494,7 +496,7 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
             same on every page (the owner, 18 December 2026). */}
         <FindKomo className="fvp-find" />
 
-        <ConsideredCare copy={guide.questions} ground={mediaUrl(TRIALS_GROUND, 1672, 1)} />
+        <ConsideredCare copy={guide.questions} botanical={CONCERNS_GROUND} />
 
         <CareJourney />
 

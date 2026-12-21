@@ -1674,14 +1674,6 @@ html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link
    close. Where the green sections now meet the ivory ones they curve, as
    the offers' own top does (.fvo + .fvp-selector::after). ---- */
 
-/* The offers' foot: the ivory rises into the green in one shallow dome. */
-.fvp .fvp-selector:has(+ .lr) {
-  --rim-depth: clamp(36px, 6vw, 84px);
-  -webkit-mask-image: radial-gradient(62% var(--rim-depth) at 50% 100%, transparent 99%, #000 100%);
-  mask-image: radial-gradient(62% var(--rim-depth) at 50% 100%, transparent 99%, #000 100%);
-  padding-bottom: calc(var(--rim-depth) + clamp(64px, 10svh, 120px));
-}
-
 /* How do I book? no longer runs into the close's curve: no overlap, the
    ivory to its foot. */
 .fvp .lr + .fvp-notes:not(:has(+ .ritual)) {
@@ -1690,15 +1682,17 @@ html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link
   padding-bottom: clamp(56px, 9svh, 112px);
 }
 
-/* The questions' head: the ivory hangs into the green in one shallow dome,
-   with no dark seam above. */
-.fvp .fvp-find + .fvc--ground {
-  --rim-depth: clamp(36px, 6vw, 84px);
-  -webkit-mask-image: radial-gradient(62% var(--rim-depth) at 50% 0, transparent 99%, #000 100%);
+
+
+/* No curve over the close on this page (the owner, 21 December 2026): the
+   six steps' last photograph meets the green on a straight edge. */
+.fvp .ritual::before {
+  content: none;
+}
+
+.fvp .ritual {
   background:
-    var(--closing-shade) 0 0 / 100% 100% no-repeat,
-    var(--closing-image, none) center / cover no-repeat,
+    var(--closing-shade) 0 0 / 100% var(--closing-h, 100%) no-repeat,
+    var(--closing-image, none) center 0 / var(--closing-size) no-repeat,
     var(--green);
-  mask-image: radial-gradient(62% var(--rim-depth) at 50% 0, transparent 99%, #000 100%);
-  padding-top: calc(var(--rim-depth) + clamp(48px, 8svh, 96px));
 }
