@@ -696,6 +696,9 @@ export type TreatmentPress = {
   /** A plain sentence before the link, where the guide has one. */
   lead?: string;
   text: string;
+  /** No article yet: a marked stand-in, no link (the owner, 21 December
+      2026: the press box on all four pages, a placeholder where needed). */
+  placeholder?: true;
 };
 
 export const TREATMENT_PRESS: Partial<Record<string, TreatmentPress>> = {
@@ -709,6 +712,19 @@ export const TREATMENT_PRESS: Partial<Record<string, TreatmentPress>> = {
     heading: "In the press",
     publication: "Vogue Singapore",
     text: "Read Vogue Singapore’s experience of Advanced Scalp Care",
+  },
+  // Placeholders until KOMO supplies a feature for these two.
+  signature: {
+    heading: "In the press",
+    publication: "Publication to come",
+    text: "Press feature about Signature Scalp Care to come",
+    placeholder: true,
+  },
+  "moisturising-cuticle": {
+    heading: "In the press",
+    publication: "Publication to come",
+    text: "Press feature about Moisturising Cuticle Hair Care to come",
+    placeholder: true,
   },
 };
 

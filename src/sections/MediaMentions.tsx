@@ -18,7 +18,7 @@ const articleOf = (publication: string) =>
 
 /** One treatment's feature (src/content/individualTreatments.ts,
     TREATMENT_PRESS): the box with that feature alone, centred. */
-type OneFeature = { heading: string; publication: string; lead?: string; text: string };
+type OneFeature = { heading: string; publication: string; lead?: string; text: string; placeholder?: true };
 
 export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
   const id = useId();
@@ -34,18 +34,26 @@ export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
           </h2>
           <ul className="press-list press-list--pair press-list--one">
             <li>
-              <a
-                className="press-item"
-                href={articleOf(feature.publication)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="press-name">{feature.publication}</span>
-                {feature.lead ? <span className="press-lead">{feature.lead}</span> : null}
-                <span className="press-read">
-                  {feature.text} <span aria-hidden="true">→</span>
-                </span>
-              </a>
+              {feature.placeholder ? (
+                // No article yet: a marked stand-in, no link.
+                <div className="press-item press-item--placeholder">
+                  <span className="press-name">{feature.publication}</span>
+                  <span className="press-lead">{feature.text}</span>
+                </div>
+              ) : (
+                <a
+                  className="press-item"
+                  href={articleOf(feature.publication)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="press-name">{feature.publication}</span>
+                  {feature.lead ? <span className="press-lead">{feature.lead}</span> : null}
+                  <span className="press-read">
+                    {feature.text} <span aria-hidden="true">→</span>
+                  </span>
+                </a>
+              )}
             </li>
           </ul>
         </div>

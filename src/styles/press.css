@@ -48,3 +48,16 @@
   line-height: 1.6;
   text-wrap: pretty;
 }
+
+/* A press feature still to come (Signature, Moisturising Cuticle): the
+   photo placeholders' dashed line, no link (the owner, 21 December 2026). */
+.press-item--placeholder {
+  border: 1px dashed rgb(from var(--green) r g b / 0.28);
+  border-radius: 14px;
+  padding: 16px 20px;
+}
+
+.press-item--placeholder .press-name,
+.press-item--placeholder .press-lead {
+  color: var(--color-muted-foreground, var(--green));
+}

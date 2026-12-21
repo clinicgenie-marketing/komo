@@ -2106,4 +2106,10 @@ export default {
     "Great World 的全新头皮与秀发护理空间正在筹备中，期待很快与您相见。",
   "Google review":
     "Google 评价",
+  "Publication to come":
+    "媒体报道待补充",
+  "Press feature about Signature Scalp Care to come":
+    "关于经典头皮护理的媒体报道待补充",
+  "Press feature about Moisturising Cuticle Hair Care to come":
+    "关于滋润毛鳞片护发的媒体报道待补充",
 } as Record<string, string>;
