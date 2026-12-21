@@ -82,8 +82,52 @@
     height 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Soft blurred ferns at two corners, as the destination gallery's
+   (destination-gallery.css, .dg-fern): toned to the muted greens,
+   multiplied onto the ivory, faded out well before the photograph and
+   the words. */
+.home-notes-hold {
+  isolation: isolate;
+  position: relative;
+}
+
+.home-notes-hold > .home-notes-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.home-notes-fern {
+  aspect-ratio: 5 / 4;
+  background-repeat: no-repeat;
+  background-size: 240% auto;
+  filter: saturate(0.55) brightness(1.02) blur(2.5px);
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+  pointer-events: none;
+  position: absolute;
+  width: clamp(260px, 38vw, 620px);
+  z-index: 0;
+}
+
+.home-notes-fern--top {
+  background-position: 100% 0;
+  -webkit-mask-image: radial-gradient(ellipse 100% 50% at 100% 50%, #000 20%, transparent 96%);
+  mask-image: radial-gradient(ellipse 100% 50% at 100% 50%, #000 20%, transparent 96%);
+  right: calc(-1 * var(--pad));
+  top: clamp(8px, 4vh, 48px);
+}
+
+.home-notes-fern--foot {
+  background-position: 0 100%;
+  bottom: clamp(8px, 4vh, 48px);
+  left: calc(-1 * var(--pad));
+  -webkit-mask-image: radial-gradient(ellipse 100% 50% at 0 50%, #000 20%, transparent 96%);
+  mask-image: radial-gradient(ellipse 100% 50% at 0 50%, #000 20%, transparent 96%);
+}
+
 /* Wide screens: the section is held on screen while the scroll turns the
-   three photographs. */
+   three photographs. The photograph leads: wider than the words and
+   taller than both their sections (the owner, 21 December 2026). */
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   .home-notes {
     height: 300svh;
@@ -99,7 +143,13 @@
   }
 
   .home-notes-inner {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     width: 100%;
+  }
+
+  .home-notes-frame {
+    aspect-ratio: auto;
+    height: min(74svh, 680px);
   }
 }
 

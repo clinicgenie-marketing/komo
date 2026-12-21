@@ -23,18 +23,19 @@ import "@/styles/follow-komo.css";
 import { SocialLinks } from "@/components/SocialLinks";
 import { home } from "@/content/home";
 import { images } from "@/content/images";
-import { SIZES, responsive } from "@/lib/media";
+import { SIZES, mediaUrl, responsive } from "@/lib/media";
 
 /** The three photographs, in scroll order (the owner, 21 December 2026),
     reused from The KOMO experience and the section's own: the scan close
     up from the side, the imaging screen, the tablet shown to the guest.
     `zoom` enlarges a photograph about `origin` inside its frame. */
 const NOTES_PHOTOS = [
-  { photo: images.journey.scanning, zoom: 2.1, origin: "47% 33%" },
-  { photo: images.mirror.imaging, zoom: 1, origin: "50% 50%" },
-  { photo: images.journey.imaging, zoom: 1, origin: "50% 40%" },
+  { photo: images.journey.scanning, zoom: 1.5, origin: "44% 34%", focus: "44% 40%" },
+  { photo: images.mirror.imaging, zoom: 1, origin: "50% 50%", focus: "50% 50%" },
+  { photo: images.journey.imaging, zoom: 1, origin: "50% 40%", focus: "56% 50%" },
 ] as const;
 
+const FERN = "/images/backgrounds/leaf-ground-09.png";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
@@ -45,6 +46,7 @@ export function ScalpAndAppointment() {
   const blockRefs = useRef<(HTMLElement | null)[]>([]);
   const ringRef = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState(0);
+  const fern = { backgroundImage: `url("${mediaUrl(FERN, 1672, 1)}")` };
 
   // The scroll: while the section is held (desktop) or passes (phones), the
   // photograph changes in three steps and the outline, drawn around "A
@@ -100,9 +102,13 @@ export function ScalpAndAppointment() {
   return (
     <div className="home-notes" ref={sectionRef}>
       <div className="home-notes-hold">
+        {/* Soft blurred ferns at two corners (the destination gallery's
+            leaves, the owner, 21 December 2026): decoration only. */}
+        <div className="home-notes-fern home-notes-fern--top" aria-hidden="true" style={fern} />
+        <div className="home-notes-fern home-notes-fern--foot" aria-hidden="true" style={fern} />
         <div className="home-notes-inner">
           <div className="home-notes-frame">
-            {NOTES_PHOTOS.map(({ photo, zoom, origin }, index) => (
+            {NOTES_PHOTOS.map(({ photo, zoom, origin, focus }, index) => (
               <img
                 key={photo.src}
                 className={`home-notes-photo${index === stage ? " is-active" : ""}`}
@@ -111,7 +117,7 @@ export function ScalpAndAppointment() {
                 aria-hidden={index === stage ? undefined : true}
                 loading="lazy"
                 decoding="async"
-                style={{ transform: zoom > 1 ? `scale(${zoom})` : undefined, transformOrigin: origin }}
+                style={{ objectPosition: focus, transform: zoom > 1 ? `scale(${zoom})` : undefined, transformOrigin: origin }}
               />
             ))}
           </div>
