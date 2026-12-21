@@ -2266,27 +2266,31 @@
       ]
     ]
   },
-  "/images/first-visit/komo-booking-on-phone.jpg": {
-    "width": 1152,
-    "height": 864,
-    "color": "#989888",
-    "hash": "9de1445f",
+  "/images/first-visit/komo-therapist-brushing-hair.jpg": {
+    "width": 2000,
+    "height": 1116,
+    "color": "#c8c8b8",
+    "hash": "62e4c9f7",
     "webp": [
       [
         480,
-        "/media/komo-booking-on-phone-480.9de1445f.webp"
+        "/media/komo-therapist-brushing-hair-480.62e4c9f7.webp"
       ],
       [
         768,
-        "/media/komo-booking-on-phone-768.9de1445f.webp"
+        "/media/komo-therapist-brushing-hair-768.62e4c9f7.webp"
       ],
       [
         1024,
-        "/media/komo-booking-on-phone-1024.9de1445f.webp"
+        "/media/komo-therapist-brushing-hair-1024.62e4c9f7.webp"
       ],
       [
-        1152,
-        "/media/komo-booking-on-phone-1152.9de1445f.webp"
+        1440,
+        "/media/komo-therapist-brushing-hair-1440.62e4c9f7.webp"
+      ],
+      [
+        1920,
+        "/media/komo-therapist-brushing-hair-1920.62e4c9f7.webp"
       ]
     ]
   }
