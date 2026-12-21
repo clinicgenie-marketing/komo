@@ -150,11 +150,11 @@ export const home = {
     features: [
       { publication: "Harper’s BAZAAR Singapore", text: "Read about Waterfall Head Spa" },
       { publication: "Vogue Singapore", text: "Read about Advanced Scalp Care" },
-      // All four treatments' features (the owner, 21 December 2026), as
-      // on the treatment pages: these two are placeholders until KOMO
-      // supplies the articles.
-      { publication: "Publication to come", text: "Press feature about Signature Scalp Care to come", placeholder: true },
-      { publication: "Publication to come", text: "Press feature about Moisturising Cuticle Hair Care to come", placeholder: true },
+      // The other two features on file (press.ts), so the homepage shows
+      // all four publications (the owner, 21 December 2026). Treatment
+      // names as each article gives them.
+      { publication: "GRAZIA Singapore", text: "Read about Hair Fortifying Treatment" },
+      { publication: "The Singapore Women’s Weekly", text: "Read about Meridian Hydro Restoring Scalp SPA" },
     ] as { publication: string; text: string; placeholder?: true }[],
   },
 

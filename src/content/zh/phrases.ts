@@ -2114,4 +2114,8 @@ export default {
     "关于滋润毛鳞片护发的媒体报道待补充",
   "Article image, 200 × 500 px":
     "文章配图，200 × 500 像素",
+  "Read about Hair Fortifying Treatment":
+    "阅读关于强韧护发疗程的报道",
+  "Read about Meridian Hydro Restoring Scalp SPA":
+    "阅读关于经络水润修护头皮 SPA 的报道",
 } as Record<string, string>;
