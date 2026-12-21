@@ -9,6 +9,7 @@
 import { useId } from "react";
 import { Motif } from "@/components/Motif";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
+import { mediaUrl } from "@/lib/media";
 import { PRESS_HEADING, pressMentions } from "@/content/press";
 import { PHASE1_HOME, home } from "@/content/home";
 import "@/styles/press.css";
@@ -18,6 +19,11 @@ import "@/styles/press.css";
 const ArticleImage = () => (
   <PhotoPlaceholder className="press-photo" ratio="2 / 5" label="Article image, 200 × 500 px" />
 );
+
+/** Real fern leaves in the panel's corners, in place of the drawn stems
+    (the owner, 21 December 2026): the photographed fern the homepage's
+    "A closer look" section uses. */
+const fern = { backgroundImage: `url("${mediaUrl("/images/backgrounds/leaf-ground-09.png", 1672, 1)}")` };
 
 /** A publication's article (press.ts). */
 const articleOf = (publication: string) =>
@@ -33,8 +39,8 @@ export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
     return (
       <section className="press" aria-labelledby={`${id}-heading`}>
         <div className="press-panel">
-          <Motif name="leaves" className="press-stem press-stem-left" />
-          <Motif name="corner" className="press-stem press-stem-right" />
+          <span className="press-fern press-fern--top" style={fern} aria-hidden="true" />
+          <span className="press-fern press-fern--foot" style={fern} aria-hidden="true" />
           <h2 className="press-heading" id={`${id}-heading`}>
             {feature.heading}
             <Motif name="branch" className="motif-divider press-branch" />
@@ -58,7 +64,7 @@ export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
                   <span className="press-name">{feature.publication}</span>
                   {feature.lead ? <span className="press-lead">{feature.lead}</span> : null}
                   <span className="press-read">
-                    {feature.text} <span aria-hidden="true">→</span>
+                    {feature.text}
                   </span>
                 </a>
               )}
@@ -73,8 +79,8 @@ export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
           faint stems in its corners, the heading larger with the branch
           beneath, fine rules between the publications. */}
       <div className="press-panel">
-        <Motif name="leaves" className="press-stem press-stem-left" />
-        <Motif name="corner" className="press-stem press-stem-right" />
+        <span className="press-fern press-fern--top" style={fern} aria-hidden="true" />
+        <span className="press-fern press-fern--foot" style={fern} aria-hidden="true" />
         <h2 className="press-heading" id={`${id}-heading`}>
           {PHASE1_HOME ? home.press.heading : PRESS_HEADING}
           <Motif name="branch" className="motif-divider press-branch" />
@@ -103,7 +109,7 @@ export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
                   >
                     <span className="press-name">{item.publication}</span>
                     <span className="press-read">
-                      {item.text} <span aria-hidden="true">→</span>
+                      {item.text}
                     </span>
                   </a>
                 )}

@@ -112,3 +112,46 @@
   border: 0;
   padding: 0;
 }
+
+/* The panel across the full width (the owner, 21 December 2026): no side
+   margins or rounded corners; the lists keep their own widths. */
+section.press {
+  padding-inline: 0;
+}
+
+.press .press-panel {
+  border-radius: 0;
+  max-width: none;
+  padding-inline: var(--pad);
+}
+
+/* Real fern leaves, soft and blurred, reaching in from two corners (as
+   home.css's .home-notes-fern). */
+.press-fern {
+  aspect-ratio: 5 / 4;
+  background-repeat: no-repeat;
+  background-size: 240% auto;
+  filter: saturate(0.5) brightness(1.04) blur(2px);
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+  pointer-events: none;
+  position: absolute;
+  width: clamp(200px, 30vw, 520px);
+  z-index: -1;
+}
+
+.press-fern--top {
+  background-position: 100% 0;
+  -webkit-mask-image: radial-gradient(ellipse 100% 60% at 100% 30%, #000 20%, transparent 96%);
+  mask-image: radial-gradient(ellipse 100% 60% at 100% 30%, #000 20%, transparent 96%);
+  right: 0;
+  top: 0;
+}
+
+.press-fern--foot {
+  background-position: 0 100%;
+  bottom: 0;
+  left: 0;
+  -webkit-mask-image: radial-gradient(ellipse 100% 60% at 0 70%, #000 20%, transparent 96%);
+  mask-image: radial-gradient(ellipse 100% 60% at 0 70%, #000 20%, transparent 96%);
+}
