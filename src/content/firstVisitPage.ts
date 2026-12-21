@@ -340,31 +340,37 @@ const guideCopy = {
     } as GuideLink,
   },
 
-  /** Four short questions, in the page's existing accordion (Considered
-      Care), in the guide's order. */
+  /** The guide's five questions (W03, "Making your first visit a little
+      easier."), in the page's existing accordion; no eyebrow (the owner,
+      21 December 2026: "check with the guide"). */
   questions: {
-    eyebrow: "Considered Care",
-    heading: "Before you choose",
+    eyebrow: "",
+    heading: "Making your first visit a little easier.",
     items: [
+      {
+        question: "What can I expect during my first visit to KOMO?",
+        answer:
+          "We begin with a conversation about your scalp, hair and everyday routine. Your consultant will explain the care suggested for you, and your therapist will guide you through your chosen treatment.",
+      },
+      {
+        question: "What is included in my first-visit treatment?",
+        answer:
+          "Each first-visit option follows a different ritual. Waterfall focuses on relaxation, Advanced on scalp care, and Moisturising on the lengths and ends of your hair. You can review the treatment steps and offer terms before booking.",
+      },
       {
         question: "What if my roots are oily and my ends feel dry?",
         answer:
-          "Both can happen at once. Choose Advanced if you want to focus on your scalp. Choose Moisturising if it’s the way your ends feel that bothers you most.",
+          "Both can happen at the same time. Choose Advanced Scalp Care if your scalp is your main concern, or Moisturising Cuticle Hair Care if your ends need more attention.",
       },
       {
-        question: "A closer look at your scalp",
+        question: "How much time should I allow for my first visit?",
         answer:
-          "With AI assisted imaging, you can see a magnified view of your scalp alongside your consultant. Tell us how your roots feel between washes. Imaging supports that conversation and does not provide a medical diagnosis.",
+          "Waterfall takes 50 minutes, Advanced takes 60 minutes and Moisturising takes 65 minutes. Allow additional time for your consultation and check the full appointment duration with your outlet.",
       },
       {
-        question: "At your appointment",
+        question: "How do I book my first visit?",
         answer:
-          "Start with what you’ve noticed and how much time you have. Your consultant can explain the options and products. At the basin, tell your therapist how warm you like the water and how much pressure feels comfortable.",
-      },
-      {
-        question: "How much time should I allow?",
-        answer:
-          "The minutes shown cover the treatment. If you have somewhere to be afterwards, check the full appointment length with your outlet before booking.",
+          "Choose your preferred treatment, outlet and available time through KOMO’s booking system. Check your appointment confirmation before making your way to the studio.",
       },
     ] as { question: string; answer: string; link?: GuideLink }[],
   },

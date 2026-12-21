@@ -2120,4 +2120,24 @@ export default {
     "阅读关于经络水润修护头皮 SPA 的报道",
   "Read about":
     "阅读报道",
+  "Making your first visit a little easier.":
+    "让您的首次到访更轻松。",
+  "What can I expect during my first visit to KOMO?":
+    "首次到访 KOMO 会是怎样的体验？",
+  "We begin with a conversation about your scalp, hair and everyday routine. Your consultant will explain the care suggested for you, and your therapist will guide you through your chosen treatment.":
+    "我们会先与您聊聊您的头皮、头发和日常护理习惯。顾问会为您讲解建议的护理方案，护理师会带您完成所选的疗程。",
+  "What is included in my first-visit treatment?":
+    "首次体验疗程包含哪些内容？",
+  "Each first-visit option follows a different ritual. Waterfall focuses on relaxation, Advanced on scalp care, and Moisturising on the lengths and ends of your hair. You can review the treatment steps and offer terms before booking.":
+    "每项首次体验都有各自的护理流程：Waterfall 侧重放松，Advanced 侧重头皮护理，Moisturising 侧重发丝与发尾。预约前，您可以先查看疗程步骤和优惠条款。",
+  "Both can happen at the same time. Choose Advanced Scalp Care if your scalp is your main concern, or Moisturising Cuticle Hair Care if your ends need more attention.":
+    "两者可能同时出现。如果您最在意的是头皮，请选择进阶头皮护理；如果发尾更需要照顾，请选择滋润毛鳞片护发。",
+  "How much time should I allow for my first visit?":
+    "首次到访需要预留多长时间？",
+  "Waterfall takes 50 minutes, Advanced takes 60 minutes and Moisturising takes 65 minutes. Allow additional time for your consultation and check the full appointment duration with your outlet.":
+    "Waterfall 需时 50 分钟，Advanced 需时 60 分钟，Moisturising 需时 65 分钟。请为咨询预留额外时间，并向门店确认完整的预约时长。",
+  "How do I book my first visit?":
+    "如何预约首次到访？",
+  "Choose your preferred treatment, outlet and available time through KOMO’s booking system. Check your appointment confirmation before making your way to the studio.":
+    "通过 KOMO 的预约系统选择您想要的疗程、门店和可预约时间。前往门店前，请先查看您的预约确认。",
 } as Record<string, string>;

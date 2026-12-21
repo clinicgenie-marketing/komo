@@ -69,7 +69,7 @@ export function ConsideredCare({
     >
       <div className="fvp-section fvc-inner">
         <div className="fvc-head">
-          <p className="hero-eyebrow fvc-eyebrow">{before.eyebrow}</p>
+          {before.eyebrow ? <p className="hero-eyebrow fvc-eyebrow">{before.eyebrow}</p> : null}
           <h2 className="fvp-title fvc-title" id="fvp-before-heading">
             {before.heading}
           </h2>
