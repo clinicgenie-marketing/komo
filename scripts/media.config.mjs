@@ -116,6 +116,12 @@ export const sources = [
   { src: "/images/about/pillar-joy.jpg", profile: "thumb" },
   { src: "/images/about/pillar-beauty.jpg", profile: "thumb" },
   { src: "/images/about/pillar-vitality.jpg", profile: "thumb" },
+  // KOMO in the press: one tall image per publication (the owner's
+  // magazine images, 21 December 2026), drawn about 160px wide.
+  { src: "/images/press/press-harpers-bazaar.jpg", profile: "thumb" },
+  { src: "/images/press/press-vogue.jpg", profile: "thumb" },
+  { src: "/images/press/press-grazia.jpg", profile: "thumb" },
+  { src: "/images/press/press-womens-weekly.jpg", profile: "thumb" },
   // /about/ Scalp imaging: the two circular details (square crops of the
   // scanning photograph: src/content/images.ts).
   { src: "/images/about/lens-monitor.png", profile: "thumb" },

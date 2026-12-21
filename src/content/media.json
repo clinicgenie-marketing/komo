@@ -586,6 +586,118 @@
       ]
     ]
   },
+  "/images/press/press-harpers-bazaar.jpg": {
+    "width": 941,
+    "height": 1672,
+    "color": "#181808",
+    "hash": "a822ee34",
+    "webp": [
+      [
+        128,
+        "/media/press-harpers-bazaar-128.a822ee34.webp"
+      ],
+      [
+        224,
+        "/media/press-harpers-bazaar-224.a822ee34.webp"
+      ],
+      [
+        336,
+        "/media/press-harpers-bazaar-336.a822ee34.webp"
+      ],
+      [
+        560,
+        "/media/press-harpers-bazaar-560.a822ee34.webp"
+      ],
+      [
+        880,
+        "/media/press-harpers-bazaar-880.a822ee34.webp"
+      ]
+    ]
+  },
+  "/images/press/press-vogue.jpg": {
+    "width": 941,
+    "height": 1672,
+    "color": "#282818",
+    "hash": "77cd2531",
+    "webp": [
+      [
+        128,
+        "/media/press-vogue-128.77cd2531.webp"
+      ],
+      [
+        224,
+        "/media/press-vogue-224.77cd2531.webp"
+      ],
+      [
+        336,
+        "/media/press-vogue-336.77cd2531.webp"
+      ],
+      [
+        560,
+        "/media/press-vogue-560.77cd2531.webp"
+      ],
+      [
+        880,
+        "/media/press-vogue-880.77cd2531.webp"
+      ]
+    ]
+  },
+  "/images/press/press-grazia.jpg": {
+    "width": 941,
+    "height": 1672,
+    "color": "#181808",
+    "hash": "f2d0f290",
+    "webp": [
+      [
+        128,
+        "/media/press-grazia-128.f2d0f290.webp"
+      ],
+      [
+        224,
+        "/media/press-grazia-224.f2d0f290.webp"
+      ],
+      [
+        336,
+        "/media/press-grazia-336.f2d0f290.webp"
+      ],
+      [
+        560,
+        "/media/press-grazia-560.f2d0f290.webp"
+      ],
+      [
+        880,
+        "/media/press-grazia-880.f2d0f290.webp"
+      ]
+    ]
+  },
+  "/images/press/press-womens-weekly.jpg": {
+    "width": 941,
+    "height": 1672,
+    "color": "#383818",
+    "hash": "2376d9d2",
+    "webp": [
+      [
+        128,
+        "/media/press-womens-weekly-128.2376d9d2.webp"
+      ],
+      [
+        224,
+        "/media/press-womens-weekly-224.2376d9d2.webp"
+      ],
+      [
+        336,
+        "/media/press-womens-weekly-336.2376d9d2.webp"
+      ],
+      [
+        560,
+        "/media/press-womens-weekly-560.2376d9d2.webp"
+      ],
+      [
+        880,
+        "/media/press-womens-weekly-880.2376d9d2.webp"
+      ]
+    ]
+  },
   "/images/about/lens-monitor.png": {
     "width": 500,
     "height": 500,

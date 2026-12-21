@@ -14,6 +14,8 @@ export type PressMention = {
   /** The award or feature, short. */
   mention: string;
   href: string;
+  /** The tall magazine-style image shown above it (public/images/press). */
+  image?: string;
 };
 
 export const PRESS_HEADING = tr("As featured in");
@@ -21,21 +23,25 @@ export const PRESS_HEADING = tr("As featured in");
 export const pressMentions: PressMention[] = [
   {
     publication: "Harper’s BAZAAR Singapore",
+    image: "/images/press/press-harpers-bazaar.jpg",
     mention: "Best Head Spa Experience, Spa & Aesthetics Awards 2026/2027",
     href: "https://www.harpersbazaar.com.sg/beauty/spa-aesthetics-awards-best-hair-services-treatments-singapore-2026",
   },
   {
     publication: "Vogue Singapore",
+    image: "/images/press/press-vogue.jpg",
     mention: "Treatments to try: Advanced Scalp Care",
     href: "https://vogue.sg/treatments-to-try-capybara-bathing-komo-wellness/",
   },
   {
     publication: "GRAZIA Singapore",
+    image: "/images/press/press-grazia.jpg",
     mention: "Best Preventive Scalp Treatment, GRAZIA Glow Index 2026",
     href: "https://grazia.sg/beauty/grazia-glow-index-2026-scalp-and-hair-treatments/",
   },
   {
     publication: "The Singapore Women’s Weekly",
+    image: "/images/press/press-womens-weekly.jpg",
     mention: "Best Rejuvenating and Most Luxurious Scalp Treatments, Spa & Wellness Awards 2026",
     href: "https://www.womensweekly.com.sg/your-life/best-hair-scalp-treatments-hair-growth-singapore",
   },

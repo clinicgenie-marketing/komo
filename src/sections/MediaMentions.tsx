@@ -9,16 +9,29 @@
 import { useId } from "react";
 import { Motif } from "@/components/Motif";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
-import { mediaUrl } from "@/lib/media";
+import { mediaUrl, responsive } from "@/lib/media";
 import { PRESS_HEADING, pressMentions } from "@/content/press";
 import { PHASE1_HOME, home } from "@/content/home";
 import "@/styles/press.css";
 
-/** Each article's picture, until supplied: a tall stand-in, 200 x 500 px
-    (the owner, 21 December 2026). Swap for the real image when it comes. */
-const ArticleImage = () => (
-  <PhotoPlaceholder className="press-photo" ratio="2 / 5" label="Article image, 200 × 500 px" />
-);
+/** Each article's picture (the owner's magazine images, 21 December 2026);
+    a tall stand-in where a publication has none yet. */
+const ArticleImage = ({ publication }: { publication: string }) => {
+  const image = pressMentions.find((item) => item.publication === publication)?.image;
+  if (!image)
+    return <PhotoPlaceholder className="press-photo" ratio="941 / 1672" label="Article image" />;
+  return (
+    <img
+      className="press-photo"
+      {...responsive(image, "(max-width: 760px) 40vw, 180px")}
+      alt=""
+      width={941}
+      height={1672}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+};
 
 /** Real fern leaves in the panel's corners, in place of the drawn stems
     (the owner, 21 December 2026): the photographed fern the homepage's
@@ -47,7 +60,7 @@ export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
           </h2>
           <ul className="press-list press-list--pair press-list--one">
             <li>
-              <ArticleImage />
+              <ArticleImage publication={feature.publication} />
               {feature.placeholder ? (
                 // No article yet: a marked stand-in, no link.
                 <div className="press-item press-item--placeholder">
@@ -94,7 +107,7 @@ export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
           <ul className="press-list press-list--four">
             {home.press.features.map((item, index) => (
               <li key={`${item.publication}-${index}`}>
-                <ArticleImage />
+                <ArticleImage publication={item.publication} />
                 {item.placeholder ? (
                   <div className="press-item press-item--placeholder">
                     <span className="press-name">{item.publication}</span>
