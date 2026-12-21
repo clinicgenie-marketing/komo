@@ -40,7 +40,7 @@
  * Reduced motion: no crossfade, crop change, entrance or light sweep; the
  * whole composition is simply there and its highlight states still work.
  * ------------------------------------------------------------------------- */
-import { isLive, linkProps } from "@/content/routes";
+import { isBuilt, isLive, linkProps } from "@/content/routes";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -849,8 +849,14 @@ export function SessionsAndRange() {
     <a
       key={item.slug}
       className="range-card"
-      // A link once the product's page is live (src/content/launch.ts).
-      {...(isLive(item.href) ? { href: item.href } : {})}
+      // Its own page once that is live (src/content/launch.ts); until then
+      // the Products & Ingredients page (the owner, 21 December 2026: the
+      // cards led nowhere).
+      // (isBuilt: the product pages are not in any build yet, not even the
+      // private preview, where every link counts as live.)
+      {...(isBuilt(item.href) && isLive(item.href)
+        ? { href: item.href }
+        : linkProps(RANGE_WORDS.link.href))}
       data-product={item.slug}
       data-card={placed ? item.slug : undefined}
       data-side={placed ? item.side : undefined}
