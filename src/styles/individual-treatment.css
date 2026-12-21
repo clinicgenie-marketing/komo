@@ -1613,6 +1613,9 @@ html .tt-lens-copy .tt-lens-more-title {
 
 .tt-visit-rating {
   padding-bottom: clamp(16px, 3vh, 32px);
+  /* More room after "How much time should I allow?" (the owner, 21
+     December 2026). */
+  padding-top: clamp(88px, 14vh, 160px);
 }
 
 /* Three of the homepage's Google review cards under the rating, on a soft
