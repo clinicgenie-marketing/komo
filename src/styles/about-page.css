@@ -2565,3 +2565,45 @@
 .abt-team {
   padding-top: 0;
 }
+
+/* No shade over the photograph; the words in a translucent glass panel in
+   its middle (the owner, 21 December 2026). The glass is a light green
+   tint, blurred, so the ivory words read over any part of the team. */
+.abt-team-photo::before {
+  content: none;
+}
+
+.abt-team-copy {
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  backdrop-filter: blur(16px) saturate(1.1);
+  background: rgb(from var(--green) r g b / 0.3);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 24px;
+  bottom: auto;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 18px 50px rgb(from var(--green) r g b / 0.22);
+  left: 50%;
+  max-width: min(34rem, calc(100% - 2 * var(--pad)));
+  padding: clamp(24px, 3vw, 40px) clamp(24px, 3.4vw, 48px);
+  text-align: center;
+  /* Centred across; a little below the middle, under the team's faces. */
+  top: 66%;
+  translate: -50% -50%;
+  width: max-content;
+}
+
+.abt-team-copy .abt-body {
+  margin-inline: auto;
+}
+
+/* A phone: the middle would cover the team's faces, so the glass sits low
+   in the photograph, over the aprons. */
+@media (max-width: 600px) {
+  .abt-team-copy {
+    bottom: 16px;
+    padding: 20px 22px;
+    top: auto;
+    translate: -50% 0;
+  }
+}
