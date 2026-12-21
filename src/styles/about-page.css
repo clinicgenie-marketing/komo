@@ -2559,3 +2559,9 @@
     aspect-ratio: 3 / 4;
   }
 }
+
+/* Less room above the photograph (the owner, 21 December 2026): only the
+   section above's own foot spacing. */
+.abt-team {
+  padding-top: 0;
+}
