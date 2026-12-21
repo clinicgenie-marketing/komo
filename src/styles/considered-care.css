@@ -193,7 +193,14 @@
       transparent 100%
     ),
     linear-gradient(to top, var(--warm-ivory) 0, transparent 14%),
-    linear-gradient(to bottom, var(--warm-ivory) 0, transparent 10%);
+    /* The top settles out of Find KOMO's own soft cream (the owner,
+       21 December 2026): no line between them. */
+    linear-gradient(
+      to bottom,
+      var(--soft-cream) 0,
+      color-mix(in srgb, var(--soft-cream) 70%, transparent) clamp(60px, 8svh, 100px),
+      transparent clamp(200px, 30svh, 320px)
+    );
   content: "";
   inset: 0;
   position: absolute;
