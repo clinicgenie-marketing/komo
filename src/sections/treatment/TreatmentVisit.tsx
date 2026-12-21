@@ -6,8 +6,8 @@
  *   In the press             the homepage's press box (MediaMentions) with
  *                            the one feature about this treatment, where
  *                            the field guide has one (Waterfall, Advanced)
- *   How much time?           photograph beside the words (PhotoBeside, as
- *                            First Visit's How do I book?)
+ *   How much time?           photograph beside the words in First Visit's
+ *                            How do I book? box (white, rounded, the sprig)
  *   What guests say          the reviews by outlet (LocationReviews)
  *                            and three of the homepage's Google review cards
  *   Find KOMO in Singapore   the homepage's outlets (FindKomo), last, so
@@ -37,6 +37,22 @@ export function TreatmentVisit({ id }: { id: string }) {
           heading={VISIT_TIME.heading}
           paragraphs={VISIT_TIME.paragraphs}
           photo={VISIT_TIME.photo}
+          decor={
+            /* First Visit's How do I book? box: the eucalyptus sprig at
+               the box's lower right, cropped by its corner (the owner,
+               21 December 2026). Decoration. */
+            <img
+              className="tt-visit-leaf"
+              src="/images/first-visit/komo-eucalyptus-sprig.png"
+              width={440}
+              height={300}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+            />
+          }
         />
       </div>
       {/* What guests say: the homepage's reviews by outlet, in place of
