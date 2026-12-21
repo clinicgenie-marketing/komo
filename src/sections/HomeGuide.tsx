@@ -166,9 +166,8 @@ export function FollowKomo() {
       <h2 className="home-follow-heading" id={`${id}-heading`}>
         {home.follow.heading}
       </h2>
-      <p className="home-follow-body">
-        {home.follow.lead} {home.follow.accounts}
-      </p>
+      {/* The line naming the profiles is gone (the owner, 21 December
+          2026): the heading and the icons say it. */}
       <SocialLinks className="footer-follow home-follow-links" />
     </section>
   );

@@ -197,11 +197,6 @@ export const home = {
   /** After the close, on its ground (trust page 88). */
   follow: {
     heading: "Follow KOMO Singapore",
-    lead: "See the Waterfall Head Spa in motion.",
-    /** The profiles as the guide names them; the icons beneath are the
-        links (SocialLinks, social.ts). */
-    accounts:
-      "Instagram @komowellnesssg, Facebook komowellness.sg, TikTok @komowellness.sg and Xiaohongshu.",
   },
 };
 
