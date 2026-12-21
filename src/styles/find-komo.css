@@ -60,3 +60,14 @@ html[data-palette] .outlets:is(.abt-find, .fvp-find, .tt-visit-find, .prd-find) 
 html[data-palette] .outlets:is(.abt-find, .fvp-find, .tt-visit-find, .prd-find) .outlets-heading {
   background: none;
 }
+
+/* Three outlets with Great World back (the owner, 21 December 2026): wider,
+   so each address keeps to one line on a desktop. */
+.outlets:has(.outlet-tab-address) .outlet-tabs:has(.outlet-tab:nth-child(3)) {
+  max-width: 1240px;
+}
+
+/* Names level along the top when an address wraps on a phone. */
+.outlets:has(.outlet-tab-address) .outlet-tab {
+  justify-content: flex-start;
+}

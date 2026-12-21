@@ -74,10 +74,9 @@ import {
   type OutletId,
 } from "@/content/outlets";
 
-/** The outlets this section shows: the open ones. Great World's notice is
-    the Locations page's alone (the field guide, W14; the owner, 21
-    December 2026), so it is no tab here, on any page. */
-const outlets = allOutlets.filter((item) => item.id !== "greatWorld");
+/** The outlets this section shows: all three, Great World marked "Coming
+    soon" (back as a tab, the owner, 21 December 2026). */
+const outlets = allOutlets;
 import type { ImageSlot } from "@/content/images";
 import { setActiveOutlet, useActiveOutlet } from "@/lib/outletChoice";
 import { fill, ui } from "@/content/ui";
@@ -437,6 +436,9 @@ export function Outlets({
           <div className="outlet-tabs" role="tablist" aria-label={ui.outlets.tabs} ref={tabsRef}>
             {outlets.map((item) => {
               const [name, note] = nameParts(item.name);
+              // With addresses under the names, "Coming soon" takes the
+              // address's place, under the name (the owner, 21 December 2026).
+              const below = addresses ? (addresses[item.id] ?? note) : undefined;
               return (
                 <button
                   key={item.id}
@@ -457,12 +459,10 @@ export function Outlets({
                   {/* The note sits above the name (index.css), so every
                       outlet's name lies on one line. */}
                   <span className="outlet-tab-name">
-                    {note ? <span className="outlet-tab-note">{note}</span> : null}
+                    {note && !below ? <span className="outlet-tab-note">{note}</span> : null}
                     {name}
                   </span>
-                  {addresses?.[item.id] ? (
-                    <span className="outlet-tab-address">{addresses[item.id]}</span>
-                  ) : null}
+                  {below ? <span className="outlet-tab-address">{below}</span> : null}
                 </button>
               );
             })}

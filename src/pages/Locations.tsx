@@ -28,10 +28,12 @@ import type { CSSProperties } from "react";
 import { useEffect } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
-import { PhotoBeside, QuestionList } from "@/sections/GuideParts";
+import { QuestionList } from "@/sections/GuideParts";
 import { LocationReviews } from "@/sections/LocationReviews";
 import { SplitHero } from "@/components/SplitHero";
-import { galleryOutlets as locationOutlets, locationsPage as page } from "@/content/locationsPage";
+// All three outlets, Great World the third, coming soon (the owner, 21
+// December 2026).
+import { locationOutlets, locationsPage as page } from "@/content/locationsPage";
 import { images } from "@/content/images";
 import { HOLLAND_VILLAGE_PAGE, ORCHARD_PAGE } from "@/content/locationsPage";
 import { linkProps } from "@/content/routes";
@@ -141,12 +143,6 @@ export function LocationsPage() {
         {page.notes ? <LocationReviews id={page.notes.reviews.id} /> : null}
         {page.notes ? (
           <div className="loc-parts">
-            <PhotoBeside
-              id={page.notes.comingSoon.id}
-              heading={page.notes.comingSoon.heading}
-              paragraphs={[page.notes.comingSoon.text]}
-              photo={page.notes.comingSoon.photo}
-            />
             <QuestionList
               items={page.notes.questions}
             />
