@@ -58,7 +58,7 @@ export const home = {
       text: "501 Orchard Road, #03-03A, Singapore 238880",
       /* The rating is the link (owner, 18 Dec 2026): the score, the Google
          stars the review cards use, then the count. */
-      rating: { score: 4.9, count: "543 Google reviews" },
+      rating: { score: 4.9, count: "544 Google reviews" },
       link: { label: "Read Orchard reviews", href: ORCHARD_REVIEWS_HREF, external: true },
     },
     {

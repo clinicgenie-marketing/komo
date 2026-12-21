@@ -1,0 +1,175 @@
+/* ===========================================================================
+ * What guests say, by outlet (LocationReviews.tsx; the owner, 21 December
+ * 2026): the reviews section's ground, heading and card look (index.css,
+ * .reviews, .review-card), one card per outlet, the storefront across its
+ * top. Existing colour tokens only.
+ * ======================================================================== */
+.lr-grid {
+  align-items: stretch;
+  display: grid;
+  gap: clamp(16px, 2vw, 28px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: clamp(32px, 5vh, 56px) auto 0;
+  max-width: 1200px;
+  padding: 0;
+}
+
+@media (max-width: 900px) {
+  .lr-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+  }
+}
+
+/* The card: the storefront edge to edge, then the words. */
+.review-card.lr-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+.lr-photo {
+  aspect-ratio: 16 / 10;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.lr-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 22px 22px;
+  position: relative;
+}
+
+.lr-name {
+  font-family: "Manrope", sans-serif;
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.2;
+}
+
+/* The outlet's own rating: the score, the Google stars, the count. */
+.lr-rating {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.lr-stars {
+  margin: 0;
+}
+
+.lr-count {
+  color: var(--body-text, var(--green));
+  font-size: 15px;
+}
+
+/* The newest five-star review, under a fine rule. */
+.lr-review {
+  border-top: 1px solid rgb(from var(--green) r g b / 0.14);
+  margin-top: 16px;
+  padding-top: 16px;
+}
+
+.lr-review-head {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.lr-reviewer {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.lr-review-meta {
+  align-items: center;
+  color: var(--body-text, var(--green));
+  display: flex;
+  font-size: 14px;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.lr-stars--small :is(span:first-child) {
+  font-size: 14px;
+}
+
+.lr-review .review-quote {
+  margin-top: 12px;
+}
+
+/* "Read more on Google", at the card's foot: a quiet line under the words. */
+.lr-link {
+  align-items: center;
+  align-self: flex-start;
+  color: var(--green);
+  display: inline-flex;
+  font-size: 15px;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.lr-link span:first-child {
+  border-bottom: 1px solid rgb(from var(--green) r g b / 0.45);
+  padding-bottom: 2px;
+  transition: border-color 0.3s ease;
+}
+
+.lr-link:is(:hover, :focus-visible) span:first-child {
+  border-color: var(--green);
+}
+
+/* Great World: coming soon on a soft fern (the destination gallery's
+   leaves, multiplied onto the card), no stars. */
+.lr-soon {
+  border-top: 1px solid rgb(from var(--green) r g b / 0.14);
+  flex: 1;
+  isolation: isolate;
+  margin-top: 16px;
+  padding-top: 16px;
+  position: relative;
+}
+
+.lr-fern {
+  aspect-ratio: 5 / 4;
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  background-size: 240% auto;
+  bottom: -22px;
+  filter: saturate(0.5) brightness(1.04) blur(2px);
+  -webkit-mask-image: radial-gradient(ellipse 100% 90% at 100% 100%, #000 25%, transparent 92%);
+  mask-image: radial-gradient(ellipse 100% 90% at 100% 100%, #000 25%, transparent 92%);
+  mix-blend-mode: multiply;
+  opacity: 0.75;
+  pointer-events: none;
+  position: absolute;
+  right: -22px;
+  width: min(100%, 300px);
+  z-index: -1;
+}
+
+.lr-soon-label {
+  color: var(--green);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+
+.lr-soon-text {
+  color: var(--body-text, var(--green));
+  font-size: var(--range-card-em, 16px);
+  line-height: 1.45;
+  margin-top: 10px;
+  max-width: 30ch;
+}

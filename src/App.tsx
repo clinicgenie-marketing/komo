@@ -5,7 +5,7 @@ import { Concerns } from "@/sections/Concerns";
 import { SessionsAndRange } from "@/sections/SessionsAndRange";
 import { CareJourney } from "@/sections/CareJourney";
 import { Outlets } from "@/sections/Outlets";
-import { Reviews } from "@/sections/Reviews";
+import { LocationReviews } from "@/sections/LocationReviews";
 import { FindKomo } from "@/sections/FindKomo";
 import { MediaMentions } from "@/sections/MediaMentions";
 import { OrchardTrials } from "@/sections/OrchardTrials";
@@ -72,7 +72,9 @@ export default function App() {
         {/* A closer look at your scalp, At your appointment. */}
         {PHASE1_HOME ? <ScalpAndAppointment /> : null}
         {/* What guests say. */}
-        <Reviews />
+        {/* By outlet (the owner, 21 December 2026): the homepage first;
+            the other pages keep their reviews until it is confirmed. */}
+        <LocationReviews />
         {/* What's in the bottle?, after the reviews and before the press
             (field guide order; the owner, 20 December 2026). The concerns'
             "Explore" still zooms into its Section 03, wherever it sits. */}

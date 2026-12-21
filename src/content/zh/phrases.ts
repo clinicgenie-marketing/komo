@@ -2090,4 +2090,20 @@ export default {
     "头皮精华",
   "Questions about booking":
     "预约常见问题",
+  "In our guests’ words":
+    "客人的心声",
+  "Over 600 Google reviews.":
+    "超过 600 条 Google 评价。",
+  "Discover what our guests have to say about their scalp and hair care experiences across KOMO Wellness in Singapore.":
+    "看看客人们怎么评价他们在新加坡 KOMO Wellness 的头皮与秀发护理体验。",
+  "544 Google reviews":
+    "544 条 Google 评价",
+  "63 Google reviews":
+    "63 条 Google 评价",
+  "Read more on Google":
+    "在 Google 上阅读更多",
+  "A new space for scalp and hair care is taking shape at Great World. We look forward to welcoming you soon.":
+    "Great World 的全新头皮与秀发护理空间正在筹备中，期待很快与您相见。",
+  "Google review":
+    "Google 评价",
 } as Record<string, string>;

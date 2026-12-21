@@ -1,0 +1,79 @@
+/* ---------------------------------------------------------------------------
+ * What guests say, by outlet (the owner, 21 December 2026): the reviews
+ * section's ground and cards, one card per outlet. Each card: the
+ * storefront, the outlet's name, its own Google rating and count, then its
+ * newest five-star review and the link to the listing. Great World, not
+ * open yet: its building, "Coming soon" and a line, on a soft fern; no
+ * stars and no placeholder review.
+ *
+ * Words: src/content/locationReviews.ts. Styles: location-reviews.css.
+ * ------------------------------------------------------------------------- */
+import { useId } from "react";
+import { GoogleMark } from "@/components/GoogleMark";
+import { Stars } from "@/components/ui/glass-testimonial-swiper";
+import { locationReviews, locationReviewsCopy as copy } from "@/content/locationReviews";
+import { mediaUrl, responsive } from "@/lib/media";
+import "@/styles/location-reviews.css";
+
+const FERN = "/images/backgrounds/leaf-ground-09.png";
+
+export function LocationReviews() {
+  const id = useId();
+  const fern = { backgroundImage: `url("${mediaUrl(FERN, 1672, 1)}")` };
+  return (
+    <section id="reviews" className="reviews lr" aria-labelledby={`${id}-heading`}>
+      <p className="reviews-eyebrow">{copy.eyebrow}</p>
+      <h2 id={`${id}-heading`} className="reviews-heading">
+        {copy.heading}
+      </h2>
+      <p className="reviews-intro">{copy.intro}</p>
+      <ul className="lr-grid">
+        {locationReviews.map((place) => (
+          <li key={place.name} className={`review-card lr-card${place.soon ? " lr-card--soon" : ""}`}>
+            <img
+              className="lr-photo"
+              {...responsive(place.photo.src, "(max-width: 900px) 92vw, 400px")}
+              alt={place.photo.alt}
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="lr-body">
+              <h3 className="lr-name">{place.name}</h3>
+              {place.rating ? (
+                <p className="lr-rating">
+                  <Stars rating={place.rating.score} className="lr-stars" />
+                  <span className="lr-count">({place.rating.count})</span>
+                </p>
+              ) : null}
+              {place.review ? (
+                <div className="lr-review">
+                  <div className="lr-review-head">
+                    <p className="lr-reviewer">{place.review.name}</p>
+                    <GoogleMark className="review-google" />
+                  </div>
+                  <p className="lr-review-meta">
+                    <Stars rating={place.review.score} className="lr-stars lr-stars--small" />
+                    <span>· {copy.source}</span>
+                  </p>
+                  <blockquote className="review-quote">“{place.review.quote}”</blockquote>
+                </div>
+              ) : null}
+              {place.soon ? (
+                <div className="lr-soon">
+                  <div className="lr-fern" aria-hidden="true" style={fern} />
+                  <p className="lr-soon-label">{place.soon.label}</p>
+                  <p className="lr-soon-text">{place.soon.text}</p>
+                </div>
+              ) : null}
+              {place.link ? (
+                <a className="lr-link" href={place.link.href} target="_blank" rel="noopener noreferrer">
+                  <span>{place.link.label}</span> <span aria-hidden="true">↗</span>
+                </a>
+              ) : null}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
