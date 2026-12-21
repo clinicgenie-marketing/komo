@@ -5,6 +5,23 @@
 **Status:** Implemented in `src/styles/palette-ivory.css` (the live palette)  
 **Supersedes:** the photograph-informed Botanical Harmony values (2 December 2026) and the 8 December photo-sampled heading and selection colours. All other established design decisions remain unchanged.
 
+## 0. On trial: the eight KOMO colours (21 December 2026)
+
+The owner has reduced the palette to eight colours: the seven of the original KOMO website plus Warm Cream from the Brand Overview. They are on trial on the **homepage only** (English and Chinese) through `src/styles/palette-komo8.css` (`<html data-colours="komo8">`). Any page previews them with `?colours=komo8`; `?colours=current` shows the colours below. Once approved, put the attribute on every page and fold this section into the rest of the guide.
+
+| Colour | HEX | Website role | Tokens it takes over |
+|---|---|---|---|
+| Dark Earth Brown | `#422B20` | Body copy, h3s, supporting text, keyboard focus | `--body-text`, `--charcoal`, `--h3-ink`, `--focus-bronze` |
+| Deep Olive Green | `#576651` | h2s, h4s, primary buttons | `--water-ritual` (h2), `--h4-ink`, `--btn-fill` |
+| Deep Forest Green | `#223D33` | Navigation, deep ink, footer, dark sections, button hover | `--green`, `--olive`, `--footer-green`, `--btn-water` |
+| Pale Botanical Green | `#D4DCC7` | Botanical surfaces, selected states | `--sage`, `--sage-soft`, `--leaf-lime` |
+| Muted Sage Green | `#63725E` | Eyebrows, icons, organic and functional lines (decorative lines at 72% opacity) | `--eyebrow-ink`, `--functional-line`, `--accent-eucalyptus`, `--accent-botanical`, `--taupe` |
+| Warm Stone | `#E7E3D9` | Neutral supporting surfaces | `--sunlit-sand`, `--color-muted` |
+| Muted Gold | `#E0C58F` | Restrained decorative accents (about 1%) | `--accent-amber` (not yet used) |
+| Warm Cream | `#FDF8EE` | Page canvas, panels, text on dark | `--ivory`, `--warm-ivory`, `--soft-cream`, `--cream` |
+
+Contrast on Warm Cream: Earth 12.4:1, Forest 11.1:1, Olive 5.8:1, Sage 4.8:1; cream on an Olive button 5.8:1. Sage and Olive are under 4.5:1 on Pale Botanical Green, so small text there takes Earth or Forest. Opacity, gradients and glass may use the eight; photography, logo and packaging stay as they are, and WhatsApp, Google and review-star colours remain third-party exceptions.
+
 ## 1. Sources
 
 Colour values are the client-supplied extractions from KOMO's own documents. Retain them exactly: do not round, merge neighbouring shades, or substitute nearest values.

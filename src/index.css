@@ -4,6 +4,8 @@
    html[data-palette="ivory"], set in index.html, so order does not matter).
    The :root tokens below are the earlier palette (?palette=classic). */
 @import "./styles/palette-ivory.css";
+/* The eight KOMO colours, on trial (html[data-colours="komo8"]). */
+@import "./styles/palette-komo8.css";
 
 /* shadcn-style colour tokens for ui components (the review swiper etc.), mapped
    to KOMO's palette so bg-card, text-muted-foreground etc. work. Official KOMO

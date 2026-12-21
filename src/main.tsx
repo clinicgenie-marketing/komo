@@ -14,6 +14,7 @@ import "@fontsource/manrope/latin-400.css";
 import "@fontsource/manrope/latin-500.css";
 import "@fontsource/manrope/latin-600.css";
 import "./index.css";
+import "./lib/colours";
 
 // Palette: Botanical Harmony (src/styles/palette-ivory.css) is the site's
 // palette, set on <html data-palette="ivory"> in index.html so it applies

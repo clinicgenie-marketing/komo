@@ -1,0 +1,94 @@
+/* ---------------------------------------------------------------------------
+ * KOMO eight colours (the owner, 21 December 2026): the 26 earlier colours
+ * reduced to the seven of the original KOMO website plus Warm Cream from the
+ * KOMO Brand Overview; see instructions/brand/KOMO_COLOUR_STYLE_GUIDE.md.
+ *
+ * On trial on the homepage first (English and Chinese: data-colours="komo8"
+ * on <html> in index.html and zh/index.html). Any page can preview it with
+ * ?colours=komo8; ?colours=current shows the earlier colours. Once approved,
+ * the attribute goes on every page.
+ *
+ * Colour only. It re-points the palette's tokens (palette-ivory.css), so
+ * every rule that already reads them follows. Decorative lines may use the
+ * colours with opacity; photography, logo and packaging are untouched.
+ *
+ *   Dark Earth Brown     #422B20  body copy, h3s, supporting text
+ *   Deep Olive Green     #576651  h2s, h4s, buttons
+ *   Deep Forest Green    #223D33  navigation, deep ink, dark sections, footer,
+ *                                 button hover
+ *   Pale Botanical Green #D4DCC7  botanical surfaces, selected states
+ *   Muted Sage Green     #63725E  eyebrows, icons, organic and functional lines
+ *   Warm Stone           #E7E3D9  neutral supporting surfaces
+ *   Muted Gold           #E0C58F  restrained decorative accents
+ *   Warm Cream           #FDF8EE  page canvas, panels, text on dark
+ * ------------------------------------------------------------------------- */
+
+html[data-palette="ivory"][data-colours="komo8"] {
+  --komo-earth: #422b20;
+  --komo-olive: #576651;
+  --komo-forest: #223d33;
+  --komo-pale-green: #d4dcc7;
+  --komo-sage: #63725e;
+  --komo-stone: #e7e3d9;
+  --komo-gold: #e0c58f;
+  --komo-cream: #fdf8ee;
+
+  /* Surfaces: one cream (the near-white panels join it). */
+  --ivory: var(--komo-cream);
+  --warm-ivory: var(--komo-cream);
+  --soft-cream: var(--komo-cream);
+  --cream: var(--komo-cream);
+  --sunlit-sand: var(--komo-stone);
+  --sage: var(--komo-pale-green);
+  --sage-soft: var(--komo-pale-green);
+  --leaf-lime: var(--komo-pale-green);
+  --color-muted: var(--komo-stone);
+  --color-secondary: var(--komo-stone);
+  --color-accent: var(--komo-stone);
+  --color-card: var(--komo-cream);
+  --color-popover: var(--komo-cream);
+
+  /* Deep green: navigation, fixed ink, the footer. */
+  --green: var(--komo-forest);
+  --olive: var(--komo-forest);
+  --footer-green: var(--komo-forest);
+
+  /* Words. Earth 12.4:1 on cream; Olive 5.8:1; Sage 4.8:1. */
+  --body-text: var(--komo-earth);
+  --charcoal: var(--komo-earth);
+  --h3-ink: var(--komo-earth);
+  --water-ritual: var(--komo-olive);
+  --h4-ink: var(--komo-olive);
+  --color-muted-foreground: var(--komo-olive);
+  --eyebrow-ink: var(--komo-sage);
+
+  /* Buttons: Deep Olive, the water rising in Deep Forest; cream labels
+     (5.8:1 and 11.1:1). */
+  --btn-fill: var(--komo-olive);
+  --btn-water: var(--komo-forest);
+
+  /* Lines: essential outlines in Muted Sage (4.0:1 or more on every light
+     surface), keyboard focus in Dark Earth; decorative botanical lines in
+     Muted Sage at the weight the earlier Grey Sage had. */
+  --functional-line: var(--komo-sage);
+  --focus-bronze: var(--komo-earth);
+  --taupe: var(--komo-sage);
+  --stone: var(--komo-sage);
+  --accent-eucalyptus: var(--komo-sage);
+  --accent-botanical: rgb(99 114 94 / 0.72);
+
+  /* Accents with no place of their own now (not in use): to the eight. */
+  --accent-mineral: var(--komo-sage);
+  --accent-lavender: var(--komo-sage);
+  --accent-amber: var(--komo-gold);
+  --mist-eucalyptus: var(--komo-pale-green);
+  --mist-mineral: var(--komo-pale-green);
+  --mist-lavender: var(--komo-stone);
+  --mist-amber: var(--komo-stone);
+}
+
+/* The outlets' photo viewer: its dark backdrop in Deep Forest. */
+html[data-palette="ivory"][data-colours="komo8"] .outlet-lightbox,
+html[data-palette="ivory"][data-colours="komo8"] .outlet-lightbox::backdrop {
+  background: var(--komo-forest);
+}
