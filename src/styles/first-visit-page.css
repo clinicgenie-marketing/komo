@@ -1634,12 +1634,19 @@ html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link
   border-image: linear-gradient(var(--warm-ivory) calc(100% - var(--notes-overlap)), transparent 0) fill 0 / 0 / 0 100vw;
 }
 
-/* How do I book?: a eucalyptus sprig coming out from the white box's
-   lower right corner, its cut stem tucked behind the box (the owner,
-   21 December 2026). The box makes no stacking context, so the sprig's
-   z-index -1 lies under the box's own ground. */
+/* How do I book?: a eucalyptus sprig on the white box at its lower right,
+   framed by the box: its cut stem runs off the corner and the box's
+   rounded edge crops it, so no end shows (the owner, 21 December 2026).
+   Under the words and the photograph. */
 .fvp-notes .photo-beside {
+  isolation: isolate;
+  overflow: clip;
   position: relative;
+}
+
+.fvp-notes .photo-beside-words {
+  position: relative;
+  z-index: 1;
 }
 
 .fvp-notes-leaf {
@@ -1648,15 +1655,17 @@ html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link
   pointer-events: none;
   position: absolute;
   right: 0;
-  translate: 58% 42%;
-  width: clamp(150px, 15vw, 260px);
-  z-index: -1;
+  /* The sprig as cut (stem to the lower right, buds to the upper left). */
+  scale: -1 1;
+  translate: 16% 20%;
+  width: clamp(170px, 17vw, 300px);
+  z-index: 0;
 }
 
 @media (max-width: 860px) {
   .fvp-notes-leaf {
-    translate: 30% 46%;
-    width: clamp(120px, 36vw, 160px);
+    translate: 18% 22%;
+    width: clamp(120px, 38vw, 170px);
   }
 }
 
@@ -1692,9 +1701,4 @@ html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link
     var(--green);
   mask-image: radial-gradient(62% var(--rim-depth) at 50% 0, transparent 99%, #000 100%);
   padding-top: calc(var(--rim-depth) + clamp(48px, 8svh, 96px));
-}
-
-/* The sprig never widens the page on a phone. */
-.fvp-notes {
-  overflow-x: clip;
 }
