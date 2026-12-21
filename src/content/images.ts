@@ -105,6 +105,12 @@ export const images = {
       "scenes/scalp-essences-100ml.jpg",
       "Six KOMO scalp essences in a row: Soothing, Purifying, Hydrating, Refreshing, Strengthening and Oil Balancing, 100 ml each",
     ),
+    // The same six, cropped close: Signature's "six options" (the owner,
+    // 21 December 2026).
+    essences100Close: komo(
+      "scenes/scalp-essences-100ml-close.jpg",
+      "Six KOMO scalp essences in a row: Soothing, Purifying, Hydrating, Refreshing, Strengthening and Oil Balancing, 100 ml each",
+    ),
     advancedHero: komo(
       "scenes/advanced-hero.jpg",
       "A KOMO therapist airbrushes an ampoule along a smiling guest's parting",

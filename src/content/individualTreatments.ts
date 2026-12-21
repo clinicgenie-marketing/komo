@@ -830,7 +830,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
             ],
           },
         ],
-        { photo: { image: images.sessions.signatureEssences, focus: "70% 50%" } },
+        { photo: { image: images.sessions.essences100Close, focus: "50% 55%" } },
       ),
       "personalisation",
       "steps",

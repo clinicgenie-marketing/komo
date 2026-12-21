@@ -162,6 +162,7 @@ export const sources = [
   // 100 ml scalp essences (Products & Ingredients' opening).
   { src: "/images/scenes/advanced-ampoules-gua-sha.jpg", profile: "scene" },
   { src: "/images/scenes/scalp-essences-100ml.jpg", profile: "hero" },
+  { src: "/images/scenes/scalp-essences-100ml-close.jpg", profile: "scene" },
 
   // The Waterfall treatment page's hero.
   { src: "/images/scenes/waterfall-hero.jpg", profile: "hero" },

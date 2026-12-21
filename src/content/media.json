@@ -1158,6 +1158,34 @@
       ]
     ]
   },
+  "/images/scenes/scalp-essences-100ml-close.jpg": {
+    "width": 1500,
+    "height": 1200,
+    "color": "#b8c8b8",
+    "hash": "26f036ac",
+    "webp": [
+      [
+        480,
+        "/media/scalp-essences-100ml-close-480.26f036ac.webp"
+      ],
+      [
+        768,
+        "/media/scalp-essences-100ml-close-768.26f036ac.webp"
+      ],
+      [
+        1024,
+        "/media/scalp-essences-100ml-close-1024.26f036ac.webp"
+      ],
+      [
+        1440,
+        "/media/scalp-essences-100ml-close-1440.26f036ac.webp"
+      ],
+      [
+        1500,
+        "/media/scalp-essences-100ml-close-1500.26f036ac.webp"
+      ]
+    ]
+  },
   "/images/scenes/waterfall-hero.jpg": {
     "width": 2570,
     "height": 1440,
