@@ -26,7 +26,7 @@ export const komoWorld = {
     {
       id: "singapore",
       name: "Singapore",
-      line: "Our studios at LANDMARK Orchard and One Holland Village.",
+      line: "KOMO’s Global HQ, with our studios at LANDMARK Orchard and One Holland Village.",
       location: [1.3521, 103.8198],
       label: [-46, 100],
     },

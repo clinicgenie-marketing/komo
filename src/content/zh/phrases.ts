@@ -2360,8 +2360,8 @@ export default {
     "印度尼西亚",
   "Brazil":
     "巴西",
-  "Our studios at LANDMARK Orchard and One Holland Village.":
-    "我们位于 LANDMARK Orchard 与 One Holland Village 的门店。",
+  "KOMO’s Global HQ, with our studios at LANDMARK Orchard and One Holland Village.":
+    "KOMO 全球总部，门店位于 LANDMARK Orchard 与 One Holland Village。",
   "Part of the KOMO family in Southeast Asia.":
     "东南亚的 KOMO 大家庭成员。",
   "Part of the KOMO family in South America.":
