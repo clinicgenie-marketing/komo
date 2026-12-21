@@ -384,3 +384,19 @@ img.press-photo {
     padding-inline: 0;
   }
 }
+
+/* The treatment pages' one feature (the owner, 21 December 2026): a larger
+   image, the publication on one line, the link over two or three lines. */
+.press .press-list--one .press-photo-frame {
+  width: min(clamp(220px, 22vw, 300px), 100%);
+}
+
+.press .press-list--one .press-name {
+  white-space: nowrap;
+}
+
+.press .press-list--one .press-read {
+  display: block;
+  max-width: 24ch;
+  text-align: center;
+}

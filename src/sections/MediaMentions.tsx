@@ -90,7 +90,8 @@ export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
                   rel="noopener noreferrer"
                 >
                   <ArticleImage publication={feature.publication} />
-                  <span className="press-name">{nameLines(feature.publication)}</span>
+                  {/* One line on the treatment pages (the owner, 21 December 2026). */}
+                  <span className="press-name">{feature.publication}</span>
                   {feature.lead ? <span className="press-lead">{feature.lead}</span> : null}
                   <span className="press-read">
                     {feature.text}
