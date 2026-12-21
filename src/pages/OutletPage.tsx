@@ -719,12 +719,9 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
           <TextSection section={page.scalp} photo={page.scalp.photo} focus={page.scalp.focus} />
         ) : null}
 
-        {/* 9. The homepage's "The KOMO experience" (CareJourney.tsx), the
-            six steps of a visit, as it is there and on Your First Visit. */}
-        <CareJourney />
-
-        {/* 10. The field guide's timing questions, in the homepage's
-            question list (the owner, 18 December 2026). */}
+        {/* 9. The field guide's timing questions, in the homepage's
+            question list (the owner, 18 December 2026), before the
+            six steps (21 December 2026). */}
         {notes ? (
           <div className="op-parts op-parts--questions" id="op-time">
             <QuestionList
@@ -732,6 +729,10 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
             />
           </div>
         ) : null}
+
+        {/* 10. The homepage's "The KOMO experience" (CareJourney.tsx), the
+            six steps of a visit, as it is there and on Your First Visit. */}
+        <CareJourney />
 
         {/* 11. The closing: "Ready to visit" (the field guide's; Before you
             travel on the Chinese site), as the homepage's closing invitation

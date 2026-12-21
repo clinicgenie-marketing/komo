@@ -523,7 +523,7 @@ html[data-palette] .op .care,
     --op-screen: 100svh;
     /* The room above and below a section's content: the treatment pages'
        section spacing, drawn in on short screens so the content fits. */
-    --op-pad: clamp(48px, 8svh, 140px);
+    --op-pad: clamp(40px, 6svh, 80px);
     /* Above it, never less than the header bar's own height, so a section
        brought to the top of the screen starts clear of the bar. */
     --op-top: max(var(--op-pad), calc(var(--header-top) + var(--header-h) + 16px));
@@ -535,16 +535,11 @@ html[data-palette] .op .care,
     --fvi-h: max(var(--op-screen), 600px);
   }
 
-  /* Not the closing invitation: it is as tall as its content, as on every
-     other page (the owner, 10 December 2026). */
-  .op-section,
-  .op .outlets.outlets--single {
-    min-height: var(--op-screen);
-  }
-
-  /* Each section's content centred in its screen. */
+  /* Every section as tall as its content, with the same even room above
+     and below (the owner, 21 December 2026: "a lot of gaps"; until then
+     each was one screen tall, its content centred in it). */
   .op-section {
-    padding-block: var(--op-top) var(--op-pad);
+    padding-block: var(--op-pad);
   }
 
   .op-section:not(.op-split) {
@@ -563,7 +558,7 @@ html[data-palette] .op .care,
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-block: var(--op-top) var(--op-pad);
+    padding-block: var(--op-pad);
   }
 
   .op .outlets--single .outlet-frame {
@@ -723,5 +718,54 @@ html[data-palette] .op .care,
 
   .op-split[data-reveal="in"] .op-side-gallery:not([data-touched]) .op-side-choice:nth-child(3) {
     animation-delay: 0.46s;
+  }
+}
+
+/* ---- The six steps and the close as on Your First Visit (the owner,
+   21 December 2026; first-visit-page.css). ---- */
+/* The six steps: no "01 / 06" counter on the photograph as on Your First Visit (the
+   owner, 21 December 2026). */
+.op .care-chip {
+  display: none;
+}
+
+/* The close's curve without a flat ivory band at the sides; the same
+   ellipse as the site's own rim (index.css .ritual::before: 124% wide, its
+   ends past the screen), so the line meets the edges at a gentle slope (the owner,
+   21 December 2026): the green's top edge is cut in a shallow curve, nothing
+   at the sides, deepest in the middle, straight under the six steps' last
+   photograph. */
+.op .care + .ritual::before {
+  content: none;
+}
+
+.op .care + .ritual {
+  --fvp-rim: clamp(36px, 6vw, 84px);
+  background:
+    var(--closing-shade) 0 0 / 100% var(--closing-h, 100%) no-repeat,
+    var(--closing-image, none) center 0 / var(--closing-size) no-repeat,
+    var(--green);
+  -webkit-mask-image: radial-gradient(62% calc(var(--fvp-rim) * 2) at 50% calc(var(--fvp-rim) * -1), transparent 99.5%, #000 100%);
+  mask-image: radial-gradient(62% calc(var(--fvp-rim) * 2) at 50% calc(var(--fvp-rim) * -1), transparent 99.5%, #000 100%);
+}
+
+/* No ivory at all: the green rises over the photograph's foot, its curved
+   top edge lying on the picture (the owner, 21 December 2026). */
+.op .care + .ritual {
+  margin-top: calc(var(--fvp-rim) * -1);
+  padding-top: calc(var(--ritual-dawn) * 0.9 + clamp(12px, 2svh, 28px) + var(--fvp-rim));
+  position: relative;
+  z-index: 1;
+}
+
+/* The photograph runs on under the green's curve, so the curve lies on the
+   picture, not on ivory. */
+.op {
+  --fvp-rim: clamp(36px, 6vw, 84px);
+}
+
+@media (min-width: 1024px) {
+  .op .care-figure {
+    margin-bottom: calc(var(--fvp-rim) * -1);
   }
 }
