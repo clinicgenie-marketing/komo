@@ -26,8 +26,6 @@ export type VisitPhoto = ImageSlot & {
 
 export const FIRST_VISIT_HEADING = tr("What happens on a first visit?");
 
-const SCALP_IMAGING_HREF = "/about/scalp-imaging/";
-const STRAITS_TIMES_FEATURE_URL: string | null = null;
 
 /** Chapter headings, centred above the carousel, each led by its icon
  *  (decorative; single-colour line art drawn in the heading's colour). */
@@ -56,14 +54,8 @@ export const visitPhotos: VisitPhoto[] = [
     ...images.journey.imaging,
     caption: "Imaging",
     body: "A close scalp analysis lets us see that spot together.",
-    links: [
-      { label: "How Scalp Imaging Works", href: SCALP_IMAGING_HREF },
-      {
-        label: "Read The Straits Times Feature on the KOMO Scan",
-        href: STRAITS_TIMES_FEATURE_URL,
-        external: true,
-      },
-    ],
+    // No links here: the other five steps have none (the owner,
+    // 21 December 2026).
     chapter: "mirror",
   },
   {
