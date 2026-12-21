@@ -568,7 +568,8 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
           lead={hero.lead}
           back={LOCATIONS_BACK}
           aside={<Landmark building={page.building} address={hero.note} />}
-          corner={<LandmarkCursor building={page.building} />}
+          /* No building cursor over the hero (the owner, 21 December
+             2026: "turn off the mouse becoming a round image"). */
           photo={{ image: hero.image, focus: hero.focus }}
         >
           <a className="session-request" {...linkProps(hero.primary.href)}>
