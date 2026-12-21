@@ -1634,39 +1634,67 @@ html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link
   border-image: linear-gradient(var(--warm-ivory) calc(100% - var(--notes-overlap)), transparent 0) fill 0 / 0 / 0 100vw;
 }
 
-/* How do I book?: a eucalyptus sprig at the photograph's lower right, its
-   cut stem tucked behind the photograph, the leaves reaching out over the
-   box (the owner, 21 December 2026). */
-.fvp-notes .photo-beside-photo {
-  grid-area: 1 / 1;
+/* How do I book?: a eucalyptus sprig coming out from the white box's
+   lower right corner, its cut stem tucked behind the box (the owner,
+   21 December 2026). The box makes no stacking context, so the sprig's
+   z-index -1 lies under the box's own ground. */
+.fvp-notes .photo-beside {
   position: relative;
-  z-index: 1;
 }
 
 .fvp-notes-leaf {
-  align-self: end;
-  grid-area: 1 / 1;
+  bottom: 0;
   height: auto;
-  justify-self: end;
   pointer-events: none;
-  /* The cut end of the stem fades away: no straight edge shows. */
-  mask-image: linear-gradient(to right, transparent 8%, #000 42%);
-  translate: 52% 30%;
-  width: clamp(130px, 16vw, 240px);
-  z-index: 0;
-}
-
-.fvp-notes .photo-beside-words {
-  grid-area: 1 / 2;
+  position: absolute;
+  right: 0;
+  translate: 58% 42%;
+  width: clamp(150px, 15vw, 260px);
+  z-index: -1;
 }
 
 @media (max-width: 860px) {
-  .fvp-notes .photo-beside-words {
-    grid-area: 2 / 1;
-  }
-
   .fvp-notes-leaf {
-    translate: 22% 22%;
-    width: clamp(110px, 34vw, 150px);
+    translate: 30% 46%;
+    width: clamp(120px, 36vw, 160px);
   }
+}
+
+/* ---- Landing page order (the owner, 21 December 2026): the offers, the
+   reviews, How do I book?, Find KOMO, the questions, the six steps, the
+   close. Where the green sections now meet the ivory ones they curve, as
+   the offers' own top does (.fvo + .fvp-selector::after). ---- */
+
+/* The offers' foot: the ivory rises into the green in one shallow dome. */
+.fvp .fvp-selector:has(+ .lr) {
+  --rim-depth: clamp(36px, 6vw, 84px);
+  -webkit-mask-image: radial-gradient(62% var(--rim-depth) at 50% 100%, transparent 99%, #000 100%);
+  mask-image: radial-gradient(62% var(--rim-depth) at 50% 100%, transparent 99%, #000 100%);
+  padding-bottom: calc(var(--rim-depth) + clamp(64px, 10svh, 120px));
+}
+
+/* How do I book? no longer runs into the close's curve: no overlap, the
+   ivory to its foot. */
+.fvp .lr + .fvp-notes:not(:has(+ .ritual)) {
+  border-image: linear-gradient(var(--warm-ivory), var(--warm-ivory)) fill 0 / 0 / 0 100vw;
+  margin-bottom: 0;
+  padding-bottom: clamp(56px, 9svh, 112px);
+}
+
+/* The questions' head: the ivory hangs into the green in one shallow dome,
+   with no dark seam above. */
+.fvp .fvp-find + .fvc--ground {
+  --rim-depth: clamp(36px, 6vw, 84px);
+  -webkit-mask-image: radial-gradient(62% var(--rim-depth) at 50% 0, transparent 99%, #000 100%);
+  background:
+    var(--closing-shade) 0 0 / 100% 100% no-repeat,
+    var(--closing-image, none) center / cover no-repeat,
+    var(--green);
+  mask-image: radial-gradient(62% var(--rim-depth) at 50% 0, transparent 99%, #000 100%);
+  padding-top: calc(var(--rim-depth) + clamp(48px, 8svh, 96px));
+}
+
+/* The sprig never widens the page on a phone. */
+.fvp-notes {
+  overflow-x: clip;
 }

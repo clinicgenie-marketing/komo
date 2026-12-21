@@ -443,14 +443,6 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
           </div>
         </section>
 
-        <ConsideredCare copy={guide.questions} ground={mediaUrl(TRIALS_GROUND, 1672, 1)} />
-
-        <CareJourney />
-
-        {/* Find KOMO in Singapore: the homepage's locations section, the
-            same on every page (the owner, 18 December 2026). */}
-        <FindKomo className="fvp-find" />
-
         {/* What guests say: the homepage's reviews by outlet, in place of
             the Orchard rating (the owner, 21 December 2026). */}
         <LocationReviews />
@@ -497,6 +489,14 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
             );
           })}
         </div>
+
+        {/* Find KOMO in Singapore: the homepage's locations section, the
+            same on every page (the owner, 18 December 2026). */}
+        <FindKomo className="fvp-find" />
+
+        <ConsideredCare copy={guide.questions} ground={mediaUrl(TRIALS_GROUND, 1672, 1)} />
+
+        <CareJourney />
 
         {/* The close, in the Final Ritual's own markup and motion (as its
             invitation draws it), with "Still deciding?" after the action. */}
