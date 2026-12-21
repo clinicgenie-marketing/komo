@@ -220,3 +220,18 @@
     translate: 0 12px;
   }
 }
+
+/* With the photographs gone, the title and lead sit midway between the
+   header's logo and the green curve below (the owner, 21 December 2026):
+   the space above matches the space below plus the curve's dip. */
+.fvo {
+  --fvo-gap: clamp(56px, 10svh, 120px);
+  padding-top: calc(var(--header-top) + var(--header-h) + var(--fvo-gap) + clamp(36px, 6vw, 84px));
+  padding-bottom: var(--fvo-gap);
+}
+
+@media (max-width: 600px) {
+  .fvo {
+    --fvo-gap: 48px;
+  }
+}
