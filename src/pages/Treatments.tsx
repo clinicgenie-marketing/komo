@@ -14,10 +14,10 @@
  * ------------------------------------------------------------------------- */
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
-import { LeafGround } from "@/components/LeafGround";
 import { linkProps } from "@/content/routes";
 import { treatmentsPage as page } from "@/content/treatmentsPage";
 import { PageHero } from "@/components/PageHero";
+import { Motif } from "@/components/Motif";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
@@ -46,9 +46,12 @@ export function TreatmentsPage() {
         <TreatmentCollection />
 
         {/* D. Help choosing */}
-        <section className="tp-deciding has-leaf-ground" aria-labelledby="tp-deciding-heading">
-          <LeafGround image={7} />
+        {/* A rounded box, not the full width: the press box's soft sage,
+            corners and faint stems (the owner, 21 December 2026). */}
+        <section className="tp-deciding" aria-labelledby="tp-deciding-heading">
           <div className="tp-deciding-inner">
+            <Motif name="leaves" className="press-stem press-stem-left" />
+            <Motif name="corner" className="press-stem press-stem-right" />
             <h2 className="tp-section-title" id="tp-deciding-heading">
               {page.deciding.heading}
             </h2>

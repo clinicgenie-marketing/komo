@@ -109,18 +109,30 @@
 }
 
 /* ---- D. Help choosing ---- */
+/* A rounded box on the page's ground, not the full width (the owner,
+   21 December 2026): the press box's soft sage, large rounded corners and
+   faint stems in two corners (index.css, .press-panel, .press-stem). */
 .tp-deciding {
-  background: var(--sage-soft);
-  padding: clamp(48px, 9vh, 96px) var(--pad);
+  padding: clamp(24px, 4vh, 48px) var(--pad);
 }
 
 .tp-deciding-inner {
   align-items: center;
+  background: var(--color-muted);
+  border-radius: clamp(20px, 2.4vw, 32px);
   display: flex;
   flex-direction: column;
+  isolation: isolate;
   margin-inline: auto;
-  max-width: 640px;
+  max-width: 960px;
+  overflow: hidden;
+  padding: clamp(40px, 6vh, 68px) clamp(20px, 4vw, 64px) clamp(40px, 6vh, 64px);
+  position: relative;
   text-align: center;
+}
+
+.tp-deciding-inner > :not(.press-stem) {
+  max-width: 640px;
 }
 
 .tp-section-title {
