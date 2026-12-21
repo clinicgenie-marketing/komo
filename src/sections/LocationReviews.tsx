@@ -30,13 +30,16 @@ export function LocationReviews() {
       <ul className="lr-grid">
         {locationReviews.map((place) => (
           <li key={place.name} className={`review-card lr-card${place.soon ? " lr-card--soon" : ""}`}>
-            <img
-              className="lr-photo"
-              {...responsive(place.photo.src, "(max-width: 900px) 92vw, 400px")}
-              alt={place.photo.alt}
-              loading="lazy"
-              decoding="async"
-            />
+            <div className="lr-frame">
+              <img
+                className="lr-photo"
+                {...responsive(place.photo.src, place.zoom ? "(max-width: 900px) 100vw, 600px" : "(max-width: 900px) 92vw, 400px")}
+                alt={place.photo.alt}
+                loading="lazy"
+                decoding="async"
+                style={place.zoom ? { transform: `scale(${place.zoom})`, transformOrigin: place.origin } : undefined}
+              />
+            </div>
             <div className="lr-body">
               <h3 className="lr-name">{place.name}</h3>
               {place.rating ? (

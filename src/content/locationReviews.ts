@@ -17,6 +17,9 @@ import { tr } from "@/content/i18n";
 export type LocationReview = {
   name: string;
   photo: ImageSlot;
+  /** Enlarges the photograph about `origin` inside its frame. */
+  zoom?: number;
+  origin?: string;
   rating?: { score: number; count: string };
   review?: { name: string; score: number; quote: string };
   link?: { label: string; href: string };
@@ -48,6 +51,10 @@ export const locationReviews: LocationReview[] = [
   {
     name: "One Holland Village",
     photo: images.outlets.hollandVillage,
+    // Close on the storefront, no white wall either side (the owner,
+    // 21 December 2026).
+    zoom: 1.42,
+    origin: "52% 62%",
     rating: { score: 5, count: tr("63 Google reviews") },
     review: {
       name: "Reiya Ing",

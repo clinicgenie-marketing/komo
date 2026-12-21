@@ -30,6 +30,10 @@
   padding: 0;
 }
 
+.lr-frame {
+  overflow: hidden;
+}
+
 .lr-photo {
   aspect-ratio: 16 / 10;
   display: block;
