@@ -2607,3 +2607,95 @@
     translate: -50% 0;
   }
 }
+
+/* ---- Our team, as the homepage hero (the owner, 21 December 2026): the
+   team to the right, the photograph's left edge dissolving into the page's
+   cream with the hero's soft white wash over it, and the words on the left
+   in the page's own colours. No glass. ---- */
+.abt-team-photo {
+  background: var(--warm-ivory) !important;
+}
+
+.abt-team-copy {
+  /* The page's own inks again (the earlier light words are undone). */
+  --h2-ink: inherit;
+  --eyebrow-ink: inherit;
+  --olive: inherit;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  text-align: left;
+}
+
+#main.abt .abt-team-copy .abt-eyebrow {
+  color: var(--eyebrow-ink);
+}
+
+#main.abt .abt-team-copy .abt-title {
+  color: var(--h2-ink);
+}
+
+#main.abt .abt-team-copy .abt-body {
+  color: var(--body-text);
+  margin-inline: 0;
+}
+
+@media (min-width: 1024px) {
+  /* The photograph in the right 68%, its left third fading to cream. */
+  .abt-team-photo img {
+    inset: 0 0 0 auto;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 34%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 34%);
+    object-position: 58% 30%;
+    position: absolute;
+    width: 68%;
+  }
+
+  /* The hero's white wash (palette-ivory.css, .hero-shade). */
+  .abt-team-photo::before {
+    background: radial-gradient(
+      ellipse 60% 80% at 0% 66%,
+      rgb(from var(--warm-ivory) r g b / 0.62) 0%,
+      rgb(from var(--warm-ivory) r g b / 0.4) 42%,
+      rgb(from var(--warm-ivory) r g b / 0) 100%
+    );
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+  }
+
+  .abt-team-copy {
+    left: max(var(--pad), calc((100% - var(--abt-max)) / 2));
+    max-width: min(26rem, 27%);
+    top: 50%;
+    translate: 0 -50%;
+    width: auto;
+  }
+}
+
+/* Phones and tablets: the photograph whole, fading into cream at its foot,
+   the words beneath it. */
+@media (max-width: 1023px) {
+  .abt-team-photo img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  }
+
+  .abt-team-copy {
+    bottom: auto;
+    left: auto;
+    margin: clamp(8px, 2vh, 20px) auto 0;
+    max-width: none;
+    padding: 0 var(--pad);
+    position: relative;
+    top: auto;
+    translate: none;
+    width: auto;
+  }
+}
