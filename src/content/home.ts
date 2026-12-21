@@ -147,15 +147,15 @@ export const home = {
     /** The guide's sentence in its two parts (the owner, 18 December
         2026): each publication, what to read there, and its article
         (press.ts). */
+    /** "Read about" on its own line, the treatment's name beneath (the
+        owner, 21 December 2026); each a link to the article (press.ts). */
+    readAbout: "Read about",
     features: [
-      { publication: "Harper’s BAZAAR Singapore", text: "Read about Waterfall Head Spa" },
-      { publication: "Vogue Singapore", text: "Read about Advanced Scalp Care" },
-      // The other two features on file (press.ts), so the homepage shows
-      // all four publications (the owner, 21 December 2026). Treatment
-      // names as each article gives them.
-      { publication: "GRAZIA Singapore", text: "Read about Hair Fortifying Treatment" },
-      { publication: "The Singapore Women’s Weekly", text: "Read about Meridian Hydro Restoring Scalp SPA" },
-    ] as { publication: string; text: string; placeholder?: true }[],
+      { publication: "Harper’s BAZAAR Singapore", title: "Waterfall Head Spa" },
+      { publication: "Vogue Singapore", title: "Advanced Scalp Care" },
+      { publication: "GRAZIA Singapore", title: "Hair Fortifying Treatment" },
+      { publication: "The Singapore Women’s Weekly", title: "Meridian Hydro Restoring Scalp SPA" },
+    ],
   },
 
   outlets: {

@@ -21,6 +21,7 @@ const ArticleImage = ({ publication }: { publication: string }) => {
   if (!image)
     return <PhotoPlaceholder className="press-photo" ratio="941 / 1672" label="Article image" />;
   return (
+    <span className="press-photo-frame">
     <img
       className="press-photo"
       {...responsive(image, "(max-width: 760px) 40vw, 180px")}
@@ -30,6 +31,7 @@ const ArticleImage = ({ publication }: { publication: string }) => {
       loading="lazy"
       decoding="async"
     />
+    </span>
   );
 };
 
@@ -37,6 +39,20 @@ const ArticleImage = ({ publication }: { publication: string }) => {
     (the owner, 21 December 2026): the photographed fern the homepage's
     "A closer look" section uses. */
 const fern = { backgroundImage: `url("${mediaUrl("/images/backgrounds/leaf-ground-09.png", 1672, 1)}")` };
+
+/** Vogue and GRAZIA with "Singapore" on its own line (the owner, 21
+    December 2026). */
+const nameLines = (publication: string) => {
+  const match = /^(Vogue|GRAZIA) Singapore$/.exec(publication);
+  if (!match) return publication;
+  return (
+    <>
+      {match[1]}
+      <br />
+      Singapore
+    </>
+  );
+};
 
 /** A publication's article (press.ts). */
 const articleOf = (publication: string) =>
@@ -60,7 +76,6 @@ export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
           </h2>
           <ul className="press-list press-list--pair press-list--one">
             <li>
-              <ArticleImage publication={feature.publication} />
               {feature.placeholder ? (
                 // No article yet: a marked stand-in, no link.
                 <div className="press-item press-item--placeholder">
@@ -74,7 +89,8 @@ export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span className="press-name">{feature.publication}</span>
+                  <ArticleImage publication={feature.publication} />
+                  <span className="press-name">{nameLines(feature.publication)}</span>
                   {feature.lead ? <span className="press-lead">{feature.lead}</span> : null}
                   <span className="press-read">
                     {feature.text}
@@ -105,27 +121,21 @@ export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
             Chinese: the list as before. */}
         {PHASE1_HOME ? (
           <ul className="press-list press-list--four">
-            {home.press.features.map((item, index) => (
-              <li key={`${item.publication}-${index}`}>
-                <ArticleImage publication={item.publication} />
-                {item.placeholder ? (
-                  <div className="press-item press-item--placeholder">
-                    <span className="press-name">{item.publication}</span>
-                    <span className="press-lead">{item.text}</span>
-                  </div>
-                ) : (
-                  <a
-                    className="press-item"
-                    href={articleOf(item.publication)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="press-name">{item.publication}</span>
-                    <span className="press-read">
-                      {item.text}
-                    </span>
-                  </a>
-                )}
+            {home.press.features.map((item) => (
+              <li key={item.publication}>
+                <a
+                  className="press-item"
+                  href={articleOf(item.publication)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <ArticleImage publication={item.publication} />
+                  <span className="press-name">{nameLines(item.publication)}</span>
+                  <span className="press-read">
+                    <span className="press-read-lead">{home.press.readAbout}</span>
+                    <span className="press-read-title">{item.title}</span>
+                  </span>
+                </a>
               </li>
             ))}
           </ul>
