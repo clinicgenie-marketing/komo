@@ -2348,4 +2348,22 @@ export default {
     "预约页面打不开怎么办？",
   "Send us a WhatsApp message with your preferred outlet and treatment. Our team can help you with the next steps.":
     "请通过 WhatsApp 告诉我们您想去的门店与护理，团队会协助您完成后续步骤。",
+  "KOMO around the world":
+    "KOMO 遍布世界",
+  "KOMO cares for scalps and hair in five countries, from Brazil to Southeast Asia. In Singapore, you’ll find us at LANDMARK Orchard and One Holland Village.":
+    "从巴西到东南亚，KOMO 在五个国家呵护头皮与秀发。在新加坡，您可以在 LANDMARK Orchard 与 One Holland Village 找到我们。",
+  "Malaysia":
+    "马来西亚",
+  "Thailand":
+    "泰国",
+  "Indonesia":
+    "印度尼西亚",
+  "Brazil":
+    "巴西",
+  "Our studios at LANDMARK Orchard and One Holland Village.":
+    "我们位于 LANDMARK Orchard 与 One Holland Village 的门店。",
+  "Part of the KOMO family in Southeast Asia.":
+    "东南亚的 KOMO 大家庭成员。",
+  "Part of the KOMO family in South America.":
+    "南美洲的 KOMO 大家庭成员。",
 } as Record<string, string>;

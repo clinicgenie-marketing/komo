@@ -101,6 +101,7 @@ import { mediaColor, mediaEntry, mediaUrl, responsive } from "@/lib/media";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { Outlets } from "@/sections/Outlets";
 import { FindKomo } from "@/sections/FindKomo";
+import { KomoGlobe } from "@/sections/KomoGlobe";
 import { isZh, tr } from "@/content/i18n";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
@@ -1142,6 +1143,10 @@ export function AboutPage() {
             December 2026). Great World stays off: its notice is the
             Locations page's alone (field guide). */}
         <FindKomo className="abt-find" />
+
+        {/* KOMO around the world: the globe, before the close (the owner,
+            21 December 2026; src/sections/KomoGlobe.tsx). */}
+        <KomoGlobe className="abt-globe" />
 
         {/* The shared Final Ritual, as on the other pages: with the footer
             beneath it, one continuous botanical ground (FinalRitual.tsx). */}

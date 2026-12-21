@@ -1,0 +1,231 @@
+/* ---- KOMO around the world (src/sections/KomoGlobe.tsx; the owner,
+   21 December 2026): after Find KOMO, before the close. On Find KOMO's
+   soft white, so the two read as one ground; the globe's own surface is
+   that white too, so only its dotted lands show, as on the owner's map. ---- */
+.kg {
+  background: var(--soft-cream);
+  overflow: hidden;
+  padding: clamp(64px, 10svh, 120px) var(--pad) clamp(72px, 11svh, 128px);
+  text-align: center;
+}
+
+.kg-head {
+  margin-inline: auto;
+  max-width: 40em;
+}
+
+.kg-head .abt-body {
+  margin-inline: auto;
+}
+
+/* The globe: square, as wide as the column allows. Sideways drags turn it;
+   up and down still scroll the page on a phone. */
+.kg-stage {
+  --kg-s: 1;
+  aspect-ratio: 1;
+  cursor: grab;
+  margin: clamp(8px, 2vh, 24px) auto 0;
+  /* Short enough that the globe and the countries beneath share a screen. */
+  max-width: min(680px, 64svh);
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  width: 100%;
+}
+
+.kg-stage[data-dragging] {
+  cursor: grabbing;
+}
+
+.kg-canvas {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+/* A country: a point on the globe (placed by the script), its pin, and its
+   name out on a fine line. */
+.kg-place {
+  height: 0;
+  position: absolute;
+  transition:
+    opacity 0.35s ease,
+    visibility 0s linear 0s;
+  width: 0;
+  z-index: 1;
+}
+
+.kg-place[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    visibility 0s linear 0.25s;
+  visibility: hidden;
+}
+
+.kg-place[data-active] {
+  z-index: 2;
+}
+
+.kg-leader {
+  background: var(--accent-botanical);
+  height: 1px;
+  left: 0;
+  position: absolute;
+  rotate: var(--angle);
+  top: 0;
+  transform-origin: 0 50%;
+  width: calc(var(--len) * var(--kg-s) * 1px);
+}
+
+.kg-pin,
+.kg-label {
+  -webkit-tap-highlight-color: transparent;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  position: absolute;
+}
+
+/* The pin's point on the place. */
+.kg-pin {
+  height: 30px;
+  left: 0;
+  top: 0;
+  transform-origin: 50% 100%;
+  transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  translate: -50% -100%;
+  width: 24px;
+}
+
+.kg-pin svg {
+  display: block;
+  filter: drop-shadow(0 4px 6px rgb(39 63 49 / 0.22));
+  height: 100%;
+  width: 100%;
+}
+
+.kg-pin path {
+  fill: var(--green);
+}
+
+.kg-pin circle {
+  fill: var(--soft-cream);
+}
+
+.kg-place:not([data-active]) .kg-pin {
+  scale: 0.72;
+}
+
+.kg-place:not([data-active]) .kg-pin:hover {
+  scale: 0.86;
+}
+
+/* The name, where its line ends: the owner's map's green capitals. */
+.kg-label {
+  background: var(--soft-cream);
+  border-radius: 999px;
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(11px, 1vw, 13px);
+  font-weight: 700;
+  left: calc(var(--dx) * var(--kg-s) * 1px);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  padding: 7px 11px;
+  text-transform: uppercase;
+  top: calc(var(--dy) * var(--kg-s) * 1px);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+  translate: -50% -50%;
+  white-space: nowrap;
+}
+
+.kg-place[data-active] .kg-label {
+  background: var(--green);
+  color: var(--soft-cream);
+}
+
+.kg-label:focus-visible,
+.kg-pin:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* The countries as buttons beneath: the way in for a keyboard or a screen
+   reader, and the one chosen. */
+.kg-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  list-style: none;
+  margin: clamp(12px, 2vh, 24px) auto 0;
+  max-width: 40em;
+  padding: 0;
+}
+
+.kg-chip {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--green) 28%, transparent);
+  border-radius: 999px;
+  color: var(--green);
+  cursor: pointer;
+  font-size: 15px;
+  min-height: 44px;
+  padding: 10px 20px;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.kg-chip:hover {
+  border-color: var(--green);
+}
+
+.kg-chip[aria-pressed="true"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--soft-cream);
+}
+
+.kg-chip:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.kg-caption {
+  color: var(--body-text, var(--charcoal));
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: var(--leading-copy, 1.6);
+  margin: clamp(16px, 2.4vh, 24px) auto 0;
+  max-width: 34em;
+  min-height: 1.6em;
+  text-wrap: pretty;
+}
+
+.kg-caption-name {
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* The green close beneath takes this soft white above its curve, as it
+   does under Find KOMO (find-komo.css). */
+.kg + .ritual {
+  --ritual-mist: var(--soft-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kg-place,
+  .kg-place[data-hidden],
+  .kg-pin,
+  .kg-label,
+  .kg-chip {
+    transition: none;
+  }
+}
