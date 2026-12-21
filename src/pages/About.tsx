@@ -125,7 +125,7 @@ const DOT_GAP = 24;
 
 /** The Living Circle's line: how far from a portrait's edge its dot
     sits, in px. */
-const ORBIT_DOT_GAP = 16;
+const ORBIT_DOT_GAP = 12;
 
 // The waves here (under the pillars, under the two details) are the site's
 // main curve with its dots (TrialCollection.tsx): this page's pillars are
@@ -374,6 +374,7 @@ type Orbit = {
   rx: number;
   ry: number;
   dots: { x: number; y: number }[];
+  portraits: { x: number; y: number; r: number }[];
 };
 
 /**
@@ -409,7 +410,7 @@ function orbitFor(
     }
     return at;
   });
-  return { width, height, cx, cy, rx, ry, dots };
+  return { width, height, cx, cy, rx, ry, dots, portraits };
 }
 
 /**
@@ -595,16 +596,29 @@ function Pillars({
               `A${orbit.rx} ${orbit.ry} 0 1 1 ${orbit.cx - orbit.rx} ${orbit.cy}`
             }
           />
-          {orbit.dots.map((dot, index) => (
-            <circle
-              key={pillars[index].id}
-              className="abt-orbit-dot"
-              cx={dot.x}
-              cy={dot.y}
-              r={CURVE_DOT}
-              style={{ "--i": index } as CSSProperties}
-            />
-          ))}
+          {/* An arrowhead beside each portrait, along the line and
+              pointing at it (the owner, 21 December 2026: "arrows,
+              pointing to each other image"). */}
+          {orbit.dots.map((dot, index) => {
+            const portrait = orbit.portraits[index];
+            // The line's direction here, turned towards the portrait.
+            let tx = -(dot.y - orbit.cy);
+            let ty = dot.x - orbit.cx;
+            if (tx * (portrait.x - dot.x) + ty * (portrait.y - dot.y) < 0) {
+              tx = -tx;
+              ty = -ty;
+            }
+            const angle = (Math.atan2(ty, tx) * 180) / Math.PI;
+            return (
+              <g key={pillars[index].id} transform={`translate(${dot.x} ${dot.y}) rotate(${angle})`}>
+                <path
+                  className="abt-orbit-dot abt-orbit-arrow"
+                  d="M-7 -5L0 0L-7 5"
+                  style={{ "--i": index } as CSSProperties}
+                />
+              </g>
+            );
+          })}
         </svg>
       ) : null}
       <div className="abt-pillars-waves" aria-hidden="true">

@@ -2301,3 +2301,13 @@
   margin-top: 8px;
 }
 
+
+/* The Living Circle's arrowheads (in place of its dots): open, in the
+   line's own colour, a little firmer than the line. */
+.abt-orbit-arrow {
+  fill: none;
+  stroke: var(--accent-eucalyptus);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
