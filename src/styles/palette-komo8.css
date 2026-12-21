@@ -3,10 +3,9 @@
  * reduced to the seven of the original KOMO website plus Warm Cream from the
  * KOMO Brand Overview; see instructions/brand/KOMO_COLOUR_STYLE_GUIDE.md.
  *
- * On trial on the homepage first (English and Chinese: data-colours="komo8"
- * on <html> in index.html and zh/index.html). Any page can preview it with
- * ?colours=komo8; ?colours=current shows the earlier colours. Once approved,
- * the attribute goes on every page.
+ * On every page (data-colours="komo8" on <html> in each page's HTML; the
+ * owner, 21 December 2026). Temporarily, the faint dot at the foot of the
+ * footer (src/lib/colours.ts) swaps back to the earlier colours for review.
  *
  * Colour only. It re-points the palette's tokens (palette-ivory.css), so
  * every rule that already reads them follows. Decorative lines may use the

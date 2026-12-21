@@ -24,7 +24,9 @@
 import { SocialLinks } from "@/components/SocialLinks";
 import { PHASE1_HOME } from "@/content/home";
 import { FollowKomo } from "@/sections/HomeGuide";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { currentColours, setColours, type Colours } from "@/lib/colours";
+import { isZh } from "@/content/i18n";
 import { BackToTop } from "@/components/BackToTop";
 import { Motif } from "@/components/Motif";
 import { PREVIEW_LINKS, sharedLinkProps } from "@/content/routes";
@@ -157,10 +159,43 @@ export function SiteFooter() {
               </a>
             </span>
           </p>
+          <ColourSwitch />
         </div>
       </div>
       <BackToTop />
     </footer>
     </>
+  );
+}
+
+/**
+ * TEMPORARY (the owner, 21 December 2026): a faint dot at the very foot of
+ * the footer that swaps between the eight KOMO colours and the earlier ones,
+ * for review. Remove it, with src/lib/colours.ts, for the final version.
+ */
+function ColourSwitch() {
+  const [colours, setState] = useState<Colours>(() =>
+    typeof document === "undefined" ? "komo8" : currentColours(),
+  );
+  const next: Colours = colours === "komo8" ? "current" : "komo8";
+  const label = isZh
+    ? next === "current"
+      ? "改用之前的颜色"
+      : "改用新的 KOMO 颜色"
+    : next === "current"
+      ? "Show the earlier colours"
+      : "Show the new KOMO colours";
+  return (
+    <button
+      type="button"
+      className="footer-colour-switch"
+      data-colours={colours}
+      aria-label={label}
+      title={label}
+      onClick={() => {
+        setColours(next);
+        setState(next);
+      }}
+    />
   );
 }

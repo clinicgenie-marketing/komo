@@ -10775,3 +10775,44 @@ html[data-closing] .site-footer.site-footer {
     font-size: 15px;
   }
 }
+
+/* TEMPORARY (the owner, 21 December 2026): the hidden colour switch, a faint
+   dot centred under the footer's last line (src/sections/Footer.tsx,
+   ColourSwitch). Half new colours, half earlier. Remove with it. */
+.footer-base {
+  position: relative;
+}
+
+.footer-colour-switch {
+  -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(90deg, #576651 50%, #5f6e5c 50%);
+  border: 1px solid rgb(from var(--soft-cream, var(--cream)) r g b / 0.35);
+  border-radius: 50%;
+  bottom: -22px;
+  cursor: pointer;
+  height: 10px;
+  left: 50%;
+  opacity: 0.35;
+  padding: 0;
+  position: absolute;
+  transition: opacity 0.3s ease;
+  translate: -50% 0;
+  width: 10px;
+}
+
+.footer-colour-switch::before {
+  /* A larger, invisible target for a finger. */
+  content: "";
+  inset: -12px;
+  position: absolute;
+}
+
+.footer-colour-switch:hover,
+.footer-colour-switch:focus-visible {
+  opacity: 1;
+}
+
+.footer-colour-switch:focus-visible {
+  outline: 2px solid var(--soft-cream, var(--cream));
+  outline-offset: 3px;
+}

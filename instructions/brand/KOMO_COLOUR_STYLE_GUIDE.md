@@ -5,9 +5,11 @@
 **Status:** Implemented in `src/styles/palette-ivory.css` (the live palette)  
 **Supersedes:** the photograph-informed Botanical Harmony values (2 December 2026) and the 8 December photo-sampled heading and selection colours. All other established design decisions remain unchanged.
 
-## 0. On trial: the eight KOMO colours (21 December 2026)
+## 0. The eight KOMO colours (21 December 2026): the live palette
 
-The owner has reduced the palette to eight colours: the seven of the original KOMO website plus Warm Cream from the Brand Overview. They are on trial on the **homepage only** (English and Chinese) through `src/styles/palette-komo8.css` (`<html data-colours="komo8">`). Any page previews them with `?colours=komo8`; `?colours=current` shows the colours below. Once approved, put the attribute on every page and fold this section into the rest of the guide.
+The owner has reduced the palette to eight colours: the seven of the original KOMO website plus Warm Cream from the Brand Overview. They are on **every page** (English and Chinese) through `src/styles/palette-komo8.css` (`<html data-colours="komo8">` in each page's HTML). The sections below describe the earlier colours, which the eight re-point.
+
+**Temporary, for review:** a faint dot centred under the footer's last line (`ColourSwitch` in `src/sections/Footer.tsx`, styles at the end of `src/index.css`) swaps to the earlier colours and back, remembered in the browser (`src/lib/colours.ts`; also `?colours=current` / `?colours=komo8`). Remove all three for the final version.
 
 | Colour | HEX | Website role | Tokens it takes over |
 |---|---|---|---|
