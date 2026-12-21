@@ -57,7 +57,7 @@ export function IndividualTreatmentPage({ page }: { page: IndividualTreatment })
     comparison: page.comparison ? (
       <TreatmentComparison key="comparison" section={page.comparison} />
     ) : null,
-    visit: <TreatmentVisit key="visit" />,
+    visit: <TreatmentVisit key="visit" id={page.id} />,
   };
   return (
     <LazyMotion features={domAnimation} strict>

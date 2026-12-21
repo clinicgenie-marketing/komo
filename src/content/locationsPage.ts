@@ -338,7 +338,7 @@ export const locationsPage = {
         id: "loc-orchard-reviews",
         heading: "What guests say about KOMO Orchard",
         score: 4.9,
-        count: "534 Google reviews",
+        count: "543 Google reviews",
         link: { label: "Read Orchard reviews on Google", href: ORCHARD_REVIEWS_URL, external: true },
       },
       // The guide's "River City is coming soon", named Great World.

@@ -375,10 +375,10 @@ const guideCopy = {
     {
       // "KOMO Orchard" (the owner, 18 December 2026); One Holland Village
       // shows no score. The rating as on the homepage: 4.9, the stars,
-      // (534 Google reviews), itself the link to the reviews.
+      // (543 Google reviews), itself the link to the reviews.
       heading: "What guests say about KOMO Orchard",
       body: [],
-      rating: { score: 4.9, count: "534 Google reviews" },
+      rating: { score: 4.9, count: "543 Google reviews" },
       link: {
         label: "Read LANDMARK Orchard reviews on Google",
         // The Orchard listing on Google Maps until its own reviews link is

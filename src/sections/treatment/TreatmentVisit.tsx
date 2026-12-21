@@ -3,7 +3,9 @@
  * all four treatment pages and drawn with the site's own parts (the owner,
  * 19 December 2026: "format consistency"):
  *
- *   KOMO in the press        the homepage's press box (MediaMentions)
+ *   In the press             the homepage's press box (MediaMentions) with
+ *                            the one feature about this treatment, where
+ *                            the field guide has one (Waterfall, Advanced)
  *   How much time?           photograph beside the words (PhotoBeside, as
  *                            First Visit's How do I book?)
  *   What guests say          the Orchard rating (GuestRating, as First Visit)
@@ -13,7 +15,7 @@
  *
  * Words: src/content/individualTreatments.ts (VISIT_TIME, VISIT_RATING).
  * ------------------------------------------------------------------------- */
-import { VISIT_RATING, VISIT_TIME } from "@/content/individualTreatments";
+import { TREATMENT_PRESS, VISIT_RATING, VISIT_TIME } from "@/content/individualTreatments";
 import { FindKomo } from "@/sections/FindKomo";
 import { GuestRating, PhotoBeside } from "@/sections/GuideParts";
 import { MediaMentions } from "@/sections/MediaMentions";
@@ -22,12 +24,15 @@ import { ReviewCardBody, shownReviews } from "@/sections/Reviews";
 /** Three of the homepage's Google reviews (the owner, 19 December 2026). */
 const QUOTES = shownReviews.slice(0, 3);
 
-export function TreatmentVisit() {
+export function TreatmentVisit({ id }: { id: string }) {
+  const press = TREATMENT_PRESS[id];
   return (
     <>
-      <div className="tt-visit-press">
-        <MediaMentions />
-      </div>
+      {press ? (
+        <div className="tt-visit-press">
+          <MediaMentions feature={press} />
+        </div>
+      ) : null}
       <div className="tt-visit-notes">
         <PhotoBeside
           heading={VISIT_TIME.heading}

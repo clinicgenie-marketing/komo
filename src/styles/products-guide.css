@@ -1,0 +1,8 @@
+/* /products-and-ingredients/ (W18, src/pages/ProductsAndIngredients.tsx):
+   the guide's parts after the split hero, spaced as Locations' (.loc-parts),
+   then Find KOMO. */
+.prd-parts {
+  display: grid;
+  gap: clamp(56px, 10vh, 104px);
+  padding: clamp(56px, 9vh, 104px) var(--pad) clamp(40px, 6vh, 72px);
+}

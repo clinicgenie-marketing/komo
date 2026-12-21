@@ -389,3 +389,53 @@
   position: relative;
   z-index: 1;
 }
+
+/* The opening's two entrance photographs (the field guide, W14), under the
+   words: the storefronts side by side, each named beneath, each its
+   outlet's page. */
+.loc-entrances {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: clamp(18px, 3vh, 28px) 0 clamp(20px, 3vh, 28px);
+  max-width: 460px;
+  padding: 0;
+}
+
+.loc-entrances a {
+  color: inherit;
+  display: grid;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.loc-entrance-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  display: block;
+  overflow: hidden;
+}
+
+.loc-entrance-photo img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 100%;
+}
+
+.loc-entrances a:is(:hover, :focus-visible) .loc-entrance-photo img {
+  transform: scale(1.04);
+}
+
+.loc-entrance-name {
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loc-entrance-photo img {
+    transition: none;
+  }
+}

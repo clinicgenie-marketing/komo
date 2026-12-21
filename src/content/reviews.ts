@@ -15,8 +15,13 @@ export const REVIEWS_HEADING = tr("Hear from our customers");
 
 export const GOOGLE_LINK_LABEL = tr("Read more reviews on Google");
 
-/** The verified Orchard Google listing. UNCONFIRMED: not supplied yet. */
-export const ORCHARD_GOOGLE_REVIEWS_URL: string | null = null;
+/** The Orchard Google listing (supplied by the owner, 21 December 2026:
+    KOMO Scalp Wellness Landmark Orchard, 4.9 from 543 reviews that day). */
+export const ORCHARD_GOOGLE_REVIEWS_URL: string | null = "https://share.google/ZlOwWHkFemJeewhxS";
+/** The One Holland Village Google listing (supplied by the owner, 21
+    December 2026: KOMO Scalp Wellness Holland Village, 5.0 from 62 reviews
+    that day). Its own listing, so its own score: never Orchard's. */
+export const HOLLAND_VILLAGE_GOOGLE_REVIEWS_URL = "https://share.google/RY86HJP88htkirJJG";
 
 export type GoogleReview = {
   id: string;

@@ -13,7 +13,8 @@
 
 /* With addresses under the names, the three outlets spread wider. */
 .outlets:has(.outlet-tab-address) .outlet-tabs {
-  max-width: 1280px;
+  /* Two outlets: close enough to read as a pair over the photograph. */
+  max-width: 880px;
 }
 
 .outlet-tab-address {

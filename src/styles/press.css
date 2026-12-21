@@ -35,3 +35,16 @@
 .press-item:is(:hover, :focus-visible) .press-read {
   border-color: currentColor;
 }
+
+/* One treatment's feature (the treatment pages, after the field guide):
+   one part, centred, its sentence before the link. */
+.press .press-list--one {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 560px;
+}
+
+.press-lead {
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}

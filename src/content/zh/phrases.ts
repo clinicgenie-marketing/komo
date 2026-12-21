@@ -1624,8 +1624,8 @@ export default {
     "通过 WhatsApp 咨询",
   "What guests say about KOMO Orchard":
     "顾客对 KOMO Orchard 的评价",
-  "534 Google reviews":
-    "534 条 Google 评价",
+  "543 Google reviews":
+    "543 条 Google 评价",
   "Read Orchard reviews on Google":
     "在 Google 查看 Orchard 的评价",
   "Great World is coming soon":
@@ -2018,4 +2018,64 @@ export default {
     "选择门店与护理，然后预约到访。",
   "Photo to come:":
     "照片待补：",
+  "Monday to Friday, 10.30am to 9pm.\nSaturday and Sunday, 10am to 7pm.":
+    "周一至周五，上午 10:30 至晚上 9:00。\n周六与周日，上午 10:00 至晚上 7:00。",
+  "Monday to Friday, 10.30am to 8.30pm.\nSaturday and Sunday, 10am to 7pm.":
+    "周一至周五，上午 10:30 至晚上 8:30。\n周六与周日，上午 10:00 至晚上 7:00。",
+  "Call 8087 7376":
+    "致电 8087 7376",
+  "Call 8275 9988":
+    "致电 8275 9988",
+  "What guests say about KOMO Holland Village":
+    "顾客对 KOMO Holland Village 的评价",
+  "62 Google reviews":
+    "62 条 Google 评价",
+  "Read Holland Village reviews on Google":
+    "在 Google 查看 Holland Village 的评价",
+  "KOMO products and ingredients":
+    "KOMO 产品与成分",
+  "What did your therapist use at the basin? Start with the name on the bottle. The same brand can appear on a shampoo, conditioner and scalp essence, each with different directions.":
+    "护理师在洗发台用了什么？先从瓶身上的名称看起。同一品牌可能同时有洗发露、护发素和头皮精华，各自的用法不同。",
+  "Explore scalp care":
+    "了解头皮护理",
+  "A closer look at Scalp Oil Balancing Essence":
+    "细看 Scalp Oil Balancing Essence",
+  "This is a leave in essence applied to the scalp. The label lists horse chestnut seed extract, niacinamide and menthol among its ingredients. These are three examples from the formula. Check the packaging for the full list.":
+    "这是一款涂在头皮上的免洗精华。标签成分中列有七叶树籽提取物、烟酰胺和薄荷醇。这只是配方中的三个例子，完整成分请查看包装。",
+  "How do I check a particular ingredient?":
+    "如何查看某一种成分？",
+  "Bring the exact product name or a clear photograph of the label. Ask your consultant to show you the bottle used for your session. Compare the full ingredient list on that bottle with the ingredient you are checking.":
+    "请带上准确的产品名称，或一张清晰的标签照片。请顾问给您看本次护理所用的那一瓶，再把瓶上的完整成分表与您要查的成分对照。",
+  "Reading a bottle at home":
+    "在家看瓶身标签",
+  "Start with the product name, then look for the ingredient list and directions on your own bottle. If two labels look different, bring a photo of each and we can compare them with the product at the studio.":
+    "先看产品名称，再找您手上那瓶的成分表和使用说明。如果两个标签看起来不一样，请各拍一张照片带来，我们可以在门店与产品对照。",
+  "Scalp or lengths?":
+    "用在头皮还是发丝？",
+  "The scalp essence is used at the roots. A conditioner such as Silky Smooth Conditioner is worked through damp lengths and ends before rinsing. Check the directions for the particular product you have.":
+    "头皮精华用在发根。像 Silky Smooth Conditioner 这样的护发素，则在冲洗前抹匀于湿润的发丝和发尾。请查看您手上那款产品的使用说明。",
+  "Will every treatment use this essence?":
+    "每项护理都会用这款精华吗？",
+  "The product can vary with the service and the focus of your visit. Ask your consultant what they plan to use before you begin.":
+    "所用产品会因护理项目和本次重点而不同。开始前，请问问顾问打算用哪款。",
+  "Can I ask before visiting?":
+    "到访前可以先问吗？",
+  "Yes. Tell us the name of the product and what you would like to check. If it was used during an earlier visit, tell us the outlet and the session name.":
+    "可以。告诉我们产品名称和您想了解的内容。如果是之前到访时用过的，请告诉我们门店和护理名称。",
+  "Ask about a product":
+    "咨询产品",
+  "Where will I see an essence used?":
+    "哪些护理会用到精华？",
+  "Signature and Advanced both include a scalp essence. The formula depends on the focus you choose with your consultant.":
+    "Signature 和 Advanced 都包含头皮精华。配方取决于您与顾问选定的护理重点。",
+  "Compare scalp care":
+    "比较头皮护理",
+  "In the press":
+    "媒体报道",
+  "Harper’s BAZAAR Singapore named KOMO’s Aromatic Waterfall Scalp Spa Best Head Spa Experience in its 2026/2027 Spa & Aesthetics Awards.":
+    "Harper’s BAZAAR Singapore 在 2026/2027 Spa & Aesthetics Awards 中，将 KOMO 的 Aromatic Waterfall Scalp Spa 评为 Best Head Spa Experience。",
+  "Read the feature":
+    "阅读报道",
+  "Read Vogue Singapore’s experience of Advanced Scalp Care":
+    "阅读 Vogue Singapore 的进阶头皮护理体验",
 } as Record<string, string>;

@@ -16,8 +16,41 @@ import "@/styles/press.css";
 const articleOf = (publication: string) =>
   pressMentions.find((item) => item.publication === publication)?.href;
 
-export function MediaMentions() {
+/** One treatment's feature (src/content/individualTreatments.ts,
+    TREATMENT_PRESS): the box with that feature alone, centred. */
+type OneFeature = { heading: string; publication: string; lead?: string; text: string };
+
+export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
   const id = useId();
+  if (feature)
+    return (
+      <section className="press" aria-labelledby={`${id}-heading`}>
+        <div className="press-panel">
+          <Motif name="leaves" className="press-stem press-stem-left" />
+          <Motif name="corner" className="press-stem press-stem-right" />
+          <h2 className="press-heading" id={`${id}-heading`}>
+            {feature.heading}
+            <Motif name="branch" className="motif-divider press-branch" />
+          </h2>
+          <ul className="press-list press-list--pair press-list--one">
+            <li>
+              <a
+                className="press-item"
+                href={articleOf(feature.publication)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="press-name">{feature.publication}</span>
+                {feature.lead ? <span className="press-lead">{feature.lead}</span> : null}
+                <span className="press-read">
+                  {feature.text} <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    );
   return (
     <section className="press" aria-labelledby={`${id}-heading`}>
       {/* A sage panel (the owner, 17 December 2026: "a bit boring"), two

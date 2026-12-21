@@ -203,8 +203,9 @@ export const SITE_PAGES: SitePage[] = [
     entry: "products-and-ingredients/index.html",
     key: "productsAndIngredients",
     launch: 2,
-    // Links off (the owner, 9 December 2026).
-    linksOff: true,
+    // Built to the field guide's W18 and linked again (the owner, 21
+    // December 2026); it was links off from 9 December. The guide lists it
+    // in the footer, not the main menu (header.ts keeps it hidden there).
   },
 
   // Phase 2 build pack (docs/KOMO_Phase_2_Build_Pack): in private review.
@@ -280,6 +281,8 @@ export const ZH_PAGE_KEYS = [
   "treatmentsHeadSpa",
   "treatmentsHairCare",
   "about",
+  // Products and Ingredients, built to the guide (21 December 2026).
+  "productsAndIngredients",
   "locations",
   "locationLandmarkOrchard",
   "locationOneHollandVillage",

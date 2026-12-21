@@ -67,7 +67,17 @@ import { SIZES, mediaColor, mediaEntry, responsive } from "@/lib/media";
 import { crossfadeTo, stopCrossfade } from "@/lib/crossfade";
 import { VISIT_ANCHOR } from "@/content/contact";
 import { linkProps } from "@/content/routes";
-import { OUTLETS_HEADING, outletGallery, outlets, type OutletId } from "@/content/outlets";
+import {
+  OUTLETS_HEADING,
+  outletGallery,
+  outlets as allOutlets,
+  type OutletId,
+} from "@/content/outlets";
+
+/** The outlets this section shows: the open ones. Great World's notice is
+    the Locations page's alone (the field guide, W14; the owner, 21
+    December 2026), so it is no tab here, on any page. */
+const outlets = allOutlets.filter((item) => item.id !== "greatWorld");
 import type { ImageSlot } from "@/content/images";
 import { setActiveOutlet, useActiveOutlet } from "@/lib/outletChoice";
 import { fill, ui } from "@/content/ui";
@@ -169,7 +179,8 @@ export function Outlets({
   // The outlets in the frame: all three, or the one page's outlet.
   const shownOutlets = only ? outlets.filter((item) => item.id === only) : outlets;
   const tabRefs = useRef<Partial<Record<OutletId, HTMLButtonElement | null>>>({});
-  const index = outlets.findIndex((outlet) => outlet.id === selected);
+  // An outlet chosen elsewhere that is not shown here: the first instead.
+  const index = Math.max(0, outlets.findIndex((outlet) => outlet.id === selected));
   const outlet = outlets[index];
   // An outlet's photographs here: its gallery, or its first alone.
   const galleryOf = (item: (typeof outlets)[number]) =>

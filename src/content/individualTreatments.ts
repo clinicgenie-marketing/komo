@@ -685,6 +685,33 @@ const questions = (items: TreatmentAnswer[]): TreatmentAnswers => ({
 
 /** The same on every treatment page, before Find KOMO (the owner, 19
     December 2026): the time, beside a guest talking with a consultant. */
+/** "In the press" on a treatment page: the one feature about that
+    treatment, as the field guide words it (W11 Advanced, W12 Waterfall;
+    the owner, 21 December 2026: "build according to guide"). Signature and
+    Moisturising Cuticle have none in the guide, so their pages show no
+    press box. `publication` matches src/content/press.ts, for the link. */
+export type TreatmentPress = {
+  heading: string;
+  publication: string;
+  /** A plain sentence before the link, where the guide has one. */
+  lead?: string;
+  text: string;
+};
+
+export const TREATMENT_PRESS: Partial<Record<string, TreatmentPress>> = {
+  waterfall: {
+    heading: "In the press",
+    publication: "Harper’s BAZAAR Singapore",
+    lead: "Harper’s BAZAAR Singapore named KOMO’s Aromatic Waterfall Scalp Spa Best Head Spa Experience in its 2026/2027 Spa & Aesthetics Awards.",
+    text: "Read the feature",
+  },
+  advanced: {
+    heading: "In the press",
+    publication: "Vogue Singapore",
+    text: "Read Vogue Singapore’s experience of Advanced Scalp Care",
+  },
+};
+
 export const VISIT_TIME = {
   heading: "How much time should I allow?",
   paragraphs: [
@@ -696,7 +723,7 @@ export const VISIT_TIME = {
 /** The Orchard rating, as on First Visit. */
 export const VISIT_RATING = {
   heading: "What guests say about KOMO Orchard",
-  rating: { score: 4.9, count: "534 Google reviews" },
+  rating: { score: 4.9, count: "543 Google reviews" },
   link: {
     label: "Read LANDMARK Orchard reviews on Google",
     href: ORCHARD_GOOGLE_REVIEWS_URL ?? ORCHARD_MAP_URL,
@@ -1131,9 +1158,11 @@ const englishAdvanced: IndividualTreatment = {
     cta: { label: "Compare scalp care sessions", href: "/treatments/scalp-care/" },
   },
   sections: [
-    // The guide's opening photograph, "the actual ampoule and tool", is not
-    // supplied yet: its placeholder, beside the gua sha answer,
-    // first after the hero (the guide's order; the owner, 18 December 2026).
+    // Beside the gua sha answer, first after the hero (the guide's order;
+    // the owner, 18 December 2026): the studio's own gua sha photograph
+    // (the therapist's two stones at the hairline), in place of the
+    // placeholder (the owner, 21 December 2026: "gua sha placeholder
+    // first"). The guide's ampoule close-up is still to be supplied.
     answers(
       [
         {
@@ -1143,7 +1172,7 @@ const englishAdvanced: IndividualTreatment = {
           ],
         },
       ],
-      { placeholder: "The ampoule and the gua sha tool used in Advanced Scalp Care" },
+      { photo: { image: images.sessions.meridian, focus: "50% 32%" } },
     ),
     "personalisation",
     "steps",
@@ -1179,4 +1208,4 @@ export const advancedScalpCare = englishAdvanced;
 void [chinesePages, chineseAdvanced, isZh];
 
 // The Chinese site (src/content/i18n.ts).
-localise({ TREATMENTS_BACK, individualTreatments, advancedScalpCare, VISIT_TIME, VISIT_RATING });
+localise({ TREATMENTS_BACK, individualTreatments, advancedScalpCare, VISIT_TIME, VISIT_RATING, TREATMENT_PRESS });

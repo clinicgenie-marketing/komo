@@ -4118,7 +4118,10 @@ h3.visit-copy {
 .outlet-tabs {
   display: grid;
   --flow: 0.9s cubic-bezier(0.65, 0, 0.35, 1);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* One column per outlet shown (two since 21 December 2026: Great World's
+     notice is the Locations page's alone). */
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   margin: 0 auto;
   /* A compact group, centred: the names are not spread across the screen. */
   max-width: 980px;

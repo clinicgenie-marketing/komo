@@ -48,6 +48,7 @@ import {
   outletGallery,
 } from "@/content/outlets";
 import { orchardTrials, type OrchardTrial } from "@/content/orchardTrials";
+import { HOLLAND_VILLAGE_GOOGLE_REVIEWS_URL } from "@/content/reviews";
 import {
   FIRST_VISIT_TRIALS,
   ORCHARD_REVIEWS_URL,
@@ -583,13 +584,21 @@ export const orchardPage: OutletPageCopy = {
           text: "501 Orchard Road, #03-03A, Singapore 238880. Level 3. From Orchard MRT, take Exit 11.",
           link: { label: "Get Orchard directions", href: ORCHARD_MAP_URL, external: true },
         },
+        // Hours and telephone as on the outlet's Google listing, 21 December
+        // 2026 (the guide's outlet record: name, address, hours, phone).
+        {
+          id: "op-hours",
+          heading: "Opening hours",
+          text: "Monday to Friday, 10.30am to 9pm.\nSaturday and Sunday, 10am to 7pm.",
+          link: { label: "Call 8087 7376", href: "tel:+6580877376" },
+        },
       ],
       // The review source beside the offer (the guide's "What changes").
       reviews: {
         id: "op-reviews",
         heading: "What guests say about KOMO Orchard",
         score: 4.9,
-        count: "534 Google reviews",
+        count: "543 Google reviews",
         link: { label: "Read Orchard reviews on Google", href: ORCHARD_REVIEWS_URL, external: true },
       },
       building: images.outlets.orchardGallery[0],
@@ -761,8 +770,8 @@ export const hollandVillagePage: OutletPageCopy = {
     },
   }),
   sessions: sessionsFor("hollandVillage"),
-  // No Google score or review count here (the guide: hide ratings until
-  // the local listing is matched).
+  // Its own Google listing, matched on 21 December 2026 (the owner supplied
+  // it): its own score, never Orchard's (the guide, W16).
   notes: guide(
     {
       glance: [
@@ -776,7 +785,24 @@ export const hollandVillagePage: OutletPageCopy = {
             external: true,
           },
         },
+        {
+          id: "op-hours",
+          heading: "Opening hours",
+          text: "Monday to Friday, 10.30am to 8.30pm.\nSaturday and Sunday, 10am to 7pm.",
+          link: { label: "Call 8275 9988", href: "tel:+6582759988" },
+        },
       ],
+      reviews: {
+        id: "op-reviews",
+        heading: "What guests say about KOMO Holland Village",
+        score: 5,
+        count: "62 Google reviews",
+        link: {
+          label: "Read Holland Village reviews on Google",
+          href: HOLLAND_VILLAGE_GOOGLE_REVIEWS_URL,
+          external: true,
+        },
+      },
       building: images.outlets.hollandVillageGallery[0],
       visit: [
         FIRST_VISIT_TERMS,

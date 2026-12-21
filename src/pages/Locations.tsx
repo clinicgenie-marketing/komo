@@ -30,7 +30,11 @@ import { Arrow } from "@/components/Arrow";
 import { GuestRating, PhotoBeside, QuestionList } from "@/sections/GuideParts";
 import { SplitHero } from "@/components/SplitHero";
 import { galleryOutlets as locationOutlets, locationsPage as page } from "@/content/locationsPage";
+import { images } from "@/content/images";
+import { HOLLAND_VILLAGE_PAGE, ORCHARD_PAGE } from "@/content/locationsPage";
 import { linkProps } from "@/content/routes";
+import { tr } from "@/content/i18n";
+import { mediaColor, responsive } from "@/lib/media";
 import { DestinationGallery } from "@/sections/DestinationGallery";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
@@ -41,6 +45,39 @@ const outletInHash = () => {
   const target = decodeURIComponent(window.location.hash.slice(1));
   return locationOutlets.findIndex((outlet) => `loc-${outlet.id}` === target);
 };
+
+/** The field guide's opening (W14): "Two entrance photos with matching
+    labels", the outlets' own storefront photographs (the owner, 21
+    December 2026: "use existing"), each its outlet's page. */
+const ENTRANCES = [
+  { name: "LANDMARK Orchard", href: ORCHARD_PAGE, image: images.outlets.orchard, focus: "62% 50%" },
+  { name: "One Holland Village", href: HOLLAND_VILLAGE_PAGE, image: images.outlets.hollandVillage, focus: "50% 50%" },
+];
+
+function Entrances() {
+  return (
+    <ul className="loc-entrances">
+      {ENTRANCES.map((entrance) => (
+        <li key={entrance.name}>
+          <a {...linkProps(entrance.href)}>
+            <span
+              className="loc-entrance-photo"
+              style={{ backgroundColor: mediaColor(entrance.image.src) }}
+            >
+              <img
+                {...responsive(entrance.image.src, "(max-width: 860px) 45vw, 220px")}
+                alt={entrance.image.alt}
+                style={{ objectPosition: entrance.focus }}
+                decoding="async"
+              />
+            </span>
+            <span className="loc-entrance-name">{tr(entrance.name)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function LocationsPage() {
   const hashed = outletInHash();
@@ -66,6 +103,7 @@ export function LocationsPage() {
           title={page.title}
           lead={page.intro.body}
           photo={{ image: page.intro.image, focus: page.intro.focus }}
+          aside={<Entrances />}
         >
           {page.intro.action ? (
             <a className="session-request" {...linkProps(page.intro.action.href)}>
