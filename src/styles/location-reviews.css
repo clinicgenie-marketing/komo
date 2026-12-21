@@ -177,3 +177,14 @@
   margin-top: 10px;
   max-width: 30ch;
 }
+
+/* The line under the heading, centred under it on every page, as on the
+   homepage (home.css's rule is loaded there only). */
+.lr > .reviews-intro {
+  color: var(--body-text, var(--green));
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: var(--leading-copy);
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: pretty;
+}
