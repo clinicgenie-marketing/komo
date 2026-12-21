@@ -188,3 +188,25 @@
   text-align: center;
   text-wrap: pretty;
 }
+
+/* The outlet's name, a link to its own page (the owner, 21 December 2026):
+   the name as it was, an underline drawn in on a rollover. */
+.lr-name-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.3s ease;
+}
+
+.lr-name-link:hover,
+.lr-name-link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.lr-name-link:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--accent-eucalyptus);
+  outline-offset: 4px;
+}

@@ -16,6 +16,9 @@ import { tr } from "@/content/i18n";
 
 export type LocationReview = {
   name: string;
+  /** The outlet's own page: the name links to it (the owner, 21 December
+      2026). */
+  page?: string;
   photo: ImageSlot;
   /** The crop (object-position). */
   focus?: string;
@@ -41,6 +44,7 @@ export const locationReviewsCopy = {
 export const locationReviews: LocationReview[] = [
   {
     name: "LANDMARK Orchard",
+    page: "/locations/landmark-orchard/",
     photo: images.outlets.orchard,
     // Closer, the KOMO sign centred at the top as on Holland Village's
     // card (the owner, 21 December 2026).
@@ -57,6 +61,7 @@ export const locationReviews: LocationReview[] = [
   },
   {
     name: "One Holland Village",
+    page: "/locations/one-holland-village/",
     photo: images.outlets.hollandVillage,
     // Close on the storefront, no white wall either side (the owner,
     // 21 December 2026).

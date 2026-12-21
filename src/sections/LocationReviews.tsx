@@ -11,6 +11,7 @@
 import { useId } from "react";
 import { GoogleMark } from "@/components/GoogleMark";
 import { Stars } from "@/components/ui/glass-testimonial-swiper";
+import { linkProps } from "@/content/routes";
 import { locationReviews, locationReviewsCopy as copy } from "@/content/locationReviews";
 import { mediaUrl, responsive } from "@/lib/media";
 import "@/styles/location-reviews.css";
@@ -41,7 +42,15 @@ export function LocationReviews({ id: anchor = "reviews" }: { id?: string } = {}
               />
             </div>
             <div className="lr-body">
-              <h3 className="lr-name">{place.name}</h3>
+              <h3 className="lr-name">
+                {place.page ? (
+                  <a className="lr-name-link" {...linkProps(place.page)}>
+                    {place.name}
+                  </a>
+                ) : (
+                  place.name
+                )}
+              </h3>
               {place.rating ? (
                 <p className="lr-rating">
                   <Stars rating={place.rating.score} className="lr-stars" />
