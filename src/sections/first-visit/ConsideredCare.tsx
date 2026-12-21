@@ -46,14 +46,27 @@ const PHOTO_SIZES = "(max-width: 860px) 100vw, 30vw";
 /** `copy`: another set of questions in the same section (the field
     guide's, on the English page); P002's without it. Every row carries the
     site's one question icon (FaqAccordion). */
-export function ConsideredCare({ copy }: { copy?: Copy } = {}) {
+export function ConsideredCare({
+  copy,
+  ground,
+}: {
+  copy?: Copy;
+  /** The trials' botanical ground behind a rounded white panel (the
+      owner, 21 December 2026): the picture's URL, set as --closing-image. */
+  ground?: string;
+} = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   useTrialReveal(sectionRef);
   const before = copy ?? page.before;
   const items: FaqItem[] = before.items;
 
   return (
-    <section ref={sectionRef} className="fvc" aria-labelledby="fvp-before-heading">
+    <section
+      ref={sectionRef}
+      className={ground ? "fvc fvc--ground" : "fvc"}
+      style={ground ? ({ "--closing-image": `url("${ground}")` } as React.CSSProperties) : undefined}
+      aria-labelledby="fvp-before-heading"
+    >
       <div className="fvp-section fvc-inner">
         <div className="fvc-head">
           <p className="hero-eyebrow fvc-eyebrow">{before.eyebrow}</p>

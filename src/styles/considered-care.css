@@ -115,3 +115,41 @@
     position: static;
   }
 }
+
+/* On First Visit (the owner, 21 December 2026): "Choose a treatment"'s
+   green ground continues, the questions on a rounded white panel. */
+.fvc--ground {
+  background:
+    var(--closing-shade) 0 0 / 100% 100% no-repeat,
+    var(--closing-image, none) center / cover no-repeat,
+    var(--green);
+  padding: clamp(8px, 2vh, 24px) var(--pad) clamp(64px, 10vh, 120px);
+}
+
+.fvc--ground .fvc-inner {
+  background: var(--warm-ivory);
+  border-radius: clamp(24px, 3vw, 40px);
+  box-shadow: 0 24px 60px -32px rgb(0 0 0 / 0.35);
+  margin-inline: auto;
+  max-width: 1440px;
+  padding: clamp(36px, 6vw, 88px) clamp(24px, 5vw, 80px);
+}
+
+/* No seam where the two grounds meet: each fades to the same deep green
+   at the join. */
+.fvc--ground {
+  --fvc-seam: color-mix(in srgb, var(--green) 88%, black);
+  background:
+    linear-gradient(var(--fvc-seam), transparent 180px) 0 0 / 100% 100% no-repeat,
+    var(--closing-shade) 0 0 / 100% 100% no-repeat,
+    var(--closing-image, none) center / cover no-repeat,
+    var(--green);
+}
+
+.fvp .fvp-selector:has(+ .fvc--ground) {
+  background:
+    linear-gradient(transparent calc(100% - 180px), color-mix(in srgb, var(--green) 88%, black)) 0 0 / 100% 100% no-repeat,
+    var(--closing-shade) 0 0 / 100% 100% no-repeat,
+    var(--closing-image, none) center / cover no-repeat,
+    var(--green);
+}

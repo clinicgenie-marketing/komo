@@ -341,7 +341,7 @@ function P002FirstVisit() {
         />
 
         {/* 02.04 Considered Care */}
-        <ConsideredCare />
+        <ConsideredCare ground={mediaUrl(TRIALS_GROUND, 1672, 1)} />
 
         {/* 02.05 Your Ritual Awaits in 02.06 The Final Ritual: the page's
             closing invitation in the Final Ritual's own layout, as on every
@@ -443,7 +443,7 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
           </div>
         </section>
 
-        <ConsideredCare copy={guide.questions} />
+        <ConsideredCare copy={guide.questions} ground={mediaUrl(TRIALS_GROUND, 1672, 1)} />
 
         <CareJourney />
 
