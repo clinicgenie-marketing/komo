@@ -915,7 +915,12 @@ function Basin() {
                         onClick={() => setOpenStep(isOpen ? null : index)}
                       >
                         {step.title}
-                        <span className="abt-step-read">{tr("Read more")}</span>
+                        <span className="abt-step-read">
+                          <span className="abt-step-read-label">{tr("Read more")}</span>
+                          <svg className="abt-step-read-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                            <path d="M6 1.5v8.5M2.5 6.5 6 10l3.5-3.5" />
+                          </svg>
+                        </span>
                       </button>
                     </h3>
                     <div className="abt-step-more" id={moreId}>

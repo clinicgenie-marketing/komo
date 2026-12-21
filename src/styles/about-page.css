@@ -2396,3 +2396,36 @@
     transition: none;
   }
 }
+
+/* "Read more" with a small arrow pointing down to the words it opens; the
+   underline under the words only. */
+.abt-step-read {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.abt-step-read-label {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.abt-step-read-arrow {
+  fill: none;
+  flex: none;
+  height: 12px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.3;
+  transition: translate 0.3s var(--abt-ease);
+  width: 12px;
+}
+
+@media (hover: hover) {
+  .abt-step-toggle:hover .abt-step-read-arrow {
+    translate: 0 2px;
+  }
+}
