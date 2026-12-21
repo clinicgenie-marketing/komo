@@ -28,7 +28,8 @@ import type { CSSProperties } from "react";
 import { useEffect } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
-import { GuestRating, PhotoBeside, QuestionList } from "@/sections/GuideParts";
+import { PhotoBeside, QuestionList } from "@/sections/GuideParts";
+import { LocationReviews } from "@/sections/LocationReviews";
 import { SplitHero } from "@/components/SplitHero";
 import { galleryOutlets as locationOutlets, locationsPage as page } from "@/content/locationsPage";
 import { images } from "@/content/images";
@@ -135,15 +136,11 @@ export function LocationsPage() {
 
         {/* The field guide's: Orchard's reviews and the studio that is not
             open yet; then three questions. */}
+        {/* What guests say: the homepage's reviews by outlet, in place of
+            the Orchard rating (the owner, 21 December 2026). */}
+        {page.notes ? <LocationReviews id={page.notes.reviews.id} /> : null}
         {page.notes ? (
           <div className="loc-parts">
-            <GuestRating
-              id={page.notes.reviews.id}
-              heading={page.notes.reviews.heading}
-              score={page.notes.reviews.score}
-              count={page.notes.reviews.count}
-              link={page.notes.reviews.link}
-            />
             <PhotoBeside
               id={page.notes.comingSoon.id}
               heading={page.notes.comingSoon.heading}

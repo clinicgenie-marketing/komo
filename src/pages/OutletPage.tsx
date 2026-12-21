@@ -50,7 +50,8 @@ import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { LocationNotes } from "@/components/LocationNotes";
-import { GuestRating, QuestionList } from "@/sections/GuideParts";
+import { QuestionList } from "@/sections/GuideParts";
+import { LocationReviews } from "@/sections/LocationReviews";
 import { SplitHero } from "@/components/SplitHero";
 import { Pin } from "@/components/Pin";
 import { TravelIcon, travelMode } from "@/components/TravelIcon";
@@ -581,17 +582,11 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
             beside the offer. */}
         {/* What guests say as the section's title (Orchard only), the
             building, then the address (the owner, 18 December 2026). */}
-        {notes?.reviews || notes?.building ? (
+        {/* What guests say: the homepage's reviews by outlet, in place of
+            the Orchard rating (the owner, 21 December 2026). */}
+        {notes?.reviews ? <LocationReviews id={notes.reviews.id} /> : null}
+        {notes?.building ? (
           <div className="op-parts op-parts--reviews">
-            {notes.reviews ? (
-              <GuestRating
-                id={notes.reviews.id}
-                heading={notes.reviews.heading}
-                score={notes.reviews.score}
-                count={notes.reviews.count}
-                link={notes.reviews.link}
-              />
-            ) : null}
             {notes.building ? (
               <img
                 className="op-building"

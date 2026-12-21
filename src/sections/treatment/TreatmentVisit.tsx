@@ -8,21 +8,20 @@
  *                            the field guide has one (Waterfall, Advanced)
  *   How much time?           photograph beside the words (PhotoBeside, as
  *                            First Visit's How do I book?)
- *   What guests say          the Orchard rating (GuestRating, as First Visit)
+ *   What guests say          the reviews by outlet (LocationReviews)
  *                            and three of the homepage's Google review cards
  *   Find KOMO in Singapore   the homepage's outlets (FindKomo), last, so
  *                            it fades into the invitation as on First Visit
  *
  * Words: src/content/individualTreatments.ts (VISIT_TIME, VISIT_RATING).
  * ------------------------------------------------------------------------- */
-import { TREATMENT_PRESS, VISIT_RATING, VISIT_TIME } from "@/content/individualTreatments";
+import { TREATMENT_PRESS, VISIT_TIME } from "@/content/individualTreatments";
 import { FindKomo } from "@/sections/FindKomo";
-import { GuestRating, PhotoBeside } from "@/sections/GuideParts";
+import { PhotoBeside } from "@/sections/GuideParts";
+import { LocationReviews } from "@/sections/LocationReviews";
 import { MediaMentions } from "@/sections/MediaMentions";
-import { ReviewCardBody, shownReviews } from "@/sections/Reviews";
 
 /** Three of the homepage's Google reviews (the owner, 19 December 2026). */
-const QUOTES = shownReviews.slice(0, 3);
 
 export function TreatmentVisit({ id }: { id: string }) {
   const press = TREATMENT_PRESS[id];
@@ -40,23 +39,9 @@ export function TreatmentVisit({ id }: { id: string }) {
           photo={VISIT_TIME.photo}
         />
       </div>
-      <div className="tt-visit-notes tt-visit-rating">
-        <GuestRating
-          heading={VISIT_RATING.heading}
-          score={VISIT_RATING.rating.score}
-          count={VISIT_RATING.rating.count}
-          link={VISIT_RATING.link}
-        />
-        {QUOTES.length ? (
-          <ul className="reviews-track tt-visit-quotes">
-            {QUOTES.map((review) => (
-              <li key={review.id} className="review-card">
-                <ReviewCardBody review={review} />
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
+      {/* What guests say: the homepage's reviews by outlet, in place of
+          the Orchard rating (the owner, 21 December 2026). */}
+      <LocationReviews />
       <FindKomo className="tt-visit-find" />
     </>
   );

@@ -53,7 +53,8 @@ import { mediaUrl } from "@/lib/media";
 const TRIALS_GROUND = "/images/home/treatment-bg-3.png";
 import { CareJourney } from "@/sections/CareJourney";
 import { FindKomo } from "@/sections/FindKomo";
-import { GuestRating, PartTextLink, PhotoBeside } from "@/sections/GuideParts";
+import { PartTextLink, PhotoBeside } from "@/sections/GuideParts";
+import { LocationReviews } from "@/sections/LocationReviews";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { ConsideredCare } from "@/sections/first-visit/ConsideredCare";
 import { FirstInvitation } from "@/sections/first-visit/FirstInvitation";
@@ -450,22 +451,18 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
             same on every page (the owner, 18 December 2026). */}
         <FindKomo className="fvp-find" />
 
-        {/* What guests say, how to book: two parts one under another. */}
+        {/* What guests say: the homepage's reviews by outlet, in place of
+            the Orchard rating (the owner, 21 December 2026). */}
+        <LocationReviews />
+
+        {/* How to book. */}
         <div className="fvp-section fvp-notes">
           {guide.notes.map((note) => {
             // Find KOMO is the shared section above (FindKomo).
             if (note.places) return null;
-            if (note.rating && note.link) {
-              return (
-                <GuestRating
-                  key={note.heading}
-                  heading={note.heading}
-                  score={note.rating.score}
-                  count={note.rating.count}
-                  link={note.link}
-                />
-              );
-            }
+            // What guests say: the reviews by outlet, above (the owner,
+            // 21 December 2026).
+            if (note.rating) return null;
             return (
               <PhotoBeside
                 key={note.heading}

@@ -17,11 +17,11 @@ import "@/styles/location-reviews.css";
 
 const FERN = "/images/backgrounds/leaf-ground-09.png";
 
-export function LocationReviews() {
+export function LocationReviews({ id: anchor = "reviews" }: { id?: string } = {}) {
   const id = useId();
   const fern = { backgroundImage: `url("${mediaUrl(FERN, 1672, 1)}")` };
   return (
-    <section id="reviews" className="reviews lr" aria-labelledby={`${id}-heading`}>
+    <section id={anchor} className="reviews lr" aria-labelledby={`${id}-heading`}>
       <p className="reviews-eyebrow">{copy.eyebrow}</p>
       <h2 id={`${id}-heading`} className="reviews-heading">
         {copy.heading}
