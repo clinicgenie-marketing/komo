@@ -775,3 +775,22 @@ html[data-palette] .op .care,
 .op .op-faq {
   --fvc-top: var(--warm-ivory);
 }
+
+/* No ease-out after the last step, as on Your First Visit (the owner,
+   21 December 2026): no strip of ivory between the photograph's foot and
+   the green's curve while scrolling. */
+@media (min-width: 1024px) and (min-height: 700px) {
+  .op .care:not([data-still]) {
+    --care-out: 0svh;
+  }
+}
+
+/* The leaves' photograph fades in from nothing at the questions' top edge,
+   so no sliver of it shows as a line where the ivory above meets the
+   veil (the owner, 21 December 2026). */
+@media (min-width: 1024px) {
+  .op .op-faq .fvc-botanical img {
+    -webkit-mask-image: linear-gradient(transparent 0, #000 clamp(120px, 16svh, 200px));
+    mask-image: linear-gradient(transparent 0, #000 clamp(120px, 16svh, 200px));
+  }
+}

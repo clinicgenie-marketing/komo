@@ -1728,3 +1728,14 @@ html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link
     margin-bottom: calc(var(--fvp-rim) * -1);
   }
 }
+
+/* No ease-out after the last step on this page (the owner, 21 December
+   2026): the eased view rose more slowly than the page, so for a moment a
+   strip of ivory showed between the photograph's foot and the green's
+   curve. Held, then moving with the page: the curve always lies on the
+   picture. */
+@media (min-width: 1024px) and (min-height: 700px) {
+  .fvp .care:not([data-still]) {
+    --care-out: 0svh;
+  }
+}

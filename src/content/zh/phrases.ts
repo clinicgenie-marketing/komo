@@ -2138,8 +2138,8 @@ export default {
     "Waterfall 需时 50 分钟，Advanced 需时 60 分钟，Moisturising 需时 65 分钟。请为咨询预留额外时间，并向门店确认完整的预约时长。",
   "How do I book my first visit?":
     "如何预约首次到访？",
-  "Choose your preferred treatment, outlet and available time through KOMO’s booking system. Check your appointment confirmation before making your way to the studio.":
-    "通过 KOMO 的预约系统选择您想要的疗程、门店和可预约时间。前往门店前，请先查看您的预约确认。",
+  "Choose your preferred treatment and outlet in a visit request, and your outlet will confirm an available time with you. Check your appointment confirmation before making your way to the studio.":
+    "在预约申请中选择您想要的护理与门店，门店会与您确认可预约的时间。前往门店前，请先查看您的预约确认。",
   "A KOMO therapist in a black apron gently brushing a guest’s damp hair as she sits wrapped in a white towel":
     "身穿黑色围裙的 KOMO 护理师轻柔地为披着白毛巾的顾客梳理湿发",
   "A KOMO therapist blow-dries a guest’s long hair, the two of them smiling in a softly lit round mirror":
@@ -2330,8 +2330,8 @@ export default {
     "预约小帮手。",
   "How do I book an appointment with KOMO Wellness?":
     "如何预约 KOMO Wellness？",
-  "Open our booking system and choose your preferred outlet, treatment and available time. Review your appointment details before completing your booking.":
-    "打开我们的预约系统，选择您想去的门店、护理与可预约时间。完成预约前，请核对预约详情。",
+  "Send us a visit request with your preferred outlet and treatment, and your outlet will confirm an available time with you. Review your appointment details once your confirmation arrives.":
+    "发送预约申请，写明您想去的门店与护理，门店会与您确认可预约的时间。收到确认后，请核对预约详情。",
   "Can I speak with the KOMO team before booking?":
     "预约前可以先和 KOMO 团队聊聊吗？",
   "Of course. Message us on WhatsApp with your preferred outlet and any questions about our treatments. We can help you explore your options before you decide.":

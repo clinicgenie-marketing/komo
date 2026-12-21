@@ -19,8 +19,8 @@
  *      heading, the address and "Get directions" beside the street map,
  *      then one card per mode of travel.
  *   7. The field guide's notes: bus, taxi or car, and a timing question.
- *   8. The field guide's "A closer look at your scalp", with the outlet's
- *      consultation room.
+ *   8. (Not shown since 21 December 2026: the field guide's "A closer
+ *      look at your scalp".)
  *   9. The homepage's "The KOMO experience" (CareJourney.tsx): the six
  *      steps of a visit, one photograph each, moved by the scroll. In
  *      place of the step inside, The Quiet Sanctuary; that section
@@ -719,11 +719,9 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
             about timing. */}
         {notes ? <LocationNotes id="op-travel" notes={notes.travel} /> : null}
 
-        {/* 8. The field guide's "A closer look at your scalp", beside the
-            outlet's consultation room. */}
-        {page.scalp ? (
-          <TextSection section={page.scalp} photo={page.scalp.photo} focus={page.scalp.focus} />
-        ) : null}
+        {/* 8. The field guide's "A closer look at your scalp" is not shown
+            (the owner, 21 December 2026: out of place here). Its words stay
+            in outletPages.ts. */}
 
         {/* 9. The field guide's timing questions, in the homepage's
             question list (the owner, 18 December 2026), before the

@@ -52,10 +52,10 @@ export function LocationReviews({ id: anchor = "reviews" }: { id?: string } = {}
                 )}
               </h3>
               {place.rating ? (
-                <p className="lr-rating">
+                <div className="lr-rating">
                   <Stars rating={place.rating.score} className="lr-stars" />
                   <span className="lr-count">({place.rating.count})</span>
-                </p>
+                </div>
               ) : null}
               {place.review ? (
                 <div className="lr-review">
@@ -63,10 +63,10 @@ export function LocationReviews({ id: anchor = "reviews" }: { id?: string } = {}
                     <p className="lr-reviewer">{place.review.name}</p>
                     <GoogleMark className="review-google" />
                   </div>
-                  <p className="lr-review-meta">
+                  <div className="lr-review-meta">
                     <Stars rating={place.review.score} className="lr-stars lr-stars--small" />
                     <span>· {copy.source}</span>
-                  </p>
+                  </div>
                   <blockquote className="review-quote">“{place.review.quote}”</blockquote>
                 </div>
               ) : null}

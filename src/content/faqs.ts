@@ -97,7 +97,7 @@ export const faqs = {
       ),
       q(
         "How do I book my first visit?",
-        "Choose your preferred treatment, outlet and available time through KOMO’s booking system. Check your appointment confirmation before making your way to the studio.",
+        "Choose your preferred treatment and outlet in a visit request, and your outlet will confirm an available time with you. Check your appointment confirmation before making your way to the studio.",
       ),
     ],
   },
@@ -265,7 +265,7 @@ export const faqs = {
     items: [
       q(
         "How do I book an appointment with KOMO Wellness?",
-        "Open our booking system and choose your preferred outlet, treatment and available time. Review your appointment details before completing your booking.",
+        "Send us a visit request with your preferred outlet and treatment, and your outlet will confirm an available time with you. Review your appointment details once your confirmation arrives.",
       ),
       q(
         "Can I speak with the KOMO team before booking?",

@@ -442,3 +442,20 @@
     transition: none;
   }
 }
+
+/* The outlet's address and opening hours under its storefront photograph
+   (the owner, 21 December 2026): the two notes as one block, centred under
+   the photograph, each note's words centred in its own column, rather than
+   two half-page columns whose short lines left the right side empty. */
+@media (min-width: 861px) {
+  .op-parts--reviews + .loc-notes {
+    column-gap: clamp(40px, 6vw, 96px);
+    grid-template-columns: repeat(2, minmax(0, 28rem));
+    justify-content: center;
+    text-align: center;
+  }
+
+  .op-parts--reviews + .loc-notes :is(.loc-lead, .session-detail-link) {
+    margin-inline: auto;
+  }
+}
