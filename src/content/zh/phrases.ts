@@ -2146,4 +2146,12 @@ export default {
     "KOMO 护理师为顾客吹干长发，两人的笑容映在柔光圆镜中",
   "Read more":
     "阅读更多",
+  "Our team":
+    "我们的团队",
+  "The hands behind every visit.":
+    "每一次到访背后，都有用心的双手。",
+  "Consultants and therapists who take the time to listen, and to care for your scalp and hair.":
+    "我们的顾问与护理师会花时间聆听您的需要，用心照顾您的头皮与秀发。",
+  "The KOMO team in their aprons, with two colleagues in black and white, standing together before the reception and its lit shelves of KOMO products":
+    "身穿围裙的 KOMO 团队与两位分别身着黑、白服装的同事，一同站在接待台与亮灯的 KOMO 产品展架前",
 } as Record<string, string>;

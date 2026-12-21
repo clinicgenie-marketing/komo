@@ -2321,5 +2321,33 @@
         "/media/komo-therapist-drying-hair-2000.8112421d.webp"
       ]
     ]
+  },
+  "/images/about/komo-team.jpg": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#d8d8c8",
+    "hash": "94c44ece",
+    "webp": [
+      [
+        768,
+        "/media/komo-team-768.94c44ece.webp"
+      ],
+      [
+        1024,
+        "/media/komo-team-1024.94c44ece.webp"
+      ],
+      [
+        1440,
+        "/media/komo-team-1440.94c44ece.webp"
+      ],
+      [
+        1920,
+        "/media/komo-team-1920.94c44ece.webp"
+      ],
+      [
+        2000,
+        "/media/komo-team-2000.94c44ece.webp"
+      ]
+    ]
   }
 }

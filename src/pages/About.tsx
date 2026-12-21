@@ -1028,7 +1028,31 @@ function Meet() {
  * (trial-collection.css). With reduced motion, or without the script,
  * everything is simply there.
  */
-function FirstVisit() {
+/**
+ * Our team: the team photograph from edge to edge of the screen, its
+ * eyebrow, heading and line over its lower left on a deep green shade.
+ */
+function Team() {
+  const { eyebrow, heading, line, photo } = page.team;
+  const id = useId();
+  const sectionRef = useRef<HTMLElement>(null);
+  useTrialReveal(sectionRef);
+  return (
+    <section ref={sectionRef} className="abt-section abt-team" aria-labelledby={id}>
+      <Photo photo={photo} sizes="100vw" className="abt-team-photo" />
+      <div className="abt-team-copy">
+        <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p>
+        <h2 className="abt-title" id={id}>
+          {heading}
+        </h2>
+        <p className="abt-body">{line}</p>
+      </div>
+    </section>
+  );
+}
+
+// Kept for now: "What brings you to KOMO?", no longer on the page.
+export function FirstVisit() {
   const { eyebrow, heading, paragraphs, link, trials, cards } = page.firstVisit;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
@@ -1103,8 +1127,9 @@ export function AboutPage() {
         {/* At the basin (in The Science of Care's layout) */}
         <ScalpImaging />
 
-        {/* The first visit: the three trials */}
-        <FirstVisit />
+        {/* Our team (in place of "What brings you to KOMO?", the owner,
+            21 December 2026; FirstVisit below is kept, unused) */}
+        <Team />
 
         {/* Invitation */}
         {/* Find KOMO in Singapore: the homepage's locations section, the

@@ -283,6 +283,20 @@ export const aboutPage = {
     },
   },
 
+  /** Our team, in "What brings you to KOMO?"'s place (the owner, 21
+      December 2026): the team photograph from edge to edge, its words
+      laid over its lower left. */
+  team: {
+    eyebrow: "Our team",
+    heading: "The hands behind every visit.",
+    line: "Consultants and therapists who take the time to listen, and to care for your scalp and hair.",
+    photo: {
+      image: images.aboutTeam,
+      focus: "50% 30%",
+      mobileFocus: "50% 38%",
+    } as AboutPhoto,
+  },
+
   /**
    * Your first visit: the Shared Ritual Selector (About Us V3.0, 02.08).
    * This page's own eyebrow, heading and paragraph, then the three first
