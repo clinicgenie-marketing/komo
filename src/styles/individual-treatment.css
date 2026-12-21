@@ -1603,8 +1603,10 @@ html .tt-lens-copy .tt-lens-more-title {
  * The shared close (TreatmentVisit): the homepage's press box, the time
  * beside its photograph, the Orchard rating, then Find KOMO.
  * ------------------------------------------------------------------------- */
+/* The press band starts where the section above ends: no cream strip
+   between (the owner, 21 December 2026). */
 .tt-visit-press {
-  padding-block: clamp(40px, 7vh, 80px) clamp(8px, 2vh, 20px);
+  padding-block: 0 clamp(8px, 2vh, 20px);
 }
 
 .tt-visit-notes {

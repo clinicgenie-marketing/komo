@@ -237,7 +237,9 @@
 /* KOMO in the press on the homepage: Find KOMO's soft white beneath it, so
    the two read as one ground, and room above it after the products (the
    owner, 20 December 2026). */
+/* Since the panel runs the full width (the owner, 21 December 2026), no
+   cream strip above or below it: the band meets the products' ground and
+   Find KOMO directly, its own padding giving the room. */
 html .journey + .press {
-  background: var(--cream);
-  padding-top: clamp(64px, 11vh, 128px);
+  padding-block: 0;
 }
