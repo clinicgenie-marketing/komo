@@ -37,7 +37,7 @@ export function LocationReviews() {
                 alt={place.photo.alt}
                 loading="lazy"
                 decoding="async"
-                style={place.zoom ? { transform: `scale(${place.zoom})`, transformOrigin: place.origin } : undefined}
+                style={{ objectPosition: place.focus, ...(place.zoom ? { transform: `scale(${place.zoom})`, transformOrigin: place.origin } : {}) }}
               />
             </div>
             <div className="lr-body">

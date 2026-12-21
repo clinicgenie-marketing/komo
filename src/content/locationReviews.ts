@@ -17,6 +17,8 @@ import { tr } from "@/content/i18n";
 export type LocationReview = {
   name: string;
   photo: ImageSlot;
+  /** The crop (object-position). */
+  focus?: string;
   /** Enlarges the photograph about `origin` inside its frame. */
   zoom?: number;
   origin?: string;
@@ -40,6 +42,11 @@ export const locationReviews: LocationReview[] = [
   {
     name: "LANDMARK Orchard",
     photo: images.outlets.orchard,
+    // Closer, the KOMO sign centred at the top as on Holland Village's
+    // card (the owner, 21 December 2026).
+    focus: "80% 50%",
+    zoom: 1.5,
+    origin: "50% 8%",
     rating: { score: 4.9, count: tr("544 Google reviews") },
     review: {
       name: "Esther Chua",
