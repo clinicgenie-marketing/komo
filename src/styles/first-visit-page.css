@@ -1577,3 +1577,27 @@ html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link
   min-height: 0;
   padding-block: calc(clamp(36px, 6vw, 84px) + clamp(40px, 7vh, 72px)) 0;
 }
+
+/* "Choose a treatment" straight under the opening, its top edge the
+   footer's curve: the opening's ivory hangs down into the green as a
+   shallow upside-down dome (index.css, .ritual::before; the owner, 21
+   December 2026). */
+.fvo + .fvp-selector {
+  --rim-depth: clamp(36px, 6vw, 84px);
+  overflow: hidden;
+  overflow: clip;
+  padding-top: calc(var(--rim-depth) + clamp(48px, 8svh, 96px));
+}
+
+.fvo + .fvp-selector::after {
+  background: var(--warm-ivory);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  content: "";
+  height: calc(var(--rim-depth) * 2);
+  left: -12%;
+  pointer-events: none;
+  position: absolute;
+  right: -12%;
+  top: calc(var(--rim-depth) * -1);
+  z-index: -1;
+}
