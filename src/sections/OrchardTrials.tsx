@@ -25,7 +25,8 @@ import { Arrow } from "@/components/Arrow";
 import { TrialCollection, useTrialReveal } from "@/components/TrialCollection";
 import { ORCHARD_TRIALS, orchardTrials } from "@/content/orchardTrials";
 import { linkProps } from "@/content/routes";
-import { mediaUrl } from "@/lib/media";
+import { mediaUrl, responsive } from "@/lib/media";
+import { images } from "@/content/images";
 import { createWaterRipple } from "@/lib/waterRipple";
 import "@/styles/orchard-trials.css";
 import { ui } from "@/content/ui";
@@ -147,29 +148,43 @@ export function OrchardTrials({ closing = true }: { closing?: boolean }) {
             near the offers, and the short link to KOMO around the world. */}
         {guide ? (
           <ul className="trials-proof">
-            {home.proof.map((item) => (
-              <li key={item.heading}>
-                {/* Labels, not headings: the section's heading follows. */}
-                <p className="trials-proof-heading">{item.heading}</p>
-                {item.text ? <p className="trials-proof-text">{item.text}</p> : null}
-                <a
-                  className="trials-proof-link"
-                  {...(item.link.external
-                    ? { href: item.link.href, target: "_blank", rel: "noopener noreferrer" }
-                    : linkProps(item.link.href))}
-                >
-                  {"rating" in item && item.rating ? (
-                    <>
-                      <Stars rating={item.rating.score} className="trials-proof-stars" />
-                      <span>({item.rating.count})</span>
-                      <span className="sr-only">: {item.link.label}</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>{item.link.label}</span> <Arrow />
-                    </>
-                  )}
-                </a>
+            {home.proof.map((item, index) => (
+              <li key={item.heading} className={index === 0 ? "trials-proof-outlet" : undefined}>
+                {/* The Orchard listing, boxed: the storefront in a circle on
+                    the left, then its name, address and rating (the owner,
+                    21 December 2026). */}
+                {index === 0 ? (
+                  <img
+                    className="trials-proof-photo"
+                    {...responsive(images.outlets.orchard.src, "120px")}
+                    alt={images.outlets.orchard.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : null}
+                <div className="trials-proof-words">
+                  {/* Labels, not headings: the section's heading follows. */}
+                  <p className="trials-proof-heading">{item.heading}</p>
+                  {item.text ? <p className="trials-proof-text">{item.text}</p> : null}
+                  <a
+                    className="trials-proof-link"
+                    {...(item.link.external
+                      ? { href: item.link.href, target: "_blank", rel: "noopener noreferrer" }
+                      : linkProps(item.link.href))}
+                  >
+                    {"rating" in item && item.rating ? (
+                      <>
+                        <Stars rating={item.rating.score} className="trials-proof-stars" />
+                        <span>({item.rating.count})</span>
+                        <span className="sr-only">: {item.link.label}</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>{item.link.label}</span> <Arrow />
+                      </>
+                    )}
+                  </a>
+                </div>
               </li>
             ))}
           </ul>
