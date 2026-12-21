@@ -2142,4 +2142,6 @@ export default {
     "通过 KOMO 的预约系统选择您想要的疗程、门店和可预约时间。前往门店前，请先查看您的预约确认。",
   "A KOMO therapist in a black apron gently brushing a guest’s damp hair as she sits wrapped in a white towel":
     "身穿黑色围裙的 KOMO 护理师轻柔地为披着白毛巾的顾客梳理湿发",
+  "A KOMO therapist blow-dries a guest’s long hair, the two of them smiling in a softly lit round mirror":
+    "KOMO 护理师为顾客吹干长发，两人的笑容映在柔光圆镜中",
 } as Record<string, string>;

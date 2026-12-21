@@ -248,4 +248,5 @@ export const sources = [
   },
   // First Visit, How do I book? (supplied 18 December 2026).
   { src: "/images/first-visit/komo-therapist-brushing-hair.jpg", profile: "scene" },
+  { src: "/images/about/komo-therapist-drying-hair.jpg", profile: "hero" },
 ];

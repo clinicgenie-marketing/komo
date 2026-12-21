@@ -31,6 +31,11 @@ const komo = (file: string, alt: string): ImageSlot => ({
 });
 
 export const images = {
+  // About, the opening photograph (supplied 21 December 2026).
+  aboutHero: komo(
+    "about/komo-therapist-drying-hair.jpg",
+    "A KOMO therapist blow-dries a guest’s long hair, the two of them smiling in a softly lit round mirror",
+  ),
   // First Visit, How do I book? (supplied 18 December 2026; replaced 21
   // December 2026).
   firstVisitBooking: komo(

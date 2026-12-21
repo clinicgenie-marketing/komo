@@ -2293,5 +2293,33 @@
         "/media/komo-therapist-brushing-hair-1920.62e4c9f7.webp"
       ]
     ]
+  },
+  "/images/about/komo-therapist-drying-hair.jpg": {
+    "width": 2000,
+    "height": 1342,
+    "color": "#d8d8d8",
+    "hash": "8112421d",
+    "webp": [
+      [
+        768,
+        "/media/komo-therapist-drying-hair-768.8112421d.webp"
+      ],
+      [
+        1024,
+        "/media/komo-therapist-drying-hair-1024.8112421d.webp"
+      ],
+      [
+        1440,
+        "/media/komo-therapist-drying-hair-1440.8112421d.webp"
+      ],
+      [
+        1920,
+        "/media/komo-therapist-drying-hair-1920.8112421d.webp"
+      ],
+      [
+        2000,
+        "/media/komo-therapist-drying-hair-2000.8112421d.webp"
+      ]
+    ]
   }
 }

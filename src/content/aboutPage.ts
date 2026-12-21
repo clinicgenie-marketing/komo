@@ -96,9 +96,11 @@ export const aboutPage = {
     // below, the faces kept); phones a 4:3 crop that holds both faces and
     // the tablet between them.
     photo: {
-      image: images.journey.discussion,
-      focus: "50% 38%",
-      mobileFocus: "66% 50%",
+      // The owner's photograph of 21 December 2026: a therapist drying a
+      // guest's hair before the round mirror.
+      image: images.aboutHero,
+      focus: "50% 34%",
+      mobileFocus: "55% 40%",
     } as AboutPhoto,
   },
 
