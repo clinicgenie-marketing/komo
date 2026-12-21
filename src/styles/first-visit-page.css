@@ -1687,3 +1687,21 @@ html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link
 .fvp .care-chip {
   display: none;
 }
+
+/* The close's curve without a flat ivory band at the sides (the owner,
+   21 December 2026): the green's top edge is cut in a shallow curve, nothing
+   at the sides, deepest in the middle, straight under the six steps' last
+   photograph. */
+.fvp .ritual::before {
+  content: none;
+}
+
+.fvp .ritual {
+  --fvp-rim: clamp(36px, 6vw, 84px);
+  background:
+    var(--closing-shade) 0 0 / 100% var(--closing-h, 100%) no-repeat,
+    var(--closing-image, none) center 0 / var(--closing-size) no-repeat,
+    var(--green);
+  -webkit-mask-image: radial-gradient(50% var(--fvp-rim) at 50% 0, transparent 99%, #000 100%);
+  mask-image: radial-gradient(50% var(--fvp-rim) at 50% 0, transparent 99%, #000 100%);
+}
