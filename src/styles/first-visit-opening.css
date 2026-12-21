@@ -235,3 +235,19 @@
     --fvo-gap: 48px;
   }
 }
+
+/* About 40% shorter (the owner, 21 December 2026): less space above and
+   below, and on desktop the title on one line. */
+.fvo {
+  --fvo-gap: clamp(20px, 3svh, 32px);
+}
+
+@media (min-width: 1100px) {
+  .fvo-copy {
+    max-width: 1280px;
+  }
+
+  .fvo-title span {
+    display: inline;
+  }
+}
