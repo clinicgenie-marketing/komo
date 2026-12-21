@@ -206,7 +206,9 @@ function spine(points: Point[], sway: number) {
 const LEAN = 0.66;
 const STRETCHES: [number, number, number, number][] = [
   [0.2, 0.15, 0, 0.35],
-  [0, 0.5, 0, 0.45],
+  // Scalp Care to the next dot: one C curve, no S (the owner, 21 December
+  // 2026). It leaves the first dot level and comes down into the next.
+  [0.55, 0, 0, 0.55],
   // A long fall from the wide photograph, a tight turn beside Hair Care.
   [0, 0.5, 0, 0.15],
   [0, 0.4, 0, 0.45],
