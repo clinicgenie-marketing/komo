@@ -36,36 +36,37 @@ const NOTES_PHOTOS = [
 ] as const;
 
 const FERN = "/images/backgrounds/leaf-ground-09.png";
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+
+/** "A closer look at your scalp" on two lines (the owner, 21 December
+    2026): "A closer look" / "at your scalp"; the Chinese the same way. */
+const twoLines = (heading: string) => {
+  const cut = heading.startsWith("A closer look ") ? 13 : heading.startsWith("细看") ? 2 : -1;
+  if (cut < 0) return heading;
+  return (
+    <>
+      {heading.slice(0, cut).trim()}
+      <br />
+      {heading.slice(cut).trim()}
+    </>
+  );
+};
 
 export function ScalpAndAppointment() {
   const id = useId();
   const sectionRef = useRef<HTMLDivElement>(null);
-  const wordsRef = useRef<HTMLDivElement>(null);
-  const blockRefs = useRef<(HTMLElement | null)[]>([]);
-  const ringRef = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState(0);
   const fern = { backgroundImage: `url("${mediaUrl(FERN, 1672, 1)}")` };
 
   // The scroll: while the section is held (desktop) or passes (phones), the
-  // photograph changes in three steps and the outline, drawn around "A
-  // closer look" as the section comes in, moves to "At your appointment"
-  // with the third photograph.
+  // photograph changes in three steps; "At your appointment" comes with the
+  // third, as "A closer look" fades back (home.css). No outline (the owner,
+  // 21 December 2026).
   useEffect(() => {
     const section = sectionRef.current;
-    const ring = ringRef.current;
-    if (!section || !ring) return;
-    const still = window.matchMedia(REDUCED_MOTION).matches;
+    if (!section) return;
     let frame = 0;
     let last = -1;
-    const place = (index: number) => {
-      const block = blockRefs.current[index];
-      const words = wordsRef.current;
-      if (!block || !words) return;
-      ring.style.setProperty("--ring-y", `${block.offsetTop}px`);
-      ring.style.setProperty("--ring-h", `${block.offsetHeight}px`);
-    };
     const update = () => {
       frame = 0;
       const rect = section.getBoundingClientRect();
@@ -75,11 +76,9 @@ export function ScalpAndAppointment() {
         ? clamp01(-rect.top / (rect.height - vh))
         : clamp01((vh * 0.55 - rect.top) / rect.height);
       const next = p < 1 / 3 ? 0 : p < 2 / 3 ? 1 : 2;
-      ring.style.setProperty("--draw", still ? "1" : String(clamp01((vh * 0.9 - rect.top) / (vh * 0.6))));
       if (next !== last) {
         last = next;
         setStage(next);
-        place(next === 2 ? 1 : 0);
       }
     };
     const onScroll = () => {
@@ -121,15 +120,14 @@ export function ScalpAndAppointment() {
               />
             ))}
           </div>
-          <div className={`home-notes-words${stage === 2 ? " is-visit" : ""}`} ref={wordsRef}>
-            <div className="home-notes-ring" ref={ringRef} aria-hidden="true" />
-            <section aria-labelledby={`${id}-scalp`} ref={(el) => { blockRefs.current[0] = el; }}>
+          <div className={`home-notes-words${stage === 2 ? " is-visit" : ""}`}>
+            <section aria-labelledby={`${id}-scalp`}>
               <h2 className="home-notes-heading" id={`${id}-scalp`}>
-                {home.closerLook.heading}
+                {twoLines(home.closerLook.heading)}
               </h2>
               <p className="home-notes-body">{home.closerLook.body}</p>
             </section>
-            <section className="home-notes-visit" aria-labelledby={`${id}-visit`} ref={(el) => { blockRefs.current[1] = el; }}>
+            <section className="home-notes-visit" aria-labelledby={`${id}-visit`}>
               <h2 className="home-notes-heading" id={`${id}-visit`}>
                 {home.appointment.heading}
               </h2>

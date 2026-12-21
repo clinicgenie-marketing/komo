@@ -61,27 +61,6 @@
   z-index: 1;
 }
 
-/* The outline (the owner, 21 December 2026): drawn around "A closer look"
-   as the section comes in (--draw, 0 to 1, from the scroll), then moved to
-   "At your appointment" with the third photograph (--ring-y, --ring-h).
-   The palette's green. */
-.home-notes-ring {
-  --ring-pad: clamp(16px, 2vw, 28px);
-  border: 1.5px solid color-mix(in srgb, var(--green) 55%, transparent);
-  border-radius: 24px;
-  height: calc(var(--ring-h, 0px) + 2 * var(--ring-pad));
-  left: calc(-1 * var(--ring-pad));
-  -webkit-mask: conic-gradient(from 200deg, #000 calc(var(--draw, 0) * 360deg), transparent 0);
-  mask: conic-gradient(from 200deg, #000 calc(var(--draw, 0) * 360deg), transparent 0);
-  pointer-events: none;
-  position: absolute;
-  right: calc(-1 * var(--ring-pad));
-  top: calc(var(--ring-y, 0px) - var(--ring-pad));
-  transition:
-    top 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 /* Soft blurred ferns at two corners, as the destination gallery's
    (destination-gallery.css, .dg-fern): toned to the muted greens,
    multiplied onto the ivory, faded out well before the photograph and
@@ -178,8 +157,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-notes-photo,
-  .home-notes-ring {
+  .home-notes-photo {
     transition: none;
   }
 }
