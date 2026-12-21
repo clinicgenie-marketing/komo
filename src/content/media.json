@@ -1103,30 +1103,30 @@
     ]
   },
   "/images/scenes/advanced-ampoules-gua-sha.jpg": {
-    "width": 1800,
-    "height": 1440,
+    "width": 2100,
+    "height": 1680,
     "color": "#b8d8b8",
-    "hash": "eb696963",
+    "hash": "443b0114",
     "webp": [
       [
         480,
-        "/media/advanced-ampoules-gua-sha-480.eb696963.webp"
+        "/media/advanced-ampoules-gua-sha-480.443b0114.webp"
       ],
       [
         768,
-        "/media/advanced-ampoules-gua-sha-768.eb696963.webp"
+        "/media/advanced-ampoules-gua-sha-768.443b0114.webp"
       ],
       [
         1024,
-        "/media/advanced-ampoules-gua-sha-1024.eb696963.webp"
+        "/media/advanced-ampoules-gua-sha-1024.443b0114.webp"
       ],
       [
         1440,
-        "/media/advanced-ampoules-gua-sha-1440.eb696963.webp"
+        "/media/advanced-ampoules-gua-sha-1440.443b0114.webp"
       ],
       [
-        1800,
-        "/media/advanced-ampoules-gua-sha-1800.eb696963.webp"
+        1920,
+        "/media/advanced-ampoules-gua-sha-1920.443b0114.webp"
       ]
     ]
   },

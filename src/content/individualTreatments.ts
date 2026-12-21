@@ -406,7 +406,7 @@ const chinesePages: Record<PageKey, IndividualTreatment> = {
       options: menuSession(SIGNATURE).choice!.options,
       // Full width (TreatmentPersonalisation): the consultant talks the male
       // guest through two KOMO formulas (also /first-visit/'s Considered Care).
-      photo: { image: images.sessions.consideredCare, focus: "50% 45%", mobileFocus: "55% 45%" },
+      photo: { image: images.sessions.consideredCare, focus: "76% 45%", mobileFocus: "76% 45%" },
     },
     // The sheet's steps, word for word (as every treatment page).
     steps: stepsOf(SIGNATURE),
@@ -619,7 +619,7 @@ const chineseAdvanced: IndividualTreatment = {
       "Through deeper infusion and gentle activation, supported by refined technology, the care goes beyond short-term relief, so your scalp can feel calmer, clearer and more balanced over time.",
     ],
     options: menuSession(ADVANCED).choice!.options,
-    photo: { image: images.sessions.consideredCare, focus: "50% 45%", mobileFocus: "55% 45%" },
+    photo: { image: images.sessions.consideredCare, focus: "76% 45%", mobileFocus: "76% 45%" },
   },
   // The sheet's steps, word for word.
   steps: stepsOf(ADVANCED),
@@ -785,7 +785,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         "Choose from Hydrating, Oil Balancing, Soothing, Refreshing, Purifying and Strengthening. Mention how soon your roots feel oily, whether you use styling products and which fragrances you prefer.",
       ],
       layout: "split",
-      photo: { image: images.sessions.consideredCare, focus: "50% 45%", mobileFocus: "55% 45%" },
+      photo: { image: images.sessions.consideredCare, focus: "76% 45%", mobileFocus: "76% 45%" },
     },
     steps: sessionSteps(
       [
@@ -1123,7 +1123,7 @@ const englishAdvanced: IndividualTreatment = {
     ],
     numbered: 4,
     layout: "split",
-    photo: { image: images.sessions.consideredCare, focus: "50% 45%", mobileFocus: "55% 45%" },
+    photo: { image: images.sessions.consideredCare, focus: "76% 45%", mobileFocus: "76% 45%" },
   },
   steps: sessionSteps(
     [
