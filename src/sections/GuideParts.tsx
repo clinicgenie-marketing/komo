@@ -65,6 +65,7 @@ export function PhotoBeside({
   placeholder,
   children,
   id,
+  decor,
 }: {
   heading: string;
   paragraphs: readonly string[];
@@ -74,6 +75,8 @@ export function PhotoBeside({
   /** The actions under the words. */
   children?: ReactNode;
   id?: string;
+  /** A decoration laid about the photograph (First Visit's leaf). */
+  decor?: ReactNode;
 }) {
   return (
     <section className="photo-beside" id={id}>
@@ -88,6 +91,7 @@ export function PhotoBeside({
       ) : placeholder ? (
         <PhotoPlaceholder className="photo-beside-photo" label={placeholder} ratio="4 / 3" />
       ) : null}
+      {decor}
       <div className="photo-beside-words">
         <h2 className="guide-title">{heading}</h2>
         {paragraphs.map((line) => (

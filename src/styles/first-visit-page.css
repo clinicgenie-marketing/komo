@@ -1633,3 +1633,40 @@ html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link
 .fvp .lr + .fvp-notes {
   border-image: linear-gradient(var(--warm-ivory) calc(100% - var(--notes-overlap)), transparent 0) fill 0 / 0 / 0 100vw;
 }
+
+/* How do I book?: a eucalyptus sprig at the photograph's lower right, its
+   cut stem tucked behind the photograph, the leaves reaching out over the
+   box (the owner, 21 December 2026). */
+.fvp-notes .photo-beside-photo {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+}
+
+.fvp-notes-leaf {
+  align-self: end;
+  grid-area: 1 / 1;
+  height: auto;
+  justify-self: end;
+  pointer-events: none;
+  /* The cut end of the stem fades away: no straight edge shows. */
+  mask-image: linear-gradient(to right, transparent 8%, #000 42%);
+  translate: 52% 30%;
+  width: clamp(130px, 16vw, 240px);
+  z-index: 0;
+}
+
+.fvp-notes .photo-beside-words {
+  grid-area: 1 / 2;
+}
+
+@media (max-width: 860px) {
+  .fvp-notes .photo-beside-words {
+    grid-area: 2 / 1;
+  }
+
+  .fvp-notes-leaf {
+    translate: 22% 22%;
+    width: clamp(110px, 34vw, 150px);
+  }
+}

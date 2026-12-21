@@ -470,6 +470,22 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
                 paragraphs={note.body}
                 placeholder={note.placeholder}
                 photo={note.photo}
+                decor={
+                  /* A eucalyptus sprig from About's still life, its cut stem
+                     behind the photograph's lower right corner (the owner,
+                     21 December 2026). Decoration. */
+                  <img
+                    className="fvp-notes-leaf"
+                    src="/images/first-visit/komo-eucalyptus-sprig.png"
+                    width={440}
+                    height={300}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                  />
+                }
               >
                 {note.action ? (
                   <a className="session-request" {...guideLink(note.action)}>
