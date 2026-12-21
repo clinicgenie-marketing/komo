@@ -1705,3 +1705,24 @@ html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link
   -webkit-mask-image: radial-gradient(50% var(--fvp-rim) at 50% 0, transparent 99%, #000 100%);
   mask-image: radial-gradient(50% var(--fvp-rim) at 50% 0, transparent 99%, #000 100%);
 }
+
+/* No ivory at all: the green rises over the photograph's foot, its curved
+   top edge lying on the picture (the owner, 21 December 2026). */
+.fvp .ritual {
+  margin-top: calc(var(--fvp-rim) * -1);
+  padding-top: calc(var(--ritual-dawn) * 0.9 + clamp(12px, 2svh, 28px) + var(--fvp-rim));
+  position: relative;
+  z-index: 1;
+}
+
+/* The photograph runs on under the green's curve, so the curve lies on the
+   picture, not on ivory. */
+.fvp {
+  --fvp-rim: clamp(36px, 6vw, 84px);
+}
+
+@media (min-width: 1024px) {
+  .fvp .care-figure {
+    margin-bottom: calc(var(--fvp-rim) * -1);
+  }
+}
