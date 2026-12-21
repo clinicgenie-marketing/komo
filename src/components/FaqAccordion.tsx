@@ -30,7 +30,8 @@ import "@/styles/faq-accordion.css";
 export type FaqItem = {
   question: string;
   answer: string;
-  link?: { label: string; href: string };
+  /** `external`: opens in a new tab (WhatsApp). */
+  link?: { label: string; href: string; external?: boolean };
 };
 
 /** How long a change of question takes to settle (faq-accordion.css). */
@@ -125,7 +126,12 @@ export function FaqAccordion({
                 <div className="faqa-answer">
                   <p>{item.answer}</p>
                   {item.link ? (
-                    <a className="faqa-link" {...linkProps(item.link.href)}>
+                    <a
+                      className="faqa-link"
+                      {...(item.link.external
+                        ? { href: item.link.href, target: "_blank", rel: "noreferrer" }
+                        : linkProps(item.link.href))}
+                    >
                       {item.link.label} <Arrow />
                     </a>
                   ) : null}

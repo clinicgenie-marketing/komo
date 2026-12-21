@@ -49,6 +49,7 @@ import { isZh, tr } from "@/content/i18n";
 import { linkProps } from "@/content/routes";
 import { SIZES, responsive } from "@/lib/media";
 import { FinalRitual } from "@/sections/FinalRitual";
+import { QuestionList } from "@/sections/GuideParts";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
 
@@ -562,11 +563,6 @@ function useSanctuary() {
   return ref;
 }
 
-/** A help link: WhatsApp opens in a new tab; a page of this site goes
-    through the site's link helper. */
-const helpLink = (link: ContactGuideLink) =>
-  link.external ? { href: link.href, target: "_blank", rel: "noreferrer" } : linkProps(link.href);
-
 export function ContactPage() {
   const sanctuaryRef = useSanctuary();
   // Arriving at /contact/#visit-form: the form does not exist until the
@@ -603,7 +599,7 @@ export function ContactPage() {
 
         {/* B. Request a visit, and the other ways to reach an outlet */}
         <section
-          className="fvp-request"
+          className={`fvp-request${guide ? " has-questions" : ""}`}
           id={page.form.id}
           ref={sanctuaryRef}
           aria-labelledby="fvp-form-heading"
@@ -634,28 +630,28 @@ export function ContactPage() {
           </div>
         </section>
 
+        {/* The field guide's five questions, in its order, in the site's
+            shared question accordion on the cream, as on the other pages
+            (the owner, 21 December 2026); the form no longer runs into the
+            green. */}
+        {guide ? (
+          <section className="ct-questions" aria-label={tr("Questions about booking")}>
+            <QuestionList
+              items={guide.help.map((item) => ({
+                question: item.heading,
+                answer: item.body,
+                link: item.link,
+              }))}
+            />
+          </section>
+        ) : null}
+
         {/* The closing ground without the invitation (the owner,
             10 December 2026): the form floats over its curve, the other
             ways to get in touch sit on the green beneath it, and with the
             footer it is one continuous botanical ground (FinalRitual.tsx). */}
         <FinalRitual bare labelledBy={guide ? undefined : "fvp-other-heading"}>
-          {guide ? (
-            // English: the field guide's five questions, in its order, in
-            // place of "Prefer to talk?" (the same WhatsApp and outlets).
-            <ul className="fvp-help">
-              {guide.help.map((item) => (
-                <li key={item.heading}>
-                  <h2>{item.heading}</h2>
-                  <p>{item.body}</p>
-                  {item.link ? (
-                    <a className="ritual-link" {...helpLink(item.link)}>
-                      <span>{item.link.label}</span> <Arrow />
-                    </a>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          ) : (
+          {guide ? null : (
             <div className="fvp-other">
               <h2 id="fvp-other-heading">{other.heading}</h2>
               <ul>

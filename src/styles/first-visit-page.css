@@ -1549,3 +1549,31 @@ html[data-palette] .fvp .care,
 html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link) {
   color: var(--trials-ink);
 }
+
+/* /contact/ on the field guide: the five questions in the shared accordion
+   on the cream after the form (Contact.tsx .ct-questions), as on the other
+   pages; the form ends in its own section instead of running into the
+   green, and the green's curve takes this cream. */
+.fvp-request.has-questions {
+  padding-bottom: clamp(48px, 8vh, 96px);
+}
+
+.fvp-request.has-questions :is(.fvp-form, .fvp-sent) {
+  margin-bottom: 0;
+}
+
+.ct-questions {
+  background: var(--soft-cream);
+  padding: 0 var(--pad) clamp(64px, 10vh, 112px);
+}
+
+.ct-questions + .ritual {
+  --ritual-mist: var(--soft-cream);
+}
+
+/* Room under the curve (it hangs 36 to 84px into the green, .ritual::before)
+   before Follow KOMO Singapore. */
+.ct-questions + .ritual.ritual--bare {
+  min-height: 0;
+  padding-block: calc(clamp(36px, 6vw, 84px) + clamp(40px, 7vh, 72px)) 0;
+}

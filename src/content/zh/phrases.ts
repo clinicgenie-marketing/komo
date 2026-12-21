@@ -2088,4 +2088,6 @@ export default {
     "护发素",
   "Scalp essences":
     "头皮精华",
+  "Questions about booking":
+    "预约常见问题",
 } as Record<string, string>;
