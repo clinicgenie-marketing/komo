@@ -7,6 +7,8 @@
  *                  treatment pages): H1, the guide's lead, "Explore scalp
  *                  care", the studio's photograph of the five essences
  *   A closer look  photograph beside the words (GuideParts PhotoBeside)
+ *   The KOMO range every product on the price list, by category (Wash,
+ *                  Care, Nourish: the homepage's category links land here)
  *   Questions      the site's question list (GuideParts QuestionList)
  *   Where can I visit?  Find KOMO in Singapore (FindKomo)
  *   Still deciding?     the shared closing invitation (FinalRitual)
@@ -53,6 +55,7 @@ export function ProductsAndIngredientsPage() {
             paragraphs={closerLook.paragraphs}
             photo={closerLook.photo}
           />
+          <KomoRange />
           <QuestionList items={page.questions} />
         </div>
 
@@ -62,5 +65,35 @@ export function ProductsAndIngredientsPage() {
       </main>
       <SiteFooter />
     </LazyMotion>
+  );
+}
+
+/** The KOMO range: each category a row, its name beside its products. */
+function KomoRange() {
+  const { range } = page;
+  return (
+    <section className="prd-range" id={range.id} aria-labelledby="prd-range-h2">
+      <div className="prd-range-head">
+        <h2 id="prd-range-h2">{range.heading}</h2>
+        <p>{range.intro}</p>
+      </div>
+      {range.groups.map((group) => (
+        <div className="prd-range-group" id={group.id} key={group.id}>
+          <h3 className="prd-range-name">
+            {group.name}
+            <span>{group.note}</span>
+          </h3>
+          <ul className="prd-range-list">
+            {group.products.map((item) => (
+              <li key={item.slug}>
+                <p className="prd-range-product">{item.name}</p>
+                <p className="prd-range-size">{item.size}</p>
+                <p className="prd-range-body">{item.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
   );
 }

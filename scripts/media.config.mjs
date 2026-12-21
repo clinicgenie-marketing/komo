@@ -158,6 +158,10 @@ export const sources = [
 
   // The Advanced Scalp Care page's hero (the owner, 18 December 2026).
   { src: "/images/scenes/advanced-hero.jpg", profile: "hero" },
+  // The owner, 21 December 2026: Advanced's ampoules and gua sha; the six
+  // 100 ml scalp essences (Products & Ingredients' opening).
+  { src: "/images/scenes/advanced-ampoules-gua-sha.jpg", profile: "scene" },
+  { src: "/images/scenes/scalp-essences-100ml.jpg", profile: "hero" },
 
   // The Waterfall treatment page's hero.
   { src: "/images/scenes/waterfall-hero.jpg", profile: "hero" },

@@ -1159,10 +1159,9 @@ const englishAdvanced: IndividualTreatment = {
   },
   sections: [
     // Beside the gua sha answer, first after the hero (the guide's order;
-    // the owner, 18 December 2026): the studio's own gua sha photograph
-    // (the therapist's two stones at the hairline), in place of the
-    // placeholder (the owner, 21 December 2026: "gua sha placeholder
-    // first"). The guide's ampoule close-up is still to be supplied.
+    // the owner, 18 December 2026): the guide's "actual ampoule and tool",
+    // the six KOMO ampoules beside the KOMO gua sha (the owner, 21 December
+    // 2026, cropped in a little).
     answers(
       [
         {
@@ -1172,7 +1171,7 @@ const englishAdvanced: IndividualTreatment = {
           ],
         },
       ],
-      { photo: { image: images.sessions.meridian, focus: "50% 32%" } },
+      { photo: { image: images.sessions.ampoulesGuaSha, focus: "50% 55%" } },
     ),
     "personalisation",
     "steps",

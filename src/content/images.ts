@@ -92,6 +92,19 @@ export const images = {
       "scenes/signature-essences.jpg",
       "Five KOMO scalp essence bottles on stones: Purifying, Refreshing, Oil Balancing, Soothing and Strengthening",
     ),
+    // The six KOMO ampoules (5 ml) on stones with the KOMO gua sha: the
+    // Advanced page's gua sha answer (the owner, 21 December 2026; the
+    // photograph cropped in a little).
+    ampoulesGuaSha: komo(
+      "scenes/advanced-ampoules-gua-sha.jpg",
+      "Six KOMO ampoules on stones beside a black KOMO gua sha tool",
+    ),
+    // The six KOMO scalp essences, 100 ml: Products & Ingredients' opening
+    // (the owner, 21 December 2026).
+    essences100: komo(
+      "scenes/scalp-essences-100ml.jpg",
+      "Six KOMO scalp essences in a row: Soothing, Purifying, Hydrating, Refreshing, Strengthening and Oil Balancing, 100 ml each",
+    ),
     advancedHero: komo(
       "scenes/advanced-hero.jpg",
       "A KOMO therapist airbrushes an ampoule along a smiling guest's parting",

@@ -2078,4 +2078,14 @@ export default {
     "阅读报道",
   "Read Vogue Singapore’s experience of Advanced Scalp Care":
     "阅读 Vogue Singapore 的进阶头皮护理体验",
+  "The KOMO range":
+    "KOMO 产品系列",
+  "Shampoos for the wash, a conditioner for the lengths and scalp essences for the roots. Ask your consultant which suits your scalp before you choose.":
+    "洗发露用于清洁，护发素用于发丝，头皮精华用于发根。选购前，请先问问顾问哪款适合您的头皮。",
+  "Shampoos":
+    "洗发露",
+  "Conditioner":
+    "护发素",
+  "Scalp essences":
+    "头皮精华",
 } as Record<string, string>;

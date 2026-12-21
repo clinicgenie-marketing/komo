@@ -19,15 +19,16 @@
 import { localise } from "@/content/i18n";
 import { images } from "@/content/images";
 import { WHATSAPP } from "@/content/locationsPage";
+import { rangeProducts, type RangeCategory } from "@/content/productRange";
 
 export const productsPage = {
   opening: {
     title: "KOMO products and ingredients",
     lead: "What did your therapist use at the basin? Start with the name on the bottle. The same brand can appear on a shampoo, conditioner and scalp essence, each with different directions.",
     action: { label: "Explore scalp care", href: "/treatments/scalp-care/" },
-    image: images.sessions.signatureEssences,
-    // The Oil Balancing bottle, top centre, kept in view.
-    focus: "52% 30%",
+    // The six scalp essences, 100 ml (the owner, 21 December 2026).
+    image: images.sessions.essences100,
+    focus: "40% 52%",
   },
   closerLook: {
     id: "scalp-oil-balancing-essence",
@@ -37,6 +38,32 @@ export const productsPage = {
     ],
     // An essence applied to the scalp, as the paragraph says.
     photo: images.sessions.signatureHero,
+  },
+  /**
+   * The KOMO range (the owner, 21 December 2026: "why the product page so
+   * empty?"): every product on KOMO's price list, by its category, with
+   * the list's own name, size and description. No prices: the guide keeps
+   * them off until reconfirmed (V07). The homepage's Wash, Care and
+   * Nourish links land on these groups (src/content/productRange.ts).
+   * The heading and introduction are not in the guide: to approve.
+   */
+  range: {
+    id: "range",
+    heading: "The KOMO range",
+    intro:
+      "Shampoos for the wash, a conditioner for the lengths and scalp essences for the roots. Ask your consultant which suits your scalp before you choose.",
+    groups: (
+      [
+        { id: "wash", name: "Wash", note: "Shampoos" },
+        { id: "care", name: "Care", note: "Conditioner" },
+        { id: "nourish", name: "Nourish", note: "Scalp essences" },
+      ] as { id: RangeCategory; name: string; note: string }[]
+    ).map((group) => ({
+      ...group,
+      products: rangeProducts
+        .filter((item) => item.category === group.id)
+        .map(({ slug, name, size, description }) => ({ slug, name, size, description })),
+    })),
   },
   questions: [
     {

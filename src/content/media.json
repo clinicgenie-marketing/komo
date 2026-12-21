@@ -1102,6 +1102,62 @@
       ]
     ]
   },
+  "/images/scenes/advanced-ampoules-gua-sha.jpg": {
+    "width": 1800,
+    "height": 1440,
+    "color": "#b8d8b8",
+    "hash": "eb696963",
+    "webp": [
+      [
+        480,
+        "/media/advanced-ampoules-gua-sha-480.eb696963.webp"
+      ],
+      [
+        768,
+        "/media/advanced-ampoules-gua-sha-768.eb696963.webp"
+      ],
+      [
+        1024,
+        "/media/advanced-ampoules-gua-sha-1024.eb696963.webp"
+      ],
+      [
+        1440,
+        "/media/advanced-ampoules-gua-sha-1440.eb696963.webp"
+      ],
+      [
+        1800,
+        "/media/advanced-ampoules-gua-sha-1800.eb696963.webp"
+      ]
+    ]
+  },
+  "/images/scenes/scalp-essences-100ml.jpg": {
+    "width": 2720,
+    "height": 2480,
+    "color": "#c8d8c8",
+    "hash": "f1b804dd",
+    "webp": [
+      [
+        768,
+        "/media/scalp-essences-100ml-768.f1b804dd.webp"
+      ],
+      [
+        1024,
+        "/media/scalp-essences-100ml-1024.f1b804dd.webp"
+      ],
+      [
+        1440,
+        "/media/scalp-essences-100ml-1440.f1b804dd.webp"
+      ],
+      [
+        1920,
+        "/media/scalp-essences-100ml-1920.f1b804dd.webp"
+      ],
+      [
+        2560,
+        "/media/scalp-essences-100ml-2560.f1b804dd.webp"
+      ]
+    ]
+  },
   "/images/scenes/waterfall-hero.jpg": {
     "width": 2570,
     "height": 1440,
