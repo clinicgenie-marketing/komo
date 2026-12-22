@@ -2414,4 +2414,38 @@ export default {
     "圣保罗",
   "Outlet details as of 22 December 2026, from KOMO’s websites and store listings in each country. Outlets and opening dates can change, so please check with the outlet before you visit.":
     "门店资料更新至 2026 年 12 月 22 日，来源为 KOMO 各国官网及商场门店资料。门店与开业日期可能有所变动，到访前请先与门店确认。",
+  "A KOMO therapist works her fingertips through a smiling guest's wet hair at the basin":
+    "KOMO 护理师在洗头盆边，用指腹按揉面带微笑的客人湿发间的头皮",
+  "A KOMO therapist rinses a guest's long hair with the shower head as she rests at the basin, eyes closed":
+    "客人闭目躺在洗头盆边，KOMO 护理师用花洒冲洗她的长发",
+  "A KOMO therapist works conditioner through a guest's hair at the basin, a towel at her shoulders":
+    "客人肩上围着毛巾，KOMO 护理师在洗头盆边为她的头发抹匀护发素",
+  "A KOMO therapist blow-dries a guest's long hair before a softly lit round mirror":
+    "KOMO 护理师在柔光圆镜前为客人吹干长发",
+  "A KOMO therapist sprays scalp essence along a guest's parting as she reclines":
+    "客人躺着，KOMO 护理师沿着她的发缝喷上头皮精华",
+  "A KOMO therapist presses gently at a guest's temples as she rests with a KOMO eye pillow":
+    "客人戴着 KOMO 眼枕休息，KOMO 护理师轻按她的太阳穴",
+  "A KOMO therapist moves a black gua sha tool across a guest's scalp as she rests in a KOMO eye mask":
+    "客人戴着 KOMO 眼罩休息，KOMO 护理师用黑色刮痧板在她的头皮上移动",
+  "An airbrush applies an ampoule along a guest's parting as she rests with a KOMO eye pillow":
+    "客人戴着 KOMO 眼枕休息，喷枪沿着她的发缝施用安瓶",
+  "A KOMO therapist brushes a smiling guest's long waves after her session":
+    "护理结束后，KOMO 护理师为面带微笑的客人梳理长卷发",
+  "A KOMO therapist works her fingertips through a male guest's wet hair at the basin":
+    "KOMO 护理师在洗头盆边，用指腹按揉男士客人湿发间的头皮",
+  "Water runs from the shower head over a male guest's hair at the basin":
+    "在洗头盆边，花洒的水流过男士客人的头发",
+  "A KOMO therapist works conditioner through a male guest's hair at the basin, a towel at his shoulders":
+    "男士客人肩上围着毛巾，KOMO 护理师在洗头盆边为他的头发抹匀护发素",
+  "A KOMO therapist blow-dries a male guest's hair as he sits in a grey jumper":
+    "身穿灰色毛衣的男士客人坐着，KOMO 护理师为他吹干头发",
+  "A KOMO therapist presses gently at a male guest's temples as he rests with a KOMO eye pillow":
+    "男士客人戴着 KOMO 眼枕休息，KOMO 护理师轻按他的太阳穴",
+  "A KOMO therapist sprays scalp essence into a male guest's hair as he reclines":
+    "男士客人躺着，KOMO 护理师将头皮精华喷在他的头发上",
+  "A KOMO therapist styles a seated male guest's hair at the end of his session":
+    "护理结束时，KOMO 护理师为坐着的男士客人整理发型",
+  "A KOMO consultant talks a guest through KOMO scalp essences on the table between them":
+    "KOMO 顾问与客人隔桌而坐，为她介绍桌上的 KOMO 头皮精华",
 } as Record<string, string>;
