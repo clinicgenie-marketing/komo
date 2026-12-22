@@ -1,6 +1,6 @@
 import createGlobe from "cobe";
 import { useEffect, useRef, useState } from "react";
-import { komoWorld, type KomoPlace } from "@/content/komoWorld";
+import { komoLinks, komoOutlets, komoWorld, type KomoPlace } from "@/content/komoWorld";
 import "@/styles/komo-globe.css";
 
 /**
@@ -41,6 +41,8 @@ const GREEN: [number, number, number] = [39 / 255, 63 / 255, 49 / 255];
 
 export function KomoGlobe({ className }: { className?: string }) {
   const { heading, lead, places } = komoWorld;
+  /** Open outlets per country (those opening soon are listed, not counted). */
+  const openCount = (id: string) => (komoOutlets[id] ?? []).filter((outlet) => !outlet.soon).length;
   const [active, setActive] = useState(FIRST);
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -236,71 +238,128 @@ export function KomoGlobe({ className }: { className?: string }) {
   };
   const current = places.find((place) => place.id === active) ?? places[0];
 
+  const outlets = komoOutlets[current.id] ?? [];
+  const links = komoLinks[current.id] ?? [];
+  const count = openCount(current.id);
+  const soon = outlets.filter((outlet) => outlet.soon).length;
+  const panelId = "abt-globe-panel";
+
   return (
     <section ref={sectionRef} className={["kg", className].filter(Boolean).join(" ")} aria-labelledby={headingId}>
-      <div className="kg-head">
-        <h2 className="abt-title" id={headingId}>
-          {heading}
-        </h2>
-        <p className="abt-body">{lead}</p>
-      </div>
+      <div className="kg-inner">
+        <div className="kg-stage" ref={stageRef}>
+          <canvas ref={canvasRef} className="kg-canvas" aria-hidden="true" />
+          {places.map((place, index) => {
+            const [dx, dy] = place.label;
+            return (
+              <div
+                key={place.id}
+                ref={(element) => {
+                  placeRefs.current[index] = element;
+                }}
+                className="kg-place"
+                data-active={place.id === active ? "" : undefined}
+                data-hidden=""
+                style={
+                  {
+                    "--dx": dx,
+                    "--dy": dy,
+                    "--len": Math.hypot(dx, dy),
+                    "--angle": `${Math.atan2(dy, dx)}rad`,
+                  } as React.CSSProperties
+                }
+              >
+                <span className="kg-leader" aria-hidden="true" />
+                {/* The pin and the name answer a pointer; the buttons on the
+                    right are the way in for a keyboard or a screen reader. */}
+                <button type="button" className="kg-pin" tabIndex={-1} aria-hidden="true" onClick={() => choose(place)}>
+                  <svg viewBox="0 0 24 30">
+                    <path d="M12 29s-10-9.6-10-17a10 10 0 0 1 20 0c0 7.4-10 17-10 17Z" />
+                    <circle cx="12" cy="12" r="4.2" />
+                  </svg>
+                </button>
+                {/* The owner's map label: the country and its outlet count. */}
+                <button type="button" className="kg-label" tabIndex={-1} aria-hidden="true" onClick={() => choose(place)}>
+                  {place.name}
+                  <span className="kg-label-count">{openCount(place.id)}</span>
+                </button>
+              </div>
+            );
+          })}
+        </div>
 
-      <div className="kg-stage" ref={stageRef}>
-        <canvas ref={canvasRef} className="kg-canvas" aria-hidden="true" />
-        {places.map((place, index) => {
-          const [dx, dy] = place.label;
-          return (
-            <div
-              key={place.id}
-              ref={(element) => {
-                placeRefs.current[index] = element;
-              }}
-              className="kg-place"
-              data-active={place.id === active ? "" : undefined}
-              data-hidden=""
-              style={
-                {
-                  "--dx": dx,
-                  "--dy": dy,
-                  "--len": Math.hypot(dx, dy),
-                  "--angle": `${Math.atan2(dy, dx)}rad`,
-                } as React.CSSProperties
-              }
-            >
-              <span className="kg-leader" aria-hidden="true" />
-              {/* The pin and the name answer a pointer; the buttons beneath
-                  are the way in for a keyboard or a screen reader. */}
-              <button type="button" className="kg-pin" tabIndex={-1} aria-hidden="true" onClick={() => choose(place)}>
-                <svg viewBox="0 0 24 30">
-                  <path d="M12 29s-10-9.6-10-17a10 10 0 0 1 20 0c0 7.4-10 17-10 17Z" />
-                  <circle cx="12" cy="12" r="4.2" />
-                </svg>
-              </button>
-              <button type="button" className="kg-label" tabIndex={-1} aria-hidden="true" onClick={() => choose(place)}>
-                {place.name}
-              </button>
+        <div className="kg-info">
+          <div className="kg-head">
+            <h2 className="abt-title" id={headingId}>
+              {heading}
+            </h2>
+            <p className="abt-body">{lead}</p>
+          </div>
+
+          <ul className="kg-list">
+            {places.map((place) => (
+              <li key={place.id}>
+                <button
+                  type="button"
+                  className="kg-chip"
+                  aria-pressed={place.id === active}
+                  aria-controls={panelId}
+                  onClick={() => choose(place)}
+                >
+                  {place.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <div className="kg-panel" id={panelId} aria-live="polite">
+            <div className="kg-panel-head">
+              <h3 className="kg-country">
+                {current.name}
+                {current.hq ? <span className="kg-hq">{komoWorld.hq}</span> : null}
+              </h3>
+              <p className="kg-count">
+                {count} {count === 1 ? komoWorld.outlet : komoWorld.outlets}
+                {soon ? ` · ${soon} ${komoWorld.soon.toLowerCase()}` : ""}
+              </p>
+              <p className="kg-cities">{current.cities}</p>
             </div>
-          );
-        })}
-      </div>
 
-      <ul className="kg-list">
-        {places.map((place) => (
-          <li key={place.id}>
-            <button
-              type="button"
-              className="kg-chip"
-              aria-pressed={place.id === active}
-              onClick={() => choose(place)}
-            >
-              {place.name}
-            </button>
-          </li>
-        ))}
-      </ul>
-      <p className="kg-caption" aria-live="polite">
-        <span className="kg-caption-name">{current.name}</span> {current.line}
-      </p>
+            <ul className="kg-outlets">
+              {outlets.map((outlet) => (
+                <li key={outlet.name} data-soon={outlet.soon ? "" : undefined}>
+                  <p className="kg-outlet-name">
+                    {outlet.name}
+                    {outlet.soon ? <span className="kg-soon">{komoWorld.soon}</span> : null}
+                  </p>
+                  <p className="kg-outlet-address">{outlet.address}</p>
+                </li>
+              ))}
+            </ul>
+
+            {links.length ? (
+              <div className="kg-links">
+                <p className="kg-links-heading">{komoWorld.linksHeading}</p>
+                <ul>
+                  {links.map((link) => (
+                    <li key={link.kind}>
+                      <a
+                        href={link.href}
+                        {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+                      >
+                        {komoWorld.linkNames[link.kind]}
+                        {link.text ? <span className="kg-link-text"> {link.text}</span> : null}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+
+          <p className="kg-asof">{komoWorld.asOf}</p>
+        </div>
+      </div>
     </section>
   );
 }

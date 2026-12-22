@@ -6,16 +6,26 @@
   background: var(--soft-cream);
   overflow: hidden;
   padding: clamp(64px, 10svh, 120px) var(--pad) clamp(72px, 11svh, 128px);
-  text-align: center;
 }
 
-.kg-head {
+/* Split (the owner, 22 December 2026): the globe on the left, smaller; the
+   heading, the countries and the chosen country's outlets on the right.
+   Narrower screens: the words first, the globe, then the outlets. */
+.kg-inner {
+  align-items: center;
+  display: grid;
+  gap: clamp(32px, 5vw, 80px);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   margin-inline: auto;
-  max-width: 40em;
+  max-width: 1200px;
+}
+
+.kg-info {
+  min-width: 0;
 }
 
 .kg-head .abt-body {
-  margin-inline: auto;
+  max-width: 34em;
 }
 
 /* The globe: square, as wide as the column allows. Sideways drags turn it;
@@ -24,9 +34,9 @@
   --kg-s: 1;
   aspect-ratio: 1;
   cursor: grab;
-  margin: clamp(8px, 2vh, 24px) auto 0;
-  /* Short enough that the globe and the countries beneath share a screen. */
-  max-width: min(680px, 64svh);
+  margin-inline: auto;
+  /* Smaller than the panel beside it, and never taller than the screen. */
+  max-width: min(520px, 72svh);
   position: relative;
   touch-action: pan-y;
   user-select: none;
@@ -161,11 +171,9 @@
 .kg-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
+  gap: 8px;
   list-style: none;
-  margin: clamp(12px, 2vh, 24px) auto 0;
-  max-width: 40em;
+  margin: clamp(20px, 3vh, 32px) 0 0;
   padding: 0;
 }
 
@@ -175,9 +183,9 @@
   border-radius: 999px;
   color: var(--green);
   cursor: pointer;
-  font-size: 15px;
+  font-size: 14.5px;
   min-height: 44px;
-  padding: 10px 20px;
+  padding: 10px 18px;
   transition:
     background-color 0.3s ease,
     border-color 0.3s ease,
@@ -199,19 +207,194 @@
   outline-offset: 3px;
 }
 
-.kg-caption {
+/* The chosen country: its name (and Global HQ), how many outlets and
+   where, each outlet with its address, then its website and accounts. */
+.kg-panel {
+  border-top: 1px solid rgb(from var(--body-text, var(--charcoal)) r g b / 0.16);
+  margin-top: clamp(20px, 3vh, 28px);
+  padding-top: clamp(20px, 3vh, 28px);
+}
+
+.kg-panel-head {
+  display: grid;
+  gap: 4px;
+}
+
+.kg-country {
+  align-items: center;
+  color: var(--green);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: clamp(22px, 1.8vw, 26px);
+  font-weight: 400;
+  gap: 6px 12px;
+  line-height: 1.2;
+}
+
+.kg-hq,
+.kg-soon {
+  border: 1px solid rgb(from var(--green) r g b / 0.4);
+  border-radius: 999px;
+  color: var(--green);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  padding: 5px 9px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.kg-count {
   color: var(--body-text, var(--charcoal));
-  font-size: clamp(15px, 1.1vw, 17px);
-  line-height: var(--leading-copy, 1.6);
-  margin: clamp(16px, 2.4vh, 24px) auto 0;
-  max-width: 34em;
-  min-height: 1.6em;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.kg-cities {
+  color: rgb(from var(--body-text, var(--charcoal)) r g b / 0.78);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* The outlets: two columns where there is room; a long list scrolls inside
+   the panel so the section keeps its height. */
+.kg-outlets {
+  display: grid;
+  gap: 14px clamp(20px, 2.4vw, 32px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  list-style: none;
+  margin: clamp(16px, 2.4vh, 22px) 0 0;
+  padding: 0;
+}
+
+.kg-outlets li {
+  border-left: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.kg-outlet-name {
+  align-items: center;
+  color: var(--body-text, var(--charcoal));
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: 600;
+  gap: 4px 8px;
+  line-height: 1.35;
+}
+
+.kg-outlet-address {
+  color: rgb(from var(--body-text, var(--charcoal)) r g b / 0.8);
+  font-size: 13.5px;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
-.kg-caption-name {
+.kg-outlets li[data-soon] .kg-outlet-address {
+  color: rgb(from var(--body-text, var(--charcoal)) r g b / 0.7);
+}
+
+.kg-links {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: clamp(18px, 2.6vh, 24px);
+}
+
+.kg-links-heading {
+  color: rgb(from var(--body-text, var(--charcoal)) r g b / 0.78);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.kg-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.kg-links a {
+  align-items: center;
   color: var(--green);
-  font-weight: 600;
+  display: inline-flex;
+  font-size: 14.5px;
+  font-weight: 500;
+  min-height: 32px;
+  text-decoration: underline;
+  text-decoration-color: rgb(from var(--green) r g b / 0.35);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.kg-links a:hover {
+  text-decoration-color: var(--green);
+}
+
+.kg-link-text {
+  font-weight: 400;
+  white-space: pre;
+}
+
+/* When the details were gathered: small, beneath everything. */
+.kg-asof {
+  color: rgb(from var(--body-text, var(--charcoal)) r g b / 0.7);
+  font-size: 12.5px;
+  line-height: 1.55;
+  margin-top: clamp(20px, 3vh, 28px);
+  max-width: 46em;
+}
+
+/* The label's outlet count, a quieter figure beside the country. */
+.kg-label-count {
+  margin-left: 7px;
+  opacity: 0.7;
+}
+
+/* Tablets and phones: one column, the words above the globe. */
+@media (max-width: 960px) {
+  .kg-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kg-stage {
+    max-width: min(460px, 100%);
+    order: 2;
+  }
+
+  .kg-info {
+    display: contents;
+  }
+
+  .kg-head {
+    order: 1;
+    text-align: center;
+  }
+
+  .kg-head .abt-body {
+    margin-inline: auto;
+  }
+
+  .kg-list {
+    justify-content: center;
+    margin-top: 0;
+    order: 3;
+  }
+
+  .kg-panel {
+    margin-top: 0;
+    order: 4;
+  }
+
+  .kg-asof {
+    margin-top: 0;
+    order: 5;
+  }
 }
 
 /* The green close beneath takes this soft white above its curve, as it
@@ -225,7 +408,8 @@
   .kg-place[data-hidden],
   .kg-pin,
   .kg-label,
-  .kg-chip {
+  .kg-chip,
+  .kg-links a {
     transition: none;
   }
 }

@@ -2418,4 +2418,36 @@ export default {
     "您的预约",
   "KOMO will confirm your chosen time with you. Until then, this is not yet a confirmed appointment.":
     "KOMO 将与您确认所选时间。在此之前，这还不是已确认的预约。",
+  "KOMO cares for scalps and hair in six countries, from Brazil to Southeast Asia, with its Global HQ here in Singapore.":
+    "KOMO 在六个国家为头皮与秀发提供护理，从巴西到东南亚，全球总部就在新加坡。",
+  "Global HQ":
+    "全球总部",
+  "outlet":
+    "家门店",
+  "outlets":
+    "家门店",
+  "Opening soon":
+    "即将开业",
+  "Find KOMO online":
+    "在线关注 KOMO",
+  "Website":
+    "官网",
+  "Hotline":
+    "热线",
+  "All links":
+    "全部链接",
+  "Vietnam":
+    "越南",
+  "Kuala Lumpur, Petaling Jaya (Selangor), Klang (Selangor) and George Town (Penang)":
+    "吉隆坡、八打灵再也（雪兰莪）、巴生（雪兰莪）与乔治市（槟城）",
+  "Bangkok and Nonthaburi":
+    "曼谷与暖武里",
+  "Ho Chi Minh City":
+    "胡志明市",
+  "Jakarta, Tangerang and Surabaya":
+    "雅加达、唐格朗与泗水",
+  "São Paulo":
+    "圣保罗",
+  "Outlet details as of 22 December 2026, from KOMO’s websites and store listings in each country. Outlets and opening dates can change, so please check with the outlet before you visit.":
+    "门店资料更新至 2026 年 12 月 22 日，来源为 KOMO 各国官网及商场门店资料。门店与开业日期可能有所变动，到访前请先与门店确认。",
 } as Record<string, string>;
