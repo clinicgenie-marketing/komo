@@ -88,6 +88,18 @@ export function TreatmentSteps({
           </h2>
           {section.lead ? <p className="tt-body">{section.lead}</p> : null}
         </header>
+        {/* The Targeted Concerns under the heading (Signature, the owner,
+            22 December 2026): a small heading and the outlined pills. */}
+        {section.concerns ? (
+          <div className="tt-steps-concerns">
+            <h3 className="tt-steps-concerns-heading">{section.concerns.heading}</h3>
+            <ul className="tt-concerns-list">
+              {section.concerns.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         {section.photos && section.photos.length === section.items.length ? (
           <StepGallery items={section.items} photos={section.photos} />
         ) : (

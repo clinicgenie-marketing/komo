@@ -226,6 +226,9 @@ export type IndividualTreatment = {
     /** One photograph per step, in the same order: the steps are then an
         accordion gallery (TreatmentSteps). */
     photos?: ImageSlot[];
+    /** The Targeted Concerns, shown under the heading in place of their
+        own section (Signature, the owner, 22 December 2026). */
+    concerns?: { heading: string; items: string[] };
   };
   /** 03.04: left out where no comparison is approved. */
   comparison?: {
@@ -791,7 +794,10 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       layout: "split",
       photo: { image: images.sessions.consideredCare, focus: "76% 45%", mobileFocus: "76% 45%" },
     },
-    steps: sessionSteps(
+    // The owner, 22 December 2026 ("try signature page"): the Targeted
+    // Concerns inside the steps, not a section of their own.
+    steps: {
+      ...sessionSteps(
       [
         "Scalp acupressure",
         "Double cleanse",
@@ -811,7 +817,10 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         images.steps.signature.essence,
         images.steps.signature.finishing,
       ],
-    ),
+      ),
+      concerns: concernsOf(SIGNATURE),
+    },
+
     comparison: {
       heading: "Signature or Advanced?",
       paragraphs: [
@@ -847,7 +856,6 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       ),
       "personalisation",
       "steps",
-      "concerns",
       "quote",
       "comparison",
       questions([
