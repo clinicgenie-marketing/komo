@@ -85,11 +85,13 @@ export default {
     const locale = body.locale === "zh" ? "zh" : "en";
 
     // The same rules as the form's own (`validate`, src/pages/Contact.tsx).
+    // Since the owner's five-field form (22 December 2026) only the first
+    // name and email are required; a phone number, when given, must be
+    // callable. The outlet and treatment come only from a link the visitor
+    // followed (?outlet=, ?service=) and are kept when they are valid.
     const fields: string[] = [];
-    if (!(outlet in OUTLETS)) fields.push("outlet");
-    if (!SERVICE.test(service)) fields.push("service");
     if (!firstName) fields.push("firstName");
-    if (phone.replace(/\D/g, "").length < 8) fields.push("phone");
+    if (phone && phone.replace(/\D/g, "").length < 8) fields.push("phone");
     if (!/^\S+@\S+\.\S+$/.test(email)) fields.push("email");
     if (fields.length > 0) return json(400, { ok: false, fields });
 
@@ -108,10 +110,12 @@ export default {
         "Content-Type": "application/json",
         Prefer: "return=minimal",
       },
+      // The table's outlet, outlet_name, service and phone columns are
+      // required (supabase/migrations/): a request without them says so.
       body: JSON.stringify({
-        outlet,
-        outlet_name: OUTLETS[outlet],
-        service,
+        outlet: outlet in OUTLETS ? outlet : "none",
+        outlet_name: OUTLETS[outlet] ?? "Not chosen",
+        service: SERVICE.test(service) ? service : "none",
         first_name: firstName,
         last_name: lastName || null,
         phone,

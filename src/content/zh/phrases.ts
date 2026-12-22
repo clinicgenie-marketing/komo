@@ -2366,4 +2366,20 @@ export default {
     "东南亚的 KOMO 大家庭成员。",
   "Part of the KOMO family in South America.":
     "南美洲的 KOMO 大家庭成员。",
+  "Book an appointment":
+    "预约到访",
+  "Consult with our KOMO experts for a personalised hair & scalp experience":
+    "与 KOMO 专家沟通，获得为您量身打造的头发与头皮护理体验",
+  "Please enter":
+    "请输入",
+  "Message":
+    "留言",
+  "Send":
+    "发送",
+  "Sending":
+    "正在发送",
+  "Check the phone number.":
+    "请检查电话号码。",
+  "KOMO will write back to arrange your visit with you. Until then, this is not yet a confirmed appointment.":
+    "KOMO 将回复您，与您安排到访。在此之前，这还不是已确认的预约。",
 } as Record<string, string>;

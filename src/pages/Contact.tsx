@@ -12,9 +12,10 @@
  * /api, so there the form shows its confirmation without sending, and says
  * so.
  *
- * Arrival: /contact/?service=help#visit-form preselects "Help me choose"
- * (any `service` or `outlet` value from the CSV works the same way; a
- * `message` is prefilled); the selection stays editable.
+ * Arrival: a `message` in the address is prefilled. A `service` or `outlet`
+ * (/contact/?service=help#visit-form, from buttons across the site) has no
+ * field since the owner's five-field form (22 December 2026); it goes with
+ * the request, unseen.
  * /contact/#visit-form opens the form with its placeholders.
  *
  * Copy, fields and links: src/content/contactPage.ts. Links to pages that
@@ -23,21 +24,10 @@
  * ------------------------------------------------------------------------- */
 import { SocialLinks } from "@/components/SocialLinks";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { Check } from "lucide-react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
-import { Motif } from "@/components/Motif";
 import { PageHero } from "@/components/PageHero";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectSeparator,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  HELP_SERVICE,
   contactGuide as guide,
   contactPage as page,
   outletOptions,
@@ -59,22 +49,38 @@ import { faqs } from "@/content/faqs";
 const SANCTUARY_GROUND = "/images/backgrounds/leaf-ground-09.png";
 
 type Values = {
-  outlet: string;
-  service: string;
   firstName: string;
   lastName: string;
-  phone: string;
   email: string;
+  phone: string;
   message: string;
 };
 type Field = keyof Values;
 type Errors = Partial<Record<Field, string>>;
 
-/** Selections a link may carry in the address; anything else is ignored. */
+/** The fields, in the owner's order (22 December 2026). */
+const FIELDS: { field: Field; required: boolean }[] = [
+  { field: "firstName", required: true },
+  { field: "lastName", required: false },
+  { field: "email", required: true },
+  { field: "phone", required: false },
+  { field: "message", required: false },
+];
+
+/** A `message` a link may carry is prefilled. */
 function initialValues(): Values {
   const params = new URLSearchParams(window.location.search);
-  // An option that cannot be chosen (Great World, not open) is never
-  // preselected.
+  return { firstName: "", lastName: "", email: "", phone: "", message: params.get("message") ?? "" };
+}
+
+/**
+ * The form has no outlet or treatment choice, but a link may still name one
+ * (/contact/?service=help, ?outlet=holland, from buttons across the site): it
+ * goes with the request, unseen, so the team knows where the visitor came
+ * from. Anything else is ignored.
+ */
+function linkedChoices() {
+  const params = new URLSearchParams(window.location.search);
   const pick = (options: { value: string; label: string; disabled?: boolean }[], key: string) => {
     const given = params.get(key)?.toLowerCase();
     const wanted = (key === "outlet" && given && OLD_OUTLET_VALUES[given]) || given;
@@ -83,42 +89,20 @@ function initialValues(): Values {
         ?.value ?? ""
     );
   };
-  return {
-    outlet: pick(outletOptions, "outlet"),
-    service: pick(serviceOptions, "service"),
-    firstName: "",
-    lastName: "",
-    phone: "",
-    email: "",
-    message: params.get("message") ?? "",
-  };
+  return { outlet: pick(outletOptions, "outlet"), service: pick(serviceOptions, "service") };
 }
 
 function validate(values: Values): Errors {
   const copy = page.form.fields;
   const errors: Errors = {};
-  if (!values.outlet) errors.outlet = copy.outlet.error;
-  if (!values.service) errors.service = copy.service.error;
   if (!values.firstName.trim()) errors.firstName = copy.firstName.error;
-  if (values.phone.replace(/\D/g, "").length < 8) errors.phone = copy.phone.error;
   if (!values.email.trim()) errors.email = copy.email.error;
   else if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) errors.email = copy.email.invalid;
+  // Optional, but a number that is there must be one the outlet can call.
+  const digits = values.phone.replace(/\D/g, "").length;
+  if (values.phone.trim() && digits < 8) errors.phone = copy.phone.invalid;
   return errors;
 }
-
-/** Fields the form validates: only these can show as completed. */
-const VALIDATED: Field[] = ["outlet", "service", "firstName", "phone", "email"];
-
-/** Order of the fields on the page, for moving focus to the first error. */
-const FIELD_ORDER: Field[] = [
-  "outlet",
-  "service",
-  "firstName",
-  "lastName",
-  "phone",
-  "email",
-  "message",
-];
 
 function VisitForm() {
   const id = useId();
@@ -152,9 +136,11 @@ function VisitForm() {
     const found = validate(values);
     setErrors(found);
     setFailed(false);
-    const first = FIELD_ORDER.find((field) => found[field]);
+    const first = FIELDS.find(({ field }) => found[field]);
     if (first) {
-      formRef.current?.querySelector<HTMLElement>(`#${CSS.escape(`${id}-${first}`)}`)?.focus();
+      formRef.current
+        ?.querySelector<HTMLElement>(`#${CSS.escape(`${id}-${first.field}`)}`)
+        ?.focus();
       return;
     }
     // The local dev server has no /api: the confirmation, marked as unsent.
@@ -167,7 +153,12 @@ function VisitForm() {
       const response = await fetch("/api/visit-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, company, locale: isZh ? "zh" : "en" }),
+        body: JSON.stringify({
+          ...values,
+          ...linkedChoices(),
+          company,
+          locale: isZh ? "zh" : "en",
+        }),
       });
       const answer: { ok?: boolean } = await response.json();
       if (!response.ok || !answer.ok) throw new Error(`visit request: ${response.status}`);
@@ -184,77 +175,8 @@ function VisitForm() {
   }, [sent]);
 
   const hasErrors = Object.keys(errors).length > 0;
-  const label = (options: { value: string; label: string }[], value: string) =>
-    options.find((option) => option.value === value)?.label ?? "";
-
-  /** aria wiring shared by every control. */
-  const describe = (field: Field, hint?: boolean) => ({
-    id: `${id}-${field}`,
-    "aria-invalid": errors[field] ? true : undefined,
-    "aria-describedby":
-      [hint ? `${id}-${field}-hint` : "", errors[field] ? `${id}-${field}-error` : ""]
-        .filter(Boolean)
-        .join(" ") || undefined,
-  });
-
-  /** The line under a control: its error, else its hint; the space is kept. */
-  const under = (field: Field, hint?: string) => (
-    <p className="fvp-under">
-      {errors[field] ? (
-        <span className="fvp-error" id={`${id}-${field}-error`}>
-          {errors[field]}
-        </span>
-      ) : null}
-      {hint ? (
-        <span className="fvp-hint" id={`${id}-${field}-hint`} hidden={Boolean(errors[field])}>
-          {hint}
-        </span>
-      ) : null}
-    </p>
-  );
-
-  // Completed: a validated field that holds a value and passes its own
-  // rule (the same `validate` the submit uses). Optional, unvalidated
-  // fields never show as completed.
-  const passing = validate(values);
-  const complete = (field: Field) =>
-    VALIDATED.includes(field) && Boolean(values[field].trim()) && !passing[field];
-
-  /** The label's words, with an asterisk on required fields (the controls
-      carry aria-required, so the mark itself is not read out). */
-  const name = (text: string, required: boolean) => (
-    <span>
-      {text}
-      {required ? (
-        <span className="fvp-required" aria-hidden="true">
-          {copy.requiredMark}
-        </span>
-      ) : null}
-    </span>
-  );
-
-  /** "Optional" on optional fields, and the completion tick on validated
-      ones. The tick is always in the layout (hidden until earned), so
-      nothing moves. */
-  const tag = (required: boolean, field: Field) => (
-    <span className="fvp-tag">
-      {VALIDATED.includes(field) ? (
-        <Check className="fvp-tick" data-on={complete(field) || undefined} aria-hidden="true" />
-      ) : null}
-      {required ? null : copy.optional}
-    </span>
-  );
 
   if (sent) {
-    const rows: [string, string][] = [
-      [copy.fields.outlet.label, label(outletOptions, values.outlet)],
-      [copy.fields.service.label, label(serviceOptions, values.service)],
-      [copy.fields.firstName.label, values.firstName],
-      [copy.fields.lastName.label, values.lastName],
-      [copy.fields.phone.label, values.phone],
-      [copy.fields.email.label, values.email],
-      [copy.fields.message.label, values.message],
-    ];
     return (
       <div className="fvp-sent" ref={sentRef} tabIndex={-1} role="status">
         {import.meta.env.DEV ? <p className="fvp-preview-tag">{copy.sent.localTag}</p> : null}
@@ -262,22 +184,18 @@ function VisitForm() {
         <p>{copy.sent.body}</p>
         <h4 className="fvp-sent-summary">{copy.sent.summary}</h4>
         <dl className="fvp-sent-list">
-          {rows
-            .filter(([, value]) => value.trim())
-            .map(([term, value]) => (
-              <div key={term}>
-                <dt>{term}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
+          {FIELDS.filter(({ field }) => values[field].trim()).map(({ field }) => (
+            <div key={field}>
+              <dt>{copy.fields[field].label}</dt>
+              <dd>{values[field]}</dd>
+            </div>
+          ))}
         </dl>
-        <p className="fvp-note">{copy.note}</p>
         <button
           type="button"
           className="arrange-button arrange-button--outline"
           onClick={() => {
-            // A further request starts clean, the outlet kept.
-            setValues((current) => ({ ...initialValues(), outlet: current.outlet }));
+            setValues(initialValues());
             setSent(false);
           }}
         >
@@ -287,149 +205,61 @@ function VisitForm() {
     );
   }
 
+  /** Each control's own type and autofill. */
+  const kind: Record<Field, { type?: string; autoComplete: string; inputMode?: "tel" | "email" }> = {
+    firstName: { type: "text", autoComplete: "given-name" },
+    lastName: { type: "text", autoComplete: "family-name" },
+    email: { type: "email", autoComplete: "email", inputMode: "email" },
+    phone: { type: "tel", autoComplete: "tel", inputMode: "tel" },
+    message: { autoComplete: "off" },
+  };
+
   return (
-    <form className="fvp-form" ref={formRef} onSubmit={submit} noValidate>
-      <p className="fvp-required-note">{copy.requiredNote}</p>
-      {/* Row 1: the outlet beside the treatment (one column on phones). */}
-      <div className="fvp-pair">
-        <div className="fvp-field" data-complete={complete("outlet") || undefined}>
-          <label id={`${id}-outlet-label`} htmlFor={`${id}-outlet`}>
-            {name(copy.fields.outlet.label, true)} {tag(true, "outlet")}
-          </label>
-          <Select value={values.outlet} onValueChange={(value) => set("outlet", value)}>
-            <SelectTrigger
-              {...describe("outlet")}
-              aria-required="true"
-              aria-labelledby={`${id}-outlet-label`}
-              className="arrange-control arrange-trigger"
-            >
-              <SelectValue placeholder={copy.fields.outlet.placeholder} />
-            </SelectTrigger>
-            <SelectContent position="popper" sideOffset={6} className="arrange-menu">
-              {outletOptions.map((option) => (
-                <SelectItem
-                  key={option.value}
-                  value={option.value}
-                  disabled={option.disabled}
-                  className="arrange-option"
-                >
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {under("outlet")}
-        </div>
-
-        <div className="fvp-field" data-complete={complete("service") || undefined}>
-          <label id={`${id}-service-label`} htmlFor={`${id}-service`}>
-            {name(copy.fields.service.label, true)} {tag(true, "service")}
-          </label>
-          <Select value={values.service} onValueChange={(value) => set("service", value)}>
-            <SelectTrigger
-              {...describe("service", true)}
-              aria-required="true"
-              aria-labelledby={`${id}-service-label`}
-              className="arrange-control arrange-trigger"
-            >
-              <SelectValue placeholder={copy.fields.service.placeholder} />
-            </SelectTrigger>
-            <SelectContent position="popper" sideOffset={6} className="arrange-menu">
-              {serviceOptions.map((option) => (
-                <div key={option.value}>
-                  {option.value === HELP_SERVICE ? <SelectSeparator /> : null}
-                  <SelectItem value={option.value} className="arrange-option">
-                    {option.label}
-                  </SelectItem>
-                </div>
-              ))}
-            </SelectContent>
-          </Select>
-          {under("service", copy.fields.service.hint)}
-        </div>
-      </div>
-
-      <div className="fvp-pair">
-        <div className="fvp-field" data-complete={complete("firstName") || undefined}>
-          <label htmlFor={`${id}-firstName`}>
-            {name(copy.fields.firstName.label, true)} {tag(true, "firstName")}
-          </label>
-          <input
-            {...describe("firstName")}
-            className="arrange-control fvp-input"
-            type="text"
-            autoComplete="given-name"
-            required
-            value={values.firstName}
-            onChange={(event) => set("firstName", event.target.value)}
-          />
-          {under("firstName")}
-        </div>
-
-        <div className="fvp-field">
-          <label htmlFor={`${id}-lastName`}>
-            {name(copy.fields.lastName.label, false)} {tag(false, "lastName")}
-          </label>
-          <input
-            {...describe("lastName")}
-            className="arrange-control fvp-input"
-            type="text"
-            autoComplete="family-name"
-            value={values.lastName}
-            onChange={(event) => set("lastName", event.target.value)}
-          />
-          {under("lastName")}
-        </div>
-      </div>
-
-      <div className="fvp-pair">
-        <div className="fvp-field" data-complete={complete("phone") || undefined}>
-          <label htmlFor={`${id}-phone`}>
-            {name(copy.fields.phone.label, true)} {tag(true, "phone")}
-          </label>
-          <input
-            {...describe("phone", true)}
-            className="arrange-control fvp-input"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            required
-            value={values.phone}
-            onChange={(event) => set("phone", event.target.value)}
-          />
-          {under("phone", copy.fields.phone.hint)}
-        </div>
-
-        <div className="fvp-field" data-complete={complete("email") || undefined}>
-          <label htmlFor={`${id}-email`}>
-            {name(copy.fields.email.label, true)} {tag(true, "email")}
-          </label>
-          <input
-            {...describe("email")}
-            className="arrange-control fvp-input"
-            type="email"
-            autoComplete="email"
-            required
-            value={values.email}
-            onChange={(event) => set("email", event.target.value)}
-          />
-          {under("email")}
-        </div>
-      </div>
-
-      <div className="fvp-field">
-        <label htmlFor={`${id}-message`}>
-          {name(copy.fields.message.label, false)} {tag(false, "message")}
-        </label>
-        <textarea
-          {...describe("message", true)}
-          className="arrange-control fvp-textarea"
-          rows={4}
-          value={values.message}
-          onChange={(event) => set("message", event.target.value)}
-        />
-        {under("message", copy.fields.message.hint)}
-      </div>
+    <form className="ct-form" ref={formRef} onSubmit={submit} noValidate>
+      {FIELDS.map(({ field, required }) => {
+        const control = {
+          id: `${id}-${field}`,
+          className: "ct-control",
+          placeholder: copy.placeholder,
+          value: values[field],
+          autoComplete: kind[field].autoComplete,
+          required,
+          "aria-invalid": errors[field] ? true : undefined,
+          "aria-describedby": errors[field] ? `${id}-${field}-error` : undefined,
+        };
+        return (
+          <div className="ct-field" key={field}>
+            <label htmlFor={`${id}-${field}`}>
+              {copy.fields[field].label}
+              {required ? (
+                <span className="ct-required" aria-hidden="true">
+                  {copy.requiredMark}
+                </span>
+              ) : null}
+            </label>
+            {field === "message" ? (
+              // One line, like the others, growing as the visitor writes.
+              <textarea
+                {...control}
+                rows={1}
+                onChange={(event) => set(field, event.target.value)}
+              />
+            ) : (
+              <input
+                {...control}
+                type={kind[field].type}
+                inputMode={kind[field].inputMode}
+                onChange={(event) => set(field, event.target.value)}
+              />
+            )}
+            {errors[field] ? (
+              <p className="ct-error" id={`${id}-${field}-error`}>
+                {errors[field]}
+              </p>
+            ) : null}
+          </div>
+        );
+      })}
 
       {/* Not for visitors: off screen, out of the tab order, unannounced. */}
       <div className="visually-hidden" aria-hidden="true">
@@ -445,25 +275,13 @@ function VisitForm() {
         />
       </div>
 
-      <div className="fvp-submit">
-        <button type="submit" className="session-request" aria-disabled={sending || undefined}>
-          {sending ? copy.sending : copy.submit} <Arrow />
+      <div className="ct-submit">
+        <button type="submit" className="ct-send" aria-disabled={sending || undefined}>
+          {sending ? copy.sending : copy.submit}
         </button>
-        {/* Always present, so an error summary is announced and the layout
-            does not move when it appears. */}
-        <p className="fvp-summary" role="alert">
+        {/* Always present, so an error summary is announced. */}
+        <p className="ct-summary" role="alert">
           {hasErrors ? copy.errorSummary : failed ? copy.failed : ""}
-        </p>
-      </div>
-
-      {/* Under the fine divider: what sending means, and the policy. */}
-      <div className="fvp-foot">
-        <p className="fvp-note">{copy.note}</p>
-        <p className="fvp-privacy">
-          {copy.privacyLead}{" "}
-          <a className="fvp-inline-link" {...linkProps(copy.privacy.href)}>
-            {copy.privacy.label}
-          </a>
         </p>
       </div>
     </form>
@@ -617,16 +435,13 @@ export function ContactPage() {
           </div>
           <div className="fvp-request-inner">
             <div className="fvp-request-head">
-              <p className="hero-eyebrow fvp-request-eyebrow">{page.form.eyebrow}</p>
-              <h2 className="fvp-title" id="fvp-form-heading">
+              <h2 className="fvp-title ct-form-title" id="fvp-form-heading">
                 {page.form.heading}
               </h2>
               <p className="fvp-lead">{page.form.lead}</p>
             </div>
-            {/* A KOMO botanical motif between the words and the form (the
-                owner, 10 December 2026; a drawn line with a dot stood here
-                first). Decoration. */}
-            <Motif name="branch" className="fvp-request-motif" />
+            {/* The owner's form (22 December 2026): no eyebrow or motif,
+                the heading and its line straight above the fields. */}
             <VisitForm />
           </div>
         </section>

@@ -1739,3 +1739,181 @@ html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link
     --care-out: 0svh;
   }
 }
+
+/* ---- The owner's form (22 December 2026), as on KOMO's earlier website:
+   the heading in capitals and its one line, centred; then five fields one
+   under another on the page itself (no glass), each a label over an
+   underline with "Please enter", and a dark brown Send. Contact.tsx,
+   VisitForm. ---- */
+#main.fvp .ct-form-title {
+  --h2-ink: var(--body-text, var(--charcoal));
+  color: var(--body-text, var(--charcoal));
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.fvp-request-head .fvp-lead {
+  color: var(--body-text, var(--charcoal));
+  margin-top: clamp(12px, 1.8vh, 18px);
+  max-width: 40em;
+}
+
+.ct-form {
+  display: grid;
+  gap: clamp(28px, 4vh, 40px);
+  margin-top: clamp(36px, 6vh, 56px);
+  max-width: 600px;
+  width: 100%;
+}
+
+.ct-field {
+  display: grid;
+  gap: 6px;
+}
+
+.ct-field label {
+  color: var(--body-text, var(--charcoal));
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.ct-required {
+  margin-left: 1px;
+}
+
+.ct-control {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgb(from var(--body-text, var(--charcoal)) r g b / 0.75);
+  border-radius: 0;
+  box-shadow: 0 1px 0 0 transparent;
+  color: var(--body-text, var(--charcoal));
+  font-size: 17px;
+  line-height: 1.5;
+  min-height: 46px;
+  padding: 9px 16px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  width: 100%;
+}
+
+.ct-control::placeholder {
+  color: rgb(from var(--body-text, var(--charcoal)) r g b / 0.48);
+  opacity: 1;
+}
+
+/* The message: one line like the others, growing as the visitor writes
+   (older browsers: a handle instead). */
+textarea.ct-control {
+  field-sizing: content;
+  max-height: 14em;
+  resize: none;
+}
+
+@supports not (field-sizing: content) {
+  textarea.ct-control {
+    resize: vertical;
+  }
+}
+
+.ct-control:hover {
+  border-bottom-color: var(--body-text, var(--charcoal));
+}
+
+/* Focused: the underline deepens to a double line in the brand green. */
+.ct-control:focus {
+  border-bottom-color: var(--green);
+  box-shadow: 0 1px 0 0 var(--green);
+  outline: none;
+}
+
+.ct-control:focus-visible {
+  outline: 2px solid rgb(from var(--green) r g b / 0.35);
+  outline-offset: 4px;
+}
+
+.ct-control[aria-invalid="true"] {
+  border-bottom-color: var(--focus-bronze);
+  box-shadow: 0 1px 0 0 var(--focus-bronze);
+}
+
+.ct-error,
+.ct-summary {
+  color: var(--focus-bronze);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.ct-error {
+  padding-inline: 16px;
+}
+
+.ct-submit {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin-top: clamp(4px, 1vh, 12px);
+}
+
+.ct-summary:empty {
+  display: none;
+}
+
+/* Send: a dark brown pill, cream words. */
+.ct-send {
+  background: var(--body-text, var(--charcoal));
+  border: 0;
+  border-radius: 999px;
+  color: var(--soft-cream, var(--cream));
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 500;
+  min-height: 44px;
+  min-width: 120px;
+  padding: 0 36px;
+  transition:
+    background 0.2s ease,
+    translate 0.2s ease;
+}
+
+.ct-send:hover {
+  background: color-mix(in oklab, var(--body-text, var(--charcoal)) 86%, white);
+}
+
+.ct-send:active {
+  translate: 0 1px;
+}
+
+.ct-send:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.ct-send[aria-disabled="true"] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+/* Its entrance, with the section's words (Contact.tsx, useSanctuary). */
+.fvp-request[data-reveal] .ct-form {
+  transition:
+    opacity 0.7s ease 0.35s,
+    translate 0.7s var(--sanctuary-ease) 0.35s;
+}
+
+.fvp-request[data-reveal="wait"] .ct-form {
+  opacity: 0;
+  translate: 0 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fvp-request[data-reveal] .ct-form {
+    transition: none;
+  }
+}

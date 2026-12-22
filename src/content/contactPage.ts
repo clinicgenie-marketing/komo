@@ -35,51 +35,31 @@ export const contactPage = {
 
   form: {
     id: "visit-form",
-    // The Floating Invitation V1.0 (10 December 2026).
-    eyebrow: "Your time at KOMO",
-    heading: "Request a visit",
-    lead: "Tell us your preferred outlet and what interests you.",
-    /** Beside each required field's label, and explained above the form. */
+    // The owner's form (22 December 2026), as on KOMO's earlier website:
+    // a heading and one line, then five fields, one under another, each a
+    // label over an underline, and Send. No dropdowns.
+    heading: "Book an appointment",
+    lead: "Consult with our KOMO experts for a personalised hair & scalp experience",
+    /** Beside each required field's label. */
     requiredMark: "*",
-    requiredNote: "* Required",
-    optional: "Optional",
+    placeholder: "Please enter",
     fields: {
-      outlet: {
-        label: "Preferred outlet",
-        placeholder: "Choose an outlet",
-        error: "Choose the outlet you would like to visit.",
-      },
-      service: {
-        label: "What are you interested in?",
-        placeholder: "Choose a treatment, or ask for help",
-        hint: "Not sure yet? Choose “Help me choose”.",
-        error: "Choose a treatment, or “Help me choose”.",
-      },
       firstName: { label: "First name", error: "Enter your first name." },
       lastName: { label: "Last name" },
-      phone: {
-        label: "Phone",
-        hint: "The outlet uses this to reply to your request.",
-        error: "Enter a phone number the outlet can reach you on.",
-      },
       email: {
         label: "Email",
         error: "Enter your email address.",
         invalid: "Check the email address.",
       },
-      message: {
-        label: "Anything else we should know?",
-        hint: "Mention product sensitivities, previous reactions or recent hair services. Please do not send medical records or identification documents.",
-      },
+      phone: { label: "Phone", invalid: "Check the phone number." },
+      message: { label: "Message" },
     },
-    submit: "Send visit request",
+    submit: "Send",
     /** Under the button: sending is a request, never a reserved time. */
     note: "Sending this form is a visit request. Your appointment is confirmed only when the outlet confirms the service, date and time with you.",
-    privacyLead: "How we handle your details:",
-    privacy: { label: "Privacy Policy", href: "/privacy/" },
     errorSummary: "Please check the highlighted fields.",
     /** On the button while the request is on its way. */
-    sending: "Sending your request",
+    sending: "Sending",
     /** Under the button when the request could not be stored: what was typed
         stays in the form. */
     failed: "We could not send your request just now. Please try again, or WhatsApp us instead.",
@@ -88,7 +68,7 @@ export const contactPage = {
       /** The local dev server only: it has no /api, so nothing is sent. */
       localTag: "Local preview: nothing was sent",
       heading: "We have your visit request",
-      body: "Your outlet will write back to arrange a service, date and time with you. Until then, this is not yet a confirmed appointment.",
+      body: "KOMO will write back to arrange your visit with you. Until then, this is not yet a confirmed appointment.",
       summary: "Your request",
       again: "Send another request",
     },
