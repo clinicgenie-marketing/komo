@@ -40,33 +40,72 @@ export const contactPage = {
     // label over an underline, and Send. No dropdowns.
     heading: "Book an appointment",
     lead: "Consult with our KOMO experts for a personalised hair & scalp experience",
-    /** Beside each required field's label. */
+    /** Beside each required field's label, and its key above the fields. */
     requiredMark: "*",
-    placeholder: "Please enter",
+    requiredNote: "* Required",
+    /** At the right of an optional field's label. */
+    optional: "Optional",
+    /** The two forms the owner is comparing (the two dots above the form;
+        temporary, 22 December 2026): their names, for screen readers. */
+    versions: { simple: "Simple form", detailed: "Detailed form" },
+    /** The visitor's details, in rounded boxes (both forms). */
     fields: {
-      firstName: { label: "First name", error: "Enter your first name." },
-      lastName: { label: "Last name" },
+      firstName: {
+        label: "First name",
+        placeholder: "Please enter your first name",
+        error: "Enter your first name.",
+      },
+      lastName: { label: "Last name", placeholder: "Please enter your last name" },
       email: {
         label: "Email",
+        placeholder: "Please enter your email address",
         error: "Enter your email address.",
         invalid: "Check the email address.",
       },
-      phone: { label: "Phone", invalid: "Check the phone number." },
-      message: { label: "Message" },
+      phone: {
+        label: "Phone",
+        placeholder: "Please enter your phone number",
+        invalid: "Check the phone number.",
+      },
+      message: { label: "Message", placeholder: "Please enter your message" },
+    },
+    /** What MASE (BOKA) needs to book a visit (the detailed form only),
+        before the visitor's details: chosen with tiles and buttons, never
+        dropdowns. */
+    booking: {
+      outlet: { label: "Outlet", error: "Choose an outlet." },
+      session: { label: "Treatment", error: "Choose a treatment." },
+      date: { label: "Date", error: "Choose a date.", today: "Today" },
+      time: {
+        label: "Time",
+        error: "Choose a time.",
+        waiting: "Choose an outlet, a treatment and a date to see the times.",
+        loading: "Finding free times",
+        none: "No times left on this day. Please choose another date.",
+        failed: "We could not load the times just now. Please try again, or WhatsApp us.",
+      },
+      minutes: "min",
     },
     submit: "Send",
     /** Under the button: sending is a request, never a reserved time. */
     note: "Sending this form is a visit request. Your appointment is confirmed only when the outlet confirms the service, date and time with you.",
+    privacyLead: "How we handle your details:",
+    privacy: { label: "Privacy Policy", href: "/privacy/" },
     errorSummary: "Please check the highlighted fields.",
     /** On the button while the request is on its way. */
     sending: "Sending",
     /** Under the button when the request could not be stored: what was typed
         stays in the form. */
     failed: "We could not send your request just now. Please try again, or WhatsApp us instead.",
+    /** MASE refused the booking (the time was just taken, say). */
+    bookingFailed: "That time could not be booked. Please choose another time, or WhatsApp us.",
     /** After the request is stored (api/visit-request.ts). */
     sent: {
       /** The local dev server only: it has no /api, so nothing is sent. */
       localTag: "Local preview: nothing was sent",
+      /** The detailed form, when MASE has made the appointment. */
+      bookedHeading: "Your appointment is booked",
+      bookedBody: "See you at KOMO. If anything changes, the outlet will be in touch.",
       heading: "We have your visit request",
       body: "KOMO will write back to arrange your visit with you. Until then, this is not yet a confirmed appointment.",
       summary: "Your request",
@@ -180,3 +219,6 @@ export const contactGuide: typeof guideCopy | undefined = guideCopy; // both lan
 
 // The Chinese site (src/content/i18n.ts).
 localise({ contactPage, HELP_SERVICE, serviceOptions, outletOptions, guideCopy });
+// The phrase book's "Treatment" is the outlets' treatment area (护理区); here
+// it is the treatment booked.
+if (isZh) contactPage.form.booking.session.label = "护理项目";

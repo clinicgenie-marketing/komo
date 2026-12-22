@@ -12,10 +12,14 @@
  * /api, so there the form shows its confirmation without sending, and says
  * so.
  *
- * Arrival: a `message` in the address is prefilled. A `service` or `outlet`
- * (/contact/?service=help#visit-form, from buttons across the site) has no
- * field since the owner's five-field form (22 December 2026); it goes with
- * the request, unseen.
+ * TWO FORMS while the owner compares them (22 December 2026): the simple
+ * one here (five details in rounded boxes) and the detailed one
+ * (src/sections/contact/BookingForm.tsx: outlet, treatment, date and time
+ * first); two dots above the form choose (FormVersions, temporary).
+ *
+ * Arrival: a `message` in the address is prefilled. In the simple form a
+ * `service` or `outlet` (/contact/?service=help#visit-form, from buttons
+ * across the site) has no field; it goes with the request, unseen.
  * /contact/#visit-form opens the form with its placeholders.
  *
  * Copy, fields and links: src/content/contactPage.ts. Links to pages that
@@ -24,6 +28,18 @@
  * ------------------------------------------------------------------------- */
 import { SocialLinks } from "@/components/SocialLinks";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { BookingForm } from "@/sections/contact/BookingForm";
+import {
+  DETAILS,
+  DetailFields,
+  Honeypot,
+  SendAndFoot,
+  SentView,
+  detailErrors,
+  emptyDetails,
+  type Detail,
+  type Details,
+} from "@/sections/contact/formParts";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { PageHero } from "@/components/PageHero";
@@ -48,31 +64,6 @@ import { faqs } from "@/content/faqs";
     of a soft ivory field, quiet through the middle (public/images/backgrounds). */
 const SANCTUARY_GROUND = "/images/backgrounds/leaf-ground-09.png";
 
-type Values = {
-  firstName: string;
-  lastName: string;
-  email: string;
-  phone: string;
-  message: string;
-};
-type Field = keyof Values;
-type Errors = Partial<Record<Field, string>>;
-
-/** The fields, in the owner's order (22 December 2026). */
-const FIELDS: { field: Field; required: boolean }[] = [
-  { field: "firstName", required: true },
-  { field: "lastName", required: false },
-  { field: "email", required: true },
-  { field: "phone", required: false },
-  { field: "message", required: false },
-];
-
-/** A `message` a link may carry is prefilled. */
-function initialValues(): Values {
-  const params = new URLSearchParams(window.location.search);
-  return { firstName: "", lastName: "", email: "", phone: "", message: params.get("message") ?? "" };
-}
-
 /**
  * The form has no outlet or treatment choice, but a link may still name one
  * (/contact/?service=help, ?outlet=holland, from buttons across the site): it
@@ -92,32 +83,21 @@ function linkedChoices() {
   return { outlet: pick(outletOptions, "outlet"), service: pick(serviceOptions, "service") };
 }
 
-function validate(values: Values): Errors {
-  const copy = page.form.fields;
-  const errors: Errors = {};
-  if (!values.firstName.trim()) errors.firstName = copy.firstName.error;
-  if (!values.email.trim()) errors.email = copy.email.error;
-  else if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) errors.email = copy.email.invalid;
-  // Optional, but a number that is there must be one the outlet can call.
-  const digits = values.phone.replace(/\D/g, "").length;
-  if (values.phone.trim() && digits < 8) errors.phone = copy.phone.invalid;
-  return errors;
-}
-
+/** The SIMPLE form: the visitor's five details in rounded boxes, as on the
+    first design (the owner, 22 December 2026). */
 function VisitForm() {
   const id = useId();
   const copy = page.form;
-  const [values, setValues] = useState<Values>(initialValues);
-  const [errors, setErrors] = useState<Errors>({});
+  const [values, setValues] = useState<Details>(emptyDetails);
+  const [errors, setErrors] = useState<Partial<Record<Detail, string>>>({});
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
   // A field no visitor sees: automated senders fill it (api/visit-request.ts).
   const [company, setCompany] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
-  const sentRef = useRef<HTMLDivElement>(null);
 
-  const set = (field: Field, value: string) => {
+  const set = (field: Detail, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
     // An error clears as soon as its field is corrected.
     setErrors((current) => {
@@ -133,10 +113,10 @@ function VisitForm() {
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (sending) return;
-    const found = validate(values);
+    const found = detailErrors(values);
     setErrors(found);
     setFailed(false);
-    const first = FIELDS.find(({ field }) => found[field]);
+    const first = DETAILS.find(({ field }) => found[field]);
     if (first) {
       formRef.current
         ?.querySelector<HTMLElement>(`#${CSS.escape(`${id}-${first.field}`)}`)
@@ -170,121 +150,65 @@ function VisitForm() {
     }
   };
 
-  useEffect(() => {
-    if (sent) sentRef.current?.focus();
-  }, [sent]);
-
-  const hasErrors = Object.keys(errors).length > 0;
-
   if (sent) {
     return (
-      <div className="fvp-sent" ref={sentRef} tabIndex={-1} role="status">
-        {import.meta.env.DEV ? <p className="fvp-preview-tag">{copy.sent.localTag}</p> : null}
-        <h3 className="fvp-sent-heading">{copy.sent.heading}</h3>
-        <p>{copy.sent.body}</p>
-        <h4 className="fvp-sent-summary">{copy.sent.summary}</h4>
-        <dl className="fvp-sent-list">
-          {FIELDS.filter(({ field }) => values[field].trim()).map(({ field }) => (
-            <div key={field}>
-              <dt>{copy.fields[field].label}</dt>
-              <dd>{values[field]}</dd>
-            </div>
-          ))}
-        </dl>
-        <button
-          type="button"
-          className="arrange-button arrange-button--outline"
-          onClick={() => {
-            setValues(initialValues());
-            setSent(false);
-          }}
-        >
-          {copy.sent.again}
-        </button>
-      </div>
+      <SentView
+        heading={copy.sent.heading}
+        body={copy.sent.body}
+        rows={DETAILS.map(({ field }) => [copy.fields[field].label, values[field]])}
+        onAgain={() => {
+          setValues(emptyDetails());
+          setSent(false);
+        }}
+      />
     );
   }
 
-  /** Each control's own type and autofill. */
-  const kind: Record<Field, { type?: string; autoComplete: string; inputMode?: "tel" | "email" }> = {
-    firstName: { type: "text", autoComplete: "given-name" },
-    lastName: { type: "text", autoComplete: "family-name" },
-    email: { type: "email", autoComplete: "email", inputMode: "email" },
-    phone: { type: "tel", autoComplete: "tel", inputMode: "tel" },
-    message: { autoComplete: "off" },
-  };
+  const hasErrors = Object.keys(errors).length > 0;
 
   return (
-    <form className="fvp-form ct-form" ref={formRef} onSubmit={submit} noValidate>
-      {FIELDS.map(({ field, required }) => {
-        const control = {
-          id: `${id}-${field}`,
-          className: "ct-control",
-          placeholder: copy.placeholder,
-          value: values[field],
-          autoComplete: kind[field].autoComplete,
-          required,
-          "aria-invalid": errors[field] ? true : undefined,
-          "aria-describedby": errors[field] ? `${id}-${field}-error` : undefined,
-        };
-        return (
-          <div className="ct-field" key={field}>
-            <label htmlFor={`${id}-${field}`}>
-              {copy.fields[field].label}
-              {required ? (
-                <span className="ct-required" aria-hidden="true">
-                  {copy.requiredMark}
-                </span>
-              ) : null}
-            </label>
-            {field === "message" ? (
-              // One line, like the others, growing as the visitor writes.
-              <textarea
-                {...control}
-                rows={1}
-                onChange={(event) => set(field, event.target.value)}
-              />
-            ) : (
-              <input
-                {...control}
-                type={kind[field].type}
-                inputMode={kind[field].inputMode}
-                onChange={(event) => set(field, event.target.value)}
-              />
-            )}
-            {errors[field] ? (
-              <p className="ct-error" id={`${id}-${field}-error`}>
-                {errors[field]}
-              </p>
-            ) : null}
-          </div>
-        );
-      })}
-
-      {/* Not for visitors: off screen, out of the tab order, unannounced. */}
-      <div className="visually-hidden" aria-hidden="true">
-        <label htmlFor={`${id}-company`}>Company</label>
-        <input
-          id={`${id}-company`}
-          type="text"
-          name="company"
-          tabIndex={-1}
-          autoComplete="off"
-          value={company}
-          onChange={(event) => setCompany(event.target.value)}
-        />
-      </div>
-
-      <div className="ct-submit">
-        <button type="submit" className="ct-send" aria-disabled={sending || undefined}>
-          {sending ? copy.sending : copy.submit}
-        </button>
-        {/* Always present, so an error summary is announced. */}
-        <p className="ct-summary" role="alert">
-          {hasErrors ? copy.errorSummary : failed ? copy.failed : ""}
-        </p>
-      </div>
+    <form className="fvp-form ct-form ct-form--boxes" ref={formRef} onSubmit={submit} noValidate>
+      <p className="fvp-required-note">{copy.requiredNote}</p>
+      <DetailFields id={id} values={values} errors={errors} onChange={set} />
+      <Honeypot id={id} value={company} onChange={setCompany} />
+      <SendAndFoot
+        sending={sending}
+        summary={hasErrors ? copy.errorSummary : failed ? copy.failed : ""}
+      />
     </form>
+  );
+}
+
+type Version = "simple" | "detailed";
+
+/**
+ * TEMPORARY (the owner, 22 December 2026): two dots above the form choose
+ * between the simple form and the detailed one (src/sections/contact/
+ * BookingForm.tsx) while the owner compares them. ?form=detailed opens the
+ * detailed one. Remove the dots and the form not chosen once decided.
+ */
+function FormVersions() {
+  const [version, setVersion] = useState<Version>(() =>
+    new URLSearchParams(window.location.search).get("form") === "detailed" ? "detailed" : "simple",
+  );
+  const names = page.form.versions;
+  return (
+    <>
+      <div className="ct-versions" role="group" aria-label={`${names.simple} / ${names.detailed}`}>
+        {(["simple", "detailed"] as const).map((v) => (
+          <button
+            key={v}
+            type="button"
+            className="ct-version-dot"
+            aria-label={names[v]}
+            title={names[v]}
+            aria-pressed={version === v}
+            onClick={() => setVersion(v)}
+          />
+        ))}
+      </div>
+      {version === "detailed" ? <BookingForm /> : <VisitForm />}
+    </>
   );
 }
 
@@ -442,7 +366,7 @@ export function ContactPage() {
             </div>
             {/* The owner's form (22 December 2026): no eyebrow or motif,
                 the heading and its line straight above the fields. */}
-            <VisitForm />
+            <FormVersions />
           </div>
         </section>
 

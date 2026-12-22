@@ -3,7 +3,12 @@
  * (src/pages/Contact.tsx) sends here. A Vercel Function: the rest of the site
  * is static.
  *
- * It checks the request again (the browser's checks can be skipped), then
+ * Two forms send here while the owner compares them (Contact.tsx, the two
+ * dots above the form): the SIMPLE one, the visitor's five details, and the
+ * DETAILED one, which also carries an outlet, treatment, date and time.
+ *
+ * It checks the request again (the browser's checks can be skipped), books
+ * a detailed one in MASE (BOKA) when that is connected (api/_mase.ts), then
  * adds one row to the `komo_visit_requests` table in Supabase
  * (supabase/migrations/). The table has row level security on and no
  * policies: only this function, holding the server key, reads or writes it.
@@ -15,6 +20,9 @@
  * Answers: 200 { ok: true } · 400 { ok: false, fields: [...] } ·
  * 405 · 413 · 500 (not configured) · 502 (the database refused the row).
  * ------------------------------------------------------------------------- */
+
+import { createAppointment, itemCode, maseOn, storeId } from "./_mase";
+import { DATE_SHAPE, TIME_SHAPE, bookingDates, isBookingOutlet } from "../src/lib/bookingSlots";
 
 const TABLE = "komo_visit_requests";
 
@@ -30,7 +38,7 @@ const OUTLETS: Record<string, string> = {
     so it is no longer accepted. */
 const OLD_OUTLETS: Record<string, string> = { wheelock: "landmark-orchard" };
 
-/** A treatment category's id, or "help": the list follows the treatment menu
+/** A treatment's id: the list follows the treatment menu
     (src/content/treatments.ts), so the shape is checked, not the list. */
 const SERVICE = /^[a-z0-9-]{1,40}$/;
 
@@ -74,9 +82,15 @@ export default {
     // Answered as a success, and nothing is stored.
     if (text(body.company, 200)) return json(200, { ok: true });
 
+    // A detailed request (the booking form) names its treatment.
+    const detailed = Boolean(text(body.session, 60));
     const given = text(body.outlet, 40);
     const outlet = OLD_OUTLETS[given] ?? given;
-    const service = text(body.service, 40);
+    const session = text(body.session, 60);
+    // The treatment's English name, as on the menu, to find it in MASE.
+    const sessionName = text(body.sessionName, 120);
+    const date = text(body.date, 10);
+    const time = text(body.time, 5);
     const firstName = text(body.firstName, LIMITS.firstName);
     const lastName = text(body.lastName, LIMITS.lastName);
     const phone = text(body.phone, LIMITS.phone);
@@ -84,23 +98,60 @@ export default {
     const message = text(body.message, LIMITS.message);
     const locale = body.locale === "zh" ? "zh" : "en";
 
-    // The same rules as the form's own (`validate`, src/pages/Contact.tsx).
-    // Since the owner's five-field form (22 December 2026) only the first
-    // name and email are required; a phone number, when given, must be
-    // callable. The outlet and treatment come only from a link the visitor
-    // followed (?outlet=, ?service=) and are kept when they are valid.
+    // A simple request: a treatment category or "help" from a link the
+    // visitor followed (?service=), kept when it is valid.
+    const service = text(body.service, 40);
+
+    // The same rules as the forms' own (src/sections/contact/): the first
+    // name and email; a phone number, when given, must be callable; and for
+    // a detailed request what MASE needs to book (outlet, treatment, date
+    // and time).
     const fields: string[] = [];
+    if (detailed) {
+      if (!isBookingOutlet(outlet)) fields.push("outlet");
+      if (!SERVICE.test(session) || !sessionName) fields.push("session");
+      if (!DATE_SHAPE.test(date) || !bookingDates().includes(date)) fields.push("date");
+      if (!TIME_SHAPE.test(time)) fields.push("time");
+    }
     if (!firstName) fields.push("firstName");
     if (phone && phone.replace(/\D/g, "").length < 8) fields.push("phone");
     if (!/^\S+@\S+\.\S+$/.test(email)) fields.push("email");
     if (fields.length > 0) return json(400, { ok: false, fields });
 
+    // MASE connected: a detailed request's appointment is made there first.
+    // If MASE refuses (the time was just taken, say), the visitor is told
+    // and nothing is stored, so trying again makes no duplicate.
+    let appointment = "";
+    if (detailed && isBookingOutlet(outlet) && maseOn()) {
+      try {
+        const compId = await storeId(outlet);
+        const code = await itemCode(compId, session, sessionName);
+        appointment =
+          (await createAppointment({ compId, code, date, time, firstName, lastName, email, phone, remark: message })) ||
+          "booked";
+      } catch (error) {
+        console.error("visit-request: MASE", error);
+        return json(502, { ok: false, reason: "booking" });
+      }
+    }
+
+    // Our own record, in Supabase. Its columns predate the booking fields:
+    // the treatment goes in `service`, the time (and MASE's reference) at the
+    // head of `message`.
     const url = process.env.SUPABASE_URL;
     const key = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
     if (!url || !key) {
       console.error("visit-request: SUPABASE_URL or the server key is not set");
-      return json(500, { ok: false });
+      // Booked in MASE all the same: that is what counts.
+      return appointment ? json(200, { ok: true, booked: true }) : json(500, { ok: false });
     }
+
+    const head = detailed
+      ? [
+          `Requested: ${sessionName}, ${date} ${time}`,
+          appointment ? `MASE appointment: ${appointment}` : "Not in MASE (not connected): to be booked by the outlet",
+        ].join("\n")
+      : "";
 
     const stored = await fetch(`${url.replace(/\/$/, "")}/rest/v1/${TABLE}`, {
       method: "POST",
@@ -110,17 +161,17 @@ export default {
         "Content-Type": "application/json",
         Prefer: "return=minimal",
       },
-      // The table's outlet, outlet_name, service and phone columns are
-      // required (supabase/migrations/): a request without them says so.
       body: JSON.stringify({
+        // The table's outlet, outlet_name and service columns are required
+        // (supabase/migrations/): a simple request without them says so.
         outlet: outlet in OUTLETS ? outlet : "none",
         outlet_name: OUTLETS[outlet] ?? "Not chosen",
-        service: SERVICE.test(service) ? service : "none",
+        service: detailed ? session : SERVICE.test(service) ? service : "none",
         first_name: firstName,
         last_name: lastName || null,
         phone,
         email,
-        message: message || null,
+        message: [head, message].filter(Boolean).join("\n\n") || null,
         locale,
       }),
     }).catch((error: unknown) => {
@@ -131,9 +182,9 @@ export default {
     if (!stored?.ok) {
       // The reason is logged for us; the visitor is told only that it failed.
       if (stored) console.error("visit-request: Supabase answered", stored.status, await stored.text());
-      return json(502, { ok: false });
+      if (!appointment) return json(502, { ok: false });
     }
 
-    return json(200, { ok: true });
+    return json(200, { ok: true, booked: Boolean(appointment) });
   },
 };

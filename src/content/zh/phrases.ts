@@ -2448,4 +2448,50 @@ export default {
     "护理结束时，KOMO 护理师为坐着的男士客人整理发型",
   "A KOMO consultant talks a guest through KOMO scalp essences on the table between them":
     "KOMO 顾问与客人隔桌而坐，为她介绍桌上的 KOMO 头皮精华",
+  "Please enter your first name":
+    "请输入您的名字",
+  "Please enter your last name":
+    "请输入您的姓氏",
+  "Please enter your email address":
+    "请输入您的电子邮箱",
+  "Please enter your phone number":
+    "请输入您的电话号码",
+  "Please enter your message":
+    "请输入您的留言",
+  "Simple form":
+    "简单表格",
+  "Detailed form":
+    "详细表格",
+  "Outlet":
+    "门店",
+  "Date":
+    "日期",
+  "Time":
+    "时间",
+  "Choose an outlet.":
+    "请选择门店。",
+  "Choose a treatment.":
+    "请选择护理项目。",
+  "Choose a date.":
+    "请选择日期。",
+  "Choose a time.":
+    "请选择时间。",
+  "Today":
+    "今天",
+  "Choose an outlet, a treatment and a date to see the times.":
+    "选择门店、护理项目与日期后即可查看可预约时间。",
+  "Finding free times":
+    "正在查找可预约时间",
+  "No times left on this day. Please choose another date.":
+    "当天已无可预约时间，请选择其他日期。",
+  "We could not load the times just now. Please try again, or WhatsApp us.":
+    "暂时无法载入可预约时间，请稍后再试，或通过 WhatsApp 联系我们。",
+  "min":
+    "分钟",
+  "That time could not be booked. Please choose another time, or WhatsApp us.":
+    "该时间无法预约，请选择其他时间，或通过 WhatsApp 联系我们。",
+  "Your appointment is booked":
+    "您的预约已成功",
+  "See you at KOMO. If anything changes, the outlet will be in touch.":
+    "期待在 KOMO 与您见面。如有任何变动，门店会与您联系。",
 } as Record<string, string>;

@@ -2028,30 +2028,20 @@ html .tt-lens-copy .tt-lens-more-title {
   min-width: 0;
 }
 
-/* A deep green panel against the first photograph (the owner's picture,
-   22 December 2026): rounded, as tall as its words, running under the
-   photograph's corner; the heading large, the pills outlined in cream. */
-.tt-gallery-row {
-  gap: 0;
-}
-
-.tt-gallery-row > .tt-gallery {
-  position: relative;
-  z-index: 1;
-}
-
+/* A deep green panel beside the first photograph, as tall as the gallery
+   (the owner's second picture, 22 December 2026): its own rounded column,
+   the photographs' gap apart; the heading large and the two pills, filled
+   in cream, one after the other beside it, all from the top. */
 .tt-gallery-concerns {
-  align-items: flex-end;
-  align-self: flex-start;
+  align-items: flex-start;
+  align-self: stretch;
   background: var(--green);
   border-radius: clamp(18px, 1.8vw, 24px);
   color: var(--soft-cream);
   display: flex;
   flex: none;
   gap: clamp(10px, 1vw, 16px);
-  margin-right: -24px;
-  padding: clamp(26px, 3.4vh, 36px) calc(24px + clamp(14px, 1.4vw, 22px)) clamp(26px, 3.4vh, 36px)
-    clamp(16px, 1.6vw, 24px);
+  padding: clamp(26px, 3.4vh, 36px) clamp(16px, 1.6vw, 24px);
 }
 
 .tt-gallery-concerns-heading,
@@ -2075,9 +2065,11 @@ html .tt-lens-copy .tt-lens-more-title {
   line-height: 1;
 }
 
+/* The first pill lowest, as the words read upwards. */
 .tt-gallery-concerns-list {
-  align-items: flex-end;
+  align-items: center;
   display: flex;
+  flex-direction: column-reverse;
   gap: 8px;
   list-style: none;
   margin: 0;
@@ -2085,18 +2077,17 @@ html .tt-lens-copy .tt-lens-more-title {
 }
 
 .tt-gallery-concerns-list li {
-  border: 1px solid rgb(from var(--soft-cream) r g b / 0.85);
+  background: var(--soft-cream);
   border-radius: 999px;
-  color: var(--soft-cream);
+  color: var(--green);
   font-size: 13px;
   line-height: 1;
   padding: 14px 8px;
 }
 
 /* Chinese: upright, from the top down, as the steps' names. */
-:lang(zh) .tt-gallery-concerns,
 :lang(zh) .tt-gallery-concerns-list {
-  align-items: flex-start;
+  flex-direction: column;
 }
 
 :lang(zh) .tt-gallery-concerns-heading,
@@ -2137,6 +2128,7 @@ html .tt-lens-copy .tt-lens-more-title {
   .tt-gallery-concerns-list,
   :lang(zh) .tt-gallery-concerns-list {
     align-items: center;
+    flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
   }
