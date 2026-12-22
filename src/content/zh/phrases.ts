@@ -2440,8 +2440,8 @@ export default {
     "男士客人肩上围着毛巾，KOMO 护理师在洗头盆边为他的头发抹匀护发素",
   "A KOMO therapist blow-dries a male guest's hair as he sits in a grey jumper":
     "身穿灰色毛衣的男士客人坐着，KOMO 护理师为他吹干头发",
-  "A KOMO therapist presses gently at a male guest's temples as he rests with a KOMO eye pillow":
-    "男士客人戴着 KOMO 眼枕休息，KOMO 护理师轻按他的太阳穴",
+  "A KOMO therapist cradles the side of a male guest's head as he lies back with a KOMO eye pillow":
+    "男士客人戴着 KOMO 眼枕躺着休息，KOMO 护理师双手轻托他的头侧",
   "A KOMO therapist sprays scalp essence into a male guest's hair as he reclines":
     "男士客人躺着，KOMO 护理师将头皮精华喷在他的头发上",
   "A KOMO therapist styles a seated male guest's hair at the end of his session":

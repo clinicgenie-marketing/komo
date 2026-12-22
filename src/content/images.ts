@@ -61,7 +61,7 @@ export const images = {
       cleanse: komo("steps/signature/signature-double-cleanse.jpg", "Water runs from the shower head over a male guest's hair at the basin"),
       conditioning: komo("steps/signature/signature-conditioning.jpg", "A KOMO therapist works conditioner through a male guest's hair at the basin, a towel at his shoulders"),
       blowDry: komo("steps/signature/signature-gentle-blow-dry.jpg", "A KOMO therapist blow-dries a male guest's hair as he sits in a grey jumper"),
-      massage: komo("steps/signature/signature-head-massage.jpg", "A KOMO therapist presses gently at a male guest's temples as he rests with a KOMO eye pillow"),
+      massage: komo("steps/signature/signature-head-massage.jpg", "A KOMO therapist cradles the side of a male guest's head as he lies back with a KOMO eye pillow"),
       essence: komo("steps/signature/signature-scalp-essence.jpg", "A KOMO therapist sprays scalp essence into a male guest's hair as he reclines"),
       finishing: komo("steps/signature/signature-finishing-touch.jpg", "A KOMO therapist styles a seated male guest's hair at the end of his session"),
     },
