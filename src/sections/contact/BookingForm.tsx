@@ -59,7 +59,7 @@ type Field = Exclude<keyof Values, "sessions"> | "session";
 type Errors = Partial<Record<Field, string>>;
 
 /** Every field in page order, for moving focus to the first error. */
-const ORDER: Field[] = ["outlet", "session", "date", "time", ...DETAILS.map((d) => d.field)];
+const ORDER: Field[] = [...DETAILS.map((d) => d.field), "outlet", "session", "date", "time"];
 
 function initialValues(): Values {
   const params = new URLSearchParams(window.location.search);
@@ -331,6 +331,10 @@ export function BookingForm() {
     <form className="fvp-form ct-form ct-form--boxes" ref={formRef} onSubmit={submit} noValidate>
       <p className="fvp-required-note">{copy.requiredNote}</p>
 
+      {/* The visitor's details first, then the visit (the owner, 22
+          December 2026). */}
+      <DetailFields id={id} values={values} errors={errors} onChange={set} />
+
       {/* The outlet: a dropdown of the open outlets (outletOptions), so a
           new outlet is one more line in that list (the owner, 22 December
           2026: more are coming). For booking it also needs its opening
@@ -527,7 +531,6 @@ export function BookingForm() {
         ),
       )}
 
-      <DetailFields id={id} values={values} errors={errors} onChange={set} />
       <Honeypot id={id} value={company} onChange={setCompany} />
       <SendAndFoot
         sending={sending}
