@@ -2423,3 +2423,10 @@ html:lang(zh) .fvp-request .ct-box::placeholder {
   font-size: 13.5px;
   line-height: 1.45;
 }
+
+/* Under the times while they are the opening hours (until MASE is
+   connected): a quiet line, clear of the chips. */
+.ct-times-hours {
+  font-size: 13.5px;
+  margin-top: 12px;
+}

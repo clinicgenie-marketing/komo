@@ -93,6 +93,10 @@ export const contactPage = {
         loading: "Finding free times",
         none: "No times left on this day. Please choose another date.",
         failed: "We could not load the times just now. Please try again, or WhatsApp us.",
+        /** Under the times while they are the opening hours, not MASE's
+            free times (until MASE is connected; the owner, 22 December
+            2026). */
+        hours: "These times follow the outlet’s opening hours. The outlet will confirm availability with you.",
       },
       minutes: "min",
     },

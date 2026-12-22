@@ -128,7 +128,9 @@ function timeLabel(time: string) {
   return `${((h + 11) % 12) + 1}${min ? `.${String(min).padStart(2, "0")}` : ""}${h < 12 ? "am" : "pm"}`;
 }
 
-type Times = { state: "waiting" | "loading" | "ready" | "failed"; list: string[] };
+/** `hours`: the times are the outlet's opening hours, not MASE's free
+    times, so the form says the outlet will confirm. */
+type Times = { state: "waiting" | "loading" | "ready" | "failed"; list: string[]; hours?: boolean };
 
 export function BookingForm() {
   const id = useId();
@@ -169,12 +171,12 @@ export function BookingForm() {
       setTimes({ state: "waiting", list: [] });
       return;
     }
-    const keep = (list: string[]) => {
-      setTimes({ state: "ready", list });
+    const keep = (list: string[], hours: boolean) => {
+      setTimes({ state: "ready", list, hours });
       setValues((current) => (list.includes(current.time) ? current : { ...current, time: "" }));
     };
     if (import.meta.env.DEV) {
-      keep(openingHoursTimes(outlet, date, totalMinutes(chosen.map((s) => s.minutes))));
+      keep(openingHoursTimes(outlet, date, totalMinutes(chosen.map((s) => s.minutes))), true);
       return;
     }
     const controller = new AbortController();
@@ -186,10 +188,10 @@ export function BookingForm() {
       query.append("minutes", String(s.minutes ?? ""));
     }
     fetch(`/api/booking-times?${query}`, { signal: controller.signal })
-      .then((response) => response.json() as Promise<{ ok?: boolean; times?: string[] }>)
+      .then((response) => response.json() as Promise<{ ok?: boolean; times?: string[]; source?: string }>)
       .then((answer) => {
         if (!answer.ok || !Array.isArray(answer.times)) throw new Error("booking times");
-        keep(answer.times);
+        keep(answer.times, answer.source !== "mase");
       })
       .catch(() => {
         if (!controller.signal.aborted) setTimes({ state: "failed", list: [] });
@@ -515,9 +517,12 @@ export function BookingForm() {
         "time",
         copy.booking.time.label,
         times.state === "ready" && times.list.length > 0 ? (
-          <div className="ct-times">
-            {times.list.map((time) => option("time", time, "ct-chip", <span>{timeLabel(time)}</span>))}
-          </div>
+          <>
+            <div className="ct-times">
+              {times.list.map((time) => option("time", time, "ct-chip", <span>{timeLabel(time)}</span>))}
+            </div>
+            {times.hours ? <p className="ct-times-note ct-times-hours">{copy.booking.time.hours}</p> : null}
+          </>
         ) : (
           <p className="ct-times-note" aria-live="polite">
             {times.state === "loading"

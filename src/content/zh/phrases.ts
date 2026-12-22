@@ -2506,4 +2506,6 @@ export default {
     "总时长：{n} 分钟。",
   "Please choose an outlet":
     "请选择门店",
+  "These times follow the outlet’s opening hours. The outlet will confirm availability with you.":
+    "以上时间依门店营业时间列出，门店将与您确认是否有空档。",
 } as Record<string, string>;
