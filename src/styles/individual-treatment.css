@@ -2321,6 +2321,28 @@ html .tt-section.tt-lens-section .tt-lens-ground:is(div, span) img.tt-lens-groun
   padding-top: 1px;
 }
 
+/* On the green, everything readable (the owner, 22 December 2026): the
+   answers' links in cream (they take --olive, which stays deep green), and
+   a question's leaf on roll-over pale sage with its icon in the deep green,
+   not cream on sage. */
+html[data-palette] .tt--signature :is(.tt-choose, .tt-choose + .tt-answers--questions) .faqa-link {
+  color: var(--soft-cream);
+  text-decoration-color: rgb(from var(--soft-cream) r g b / 0.55);
+}
+
+/* The comparison does not fade out as it leaves the screen: with the
+   questions beneath it in one green band, half faded read as washed out. */
+.tt--signature .tt-choose > .tt-wrap {
+  animation: none;
+}
+
+@media (hover: hover) {
+  .tt--signature .tt-answers--questions .faqa-item:not([data-open]) .faqa-toggle:hover .faqa-tile {
+    background: var(--sage);
+    color: var(--tt-forest);
+  }
+}
+
 .tt--signature .tt-choose .arrange-button:hover,
 .tt--signature .tt-choose .arrange-button:focus-visible {
   --sweep: var(--sage);
