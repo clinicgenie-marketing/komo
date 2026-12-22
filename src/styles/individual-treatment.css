@@ -2028,12 +2028,30 @@ html .tt-lens-copy .tt-lens-more-title {
   min-width: 0;
 }
 
+/* A deep green panel against the first photograph (the owner's picture,
+   22 December 2026): rounded, as tall as its words, running under the
+   photograph's corner; the heading large, the pills outlined in cream. */
+.tt-gallery-row {
+  gap: 0;
+}
+
+.tt-gallery-row > .tt-gallery {
+  position: relative;
+  z-index: 1;
+}
+
 .tt-gallery-concerns {
   align-items: flex-end;
+  align-self: flex-start;
+  background: var(--green);
+  border-radius: clamp(18px, 1.8vw, 24px);
+  color: var(--soft-cream);
   display: flex;
   flex: none;
-  gap: 8px;
-  padding: 0 clamp(4px, 0.6vw, 10px) clamp(18px, 2.6vh, 28px) 0;
+  gap: clamp(10px, 1vw, 16px);
+  margin-right: -24px;
+  padding: clamp(26px, 3.4vh, 36px) calc(24px + clamp(14px, 1.4vw, 22px)) clamp(26px, 3.4vh, 36px)
+    clamp(16px, 1.6vw, 24px);
 }
 
 .tt-gallery-concerns-heading,
@@ -2043,14 +2061,18 @@ html .tt-lens-copy .tt-lens-more-title {
   writing-mode: vertical-rl;
 }
 
+/* h3s take --h3-ink site-wide: the panel's is cream. */
+.tt-gallery-concerns {
+  --h3-ink: var(--soft-cream);
+  --olive: var(--soft-cream);
+}
+
 .tt-gallery-concerns-heading {
-  color: var(--green);
   font-family: "Manrope", sans-serif;
-  font-size: clamp(17px, 1.3vw, 20px);
-  font-weight: 400;
+  font-size: clamp(30px, 2.8vw, 44px);
+  font-weight: 300;
   letter-spacing: var(--tracking-title);
   line-height: 1;
-  margin-right: 4px;
 }
 
 .tt-gallery-concerns-list {
@@ -2063,22 +2085,18 @@ html .tt-lens-copy .tt-lens-more-title {
 }
 
 .tt-gallery-concerns-list li {
-  background: var(--green);
+  border: 1px solid rgb(from var(--soft-cream) r g b / 0.85);
   border-radius: 999px;
   color: var(--soft-cream);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1;
-  padding: 18px 12px;
+  padding: 14px 8px;
 }
 
 /* Chinese: upright, from the top down, as the steps' names. */
 :lang(zh) .tt-gallery-concerns,
 :lang(zh) .tt-gallery-concerns-list {
   align-items: flex-start;
-}
-
-:lang(zh) .tt-gallery-concerns {
-  padding: clamp(18px, 2.6vh, 28px) clamp(4px, 0.6vw, 10px) 0 0;
 }
 
 :lang(zh) .tt-gallery-concerns-heading,
@@ -2089,16 +2107,19 @@ html .tt-lens-copy .tt-lens-more-title {
 @media (max-width: 760px) {
   .tt-gallery-row {
     flex-direction: column;
-    gap: 20px;
+    gap: 12px;
     height: auto;
   }
 
   .tt-gallery-concerns,
   :lang(zh) .tt-gallery-concerns {
     align-items: center;
+    align-self: stretch;
+    border-radius: 16px;
     flex-direction: column;
-    gap: 12px;
-    padding: 0;
+    gap: 14px;
+    margin: 0;
+    padding: 22px 20px 24px;
   }
 
   .tt-gallery-concerns-heading,
@@ -2110,7 +2131,7 @@ html .tt-lens-copy .tt-lens-more-title {
   }
 
   .tt-gallery-concerns-heading {
-    margin: 0;
+    font-size: 26px;
   }
 
   .tt-gallery-concerns-list,
@@ -2121,7 +2142,8 @@ html .tt-lens-copy .tt-lens-more-title {
   }
 
   .tt-gallery-concerns-list li {
-    padding: 11px 20px;
+    font-size: 14px;
+    padding: 10px 18px;
   }
 }
 
@@ -2153,12 +2175,34 @@ html .tt-lens-copy .tt-lens-more-title {
   text-wrap: balance;
 }
 
+/* The marks eight times the words' size, in a pale wash of the green,
+   behind the line's opening and close (the owner, 22 December 2026). */
+.tt-steps-quote p {
+  padding: 0.9em 1.6em;
+  position: relative;
+}
+
+.tt-steps-quote p::before,
+.tt-steps-quote p::after {
+  color: rgb(from var(--green) r g b / 0.2);
+  font-family: "Manrope", sans-serif;
+  font-size: 8em;
+  font-weight: 400;
+  line-height: 1;
+  pointer-events: none;
+  position: absolute;
+}
+
 .tt-steps-quote p::before {
   content: "\201C";
+  left: -0.12em;
+  top: -0.24em;
 }
 
 .tt-steps-quote p::after {
+  bottom: -0.62em;
   content: "\201D";
+  right: -0.12em;
 }
 
 .tt-steps[data-reveal="wait"] .tt-steps-quote {
@@ -2174,7 +2218,7 @@ html .tt-lens-copy .tt-lens-more-title {
 
 /* How much time should I allow? as the closer look's second row: the
    words left, the photograph right (the first row mirrored), the
-   eucalyptus sprig behind at the lower left. */
+   ground's fronds again at the lower left. */
 .tt-lens-time {
   margin-top: clamp(64px, 11vh, 120px);
   position: relative;
@@ -2194,16 +2238,17 @@ html .tt-lens-copy .tt-lens-more-title {
   z-index: 1;
 }
 
-.tt-lens-leaf {
-  bottom: 0;
-  height: auto;
-  left: 0;
-  opacity: 0.9;
-  pointer-events: none;
-  position: absolute;
-  translate: -22% 40%;
-  width: clamp(180px, 18vw, 320px);
-  z-index: 0;
+/* The ground's fronds again, turned round, at the section's lower left. */
+html .tt-section.tt-lens-section .tt-lens-ground:is(div, span) img.tt-lens-ground-low {
+  rotate: 180deg;
+  transform-origin: 50% 50%;
+}
+
+/* Wide screens: drawn at the same two thirds, held to the lower left. */
+@media (min-width: 1024px) {
+  html .tt-section.tt-lens-section .tt-lens-ground:is(div, span) img.tt-lens-ground-low {
+    translate: -19% 19%;
+  }
 }
 
 .tt-lens-section[data-reveal="wait"] .tt-lens-time-photo {
@@ -2218,10 +2263,8 @@ html .tt-lens-copy .tt-lens-more-title {
 }
 
 @media (max-width: 860px) {
-  /* Room under the words, so the sprig stays clear of the last line. */
   .tt-lens-time-copy {
     justify-self: stretch;
-    padding-bottom: clamp(72px, 24vw, 110px);
     width: auto;
   }
 
@@ -2233,9 +2276,12 @@ html .tt-lens-copy .tt-lens-more-title {
     width: 100%;
   }
 
-  .tt-lens-leaf {
-    translate: -30% 40%;
-    width: clamp(120px, 34vw, 170px);
+  html .tt-section.tt-lens-section .tt-lens-ground:is(div, span) img.tt-lens-ground-low {
+    bottom: 0;
+    -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 60%, transparent);
+    mask-image: linear-gradient(transparent, #000 30%, #000 60%, transparent);
+    opacity: 0.6;
+    top: auto;
   }
 }
 
@@ -2246,7 +2292,7 @@ html .tt-lens-copy .tt-lens-more-title {
   --tt-forest: var(--green);
 }
 
-.tt--signature .tt-choose {
+.tt--signature :is(.tt-choose, .tt-choose + .tt-answers--questions) {
   --green: var(--soft-cream);
   --cream: var(--tt-forest);
   --body-text: rgb(from var(--soft-cream) r g b / 0.86);
@@ -2255,16 +2301,24 @@ html .tt-lens-copy .tt-lens-more-title {
   --h3-ink: var(--soft-cream);
   --btn-fill: var(--soft-cream);
   --eyebrow-ink: var(--sage);
+  --accent-eucalyptus: var(--sage);
+  --color-muted: rgb(from var(--soft-cream) r g b / 0.1);
+  --faqa-rule: rgb(from var(--soft-cream) r g b / 0.22);
   background: var(--tt-forest);
   color: var(--soft-cream);
 }
 
+/* The questions inside the green, under the comparison (the owner, 22
+   December 2026): one band, a shorter step between. */
 .tt--signature .tt-choose:has(+ .tt-answers--questions) {
-  padding-bottom: clamp(72px, 12vh, 140px);
+  padding-bottom: clamp(40px, 6vh, 72px);
 }
 
 .tt--signature .tt-choose + .tt-answers--questions {
-  padding-top: clamp(56px, 9vh, 104px);
+  /* Overlapping by a pixel: no cream seam between the two. */
+  margin-top: -1px;
+  padding-bottom: clamp(72px, 12vh, 140px);
+  padding-top: 1px;
 }
 
 .tt--signature .tt-choose .arrange-button:hover,
@@ -2274,6 +2328,14 @@ html .tt-lens-copy .tt-lens-more-title {
 
 .tt--signature .tt-choose .arrange-button {
   color: var(--tt-forest);
+}
+
+/* The essence sentence on one line under the heading. */
+@media (min-width: 861px) {
+  .tt--signature .tt-steps-head .tt-body {
+    max-width: none;
+    white-space: nowrap;
+  }
 }
 
 /* With the time row, the two rows stack. */

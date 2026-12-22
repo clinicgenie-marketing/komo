@@ -398,7 +398,7 @@ export function TreatmentConsultation({
 }: {
   section: IndividualTreatment["consultation"];
   /** How much time should I allow?, as a second row: the words left, the
-      photograph right, the eucalyptus sprig behind at the lower left
+      photograph right, the ground's fronds again at the lower left
       (Signature, the owner, 22 December 2026). */
   time?: { heading: string; paragraphs: readonly string[]; photo: ImageSlot };
 }) {
@@ -417,6 +417,17 @@ export function TreatmentConsultation({
           .concerns-ivory). */}
       <div className="tt-lens-ground" aria-hidden="true">
         <img {...responsive(GROUND, "100vw")} alt="" decoding="async" draggable={false} />
+        {/* With the time row: the same fronds again, turned round, reaching
+            in from the lower left (the owner, 22 December 2026). */}
+        {time ? (
+          <img
+            className="tt-lens-ground-low"
+            {...responsive(GROUND, "100vw")}
+            alt=""
+            decoding="async"
+            draggable={false}
+          />
+        ) : null}
       </div>
       <div className="tt-wrap tt-split">
         <div className="tt-lens" data-supports={0}>
@@ -447,17 +458,6 @@ export function TreatmentConsultation({
       </div>
       {time ? (
         <div className="tt-wrap tt-split tt-lens-time">
-          <img
-            className="tt-lens-leaf"
-            src="/images/first-visit/komo-eucalyptus-sprig.png"
-            width={440}
-            height={300}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-          />
           <div className="tt-copy tt-lens-copy tt-lens-time-copy">
             <h2 className="tt-title">{time.heading}</h2>
             {time.paragraphs.map((paragraph) => (
