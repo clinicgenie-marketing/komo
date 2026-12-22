@@ -21,8 +21,14 @@
  * 405 · 413 · 500 (not configured) · 502 (the database refused the row).
  * ------------------------------------------------------------------------- */
 
-import { createAppointment, itemCode, maseOn, storeId } from "./_mase";
-import { DATE_SHAPE, TIME_SHAPE, bookingDates, isBookingOutlet } from "../src/lib/bookingSlots";
+import { createAppointment, maseOn, projectsFor, storeId, type Wanted } from "./_mase";
+import {
+  DATE_SHAPE,
+  MAX_TREATMENTS,
+  TIME_SHAPE,
+  bookingDates,
+  isBookingOutlet,
+} from "../src/lib/bookingSlots";
 
 const TABLE = "komo_visit_requests";
 
@@ -82,13 +88,22 @@ export default {
     // Answered as a success, and nothing is stored.
     if (text(body.company, 200)) return json(200, { ok: true });
 
-    // A detailed request (the booking form) names its treatment.
-    const detailed = Boolean(text(body.session, 60));
+    // A detailed request (the booking form) names its treatments: one to
+    // MAX_TREATMENTS, in the visitor's order, done back to back.
+    const sessions: Wanted[] = (Array.isArray(body.sessions) ? body.sessions : [])
+      .slice(0, MAX_TREATMENTS + 1)
+      .map((s: unknown) => {
+        const o = (s && typeof s === "object" ? s : {}) as Record<string, unknown>;
+        return {
+          id: text(o.id, 60),
+          // The English name, as on the menu, to find it in MASE.
+          name: text(o.name, 120),
+          minutes: Number(o.minutes) || null,
+        };
+      });
+    const detailed = sessions.length > 0;
     const given = text(body.outlet, 40);
     const outlet = OLD_OUTLETS[given] ?? given;
-    const session = text(body.session, 60);
-    // The treatment's English name, as on the menu, to find it in MASE.
-    const sessionName = text(body.sessionName, 120);
     const date = text(body.date, 10);
     const time = text(body.time, 5);
     const firstName = text(body.firstName, LIMITS.firstName);
@@ -109,7 +124,13 @@ export default {
     const fields: string[] = [];
     if (detailed) {
       if (!isBookingOutlet(outlet)) fields.push("outlet");
-      if (!SERVICE.test(session) || !sessionName) fields.push("session");
+      if (
+        sessions.length > MAX_TREATMENTS ||
+        sessions.some((s) => !SERVICE.test(s.id) || !s.name) ||
+        new Set(sessions.map((s) => s.id)).size !== sessions.length
+      ) {
+        fields.push("session");
+      }
       if (!DATE_SHAPE.test(date) || !bookingDates().includes(date)) fields.push("date");
       if (!TIME_SHAPE.test(time)) fields.push("time");
     }
@@ -125,9 +146,9 @@ export default {
     if (detailed && isBookingOutlet(outlet) && maseOn()) {
       try {
         const compId = await storeId(outlet);
-        const code = await itemCode(compId, session, sessionName);
+        const projects = await projectsFor(compId, sessions);
         appointment =
-          (await createAppointment({ compId, code, date, time, firstName, lastName, email, phone, remark: message })) ||
+          (await createAppointment({ compId, projects, date, time, firstName, lastName, email, phone, remark: message })) ||
           "booked";
       } catch (error) {
         console.error("visit-request: MASE", error);
@@ -148,7 +169,7 @@ export default {
 
     const head = detailed
       ? [
-          `Requested: ${sessionName}, ${date} ${time}`,
+          `Requested: ${sessions.map((s) => s.name).join(" + ")}, ${date} ${time}`,
           appointment ? `MASE appointment: ${appointment}` : "Not in MASE (not connected): to be booked by the outlet",
         ].join("\n")
       : "";
@@ -166,7 +187,7 @@ export default {
         // (supabase/migrations/): a simple request without them says so.
         outlet: outlet in OUTLETS ? outlet : "none",
         outlet_name: OUTLETS[outlet] ?? "Not chosen",
-        service: detailed ? session : SERVICE.test(service) ? service : "none",
+        service: detailed ? sessions.map((s) => s.id).join("+") : SERVICE.test(service) ? service : "none",
         first_name: firstName,
         last_name: lastName || null,
         phone,

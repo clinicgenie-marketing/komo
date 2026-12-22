@@ -78,6 +78,12 @@ export const contactPage = {
         label: "Treatment",
         placeholder: "Please choose a treatment",
         error: "Choose a treatment.",
+        /** More than one (up to MAX_TREATMENTS, src/lib/bookingSlots.ts). */
+        add: "Add another treatment",
+        remove: "Remove treatment",
+        order: "Your treatments are done one after another, in this order.",
+        /** {n}: the minutes of all the chosen treatments together. */
+        total: "Total time: {n} min.",
       },
       date: { label: "Date", error: "Choose a date.", today: "Today" },
       time: {

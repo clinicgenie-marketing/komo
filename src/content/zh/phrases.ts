@@ -2496,4 +2496,12 @@ export default {
     "期待在 KOMO 与您见面。如有任何变动，门店会与您联系。",
   "Please choose a treatment":
     "请选择护理项目",
+  "Add another treatment":
+    "添加其他护理项目",
+  "Remove treatment":
+    "移除护理项目",
+  "Your treatments are done one after another, in this order.":
+    "护理项目将按此顺序依次进行。",
+  "Total time: {n} min.":
+    "总时长：{n} 分钟。",
 } as Record<string, string>;

@@ -1,7 +1,9 @@
 /* ---------------------------------------------------------------------------
  * The DETAILED form on /contact/ (the owner calls it "complicated"): what
  * MASE (BOKA) needs to book a visit: the outlet as two tiles, the
- * treatment from a dropdown grouped by category, the date on a two-week
+ * treatments from dropdowns grouped by category (one, or up to
+ * MAX_TREATMENTS done back to back in the order chosen, in one MASE
+ * appointment: api/_mase.ts), the date on a two-week
  * calendar and the time as buttons (the owner, 22 December 2026), then the visitor's five details as
  * in the simple form (./formParts.tsx). Brought back on 22 December 2026
  * from 51e5d55 so the owner can compare the two; the two dots above the
@@ -21,7 +23,14 @@ import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type React
 import { contactPage as page, outletOptions, OLD_OUTLET_VALUES } from "@/content/contactPage";
 import { isZh } from "@/content/i18n";
 import { OFFICIAL_NAMES, menuSessions, treatments } from "@/content/treatments";
-import { bookingDates, isBookingOutlet, minutesOf, openingHoursTimes } from "@/lib/bookingSlots";
+import {
+  MAX_TREATMENTS,
+  bookingDates,
+  isBookingOutlet,
+  minutesOf,
+  openingHoursTimes,
+  totalMinutes,
+} from "@/lib/bookingSlots";
 import {
   Select,
   SelectContent,
@@ -42,12 +51,15 @@ import {
   type Details,
 } from "./formParts";
 
-type Choice = "outlet" | "session" | "date" | "time";
-type Values = Details & Record<Choice, string>;
-type Errors = Partial<Record<keyof Values, string>>;
+type Choice = "outlet" | "date" | "time";
+/** `sessions`: the treatments' ids in the visitor's order; "" for a line
+    added but not chosen yet. */
+type Values = Details & Record<Choice, string> & { sessions: string[] };
+type Field = Exclude<keyof Values, "sessions"> | "session";
+type Errors = Partial<Record<Field, string>>;
 
 /** Every field in page order, for moving focus to the first error. */
-const ORDER: (keyof Values)[] = ["outlet", "session", "date", "time", ...DETAILS.map((d) => d.field)];
+const ORDER: Field[] = ["outlet", "session", "date", "time", ...DETAILS.map((d) => d.field)];
 
 function initialValues(): Values {
   const params = new URLSearchParams(window.location.search);
@@ -57,7 +69,7 @@ function initialValues(): Values {
   const named = menuSessions.find((s) => details.message.startsWith(OFFICIAL_NAMES[s.id]));
   return {
     outlet: isBookingOutlet(outlet) ? outlet : "",
-    session: named?.id ?? "",
+    sessions: [named?.id ?? ""],
     date: "",
     time: "",
     ...details,
@@ -68,7 +80,7 @@ function validate(values: Values): Errors {
   const copy = page.form.booking;
   const errors: Errors = {};
   if (!values.outlet) errors.outlet = copy.outlet.error;
-  if (!values.session) errors.session = copy.session.error;
+  if (values.sessions.some((s) => !s)) errors.session = copy.session.error;
   if (!values.date) errors.date = copy.date.error;
   if (!values.time) errors.time = copy.time.error;
   return { ...errors, ...detailErrors(values) };
@@ -133,10 +145,13 @@ export function BookingForm() {
   const [company, setCompany] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const dates = useMemo(() => bookingDates(), []);
-  const session = values.session ? menuSessions.find((s) => s.id === values.session) : undefined;
+  // The chosen treatments, in order (lines not chosen yet left out).
+  const chosen = values.sessions.flatMap((sid) => menuSessions.filter((s) => s.id === sid));
+  const key = chosen.map((s) => s.id).join("+");
+  const total = chosen.every((s) => s.minutes) ? totalMinutes(chosen.map((s) => s.minutes)) : null;
 
-  const set = (field: keyof Values, value: string) => {
-    setValues((current) => ({ ...current, [field]: value }));
+  const set = (field: Field, value: string) => {
+    if (field !== "session") setValues((current) => ({ ...current, [field]: value }));
     // An error clears as soon as its field is corrected.
     setErrors((current) => {
       if (!current[field]) return current;
@@ -150,7 +165,7 @@ export function BookingForm() {
   // is connected, else the outlet's opening hours (api/booking-times.ts).
   useEffect(() => {
     const { outlet, date } = values;
-    if (!isBookingOutlet(outlet) || !session || !date) {
+    if (!isBookingOutlet(outlet) || chosen.length === 0 || !date) {
       setTimes({ state: "waiting", list: [] });
       return;
     }
@@ -159,18 +174,17 @@ export function BookingForm() {
       setValues((current) => (list.includes(current.time) ? current : { ...current, time: "" }));
     };
     if (import.meta.env.DEV) {
-      keep(openingHoursTimes(outlet, date, session.minutes));
+      keep(openingHoursTimes(outlet, date, totalMinutes(chosen.map((s) => s.minutes))));
       return;
     }
     const controller = new AbortController();
     setTimes({ state: "loading", list: [] });
-    const query = new URLSearchParams({
-      outlet,
-      date,
-      session: session.id,
-      name: OFFICIAL_NAMES[session.id],
-      minutes: String(session.minutes ?? ""),
-    });
+    const query = new URLSearchParams({ outlet, date });
+    for (const s of chosen) {
+      query.append("session", s.id);
+      query.append("name", OFFICIAL_NAMES[s.id]);
+      query.append("minutes", String(s.minutes ?? ""));
+    }
     fetch(`/api/booking-times?${query}`, { signal: controller.signal })
       .then((response) => response.json() as Promise<{ ok?: boolean; times?: string[] }>)
       .then((answer) => {
@@ -181,7 +195,29 @@ export function BookingForm() {
         if (!controller.signal.aborted) setTimes({ state: "failed", list: [] });
       });
     return () => controller.abort();
-  }, [values.outlet, values.date, session, reload]);
+    // `key` stands for `chosen`, which is a new list on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [values.outlet, values.date, key, reload]);
+
+  /** The treatments: choose one on a line, add a line, take one away. An
+      error clears once every line is chosen. */
+  const setSessions = (sessions: string[]) => {
+    setValues((current) => ({ ...current, sessions }));
+    if (sessions.every(Boolean)) {
+      setErrors((e) => {
+        if (!e.session) return e;
+        const next = { ...e };
+        delete next.session;
+        return next;
+      });
+    }
+  };
+  const setSession = (index: number, value: string) =>
+    setSessions(values.sessions.map((s, i) => (i === index ? value : s)));
+  const addSession = () => {
+    if (values.sessions.length < MAX_TREATMENTS) setSessions([...values.sessions, ""]);
+  };
+  const removeSession = (index: number) => setSessions(values.sessions.filter((_, i) => i !== index));
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -209,7 +245,7 @@ export function BookingForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...values,
-          sessionName: session ? OFFICIAL_NAMES[session.id] : "",
+          sessions: chosen.map((s) => ({ id: s.id, name: OFFICIAL_NAMES[s.id], minutes: s.minutes })),
           company,
           locale: isZh ? "zh" : "en",
         }),
@@ -239,7 +275,7 @@ export function BookingForm() {
         body={sent.booked ? copy.sent.bookedBody : copy.sent.body}
         rows={[
           [copy.booking.outlet.label, outletName],
-          [copy.booking.session.label, session?.name ?? ""],
+          [copy.booking.session.label, chosen.map((s) => s.name).join(", ")],
           [copy.booking.date.label, values.date ? longDate(values.date) : ""],
           [copy.booking.time.label, values.time ? timeLabel(values.time) : ""],
           ...DETAILS.map(({ field }): [string, string] => [copy.fields[field].label, values[field]]),
@@ -305,9 +341,12 @@ export function BookingForm() {
         </div>,
       )}
 
-      {/* The treatment: one dropdown, the menu's categories as its groups. */}
+      {/* The treatments: a dropdown per treatment, the menu's categories as
+          its groups; "Add another treatment" adds a line (up to
+          MAX_TREATMENTS), each after the first can be taken away. They are
+          done one after another, in this order, in one appointment. */}
       <div className="fvp-field" data-field="session">
-        <label id={`${id}-session-label`} htmlFor={`${id}-session`}>
+        <label id={`${id}-session-label`} htmlFor={`${id}-session-0`}>
           <span>
             {copy.booking.session.label}
             <span className="fvp-required" aria-hidden="true">
@@ -315,41 +354,80 @@ export function BookingForm() {
             </span>
           </span>
         </label>
-        <Select value={values.session} onValueChange={(value) => set("session", value)}>
-          <SelectTrigger
-            id={`${id}-session`}
-            aria-labelledby={`${id}-session-label`}
-            aria-required="true"
-            aria-invalid={errors.session ? true : undefined}
-            aria-describedby={errors.session ? `${id}-session-error` : undefined}
-            className="arrange-control arrange-trigger"
-          >
-            <SelectValue placeholder={copy.booking.session.placeholder} />
-          </SelectTrigger>
-          <SelectContent position="popper" sideOffset={6} className="arrange-menu ct-session-menu">
-            {treatments.map((treatment) => (
-              <SelectGroup key={treatment.id}>
-                <SelectLabel className="ct-session-category">{treatment.name}</SelectLabel>
-                {treatment.sessions.map((s) => (
-                  <SelectItem key={s.id} value={s.id} className="arrange-option">
-                    <span className="ct-option-name">{s.name}</span>
-                    {s.minutes ? (
-                      <span className="ct-option-meta">
-                        {s.minutes} {copy.booking.minutes}
-                      </span>
-                    ) : null}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            ))}
-          </SelectContent>
-        </Select>
+        <div className="ct-session-lines">
+          {values.sessions.map((value, index) => (
+            <div className="ct-session-line" key={index}>
+              {values.sessions.length > 1 ? (
+                <span className="ct-session-number" aria-hidden="true">
+                  {index + 1}
+                </span>
+              ) : null}
+              <Select value={value} onValueChange={(next) => setSession(index, next)}>
+                <SelectTrigger
+                  id={`${id}-session-${index}`}
+                  aria-labelledby={index === 0 ? `${id}-session-label` : undefined}
+                  aria-label={index === 0 ? undefined : `${copy.booking.session.label} ${index + 1}`}
+                  aria-required="true"
+                  aria-invalid={errors.session && !value ? true : undefined}
+                  aria-describedby={errors.session && !value ? `${id}-session-error` : undefined}
+                  className="arrange-control arrange-trigger"
+                >
+                  <SelectValue placeholder={copy.booking.session.placeholder} />
+                </SelectTrigger>
+                <SelectContent position="popper" sideOffset={6} className="arrange-menu ct-session-menu">
+                  {treatments.map((treatment) => (
+                    <SelectGroup key={treatment.id}>
+                      <SelectLabel className="ct-session-category">{treatment.name}</SelectLabel>
+                      {treatment.sessions.map((s) => (
+                        <SelectItem
+                          key={s.id}
+                          value={s.id}
+                          // One treatment once: chosen on another line, not here.
+                          disabled={s.id !== value && values.sessions.includes(s.id)}
+                          className="arrange-option"
+                        >
+                          <span className="ct-option-name">{s.name}</span>
+                          {s.minutes ? (
+                            <span className="ct-option-meta">
+                              {s.minutes} {copy.booking.minutes}
+                            </span>
+                          ) : null}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  ))}
+                </SelectContent>
+              </Select>
+              {index > 0 ? (
+                <button
+                  type="button"
+                  className="ct-session-remove"
+                  aria-label={`${copy.booking.session.remove} ${index + 1}`}
+                  onClick={() => removeSession(index)}
+                >
+                  <span aria-hidden="true">×</span>
+                </button>
+              ) : null}
+            </div>
+          ))}
+        </div>
         {errors.session ? (
           <p className="fvp-under">
             <span className="fvp-error" id={`${id}-session-error`}>
               {errors.session}
             </span>
           </p>
+        ) : null}
+        {chosen.length > 1 ? (
+          <p className="ct-session-note" aria-live="polite">
+            {copy.booking.session.order}
+            {total ? `${isZh ? "" : " "}${copy.booking.session.total.replace("{n}", String(total))}` : ""}
+          </p>
+        ) : null}
+        {values.sessions.length < MAX_TREATMENTS && values.sessions.every(Boolean) ? (
+          <button type="button" className="ct-session-add" onClick={addSession}>
+            <span aria-hidden="true">+</span> {copy.booking.session.add}
+          </button>
         ) : null}
       </div>
 

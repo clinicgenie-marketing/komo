@@ -13,8 +13,14 @@
  *   MASE_ITEM_CODES Optional JSON, a treatment's id to its MASE project code,
  *                   e.g. {"signature-scalp-care":"P001"}. Without it the
  *                   project is found by the treatment's English name.
+ *
+ * Several treatments in one visit (the owner, 22 December 2026), as the docs
+ * describe: available-times takes them all in `codeList` and works out the
+ * time they need together; the appointment carries one item per treatment,
+ * in the visitor's order, each starting when the one before ends by its
+ * `occupyDuration` ("use this for consecutive scheduling", List projects).
  * ------------------------------------------------------------------------- */
-import type { BookingOutlet } from "../src/lib/bookingSlots";
+import { clock, minutesOf, type BookingOutlet } from "../src/lib/bookingSlots";
 
 const OUTLET_ENV: Record<BookingOutlet, string> = {
   "landmark-orchard": "MASE_STORE_LANDMARK_ORCHARD",
@@ -78,33 +84,48 @@ export async function storeId(outlet: BookingOutlet): Promise<string> {
 
 const normal = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-/** The treatment's MASE project code at this store. */
-export async function itemCode(compId: string, session: string, englishName: string): Promise<string> {
+/** A treatment as the site names it: its id, its English name on the
+    menu, and its minutes there (a fallback for the time it occupies). */
+export type Wanted = { id: string; name: string; minutes: number | null };
+
+/** A treatment's MASE project: its code, and how long it occupies the
+    therapist (for the next treatment's start). */
+export type Project = { code: string; occupy: number };
+
+/** Each treatment's MASE project at this store, in the order given. */
+export async function projectsFor(compId: string, wanted: Wanted[]): Promise<Project[]> {
+  let fixed: Record<string, unknown> = {};
   try {
-    const fixed = JSON.parse(process.env.MASE_ITEM_CODES || "{}")[session];
-    if (typeof fixed === "string" && fixed) return fixed;
+    fixed = JSON.parse(process.env.MASE_ITEM_CODES || "{}");
   } catch {
-    // A malformed MASE_ITEM_CODES: look the project up instead.
+    // A malformed MASE_ITEM_CODES: look every project up instead.
   }
-  const projects = await call<{ code: string; name: string; nameSecond?: string }[]>(
+  const list = await call<{ code: string; name: string; nameSecond?: string; occupyDuration?: number; duration?: number }[]>(
     "POST",
     "/api/v1/mase/reserve/projects",
-    { compId, projectKeywords: [englishName] },
+    { compId, projectKeywords: wanted.map((w) => w.name) },
   );
-  const wanted = normal(englishName);
-  const project = projects?.find(
-    (p) => normal(p.name) === wanted || normal(p.nameSecond ?? "") === wanted,
-  );
-  if (!project) throw new MaseError(`no MASE project named "${englishName}"; add it to MASE_ITEM_CODES`);
-  return project.code;
+  return wanted.map((w) => {
+    const code = typeof fixed[w.id] === "string" && fixed[w.id] ? (fixed[w.id] as string) : "";
+    const name = normal(w.name);
+    const project = list?.find((p) =>
+      code ? p.code === code : normal(p.name) === name || normal(p.nameSecond ?? "") === name,
+    );
+    if (!project && !code) throw new MaseError(`no MASE project named "${w.name}"; add it to MASE_ITEM_CODES`);
+    return {
+      code: project?.code ?? code,
+      occupy: project?.occupyDuration ?? project?.duration ?? w.minutes ?? 60,
+    };
+  });
 }
 
-/** Free start times ("14:30") at the store on the date for the treatment. */
-export async function availableTimes(compId: string, code: string, date: string): Promise<string[]> {
+/** Free start times ("14:30") at the store on the date for all the
+    treatments together (MASE works out the time they need). */
+export async function availableTimes(compId: string, codes: string[], date: string): Promise<string[]> {
   const slots = await call<{ time: string; status?: number; availableSlots?: number }[]>(
     "POST",
     "/api/v1/mase/reserve/available-times",
-    { compId, appointmentDate: date, codeList: [code] },
+    { compId, appointmentDate: date, codeList: codes },
   );
   return (slots ?? [])
     .filter((s) => (s.status ?? 0) === 0 && (s.availableSlots ?? 1) > 0)
@@ -113,7 +134,7 @@ export async function availableTimes(compId: string, code: string, date: string)
 
 export type Booking = {
   compId: string;
-  code: string;
+  projects: Project[];
   date: string;
   time: string;
   firstName: string;
@@ -135,7 +156,11 @@ export async function createAppointment(b: Booking): Promise<string> {
     customerName: [b.firstName, b.lastName].filter(Boolean).join(" "),
     customerEmail: b.email,
     ...(digits ? { customerPhone: digits, phoneCountryCode: "+65", phoneCountryCodeIso: "SG" } : {}),
-    items: [{ itemCode: b.code, reserveTime: `${b.date} ${b.time}`, assign: 0 }],
+    // One item per treatment, back to back from the chosen time.
+    items: b.projects.map((project, i) => {
+      const start = b.projects.slice(0, i).reduce((m, p) => m + p.occupy, minutesOf(b.time));
+      return { itemCode: project.code, reserveTime: `${b.date} ${clock(start)}`, assign: 0 };
+    }),
     reserveNum: 1,
     remark: b.remark || undefined,
     // Needed for MASE's appointment webhooks (the docs, "Create an appointment").

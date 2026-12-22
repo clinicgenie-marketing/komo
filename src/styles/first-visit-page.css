@@ -2341,3 +2341,85 @@ html:lang(zh) .fvp-request .ct-box::placeholder {
     font-size: 10px;
   }
 }
+
+/* More than one treatment (the owner, 22 December 2026): a line per
+   treatment, numbered once there are two, a small round × to take one
+   away; "+ Add another treatment" as a quiet text button beneath. */
+.ct-session-lines {
+  display: grid;
+  gap: 10px;
+}
+
+.ct-session-line {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.ct-session-line > .arrange-trigger {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ct-session-number {
+  color: rgb(from var(--green) r g b / 0.66);
+  flex: none;
+  font-size: 14px;
+  text-align: center;
+  width: 14px;
+}
+
+.ct-session-remove {
+  align-items: center;
+  background: transparent;
+  border: 1px solid rgb(from var(--accent-eucalyptus) r g b / 0.5);
+  border-radius: 50%;
+  color: var(--green);
+  cursor: pointer;
+  display: flex;
+  flex: none;
+  font-size: 20px;
+  height: 40px;
+  justify-content: center;
+  line-height: 1;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+  width: 40px;
+}
+
+.ct-session-remove:hover {
+  background: var(--soft-cream);
+  border-color: rgb(from var(--green) r g b / 0.45);
+}
+
+.ct-session-remove:focus-visible,
+.ct-session-add:focus-visible {
+  outline: 2px solid rgb(from var(--green) r g b / 0.35);
+  outline-offset: 3px;
+}
+
+.ct-session-add {
+  align-self: flex-start;
+  background: transparent;
+  border: 0;
+  color: var(--green);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 2px;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-decoration-color: rgb(from var(--green) r g b / 0.35);
+  text-underline-offset: 4px;
+}
+
+.ct-session-add:hover {
+  text-decoration-color: var(--green);
+}
+
+.ct-session-note {
+  color: rgb(from var(--green) r g b / 0.8);
+  font-size: 13.5px;
+  line-height: 1.45;
+}

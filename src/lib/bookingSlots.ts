@@ -97,6 +97,15 @@ export function openingHoursTimes(outlet: BookingOutlet, date: string, minutes: 
   return times;
 }
 
+/** At most this many treatments in one visit, done back to back (the
+    owner, 22 December 2026). */
+export const MAX_TREATMENTS = 3;
+
+/** The time several treatments take together; one without minutes on the
+    menu counts as DEFAULT_MINUTES. */
+export const totalMinutes = (list: (number | null | undefined)[]) =>
+  list.reduce<number>((sum, m) => sum + (m ?? DEFAULT_MINUTES), 0);
+
 /** Shapes the server accepts. */
 export const DATE_SHAPE = /^\d{4}-\d{2}-\d{2}$/;
 export const TIME_SHAPE = /^([01]\d|2[0-3]):[0-5]\d$/;
