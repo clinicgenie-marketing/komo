@@ -223,6 +223,9 @@ export type IndividualTreatment = {
     items: string[];
     /** A sentence after the list. */
     note?: string;
+    /** One photograph per step, in the same order: the steps are then an
+        accordion gallery (TreatmentSteps). */
+    photos?: ImageSlot[];
   };
   /** 03.04: left out where no comparison is approved. */
   comparison?: {
@@ -742,10 +745,11 @@ const readyToVisit = (href: string): FinalRitualInvitation => ({
 });
 
 /** The guide's steps, its own short names (the menu's, in the menu's order). */
-const sessionSteps = (items: string[], note: string) => ({
+const sessionSteps = (items: string[], note: string, photos?: ImageSlot[]) => ({
   heading: "Your session, step by step",
   items,
   note,
+  ...(photos ? { photos } : {}),
 });
 
 const englishPages: Record<PageKey, IndividualTreatment> = {
@@ -798,6 +802,15 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         "Finishing touch",
       ],
       "Your therapist applies the scalp essence selected for the focus of your visit.",
+      [
+        images.steps.signature.acupressure,
+        images.steps.signature.cleanse,
+        images.steps.signature.conditioning,
+        images.steps.signature.blowDry,
+        images.steps.signature.massage,
+        images.steps.signature.essence,
+        images.steps.signature.finishing,
+      ],
     ),
     comparison: {
       heading: "Signature or Advanced?",
@@ -1123,7 +1136,8 @@ const englishAdvanced: IndividualTreatment = {
     ],
     numbered: 4,
     layout: "split",
-    photo: { image: images.sessions.consideredCare, focus: "76% 45%", mobileFocus: "76% 45%" },
+    // The owner, 22 December 2026: the Advanced conversation photograph.
+    photo: { image: images.advancedConversation, focus: "50% 50%", mobileFocus: "60% 50%" },
   },
   steps: sessionSteps(
     [
@@ -1138,6 +1152,17 @@ const englishAdvanced: IndividualTreatment = {
       "Finishing touch",
     ],
     "Your therapist applies a small portion of the selected formula to your scalp.",
+    [
+      images.steps.advanced.acupressure,
+      images.steps.advanced.cleanse,
+      images.steps.advanced.conditioning,
+      images.steps.advanced.blowDry,
+      images.steps.advanced.essence,
+      images.steps.advanced.massage,
+      images.steps.advanced.guaSha,
+      images.steps.advanced.ampoule,
+      images.steps.advanced.finishing,
+    ],
   ),
   comparison: {
     heading: "Would Signature be enough?",

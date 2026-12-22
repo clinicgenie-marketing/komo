@@ -6,10 +6,68 @@
  * columns on wide screens (one on phones), each number set light in the
  * brand green beside its step. Entrance (useTrialReveal): the words, then
  * the steps one after another. Reduced motion: nothing moves.
+ *
+ * With a photograph per step (Signature and Advanced, the owner, 22 December
+ * 2026, after React Bits' Accordion Gallery): a row of tall panels, each a
+ * step's photograph, softened to green-grey with its number and name set
+ * vertically; the step under the pointer (or focused, or tapped) opens wide
+ * in full colour with its number and name beneath. On phones the panels
+ * stack: each a short strip with its number and name, the chosen one
+ * opening tall.
  * ------------------------------------------------------------------------- */
-import { useId, useRef, type CSSProperties } from "react";
+import { useId, useRef, useState, type CSSProperties } from "react";
 import { useTrialReveal } from "@/components/TrialCollection";
 import type { IndividualTreatment } from "@/content/individualTreatments";
+import type { ImageSlot } from "@/content/images";
+import { responsive } from "@/lib/media";
+
+const number = (index: number) => String(index + 1).padStart(2, "0");
+
+function StepGallery({ items, photos }: { items: string[]; photos: ImageSlot[] }) {
+  const [active, setActive] = useState(0);
+  return (
+    <ol className="tt-gallery" style={{ "--count": items.length } as CSSProperties}>
+      {items.map((step, index) => {
+        const open = index === active;
+        const photo = photos[index];
+        return (
+          <li key={step} data-open={open || undefined} style={{ "--step": index } as CSSProperties}>
+            <button
+              type="button"
+              className="tt-panel"
+              aria-expanded={open}
+              onClick={() => setActive(index)}
+              onFocus={() => setActive(index)}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") setActive(index);
+              }}
+            >
+              <img
+                className="tt-panel-photo"
+                {...responsive(photo.src, "(max-width: 760px) 92vw, 640px")}
+                alt={photo.alt}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+              />
+              <span className="tt-panel-shade" aria-hidden="true" />
+              {/* Closed: the number and name, set vertically. */}
+              <span className="tt-panel-spine" aria-hidden="true">
+                <span className="tt-panel-number">{number(index)}</span>
+                <span className="tt-panel-name">{step}</span>
+              </span>
+              {/* Open: the same beneath the photograph (the button's name). */}
+              <span className="tt-panel-caption">
+                <span className="tt-panel-number">{number(index)}</span>
+                <span className="tt-panel-name">{step}</span>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 export function TreatmentSteps({
   section,
@@ -30,6 +88,9 @@ export function TreatmentSteps({
           </h2>
           {section.lead ? <p className="tt-body">{section.lead}</p> : null}
         </header>
+        {section.photos && section.photos.length === section.items.length ? (
+          <StepGallery items={section.items} photos={section.photos} />
+        ) : (
         <ol
           className="tt-steps-list"
           style={{ "--rows": Math.ceil(section.items.length / 2) } as CSSProperties}
@@ -43,6 +104,7 @@ export function TreatmentSteps({
             </li>
           ))}
         </ol>
+        )}
         {section.note ? <p className="tt-body tt-steps-note">{section.note}</p> : null}
       </div>
     </section>

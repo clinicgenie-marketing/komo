@@ -250,4 +250,23 @@ export const sources = [
   { src: "/images/first-visit/komo-therapist-brushing-hair.jpg", profile: "scene" },
   { src: "/images/about/komo-therapist-drying-hair.jpg", profile: "hero" },
   { src: "/images/about/komo-team.jpg", profile: "hero" },
+  // Signature and Advanced, Your session step by step: a photograph per step
+  // (the owner, 22 December 2026), and Advanced's conversation photograph.
+  { src: "/images/steps/advanced/advanced-ampoule-application.jpg", profile: "scene" },
+  { src: "/images/steps/advanced/advanced-conditioning.jpg", profile: "scene" },
+  { src: "/images/steps/advanced/advanced-conversation.jpg", profile: "scene" },
+  { src: "/images/steps/advanced/advanced-double-cleanse.jpg", profile: "scene" },
+  { src: "/images/steps/advanced/advanced-finishing-touch.jpg", profile: "scene" },
+  { src: "/images/steps/advanced/advanced-gentle-blow-dry.jpg", profile: "scene" },
+  { src: "/images/steps/advanced/advanced-head-massage.jpg", profile: "scene" },
+  { src: "/images/steps/advanced/advanced-scalp-acupressure.jpg", profile: "scene" },
+  { src: "/images/steps/advanced/advanced-scalp-essence.jpg", profile: "scene" },
+  { src: "/images/steps/advanced/advanced-scalp-gua-sha.jpg", profile: "scene" },
+  { src: "/images/steps/signature/signature-conditioning.jpg", profile: "scene" },
+  { src: "/images/steps/signature/signature-double-cleanse.jpg", profile: "scene" },
+  { src: "/images/steps/signature/signature-finishing-touch.jpg", profile: "scene" },
+  { src: "/images/steps/signature/signature-gentle-blow-dry.jpg", profile: "scene" },
+  { src: "/images/steps/signature/signature-head-massage.jpg", profile: "scene" },
+  { src: "/images/steps/signature/signature-scalp-acupressure.jpg", profile: "scene" },
+  { src: "/images/steps/signature/signature-scalp-essence.jpg", profile: "scene" },
 ];

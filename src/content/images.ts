@@ -41,6 +41,37 @@ export const images = {
     "about/komo-therapist-drying-hair.jpg",
     "A KOMO therapist blow-dries a guest’s long hair, the two of them smiling in a softly lit round mirror",
   ),
+  // Signature and Advanced Scalp Care, Your session step by step: one
+  // photograph per step, in the menu's order (the owner, 22 December 2026).
+  // Advanced has a female guest, Signature a male guest.
+  steps: {
+    advanced: {
+      acupressure: komo("steps/advanced/advanced-scalp-acupressure.jpg", "A KOMO therapist works her fingertips through a smiling guest's wet hair at the basin"),
+      cleanse: komo("steps/advanced/advanced-double-cleanse.jpg", "A KOMO therapist rinses a guest's long hair with the shower head as she rests at the basin, eyes closed"),
+      conditioning: komo("steps/advanced/advanced-conditioning.jpg", "A KOMO therapist works conditioner through a guest's hair at the basin, a towel at her shoulders"),
+      blowDry: komo("steps/advanced/advanced-gentle-blow-dry.jpg", "A KOMO therapist blow-dries a guest's long hair before a softly lit round mirror"),
+      essence: komo("steps/advanced/advanced-scalp-essence.jpg", "A KOMO therapist sprays scalp essence along a guest's parting as she reclines"),
+      massage: komo("steps/advanced/advanced-head-massage.jpg", "A KOMO therapist presses gently at a guest's temples as she rests with a KOMO eye pillow"),
+      guaSha: komo("steps/advanced/advanced-scalp-gua-sha.jpg", "A KOMO therapist moves a black gua sha tool across a guest's scalp as she rests in a KOMO eye mask"),
+      ampoule: komo("steps/advanced/advanced-ampoule-application.jpg", "An airbrush applies an ampoule along a guest's parting as she rests with a KOMO eye pillow"),
+      finishing: komo("steps/advanced/advanced-finishing-touch.jpg", "A KOMO therapist brushes a smiling guest's long waves after her session"),
+    },
+    signature: {
+      acupressure: komo("steps/signature/signature-scalp-acupressure.jpg", "A KOMO therapist works her fingertips through a male guest's wet hair at the basin"),
+      cleanse: komo("steps/signature/signature-double-cleanse.jpg", "Water runs from the shower head over a male guest's hair at the basin"),
+      conditioning: komo("steps/signature/signature-conditioning.jpg", "A KOMO therapist works conditioner through a male guest's hair at the basin, a towel at his shoulders"),
+      blowDry: komo("steps/signature/signature-gentle-blow-dry.jpg", "A KOMO therapist blow-dries a male guest's hair as he sits in a grey jumper"),
+      massage: komo("steps/signature/signature-head-massage.jpg", "A KOMO therapist presses gently at a male guest's temples as he rests with a KOMO eye pillow"),
+      essence: komo("steps/signature/signature-scalp-essence.jpg", "A KOMO therapist sprays scalp essence into a male guest's hair as he reclines"),
+      finishing: komo("steps/signature/signature-finishing-touch.jpg", "A KOMO therapist styles a seated male guest's hair at the end of his session"),
+    },
+  },
+  // Advanced Scalp Care, Four ways to start the conversation (the owner, 22
+  // December 2026, in place of the consultant with the male guest).
+  advancedConversation: komo(
+    "steps/advanced/advanced-conversation.jpg",
+    "A KOMO consultant talks a guest through KOMO scalp essences on the table between them",
+  ),
   // First Visit, How do I book? (supplied 18 December 2026; replaced 21
   // December 2026).
   firstVisitBooking: komo(

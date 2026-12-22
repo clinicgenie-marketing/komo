@@ -2349,5 +2349,413 @@
         "/media/komo-team-2000.94c44ece.webp"
       ]
     ]
+  },
+  "/images/steps/advanced/advanced-ampoule-application.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#c8c8b8",
+    "hash": "f4b34ac7",
+    "webp": [
+      [
+        480,
+        "/media/advanced-ampoule-application-480.f4b34ac7.webp"
+      ],
+      [
+        768,
+        "/media/advanced-ampoule-application-768.f4b34ac7.webp"
+      ],
+      [
+        1024,
+        "/media/advanced-ampoule-application-1024.f4b34ac7.webp"
+      ],
+      [
+        1120,
+        "/media/advanced-ampoule-application-1120.f4b34ac7.webp"
+      ]
+    ]
+  },
+  "/images/steps/advanced/advanced-conditioning.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "bf1202a2",
+    "webp": [
+      [
+        480,
+        "/media/advanced-conditioning-480.bf1202a2.webp"
+      ],
+      [
+        768,
+        "/media/advanced-conditioning-768.bf1202a2.webp"
+      ],
+      [
+        1024,
+        "/media/advanced-conditioning-1024.bf1202a2.webp"
+      ],
+      [
+        1120,
+        "/media/advanced-conditioning-1120.bf1202a2.webp"
+      ]
+    ]
+  },
+  "/images/steps/advanced/advanced-conversation.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#b8b8a8",
+    "hash": "1baea2ca",
+    "webp": [
+      [
+        480,
+        "/media/advanced-conversation-480.1baea2ca.webp"
+      ],
+      [
+        768,
+        "/media/advanced-conversation-768.1baea2ca.webp"
+      ],
+      [
+        1024,
+        "/media/advanced-conversation-1024.1baea2ca.webp"
+      ],
+      [
+        1120,
+        "/media/advanced-conversation-1120.1baea2ca.webp"
+      ]
+    ]
+  },
+  "/images/steps/advanced/advanced-double-cleanse.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#886848",
+    "hash": "88a76859",
+    "webp": [
+      [
+        480,
+        "/media/advanced-double-cleanse-480.88a76859.webp"
+      ],
+      [
+        768,
+        "/media/advanced-double-cleanse-768.88a76859.webp"
+      ],
+      [
+        1024,
+        "/media/advanced-double-cleanse-1024.88a76859.webp"
+      ],
+      [
+        1120,
+        "/media/advanced-double-cleanse-1120.88a76859.webp"
+      ]
+    ]
+  },
+  "/images/steps/advanced/advanced-finishing-touch.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#c8b8a8",
+    "hash": "da069b77",
+    "webp": [
+      [
+        480,
+        "/media/advanced-finishing-touch-480.da069b77.webp"
+      ],
+      [
+        768,
+        "/media/advanced-finishing-touch-768.da069b77.webp"
+      ],
+      [
+        1024,
+        "/media/advanced-finishing-touch-1024.da069b77.webp"
+      ],
+      [
+        1120,
+        "/media/advanced-finishing-touch-1120.da069b77.webp"
+      ]
+    ]
+  },
+  "/images/steps/advanced/advanced-gentle-blow-dry.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "dade29e8",
+    "webp": [
+      [
+        480,
+        "/media/advanced-gentle-blow-dry-480.dade29e8.webp"
+      ],
+      [
+        768,
+        "/media/advanced-gentle-blow-dry-768.dade29e8.webp"
+      ],
+      [
+        1024,
+        "/media/advanced-gentle-blow-dry-1024.dade29e8.webp"
+      ],
+      [
+        1120,
+        "/media/advanced-gentle-blow-dry-1120.dade29e8.webp"
+      ]
+    ]
+  },
+  "/images/steps/advanced/advanced-head-massage.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "96d9ec0f",
+    "webp": [
+      [
+        480,
+        "/media/advanced-head-massage-480.96d9ec0f.webp"
+      ],
+      [
+        768,
+        "/media/advanced-head-massage-768.96d9ec0f.webp"
+      ],
+      [
+        1024,
+        "/media/advanced-head-massage-1024.96d9ec0f.webp"
+      ],
+      [
+        1120,
+        "/media/advanced-head-massage-1120.96d9ec0f.webp"
+      ]
+    ]
+  },
+  "/images/steps/advanced/advanced-scalp-acupressure.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "0fc94c7f",
+    "webp": [
+      [
+        480,
+        "/media/advanced-scalp-acupressure-480.0fc94c7f.webp"
+      ],
+      [
+        768,
+        "/media/advanced-scalp-acupressure-768.0fc94c7f.webp"
+      ],
+      [
+        1024,
+        "/media/advanced-scalp-acupressure-1024.0fc94c7f.webp"
+      ],
+      [
+        1120,
+        "/media/advanced-scalp-acupressure-1120.0fc94c7f.webp"
+      ]
+    ]
+  },
+  "/images/steps/advanced/advanced-scalp-essence.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "5f13a0d5",
+    "webp": [
+      [
+        480,
+        "/media/advanced-scalp-essence-480.5f13a0d5.webp"
+      ],
+      [
+        768,
+        "/media/advanced-scalp-essence-768.5f13a0d5.webp"
+      ],
+      [
+        1024,
+        "/media/advanced-scalp-essence-1024.5f13a0d5.webp"
+      ],
+      [
+        1120,
+        "/media/advanced-scalp-essence-1120.5f13a0d5.webp"
+      ]
+    ]
+  },
+  "/images/steps/advanced/advanced-scalp-gua-sha.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "f06afa7e",
+    "webp": [
+      [
+        480,
+        "/media/advanced-scalp-gua-sha-480.f06afa7e.webp"
+      ],
+      [
+        768,
+        "/media/advanced-scalp-gua-sha-768.f06afa7e.webp"
+      ],
+      [
+        1024,
+        "/media/advanced-scalp-gua-sha-1024.f06afa7e.webp"
+      ],
+      [
+        1120,
+        "/media/advanced-scalp-gua-sha-1120.f06afa7e.webp"
+      ]
+    ]
+  },
+  "/images/steps/signature/signature-conditioning.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "bc8a81ed",
+    "webp": [
+      [
+        480,
+        "/media/signature-conditioning-480.bc8a81ed.webp"
+      ],
+      [
+        768,
+        "/media/signature-conditioning-768.bc8a81ed.webp"
+      ],
+      [
+        1024,
+        "/media/signature-conditioning-1024.bc8a81ed.webp"
+      ],
+      [
+        1120,
+        "/media/signature-conditioning-1120.bc8a81ed.webp"
+      ]
+    ]
+  },
+  "/images/steps/signature/signature-double-cleanse.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#e8d8c8",
+    "hash": "0f7298f5",
+    "webp": [
+      [
+        480,
+        "/media/signature-double-cleanse-480.0f7298f5.webp"
+      ],
+      [
+        768,
+        "/media/signature-double-cleanse-768.0f7298f5.webp"
+      ],
+      [
+        1024,
+        "/media/signature-double-cleanse-1024.0f7298f5.webp"
+      ],
+      [
+        1120,
+        "/media/signature-double-cleanse-1120.0f7298f5.webp"
+      ]
+    ]
+  },
+  "/images/steps/signature/signature-finishing-touch.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#d8c8b8",
+    "hash": "3c64f183",
+    "webp": [
+      [
+        480,
+        "/media/signature-finishing-touch-480.3c64f183.webp"
+      ],
+      [
+        768,
+        "/media/signature-finishing-touch-768.3c64f183.webp"
+      ],
+      [
+        1024,
+        "/media/signature-finishing-touch-1024.3c64f183.webp"
+      ],
+      [
+        1120,
+        "/media/signature-finishing-touch-1120.3c64f183.webp"
+      ]
+    ]
+  },
+  "/images/steps/signature/signature-gentle-blow-dry.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "696540cd",
+    "webp": [
+      [
+        480,
+        "/media/signature-gentle-blow-dry-480.696540cd.webp"
+      ],
+      [
+        768,
+        "/media/signature-gentle-blow-dry-768.696540cd.webp"
+      ],
+      [
+        1024,
+        "/media/signature-gentle-blow-dry-1024.696540cd.webp"
+      ],
+      [
+        1120,
+        "/media/signature-gentle-blow-dry-1120.696540cd.webp"
+      ]
+    ]
+  },
+  "/images/steps/signature/signature-head-massage.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "a42c7d4d",
+    "webp": [
+      [
+        480,
+        "/media/signature-head-massage-480.a42c7d4d.webp"
+      ],
+      [
+        768,
+        "/media/signature-head-massage-768.a42c7d4d.webp"
+      ],
+      [
+        1024,
+        "/media/signature-head-massage-1024.a42c7d4d.webp"
+      ],
+      [
+        1120,
+        "/media/signature-head-massage-1120.a42c7d4d.webp"
+      ]
+    ]
+  },
+  "/images/steps/signature/signature-scalp-acupressure.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#e8d8c8",
+    "hash": "b84411d7",
+    "webp": [
+      [
+        480,
+        "/media/signature-scalp-acupressure-480.b84411d7.webp"
+      ],
+      [
+        768,
+        "/media/signature-scalp-acupressure-768.b84411d7.webp"
+      ],
+      [
+        1024,
+        "/media/signature-scalp-acupressure-1024.b84411d7.webp"
+      ],
+      [
+        1120,
+        "/media/signature-scalp-acupressure-1120.b84411d7.webp"
+      ]
+    ]
+  },
+  "/images/steps/signature/signature-scalp-essence.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "74cd0d92",
+    "webp": [
+      [
+        480,
+        "/media/signature-scalp-essence-480.74cd0d92.webp"
+      ],
+      [
+        768,
+        "/media/signature-scalp-essence-768.74cd0d92.webp"
+      ],
+      [
+        1024,
+        "/media/signature-scalp-essence-1024.74cd0d92.webp"
+      ],
+      [
+        1120,
+        "/media/signature-scalp-essence-1120.74cd0d92.webp"
+      ]
+    ]
   }
 }
