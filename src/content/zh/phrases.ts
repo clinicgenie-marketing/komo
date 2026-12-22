@@ -2382,42 +2382,6 @@ export default {
     "请检查电话号码。",
   "KOMO will write back to arrange your visit with you. Until then, this is not yet a confirmed appointment.":
     "KOMO 将回复您，与您安排到访。在此之前，这还不是已确认的预约。",
-  "Outlet":
-    "门店",
-  "Date":
-    "日期",
-  "Time":
-    "时间",
-  "Choose an outlet.":
-    "请选择门店。",
-  "Choose a treatment.":
-    "请选择护理项目。",
-  "Choose a date.":
-    "请选择日期。",
-  "Choose a time.":
-    "请选择时间。",
-  "Today":
-    "今天",
-  "Choose an outlet, a treatment and a date to see the times.":
-    "选择门店、护理项目与日期后即可查看可预约时间。",
-  "Finding free times":
-    "正在查找可预约时间",
-  "No times left on this day. Please choose another date.":
-    "当天已无可预约时间，请选择其他日期。",
-  "We could not load the times just now. Please try again, or WhatsApp us.":
-    "暂时无法载入可预约时间，请稍后再试，或通过 WhatsApp 联系我们。",
-  "min":
-    "分钟",
-  "That time could not be booked. Please choose another time, or WhatsApp us.":
-    "该时间无法预约，请选择其他时间，或通过 WhatsApp 联系我们。",
-  "Your appointment is booked":
-    "您的预约已成功",
-  "See you at KOMO. If anything changes, the outlet will be in touch.":
-    "期待在 KOMO 与您见面。如有任何变动，门店会与您联系。",
-  "Your booking":
-    "您的预约",
-  "KOMO will confirm your chosen time with you. Until then, this is not yet a confirmed appointment.":
-    "KOMO 将与您确认所选时间。在此之前，这还不是已确认的预约。",
   "KOMO cares for scalps and hair in six countries, from Brazil to Southeast Asia, with its Global HQ here in Singapore.":
     "KOMO 在六个国家为头皮与秀发提供护理，从巴西到东南亚，全球总部就在新加坡。",
   "Global HQ":
