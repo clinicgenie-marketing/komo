@@ -74,7 +74,11 @@ export const contactPage = {
         dropdowns. */
     booking: {
       outlet: { label: "Outlet", error: "Choose an outlet." },
-      session: { label: "Treatment", error: "Choose a treatment." },
+      session: {
+        label: "Treatment",
+        placeholder: "Please choose a treatment",
+        error: "Choose a treatment.",
+      },
       date: { label: "Date", error: "Choose a date.", today: "Today" },
       time: {
         label: "Time",

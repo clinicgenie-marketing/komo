@@ -1,7 +1,8 @@
 /* ---------------------------------------------------------------------------
  * The DETAILED form on /contact/ (the owner calls it "complicated"): what
- * MASE (BOKA) needs to book a visit, outlet, treatment, date and time, as
- * tiles and buttons (never dropdowns), then the visitor's five details as
+ * MASE (BOKA) needs to book a visit: the outlet as two tiles, the
+ * treatment from a dropdown grouped by category, the date on a two-week
+ * calendar and the time as buttons (the owner, 22 December 2026), then the visitor's five details as
  * in the simple form (./formParts.tsx). Brought back on 22 December 2026
  * from 51e5d55 so the owner can compare the two; the two dots above the
  * form choose (src/pages/Contact.tsx).
@@ -21,6 +22,15 @@ import { contactPage as page, outletOptions, OLD_OUTLET_VALUES } from "@/content
 import { isZh } from "@/content/i18n";
 import { OFFICIAL_NAMES, menuSessions, treatments } from "@/content/treatments";
 import { bookingDates, isBookingOutlet, minutesOf, openingHoursTimes } from "@/lib/bookingSlots";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   DETAILS,
   DetailFields,
@@ -66,12 +76,25 @@ function validate(values: Values): Errors {
 
 const LOCALE = isZh ? "zh-CN" : "en-SG";
 
-/** "Mon" and "22 Dec" (周一, 12月22日) for a date chip. */
-function dateParts(date: string) {
-  const d = new Date(`${date}T00:00:00Z`);
-  const fmt = (o: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(LOCALE, { timeZone: "UTC", ...o }).format(d);
-  return { day: fmt({ weekday: "short" }), date: fmt({ day: "numeric", month: "short" }) };
+const utc = (date: string) => new Date(`${date}T00:00:00Z`);
+const format = (date: string, o: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat(LOCALE, { timeZone: "UTC", ...o }).format(utc(date));
+
+/** The calendar's columns, Monday first: "Mon" … "Sun" (一 … 日). */
+const WEEKDAYS = Array.from({ length: 7 }, (_, i) =>
+  format(`2024-01-0${i + 1}`, { weekday: isZh ? "narrow" : "short" }),
+);
+
+/** Monday 0 … Sunday 6. */
+const column = (date: string) => (utc(date).getUTCDay() + 6) % 7;
+
+/** "December 2026", or "December 2026 – January 2027" when the two weeks
+    cross into the next month. */
+function monthsOf(dates: string[]) {
+  const month = (date: string) => format(date, { month: "long", year: "numeric" });
+  const first = month(dates[0]);
+  const last = month(dates[dates.length - 1]);
+  return first === last ? first : `${first} – ${last}`;
 }
 
 /** "Wed 24 Dec 2026" for the confirmation. */
@@ -169,7 +192,9 @@ export function BookingForm() {
     const first = ORDER.find((field) => found[field]);
     if (first) {
       formRef.current
-        ?.querySelector<HTMLElement>(`[data-field="${first}"] :is(input:checked, input, textarea)`)
+        ?.querySelector<HTMLElement>(
+          `[data-field="${first}"] :is(input:checked, input, textarea, button)`,
+        )
         ?.focus();
       return;
     }
@@ -280,51 +305,93 @@ export function BookingForm() {
         </div>,
       )}
 
-      {group(
-        "session",
-        copy.booking.session.label,
-        <div className="ct-sessions">
-          {treatments.map((treatment) => (
-            <div className="ct-session-group" key={treatment.id}>
-              <p className="ct-session-category">{treatment.name}</p>
-              <div className="ct-tiles">
-                {treatment.sessions.map((s) =>
-                  option(
-                    "session",
-                    s.id,
-                    "ct-tile",
-                    <>
-                      <span className="ct-tile-name">{s.name}</span>
-                      {s.minutes ? (
-                        <span className="ct-tile-meta">
-                          {s.minutes} {copy.booking.minutes}
-                        </span>
-                      ) : null}
-                    </>,
-                  ),
-                )}
-              </div>
-            </div>
-          ))}
-        </div>,
-      )}
+      {/* The treatment: one dropdown, the menu's categories as its groups. */}
+      <div className="fvp-field" data-field="session">
+        <label id={`${id}-session-label`} htmlFor={`${id}-session`}>
+          <span>
+            {copy.booking.session.label}
+            <span className="fvp-required" aria-hidden="true">
+              {copy.requiredMark}
+            </span>
+          </span>
+        </label>
+        <Select value={values.session} onValueChange={(value) => set("session", value)}>
+          <SelectTrigger
+            id={`${id}-session`}
+            aria-labelledby={`${id}-session-label`}
+            aria-required="true"
+            aria-invalid={errors.session ? true : undefined}
+            aria-describedby={errors.session ? `${id}-session-error` : undefined}
+            className="arrange-control arrange-trigger"
+          >
+            <SelectValue placeholder={copy.booking.session.placeholder} />
+          </SelectTrigger>
+          <SelectContent position="popper" sideOffset={6} className="arrange-menu ct-session-menu">
+            {treatments.map((treatment) => (
+              <SelectGroup key={treatment.id}>
+                <SelectLabel className="ct-session-category">{treatment.name}</SelectLabel>
+                {treatment.sessions.map((s) => (
+                  <SelectItem key={s.id} value={s.id} className="arrange-option">
+                    <span className="ct-option-name">{s.name}</span>
+                    {s.minutes ? (
+                      <span className="ct-option-meta">
+                        {s.minutes} {copy.booking.minutes}
+                      </span>
+                    ) : null}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            ))}
+          </SelectContent>
+        </Select>
+        {errors.session ? (
+          <p className="fvp-under">
+            <span className="fvp-error" id={`${id}-session-error`}>
+              {errors.session}
+            </span>
+          </p>
+        ) : null}
+      </div>
 
+      {/* The date: the next two weeks on a small calendar, Monday first,
+          every day in view (no sideways scrolling). */}
       {group(
         "date",
         copy.booking.date.label,
-        <div className="ct-dates">
-          {dates.map((date, i) => {
-            const parts = dateParts(date);
-            return option(
-              "date",
-              date,
-              "ct-chip ct-chip--date",
-              <>
-                <span className="ct-chip-day">{i === 0 ? copy.booking.date.today : parts.day}</span>
-                <span className="ct-chip-date">{parts.date}</span>
-              </>,
-            );
-          })}
+        <div className="ct-calendar">
+          <p className="ct-calendar-month" aria-hidden="true">
+            {monthsOf(dates)}
+          </p>
+          <div className="ct-calendar-grid">
+            {WEEKDAYS.map((day) => (
+              <span className="ct-calendar-weekday" aria-hidden="true" key={day}>
+                {day}
+              </span>
+            ))}
+            {Array.from({ length: column(dates[0]) }, (_, i) => (
+              <span aria-hidden="true" key={`blank-${i}`} />
+            ))}
+            {dates.map((date, i) =>
+              option(
+                "date",
+                date,
+                `ct-day${i === 0 ? " ct-day--today" : ""}`,
+                <>
+                  <span className="ct-day-number" aria-hidden="true">
+                    {utc(date).getUTCDate()}
+                  </span>
+                  <span className="ct-day-note" aria-hidden="true">
+                    {i === 0
+                      ? copy.booking.date.today
+                      : date.endsWith("-01")
+                        ? format(date, { month: "short" })
+                        : ""}
+                  </span>
+                  <span className="visually-hidden">{longDate(date)}</span>
+                </>,
+              ),
+            )}
+          </div>
         </div>,
       )}
 

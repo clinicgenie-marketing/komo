@@ -2494,4 +2494,6 @@ export default {
     "您的预约已成功",
   "See you at KOMO. If anything changes, the outlet will be in touch.":
     "期待在 KOMO 与您见面。如有任何变动，门店会与您联系。",
+  "Please choose a treatment":
+    "请选择护理项目",
 } as Record<string, string>;

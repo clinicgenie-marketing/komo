@@ -2213,3 +2213,131 @@ html:lang(zh) .fvp-request .ct-box::placeholder {
 .ct-versions + .fvp-sent {
   margin-top: 16px;
 }
+
+/* The detailed form's treatment dropdown (the owner, 22 December 2026):
+   the menu's categories as small headings, each treatment with its minutes
+   at the right; the open list no taller than a comfortable read. */
+.ct-session-menu {
+  max-height: min(420px, var(--radix-select-content-available-height));
+}
+
+.ct-session-menu .ct-session-category {
+  margin: 0;
+  padding: 12px 14px 4px;
+}
+
+.ct-session-menu .arrange-option + .ct-session-category,
+.ct-session-menu [role="group"] + [role="group"] {
+  border-top: 1px solid rgb(from var(--green) r g b / 0.1);
+  margin-top: 4px;
+}
+
+.ct-option-meta {
+  font-size: 13px;
+  margin-left: 10px;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+/* The date: two weeks on a small calendar, Monday first. */
+.ct-calendar-month {
+  color: rgb(from var(--green) r g b / 0.72);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.ct-calendar-grid {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.ct-calendar-weekday {
+  color: rgb(from var(--green) r g b / 0.66);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  padding-bottom: 2px;
+  text-align: center;
+}
+
+.ct-day {
+  align-items: center;
+  background: rgb(from var(--soft-cream) r g b / 0.94);
+  border: 1px solid rgb(from var(--accent-eucalyptus) r g b / 0.5);
+  border-radius: 12px;
+  color: var(--green);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 52px;
+  position: relative;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.ct-day-number {
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.ct-day-note {
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  min-height: 1.2em;
+  opacity: 0.75;
+}
+
+.ct-day input {
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: inherit;
+  cursor: pointer;
+  inset: 0;
+  margin: 0;
+  position: absolute;
+}
+
+.ct-day:hover {
+  background: var(--soft-cream);
+  border-color: rgb(from var(--green) r g b / 0.45);
+}
+
+.ct-day:has(input:checked) {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--soft-cream);
+}
+
+.ct-day:has(input:focus-visible) {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.ct-choice[aria-invalid="true"] .ct-day {
+  border-color: var(--focus-bronze);
+}
+
+@media (max-width: 420px) {
+  .ct-calendar-grid {
+    gap: 4px;
+  }
+
+  .ct-day {
+    border-radius: 10px;
+    min-height: 46px;
+  }
+
+  .ct-day-number {
+    font-size: 15px;
+  }
+
+  .ct-day-note {
+    font-size: 10px;
+  }
+}
