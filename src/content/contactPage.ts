@@ -43,6 +43,22 @@ export const contactPage = {
     /** Beside each required field's label. */
     requiredMark: "*",
     placeholder: "Please enter",
+    /** What MASE (BOKA) needs to book a visit, before the visitor's
+        details: chosen with tiles and buttons, never dropdowns. */
+    booking: {
+      outlet: { label: "Outlet", error: "Choose an outlet." },
+      session: { label: "Treatment", error: "Choose a treatment." },
+      date: { label: "Date", error: "Choose a date.", today: "Today" },
+      time: {
+        label: "Time",
+        error: "Choose a time.",
+        waiting: "Choose an outlet, a treatment and a date to see the times.",
+        loading: "Finding free times",
+        none: "No times left on this day. Please choose another date.",
+        failed: "We could not load the times just now. Please try again, or WhatsApp us.",
+      },
+      minutes: "min",
+    },
     fields: {
       firstName: { label: "First name", error: "Enter your first name." },
       lastName: { label: "Last name" },
@@ -63,13 +79,18 @@ export const contactPage = {
     /** Under the button when the request could not be stored: what was typed
         stays in the form. */
     failed: "We could not send your request just now. Please try again, or WhatsApp us instead.",
+    /** MASE refused the booking (the time was just taken, say). */
+    bookingFailed: "That time could not be booked. Please choose another time, or WhatsApp us.",
     /** After the request is stored (api/visit-request.ts). */
     sent: {
       /** The local dev server only: it has no /api, so nothing is sent. */
       localTag: "Local preview: nothing was sent",
+      /** When MASE has made the appointment. */
+      bookedHeading: "Your appointment is booked",
+      bookedBody: "See you at KOMO. If anything changes, the outlet will be in touch.",
       heading: "We have your visit request",
-      body: "KOMO will write back to arrange your visit with you. Until then, this is not yet a confirmed appointment.",
-      summary: "Your request",
+      body: "KOMO will confirm your chosen time with you. Until then, this is not yet a confirmed appointment.",
+      summary: "Your booking",
       again: "Send another request",
     },
     /** Other ways to reach the outlet, on the green beneath the form. */
@@ -179,3 +200,6 @@ export const contactGuide: typeof guideCopy | undefined = guideCopy; // both lan
 
 // The Chinese site (src/content/i18n.ts).
 localise({ contactPage, HELP_SERVICE, serviceOptions, outletOptions, guideCopy });
+// The phrase book's "Treatment" is the outlets' treatment area (护理区); here
+// it is the treatment booked.
+if (isZh) contactPage.form.booking.session.label = "护理项目";
