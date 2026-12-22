@@ -2430,3 +2430,60 @@ html:lang(zh) .fvp-request .ct-box::placeholder {
   font-size: 13.5px;
   margin-top: 12px;
 }
+
+/* The calendar a month at a time (the owner, 22 December 2026): the month
+   between two small round arrows; days past or beyond six months faded. */
+.ct-calendar-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.ct-calendar-head .ct-calendar-month {
+  margin-bottom: 0;
+}
+
+.ct-calendar-step {
+  align-items: center;
+  background: transparent;
+  border: 1px solid rgb(from var(--accent-eucalyptus) r g b / 0.5);
+  border-radius: 50%;
+  color: var(--green);
+  cursor: pointer;
+  display: flex;
+  flex: none;
+  font-size: 22px;
+  height: 38px;
+  justify-content: center;
+  line-height: 1;
+  padding-bottom: 3px;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+  width: 38px;
+}
+
+.ct-calendar-step:hover:not(:disabled) {
+  background: var(--soft-cream);
+  border-color: rgb(from var(--green) r g b / 0.45);
+}
+
+.ct-calendar-step:focus-visible {
+  outline: 2px solid rgb(from var(--green) r g b / 0.35);
+  outline-offset: 3px;
+}
+
+.ct-calendar-step:disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+
+.ct-day--off,
+.ct-day--off:hover {
+  background: transparent;
+  border-color: transparent;
+  color: rgb(from var(--green) r g b / 0.32);
+  cursor: default;
+}

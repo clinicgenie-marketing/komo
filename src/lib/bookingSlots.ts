@@ -21,8 +21,11 @@ const HOURS: Record<BookingOutlet, { weekday: [number, number]; weekend: [number
   holland: { weekday: [630, 1230], weekend: [600, 1140] },
 };
 
-/** How many days ahead a visit can be booked, today included. */
-export const BOOKING_DAYS = 14;
+/** How far ahead a visit can be booked: six months from today (the owner,
+    22 December 2026). MASE sets no general limit; each outlet keeps its own
+    booking settings there, and a day past what an outlet allows simply comes
+    back from MASE with no free times. */
+export const BOOKING_MONTHS = 6;
 
 /** Time between offered start times, in minutes. */
 const STEP = 30;
@@ -61,10 +64,23 @@ export function addDays(date: string, days: number) {
   return d.toISOString().slice(0, 10);
 }
 
-/** The bookable dates, from today on. */
+/** "2026-12-22" plus a number of months, kept within the month (31 August
+    plus six months is 28 February). */
+export function addMonths(date: string, months: number) {
+  const [year, month, day] = date.split("-").map(Number);
+  const target = new Date(Date.UTC(year, month - 1 + months, 1));
+  const last = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
+  target.setUTCDate(Math.min(day, last));
+  return target.toISOString().slice(0, 10);
+}
+
+/** The bookable dates: today up to the day before the same date six months on. */
 export function bookingDates(now = new Date()) {
   const today = singaporeNow(now).date;
-  return Array.from({ length: BOOKING_DAYS }, (_, i) => addDays(today, i));
+  const end = addMonths(today, BOOKING_MONTHS);
+  const dates: string[] = [];
+  for (let date = today; date < end; date = addDays(date, 1)) dates.push(date);
+  return dates;
 }
 
 /** 0 Sunday … 6 Saturday. */

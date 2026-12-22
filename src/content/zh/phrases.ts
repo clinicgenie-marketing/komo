@@ -2508,4 +2508,8 @@ export default {
     "请选择门店",
   "These times follow the outlet’s opening hours. The outlet will confirm availability with you.":
     "以上时间依门店营业时间列出，门店将与您确认是否有空档。",
+  "Previous month":
+    "上个月",
+  "Next month":
+    "下个月",
 } as Record<string, string>;

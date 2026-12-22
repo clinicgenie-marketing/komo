@@ -100,13 +100,14 @@ const WEEKDAYS = Array.from({ length: 7 }, (_, i) =>
 /** Monday 0 … Sunday 6. */
 const column = (date: string) => (utc(date).getUTCDay() + 6) % 7;
 
-/** "December 2026", or "December 2026 – January 2027" when the two weeks
-    cross into the next month. */
-function monthsOf(dates: string[]) {
-  const month = (date: string) => format(date, { month: "long", year: "numeric" });
-  const first = month(dates[0]);
-  const last = month(dates[dates.length - 1]);
-  return first === last ? first : `${first} – ${last}`;
+/** The months the bookable dates fall in, as "2026-12". */
+const monthsOf = (dates: string[]) => [...new Set(dates.map((date) => date.slice(0, 7)))];
+
+/** Every day of a month, "2026-12-01" … "2026-12-31". */
+function daysOf(month: string) {
+  const [year, m] = month.split("-").map(Number);
+  const count = new Date(Date.UTC(year, m, 0)).getUTCDate();
+  return Array.from({ length: count }, (_, i) => `${month}-${String(i + 1).padStart(2, "0")}`);
 }
 
 /** "Wed 24 Dec 2026" for the confirmation. */
@@ -147,6 +148,10 @@ export function BookingForm() {
   const [company, setCompany] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const dates = useMemo(() => bookingDates(), []);
+  const months = useMemo(() => monthsOf(dates), [dates]);
+  // The month on show in the calendar (0: this month).
+  const [monthIndex, setMonthIndex] = useState(0);
+  const bookable = useMemo(() => new Set(dates), [dates]);
   // The chosen treatments, in order (lines not chosen yet left out).
   const chosen = values.sessions.flatMap((sid) => menuSessions.filter((s) => s.id === sid));
   const key = chosen.map((s) => s.id).join("+");
@@ -471,42 +476,67 @@ export function BookingForm() {
         ) : null}
       </div>
 
-      {/* The date: the next two weeks on a small calendar, Monday first,
-          every day in view (no sideways scrolling). */}
+      {/* The date: a month at a time, Monday first, with arrows to the
+          next months, up to six months ahead (the owner, 22 December 2026).
+          Days already past, or beyond the six months, are shown faded and
+          cannot be chosen. */}
       {group(
         "date",
         copy.booking.date.label,
         <div className="ct-calendar">
-          <p className="ct-calendar-month" aria-hidden="true">
-            {monthsOf(dates)}
-          </p>
+          <div className="ct-calendar-head">
+            <button
+              type="button"
+              className="ct-calendar-step"
+              aria-label={copy.booking.date.previous}
+              disabled={monthIndex === 0}
+              onClick={() => setMonthIndex((i) => Math.max(0, i - 1))}
+            >
+              <span aria-hidden="true">‹</span>
+            </button>
+            <p className="ct-calendar-month" aria-live="polite">
+              {format(`${months[monthIndex]}-01`, { month: "long", year: "numeric" })}
+            </p>
+            <button
+              type="button"
+              className="ct-calendar-step"
+              aria-label={copy.booking.date.next}
+              disabled={monthIndex === months.length - 1}
+              onClick={() => setMonthIndex((i) => Math.min(months.length - 1, i + 1))}
+            >
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
           <div className="ct-calendar-grid">
             {WEEKDAYS.map((day) => (
               <span className="ct-calendar-weekday" aria-hidden="true" key={day}>
                 {day}
               </span>
             ))}
-            {Array.from({ length: column(dates[0]) }, (_, i) => (
+            {Array.from({ length: column(`${months[monthIndex]}-01`) }, (_, i) => (
               <span aria-hidden="true" key={`blank-${i}`} />
             ))}
-            {dates.map((date, i) =>
-              option(
-                "date",
-                date,
-                `ct-day${i === 0 ? " ct-day--today" : ""}`,
-                <>
-                  <span className="ct-day-number" aria-hidden="true">
-                    {utc(date).getUTCDate()}
-                  </span>
-                  <span className="ct-day-note" aria-hidden="true">
-                    {i === 0
-                      ? copy.booking.date.today
-                      : date.endsWith("-01")
-                        ? format(date, { month: "short" })
-                        : ""}
-                  </span>
-                  <span className="visually-hidden">{longDate(date)}</span>
-                </>,
+            {daysOf(months[monthIndex]).map((date) =>
+              bookable.has(date) ? (
+                option(
+                  "date",
+                  date,
+                  `ct-day${date === dates[0] ? " ct-day--today" : ""}`,
+                  <>
+                    <span className="ct-day-number" aria-hidden="true">
+                      {utc(date).getUTCDate()}
+                    </span>
+                    <span className="ct-day-note" aria-hidden="true">
+                      {date === dates[0] ? copy.booking.date.today : ""}
+                    </span>
+                    <span className="visually-hidden">{longDate(date)}</span>
+                  </>,
+                )
+              ) : (
+                <span className="ct-day ct-day--off" aria-hidden="true" key={date}>
+                  <span className="ct-day-number">{utc(date).getUTCDate()}</span>
+                  <span className="ct-day-note" />
+                </span>
               ),
             )}
           </div>

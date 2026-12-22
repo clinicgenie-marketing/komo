@@ -85,7 +85,13 @@ export const contactPage = {
         /** {n}: the minutes of all the chosen treatments together. */
         total: "Total time: {n} min.",
       },
-      date: { label: "Date", error: "Choose a date.", today: "Today" },
+      date: {
+        label: "Date",
+        error: "Choose a date.",
+        today: "Today",
+        previous: "Previous month",
+        next: "Next month",
+      },
       time: {
         label: "Time",
         error: "Choose a time.",
