@@ -1158,7 +1158,13 @@ const englishAdvanced: IndividualTreatment = {
     // The owner, 22 December 2026: the Advanced conversation photograph.
     photo: { image: images.advancedConversation, focus: "50% 50%", mobileFocus: "60% 50%" },
   },
-  steps: sessionSteps(
+  // As Signature's trial (the owner, 22 December 2026: "do the same for
+  // advance page"): the Targeted Concerns a column before step 01, the
+  // sentence under the heading, the statement in quotation marks under the
+  // photographs, the time beside the closer look, the comparison and the
+  // questions in one green band.
+  steps: {
+    ...sessionSteps(
     [
       "Scalp acupressure",
       "Double cleanse",
@@ -1170,7 +1176,7 @@ const englishAdvanced: IndividualTreatment = {
       "Ampoule application",
       "Finishing touch",
     ],
-    "Your therapist applies a small portion of the selected formula to your scalp.",
+    "",
     [
       images.steps.advanced.acupressure,
       images.steps.advanced.cleanse,
@@ -1182,7 +1188,12 @@ const englishAdvanced: IndividualTreatment = {
       images.steps.advanced.ampoule,
       images.steps.advanced.finishing,
     ],
-  ),
+    ),
+    lead: "Your therapist applies a small portion of the selected formula to your scalp.",
+    concerns: concernsOf(ADVANCED),
+    quote: menuSession(ADVANCED).statement,
+  },
+  timeWithConsultation: true,
   comparison: {
     heading: "Would Signature be enough?",
     paragraphs: [
@@ -1219,8 +1230,6 @@ const englishAdvanced: IndividualTreatment = {
     ),
     "personalisation",
     "steps",
-    "concerns",
-    "quote",
     "comparison",
     questions([
       {
