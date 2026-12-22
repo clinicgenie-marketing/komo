@@ -27,7 +27,7 @@
  * src/styles/individual-treatment.css.
  * ------------------------------------------------------------------------- */
 import { LazyMotion, domAnimation } from "motion/react";
-import type { IndividualTreatment, MiddleSection } from "@/content/individualTreatments";
+import { VISIT_TIME, type IndividualTreatment, type MiddleSection } from "@/content/individualTreatments";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
@@ -49,7 +49,13 @@ export function IndividualTreatmentPage({ page }: { page: IndividualTreatment })
       <TreatmentConcerns key="concerns" section={page.concerns} />
     ) : null,
     quote: page.quote ? <TreatmentQuote key="quote" quote={page.quote} /> : null,
-    consultation: <TreatmentConsultation key="consultation" section={page.consultation} />,
+    consultation: (
+      <TreatmentConsultation
+        key="consultation"
+        section={page.consultation}
+        time={page.timeWithConsultation ? VISIT_TIME : undefined}
+      />
+    ),
     personalisation: page.personalisation ? (
       <TreatmentPersonalisation key="personalisation" section={page.personalisation} />
     ) : null,
@@ -57,12 +63,13 @@ export function IndividualTreatmentPage({ page }: { page: IndividualTreatment })
     comparison: page.comparison ? (
       <TreatmentComparison key="comparison" section={page.comparison} />
     ) : null,
-    visit: <TreatmentVisit key="visit" id={page.id} />,
+    visit: <TreatmentVisit key="visit" id={page.id} withoutTime={page.timeWithConsultation} />,
   };
   return (
     <LazyMotion features={domAnimation} strict>
       <SiteHeader />
-      <main id="main" className="tt">
+      {/* tt--<id>: a page's own trial looks (Signature, 22 December 2026). */}
+      <main id="main" className={`tt tt--${page.id}`}>
         <TreatmentHero hero={page.hero} />
         {(page.sections ?? page.order ?? ORDER).map((part, index) =>
           typeof part === "string" ? (

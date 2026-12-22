@@ -2005,3 +2005,280 @@ html .tt-lens-copy .tt-lens-more-title {
     opacity 0.6s ease 0.25s,
     translate 0.7s var(--tt-ease) 0.25s;
 }
+
+/* ---------------------------------------------------------------------------
+ * Signature trial (the owner, 22 December 2026).
+ * ------------------------------------------------------------------------- */
+/* The Targeted Concerns as a column before step 01: the heading and the
+   two pills set vertically, read from the foot upwards as the steps'
+   names; the pills filled in the deep green. */
+.tt-gallery-row {
+  display: flex;
+  gap: clamp(6px, 0.8vw, 12px);
+  height: clamp(420px, 64svh, 600px);
+  margin: clamp(36px, 6vh, 56px) auto 0;
+  max-width: 1160px;
+}
+
+.tt-gallery-row > .tt-gallery {
+  flex: 1 1 0;
+  height: auto;
+  margin: 0;
+  max-width: none;
+  min-width: 0;
+}
+
+.tt-gallery-concerns {
+  align-items: flex-end;
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding: 0 clamp(4px, 0.6vw, 10px) clamp(18px, 2.6vh, 28px) 0;
+}
+
+.tt-gallery-concerns-heading,
+.tt-gallery-concerns-list li {
+  rotate: 180deg;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+
+.tt-gallery-concerns-heading {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(17px, 1.3vw, 20px);
+  font-weight: 400;
+  letter-spacing: var(--tracking-title);
+  line-height: 1;
+  margin-right: 4px;
+}
+
+.tt-gallery-concerns-list {
+  align-items: flex-end;
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tt-gallery-concerns-list li {
+  background: var(--green);
+  border-radius: 999px;
+  color: var(--soft-cream);
+  font-size: 14px;
+  line-height: 1;
+  padding: 18px 12px;
+}
+
+/* Chinese: upright, from the top down, as the steps' names. */
+:lang(zh) .tt-gallery-concerns,
+:lang(zh) .tt-gallery-concerns-list {
+  align-items: flex-start;
+}
+
+:lang(zh) .tt-gallery-concerns {
+  padding: clamp(18px, 2.6vh, 28px) clamp(4px, 0.6vw, 10px) 0 0;
+}
+
+:lang(zh) .tt-gallery-concerns-heading,
+:lang(zh) .tt-gallery-concerns-list li {
+  rotate: none;
+}
+
+@media (max-width: 760px) {
+  .tt-gallery-row {
+    flex-direction: column;
+    gap: 20px;
+    height: auto;
+  }
+
+  .tt-gallery-concerns,
+  :lang(zh) .tt-gallery-concerns {
+    align-items: center;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+  }
+
+  .tt-gallery-concerns-heading,
+  .tt-gallery-concerns-list li,
+  :lang(zh) .tt-gallery-concerns-heading,
+  :lang(zh) .tt-gallery-concerns-list li {
+    rotate: none;
+    writing-mode: horizontal-tb;
+  }
+
+  .tt-gallery-concerns-heading {
+    margin: 0;
+  }
+
+  .tt-gallery-concerns-list,
+  :lang(zh) .tt-gallery-concerns-list {
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .tt-gallery-concerns-list li {
+    padding: 11px 20px;
+  }
+}
+
+.tt-steps[data-reveal="wait"] .tt-gallery-concerns {
+  opacity: 0;
+  translate: 0 16px;
+}
+
+.tt-steps[data-reveal="in"] .tt-gallery-concerns {
+  transition:
+    opacity 0.6s ease 0.25s,
+    translate 0.7s var(--tt-ease) 0.25s;
+}
+
+/* The statement under the photographs, in quotation marks. */
+.tt-steps-quote {
+  margin: clamp(40px, 7vh, 72px) auto 0;
+  max-width: 36em;
+  text-align: center;
+}
+
+.tt-steps-quote p {
+  color: var(--water-ritual, var(--green));
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(20px, 1.9vw, 28px);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.tt-steps-quote p::before {
+  content: "\201C";
+}
+
+.tt-steps-quote p::after {
+  content: "\201D";
+}
+
+.tt-steps[data-reveal="wait"] .tt-steps-quote {
+  opacity: 0;
+  translate: 0 12px;
+}
+
+.tt-steps[data-reveal="in"] .tt-steps-quote {
+  transition:
+    opacity 0.7s ease 0.6s,
+    translate 0.8s var(--tt-ease) 0.6s;
+}
+
+/* How much time should I allow? as the closer look's second row: the
+   words left, the photograph right (the first row mirrored), the
+   eucalyptus sprig behind at the lower left. */
+.tt-lens-time {
+  margin-top: clamp(64px, 11vh, 120px);
+  position: relative;
+}
+
+.tt-lens-time-copy {
+  justify-self: end;
+  position: relative;
+  width: min(100%, 28rem);
+  z-index: 1;
+}
+
+.tt-lens-time-photo {
+  aspect-ratio: 5 / 4;
+  position: relative;
+  width: min(100%, 600px);
+  z-index: 1;
+}
+
+.tt-lens-leaf {
+  bottom: 0;
+  height: auto;
+  left: 0;
+  opacity: 0.9;
+  pointer-events: none;
+  position: absolute;
+  translate: -22% 40%;
+  width: clamp(180px, 18vw, 320px);
+  z-index: 0;
+}
+
+.tt-lens-section[data-reveal="wait"] .tt-lens-time-photo {
+  opacity: 0;
+  translate: 0 16px;
+}
+
+.tt-lens-section[data-reveal="in"] .tt-lens-time-photo {
+  transition:
+    opacity 0.8s ease 0.3s,
+    translate 0.9s var(--tt-ease) 0.3s;
+}
+
+@media (max-width: 860px) {
+  /* Room under the words, so the sprig stays clear of the last line. */
+  .tt-lens-time-copy {
+    justify-self: stretch;
+    padding-bottom: clamp(72px, 24vw, 110px);
+    width: auto;
+  }
+
+  /* As the first row on a phone: the photograph, then the words. */
+  .tt-lens-time-photo {
+    margin-inline: auto;
+    max-width: 640px;
+    order: -1;
+    width: 100%;
+  }
+
+  .tt-lens-leaf {
+    translate: -30% 40%;
+    width: clamp(120px, 34vw, 170px);
+  }
+}
+
+/* Signature or Advanced? on the deep green (Signature's trial): the
+   section's inks turned to cream, its green parts (the switch, the
+   button) to cream with deep green words. */
+.tt--signature {
+  --tt-forest: var(--green);
+}
+
+.tt--signature .tt-choose {
+  --green: var(--soft-cream);
+  --cream: var(--tt-forest);
+  --body-text: rgb(from var(--soft-cream) r g b / 0.86);
+  --water-ritual: var(--soft-cream);
+  --h2-ink: var(--soft-cream);
+  --h3-ink: var(--soft-cream);
+  --btn-fill: var(--soft-cream);
+  --eyebrow-ink: var(--sage);
+  background: var(--tt-forest);
+  color: var(--soft-cream);
+}
+
+.tt--signature .tt-choose:has(+ .tt-answers--questions) {
+  padding-bottom: clamp(72px, 12vh, 140px);
+}
+
+.tt--signature .tt-choose + .tt-answers--questions {
+  padding-top: clamp(56px, 9vh, 104px);
+}
+
+.tt--signature .tt-choose .arrange-button:hover,
+.tt--signature .tt-choose .arrange-button:focus-visible {
+  --sweep: var(--sage);
+}
+
+.tt--signature .tt-choose .arrange-button {
+  color: var(--tt-forest);
+}
+
+/* With the time row, the two rows stack. */
+@media (min-width: 861px) {
+  .tt-lens-section:has(> .tt-lens-time) {
+    flex-direction: column;
+  }
+}

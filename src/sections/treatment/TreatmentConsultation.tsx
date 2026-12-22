@@ -36,6 +36,7 @@ import type {
   TreatmentHotspot,
   TreatmentPhoto,
 } from "@/content/individualTreatments";
+import type { ImageSlot } from "@/content/images";
 import { mediaColor, mediaEntry, responsive } from "@/lib/media";
 
 type Slot = "main" | "first" | "second";
@@ -393,8 +394,13 @@ function Hotspots({ spots, photos }: { spots: TreatmentHotspot[]; photos: Photos
 
 export function TreatmentConsultation({
   section,
+  time,
 }: {
   section: IndividualTreatment["consultation"];
+  /** How much time should I allow?, as a second row: the words left, the
+      photograph right, the eucalyptus sprig behind at the lower left
+      (Signature, the owner, 22 December 2026). */
+  time?: { heading: string; paragraphs: readonly string[]; photo: ImageSlot };
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   useTrialReveal(sectionRef, { repeat: true });
@@ -439,6 +445,37 @@ export function TreatmentConsultation({
           ))}
         </div>
       </div>
+      {time ? (
+        <div className="tt-wrap tt-split tt-lens-time">
+          <img
+            className="tt-lens-leaf"
+            src="/images/first-visit/komo-eucalyptus-sprig.png"
+            width={440}
+            height={300}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+          />
+          <div className="tt-copy tt-lens-copy tt-lens-time-copy">
+            <h2 className="tt-title">{time.heading}</h2>
+            {time.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="tt-body">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+          <figure className="tt-lens-photo tt-lens-time-photo">
+            <img
+              {...responsive(time.photo.src, "(max-width: 860px) 88vw, 600px")}
+              alt={time.photo.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      ) : null}
     </section>
   );
 }

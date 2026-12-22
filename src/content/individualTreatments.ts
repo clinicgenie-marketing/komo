@@ -229,6 +229,9 @@ export type IndividualTreatment = {
     /** The Targeted Concerns, shown under the heading in place of their
         own section (Signature, the owner, 22 December 2026). */
     concerns?: { heading: string; items: string[] };
+    /** The treatment's statement under the steps, in quotation marks, in
+        place of its own section (Signature, the owner, 22 December 2026). */
+    quote?: string;
   };
   /** 03.04: left out where no comparison is approved. */
   comparison?: {
@@ -247,6 +250,10 @@ export type IndividualTreatment = {
   /** Every section between the hero and the closing, in order (the field
       guide's phone layout); in place of `order` where given. */
   sections?: PageSection[];
+  /** How much time should I allow? as a second row of the consultation
+      (its words left, its photograph right) instead of in the shared close
+      (Signature, the owner, 22 December 2026). */
+  timeWithConsultation?: boolean;
 };
 
 export type MiddleSection =
@@ -795,7 +802,9 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       photo: { image: images.sessions.consideredCare, focus: "76% 45%", mobileFocus: "76% 45%" },
     },
     // The owner, 22 December 2026 ("try signature page"): the Targeted
-    // Concerns inside the steps, not a section of their own.
+    // Concerns inside the steps (a column before step 01), the sentence
+    // under the heading, the statement in quotation marks under the
+    // photographs; neither is a section of its own.
     steps: {
       ...sessionSteps(
       [
@@ -807,7 +816,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         "Scalp essence",
         "Finishing touch",
       ],
-      "Your therapist applies the scalp essence selected for the focus of your visit.",
+      "",
       [
         images.steps.signature.acupressure,
         images.steps.signature.cleanse,
@@ -818,8 +827,11 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         images.steps.signature.finishing,
       ],
       ),
+      lead: "Your therapist applies the scalp essence selected for the focus of your visit.",
       concerns: concernsOf(SIGNATURE),
+      quote: menuSession(SIGNATURE).statement,
     },
+    timeWithConsultation: true,
 
     comparison: {
       heading: "Signature or Advanced?",
@@ -856,7 +868,6 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       ),
       "personalisation",
       "steps",
-      "quote",
       "comparison",
       questions([
         {

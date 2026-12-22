@@ -23,7 +23,7 @@ import { MediaMentions } from "@/sections/MediaMentions";
 
 /** Three of the homepage's Google reviews (the owner, 19 December 2026). */
 
-export function TreatmentVisit({ id }: { id: string }) {
+export function TreatmentVisit({ id, withoutTime }: { id: string; withoutTime?: boolean }) {
   const press = TREATMENT_PRESS[id];
   return (
     <>
@@ -32,6 +32,7 @@ export function TreatmentVisit({ id }: { id: string }) {
           <MediaMentions feature={press} />
         </div>
       ) : null}
+      {withoutTime ? null : (
       <div className="tt-visit-notes">
         <PhotoBeside
           heading={VISIT_TIME.heading}
@@ -55,6 +56,7 @@ export function TreatmentVisit({ id }: { id: string }) {
           }
         />
       </div>
+      )}
       {/* What guests say: the homepage's reviews by outlet, in place of
           the Orchard rating (the owner, 21 December 2026). */}
       <LocationReviews />

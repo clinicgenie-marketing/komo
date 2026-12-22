@@ -23,9 +23,33 @@ import { responsive } from "@/lib/media";
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
 
-function StepGallery({ items, photos }: { items: string[]; photos: ImageSlot[] }) {
+type Concerns = { heading: string; items: string[] };
+
+function StepGallery({
+  items,
+  photos,
+  concerns,
+}: {
+  items: string[];
+  photos: ImageSlot[];
+  concerns?: Concerns;
+}) {
   const [active, setActive] = useState(0);
   return (
+    <div className="tt-gallery-row">
+      {/* The Targeted Concerns before step 01 (Signature, the owner, 22
+          December 2026): their heading and the pills, set vertically as
+          the steps' names, the pills in the deep green. */}
+      {concerns ? (
+        <div className="tt-gallery-concerns">
+          <h3 className="tt-gallery-concerns-heading">{concerns.heading}</h3>
+          <ul className="tt-gallery-concerns-list">
+            {concerns.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     <ol className="tt-gallery" style={{ "--count": items.length } as CSSProperties}>
       {items.map((step, index) => {
         const open = index === active;
@@ -66,6 +90,7 @@ function StepGallery({ items, photos }: { items: string[]; photos: ImageSlot[] }
         );
       })}
     </ol>
+    </div>
   );
 }
 
@@ -77,6 +102,7 @@ export function TreatmentSteps({
   const sectionRef = useRef<HTMLElement>(null);
   useTrialReveal(sectionRef, { repeat: true });
   const headingId = useId();
+  const gallery = Boolean(section.photos && section.photos.length === section.items.length);
 
   return (
     <section ref={sectionRef} className="tt-section tt-steps" aria-labelledby={headingId}>
@@ -88,9 +114,9 @@ export function TreatmentSteps({
           </h2>
           {section.lead ? <p className="tt-body">{section.lead}</p> : null}
         </header>
-        {/* The Targeted Concerns under the heading (Signature, the owner,
-            22 December 2026): a small heading and the outlined pills. */}
-        {section.concerns ? (
+        {/* Without photographs, the Targeted Concerns under the heading: a
+            small heading and the outlined pills. */}
+        {section.concerns && !gallery ? (
           <div className="tt-steps-concerns">
             <h3 className="tt-steps-concerns-heading">{section.concerns.heading}</h3>
             <ul className="tt-concerns-list">
@@ -100,8 +126,8 @@ export function TreatmentSteps({
             </ul>
           </div>
         ) : null}
-        {section.photos && section.photos.length === section.items.length ? (
-          <StepGallery items={section.items} photos={section.photos} />
+        {gallery ? (
+          <StepGallery items={section.items} photos={section.photos!} concerns={section.concerns} />
         ) : (
         <ol
           className="tt-steps-list"
@@ -118,6 +144,14 @@ export function TreatmentSteps({
         </ol>
         )}
         {section.note ? <p className="tt-body tt-steps-note">{section.note}</p> : null}
+        {/* The statement under the photographs, in quotation marks
+            (Signature, the owner, 22 December 2026; the marks are the
+            paragraph's ::before and ::after). */}
+        {section.quote ? (
+          <blockquote className="tt-steps-quote">
+            <p>{section.quote}</p>
+          </blockquote>
+        ) : null}
       </div>
     </section>
   );
