@@ -1912,8 +1912,8 @@ export default {
     "Instagram @komowellnesssg、Facebook komowellness.sg、TikTok @komowellness.sg 与小红书。",
   "Book a visit at KOMO Singapore":
     "预约到访 KOMO 新加坡",
-  "Choose your treatment and outlet in the visit request below. Your outlet will confirm the date and time with you.":
-    "在下方预约申请中选择护理与门店，门店会与您确认日期与时间。",
+  "Send us your details below, and KOMO will get back to you to arrange your visit: the outlet, treatment, date and time.":
+    "请在下方留下您的资料，KOMO 会与您联系，为您安排到访的门店、护理项目、日期与时间。",
   "Where can I visit?":
     "可以去哪里？",
   "Choose LANDMARK Orchard or One Holland Village.":

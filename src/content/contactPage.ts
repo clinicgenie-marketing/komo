@@ -141,8 +141,9 @@ const chat: ContactGuideLink | undefined = WHATSAPP.pending
 const guideCopy = {
   h1: "Book a visit at KOMO Singapore",
   // NOT THE GUIDE'S WORDS ("Choose your treatment, outlet and time in KOMO’s
-  // booking system."): the visit request form, until a booking system exists.
-  lead: "Choose your treatment and outlet in the visit request below. Your outlet will confirm the date and time with you.",
+  // booking system."): the visit request form, as on KOMO's current site (the
+  // owner, 22 December 2026: five fields, no booking steps).
+  lead: "Send us your details below, and KOMO will get back to you to arrange your visit: the outlet, treatment, date and time.",
   action: { label: "Book now", href: `#${contactPage.form.id}` },
 
   /** After the form, on the closing green, in the guide's order. */

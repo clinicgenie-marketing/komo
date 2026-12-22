@@ -215,7 +215,7 @@ function VisitForm() {
   };
 
   return (
-    <form className="ct-form" ref={formRef} onSubmit={submit} noValidate>
+    <form className="fvp-form ct-form" ref={formRef} onSubmit={submit} noValidate>
       {FIELDS.map(({ field, required }) => {
         const control = {
           id: `${id}-${field}`,

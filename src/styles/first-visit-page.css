@@ -1917,3 +1917,29 @@ textarea.ct-control {
     transition: none;
   }
 }
+
+/* The five fields in the white card of the first design (the owner, 22
+   December 2026): the form is also .fvp-form, so it takes that card's
+   linen glass, shadow and entrance; here only its width and spacing. */
+.fvp-request .fvp-form.ct-form {
+  gap: clamp(24px, 3.4vh, 34px);
+  margin-top: clamp(28px, 4.6vh, 44px);
+  max-width: 720px;
+  padding: clamp(28px, 4vw, 56px);
+}
+
+.fvp-request .fvp-sent {
+  margin-top: clamp(28px, 4.6vh, 44px);
+  max-width: 720px;
+}
+
+@media (max-width: 560px) {
+  .fvp-request .fvp-form.ct-form {
+    gap: 22px;
+    padding: 24px 20px 28px;
+  }
+
+  .fvp-request .ct-control {
+    padding-inline: 4px;
+  }
+}
