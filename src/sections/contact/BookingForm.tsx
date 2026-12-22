@@ -331,15 +331,49 @@ export function BookingForm() {
     <form className="fvp-form ct-form ct-form--boxes" ref={formRef} onSubmit={submit} noValidate>
       <p className="fvp-required-note">{copy.requiredNote}</p>
 
-      {group(
-        "outlet",
-        copy.booking.outlet.label,
-        <div className="ct-tiles ct-tiles--two">
-          {outletOptions
-            .filter((o) => !o.disabled)
-            .map((o) => option("outlet", o.value, "ct-tile", <span className="ct-tile-name">{o.label}</span>))}
-        </div>,
-      )}
+      {/* The outlet: a dropdown of the open outlets (outletOptions), so a
+          new outlet is one more line in that list (the owner, 22 December
+          2026: more are coming). For booking it also needs its opening
+          hours (src/lib/bookingSlots.ts) and its MASE store (api/_mase.ts,
+          api/visit-request.ts). */}
+      <div className="fvp-field" data-field="outlet">
+        <label id={`${id}-outlet-label`} htmlFor={`${id}-outlet`}>
+          <span>
+            {copy.booking.outlet.label}
+            <span className="fvp-required" aria-hidden="true">
+              {copy.requiredMark}
+            </span>
+          </span>
+        </label>
+        <Select value={values.outlet} onValueChange={(value) => set("outlet", value)}>
+          <SelectTrigger
+            id={`${id}-outlet`}
+            aria-labelledby={`${id}-outlet-label`}
+            aria-required="true"
+            aria-invalid={errors.outlet ? true : undefined}
+            aria-describedby={errors.outlet ? `${id}-outlet-error` : undefined}
+            className="arrange-control arrange-trigger"
+          >
+            <SelectValue placeholder={copy.booking.outlet.placeholder} />
+          </SelectTrigger>
+          <SelectContent position="popper" sideOffset={6} className="arrange-menu ct-session-menu">
+            {outletOptions
+              .filter((o) => !o.disabled)
+              .map((o) => (
+                <SelectItem key={o.value} value={o.value} className="arrange-option">
+                  <span className="ct-option-name">{o.label}</span>
+                </SelectItem>
+              ))}
+          </SelectContent>
+        </Select>
+        {errors.outlet ? (
+          <p className="fvp-under">
+            <span className="fvp-error" id={`${id}-outlet-error`}>
+              {errors.outlet}
+            </span>
+          </p>
+        ) : null}
+      </div>
 
       {/* The treatments: a dropdown per treatment, the menu's categories as
           its groups; "Add another treatment" adds a line (up to

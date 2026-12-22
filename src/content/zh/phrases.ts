@@ -2504,4 +2504,6 @@ export default {
     "护理项目将按此顺序依次进行。",
   "Total time: {n} min.":
     "总时长：{n} 分钟。",
+  "Please choose an outlet":
+    "请选择门店",
 } as Record<string, string>;

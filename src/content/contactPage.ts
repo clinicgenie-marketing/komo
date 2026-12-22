@@ -73,7 +73,7 @@ export const contactPage = {
         before the visitor's details: chosen with tiles and buttons, never
         dropdowns. */
     booking: {
-      outlet: { label: "Outlet", error: "Choose an outlet." },
+      outlet: { label: "Outlet", placeholder: "Please choose an outlet", error: "Choose an outlet." },
       session: {
         label: "Treatment",
         placeholder: "Please choose a treatment",
