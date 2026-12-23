@@ -3,11 +3,11 @@
  * all four treatment pages and drawn with the site's own parts (the owner,
  * 19 December 2026: "format consistency"):
  *
- *   In the press             the homepage's press box (MediaMentions) with
- *                            the one feature about this treatment, where
- *                            the field guide has one (Waterfall, Advanced)
  *   How much time?           photograph beside the words in First Visit's
  *                            How do I book? box (white, rounded, the sprig)
+ *   In the press             the one feature about this treatment, where
+ *                            the field guide has one (Waterfall, Advanced),
+ *                            a deep green card in the reviews' section
  *   What guests say          the reviews by outlet (LocationReviews)
  *                            and three of the homepage's Google review cards
  *   Find KOMO in Singapore   the homepage's outlets (FindKomo), last, so
@@ -27,11 +27,6 @@ export function TreatmentVisit({ id, withoutTime }: { id: string; withoutTime?: 
   const press = TREATMENT_PRESS[id];
   return (
     <>
-      {press ? (
-        <div className="tt-visit-press">
-          <MediaMentions feature={press} />
-        </div>
-      ) : null}
       {withoutTime ? null : (
       <div className="tt-visit-notes">
         <PhotoBeside
@@ -58,8 +53,20 @@ export function TreatmentVisit({ id, withoutTime }: { id: string; withoutTime?: 
       </div>
       )}
       {/* What guests say: the homepage's reviews by outlet, in place of
-          the Orchard rating (the owner, 21 December 2026). */}
-      <LocationReviews />
+          the Orchard rating (the owner, 21 December 2026). In the press
+          shares its section and ground, above its heading, with no band
+          of its own (the owner, 23 December 2026: "background remove it
+          should be together with in our guests words section"). */}
+      {press ? (
+        <div className="tt-visit-voices">
+          <div className="tt-visit-press">
+            <MediaMentions feature={press} />
+          </div>
+          <LocationReviews />
+        </div>
+      ) : (
+        <LocationReviews />
+      )}
       <FindKomo className="tt-visit-find" />
     </>
   );
