@@ -602,7 +602,7 @@ html[data-palette] .tt-visit-voices section.press {
   }
 }
 
-/* The light rays (src/components/PressRays.tsx) behind the card's words:
+/* The sparkle and glimmer (src/components/PressSparkle.tsx) behind the card's words:
    the card holds them, rounded corners and all. */
 .tt-visit-voices .press-list--one .press-item {
   isolation: isolate;
@@ -610,7 +610,7 @@ html[data-palette] .tt-visit-voices section.press {
   position: relative;
 }
 
-.press-rays {
+.press-sparkle {
   height: 100%;
   inset: 0;
   pointer-events: none;
