@@ -338,7 +338,7 @@
 }
 
 .trials-host[data-reveal="in"]
-  :is(.trials-duration, .trials-name, .trials-description, .trials-price, .trials-action) {
+  :is(.trials-duration, .trials-name, .trials-time, .trials-description, .trials-price, .trials-action) {
   transition:
     opacity 0.55s ease calc(1.15s + var(--card, 0) * 0.1s + var(--row, 0) * 0.12s),
     translate 0.55s var(--trials-ease) calc(1.15s + var(--card, 0) * 0.1s + var(--row, 0) * 0.12s);
@@ -363,7 +363,7 @@
 }
 
 .trials-host[data-reveal="wait"]
-  :is(.trials-duration, .trials-name, .trials-description, .trials-price, .trials-action) {
+  :is(.trials-duration, .trials-name, .trials-time, .trials-description, .trials-price, .trials-action) {
   opacity: 0;
   translate: 0 8px;
 }
@@ -450,6 +450,63 @@
     padding-inline: 16px;
     text-wrap: balance;
     width: 100%;
+  }
+}
+
+/* ---- The length as a pill under the name (TrialTime.tsx; the owner, 23
+   December 2026: "put all the minutes up to the title [with clock icon in
+   a pill of brown] so the prices and button can tighten spacing ... leave
+   a wide gap between the button and the next image"). Phones only; wider
+   screens keep the length beneath the price. ---- */
+.trials-time {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  html .trials-grid .trials-time {
+    align-items: center;
+    align-self: center;
+    background: var(--komo-earth, #422b20);
+    border-radius: 999px;
+    color: var(--komo-cream, #fdf8ee);
+    display: inline-flex;
+    font-size: 13px;
+    font-weight: 500;
+    gap: 6px;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    margin-top: 10px;
+    padding: 7px 13px 7px 11px;
+  }
+
+  html .trials-grid .trials-time svg {
+    flex: none;
+    height: 14px;
+    width: 14px;
+  }
+
+  /* The length now sits under the name, so the line beneath the price
+     goes (it holds the length alone while SHOW_USUAL_PRICES is false). */
+  html .trials-grid .trials-offer-usual {
+    display: none;
+  }
+
+  /* The words, the price and the action drawn closer together... */
+  html .trials-host .trials-grid .trials-description {
+    margin-top: 12px;
+  }
+
+  html .trials-host .trials-grid .trials-offer {
+    margin-top: 14px;
+  }
+
+  html .trials-host .trials-grid .trials-action {
+    margin-top: 16px;
+  }
+
+  /* ...and a wide, clear pause before the next trial's photograph. */
+  html .trials-host:not(.fvp-selector) .trials-grid {
+    row-gap: 72px;
   }
 }
 

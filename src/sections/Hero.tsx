@@ -303,14 +303,31 @@ function useHeroInView(sectionRef: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const section = sectionRef.current;
     const root = document.documentElement;
-    if (!section || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => root.toggleAttribute("data-in-hero", entry.isIntersecting),
-      { rootMargin: "0px 0px -45% 0px" },
-    );
-    observer.observe(section);
+    if (!section) return;
+    // The section after the hero slides up over the hero's held last
+    // screen, so "in the hero" ends as soon as that next section's top
+    // rises into the screen (the last tenth of it), not when the hero's
+    // own box has gone.
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const next = section.nextElementSibling;
+      const fold = window.innerHeight * 0.9;
+      const inHero = next
+        ? next.getBoundingClientRect().top > fold
+        : section.getBoundingClientRect().bottom > window.innerHeight * 0.55;
+      root.toggleAttribute("data-in-hero", inHero);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
       root.removeAttribute("data-in-hero");
     };
   }, [sectionRef]);

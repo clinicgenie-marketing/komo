@@ -182,6 +182,53 @@
   }
 }
 
+/* The third photograph's own frame, for "At your appointment": phones and
+   tablets only (below). */
+.home-notes-visit-frame {
+  display: none;
+}
+
+/* ---- Phones and tablets, where the photograph and the words stack (the
+   owner, 23 December 2026: "just use 1st image for a closer look, 3rd
+   image for at your appointment ... and flip the leaf to the right empty
+   space"): no turning; the first photograph above "A closer look", the
+   third above "At your appointment", and the lower fern turned to the
+   right-hand side. ---- */
+@media (max-width: 899px) {
+  .home-notes-photo {
+    transition: none;
+  }
+
+  .home-notes-frame .home-notes-photo:first-child {
+    opacity: 1;
+  }
+
+  .home-notes-frame .home-notes-photo:not(:first-child) {
+    opacity: 0;
+  }
+
+  .home-notes-visit-frame {
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    display: block;
+    margin-bottom: clamp(24px, 4vh, 32px);
+    overflow: hidden;
+  }
+
+  .home-notes-visit-photo {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .home-notes-fern--foot {
+    bottom: -56px;
+    left: auto;
+    right: calc(-1 * var(--pad));
+    transform: scaleX(-1);
+  }
+}
+
 /* ---- The three short questions, after the outlets: side by side on wide
    screens, one beneath another on phones, fine rules between. ---- */
 /* The outlets' linen, carried on into The Final Ritual's mist below. */

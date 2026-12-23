@@ -36,6 +36,9 @@ const NOTES_PHOTOS = [
   { photo: images.journey.imaging, zoom: 1, origin: "50% 40%", focus: "56% 50%" },
 ] as const;
 
+/** Phones and tablets: the third photograph, with "At your appointment". */
+const VISIT_PHOTO = NOTES_PHOTOS[2];
+
 const FERN = "/images/backgrounds/leaf-ground-09.png";
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
@@ -129,6 +132,19 @@ export function ScalpAndAppointment() {
               <p className="home-notes-body">{home.closerLook.body}</p>
             </section>
             <section className="home-notes-visit" aria-labelledby={`${id}-visit`}>
+              {/* Phones and tablets (home.css): no turning photographs; the
+                  first stays above "A closer look" and the third leads "At
+                  your appointment" (the owner, 23 December 2026). */}
+              <div className="home-notes-visit-frame">
+                <img
+                  className="home-notes-visit-photo"
+                  {...responsive(VISIT_PHOTO.photo.src, SIZES.column)}
+                  alt={VISIT_PHOTO.photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ objectPosition: VISIT_PHOTO.focus }}
+                />
+              </div>
               <h2 className="home-notes-heading" id={`${id}-visit`}>
                 {home.appointment.heading}
               </h2>

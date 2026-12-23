@@ -31,6 +31,7 @@
  * that are not built yet render as plain text (src/content/routes.ts).
  * Styles: src/styles/first-visit-page.css.
  * ------------------------------------------------------------------------- */
+import { TrialTime } from "@/components/TrialTime";
 import { TrialName } from "@/components/TrialName";
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type Ref } from "react";
 import { Check } from "lucide-react";
@@ -303,6 +304,7 @@ function P002FirstVisit() {
                   <h3 className="trials-name">
                     <TrialName lines={item.headingLines} />
                   </h3>
+                  <TrialTime duration={item.duration} />
                   <TrialBody trial={item} />
                   <div className="trials-price trials-offer">
                     <p className="trials-offer-main">
@@ -411,6 +413,7 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
             {(card) => (
               <>
                 <h3 className="trials-name">{card.name}</h3>
+                <TrialTime duration={card.price[2]} />
                 {/* The guest's words first, a little stronger. */}
                 <p className="trials-description">
                   <strong>{card.need}</strong> {card.body}

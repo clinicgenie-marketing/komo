@@ -210,3 +210,13 @@
   outline: 2px solid var(--accent-eucalyptus);
   outline-offset: 4px;
 }
+
+/* ---- Phones (the owner, 23 December 2026: "across all 'Over 600 google
+   reviews' mobile version, in 1 line"): the heading on one line on every
+   page that shows the reviews. ---- */
+@media (max-width: 600px) {
+  html .lr > .reviews-heading {
+    font-size: min(6.2vw, 30px);
+    white-space: nowrap;
+  }
+}

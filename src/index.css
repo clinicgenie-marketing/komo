@@ -10948,7 +10948,7 @@ html[data-closing] .site-footer.site-footer {
 
 @media (max-width: 720px) {
   :root {
-    --action-bar-h: 60px;
+    --action-bar-h: 50px;
   }
 
   body {
@@ -10956,12 +10956,17 @@ html[data-closing] .site-footer.site-footer {
   }
 
   .action-bar {
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    backdrop-filter: blur(18px) saturate(140%);
-    background: rgb(from var(--soft-cream, #fdf8ee) r g b / 0.92);
-    border-top: 1px solid rgb(from var(--green) r g b / 0.12);
+    /* Glass (the owner, 23 December 2026: "translucent? glass effect"):
+       the page shows through, blurred, under a thin wash of Warm Cream,
+       a bright hairline along its top edge, as the header's controls. */
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    background: rgb(from var(--soft-cream, #fdf8ee) r g b / 0.62);
+    border-top: 1px solid rgb(255 255 255 / 0.55);
     bottom: 0;
-    box-shadow: 0 -10px 28px rgb(from var(--green) r g b / 0.08);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      0 -10px 28px rgb(from var(--green) r g b / 0.1);
     display: grid;
     grid-template-columns: 1fr 1fr 1.7fr;
     left: 0;
@@ -10991,20 +10996,20 @@ html[data-closing] .site-footer.site-footer {
   }
 
   .action-bar-item + .action-bar-item:not(.action-bar-item--book) {
-    border-left: 1px solid rgb(from var(--green) r g b / 0.12);
+    border-left: 1px solid rgb(255 255 255 / 0.4);
   }
 
   .action-bar-item svg {
     flex: none;
-    height: 20px;
-    width: 20px;
+    height: 18px;
+    width: 18px;
   }
 
   /* WhatsApp and Call: the icon above a small label. */
   .action-bar-item:not(.action-bar-item--book) {
     flex-direction: column;
-    font-size: 11px;
-    gap: 4px;
+    font-size: 10.5px;
+    gap: 3px;
     letter-spacing: 0.04em;
     min-width: 0;
   }
@@ -11014,7 +11019,7 @@ html[data-closing] .site-footer.site-footer {
   }
 
   .action-bar-item--book {
-    background: var(--green);
+    background: rgb(from var(--green) r g b / 0.86);
     color: var(--soft-cream, #fdf8ee);
   }
 
@@ -11043,44 +11048,14 @@ html[data-closing] .site-footer.site-footer {
     display: none;
   }
 
-  /* Back to top: the bar's fourth cell, a narrow square at its right
-     end, once the visitor has scrolled (data-shown, BackToTop.tsx); the
-     three actions make room for it. Nothing floats over the page. */
-  .action-bar {
-    transition:
-      opacity 0.3s ease,
-      padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      visibility 0.35s;
-  }
-
-  body:has(.back-to-top[data-shown]) .action-bar {
-    padding-right: var(--action-bar-h);
-  }
-
+  /* Back to top: its own round glass button, just above the bar at the
+     right (the owner, 23 December 2026: "move out the [go to top] button
+     as its own"). */
   .back-to-top {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: transparent;
-    border: 0;
-    border-left: 1px solid rgb(from var(--green) r g b / 0.12);
-    border-radius: 0;
-    bottom: env(safe-area-inset-bottom);
-    box-shadow: none;
-    height: var(--action-bar-h);
-    right: 0;
-    transform: none;
-    width: var(--action-bar-h);
-    /* Above the bar (39). */
-    z-index: 40;
-  }
-
-  .back-to-top:hover {
-    background: rgb(from var(--green) r g b / 0.06);
-  }
-
-  .back-to-top:focus-visible {
-    outline-offset: -4px;
+    bottom: calc(var(--action-bar-h) + env(safe-area-inset-bottom) + 12px);
+    height: 44px;
+    right: 14px;
+    width: 44px;
   }
 
   /* While the hero holds the screen (data-in-hero, Hero.tsx) the bar and
@@ -11104,5 +11079,45 @@ html[data-closing] .site-footer.site-footer {
 @media (prefers-reduced-motion: reduce) {
   .action-bar {
     transition: none;
+  }
+}
+
+/* ---- Phones (the owner, 23 December 2026: "the leaf make it smaller and
+   fade [its hindering the title]"): the botanical picture behind "What
+   have you noticed lately?" drawn at about half its size from its corner,
+   and fainter, so the heading reads clear of it. ---- */
+@media (max-width: 600px) {
+  .concerns-botanical {
+    height: 52%;
+    -webkit-mask-image: linear-gradient(#000 40%, transparent);
+    mask-image: linear-gradient(#000 40%, transparent);
+    --concerns-leaf: 0.38;
+  }
+
+  .concerns-stage[data-ground="relaxation"] .concerns-botanical--relaxation {
+    --concerns-leaf: 0.38;
+  }
+}
+
+/* ---- Phones (the owner, 23 December 2026: "The KOMO experience ... make
+   the image shorter so we can zoom out more [half the current size], with
+   better people placement framed nicely. with the image smaller, the text
+   below can be seen when changing image"): during the scroll lock the
+   photograph is a 3:2 band, about half its old height, so the wide
+   photographs show nearly whole, and the open stage's words sit just
+   beneath it, clear of the action bar at the foot. ---- */
+@media (max-width: 600px) and (min-height: 560px) {
+  .care:not([data-still]) .care-view {
+    padding-bottom: calc(var(--action-bar-h, 60px) + 20px);
+  }
+
+  .care:not([data-still]) .care-stage {
+    align-content: start;
+    grid-template-rows: auto auto auto;
+  }
+
+  .care:not([data-still]) .care-figure {
+    aspect-ratio: 3 / 2;
+    height: auto;
   }
 }

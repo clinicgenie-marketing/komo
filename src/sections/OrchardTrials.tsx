@@ -20,6 +20,7 @@
  * with reduced motion or without IntersectionObserver: the finished
  * composition is the default state.
  * ------------------------------------------------------------------------- */
+import { TrialTime } from "@/components/TrialTime";
 import { TrialName } from "@/components/TrialName";
 import { useEffect, useId, useRef } from "react";
 import { Arrow } from "@/components/Arrow";
@@ -232,6 +233,7 @@ export function OrchardTrials({ closing = true }: { closing?: boolean }) {
                 <h3 className="trials-name">
                   <TrialName lines={nameLines} />
                 </h3>
+                <TrialTime duration={trial.duration} />
                 <p className="trials-description">{words?.description ?? trial.description}</p>
                 {/* The offer: the trial price large, "first visit" beside
                   it; the usual price and the length beneath. */}
