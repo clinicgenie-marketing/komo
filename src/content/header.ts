@@ -34,6 +34,8 @@ export type MenuLink = {
 // Every item is shown; one whose page is not live yet is greyed and not a
 // link (src/content/routes.ts, linkProps).
 export const menuLinks: MenuLink[] = publicLinks([
+  // First (the owner, 23 December 2026: "add a home link in the menu").
+  { label: "Home", href: "/" },
   {
     label: "Treatments",
     href: "/treatments/",

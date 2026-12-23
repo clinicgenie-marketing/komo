@@ -1059,7 +1059,12 @@
      fades into. */
   .hero-photo-second,
   .hero-photo-third {
-    translate: max(0px, 0.7 * (100% - 100vw)) 0;
+    /* Never more than a tenth of the photograph (the owner, 23 December
+       2026): on squarer or taller windows the full move pushed her face
+       off the right edge. Her face ends about 85% across hero-2 (about
+       80% in hero-3, enlarged), so the photograph's right 10% at most
+       goes. Widescreen windows move less than that and are unchanged. */
+    translate: clamp(0px, 0.7 * (100% - 100vw), 10%) 0;
   }
 }
 

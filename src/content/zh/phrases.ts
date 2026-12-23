@@ -2528,4 +2528,6 @@ export default {
     "客人戴着 KOMO 眼枕休息，KOMO 护理师双手轻托她的头部",
   "A KOMO therapist combs a seated guest's curls with a wooden brush":
     "KOMO 护理师用木梳为坐着的客人梳理卷发",
+  "Home":
+    "首页",
 } as Record<string, string>;

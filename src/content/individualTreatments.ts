@@ -766,6 +766,22 @@ const sessionSteps = (items: string[], note: string, photos?: ImageSlot[]) => ({
   ...(photos ? { photos } : {}),
 });
 
+/** "A closer look at your scalp", the same on all four treatment pages
+    (the owner, 23 December 2026: "across all treatments these sections
+    should layout the same way"): the scalp camera and the analysis screen,
+    How much time should I allow? as its second row. */
+const closerLook = {
+  heading: "A closer look at your scalp",
+  paragraphs: [
+    "With AI assisted imaging, you can see a magnified view of your scalp alongside your consultant. Tell us how your roots feel between washes. Imaging supports that conversation and does not provide a medical diagnosis.",
+  ],
+  photos: {
+    main: { image: images.mirror.partingMale, focus: "60% 50%" },
+    first: { image: images.mirror.imaging, focus: "50% 45%" },
+    second: { image: images.mirror.discussion, focus: "60% 55%" },
+  },
+};
+
 const englishPages: Record<PageKey, IndividualTreatment> = {
   // W10
   signature: {
@@ -919,20 +935,18 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     },
     concerns: concernsOf(WATERFALL),
     quote: menuSession(WATERFALL).statement,
-    consultation: {
-      heading: "What happens at the basin?",
+    // As Signature and Advanced (the owner, 23 December 2026): the basin
+    // first with its photograph, Is this the session for me? a section of
+    // its own beside its own photograph, the closer look near the end.
+    consultation: closerLook,
+    personalisation: {
+      heading: "Is this the session for me?",
       paragraphs: [
-        "Your therapist washes your hair twice. As you recline, a stream of warm water moves over your scalp. You can ask for a change in temperature.",
+        "Choose Waterfall if rinsing and massage are the parts of a salon visit you enjoy most. Tell us before you start if you would prefer a gentler touch or a change in water temperature.",
       ],
-      more: [
-        {
-          heading: "Is this the session for me?",
-          paragraphs: [
-            "Choose Waterfall if rinsing and massage are the parts of a salon visit you enjoy most. Tell us before you start if you would prefer a gentler touch or a change in water temperature.",
-          ],
-        },
-      ],
-      photos: { main: { image: images.sessions.waterfallCloseup, focus: "50% 45%" } },
+      layout: "split",
+      // A step photograph until its own comes (the owner will send more).
+      photo: { image: images.steps.waterfall.waterfall, focus: "50% 45%", mobileFocus: "50% 45%" },
     },
     // As Signature's trial (the owner, 23 December 2026): the Targeted
     // Concerns a column before step 01, the sentence under the heading, the
@@ -995,7 +1009,18 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       cta: { label: "Compare both head spas", href: "/treatments/head-spa/" },
     },
     sections: [
-      "consultation",
+      answers(
+        [
+          {
+            heading: "What happens at the basin?",
+            paragraphs: [
+              "Your therapist washes your hair twice. As you recline, a stream of warm water moves over your scalp. You can ask for a change in temperature.",
+            ],
+          },
+        ],
+        { photo: { image: images.sessions.waterfallCloseup, focus: "50% 45%" } },
+      ),
+      "personalisation",
       "steps",
       "comparison",
       questions([
@@ -1012,6 +1037,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
           ],
         },
       ]),
+      "consultation",
       "visit",
     ],
     closing: readyToVisit(book("scalp-spa", WATERFALL)),
@@ -1046,13 +1072,9 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     // cuticles" is a result the field guide does not promise (19 December 2026).
     // "At the basin": the treatment worked through damp curls at the basin
     // (the nearest supplied photograph to the guide's "product on the ends").
-    consultation: {
-      heading: "At the basin",
-      paragraphs: [
-        "After washing your hair, your therapist works the treatment through the lengths and ends. Warm steam follows.",
-      ],
-      photos: { main: { image: images.sessions.moisturisingCuticle, focus: "50% 45%" } },
-    },
+    // The closer look near the end, as on every treatment page (the owner,
+    // 23 December 2026); At the basin the first section.
+    consultation: closerLook,
     // "Looking after your ends at home": the KOMO range. No price or size
     // (the guide: packaging details to be confirmed separately).
     personalisation: {
@@ -1100,7 +1122,17 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     // Signature and Advanced (the owner, 23 December 2026).
     timeWithConsultation: true,
     sections: [
-      "consultation",
+      answers(
+        [
+          {
+            heading: "At the basin",
+            paragraphs: [
+              "After washing your hair, your therapist works the treatment through the lengths and ends. Warm steam follows.",
+            ],
+          },
+        ],
+        { photo: { image: images.sessions.moisturisingCuticle, focus: "50% 45%" } },
+      ),
       // The dry ends she notices, beside the two questions about them.
       answers(
         [
@@ -1121,6 +1153,8 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         { photo: { image: images.concerns.problemDryEnds, focus: "50% 40%" }, reverse: true },
       ),
       "steps",
+      // Home care where the other pages have their comparison.
+      "personalisation",
       questions([
         {
           heading: "Which hair treatment should I choose?",
@@ -1143,7 +1177,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
           ],
         },
       ]),
-      "personalisation",
+      "consultation",
       "visit",
     ],
     closing: readyToVisit(book("hair-care", CUTICLE)),
