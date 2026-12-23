@@ -1086,10 +1086,10 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     // "At the basin": the treatment worked through damp curls at the basin
     // (the nearest supplied photograph to the guide's "product on the ends").
     // The closer look near the end, as on every treatment page (the owner,
-    // 23 December 2026); At the basin the first section. Its own
-    // consultation photographs (the owner, 23 December 2026).
-    consultation: closerLookWith(images.mirror.scanningCuticle),
-    timePhoto: images.mirror.tabletCuticle,
+    // 23 December 2026); At the basin the first section. Its consultation
+    // photographs swapped with Advanced's (the owner, 23 December 2026):
+    // the male guest at the scalp camera, the shared tablet photograph.
+    consultation: closerLook,
     // "Looking after your ends at home": the KOMO range. No price or size
     // (the guide: packaging details to be confirmed separately).
     personalisation: {
@@ -1227,7 +1227,9 @@ const englishAdvanced: IndividualTreatment = {
       "With AI assisted imaging, you can see a magnified view of your scalp alongside your consultant. Tell us how your roots feel between washes. Imaging supports that conversation and does not provide a medical diagnosis.",
     ],
     photos: {
-      main: { image: images.mirror.partingMale, focus: "60% 50%" },
+      // The long-haired guest at the scalp camera (Moisturising Cuticle's
+      // before; swapped, the owner, 23 December 2026).
+      main: { image: images.mirror.scanningCuticle, focus: "45% 45%" },
       first: { image: images.mirror.imaging, focus: "50% 45%" },
       second: { image: images.mirror.discussion, focus: "60% 55%" },
     },
@@ -1284,6 +1286,9 @@ const englishAdvanced: IndividualTreatment = {
     quote: menuSession(ADVANCED).statement,
   },
   timeWithConsultation: true,
+  // The long-haired guest with the tablet (swapped with Moisturising
+  // Cuticle, the owner, 23 December 2026).
+  timePhoto: images.mirror.tabletCuticle,
   comparison: {
     heading: "Would Signature be enough?",
     paragraphs: [
