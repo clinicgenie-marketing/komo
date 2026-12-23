@@ -15,6 +15,9 @@ export type ImageSlot = {
   /** Pexels page for stock placeholders, for licence checks and replacement. */
   source?: string;
   placeholder: boolean;
+  /** Where the picture sits in a tighter frame (object-position), for the
+      treatment steps; the middle when left out. */
+  focus?: string;
 };
 
 const pexels = (file: string, id: number, alt: string): ImageSlot => ({
@@ -59,7 +62,11 @@ export const images = {
     // Waterfall, and for now Moisturising Cuticle too (the owner, 23
     // December 2026: "use these images first"; more to come).
     waterfall: {
-      aromatherapy: komo("steps/waterfall/waterfall-aromatherapy.jpg", "A KOMO therapist warms a few drops of aromatherapy oil between her palms, an amber dropper bottle beside her"),
+      // Framed from its left edge, so the amber bottle stays in (the owner).
+      aromatherapy: {
+        ...komo("steps/waterfall/waterfall-aromatherapy.jpg", "A KOMO therapist warms a few drops of aromatherapy oil between her palms, an amber dropper bottle beside her"),
+        focus: "0% 55%",
+      },
       acupressure: komo("steps/waterfall/waterfall-scalp-acupressure.jpg", "A KOMO therapist works her fingertips through a guest's curls at the basin"),
       cleanse: komo("steps/waterfall/waterfall-double-cleanse.jpg", "A KOMO therapist rinses a guest's curls with the hand shower at the basin"),
       waterfall: komo("steps/waterfall/waterfall-waterfall-massage.jpg", "Water falls from the KOMO waterfall head onto a guest's curls as a therapist holds a white device to her hair"),

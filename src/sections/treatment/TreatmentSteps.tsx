@@ -70,6 +70,7 @@ function StepGallery({
                 className="tt-panel-photo"
                 {...responsive(photo.src, "(max-width: 760px) 92vw, 640px")}
                 alt={photo.alt}
+                style={photo.focus ? { objectPosition: photo.focus } : undefined}
                 loading="lazy"
                 decoding="async"
                 draggable={false}
