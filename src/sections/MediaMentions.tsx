@@ -6,7 +6,6 @@
  * article in a new tab. Words and links: src/content/press.ts.
  * Styles: index.css, .press.
  * ------------------------------------------------------------------------- */
-import { PressSparkle } from "@/components/PressSparkle";
 import { useId } from "react";
 import { Motif } from "@/components/Motif";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
@@ -90,9 +89,6 @@ export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {/* Subtle sparkle and a glimmer that follows the pointer
-                      (the owner, 23 December 2026). */}
-                  <PressSparkle />
                   <ArticleImage publication={feature.publication} />
                   {/* One line on the treatment pages (the owner, 21 December 2026). */}
                   <span className="press-name">{feature.publication}</span>
