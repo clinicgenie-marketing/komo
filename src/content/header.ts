@@ -138,11 +138,9 @@ export const HEADER_CALL = ORCHARD_WHATSAPP
   ? { label: "Call KOMO", href: `tel:+${ORCHARD_WHATSAPP}` }
   : null;
 
-/** Phones: the bar along the foot of the screen (the owner, 23 December
-    2026: "bottom bar ... like wix style"): WhatsApp, Call and Book Now,
-    each with its short word. `BAR_LABEL` names the bar for screen readers. */
-export const BAR_WHATSAPP = tr("WhatsApp");
-export const BAR_CALL = tr("Call");
+/** Phones: the glass dock of icon keys at the bottom right (SiteHeader.tsx;
+    the owner, 23 December 2026). `BAR_LABEL` names it for screen readers;
+    each key is named by its link's label. */
 export const BAR_LABEL = tr("Contact KOMO");
 
 // The Chinese site (src/content/i18n.ts).

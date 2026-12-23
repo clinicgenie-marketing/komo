@@ -10934,13 +10934,16 @@ html[data-closing] .site-footer.site-footer {
 }
 
 /* ---------------------------------------------------------------------------
- * Phones: the action bar (the owner, 23 December 2026: "bottom bar ... like
- * wix style"). WhatsApp, Call and Book Now along the foot of the screen in
- * three equal cells, on Warm Cream glass with a hairline above; Book Now
- * the filled Deep Forest cell. It replaces the round icons pinned at the
- * bottom right (.float-contact, no longer drawn); Back to top sits just
- * above it at the right. The page keeps its height clear at the foot, so
- * the footer's last line is never under it.
+ * Phones: the action dock (the owner, 23 December 2026: first "bottom bar
+ * ... like wix style", then "remove the texts, have icon only, not full
+ * width, but rounded rectangle glass behind"). WhatsApp, Call, Book Now
+ * (a calendar, on a filled Deep Forest tile) and, once the visitor has
+ * scrolled, Back to top: four icon buttons on one rounded rectangle of
+ * Warm Cream glass, floating at the bottom right. It replaces the round
+ * icons pinned there before (.float-contact, no longer drawn). Back to
+ * top (BackToTop.tsx) is its own button, placed in the dock's last slot;
+ * the dock widens to the left to make room for it. The page keeps room at
+ * its foot, so the footer's last line is never under it.
  * ------------------------------------------------------------------------- */
 .action-bar {
   display: none;
@@ -10948,7 +10951,12 @@ html[data-closing] .site-footer.site-footer {
 
 @media (max-width: 720px) {
   :root {
-    --action-bar-h: 50px;
+    /* Room the dock takes at the foot of the screen. */
+    --action-bar-h: 72px;
+    --dock-key: 44px;
+    --dock-gap: 6px;
+    --dock-pad: 6px;
+    --dock-edge: 14px;
   }
 
   body {
@@ -10956,25 +10964,23 @@ html[data-closing] .site-footer.site-footer {
   }
 
   .action-bar {
-    /* Glass (the owner, 23 December 2026: "translucent? glass effect"):
-       the page shows through, blurred, under a thin wash of Warm Cream,
-       a bright hairline along its top edge, as the header's controls. */
     -webkit-backdrop-filter: blur(22px) saturate(160%);
     backdrop-filter: blur(22px) saturate(160%);
-    background: rgb(from var(--soft-cream, #fdf8ee) r g b / 0.62);
-    border-top: 1px solid rgb(255 255 255 / 0.55);
-    bottom: 0;
+    background: rgb(from var(--soft-cream, #fdf8ee) r g b / 0.6);
+    border: 1px solid rgb(255 255 255 / 0.6);
+    border-radius: 18px;
+    bottom: calc(var(--dock-edge) + env(safe-area-inset-bottom));
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.35),
-      0 -10px 28px rgb(from var(--green) r g b / 0.1);
-    display: grid;
-    grid-template-columns: 1fr 1fr 1.7fr;
-    left: 0;
-    padding-bottom: env(safe-area-inset-bottom);
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      0 12px 30px rgb(from var(--green) r g b / 0.16);
+    display: flex;
+    gap: var(--dock-gap);
+    padding: var(--dock-pad);
     position: fixed;
-    right: 0;
+    right: var(--dock-edge);
     transition:
       opacity 0.3s ease,
+      padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
       transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
       visibility 0.35s;
     /* Beneath the header (50) and the section handovers (40 and up), as
@@ -10982,64 +10988,46 @@ html[data-closing] .site-footer.site-footer {
     z-index: 39;
   }
 
-  .action-bar-item {
-    align-items: center;
-    color: var(--green);
-    display: flex;
-    font-size: 14px;
-    font-weight: 500;
-    gap: 8px;
-    height: var(--action-bar-h);
-    justify-content: center;
-    letter-spacing: 0.01em;
-    white-space: nowrap;
+  /* Room for Back to top in the last slot once it shows. */
+  body:has(.back-to-top[data-shown]) .action-bar {
+    padding-right: calc(var(--dock-pad) + var(--dock-gap) + var(--dock-key));
   }
 
-  .action-bar-item + .action-bar-item:not(.action-bar-item--book) {
-    border-left: 1px solid rgb(255 255 255 / 0.4);
+  .action-bar-item {
+    align-items: center;
+    border-radius: 12px;
+    color: var(--green);
+    display: flex;
+    flex: none;
+    height: var(--dock-key);
+    justify-content: center;
+    width: var(--dock-key);
   }
 
   .action-bar-item svg {
-    flex: none;
-    height: 18px;
-    width: 18px;
-  }
-
-  /* WhatsApp and Call: the icon above a small label. */
-  .action-bar-item:not(.action-bar-item--book) {
-    flex-direction: column;
-    font-size: 10.5px;
-    gap: 3px;
-    letter-spacing: 0.04em;
-    min-width: 0;
+    height: 20px;
+    width: 20px;
   }
 
   .action-bar-item--whatsapp svg {
     color: #25d366;
+    height: 22px;
+    width: 22px;
   }
 
   .action-bar-item--book {
-    background: rgb(from var(--green) r g b / 0.86);
+    background: var(--green);
     color: var(--soft-cream, #fdf8ee);
-  }
-
-  .action-bar-item--book svg {
-    height: 17px;
-    width: 17px;
   }
 
   .action-bar-item:focus-visible {
     outline: 2px solid var(--green);
-    outline-offset: -4px;
-  }
-
-  .action-bar-item--book:focus-visible {
-    outline-color: var(--soft-cream, #fdf8ee);
+    outline-offset: 2px;
   }
 
   @media (hover: hover) {
     .action-bar-item:not(.action-bar-item--book):hover {
-      background: rgb(from var(--green) r g b / 0.06);
+      background: rgb(from var(--green) r g b / 0.07);
     }
   }
 
@@ -11048,24 +11036,35 @@ html[data-closing] .site-footer.site-footer {
     display: none;
   }
 
-  /* Back to top: its own round glass button, just above the bar at the
-     right (the owner, 23 December 2026: "move out the [go to top] button
-     as its own"). */
+  /* Back to top: the dock's last slot, a key like the others, on the
+     dock's glass (no glass of its own). */
   .back-to-top {
-    bottom: calc(var(--action-bar-h) + env(safe-area-inset-bottom) + 12px);
-    height: 44px;
-    right: 14px;
-    width: 44px;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: transparent;
+    border: 0;
+    border-radius: 12px;
+    bottom: calc(var(--dock-edge) + env(safe-area-inset-bottom) + var(--dock-pad) + 1px);
+    box-shadow: none;
+    height: var(--dock-key);
+    right: calc(var(--dock-edge) + var(--dock-pad) + 1px);
+    width: var(--dock-key);
+    /* Above the dock (39). */
+    z-index: 40;
   }
 
-  /* While the hero holds the screen (data-in-hero, Hero.tsx) the bar and
+  .back-to-top:hover {
+    background: rgb(from var(--green) r g b / 0.07);
+  }
+
+  /* While the hero holds the screen (data-in-hero, Hero.tsx) the dock and
      Back to top step aside, so the opening words, the price and the
      concerns' close-ups are never under them; the header's Book Now
      stays. They rise into place once the hero is left. */
   html[data-in-hero] .action-bar {
     opacity: 0;
     pointer-events: none;
-    transform: translateY(100%);
+    transform: translateY(16px);
     visibility: hidden;
   }
 
@@ -11108,7 +11107,7 @@ html[data-closing] .site-footer.site-footer {
    beneath it, clear of the action bar at the foot. ---- */
 @media (max-width: 600px) and (min-height: 560px) {
   .care:not([data-still]) .care-view {
-    padding-bottom: calc(var(--action-bar-h, 60px) + 20px);
+    padding-bottom: calc(var(--action-bar-h, 72px) + 12px);
   }
 
   .care:not([data-still]) .care-stage {

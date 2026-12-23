@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { m, useMotionValueEvent, useReducedMotion, useScroll, type Variants } from "motion/react";
-import { Phone } from "lucide-react";
+import { CalendarCheck, Phone } from "lucide-react";
 import { Arrow } from "@/components/Arrow";
 import { WhatsAppMark } from "@/components/WhatsAppMark";
 import { PREVIEW_LINKS, isBuilt, isLive, menuLinkProps, sharedLinkProps } from "@/content/routes";
 import {
-  BAR_CALL,
   BAR_LABEL,
-  BAR_WHATSAPP,
   HEADER_CALL,
   HEADER_CTA,
   HEADER_CTA_HREF,
@@ -423,9 +421,9 @@ function ContactIcons({ className }: { className: string }) {
   );
 }
 
-/** Phones: WhatsApp, Call and Book Now along the foot of the screen (the
-    owner, 23 December 2026: "bottom bar ... like wix style"), in place of
-    the round icons pinned at the bottom right. Styles: .action-bar. */
+/** Phones: WhatsApp, Call and Book Now as icon keys on one glass dock at
+    the bottom right, Back to top joining as the last key (the owner, 23
+    December 2026). Styles: .action-bar (index.css). */
 function ActionBar() {
   return (
     <nav className="action-bar" aria-label={BAR_LABEL}>
@@ -434,21 +432,29 @@ function ActionBar() {
           className="action-bar-item action-bar-item--whatsapp"
           href={HEADER_WHATSAPP.href}
           aria-label={HEADER_WHATSAPP.label}
+          title={HEADER_WHATSAPP.label}
           {...external}
         >
           <WhatsAppMark />
-          <span aria-hidden="true">{BAR_WHATSAPP}</span>
         </a>
       ) : null}
       {HEADER_CALL ? (
-        <a className="action-bar-item" href={HEADER_CALL.href} aria-label={HEADER_CALL.label}>
+        <a
+          className="action-bar-item"
+          href={HEADER_CALL.href}
+          aria-label={HEADER_CALL.label}
+          title={HEADER_CALL.label}
+        >
           <Phone strokeWidth={1.5} aria-hidden="true" />
-          <span aria-hidden="true">{BAR_CALL}</span>
         </a>
       ) : null}
-      <a className="action-bar-item action-bar-item--book" {...sharedLinkProps(HEADER_CTA_HREF)}>
-        <span>{HEADER_CTA}</span>
-        <Arrow />
+      <a
+        className="action-bar-item action-bar-item--book"
+        aria-label={HEADER_CTA}
+        title={HEADER_CTA}
+        {...sharedLinkProps(HEADER_CTA_HREF)}
+      >
+        <CalendarCheck strokeWidth={1.5} aria-hidden="true" />
       </a>
     </nav>
   );
