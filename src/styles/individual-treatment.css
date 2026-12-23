@@ -2409,3 +2409,35 @@ html[data-palette] :is(.tt--signature, .tt--advanced, .tt--waterfall, .tt--moist
     flex-direction: column;
   }
 }
+
+/* Moisturising Cuticle (the owner, 23 December 2026: "lengthen or make the
+   background of the faq similar to the bottles section. relook the
+   spacing of this page"). The bottles photograph melts at its foot into
+   Warm Stone, the questions sit on that same stone, and it fades back to
+   the page's cream before A closer look at your scalp. */
+.tt--moisturising-cuticle .tt-wide-section {
+  background: var(--komo-stone);
+}
+
+.tt--moisturising-cuticle .tt-wide-photo {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - clamp(120px, 22vh, 220px)), transparent);
+  mask-image: linear-gradient(#000 calc(100% - clamp(120px, 22vh, 220px)), transparent);
+}
+
+.tt--moisturising-cuticle .tt-wide-section + .tt-answers--questions {
+  background: linear-gradient(var(--komo-stone) 0, var(--komo-stone) 45%, var(--soft-cream) 100%);
+  margin-top: -1px;
+  padding-bottom: clamp(120px, 19vh, 210px);
+  padding-top: clamp(24px, 4vh, 48px);
+}
+
+/* The question leaves in cream on the stone, so they still show. */
+.tt--moisturising-cuticle .tt-wide-section + .tt-answers--questions .faqa-item:not([data-open]) .faqa-tile {
+  background: var(--soft-cream);
+}
+
+/* At the basin: as tall as its photograph and words, not most of a
+   screen, so it keeps the page's one step between sections. */
+.tt--moisturising-cuticle .tt-lens-section:not(:has(.tt-lens-time)) {
+  min-height: 0;
+}
