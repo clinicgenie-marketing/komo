@@ -965,6 +965,9 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       concerns: concernsOf(WATERFALL),
       quote: menuSession(WATERFALL).statement,
     },
+    // How much time should I allow? as the closer look's second row, as
+    // Signature and Advanced (the owner, 23 December 2026).
+    timeWithConsultation: true,
     comparison: {
       heading: "Waterfall or Meridian?",
       paragraphs: [
@@ -1093,6 +1096,9 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       lead: "Your therapist massages your head by hand. Ask for lighter pressure whenever you like.",
       concerns: concernsOf(CUTICLE),
     },
+    // How much time should I allow? as the closer look's second row, as
+    // Signature and Advanced (the owner, 23 December 2026).
+    timeWithConsultation: true,
     sections: [
       "consultation",
       // The dry ends she notices, beside the two questions about them.
