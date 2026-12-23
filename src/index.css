@@ -581,6 +581,35 @@
   overflow-y: auto;
 }
 
+/* The menu's scrollbar (the owner, 23 December 2026: "a simpler white
+   thick line, that fits the theme"): no arrows, no grey track, only a
+   rounded white bar clear of the panel's rounded corners. */
+:is(.menu-panel, .menu-body)::-webkit-scrollbar {
+  width: 14px;
+}
+
+:is(.menu-panel, .menu-body)::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 22px 40px;
+}
+
+:is(.menu-panel, .menu-body)::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.95) padding-box;
+  border: 4px solid transparent;
+  border-radius: 999px;
+}
+
+:is(.menu-panel, .menu-body)::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Browsers without those (Firefox): a thin white bar on no track. */
+@supports not selector(::-webkit-scrollbar) {
+  :is(.menu-panel, .menu-body) {
+    scrollbar-color: rgb(255 255 255 / 0.95) transparent;
+  }
+}
+
 /* The foot of the menu, where the bar runs out of room: the language
    switch (900px and below). */
 .menu-foot {
