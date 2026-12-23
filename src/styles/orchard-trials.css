@@ -408,6 +408,29 @@
   font-size: 15px;
 }
 
+/* The address's break before the unit number: phones only (below). */
+.trials-proof-break {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .trials-proof-break {
+    display: inline;
+  }
+}
+
+/* Where the card is narrow (phones), the count drops beneath the stars in
+   one piece rather than breaking over three lines beside them (the owner,
+   23 December 2026). */
+.trials-proof-link {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+.trials-proof-link > span:not(.sr-only) {
+  white-space: nowrap;
+}
+
 .trials-proof-stars span {
   border: 0;
   padding: 0;
@@ -428,4 +451,34 @@
 
 .trials-terms .trials-proof-text {
   margin-inline: auto;
+}
+
+/* ---- Phones (the owner, 23 December 2026: "choose your visit title [1
+   line], waterfall head spa [1 line] ... those that can be in 1 line just
+   do it"): the heading on one line (the trials' names and
+   actions: trial-collection.css); the
+   Orchard listing with a smaller storefront, so its words have room. ---- */
+@media (max-width: 600px) {
+  html .trials .trials-heading {
+    font-size: min(7.6vw, 32px);
+    white-space: nowrap;
+  }
+
+  .trials-proof-outlet {
+    gap: 12px;
+    padding: 16px 16px 16px 12px;
+  }
+
+  .trials-proof-photo {
+    width: 60px;
+  }
+
+  .trials-proof-outlet .trials-proof-text {
+    font-size: 14px;
+  }
+
+  .trials .trials-proof-outlet .trials-proof-heading {
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+  }
 }

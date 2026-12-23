@@ -67,6 +67,7 @@
  * Canonical address, Open Graph and structured data: written into the
  * built page by vite.config.ts (aboutSeo), from src/content/aboutSeo.ts.
  * ------------------------------------------------------------------------- */
+import { TrialName } from "@/components/TrialName";
 import { orchardWhatsAppHref } from "@/content/contact";
 import {
   Fragment,
@@ -1073,9 +1074,7 @@ export function FirstVisit() {
                 <p className="abt-first-feeling">{cards[trial.id].feeling}</p>
               ) : null}
               <h3 className="trials-name">
-                {trial.nameLines[0]}
-                <br />
-                {trial.nameLines[1]}
+                <TrialName lines={trial.nameLines} />
               </h3>
               <p className="trials-description">
                 {cards[trial.id]?.description ?? trial.description}

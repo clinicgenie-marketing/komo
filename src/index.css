@@ -10881,3 +10881,74 @@ html[data-closing] .site-footer.site-footer {
     --eyebrow-drop: 0.5lh;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * The phone hero, revised (the owner, 23 December 2026): the photograph
+ * drawn further out, so the guest and the falling water both show, with
+ * clear ivory between it and the words; the display line and Understand
+ * your scalp each on one line; the sound control a round glass button at
+ * the right. Kept last, so it settles the phone rules above.
+ * ------------------------------------------------------------------------- */
+@media (orientation: portrait) and (max-width: 600px) {
+  :root {
+    --hero-copy-air: 40px;
+    --hero-text-top: calc(var(--hero-photo-h) + 16px);
+  }
+
+  /* The window shows the picture's top 90% (72% before), from about 45%
+     across: her face, her hair in the basin and the water above. */
+  .hero .hero-scene {
+    --fx: 88%;
+    --scene-h: calc(var(--hero-photo-h) / 0.9);
+  }
+
+  #main .hero .hero-copy > .hero-eyebrow + .hero-title {
+    font-size: min(7.6vw, 38px);
+    white-space: nowrap;
+  }
+
+  #main .hero .hero-concern-heading {
+    font-size: min(7.4vw, 34px);
+    white-space: nowrap;
+  }
+
+  /* Round, icon only (its words stay for screen readers). */
+  .hero .hero-sound {
+    height: 44px;
+    justify-content: center;
+    left: auto;
+    min-height: 44px;
+    padding: 0;
+    right: var(--pad);
+    width: 44px;
+  }
+
+  .hero .hero-sound > span:not(.visually-hidden) {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+}
+
+/* Phones: while the hero holds the screen (data-in-hero, Hero.tsx), the
+   pinned WhatsApp, call and Back to top buttons step aside, so they cover
+   neither the opening words nor the concerns' close-ups. */
+.float-contact {
+  transition:
+    opacity 0.3s,
+    transform 0.3s,
+    visibility 0.3s;
+}
+
+@media (max-width: 720px) {
+  html[data-in-hero] :is(.float-contact, .back-to-top) {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    visibility: hidden;
+  }
+}
+

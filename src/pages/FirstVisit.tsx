@@ -31,6 +31,7 @@
  * that are not built yet render as plain text (src/content/routes.ts).
  * Styles: src/styles/first-visit-page.css.
  * ------------------------------------------------------------------------- */
+import { TrialName } from "@/components/TrialName";
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type Ref } from "react";
 import { Check } from "lucide-react";
 import { LazyMotion, domAnimation } from "motion/react";
@@ -300,9 +301,7 @@ function P002FirstVisit() {
               return (
                 <>
                   <h3 className="trials-name">
-                    {item.headingLines[0]}
-                    <br />
-                    {item.headingLines[1]}
+                    <TrialName lines={item.headingLines} />
                   </h3>
                   <TrialBody trial={item} />
                   <div className="trials-price trials-offer">

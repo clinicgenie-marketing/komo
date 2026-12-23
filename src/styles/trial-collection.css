@@ -422,3 +422,34 @@
     scale: none;
   }
 }
+
+/* ---- Phones (the owner, 23 December 2026: "waterfall head spa [1 line]"):
+   each trial's name on one line where it fits, on every page's cards (the
+   homepage, About, First Visit, the outlet pages). The markup's break is
+   dropped and a space joins the lines (TrialName.tsx); the longest wraps
+   evenly. ---- */
+@media (max-width: 600px) {
+  html .trials-grid .trials-name {
+    text-wrap: balance;
+    white-space: normal;
+  }
+
+  html .trials-grid .trials-name br {
+    display: none;
+  }
+
+  /* Each action the card's full width, its label on one line where it
+     fits ("View Moisturising Cuticle Hair Care" included). */
+  html .trials-grid .trials-action {
+    width: 100%;
+  }
+
+  html .trials-grid .trials-action > a {
+    font-size: 14px;
+    gap: 8px;
+    padding-inline: 16px;
+    text-wrap: balance;
+    width: 100%;
+  }
+}
+

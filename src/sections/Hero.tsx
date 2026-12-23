@@ -292,8 +292,33 @@ function prefersLightMedia() {
 
 /* -------------------------------- Section -------------------------------- */
 
+/**
+ * Marks <html data-in-hero> while the hero holds the upper part of the
+ * screen. On phones the pinned WhatsApp, call and Back to top buttons step
+ * aside meanwhile (index.css), so they cover neither the opening words nor
+ * the concerns' close-ups (the owner, 23 December 2026: the Dry, flaking
+ * scalp image "is cropped below"); the header's Book Now stays.
+ */
+function useHeroInView(sectionRef: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const section = sectionRef.current;
+    const root = document.documentElement;
+    if (!section || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => root.toggleAttribute("data-in-hero", entry.isIntersecting),
+      { rootMargin: "0px 0px -45% 0px" },
+    );
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      root.removeAttribute("data-in-hero");
+    };
+  }, [sectionRef]);
+}
+
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
+  useHeroInView(sectionRef);
   const still = useReducedMotionQuery();
   const later = useAfterFirstScreen();
   const [lightMedia] = useState(prefersLightMedia);

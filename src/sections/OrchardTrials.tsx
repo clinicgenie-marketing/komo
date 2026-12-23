@@ -20,6 +20,7 @@
  * with reduced motion or without IntersectionObserver: the finished
  * composition is the default state.
  * ------------------------------------------------------------------------- */
+import { TrialName } from "@/components/TrialName";
 import { useEffect, useId, useRef } from "react";
 import { Arrow } from "@/components/Arrow";
 import { TrialCollection, useTrialReveal } from "@/components/TrialCollection";
@@ -165,7 +166,22 @@ export function OrchardTrials({ closing = true }: { closing?: boolean }) {
                 <div className="trials-proof-words">
                   {/* Labels, not headings: the section's heading follows. */}
                   <p className="trials-proof-heading">{item.heading}</p>
-                  {item.text ? <p className="trials-proof-text">{item.text}</p> : null}
+                  {item.text ? (
+                    <p className="trials-proof-text">
+                      {/* A unit number (#03-03A) never breaks at its hyphen. */}
+                      {item.text.split(/(#\d+-\w+)/).map((part, index) =>
+                        index % 2 ? (
+                          <span key={index}>
+                            {/* Phones: the unit starts the second line. */}
+                            <br className="trials-proof-break" />
+                            <span className="whitespace-nowrap">{part}</span>
+                          </span>
+                        ) : (
+                          part
+                        ),
+                      )}
+                    </p>
+                  ) : null}
                   <a
                     className="trials-proof-link"
                     {...(item.link.external
@@ -214,9 +230,7 @@ export function OrchardTrials({ closing = true }: { closing?: boolean }) {
             return (
               <>
                 <h3 className="trials-name">
-                  {nameLines[0]}
-                  <br />
-                  {nameLines[1]}
+                  <TrialName lines={nameLines} />
                 </h3>
                 <p className="trials-description">{words?.description ?? trial.description}</p>
                 {/* The offer: the trial price large, "first visit" beside

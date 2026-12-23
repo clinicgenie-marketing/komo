@@ -46,6 +46,7 @@
  * Copy: src/content/outletPages.ts. Styles: src/styles/outlet-page.css
  * (with the directory's, locations-page.css).
  * ------------------------------------------------------------------------- */
+import { TrialName } from "@/components/TrialName";
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
@@ -512,9 +513,7 @@ function Sessions({ sessions }: { sessions: OutletSessions }) {
         {(item) => (
           <>
             <h3 className="trials-name">
-              {item.nameLines[0]}
-              <br />
-              {item.nameLines[1]}
+              <TrialName lines={item.nameLines} />
             </h3>
             <p className="trials-description">{item.description}</p>
             {/* The offer, as the homepage sets it (OrchardTrials.tsx): the
