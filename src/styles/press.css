@@ -601,3 +601,20 @@ html[data-palette] .tt-visit-voices section.press {
     box-shadow: 0 48px 90px -40px rgb(0 0 0 / 0.6);
   }
 }
+
+/* The light rays (src/components/PressRays.tsx) behind the card's words:
+   the card holds them, rounded corners and all. */
+.tt-visit-voices .press-list--one .press-item {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+
+.press-rays {
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: -1;
+}
