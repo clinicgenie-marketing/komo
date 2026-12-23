@@ -2331,11 +2331,11 @@ html .tt-section.tt-lens-section .tt-lens-ground:is(div, span) img.tt-lens-groun
 /* Signature or Advanced? on the deep green (Signature's trial): the
    section's inks turned to cream, its green parts (the switch, the
    button) to cream with deep green words. */
-.tt:is(.tt--signature, .tt--advanced) {
+.tt:is(.tt--signature, .tt--advanced, .tt--waterfall, .tt--moisturising-cuticle) {
   --tt-forest: var(--green);
 }
 
-:is(.tt--signature, .tt--advanced) :is(.tt-choose, .tt-choose + .tt-answers--questions) {
+:is(.tt--signature, .tt--advanced, .tt--waterfall, .tt--moisturising-cuticle) :is(.tt-choose, .tt-choose + .tt-answers--questions) {
   --green: var(--soft-cream);
   --cream: var(--tt-forest);
   --body-text: rgb(from var(--soft-cream) r g b / 0.86);
@@ -2353,11 +2353,11 @@ html .tt-section.tt-lens-section .tt-lens-ground:is(div, span) img.tt-lens-groun
 
 /* The questions inside the green, under the comparison (the owner, 22
    December 2026): one band, a shorter step between. */
-:is(.tt--signature, .tt--advanced) .tt-choose:has(+ .tt-answers--questions) {
+:is(.tt--signature, .tt--advanced, .tt--waterfall, .tt--moisturising-cuticle) .tt-choose:has(+ .tt-answers--questions) {
   padding-bottom: clamp(40px, 6vh, 72px);
 }
 
-:is(.tt--signature, .tt--advanced) .tt-choose + .tt-answers--questions {
+:is(.tt--signature, .tt--advanced, .tt--waterfall, .tt--moisturising-cuticle) .tt-choose + .tt-answers--questions {
   /* Overlapping by a pixel: no cream seam between the two. */
   margin-top: -1px;
   padding-bottom: clamp(72px, 12vh, 140px);
@@ -2368,36 +2368,36 @@ html .tt-section.tt-lens-section .tt-lens-ground:is(div, span) img.tt-lens-groun
    answers' links in cream (they take --olive, which stays deep green), and
    a question's leaf on roll-over pale sage with its icon in the deep green,
    not cream on sage. */
-html[data-palette] :is(.tt--signature, .tt--advanced) :is(.tt-choose, .tt-choose + .tt-answers--questions) .faqa-link {
+html[data-palette] :is(.tt--signature, .tt--advanced, .tt--waterfall, .tt--moisturising-cuticle) :is(.tt-choose, .tt-choose + .tt-answers--questions) .faqa-link {
   color: var(--soft-cream);
   text-decoration-color: rgb(from var(--soft-cream) r g b / 0.55);
 }
 
 /* The comparison does not fade out as it leaves the screen: with the
    questions beneath it in one green band, half faded read as washed out. */
-:is(.tt--signature, .tt--advanced) .tt-choose > .tt-wrap {
+:is(.tt--signature, .tt--advanced, .tt--waterfall, .tt--moisturising-cuticle) .tt-choose > .tt-wrap {
   animation: none;
 }
 
 @media (hover: hover) {
-  :is(.tt--signature, .tt--advanced) .tt-answers--questions .faqa-item:not([data-open]) .faqa-toggle:hover .faqa-tile {
+  :is(.tt--signature, .tt--advanced, .tt--waterfall, .tt--moisturising-cuticle) .tt-answers--questions .faqa-item:not([data-open]) .faqa-toggle:hover .faqa-tile {
     background: var(--sage);
     color: var(--tt-forest);
   }
 }
 
-:is(.tt--signature, .tt--advanced) .tt-choose .arrange-button:hover,
-:is(.tt--signature, .tt--advanced) .tt-choose .arrange-button:focus-visible {
+:is(.tt--signature, .tt--advanced, .tt--waterfall, .tt--moisturising-cuticle) .tt-choose .arrange-button:hover,
+:is(.tt--signature, .tt--advanced, .tt--waterfall, .tt--moisturising-cuticle) .tt-choose .arrange-button:focus-visible {
   --sweep: var(--sage);
 }
 
-:is(.tt--signature, .tt--advanced) .tt-choose .arrange-button {
+:is(.tt--signature, .tt--advanced, .tt--waterfall, .tt--moisturising-cuticle) .tt-choose .arrange-button {
   color: var(--tt-forest);
 }
 
 /* The essence sentence on one line under the heading. */
 @media (min-width: 861px) {
-  :is(.tt--signature, .tt--advanced) .tt-steps-head .tt-body {
+  :is(.tt--signature, .tt--advanced, .tt--waterfall, .tt--moisturising-cuticle) .tt-steps-head .tt-body {
     max-width: none;
     white-space: nowrap;
   }

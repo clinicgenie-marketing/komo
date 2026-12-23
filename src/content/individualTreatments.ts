@@ -40,7 +40,7 @@
  */
 import { PRESS_AWARDS, type PressAward } from "@/content/press";
 import { ORCHARD_WHATSAPP } from "@/content/contact";
-import { isZh, localise } from "@/content/i18n";
+import { isZh, localise, tr } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 import { orchardTrialRequest, orchardTrials, signatureTrial } from "@/content/orchardTrials";
 import { ORCHARD_MAP_URL } from "@/content/outlets";
@@ -320,7 +320,11 @@ const HELD_CONCERNS = ["Anxiety", "Poor Sleep"];
 
 const concernsOf = (id: SessionId) => ({
   heading: "Targeted Concerns",
-  items: menuSession(id).concerns.filter((item) => !HELD_CONCERNS.includes(item)),
+  // The menu is already in Chinese on the Chinese site: hold back the
+  // translated words too.
+  items: menuSession(id).concerns.filter(
+    (item) => !HELD_CONCERNS.some((held) => item === held || item === tr(held)),
+  ),
 });
 
 const stepsOf = (id: SessionId) => ({
@@ -930,29 +934,37 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       ],
       photos: { main: { image: images.sessions.waterfallCloseup, focus: "50% 45%" } },
     },
-    steps: sessionSteps(
-      [
-        "Aromatherapy",
-        "Scalp acupressure",
-        "Double cleanse",
-        "Waterfall massage",
-        "Warm steam",
-        "Gentle blow dry",
-        "Head massage",
-        "Finishing touch",
-      ],
-      "Your therapist massages your head by hand. Ask for lighter pressure whenever you like.",
-      [
-        images.steps.waterfall.aromatherapy,
-        images.steps.waterfall.acupressure,
-        images.steps.waterfall.cleanse,
-        images.steps.waterfall.waterfall,
-        images.steps.waterfall.steam,
-        images.steps.waterfall.blowDry,
-        images.steps.waterfall.massage,
-        images.steps.waterfall.finishing,
-      ],
-    ),
+    // As Signature's trial (the owner, 23 December 2026): the Targeted
+    // Concerns a column before step 01, the sentence under the heading, the
+    // statement in quotation marks under the photographs.
+    steps: {
+      ...sessionSteps(
+        [
+          "Aromatherapy",
+          "Scalp acupressure",
+          "Double cleanse",
+          "Waterfall massage",
+          "Warm steam",
+          "Gentle blow dry",
+          "Head massage",
+          "Finishing touch",
+        ],
+        "",
+        [
+          images.steps.waterfall.aromatherapy,
+          images.steps.waterfall.acupressure,
+          images.steps.waterfall.cleanse,
+          images.steps.waterfall.waterfall,
+          images.steps.waterfall.steam,
+          images.steps.waterfall.blowDry,
+          images.steps.waterfall.massage,
+          images.steps.waterfall.finishing,
+        ],
+      ),
+      lead: "Your therapist massages your head by hand. Ask for lighter pressure whenever you like.",
+      concerns: concernsOf(WATERFALL),
+      quote: menuSession(WATERFALL).statement,
+    },
     comparison: {
       heading: "Waterfall or Meridian?",
       paragraphs: [
@@ -982,8 +994,6 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     sections: [
       "consultation",
       "steps",
-      "concerns",
-      "quote",
       "comparison",
       questions([
         {
@@ -1053,29 +1063,36 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         mobileFocus: "52% 55%",
       },
     },
-    steps: sessionSteps(
-      [
-        "Aromatherapy",
-        "Scalp acupressure",
-        "Double cleanse",
-        "Moisturising the lengths",
-        "Warm steam",
-        "Gentle blow dry",
-        "Head massage",
-        "Finishing touch",
-      ],
-      "Your therapist massages your head by hand. Ask for lighter pressure whenever you like.",
-      [
-        images.steps.waterfall.aromatherapy,
-        images.steps.waterfall.acupressure,
-        images.steps.waterfall.cleanse,
-        images.steps.waterfall.waterfall,
-        images.steps.waterfall.steam,
-        images.steps.waterfall.blowDry,
-        images.steps.waterfall.massage,
-        images.steps.waterfall.finishing,
-      ],
-    ),
+    // As Signature's trial (the owner, 23 December 2026): the Targeted
+    // Concerns a column before step 01, the sentence under the heading.
+    // No statement here (see above).
+    steps: {
+      ...sessionSteps(
+        [
+          "Aromatherapy",
+          "Scalp acupressure",
+          "Double cleanse",
+          "Moisturising the lengths",
+          "Warm steam",
+          "Gentle blow dry",
+          "Head massage",
+          "Finishing touch",
+        ],
+        "",
+        [
+          images.steps.waterfall.aromatherapy,
+          images.steps.waterfall.acupressure,
+          images.steps.waterfall.cleanse,
+          images.steps.waterfall.waterfall,
+          images.steps.waterfall.steam,
+          images.steps.waterfall.blowDry,
+          images.steps.waterfall.massage,
+          images.steps.waterfall.finishing,
+        ],
+      ),
+      lead: "Your therapist massages your head by hand. Ask for lighter pressure whenever you like.",
+      concerns: concernsOf(CUTICLE),
+    },
     sections: [
       "consultation",
       // The dry ends she notices, beside the two questions about them.
@@ -1098,8 +1115,6 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         { photo: { image: images.concerns.problemDryEnds, focus: "50% 40%" }, reverse: true },
       ),
       "steps",
-      "concerns",
-      "quote",
       questions([
         {
           heading: "Which hair treatment should I choose?",
