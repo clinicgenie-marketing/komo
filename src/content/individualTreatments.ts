@@ -1088,8 +1088,10 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     // The closer look near the end, as on every treatment page (the owner,
     // 23 December 2026); At the basin the first section. Its consultation
     // photographs swapped with Advanced's (the owner, 23 December 2026):
-    // the male guest at the scalp camera, the shared tablet photograph.
-    consultation: closerLook,
+    // the shared tablet photograph; then its own scalp-camera photograph
+    // (the owner, the same day), framed to keep the guest, the consultant
+    // and the screen.
+    consultation: closerLookWith(images.mirror.scanningMoisturising),
     // "Looking after your ends at home": the KOMO range. No price or size
     // (the guide: packaging details to be confirmed separately).
     personalisation: {
@@ -1120,14 +1122,16 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         ],
         "",
         [
+          // Its own photographs (the owner, 23 December 2026); the
+          // aromatherapy step keeps Waterfall's.
           images.steps.waterfall.aromatherapy,
-          images.steps.waterfall.acupressure,
-          images.steps.waterfall.cleanse,
-          images.steps.waterfall.waterfall,
-          images.steps.waterfall.steam,
-          images.steps.waterfall.blowDry,
-          images.steps.waterfall.massage,
-          images.steps.waterfall.finishing,
+          images.steps.cuticle.acupressure,
+          images.steps.cuticle.cleanse,
+          images.steps.cuticle.moisturising,
+          images.steps.cuticle.steam,
+          images.steps.cuticle.blowDry,
+          images.steps.cuticle.massage,
+          images.steps.cuticle.finishing,
         ],
       ),
       lead: "Your therapist massages your head by hand. Ask for lighter pressure whenever you like.",

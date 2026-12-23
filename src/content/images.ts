@@ -59,8 +59,8 @@ export const images = {
       ampoule: komo("steps/advanced/advanced-ampoule-application.jpg", "An airbrush applies an ampoule along a guest's parting as she rests with a KOMO eye pillow"),
       finishing: komo("steps/advanced/advanced-finishing-touch.jpg", "A KOMO therapist brushes a smiling guest's long waves after her session"),
     },
-    // Waterfall, and for now Moisturising Cuticle too (the owner, 23
-    // December 2026: "use these images first"; more to come).
+    // Waterfall (the owner, 23 December 2026: "use these images first");
+    // Moisturising Cuticle has its own below, all but aromatherapy.
     waterfall: {
       // Framed from its left edge, so the amber bottle stays in (the owner).
       aromatherapy: {
@@ -74,6 +74,17 @@ export const images = {
       blowDry: komo("steps/waterfall/waterfall-gentle-blow-dry.jpg", "A KOMO therapist blow-dries a seated guest's curls"),
       massage: komo("steps/waterfall/waterfall-head-massage.jpg", "A KOMO therapist cradles a guest's head as she rests with a KOMO eye pillow"),
       finishing: komo("steps/waterfall/waterfall-finishing-touch.jpg", "A KOMO therapist combs a seated guest's curls with a wooden brush"),
+    },
+    // Moisturising Cuticle's own (the owner, 23 December 2026); its
+    // aromatherapy step keeps Waterfall's (no guest in it).
+    cuticle: {
+      acupressure: komo("steps/cuticle/cuticle-scalp-acupressure.jpg", "A KOMO therapist works her fingertips through a guest's wet hair at the basin"),
+      cleanse: komo("steps/cuticle/cuticle-double-cleanse.jpg", "A KOMO therapist rinses a guest's long hair with the hand shower as she rests at the basin, eyes closed"),
+      moisturising: komo("steps/cuticle/cuticle-moisturising-lengths.jpg", "A KOMO therapist works moisturising care through the lengths of a seated guest's pinned, wet hair"),
+      steam: komo("steps/cuticle/cuticle-warm-steam.jpg", "Warm steam rises around a guest's hair at the basin beneath the KOMO water head as she rests with a KOMO eye pillow"),
+      blowDry: komo("steps/cuticle/cuticle-gentle-blow-dry.jpg", "A KOMO therapist blow-dries a seated guest's long hair before a softly lit round mirror"),
+      massage: komo("steps/cuticle/cuticle-head-massage.jpg", "A KOMO therapist presses gently at a guest's temples as she rests with a KOMO eye pillow"),
+      finishing: komo("steps/cuticle/cuticle-finishing-touch.jpg", "A KOMO therapist brushes a seated guest's long auburn hair with a wooden brush"),
     },
     signature: {
       acupressure: komo("steps/signature/signature-scalp-acupressure.jpg", "A KOMO therapist works her fingertips through a male guest's wet hair at the basin"),
@@ -264,6 +275,12 @@ export const images = {
     tabletSignature: komo(
       "scenes/time-discussion-signature.jpg",
       "A KOMO consultant shows a male guest his scalp image on a tablet, beside a tall green plant",
+    ),
+    // Moisturising Cuticle's A closer look at your scalp (the owner, 23
+    // December 2026, after the swap with Advanced).
+    scanningMoisturising: komo(
+      "scenes/scalp-consultation-moisturising.jpg",
+      "A KOMO consultant holds the scalp camera to a seated guest's long auburn hair as her scalp shows on the screen at the analysis desk",
     ),
     tabletCuticle: komo(
       "scenes/time-discussion-cuticle.jpg",

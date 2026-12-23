@@ -2540,4 +2540,18 @@ export default {
     "KOMO 顾问在平板电脑上向一位长发客人展示她的头皮影像，旁边是一株高大的绿植",
   "A KOMO consultant shows a male guest his scalp image on a tablet, beside a tall green plant":
     "KOMO 顾问在平板电脑上向一位男士客人展示他的头皮影像，旁边是一株高大的绿植",
+  "A KOMO therapist works her fingertips through a guest's wet hair at the basin":
+    "KOMO 护理师在洗头盆边以指腹轻揉宾客湿润的头发",
+  "A KOMO therapist rinses a guest's long hair with the hand shower as she rests at the basin, eyes closed":
+    "宾客闭目躺在洗头盆边，KOMO 护理师用手持花洒冲洗她的长发",
+  "A KOMO therapist works moisturising care through the lengths of a seated guest's pinned, wet hair":
+    "KOMO 护理师将保湿护理涂抹于坐着的宾客盘起的湿发发丝",
+  "Warm steam rises around a guest's hair at the basin beneath the KOMO water head as she rests with a KOMO eye pillow":
+    "宾客戴着 KOMO 眼枕躺在洗头盆边，KOMO 水疗头下温热蒸汽环绕她的头发",
+  "A KOMO therapist blow-dries a seated guest's long hair before a softly lit round mirror":
+    "KOMO 护理师在柔光圆镜前为坐着的宾客吹干长发",
+  "A KOMO therapist brushes a seated guest's long auburn hair with a wooden brush":
+    "KOMO 护理师用木梳为坐着的宾客梳理赤褐色长发",
+  "A KOMO consultant holds the scalp camera to a seated guest's long auburn hair as her scalp shows on the screen at the analysis desk":
+    "在分析台前，KOMO 顾问将头皮检测仪贴近坐着的宾客的赤褐色长发，屏幕上显示她的头皮影像",
 } as Record<string, string>;

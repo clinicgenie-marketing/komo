@@ -998,6 +998,34 @@
       ]
     ]
   },
+  "/images/scenes/scalp-consultation-moisturising.jpg": {
+    "width": 2000,
+    "height": 1125,
+    "color": "#e8e8e8",
+    "hash": "c745df60",
+    "webp": [
+      [
+        480,
+        "/media/scalp-consultation-moisturising-480.c745df60.webp"
+      ],
+      [
+        768,
+        "/media/scalp-consultation-moisturising-768.c745df60.webp"
+      ],
+      [
+        1024,
+        "/media/scalp-consultation-moisturising-1024.c745df60.webp"
+      ],
+      [
+        1440,
+        "/media/scalp-consultation-moisturising-1440.c745df60.webp"
+      ],
+      [
+        1920,
+        "/media/scalp-consultation-moisturising-1920.c745df60.webp"
+      ]
+    ]
+  },
   "/images/scenes/scalp-analysis-workstation.png": {
     "width": 1728,
     "height": 941,
@@ -3067,6 +3095,174 @@
       [
         1120,
         "/media/waterfall-finishing-touch-1120.28b85aab.webp"
+      ]
+    ]
+  },
+  "/images/steps/cuticle/cuticle-scalp-acupressure.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "752c2f68",
+    "webp": [
+      [
+        480,
+        "/media/cuticle-scalp-acupressure-480.752c2f68.webp"
+      ],
+      [
+        768,
+        "/media/cuticle-scalp-acupressure-768.752c2f68.webp"
+      ],
+      [
+        1024,
+        "/media/cuticle-scalp-acupressure-1024.752c2f68.webp"
+      ],
+      [
+        1120,
+        "/media/cuticle-scalp-acupressure-1120.752c2f68.webp"
+      ]
+    ]
+  },
+  "/images/steps/cuticle/cuticle-double-cleanse.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#885828",
+    "hash": "4bb37fa3",
+    "webp": [
+      [
+        480,
+        "/media/cuticle-double-cleanse-480.4bb37fa3.webp"
+      ],
+      [
+        768,
+        "/media/cuticle-double-cleanse-768.4bb37fa3.webp"
+      ],
+      [
+        1024,
+        "/media/cuticle-double-cleanse-1024.4bb37fa3.webp"
+      ],
+      [
+        1120,
+        "/media/cuticle-double-cleanse-1120.4bb37fa3.webp"
+      ]
+    ]
+  },
+  "/images/steps/cuticle/cuticle-moisturising-lengths.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#d8d8d8",
+    "hash": "dff3bf24",
+    "webp": [
+      [
+        480,
+        "/media/cuticle-moisturising-lengths-480.dff3bf24.webp"
+      ],
+      [
+        768,
+        "/media/cuticle-moisturising-lengths-768.dff3bf24.webp"
+      ],
+      [
+        1024,
+        "/media/cuticle-moisturising-lengths-1024.dff3bf24.webp"
+      ],
+      [
+        1120,
+        "/media/cuticle-moisturising-lengths-1120.dff3bf24.webp"
+      ]
+    ]
+  },
+  "/images/steps/cuticle/cuticle-warm-steam.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#c8b8a8",
+    "hash": "a69b9b4a",
+    "webp": [
+      [
+        480,
+        "/media/cuticle-warm-steam-480.a69b9b4a.webp"
+      ],
+      [
+        768,
+        "/media/cuticle-warm-steam-768.a69b9b4a.webp"
+      ],
+      [
+        1024,
+        "/media/cuticle-warm-steam-1024.a69b9b4a.webp"
+      ],
+      [
+        1120,
+        "/media/cuticle-warm-steam-1120.a69b9b4a.webp"
+      ]
+    ]
+  },
+  "/images/steps/cuticle/cuticle-gentle-blow-dry.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#b8a898",
+    "hash": "58c82f1d",
+    "webp": [
+      [
+        480,
+        "/media/cuticle-gentle-blow-dry-480.58c82f1d.webp"
+      ],
+      [
+        768,
+        "/media/cuticle-gentle-blow-dry-768.58c82f1d.webp"
+      ],
+      [
+        1024,
+        "/media/cuticle-gentle-blow-dry-1024.58c82f1d.webp"
+      ],
+      [
+        1120,
+        "/media/cuticle-gentle-blow-dry-1120.58c82f1d.webp"
+      ]
+    ]
+  },
+  "/images/steps/cuticle/cuticle-head-massage.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "684b960e",
+    "webp": [
+      [
+        480,
+        "/media/cuticle-head-massage-480.684b960e.webp"
+      ],
+      [
+        768,
+        "/media/cuticle-head-massage-768.684b960e.webp"
+      ],
+      [
+        1024,
+        "/media/cuticle-head-massage-1024.684b960e.webp"
+      ],
+      [
+        1120,
+        "/media/cuticle-head-massage-1120.684b960e.webp"
+      ]
+    ]
+  },
+  "/images/steps/cuticle/cuticle-finishing-touch.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#c8c8b8",
+    "hash": "b32ed73f",
+    "webp": [
+      [
+        480,
+        "/media/cuticle-finishing-touch-480.b32ed73f.webp"
+      ],
+      [
+        768,
+        "/media/cuticle-finishing-touch-768.b32ed73f.webp"
+      ],
+      [
+        1024,
+        "/media/cuticle-finishing-touch-1024.b32ed73f.webp"
+      ],
+      [
+        1120,
+        "/media/cuticle-finishing-touch-1120.b32ed73f.webp"
       ]
     ]
   }

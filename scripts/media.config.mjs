@@ -146,6 +146,7 @@ export const sources = [
   { src: "/images/scenes/time-discussion-waterfall.jpg", profile: "scene" },
   { src: "/images/scenes/time-discussion-cuticle.jpg", profile: "scene" },
   { src: "/images/scenes/time-discussion-signature.jpg", profile: "scene" },
+  { src: "/images/scenes/scalp-consultation-moisturising.jpg", profile: "scene" },
   { src: "/images/scenes/scalp-analysis-workstation.png", profile: "card" },
 
   // 02 What brings you to KOMO?: the Oil balance and Hair changes concerns,
@@ -284,4 +285,11 @@ export const sources = [
   { src: "/images/steps/waterfall/waterfall-gentle-blow-dry.jpg", profile: "scene" },
   { src: "/images/steps/waterfall/waterfall-head-massage.jpg", profile: "scene" },
   { src: "/images/steps/waterfall/waterfall-finishing-touch.jpg", profile: "scene" },
+  { src: "/images/steps/cuticle/cuticle-scalp-acupressure.jpg", profile: "scene" },
+  { src: "/images/steps/cuticle/cuticle-double-cleanse.jpg", profile: "scene" },
+  { src: "/images/steps/cuticle/cuticle-moisturising-lengths.jpg", profile: "scene" },
+  { src: "/images/steps/cuticle/cuticle-warm-steam.jpg", profile: "scene" },
+  { src: "/images/steps/cuticle/cuticle-gentle-blow-dry.jpg", profile: "scene" },
+  { src: "/images/steps/cuticle/cuticle-head-massage.jpg", profile: "scene" },
+  { src: "/images/steps/cuticle/cuticle-finishing-touch.jpg", profile: "scene" },
 ];
