@@ -269,4 +269,12 @@ export const sources = [
   { src: "/images/steps/signature/signature-head-massage.jpg", profile: "scene" },
   { src: "/images/steps/signature/signature-scalp-acupressure.jpg", profile: "scene" },
   { src: "/images/steps/signature/signature-scalp-essence.jpg", profile: "scene" },
+  { src: "/images/steps/waterfall/waterfall-aromatherapy.jpg", profile: "scene" },
+  { src: "/images/steps/waterfall/waterfall-scalp-acupressure.jpg", profile: "scene" },
+  { src: "/images/steps/waterfall/waterfall-double-cleanse.jpg", profile: "scene" },
+  { src: "/images/steps/waterfall/waterfall-waterfall-massage.jpg", profile: "scene" },
+  { src: "/images/steps/waterfall/waterfall-warm-steam.jpg", profile: "scene" },
+  { src: "/images/steps/waterfall/waterfall-gentle-blow-dry.jpg", profile: "scene" },
+  { src: "/images/steps/waterfall/waterfall-head-massage.jpg", profile: "scene" },
+  { src: "/images/steps/waterfall/waterfall-finishing-touch.jpg", profile: "scene" },
 ];

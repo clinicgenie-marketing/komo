@@ -942,6 +942,16 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         "Finishing touch",
       ],
       "Your therapist massages your head by hand. Ask for lighter pressure whenever you like.",
+      [
+        images.steps.waterfall.aromatherapy,
+        images.steps.waterfall.acupressure,
+        images.steps.waterfall.cleanse,
+        images.steps.waterfall.waterfall,
+        images.steps.waterfall.steam,
+        images.steps.waterfall.blowDry,
+        images.steps.waterfall.massage,
+        images.steps.waterfall.finishing,
+      ],
     ),
     comparison: {
       heading: "Waterfall or Meridian?",
@@ -1055,6 +1065,16 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         "Finishing touch",
       ],
       "Your therapist massages your head by hand. Ask for lighter pressure whenever you like.",
+      [
+        images.steps.waterfall.aromatherapy,
+        images.steps.waterfall.acupressure,
+        images.steps.waterfall.cleanse,
+        images.steps.waterfall.waterfall,
+        images.steps.waterfall.steam,
+        images.steps.waterfall.blowDry,
+        images.steps.waterfall.massage,
+        images.steps.waterfall.finishing,
+      ],
     ),
     sections: [
       "consultation",

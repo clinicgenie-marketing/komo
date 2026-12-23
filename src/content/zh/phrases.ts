@@ -2512,4 +2512,20 @@ export default {
     "上个月",
   "Next month":
     "下个月",
+  "A KOMO therapist warms a few drops of aromatherapy oil between her palms, an amber dropper bottle beside her":
+    "KOMO 护理师在掌心温热几滴芳疗精油，身旁放着琥珀色滴管瓶",
+  "A KOMO therapist works her fingertips through a guest's curls at the basin":
+    "KOMO 护理师在洗头盆边以指腹按压客人的卷发头皮",
+  "A KOMO therapist rinses a guest's curls with the hand shower at the basin":
+    "KOMO 护理师在洗头盆边用花洒冲洗客人的卷发",
+  "Water falls from the KOMO waterfall head onto a guest's curls as a therapist holds a white device to her hair":
+    "KOMO 瀑布花洒的水流落在客人的卷发上，护理师手持白色仪器贴近她的头发",
+  "Warm steam rises around a guest's hair at the basin as she rests with a KOMO eye pillow":
+    "客人戴着 KOMO 眼枕在洗头盆边休息，温热蒸汽环绕她的头发",
+  "A KOMO therapist blow-dries a seated guest's curls":
+    "KOMO 护理师为坐着的客人吹干卷发",
+  "A KOMO therapist cradles a guest's head as she rests with a KOMO eye pillow":
+    "客人戴着 KOMO 眼枕休息，KOMO 护理师双手轻托她的头部",
+  "A KOMO therapist combs a seated guest's curls with a wooden brush":
+    "KOMO 护理师用木梳为坐着的客人梳理卷发",
 } as Record<string, string>;

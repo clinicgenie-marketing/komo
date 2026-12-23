@@ -2757,5 +2757,197 @@
         "/media/signature-scalp-essence-1120.74cd0d92.webp"
       ]
     ]
+  },
+  "/images/steps/waterfall/waterfall-aromatherapy.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "40b58c9e",
+    "webp": [
+      [
+        480,
+        "/media/waterfall-aromatherapy-480.40b58c9e.webp"
+      ],
+      [
+        768,
+        "/media/waterfall-aromatherapy-768.40b58c9e.webp"
+      ],
+      [
+        1024,
+        "/media/waterfall-aromatherapy-1024.40b58c9e.webp"
+      ],
+      [
+        1120,
+        "/media/waterfall-aromatherapy-1120.40b58c9e.webp"
+      ]
+    ]
+  },
+  "/images/steps/waterfall/waterfall-scalp-acupressure.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "9d45581b",
+    "webp": [
+      [
+        480,
+        "/media/waterfall-scalp-acupressure-480.9d45581b.webp"
+      ],
+      [
+        768,
+        "/media/waterfall-scalp-acupressure-768.9d45581b.webp"
+      ],
+      [
+        1024,
+        "/media/waterfall-scalp-acupressure-1024.9d45581b.webp"
+      ],
+      [
+        1120,
+        "/media/waterfall-scalp-acupressure-1120.9d45581b.webp"
+      ]
+    ]
+  },
+  "/images/steps/waterfall/waterfall-double-cleanse.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#885828",
+    "hash": "a5156982",
+    "webp": [
+      [
+        480,
+        "/media/waterfall-double-cleanse-480.a5156982.webp"
+      ],
+      [
+        768,
+        "/media/waterfall-double-cleanse-768.a5156982.webp"
+      ],
+      [
+        1024,
+        "/media/waterfall-double-cleanse-1024.a5156982.webp"
+      ],
+      [
+        1120,
+        "/media/waterfall-double-cleanse-1120.a5156982.webp"
+      ]
+    ]
+  },
+  "/images/steps/waterfall/waterfall-waterfall-massage.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "c50018fc",
+    "webp": [
+      [
+        480,
+        "/media/waterfall-waterfall-massage-480.c50018fc.webp"
+      ],
+      [
+        768,
+        "/media/waterfall-waterfall-massage-768.c50018fc.webp"
+      ],
+      [
+        1024,
+        "/media/waterfall-waterfall-massage-1024.c50018fc.webp"
+      ],
+      [
+        1120,
+        "/media/waterfall-waterfall-massage-1120.c50018fc.webp"
+      ]
+    ]
+  },
+  "/images/steps/waterfall/waterfall-warm-steam.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#a88868",
+    "hash": "815a63ce",
+    "webp": [
+      [
+        480,
+        "/media/waterfall-warm-steam-480.815a63ce.webp"
+      ],
+      [
+        768,
+        "/media/waterfall-warm-steam-768.815a63ce.webp"
+      ],
+      [
+        1024,
+        "/media/waterfall-warm-steam-1024.815a63ce.webp"
+      ],
+      [
+        1120,
+        "/media/waterfall-warm-steam-1120.815a63ce.webp"
+      ]
+    ]
+  },
+  "/images/steps/waterfall/waterfall-gentle-blow-dry.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "0f543909",
+    "webp": [
+      [
+        480,
+        "/media/waterfall-gentle-blow-dry-480.0f543909.webp"
+      ],
+      [
+        768,
+        "/media/waterfall-gentle-blow-dry-768.0f543909.webp"
+      ],
+      [
+        1024,
+        "/media/waterfall-gentle-blow-dry-1024.0f543909.webp"
+      ],
+      [
+        1120,
+        "/media/waterfall-gentle-blow-dry-1120.0f543909.webp"
+      ]
+    ]
+  },
+  "/images/steps/waterfall/waterfall-head-massage.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#b8a888",
+    "hash": "0d6c55a8",
+    "webp": [
+      [
+        480,
+        "/media/waterfall-head-massage-480.0d6c55a8.webp"
+      ],
+      [
+        768,
+        "/media/waterfall-head-massage-768.0d6c55a8.webp"
+      ],
+      [
+        1024,
+        "/media/waterfall-head-massage-1024.0d6c55a8.webp"
+      ],
+      [
+        1120,
+        "/media/waterfall-head-massage-1120.0d6c55a8.webp"
+      ]
+    ]
+  },
+  "/images/steps/waterfall/waterfall-finishing-touch.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#080808",
+    "hash": "28b85aab",
+    "webp": [
+      [
+        480,
+        "/media/waterfall-finishing-touch-480.28b85aab.webp"
+      ],
+      [
+        768,
+        "/media/waterfall-finishing-touch-768.28b85aab.webp"
+      ],
+      [
+        1024,
+        "/media/waterfall-finishing-touch-1024.28b85aab.webp"
+      ],
+      [
+        1120,
+        "/media/waterfall-finishing-touch-1120.28b85aab.webp"
+      ]
+    ]
   }
 }

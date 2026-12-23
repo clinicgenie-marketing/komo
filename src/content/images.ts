@@ -56,6 +56,18 @@ export const images = {
       ampoule: komo("steps/advanced/advanced-ampoule-application.jpg", "An airbrush applies an ampoule along a guest's parting as she rests with a KOMO eye pillow"),
       finishing: komo("steps/advanced/advanced-finishing-touch.jpg", "A KOMO therapist brushes a smiling guest's long waves after her session"),
     },
+    // Waterfall, and for now Moisturising Cuticle too (the owner, 23
+    // December 2026: "use these images first"; more to come).
+    waterfall: {
+      aromatherapy: komo("steps/waterfall/waterfall-aromatherapy.jpg", "A KOMO therapist warms a few drops of aromatherapy oil between her palms, an amber dropper bottle beside her"),
+      acupressure: komo("steps/waterfall/waterfall-scalp-acupressure.jpg", "A KOMO therapist works her fingertips through a guest's curls at the basin"),
+      cleanse: komo("steps/waterfall/waterfall-double-cleanse.jpg", "A KOMO therapist rinses a guest's curls with the hand shower at the basin"),
+      waterfall: komo("steps/waterfall/waterfall-waterfall-massage.jpg", "Water falls from the KOMO waterfall head onto a guest's curls as a therapist holds a white device to her hair"),
+      steam: komo("steps/waterfall/waterfall-warm-steam.jpg", "Warm steam rises around a guest's hair at the basin as she rests with a KOMO eye pillow"),
+      blowDry: komo("steps/waterfall/waterfall-gentle-blow-dry.jpg", "A KOMO therapist blow-dries a seated guest's curls"),
+      massage: komo("steps/waterfall/waterfall-head-massage.jpg", "A KOMO therapist cradles a guest's head as she rests with a KOMO eye pillow"),
+      finishing: komo("steps/waterfall/waterfall-finishing-touch.jpg", "A KOMO therapist combs a seated guest's curls with a wooden brush"),
+    },
     signature: {
       acupressure: komo("steps/signature/signature-scalp-acupressure.jpg", "A KOMO therapist works her fingertips through a male guest's wet hair at the basin"),
       cleanse: komo("steps/signature/signature-double-cleanse.jpg", "Water runs from the shower head over a male guest's hair at the basin"),
