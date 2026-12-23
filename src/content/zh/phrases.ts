@@ -2538,4 +2538,6 @@ export default {
     "KOMO 顾问在平板电脑上向一位卷发客人展示她的头皮影像，旁边是一株高大的绿植",
   "A KOMO consultant shows a long-haired guest her scalp image on a tablet, beside a tall green plant":
     "KOMO 顾问在平板电脑上向一位长发客人展示她的头皮影像，旁边是一株高大的绿植",
+  "A KOMO consultant shows a male guest his scalp image on a tablet, beside a tall green plant":
+    "KOMO 顾问在平板电脑上向一位男士客人展示他的头皮影像，旁边是一株高大的绿植",
 } as Record<string, string>;

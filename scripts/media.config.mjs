@@ -145,6 +145,7 @@ export const sources = [
   { src: "/images/scenes/scalp-consultation-cuticle.jpg", profile: "scene" },
   { src: "/images/scenes/time-discussion-waterfall.jpg", profile: "scene" },
   { src: "/images/scenes/time-discussion-cuticle.jpg", profile: "scene" },
+  { src: "/images/scenes/time-discussion-signature.jpg", profile: "scene" },
   { src: "/images/scenes/scalp-analysis-workstation.png", profile: "card" },
 
   // 02 What brings you to KOMO?: the Oil balance and Hair changes concerns,

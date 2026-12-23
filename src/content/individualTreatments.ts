@@ -862,6 +862,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       quote: menuSession(SIGNATURE).statement,
     },
     timeWithConsultation: true,
+    timePhoto: images.mirror.tabletSignature,
 
     comparison: {
       heading: "Signature or Advanced?",

@@ -260,6 +260,11 @@ export const images = {
       "scenes/time-discussion-waterfall.jpg",
       "A KOMO consultant shows a curly-haired guest her scalp image on a tablet, beside a tall green plant",
     ),
+    // Signature's (the owner, 23 December 2026): the male guest.
+    tabletSignature: komo(
+      "scenes/time-discussion-signature.jpg",
+      "A KOMO consultant shows a male guest his scalp image on a tablet, beside a tall green plant",
+    ),
     tabletCuticle: komo(
       "scenes/time-discussion-cuticle.jpg",
       "A KOMO consultant shows a long-haired guest her scalp image on a tablet, beside a tall green plant",

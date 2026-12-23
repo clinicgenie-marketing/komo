@@ -974,6 +974,30 @@
       ]
     ]
   },
+  "/images/scenes/time-discussion-signature.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#e8e8e8",
+    "hash": "0a1848b0",
+    "webp": [
+      [
+        480,
+        "/media/time-discussion-signature-480.0a1848b0.webp"
+      ],
+      [
+        768,
+        "/media/time-discussion-signature-768.0a1848b0.webp"
+      ],
+      [
+        1024,
+        "/media/time-discussion-signature-1024.0a1848b0.webp"
+      ],
+      [
+        1120,
+        "/media/time-discussion-signature-1120.0a1848b0.webp"
+      ]
+    ]
+  },
   "/images/scenes/scalp-analysis-workstation.png": {
     "width": 1728,
     "height": 941,
