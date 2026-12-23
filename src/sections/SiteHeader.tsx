@@ -449,7 +449,7 @@ function ActionBar() {
         </a>
       ) : null}
       <a
-        className="action-bar-item action-bar-item--book"
+        className="action-bar-item"
         aria-label={HEADER_CTA}
         title={HEADER_CTA}
         {...sharedLinkProps(HEADER_CTA_HREF)}

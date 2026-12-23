@@ -179,8 +179,19 @@ html[data-palette="ivory"] .hero.is-still .hero-third {
   background: var(--ivory);
 }
 
+/* Wide screens: the photograph's leaves hang over the upper left, behind
+   "The KOMO approach" (the owner, 23 December 2026: "the leaf make it
+   smaller and fade, its hindering the title"); a soft veil of the same
+   ivory fades them there. Portrait screens and phones set their own below. */
 html[data-palette="ivory"] .hero-shade {
-  background: radial-gradient(
+  background:
+    radial-gradient(
+      ellipse 58% 64% at 16% 6%,
+      rgb(from var(--warm-ivory) r g b / 0.86) 0%,
+      rgb(from var(--warm-ivory) r g b / 0.62) 50%,
+      rgb(from var(--warm-ivory) r g b / 0) 100%
+    ),
+    radial-gradient(
     ellipse 60% 80% at 0% 66%,
     rgb(from var(--warm-ivory) r g b / 0.62) 0%,
     rgb(from var(--warm-ivory) r g b / 0.4) 42%,

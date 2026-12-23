@@ -10912,7 +10912,9 @@ html[data-closing] .site-footer.site-footer {
     white-space: nowrap;
   }
 
-  /* Round, icon only (its words stay for screen readers). */
+  /* Round, icon only (its words stay for screen readers), at the right
+     near the photograph's lower edge (the owner, 23 December 2026: "sound
+     button put it below, near the edge of the bottom of image"). */
   .hero .hero-sound {
     height: 44px;
     justify-content: center;
@@ -10920,6 +10922,7 @@ html[data-closing] .site-footer.site-footer {
     min-height: 44px;
     padding: 0;
     right: var(--pad);
+    top: calc(var(--hero-photo-h) - 44px - 18px + var(--hero-rise, 0px));
     width: 44px;
   }
 
@@ -10936,13 +10939,14 @@ html[data-closing] .site-footer.site-footer {
 /* ---------------------------------------------------------------------------
  * Phones: the action dock (the owner, 23 December 2026: first "bottom bar
  * ... like wix style", then "remove the texts, have icon only, not full
- * width, but rounded rectangle glass behind"). WhatsApp, Call, Book Now
- * (a calendar, on a filled Deep Forest tile) and, once the visitor has
- * scrolled, Back to top: four icon buttons on one rounded rectangle of
- * Warm Cream glass, floating at the bottom right. It replaces the round
+ * width, but rounded rectangle glass behind"; then "do not make booking
+ * special, make all consistent, centralise, background more transparent").
+ * WhatsApp, Call, Book Now (a calendar) and, once the visitor has
+ * scrolled, Back to top: four alike icon keys on one rounded rectangle of
+ * clear Warm Cream glass, centred at the foot of the screen. It replaces the round
  * icons pinned there before (.float-contact, no longer drawn). Back to
  * top (BackToTop.tsx) is its own button, placed in the dock's last slot;
- * the dock widens to the left to make room for it. The page keeps room at
+ * the dock widens, about its middle, to make room for it. The page keeps room at
  * its foot, so the footer's last line is never under it.
  * ------------------------------------------------------------------------- */
 .action-bar {
@@ -10966,8 +10970,8 @@ html[data-closing] .site-footer.site-footer {
   .action-bar {
     -webkit-backdrop-filter: blur(22px) saturate(160%);
     backdrop-filter: blur(22px) saturate(160%);
-    background: rgb(from var(--soft-cream, #fdf8ee) r g b / 0.6);
-    border: 1px solid rgb(255 255 255 / 0.6);
+    background: rgb(from var(--soft-cream, #fdf8ee) r g b / 0.22);
+    border: 1px solid rgb(255 255 255 / 0.55);
     border-radius: 18px;
     bottom: calc(var(--dock-edge) + env(safe-area-inset-bottom));
     box-shadow:
@@ -10976,8 +10980,10 @@ html[data-closing] .site-footer.site-footer {
     display: flex;
     gap: var(--dock-gap);
     padding: var(--dock-pad);
+    /* Centred at the foot of the screen (the owner, 23 December 2026). */
+    left: 50%;
     position: fixed;
-    right: var(--dock-edge);
+    transform: translateX(-50%);
     transition:
       opacity 0.3s ease,
       padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -10993,8 +10999,11 @@ html[data-closing] .site-footer.site-footer {
     padding-right: calc(var(--dock-pad) + var(--dock-gap) + var(--dock-key));
   }
 
+  /* Each key a soft light tile on the clear glass, so the icons read over
+     the deep green sections as over the ivory ones. */
   .action-bar-item {
     align-items: center;
+    background: rgb(from var(--soft-cream, #fdf8ee) r g b / 0.62);
     border-radius: 12px;
     color: var(--green);
     display: flex;
@@ -11015,19 +11024,14 @@ html[data-closing] .site-footer.site-footer {
     width: 22px;
   }
 
-  .action-bar-item--book {
-    background: var(--green);
-    color: var(--soft-cream, #fdf8ee);
-  }
-
   .action-bar-item:focus-visible {
     outline: 2px solid var(--green);
     outline-offset: 2px;
   }
 
   @media (hover: hover) {
-    .action-bar-item:not(.action-bar-item--book):hover {
-      background: rgb(from var(--green) r g b / 0.07);
+    .action-bar-item:hover {
+      background: rgb(from var(--soft-cream, #fdf8ee) r g b / 0.85);
     }
   }
 
@@ -11041,20 +11045,24 @@ html[data-closing] .site-footer.site-footer {
   .back-to-top {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    background: transparent;
+    background: rgb(from var(--soft-cream, #fdf8ee) r g b / 0.62);
     border: 0;
     border-radius: 12px;
     bottom: calc(var(--dock-edge) + env(safe-area-inset-bottom) + var(--dock-pad) + 1px);
     box-shadow: none;
     height: var(--dock-key);
-    right: calc(var(--dock-edge) + var(--dock-pad) + 1px);
+    /* The last slot of the centred dock, four keys wide once it shows:
+       half the dock's width right of the middle, less its border, its
+       padding and the key itself. */
+    left: calc(50% + 2 * var(--dock-key) + 1.5 * var(--dock-gap) + var(--dock-pad) + 1px - var(--dock-pad) - 1px - var(--dock-key));
+    right: auto;
     width: var(--dock-key);
     /* Above the dock (39). */
     z-index: 40;
   }
 
   .back-to-top:hover {
-    background: rgb(from var(--green) r g b / 0.07);
+    background: rgb(from var(--soft-cream, #fdf8ee) r g b / 0.85);
   }
 
   /* While the hero holds the screen (data-in-hero, Hero.tsx) the dock and
@@ -11064,7 +11072,7 @@ html[data-closing] .site-footer.site-footer {
   html[data-in-hero] .action-bar {
     opacity: 0;
     pointer-events: none;
-    transform: translateY(16px);
+    transform: translate(-50%, 16px);
     visibility: hidden;
   }
 
@@ -11106,8 +11114,13 @@ html[data-closing] .site-footer.site-footer {
    photographs show nearly whole, and the open stage's words sit just
    beneath it, clear of the action bar at the foot. ---- */
 @media (max-width: 600px) and (min-height: 560px) {
+  /* The held view only as tall as what it holds (then: "the images can be
+     taller 20 percent more, also pull up the next section, the gap too
+     wide"): the section after it follows the words directly when the
+     hold ends, not a screen's foot later. */
   .care:not([data-still]) .care-view {
-    padding-bottom: calc(var(--action-bar-h, 72px) + 12px);
+    height: auto;
+    padding-bottom: 32px;
   }
 
   .care:not([data-still]) .care-stage {
@@ -11115,8 +11128,161 @@ html[data-closing] .site-footer.site-footer {
     grid-template-rows: auto auto auto;
   }
 
+  /* 5:4, a fifth taller than the 3:2 band. */
   .care:not([data-still]) .care-figure {
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 5 / 4;
     height: auto;
+  }
+}
+
+/* ---- Phones (the owner, 23 December 2026: "the 2 section background
+   should blend", What have you noticed lately? into The KOMO experience):
+   the concerns' foot settles into the next section's warm ivory over a
+   long, fixed stretch at every screen height, and the soft glow behind the
+   words stays clear of it. ---- */
+@media (max-width: 600px) {
+  .concerns-ivory::after {
+    background:
+      radial-gradient(
+        70% 46% at 50% 44%,
+        color-mix(in srgb, var(--soft-cream, var(--cream)) 58%, transparent) 0,
+        color-mix(in srgb, var(--soft-cream, var(--cream)) 30%, transparent) 55%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to top,
+        var(--concerns-foot, var(--warm-ivory)) 0,
+        rgb(from var(--concerns-foot, var(--warm-ivory)) r g b / 0.6) 120px,
+        transparent 300px
+      );
+  }
+}
+
+/* ---- Phones: What's in the bottle? (the owner, 23 December 2026: "move
+   up the 3 icons below, remove all dots on the products, explore products
+   link goes up before the 3 icons. the 3 icons will become tab, [wash
+   first, with listed related products below]"). The photograph keeps no
+   circles, lines or cards; beneath it the range's link, then Wash, Care
+   and Nourish as tabs, the open one's products listed under them
+   (SessionsAndRange.tsx). Wider screens are unchanged. ---- */
+.range-tabs {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .range-stage .range-spots,
+  .range-stage .range-list,
+  .range > .range-cards {
+    display: none !important;
+  }
+
+  /* No care chosen: the stage need only hold until the photograph has
+     arrived (its entry ends a quarter screen into the hold). */
+  .journey.is-scrubbed:not([data-sessions]) .range-pin {
+    height: 160svh;
+  }
+
+  .range-tabs {
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    padding: 0 var(--pad) clamp(48px, 9vh, 72px);
+  }
+
+  /* The range's link first, centred above the tabs. */
+  .range-tabs > .range-link {
+    align-self: center;
+    margin-bottom: 20px;
+  }
+
+  .range-tablist {
+    align-self: stretch;
+    background: rgb(from var(--soft-cream, #fdf8ee) r g b / 0.55);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    border-radius: 20px;
+    display: grid;
+    gap: 4px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 5px;
+  }
+
+  .range-tab {
+    align-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 15px;
+    color: var(--accent-eucalyptus, #63725e);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-height: 44px;
+    padding: 12px 4px 11px;
+    text-align: center;
+    transition:
+      background 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease,
+      color 0.35s ease;
+  }
+
+  .range-tab svg {
+    height: 22px;
+    margin-bottom: 3px;
+    width: 22px;
+  }
+
+  .range-tab-name {
+    font-family: "Manrope", sans-serif;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  .range-tab-note {
+    font-size: 11.5px;
+    line-height: 1.3;
+    opacity: 0.85;
+  }
+
+  .range-tab[aria-selected="true"] {
+    background: rgb(255 255 255 / 0.9);
+    border-color: rgb(255 255 255 / 0.95);
+    box-shadow: 0 6px 18px rgb(from var(--green) r g b / 0.08);
+    color: var(--green);
+  }
+
+  .range-tab:focus-visible {
+    outline: 2px solid var(--focus-bronze, var(--green));
+    outline-offset: 2px;
+  }
+
+  .range-tab-panel {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .range-tab-panel .range-card {
+    --card-em: 16px;
+    animation: range-tab-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .range-tab-panel .range-card:nth-child(2) { animation-delay: 0.05s; }
+  .range-tab-panel .range-card:nth-child(3) { animation-delay: 0.1s; }
+  .range-tab-panel .range-card:nth-child(4) { animation-delay: 0.15s; }
+  .range-tab-panel .range-card:nth-child(5) { animation-delay: 0.2s; }
+  .range-tab-panel .range-card:nth-child(n + 6) { animation-delay: 0.25s; }
+}
+
+@keyframes range-tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .range-tab-panel .range-card {
+    animation: none;
   }
 }

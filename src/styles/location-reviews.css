@@ -220,3 +220,11 @@
     white-space: nowrap;
   }
 }
+
+/* ---- Whiter cards (the owner, 23 December 2026: "can the background of
+   the box be whiter, [across all other page as well] even in mobile"): the
+   outlet cards stand out from the warm ground as near-white panels on
+   every page and at every width. ---- */
+html .lr .review-card.lr-card {
+  background: rgb(255 255 255 / 0.82);
+}

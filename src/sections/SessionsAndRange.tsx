@@ -193,7 +193,10 @@ const SWEEP_REST_MS = 1700;
     (the price list's own summary). Used where the full text has no room. */
 const shortLine = (text: string) => {
   const end = text.indexOf(". ");
-  return end < 0 ? text : text.slice(0, end + 1);
+  if (end >= 0) return text.slice(0, end + 1);
+  // The Chinese site: the first sentence ends at its full stop.
+  const stop = text.indexOf("。");
+  return stop < 0 || stop === text.length - 1 ? text : text.slice(0, stop + 1);
 };
 
 const cards = CARD_ORDER.flatMap((slug) => {
@@ -230,10 +233,13 @@ export function SessionsAndRange() {
   const rangeRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const dockRef = useRef<HTMLDivElement>(null);
+  const rangeTabsId = useId();
   /** The category the visitor has chosen in the dock, if any: its products
       are highlighted and the others step back to half strength. Choosing it
       again clears it. */
   const [category, setCategory] = useState<RangeCategory | null>(null);
+  /** Phones: the category tab open beneath the photograph (Wash first). */
+  const [tab, setTab] = useState<RangeCategory>("wash");
   const stillRef = useRef(still);
   stillRef.current = still;
 
@@ -1105,6 +1111,75 @@ export function SessionsAndRange() {
         {/* Narrower screens: every product's card beneath the photograph,
             in the page's normal flow. */}
         <div className="range-cards">{cards.map((item) => productCard(item, false))}</div>
+        {/* Phones (the owner, 23 December 2026): no circles on the
+            photograph; Wash, Care and Nourish become tabs, Wash open first,
+            each with its products listed beneath (index.css shows this
+            only on phones). */}
+        <div className="range-tabs">
+          <a className="session-detail-link range-link" {...linkProps(RANGE_WORDS.link.href)}>
+            {RANGE_WORDS.link.label} <Arrow />
+          </a>
+          <div className="range-tablist" role="tablist" aria-label={productRange.listLabel}>
+            {rangeCategories.map((item, index) => {
+              const id = item.id as RangeCategory;
+              const { icon: Icon, note } = CATEGORY_DOCK[id];
+              const chosen = tab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  className="range-tab"
+                  id={`${rangeTabsId}-tab-${id}`}
+                  aria-selected={chosen}
+                  aria-controls={`${rangeTabsId}-panel`}
+                  tabIndex={chosen ? 0 : -1}
+                  onClick={() => setTab(id)}
+                  onKeyDown={(event) => {
+                    const step =
+                      event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+                    if (!step) return;
+                    event.preventDefault();
+                    const count = rangeCategories.length;
+                    const next = rangeCategories[(index + step + count) % count]!.id as RangeCategory;
+                    setTab(next);
+                    document.getElementById(`${rangeTabsId}-tab-${next}`)?.focus();
+                  }}
+                >
+                  <Icon aria-hidden="true" strokeWidth={1.5} />
+                  <span className="range-tab-name">{item.name}</span>
+                  <span className="range-tab-note">{note}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div
+            key={tab}
+            className="range-tab-panel"
+            role="tabpanel"
+            id={`${rangeTabsId}-panel`}
+            aria-labelledby={`${rangeTabsId}-tab-${tab}`}
+          >
+            {rangeProducts
+              .filter((item) => item.category === tab)
+              .map((item) => (
+                <a
+                  key={item.slug}
+                  className="range-card range-tab-card"
+                  {...(isBuilt(item.href) && isLive(item.href)
+                    ? { href: item.href }
+                    : linkProps(RANGE_WORDS.link.href))}
+                >
+                  <span className="range-card-name">{item.name}</span>
+                  <span className="range-card-body">{shortLine(item.description)}</span>
+                  <span className="range-card-go">
+                    <span className="sr-only">{ui.viewProduct}</span>
+                    <Arrow />
+                  </span>
+                </a>
+              ))}
+          </div>
+        </div>
       </section>
     </div>
   );
