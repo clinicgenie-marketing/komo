@@ -10816,3 +10816,34 @@ html[data-closing] .site-footer.site-footer {
   outline: 2px solid var(--soft-cream, var(--cream));
   outline-offset: 3px;
 }
+
+/* Page heroes (the owner, 23 December 2026): the small label above the big
+   title moved down by exactly its own height (one line), closer to the
+   title; nothing else moves. Chinese characters fill their line to the
+   top, with none of the room above English capitals: half the move there
+   (the owner). */
+@media (min-width: 761px) {
+  .abt-eyebrow:has(+ .abt-hero-title),
+  .fvi-eyebrow:has(+ .fvi-title),
+  .page-hero .hero-eyebrow:has(+ .page-hero-title) {
+    --eyebrow-drop: 1lh;
+    translate: 0 var(--eyebrow-drop);
+  }
+
+  /* The home hero's label is moved by its arrival animation (GSAP owns
+     its transform and clears translate): the same move by its margins. */
+  .hero-copy > .hero-eyebrow:has(+ .hero-title) {
+    --eyebrow-drop: 1lh;
+    margin-bottom: calc(-1 * var(--eyebrow-drop));
+    margin-top: var(--eyebrow-drop);
+  }
+
+  :lang(zh) :is(
+    .hero-copy > .hero-eyebrow:has(+ .hero-title),
+    .abt-eyebrow:has(+ .abt-hero-title),
+    .fvi-eyebrow:has(+ .fvi-title),
+    .page-hero .hero-eyebrow:has(+ .page-hero-title)
+  ) {
+    --eyebrow-drop: 0.5lh;
+  }
+}
