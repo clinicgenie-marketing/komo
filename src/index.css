@@ -10933,22 +10933,176 @@ html[data-closing] .site-footer.site-footer {
   }
 }
 
-/* Phones: while the hero holds the screen (data-in-hero, Hero.tsx), the
-   pinned WhatsApp, call and Back to top buttons step aside, so they cover
-   neither the opening words nor the concerns' close-ups. */
-.float-contact {
-  transition:
-    opacity 0.3s,
-    transform 0.3s,
-    visibility 0.3s;
+/* ---------------------------------------------------------------------------
+ * Phones: the action bar (the owner, 23 December 2026: "bottom bar ... like
+ * wix style"). WhatsApp, Call and Book Now along the foot of the screen in
+ * three equal cells, on Warm Cream glass with a hairline above; Book Now
+ * the filled Deep Forest cell. It replaces the round icons pinned at the
+ * bottom right (.float-contact, no longer drawn); Back to top sits just
+ * above it at the right. The page keeps its height clear at the foot, so
+ * the footer's last line is never under it.
+ * ------------------------------------------------------------------------- */
+.action-bar {
+  display: none;
 }
 
 @media (max-width: 720px) {
-  html[data-in-hero] :is(.float-contact, .back-to-top) {
+  :root {
+    --action-bar-h: 60px;
+  }
+
+  body {
+    padding-bottom: calc(var(--action-bar-h) + env(safe-area-inset-bottom));
+  }
+
+  .action-bar {
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    background: rgb(from var(--soft-cream, #fdf8ee) r g b / 0.92);
+    border-top: 1px solid rgb(from var(--green) r g b / 0.12);
+    bottom: 0;
+    box-shadow: 0 -10px 28px rgb(from var(--green) r g b / 0.08);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.7fr;
+    left: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    position: fixed;
+    right: 0;
+    transition:
+      opacity 0.3s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.35s;
+    /* Beneath the header (50) and the section handovers (40 and up), as
+       Back to top. */
+    z-index: 39;
+  }
+
+  .action-bar-item {
+    align-items: center;
+    color: var(--green);
+    display: flex;
+    font-size: 14px;
+    font-weight: 500;
+    gap: 8px;
+    height: var(--action-bar-h);
+    justify-content: center;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .action-bar-item + .action-bar-item:not(.action-bar-item--book) {
+    border-left: 1px solid rgb(from var(--green) r g b / 0.12);
+  }
+
+  .action-bar-item svg {
+    flex: none;
+    height: 20px;
+    width: 20px;
+  }
+
+  /* WhatsApp and Call: the icon above a small label. */
+  .action-bar-item:not(.action-bar-item--book) {
+    flex-direction: column;
+    font-size: 11px;
+    gap: 4px;
+    letter-spacing: 0.04em;
+    min-width: 0;
+  }
+
+  .action-bar-item--whatsapp svg {
+    color: #25d366;
+  }
+
+  .action-bar-item--book {
+    background: var(--green);
+    color: var(--soft-cream, #fdf8ee);
+  }
+
+  .action-bar-item--book svg {
+    height: 17px;
+    width: 17px;
+  }
+
+  .action-bar-item:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: -4px;
+  }
+
+  .action-bar-item--book:focus-visible {
+    outline-color: var(--soft-cream, #fdf8ee);
+  }
+
+  @media (hover: hover) {
+    .action-bar-item:not(.action-bar-item--book):hover {
+      background: rgb(from var(--green) r g b / 0.06);
+    }
+  }
+
+  /* The round icons it replaces. */
+  .float-contact {
+    display: none;
+  }
+
+  /* Back to top: the bar's fourth cell, a narrow square at its right
+     end, once the visitor has scrolled (data-shown, BackToTop.tsx); the
+     three actions make room for it. Nothing floats over the page. */
+  .action-bar {
+    transition:
+      opacity 0.3s ease,
+      padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.35s;
+  }
+
+  body:has(.back-to-top[data-shown]) .action-bar {
+    padding-right: var(--action-bar-h);
+  }
+
+  .back-to-top {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: transparent;
+    border: 0;
+    border-left: 1px solid rgb(from var(--green) r g b / 0.12);
+    border-radius: 0;
+    bottom: env(safe-area-inset-bottom);
+    box-shadow: none;
+    height: var(--action-bar-h);
+    right: 0;
+    transform: none;
+    width: var(--action-bar-h);
+    /* Above the bar (39). */
+    z-index: 40;
+  }
+
+  .back-to-top:hover {
+    background: rgb(from var(--green) r g b / 0.06);
+  }
+
+  .back-to-top:focus-visible {
+    outline-offset: -4px;
+  }
+
+  /* While the hero holds the screen (data-in-hero, Hero.tsx) the bar and
+     Back to top step aside, so the opening words, the price and the
+     concerns' close-ups are never under them; the header's Book Now
+     stays. They rise into place once the hero is left. */
+  html[data-in-hero] .action-bar {
     opacity: 0;
     pointer-events: none;
-    transform: translateY(8px);
+    transform: translateY(100%);
+    visibility: hidden;
+  }
+
+  html[data-in-hero] .back-to-top {
+    opacity: 0;
+    pointer-events: none;
     visibility: hidden;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .action-bar {
+    transition: none;
+  }
+}

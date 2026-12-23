@@ -2554,4 +2554,10 @@ export default {
     "KOMO 护理师用木梳为坐着的宾客梳理赤褐色长发",
   "A KOMO consultant holds the scalp camera to a seated guest's long auburn hair as her scalp shows on the screen at the analysis desk":
     "在分析台前，KOMO 顾问将头皮检测仪贴近坐着的宾客的赤褐色长发，屏幕上显示她的头皮影像",
+  "WhatsApp":
+    "WhatsApp",
+  "Call":
+    "致电",
+  "Contact KOMO":
+    "联系 KOMO",
 } as Record<string, string>;

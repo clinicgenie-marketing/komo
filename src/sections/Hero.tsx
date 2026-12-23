@@ -294,10 +294,10 @@ function prefersLightMedia() {
 
 /**
  * Marks <html data-in-hero> while the hero holds the upper part of the
- * screen. On phones the pinned WhatsApp, call and Back to top buttons step
- * aside meanwhile (index.css), so they cover neither the opening words nor
- * the concerns' close-ups (the owner, 23 December 2026: the Dry, flaking
- * scalp image "is cropped below"); the header's Book Now stays.
+ * screen. On phones the action bar (WhatsApp, Call, Book Now) and Back to
+ * top step aside meanwhile (index.css), so they cover neither the opening
+ * words nor the concerns' close-ups (the owner, 23 December 2026: the Dry,
+ * flaking scalp image "is cropped below"); the header's Book Now stays.
  */
 function useHeroInView(sectionRef: React.RefObject<HTMLElement | null>) {
   useEffect(() => {

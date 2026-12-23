@@ -138,5 +138,12 @@ export const HEADER_CALL = ORCHARD_WHATSAPP
   ? { label: "Call KOMO", href: `tel:+${ORCHARD_WHATSAPP}` }
   : null;
 
+/** Phones: the bar along the foot of the screen (the owner, 23 December
+    2026: "bottom bar ... like wix style"): WhatsApp, Call and Book Now,
+    each with its short word. `BAR_LABEL` names the bar for screen readers. */
+export const BAR_WHATSAPP = tr("WhatsApp");
+export const BAR_CALL = tr("Call");
+export const BAR_LABEL = tr("Contact KOMO");
+
 // The Chinese site (src/content/i18n.ts).
 localise({ menuLinks, languages, HEADER_CTA_HREF, HEADER_WHATSAPP, HEADER_CALL });

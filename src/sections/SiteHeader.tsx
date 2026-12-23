@@ -6,6 +6,9 @@ import { Arrow } from "@/components/Arrow";
 import { WhatsAppMark } from "@/components/WhatsAppMark";
 import { PREVIEW_LINKS, isBuilt, isLive, menuLinkProps, sharedLinkProps } from "@/content/routes";
 import {
+  BAR_CALL,
+  BAR_LABEL,
+  BAR_WHATSAPP,
   HEADER_CALL,
   HEADER_CTA,
   HEADER_CTA_HREF,
@@ -389,8 +392,8 @@ function LanguageSwitch({
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-/** WhatsApp and call, icon only. In the bar (right, before Book Now) and,
-    on phones, pinned at the bottom right above Back to top. */
+/** WhatsApp and call, icon only, in the bar (right, before Book Now).
+    Phones have them in the action bar along the foot instead. */
 function ContactIcons({ className }: { className: string }) {
   if (!HEADER_WHATSAPP && !HEADER_CALL) return null;
   return (
@@ -417,6 +420,37 @@ function ContactIcons({ className }: { className: string }) {
         </a>
       ) : null}
     </div>
+  );
+}
+
+/** Phones: WhatsApp, Call and Book Now along the foot of the screen (the
+    owner, 23 December 2026: "bottom bar ... like wix style"), in place of
+    the round icons pinned at the bottom right. Styles: .action-bar. */
+function ActionBar() {
+  return (
+    <nav className="action-bar" aria-label={BAR_LABEL}>
+      {HEADER_WHATSAPP ? (
+        <a
+          className="action-bar-item action-bar-item--whatsapp"
+          href={HEADER_WHATSAPP.href}
+          aria-label={HEADER_WHATSAPP.label}
+          {...external}
+        >
+          <WhatsAppMark />
+          <span aria-hidden="true">{BAR_WHATSAPP}</span>
+        </a>
+      ) : null}
+      {HEADER_CALL ? (
+        <a className="action-bar-item" href={HEADER_CALL.href} aria-label={HEADER_CALL.label}>
+          <Phone strokeWidth={1.5} aria-hidden="true" />
+          <span aria-hidden="true">{BAR_CALL}</span>
+        </a>
+      ) : null}
+      <a className="action-bar-item action-bar-item--book" {...sharedLinkProps(HEADER_CTA_HREF)}>
+        <span>{HEADER_CTA}</span>
+        <Arrow />
+      </a>
+    </nav>
   );
 }
 
@@ -657,10 +691,11 @@ export function SiteHeader() {
         </a>
       </div>
 
-      {/* Phones: WhatsApp and call pinned at the bottom right, above Back
-          to top (the owner, 10 December 2026). Into <body>, like Back to
-          top, so no section's stacking or transform affects them. */}
-      {createPortal(<ContactIcons className="float-contact" />, document.body)}
+      {/* Phones: WhatsApp, Call and Book Now in a bar along the foot of
+          the screen (the owner, 23 December 2026; the round icons pinned at
+          the bottom right before). Into <body>, like Back to top, so no
+          section's stacking or transform affects it. */}
+      {createPortal(<ActionBar />, document.body)}
     </m.header>
   );
 }
