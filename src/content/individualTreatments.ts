@@ -254,6 +254,9 @@ export type IndividualTreatment = {
       (its words left, its photograph right) instead of in the shared close
       (Signature, the owner, 22 December 2026). */
   timeWithConsultation?: boolean;
+  /** That row's own photograph, where the page has one (Waterfall and
+      Moisturising Cuticle, the owner, 23 December 2026). */
+  timePhoto?: ImageSlot;
 };
 
 export type MiddleSection =
@@ -782,6 +785,13 @@ const closerLook = {
   },
 };
 
+/** The closer look with a page's own scalp-camera photograph (Waterfall and
+    Moisturising Cuticle, the owner, 23 December 2026). */
+const closerLookWith = (main: ImageSlot) => ({
+  ...closerLook,
+  photos: { ...closerLook.photos, main: { image: main, focus: "45% 45%" } },
+});
+
 const englishPages: Record<PageKey, IndividualTreatment> = {
   // W10
   signature: {
@@ -938,7 +948,9 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     // As Signature and Advanced (the owner, 23 December 2026): the basin
     // first with its photograph, Is this the session for me? a section of
     // its own beside its own photograph, the closer look near the end.
-    consultation: closerLook,
+    // Its own consultation photographs (the owner, 23 December 2026).
+    consultation: closerLookWith(images.mirror.scanningWaterfall),
+    timePhoto: images.mirror.tabletWaterfall,
     personalisation: {
       heading: "Is this the session for me?",
       paragraphs: [
@@ -1073,8 +1085,10 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     // "At the basin": the treatment worked through damp curls at the basin
     // (the nearest supplied photograph to the guide's "product on the ends").
     // The closer look near the end, as on every treatment page (the owner,
-    // 23 December 2026); At the basin the first section.
-    consultation: closerLook,
+    // 23 December 2026); At the basin the first section. Its own
+    // consultation photographs (the owner, 23 December 2026).
+    consultation: closerLookWith(images.mirror.scanningCuticle),
+    timePhoto: images.mirror.tabletCuticle,
     // "Looking after your ends at home": the KOMO range. No price or size
     // (the guide: packaging details to be confirmed separately).
     personalisation: {

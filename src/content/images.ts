@@ -244,6 +244,26 @@ export const images = {
       "scenes/scalp-analysis-workstation.png",
       "KOMO's scalp analysis screen on a desk, showing a magnified scalp image beside its findings, with a hair follicle chart on the wall behind",
     ),
+    // Waterfall's and Moisturising Cuticle's own consultation photographs
+    // (the owner, 23 December 2026): the scalp camera for A closer look at
+    // your scalp, the tablet for How much time should I allow?. Waterfall's
+    // guest has dark curls, Cuticle's long, highlighted waves.
+    scanningWaterfall: komo(
+      "scenes/scalp-consultation-waterfall.jpg",
+      "A KOMO consultant holds a scalp camera to a curly-haired guest's crown, the magnified scalp image on a screen beside them",
+    ),
+    scanningCuticle: komo(
+      "scenes/scalp-consultation-cuticle.jpg",
+      "A KOMO consultant holds a scalp camera to a long-haired guest's crown, the magnified scalp image on a screen beside them",
+    ),
+    tabletWaterfall: komo(
+      "scenes/time-discussion-waterfall.jpg",
+      "A KOMO consultant shows a curly-haired guest her scalp image on a tablet, beside a tall green plant",
+    ),
+    tabletCuticle: komo(
+      "scenes/time-discussion-cuticle.jpg",
+      "A KOMO consultant shows a long-haired guest her scalp image on a tablet, beside a tall green plant",
+    ),
     // The Care Journey's Discussion photograph (journey.discussion): one
     // file for the scene.
     discussion: komo(

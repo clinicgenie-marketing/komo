@@ -2530,4 +2530,12 @@ export default {
     "KOMO 护理师用木梳为坐着的客人梳理卷发",
   "Home":
     "首页",
+  "A KOMO consultant holds a scalp camera to a curly-haired guest's crown, the magnified scalp image on a screen beside them":
+    "KOMO 顾问将头皮检测仪对准一位卷发客人的头顶，旁边的屏幕显示放大的头皮影像",
+  "A KOMO consultant holds a scalp camera to a long-haired guest's crown, the magnified scalp image on a screen beside them":
+    "KOMO 顾问将头皮检测仪对准一位长发客人的头顶，旁边的屏幕显示放大的头皮影像",
+  "A KOMO consultant shows a curly-haired guest her scalp image on a tablet, beside a tall green plant":
+    "KOMO 顾问在平板电脑上向一位卷发客人展示她的头皮影像，旁边是一株高大的绿植",
+  "A KOMO consultant shows a long-haired guest her scalp image on a tablet, beside a tall green plant":
+    "KOMO 顾问在平板电脑上向一位长发客人展示她的头皮影像，旁边是一株高大的绿植",
 } as Record<string, string>;

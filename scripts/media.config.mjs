@@ -139,6 +139,12 @@ export const sources = [
 
   // 05 Care Journey: the Scanning and Imaging steps.
   { src: "/images/scenes/scalp-consultation-male.jpg", profile: "scene" },
+  // Waterfall and Moisturising Cuticle: their own consultation photographs
+  // (the owner, 23 December 2026).
+  { src: "/images/scenes/scalp-consultation-waterfall.jpg", profile: "scene" },
+  { src: "/images/scenes/scalp-consultation-cuticle.jpg", profile: "scene" },
+  { src: "/images/scenes/time-discussion-waterfall.jpg", profile: "scene" },
+  { src: "/images/scenes/time-discussion-cuticle.jpg", profile: "scene" },
   { src: "/images/scenes/scalp-analysis-workstation.png", profile: "card" },
 
   // 02 What brings you to KOMO?: the Oil balance and Hair changes concerns,

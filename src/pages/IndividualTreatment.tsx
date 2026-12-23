@@ -53,7 +53,11 @@ export function IndividualTreatmentPage({ page }: { page: IndividualTreatment })
       <TreatmentConsultation
         key="consultation"
         section={page.consultation}
-        time={page.timeWithConsultation ? VISIT_TIME : undefined}
+        time={
+          page.timeWithConsultation
+            ? { ...VISIT_TIME, photo: page.timePhoto ?? VISIT_TIME.photo }
+            : undefined
+        }
       />
     ),
     personalisation: page.personalisation ? (

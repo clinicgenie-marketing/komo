@@ -878,6 +878,102 @@
       ]
     ]
   },
+  "/images/scenes/scalp-consultation-waterfall.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#d8d8c8",
+    "hash": "01dcd8b8",
+    "webp": [
+      [
+        480,
+        "/media/scalp-consultation-waterfall-480.01dcd8b8.webp"
+      ],
+      [
+        768,
+        "/media/scalp-consultation-waterfall-768.01dcd8b8.webp"
+      ],
+      [
+        1024,
+        "/media/scalp-consultation-waterfall-1024.01dcd8b8.webp"
+      ],
+      [
+        1120,
+        "/media/scalp-consultation-waterfall-1120.01dcd8b8.webp"
+      ]
+    ]
+  },
+  "/images/scenes/scalp-consultation-cuticle.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#d8c8c8",
+    "hash": "6f50abdf",
+    "webp": [
+      [
+        480,
+        "/media/scalp-consultation-cuticle-480.6f50abdf.webp"
+      ],
+      [
+        768,
+        "/media/scalp-consultation-cuticle-768.6f50abdf.webp"
+      ],
+      [
+        1024,
+        "/media/scalp-consultation-cuticle-1024.6f50abdf.webp"
+      ],
+      [
+        1120,
+        "/media/scalp-consultation-cuticle-1120.6f50abdf.webp"
+      ]
+    ]
+  },
+  "/images/scenes/time-discussion-waterfall.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#e8e8e8",
+    "hash": "8c133a43",
+    "webp": [
+      [
+        480,
+        "/media/time-discussion-waterfall-480.8c133a43.webp"
+      ],
+      [
+        768,
+        "/media/time-discussion-waterfall-768.8c133a43.webp"
+      ],
+      [
+        1024,
+        "/media/time-discussion-waterfall-1024.8c133a43.webp"
+      ],
+      [
+        1120,
+        "/media/time-discussion-waterfall-1120.8c133a43.webp"
+      ]
+    ]
+  },
+  "/images/scenes/time-discussion-cuticle.jpg": {
+    "width": 1120,
+    "height": 895,
+    "color": "#e8e8e8",
+    "hash": "ee53c803",
+    "webp": [
+      [
+        480,
+        "/media/time-discussion-cuticle-480.ee53c803.webp"
+      ],
+      [
+        768,
+        "/media/time-discussion-cuticle-768.ee53c803.webp"
+      ],
+      [
+        1024,
+        "/media/time-discussion-cuticle-1024.ee53c803.webp"
+      ],
+      [
+        1120,
+        "/media/time-discussion-cuticle-1120.ee53c803.webp"
+      ]
+    ]
+  },
   "/images/scenes/scalp-analysis-workstation.png": {
     "width": 1728,
     "height": 941,
