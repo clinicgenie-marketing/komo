@@ -587,30 +587,30 @@
     ]
   },
   "/images/press/press-harpers-bazaar.jpg": {
-    "width": 941,
-    "height": 1672,
-    "color": "#181808",
-    "hash": "a822ee34",
+    "width": 756,
+    "height": 1344,
+    "color": "#e8c8a8",
+    "hash": "ec68159b",
     "webp": [
       [
         128,
-        "/media/press-harpers-bazaar-128.a822ee34.webp"
+        "/media/press-harpers-bazaar-128.ec68159b.webp"
       ],
       [
         224,
-        "/media/press-harpers-bazaar-224.a822ee34.webp"
+        "/media/press-harpers-bazaar-224.ec68159b.webp"
       ],
       [
         336,
-        "/media/press-harpers-bazaar-336.a822ee34.webp"
+        "/media/press-harpers-bazaar-336.ec68159b.webp"
       ],
       [
         560,
-        "/media/press-harpers-bazaar-560.a822ee34.webp"
+        "/media/press-harpers-bazaar-560.ec68159b.webp"
       ],
       [
-        880,
-        "/media/press-harpers-bazaar-880.a822ee34.webp"
+        756,
+        "/media/press-harpers-bazaar-756.ec68159b.webp"
       ]
     ]
   },
