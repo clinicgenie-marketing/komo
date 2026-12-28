@@ -29,6 +29,20 @@
  */
 export const LAUNCH_PHASE = 2;
 
+/**
+ * RETIRED PAGES (head office's review, "新加坡新建官网优化意见", applied 24
+ * December 2026): Products & Ingredients. The Treatment pages were retired
+ * with it and REOPENED the same day (the owner: "bring back the treatment
+ * pages, without them, it would impossible to rank in terms of seo"), then
+ * put IN THE BACKGROUND (`background: true` below): live, but unlinked. A page
+ * with `launch: RETIRED` is in no public build and not in the sitemap, and
+ * every link to it is REMOVED from the page in every build, the private
+ * preview included (src/content/routes.ts, isRetired): menus, footer,
+ * cards and buttons. The files stay; `pnpm dev` still serves the address
+ * for reference. To bring a page back, give it a launch phase again.
+ */
+export const RETIRED = 99;
+
 export type SitePage = {
   /** Launch page code (Phase 1), or the page's brief number. */
   code: string;
@@ -44,6 +58,11 @@ export type SitePage = {
   /** Built and reachable by its URL, but every link to it is shown
       greyed and unclickable (routes.ts linkProps). */
   linksOff?: boolean;
+  /** IN THE BACKGROUND: built, public at its URL and in the sitemap, but
+      every link to it from the rest of the site is removed, as for a
+      retired page (routes.ts, isRetired). Only another background page
+      still links to it. Remove the flag to link the page again. */
+  background?: boolean;
 };
 
 export const SITE_PAGES: SitePage[] = [
@@ -75,6 +94,7 @@ export const SITE_PAGES: SitePage[] = [
     entry: "treatments/scalp-care/signature/index.html",
     key: "trialSignature",
     launch: 1,
+    background: true,
   },
   // Opened by the owner, 9 December 2026, while its copy is still a
   // placeholder (Signature's) until Advanced's own is approved.
@@ -85,6 +105,7 @@ export const SITE_PAGES: SitePage[] = [
     entry: "treatments/scalp-care/advanced/index.html",
     key: "treatmentAdvanced",
     launch: 1,
+    background: true,
   },
   {
     code: "P1-04",
@@ -93,6 +114,7 @@ export const SITE_PAGES: SitePage[] = [
     entry: "treatments/head-spa/waterfall/index.html",
     key: "trialWaterfall",
     launch: 1,
+    background: true,
   },
   {
     code: "P1-05",
@@ -101,6 +123,7 @@ export const SITE_PAGES: SitePage[] = [
     entry: "treatments/hair-care/moisturising-cuticle/index.html",
     key: "trialMoisturisingCuticle",
     launch: 1,
+    background: true,
   },
   {
     code: "P1-06",
@@ -135,6 +158,7 @@ export const SITE_PAGES: SitePage[] = [
     entry: "treatments/index.html",
     key: "treatments",
     launch: 2,
+    background: true,
   },
   {
     code: "P003a",
@@ -143,6 +167,7 @@ export const SITE_PAGES: SitePage[] = [
     entry: "treatments/scalp-care/index.html",
     key: "treatmentsScalpCare",
     launch: 2,
+    background: true,
   },
   {
     code: "P003b",
@@ -151,6 +176,7 @@ export const SITE_PAGES: SitePage[] = [
     entry: "treatments/deep-scalp-care/index.html",
     key: "treatmentsDeepScalpCare",
     launch: 2,
+    background: true,
   },
   // The site plan's name and address (the owner, 11 December 2026): the
   // menu's Scalp SPA category, at /treatments/scalp-spa/ until then
@@ -162,6 +188,7 @@ export const SITE_PAGES: SitePage[] = [
     entry: "treatments/head-spa/index.html",
     key: "treatmentsHeadSpa",
     launch: 2,
+    background: true,
   },
   {
     code: "P003d",
@@ -170,6 +197,7 @@ export const SITE_PAGES: SitePage[] = [
     entry: "treatments/hair-care/index.html",
     key: "treatmentsHairCare",
     launch: 2,
+    background: true,
   },
   // The menu's Featured Treatment category, as its own page: RETIRED. The
   // Phase 1 field guide (W09, 18 December 2026) folds its three sessions
@@ -202,7 +230,7 @@ export const SITE_PAGES: SitePage[] = [
     path: "/products-and-ingredients/",
     entry: "products-and-ingredients/index.html",
     key: "productsAndIngredients",
-    launch: 2,
+    launch: RETIRED,
     // Built to the field guide's W18 and linked again (the owner, 21
     // December 2026); it was links off from 9 December. The guide lists it
     // in the footer, not the main menu (header.ts keeps it hidden there).
@@ -298,6 +326,19 @@ const ZH_PAGES: SitePage[] = SITE_PAGES.filter((page) => ZH_PAGE_KEYS.includes(p
     key: `zh_${page.key}`,
   }),
 );
+
+/** The addresses of the retired pages, both languages. */
+export const RETIRED_PATHS = [...SITE_PAGES, ...ZH_PAGES]
+  .filter((page) => page.launch >= RETIRED)
+  .map((page) => page.path);
+
+/** The addresses of the pages kept in the background, both languages: the
+    Treatment pages (the owner, 24 December 2026: head office's "delete the
+    Treatment section" followed for what a visitor sees, "but keep the
+    things in the background"). */
+export const BACKGROUND_PATHS = [...SITE_PAGES, ...ZH_PAGES]
+  .filter((page) => page.background && page.launch < RETIRED)
+  .map((page) => page.path);
 
 /** The pages in a build: all that are built (`showAll`, development and
     the private build), or only those open at LAUNCH_PHASE. */

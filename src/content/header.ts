@@ -42,6 +42,10 @@ export const menuLinks: MenuLink[] = publicLinks([
     // A link again (the owner, 20 December 2026): the treatment menu is
     // the guide's W04 and open in both languages. It was greyed from 17
     // December; to grey it again, add `locked: true`.
+    // Off the menu (the owner, 24 December 2026, meeting head office's
+    // "four menu items"): the treatment pages stay live for search and are
+    // reached from links inside the pages. Remove `hidden` to list it again.
+    hidden: true,
     children: [
       { label: "Signature Scalp Care", href: "/treatments/scalp-care/signature/" },
       { label: "Advanced Scalp Care", href: "/treatments/scalp-care/advanced/" },
@@ -115,7 +119,7 @@ export type LanguageCode = (typeof languages)[number]["code"];
 
 /** The header's own label (the owner, 8 December 2026). Only the top bar:
     "Request a Visit" stays everywhere else on the site. */
-export const HEADER_CTA = tr("Book Now");
+export const HEADER_CTA = tr("Request a visit");
 
 /** The header's "Book Now": the Contact page, with the visit request form
     (src/pages/Contact.tsx). */

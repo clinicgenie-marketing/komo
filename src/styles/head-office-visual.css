@@ -1,0 +1,52 @@
+/* HEAD OFFICE'S VISUAL ROUND (review "新加坡新建官网优化意见", 24 December
+   2026). One place for what the review takes away, so each can be brought
+   back by deleting its rule here; the components are unchanged.
+
+   Put back since, on the decision of the owner's boss (24 December 2026):
+   the leaves, the water ripple and the footer's "Powered by Clinic Genie".
+   Still removed: the wavy decorative lines and their dots.
+
+   KEPT on purpose, because they do a job: the selected tab's underline
+   (.outlet-tab-line), the photo strip's countdown (.outlet-thumb-line) and
+   the care steps' progress line (.care-step-line). */
+
+/* ---- 7. The leaves are BACK (the owner's boss, 24 December 2026): the
+   rule that hid every leaf drawing, leaf ground and fern was removed. ---- */
+
+/* ---- 5. No decorative lines: the wavy lines and their dots. ---- */
+.trials-arch,
+.cnav-line,
+.cnav-marker,
+.cnav-dot,
+.aj-line,
+.dg-line,
+.dg-rule,
+.qs-line,
+.qs-rule,
+/* .abt-orbit is BACK (the owner, 28 December 2026): About's circle with its
+   arrows says the four turn into one another; it is not decoration. */
+.abt-pillars-waves,
+.abt-wave-line,
+.harmony-wave,
+.wave-corner {
+  display: none !important;
+}
+
+/* ---- 10.1 The water ripple is BACK too (same decision): switched on
+   again in src/lib/waterRipple.ts. ---- */
+
+/* "What have you noticed lately?": with the line and dots gone the names
+   are plain text tabs, the selected one underlined. */
+.cnav .cnav-item {
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.cnav .cnav-name {
+  border-bottom: 1px solid transparent;
+  padding-bottom: 6px;
+}
+
+.cnav .cnav-item[aria-selected="true"] .cnav-name {
+  border-bottom-color: currentColor;
+}

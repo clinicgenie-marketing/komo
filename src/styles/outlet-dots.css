@@ -1,0 +1,208 @@
+/* The outlets' gallery with dots (Outlets.tsx; the owner, 24 December 2026,
+   after head office asked for another style than the thumbnail strip): the
+   photograph takes the whole frame; its photographs are small dots along
+   its foot, the current one a short bar that fills as its time runs (the
+   same timer as before); what it shows is named at the lower right; arrows
+   at the sides step through. The markup of the old dock is kept: delete
+   data-dots in Outlets.tsx to have the thumbnails back. */
+
+/* No dock hanging beneath the photograph: no room kept for it. */
+.outlet-stage:has(.outlet-dock[data-dots]) {
+  padding-bottom: 0;
+}
+
+/* A soft shade along the foot, so the dots and the name read on any
+   photograph. */
+.outlet-stage:has(.outlet-dock[data-dots]) .outlet-frame::after {
+  background: linear-gradient(to top, rgb(20 30 24 / 0.5), rgb(20 30 24 / 0));
+  bottom: 0;
+  content: "";
+  height: 30%;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  z-index: 2;
+}
+
+.outlet-stage .outlet-dock[data-dots] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  bottom: clamp(10px, 1.4vw, 18px);
+  box-shadow: none;
+  height: auto;
+  max-width: calc(100% - 32px);
+  overflow: visible;
+  padding: 0;
+  width: auto;
+}
+
+.outlet-dock[data-dots] .outlet-thumbs.outlet-thumbs {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: 2px;
+  margin: 0;
+  overflow: visible;
+  padding: 0;
+}
+
+.outlet-dock[data-dots] .outlet-thumbs.outlet-thumbs li {
+  flex: none;
+  min-width: 0;
+  width: auto;
+}
+
+/* A dot: a small circle in a larger target. */
+.outlet-dock[data-dots] .outlet-thumb.outlet-thumb {
+  align-items: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  position: relative;
+  transform: none;
+  width: 18px;
+}
+
+.outlet-dock[data-dots] .outlet-thumb::before {
+  background: rgb(255 255 255 / 0.55);
+  border-radius: 50%;
+  content: "";
+  height: 7px;
+  transition: background 0.3s ease;
+  width: 7px;
+}
+
+.outlet-dock[data-dots] .outlet-thumb:is(:hover, [data-shown])::before {
+  background: rgb(255 255 255);
+}
+
+.outlet-dock[data-dots] :is(.outlet-thumb-photo, .outlet-thumb-label) {
+  display: none;
+}
+
+/* The current one: a short bar, filling. */
+.outlet-dock[data-dots] .outlet-thumb.outlet-thumb[aria-current] {
+  width: 40px;
+}
+
+.outlet-dock[data-dots] .outlet-thumb[aria-current]::before {
+  content: none;
+}
+
+.outlet-dock[data-dots] .outlet-thumb-line.outlet-thumb-line {
+  background: rgb(255 255 255 / 0.4);
+  border-radius: 4px;
+  display: block;
+  height: 5px;
+  margin: 0;
+  width: 30px;
+}
+
+.outlet-dock[data-dots] .outlet-thumb-line span {
+  background: rgb(255 255 255);
+}
+
+.outlet-dock[data-dots] .outlet-thumb:focus-visible {
+  outline: 2px solid rgb(255 255 255);
+  outline-offset: 0;
+}
+
+/* What the photograph shows: lower right, on the dots' line. */
+.outlet-caption {
+  animation: outlet-dock-in 0.6s ease backwards;
+  bottom: clamp(10px, 1.4vw, 18px);
+  color: rgb(255 255 255);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  line-height: 28px;
+  margin: 0;
+  pointer-events: none;
+  position: absolute;
+  right: clamp(16px, 2vw, 28px);
+  text-shadow: 0 1px 8px rgb(20 30 24 / 0.45);
+  z-index: 3;
+}
+
+/* The arrows: the full-screen button's glass, at the middle of each side. */
+.outlet-step {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  align-items: center;
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.66);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 50%;
+  color: var(--green);
+  cursor: pointer;
+  display: flex;
+  height: 44px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  top: calc(50% + var(--curve-d, 0px) / 2);
+  transition: background 0.3s ease;
+  translate: 0 -50%;
+  width: 44px;
+  z-index: 3;
+}
+
+.outlet-step--prev {
+  left: clamp(12px, 1.6vw, 20px);
+}
+
+.outlet-step--next {
+  right: clamp(12px, 1.6vw, 20px);
+}
+
+.outlet-step svg {
+  height: 20px;
+  stroke-width: 1.5;
+  width: 20px;
+}
+
+.outlet-step:is(:hover, :focus-visible) {
+  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.92);
+}
+
+.outlet-step:focus-visible {
+  outline: 2px solid var(--focus-bronze, var(--green));
+  outline-offset: 3px;
+}
+
+/* Phones: a swipe steps through, so no arrows; the name sits at the lower
+   left, above the dots. */
+@media (max-width: 760px) {
+  .outlet-step {
+    display: none;
+  }
+
+  .outlet-caption {
+    bottom: 40px;
+    font-size: 14px;
+    left: 16px;
+    line-height: 1.3;
+    right: auto;
+  }
+
+  .outlet-stage .outlet-dock[data-dots] {
+    bottom: 8px;
+  }
+
+  .outlet-dock[data-dots] .outlet-thumb.outlet-thumb {
+    width: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outlet-caption {
+    animation: none;
+  }
+}

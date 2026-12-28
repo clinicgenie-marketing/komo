@@ -109,8 +109,8 @@ export const treatmentSubpages: Record<
       entry("signature-scalp-care", {
         glance: "Six everyday care options, with a scalp essence chosen for your session.",
         paragraphs: [
-          "Signature is a starting point for everyday scalp care. Tell your consultant what you’ve noticed between washes. Together, you’ll choose one focus for the session, whether that’s hydration, oil balance or a more soothing experience.",
-          "Your therapist begins with scalp acupressure, then cleanses twice and conditions the lengths of your hair. After a gentle blow-dry, there’s time for a head massage. Your therapist then applies a scalp essence for your chosen focus before the closing ritual.",
+          "Signature is a starting point for everyday scalp care. Tell your specialist what you’ve noticed between washes. Together, you’ll choose one focus for the session, whether that’s hydration, oil balance or a more soothing experience.",
+          "Your specialist begins with scalp acupressure, then cleanses twice and conditions the lengths of your hair. After a gentle blow-dry, there’s time for a head massage. Your specialist then applies a scalp essence for your chosen focus before the closing ritual.",
         ],
         optionsLabel: "Choose one of six care options",
       }),
@@ -118,8 +118,8 @@ export const treatmentSubpages: Record<
         glance:
           "Four options for recurring concerns, with scalp gua sha and an ampoule application.",
         paragraphs: [
-          "Advanced gives you more time to focus on a concern you keep noticing, such as oiliness, sensitivity or flaking. Your consultant helps you select one of the four options below for that visit.",
-          "The session opens with scalp acupressure, a double cleanse, conditioning and a gentle blow-dry. Your therapist then applies a targeted scalp essence and massages your head. After the head massage, your therapist uses a gua sha tool along the scalp and applies an ampoule before the closing ritual.",
+          "Advanced gives you more time to focus on a concern you keep noticing, such as oiliness, sensitivity or flaking. Your specialist helps you select one of the four options below for that visit.",
+          "The session opens with scalp acupressure, a double cleanse, conditioning and a gentle blow-dry. Your specialist then applies a targeted scalp essence and massages your head. After the head massage, your specialist uses a gua sha tool along the scalp and applies an ampoule before the closing ritual.",
         ],
         optionsLabel: "Choose one of four care options",
       }),
@@ -145,14 +145,14 @@ export const treatmentSubpages: Record<
         glance: "For concerns about shedding or thinning. Includes a scalp tonic.",
         paragraphs: [
           "If you’re noticing more hair in your brush or thinning around your parting, the Hair Fortifying session focuses care at the roots.",
-          "Your therapist begins with scalp acupressure, a double cleanse and conditioner through the lengths. After a gentle blow-dry, they apply a scalp tonic, then move into a head massage, scalp gua sha and an ampoule application. Towards the end, you can settle back for a neck and shoulder massage before the infrared light step.",
+          "Your specialist begins with scalp acupressure, a double cleanse and conditioner through the lengths. After a gentle blow-dry, they apply a scalp tonic, then move into a head massage, scalp gua sha and an ampoule application. Towards the end, you can settle back for a neck and shoulder massage before the infrared light step.",
         ],
       }),
       entry("polypeptide-colour-shield-treatment", {
         glance: "For changes in natural hair colour, including greying. Includes a scalp mask.",
         paragraphs: [
           "You may have noticed a few silver strands at your temples or a change in colour along your parting. Polypeptide Colour Shield is the session on KOMO’s menu dedicated to these changes in natural pigment.",
-          "After scalp acupressure, cleansing, conditioning and a gentle blow-dry, your therapist applies a scalp mask. The rest of the session includes a head massage, gua sha and an ampoule, followed by a neck and shoulder massage and infrared light.",
+          "After scalp acupressure, cleansing, conditioning and a gentle blow-dry, your specialist applies a scalp mask. The rest of the session includes a head massage, gua sha and an ampoule, followed by a neck and shoulder massage and infrared light.",
         ],
       }),
       entry("dual-collagen-regenerating-treatment", {
@@ -160,7 +160,7 @@ export const treatmentSubpages: Record<
           "Collagen-focused scalp care for concerns about scalp ageing or less fullness through the roots.",
         paragraphs: [
           "If your hair feels less full at the roots and you’d like to explore scalp care as you get older, Dual Collagen is KOMO’s collagen-focused session.",
-          "After scalp acupressure, a double cleanse, conditioner and a gentle blow-dry, your therapist moves straight into a head massage. Scalp gua sha and an ampoule application follow. The final part of the visit includes a neck and shoulder massage and an infrared light step.",
+          "After scalp acupressure, a double cleanse, conditioner and a gentle blow-dry, your specialist moves straight into a head massage. Scalp gua sha and an ampoule application follow. The final part of the visit includes a neck and shoulder massage and an infrared light step.",
         ],
       }),
     ],
@@ -174,9 +174,9 @@ export const treatmentSubpages: Record<
   // /treatments/head-spa/); its treatments keep their official names.
   headSpa: {
     route: "/treatments/head-spa/",
-    h1: "Head Spa",
+    h1: "Head spa in Singapore",
     intro:
-      "What would you most enjoy at the basin? In the Waterfall session, you can settle back as water flows over your scalp, followed by the warmth of steam. In the Meridian session, your therapist combines hands-on massage with a fine mist and scalp gua sha. Both begin with aromatherapy and gentle pressure on the scalp.",
+      "Do you look forward to the sound of warm water, or wish the head massage would last a little longer? At KOMO, you can choose between Waterfall and Meridian.",
     image: images.sessions.waterfall,
     glance: {
       heading: "Sessions at a glance",
@@ -184,23 +184,23 @@ export const treatmentSubpages: Record<
     },
     treatments: [
       entry("aromatic-waterfall-relaxing-scalp-spa", {
-        glance: "Flowing water over the scalp, warm steam and a head massage.",
+        glance: "Running water, warm steam and one head massage.",
         paragraphs: [
-          "If the sound and feel of flowing water are what draw you to a head spa, this is the session to explore.",
-          "After aromatherapy and scalp acupressure, your therapist washes your scalp and hair twice. As you recline at the basin, water flows over your scalp for the waterfall hydro-massage. Warm steam follows. Your therapist gently blow-dries your hair, then gives you a soothing head massage before the closing ritual.",
+          "If the rinse is your favourite part of a salon visit, stay a little longer at the basin.",
+          "After aroma relaxation and scalp acupressure, we wash your hair twice. Close your eyes as warm water flows over your scalp. Steam follows, then a gentle blow-dry and a slow head massage. First visit S$58.",
         ],
       }),
       entry("meridian-hydro-restoring-scalp-spa", {
-        glance: "Meridian head massage, hydrating micro-mist and scalp gua sha.",
+        glance: "Two head massages, hydrating micro-mist, conditioning and scalp gua sha.",
         paragraphs: [
-          "If massage is the part of a visit you look forward to, the Meridian session gives you several ways to experience touch.",
-          "After aromatherapy, scalp acupressure and a double cleanse, your therapist begins the meridian head massage. A fine, hydrating mist follows, then conditioner and a gentle blow-dry. Towards the end of the session, your therapist massages your head by hand, then uses a gua sha tool along your scalp before the closing ritual.",
+          "If the head massage is the part you wish would last a little longer, Meridian gives you two.",
+          "We begin with aroma relaxation, scalp acupressure and two washes. Your first massage is at the basin. A fine mist, conditioner and a gentle blow-dry follow. With your hair dry, we return to the scalp for a second massage and finish with gua sha.",
         ],
       }),
     ],
     plan: {
       heading: "Plan your visit",
-      body: "If you’re unsure which session to choose, select **Help me choose** on the visit form. You can mention any fragrance sensitivities or preferences around touch and water temperature when arranging your visit. Your preferred outlet will confirm the service, date and time with you. The listed times cover the service itself. Ask your outlet how long to allow for the whole visit.",
+      body: "Tell us which studio and time suit you, along with any scents you avoid or preferences for massage pressure. Allow time for a consultation as well as your head spa. Your studio will confirm your treatment, date and time.",
     },
   },
 
@@ -219,14 +219,14 @@ export const treatmentSubpages: Record<
         glance: "Your lengths feel dry or rough, and you’d like a smoother finish.",
         paragraphs: [
           "The cuticle is the outer layer of each strand. If your lengths feel rough to the touch or your ends look frizzy, this session focuses on moisture and surface smoothness.",
-          "It opens with aromatherapy and scalp acupressure. After a double cleanse, your therapist works through the moisturising treatment and steams your scalp and hair. A gentle blow-dry and a soothing head massage bring the session to a close.",
+          "It opens with aroma relaxation and scalp acupressure. After a double cleanse, your specialist works through the moisturising treatment and steams your scalp and hair. A gentle blow-dry and a soothing head massage bring the session to a close.",
         ],
       }),
       entry("nourishing-cortex-hair-care", {
         glance: "You’re noticing dullness, split ends or strands that break easily.",
         paragraphs: [
           "Beneath the cuticle sits the cortex, the part of a strand that gives it much of its strength and stretch. This session focuses on hair that looks dull, breaks easily or has split ends.",
-          "After aromatherapy, scalp acupressure and a double cleanse, your therapist treats the lengths and follows with warm steam. There’s time after the blow-dry for a head massage and scalp gua sha.",
+          "After aroma relaxation, scalp acupressure and a double cleanse, your specialist treats the lengths and follows with warm steam. There’s time after the blow-dry for a head massage and scalp gua sha.",
         ],
       }),
       entry("revitalising-chemical-damage-hair-care", {
@@ -234,7 +234,7 @@ export const treatmentSubpages: Record<
           "Your hair feels more fragile or tangles more easily after colouring, perming or heat styling.",
         paragraphs: [
           "Think back to your last colour or perm, or a stretch of frequent heat styling. If your lengths have felt drier since then, catch against one another or break when you brush them, this session focuses on that change in texture.",
-          "Your therapist begins with aromatherapy, scalp acupressure and a double cleanse, then treats the fragile lengths before steaming your scalp and hair. A gentle blow-dry, head massage and scalp gua sha follow.",
+          "Your specialist begins with aroma relaxation, scalp acupressure and a double cleanse, then treats the fragile lengths before steaming your scalp and hair. A gentle blow-dry, head massage and scalp gua sha follow.",
         ],
       }),
     ],

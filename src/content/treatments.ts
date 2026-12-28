@@ -33,6 +33,15 @@
  * delete that item's `claimsReview`. The list and what each says:
  * docs/reports/treatment-content/CONTENT_REVIEW.md.
  *
+ * THE OWNER'S CONTENT CHECK (24 December 2026, "KOMO website content
+ * check, EN + 中文") replaced the sheet's wording here for: the names
+ * Waterfall Head Spa (the sheet: Aromatic Waterfall Relaxing Scalp SPA) and
+ * Meridian Hydro Restoring Scalp Spa, the categories Head Spa (Scalp SPA)
+ * and Featured treatments, each category's description or interim line,
+ * each treatment's statement or `focus`, the two choice labels, Advanced's
+ * four options, and the concerns of the four treatments with pages. The
+ * sheet itself (docs/content/) is unchanged. Ids are the sheet's.
+ *
  * No prices: the sheet has none.
  *
  * WHERE IT IS SHOWN. Homepage, 02 the five treatments → 03 their sessions:
@@ -148,7 +157,7 @@ export const treatments: Treatment[] = [
     image: images.sessions.signature,
     focus: "60% 40%",
     description:
-      "A foundational scalp-balancing system designed to reset your micro-ecology, restore comfort, and bring your scalp back into daily rhythm.",
+      "Tell us how your scalp feels between washes. Both sessions include two washes, conditioner, a head massage and a scalp essence chosen with you.",
     purpose: [
       "Rebalances scalp environment",
       "Strengthens barrier",
@@ -160,7 +169,7 @@ export const treatments: Treatment[] = [
         id: "signature-scalp-care",
         name: "Signature Scalp Care",
         minutes: 45,
-        statement: "A personalised balancing scalp treatment designed just for you.",
+        statement: "Choose Signature for a thorough wash and a head massage, finished with one of six scalp essences.",
         // The first paragraph names six functions that are not the six
         // options of the Product Matrix below (flagged, not reconciled:
         // CONTENT_REVIEW.md). Not shown; the Signature page keeps its own
@@ -178,9 +187,9 @@ export const treatments: Treatment[] = [
           "Targeted Scalp Essence Care",
           "Calming Finishing Ritual",
         ],
-        concerns: ["Basic Balancing", "Microbiome Care"],
+        concerns: ["Oily roots", "Dryness", "Scalp comfort", "Visible flakes", "Changes in fullness"],
         choice: {
-          label: "Choose one of six options",
+          label: "Choose one essence",
           options: [
             "Hydrating",
             "Oil Balancing",
@@ -195,7 +204,7 @@ export const treatments: Treatment[] = [
         id: "advanced-scalp-care",
         name: "Advanced Scalp Care",
         minutes: 60,
-        statement: "A targeted treatment created for moderate to persistent scalp concerns.",
+        statement: "Advanced gives you an extra 15 minutes and includes scalp gua sha and an ampoule.",
         description: [
           "Based on your scalp condition, one focused solution will be selected from four advanced directions and integrated into a unified advanced protocol: oil rebalancing, sensitivity relief, dandruff control & itch relief, and hair thinning control.",
           "Through deeper infusion and gentle activation, supported by refined technology, you’re guided beyond short-term relief. You’ll feel your scalp become calmer, clearer, and more stable over time, with improved comfort, balance, and resilience that lasts beyond the treatment itself.",
@@ -208,17 +217,17 @@ export const treatments: Treatment[] = [
           "Targeted Scalp Essence Care",
           "Soothing Head Massage",
           "Scalp Revitalising Gua Sha",
-          "Ampoule Infusion Therapy",
+          "Ampoule Infusion",
           "Calming Finishing Ritual",
         ],
-        concerns: ["Advanced Balancing", "Precision Care", "Microbiome Balance"],
+        concerns: ["Oily roots", "Sensitivity", "Flakes and itch", "Changes in fullness"],
         choice: {
-          label: "Choose one of four options",
+          label: "Choose one area of care",
           options: [
-            "Oil Rebalancing",
-            "Sensitivity Relief",
-            "Dandruff Control & Itch Relief",
-            "Hair Thinning Control",
+            "Oily roots",
+            "Sensitivity",
+            "Flakes and itch",
+            "Changes in fullness",
           ],
         },
       },
@@ -241,7 +250,7 @@ export const treatments: Treatment[] = [
     ],
     claimsReview: "Follicle vitality, pigment stability, collagen support, long-term scalp health.",
     interim:
-      "Longer, more intensive treatments for hair loss, greying and scalp ageing, each with time to ease scalp tightness and stress.",
+      "If you’ve noticed changes in fullness or your natural colour, explore three longer scalp treatments. Each includes gua sha, a neck and shoulder massage and infrared light.",
     sessions: [
       {
         id: "hair-fortifying-treatment",
@@ -261,13 +270,13 @@ export const treatments: Treatment[] = [
           "Scalp Tonic Infusion",
           "Soothing Head Massage",
           "Scalp Revitalising Gua Sha",
-          "Ampoule Infusion Therapy",
+          "Ampoule Infusion",
           "Neck & Shoulder Relaxation",
           "Infrared Light Activation",
           "Calming Finishing Ritual",
         ],
         concerns: ["Hair Loss", "Stress", "Tightness"],
-        focus: "Hair loss, scalp tightness and stress.",
+        focus: "A scalp tonic before your head massage gives the roots extra attention.",
         claimsReview: "Follicle activation, microcirculation.",
       },
       {
@@ -288,13 +297,13 @@ export const treatments: Treatment[] = [
           "Scalp Mask Application",
           "Soothing Head Massage",
           "Scalp Revitalising Gua Sha",
-          "Ampoule Infusion Therapy",
+          "Ampoule Infusion",
           "Neck & Shoulder Relaxation",
           "Infrared Light Activation",
           "Calming Finishing Ritual",
         ],
         concerns: ["Greying", "Pigment Loss", "Stress"],
-        focus: "Greying, pigment loss and stress.",
+        focus: "A scalp mask for guests noticing greys. Your natural colour stays your own.",
         claimsReview: "Melanocyte activity, slowing of greying.",
       },
       {
@@ -314,13 +323,13 @@ export const treatments: Treatment[] = [
           "Gentle Blow-Dry",
           "Soothing Head Massage",
           "Scalp Revitalising Gua Sha",
-          "Ampoule Infusion Therapy",
+          "Ampoule Infusion",
           "Neck & Shoulder Relaxation",
           "Infrared Light Activation",
           "Calming Finishing Ritual",
         ],
         concerns: ["Density Loss", "Stress", "Ageing Scalp"],
-        focus: "Scalp ageing, loss of hair density and stress.",
+        focus: "A formula with two types of collagen for guests who’ve noticed a change in fullness over time.",
         claimsReview: "Collagen and scalp structure, new growth.",
       },
     ],
@@ -331,7 +340,7 @@ export const treatments: Treatment[] = [
     image: images.sessions.moisturisingCuticleThumb,
     focus: "50% 50%",
     description:
-      "Targeted hair repair designed to renew softness, rebuild structure, and enhance moisture from cuticle to medulla.",
+      "From dry ends to fragile lengths after a colour or perm, choose care for the part of your hair that needs a little more attention.",
     purpose: [
       "Cuticle smoothing",
       "Cortex strengthening",
@@ -344,13 +353,13 @@ export const treatments: Treatment[] = [
         name: "Moisturising Cuticle Hair Care",
         minutes: 65,
         statement:
-          "A moisturising and smoothing treatment designed to repair lifted or damaged cuticles and refine surface texture.",
+          "Moisture and warm steam for hair that feels rough, frizzes or tangles at the ends.",
         description: [
           "This treatment replenishes moisture-binding polysaccharides, helps seal raised cuticles, and smooths frizz for a softer, more moisturised, silkier finish.",
           "As deep moisturisation and cuticle repair work together, your hair becomes smoother, shinier, and easier to manage, restoring a healthy, moisturised gloss.",
         ],
         steps: [
-          "Aromatherapy Relaxation",
+          "Aroma Relaxation",
           "Scalp Acupressure Relaxation",
           "Dual Purifying Cleanse",
           "Moisturising Hair Curling",
@@ -359,7 +368,7 @@ export const treatments: Treatment[] = [
           "Soothing Head Massage",
           "Calming Finishing Ritual",
         ],
-        concerns: ["Frizz", "Dryness"],
+        concerns: ["Dry lengths", "Frizz", "Ends that tangle"],
         focus: "Frizz and dryness.",
       },
       {
@@ -367,13 +376,13 @@ export const treatments: Treatment[] = [
         name: "Nourishing Cortex Hair Care",
         minutes: 70,
         statement:
-          "A nutrient-infusing treatment that targets the hair cortex to enhance strength, elasticity, and colour retention.",
+          "Amino acids and keratin feature in this treatment for dull or fragile hair that breaks easily.",
         description: [
           "This treatment replenishes amino acids and keratin, reinforces inner fibre structure, and provides antioxidant protection to reduce pigment loss.",
           "With deep nourishment and strengthened inner support, your hair becomes more resilient, shinier, and full of natural elasticity.",
         ],
         steps: [
-          "Aromatherapy Relaxation",
+          "Aroma Relaxation",
           "Scalp Acupressure Relaxation",
           "Dual Purifying Cleanse",
           "Nourishing Hair Curling",
@@ -391,13 +400,13 @@ export const treatments: Treatment[] = [
         name: "Revitalising Chemical Damage Hair Care",
         minutes: 70,
         statement:
-          "A deep repair treatment designed for dry, porous and fragile hair damaged by perming, colouring or heat styling.",
+          "For sections of hair that feel particularly dry or fragile after colouring, perming or frequent heat styling.",
         description: [
           "This treatment replenishes lost lipids and proteins, improves hair porosity and moisture retention, and reinforces the inner structure to enhance stability and reduce breakage and tangling.",
           "As deep nourishment and structural repair work in tandem, your hair regains smoothness, elasticity and manageability, returning to a more resilient, healthier condition.",
         ],
         steps: [
-          "Aromatherapy Relaxation",
+          "Aroma Relaxation",
           "Scalp Acupressure Relaxation",
           "Dual Purifying Cleanse",
           "Revitalising Hair Curling",
@@ -420,12 +429,12 @@ export const treatments: Treatment[] = [
   },
   {
     id: "scalp-spa",
-    name: "Scalp SPA",
+    name: "Head Spa",
     // Waterfall's thumbnail: the close view (the owner, 10 December 2026).
     image: images.sessions.waterfallCloseup,
     focus: "58% 45%",
     description:
-      "Sensory, water-based scalp SPAs designed to relieve tension, soften emotional stress, and restore inner stillness.",
+      "Is it the sound of running water you love, or the moment your specialist begins the head massage?",
     purpose: [
       "Relieves emotional stress",
       "Softens scalp tension",
@@ -438,13 +447,13 @@ export const treatments: Treatment[] = [
         name: "Aromatic Waterfall Relaxing Scalp SPA",
         minutes: 50,
         statement:
-          "A soothing and restorative scalp SPA designed to release your tension and calm your senses.",
+          "Warm water flows gently over your scalp. Steam follows, with a slow head massage once your hair is dry.",
         description: [
-          "This treatment improves your circulation, micro mist eases tightness, and aromatherapy softens emotional stress.",
+          "This treatment relaxes your scalp, micro mist eases tightness, and a gentle aroma helps you unwind.",
           "With flowing water and calming fragrance working together, your scalp and mind return to a serene and deeply relaxed state.",
         ],
         steps: [
-          "Aromatherapy Relaxation",
+          "Aroma Relaxation",
           "Scalp Acupressure Relaxation",
           "Dual Purifying Cleanse",
           "Waterfall Hydro-Massage",
@@ -453,8 +462,8 @@ export const treatments: Treatment[] = [
           "Soothing Head Massage",
           "Calming Finishing Ritual",
         ],
-        concerns: ["Scalp Tightness", "Stress", "Anxiety", "Poor Sleep"],
-        focus: "Aromatherapy, waterfall hydro-massage and warm scalp and hair steaming.",
+        concerns: ["Warm running water", "Gentle steam", "A slow head massage"],
+        focus: "Aroma relaxation, waterfall hydro-massage and warm scalp and hair steaming.",
       },
       {
         id: "meridian-hydro-restoring-scalp-spa",
@@ -467,11 +476,11 @@ export const treatments: Treatment[] = [
           "With enhanced circulation and moisture working together, your scalp becomes smoother, softer, and more resilient.",
         ],
         steps: [
-          "Aromatherapy Relaxation",
+          "Aroma Relaxation",
           "Scalp Acupressure Relaxation",
           "Dual Purifying Cleanse",
           "Meridian Head Massage",
-          "Hydrating Micro-Mist Therapy",
+          "Hydrating Micro-Mist",
           "Softening Hair Conditioning",
           "Gentle Blow-Dry",
           "Soothing Head Massage",
@@ -486,21 +495,21 @@ export const treatments: Treatment[] = [
           "Poor Sleep",
           "Stress",
         ],
-        focus: "Meridian head massage, hydrating micro-mist and scalp gua sha.",
+        focus: "Two head massages, with a fine mist and conditioner in between. Gentle scalp gua sha brings the hour to a close.",
         claimsReview: "Circulation, long-lasting moisture.",
       },
     ],
   },
   {
     id: "featured-treatment",
-    name: "Featured Treatment",
+    name: "Featured treatments",
     // No dedicated photograph yet: the basin lather stands in.
     image: images.basin.basin,
     focus: "50% 40%",
     description:
-      "Specialised treatments that detox, clarify and restore, helping both your scalp and your body return to a lighter, more balanced state.",
+      "Choose a thorough cleanse for product build-up or give your neck and shoulders a little attention.",
     purpose: [
-      "Deep detox for scalp & hair",
+      "Deep cleanse for scalp & hair",
       "Exfoliation to refine keratin build-up",
       "Prepares your scalp for deeper care",
       "Tension relief to support relaxation",
@@ -511,21 +520,21 @@ export const treatments: Treatment[] = [
         name: "Scalp & Hair Pre-cleanse",
         minutes: 50,
         statement:
-          "A gentle yet effective pre-cleanse designed to dissolve your excess sebum, chemical residue, and buildup.",
+          "A pre-cleanse for excess oil and styling residue on the scalp and hair.",
         description: [
           "This treatment uses intelligent oil-dissolving technology to purify follicles, remove styling residue, and allow your scalp to breathe freely.",
           "With impurities lifted and follicles clarified, your scalp becomes clean, fresh, and optimally prepared for the treatments that follow.",
         ],
         steps: [
           "Scalp Acupressure Relaxation",
-          "Deep Scalp & Hair Detox",
+          "Deep Scalp & Hair Cleanse",
           "Emulsifying Cleanse",
           "Dual Purifying Cleanse",
           "Softening Hair Conditioning",
           "Gentle Blow-Dry",
           "Calming Finishing Ritual",
         ],
-        concerns: ["Detox Cleanse", "Sebum Imbalance"],
+        concerns: ["Deep Cleanse", "Sebum Imbalance"],
         focus: "Excess sebum, styling residue and build-up.",
       },
       {
@@ -534,7 +543,7 @@ export const treatments: Treatment[] = [
         // The sheet gives no duration: none is shown.
         minutes: null,
         statement:
-          "An exfoliating treatment designed to remove excess keratin and impurities to refine your scalp clarity and comfort.",
+          "A scalp exfoliation step and a thorough wash for build-up at the roots.",
         description: [
           "This treatment unclogs follicle openings, improves breathability, and enhances nutrient absorption for a smoother surface.",
           "With buildup cleared and the scalp refined, your scalp feels lighter, cleaner, and more comfortable.",
@@ -546,19 +555,19 @@ export const treatments: Treatment[] = [
       },
       {
         id: "tension-relief-therapy",
-        name: "Tension Relief Therapy",
+        name: "Tension Relief",
         minutes: 30,
         statement:
-          "A relaxing meridian-based treatment designed to ease your shoulder and neck tension, improve circulation, and support full-body comfort.",
+          "A relaxing meridian-based treatment designed to ease tension in your neck and shoulders.",
         description: [
-          "This treatment unblocks meridians, enhances blood flow, and releases tightness caused by stress or posture.",
-          "With circulation improved and tension eased, your body returns to a more relaxed and balanced state.",
+          "This treatment releases tightness in the neck and shoulders caused by stress or posture.",
+          "With tension eased, you leave feeling more relaxed and at ease.",
         ],
         // As the sheet gives them (the second and third read as cut short:
         // CONTENT_REVIEW.md). Not shown on any page.
         steps: ["Neck & Shoulder Stress-Relief", "Neck & Shoulder Thermal", "Neck & Shoulder Hot"],
         concerns: ["Stress", "Neck Tension"],
-        focus: "Neck and shoulder tension. Includes massage, thermal infusion and a hot compress.",
+        focus: "A neck and shoulder massage, followed by warmth and a hot compress.",
         claimsReview: "Circulation.",
       },
     ],

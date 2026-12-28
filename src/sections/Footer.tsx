@@ -22,26 +22,20 @@
  * Destinations: src/content/footer.ts.
  * ------------------------------------------------------------------------- */
 import { SocialLinks } from "@/components/SocialLinks";
-import { PHASE1_HOME } from "@/content/home";
-import { FollowKomo } from "@/sections/HomeGuide";
+import { home } from "@/content/home";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { currentColours, setColours, type Colours } from "@/lib/colours";
-import { isZh } from "@/content/i18n";
+import { isZh, tr } from "@/content/i18n";
 import { BackToTop } from "@/components/BackToTop";
 import { Motif } from "@/components/Motif";
+import { mediaUrl } from "@/lib/media";
 import { PREVIEW_LINKS, sharedLinkProps } from "@/content/routes";
 import {
   FOOTER_COPYRIGHT_HOLDER,
-  FOOTER_MAKER,
-  FOOTER_NAME,
-  FOOTER_PLACE,
   FOOTER_RIGHTS,
-  FOOTER_TAGLINE,
   footerGroups,
   legalLinks,
 } from "@/content/footer";
-import { localHref } from "@/content/routes";
-import { mediaUrl } from "@/lib/media";
 import { ui } from "@/content/ui";
 
 /** The maidenhair ground (public/images/backgrounds), as the split hero's
@@ -88,28 +82,24 @@ export function SiteFooter() {
 
   return (
     <>
-    {/* "Follow KOMO Singapore" above the footer on every English page, as
-        the homepage first had it (the owner, 18 December 2026). */}
-    {PHASE1_HOME ? <FollowKomo /> : null}
+    {/* Head office (24 December 2026): no logo in the footer and its
+        details in plain columns. "Follow KOMO Singapore" is the first
+        column (its own band above the footer before, HomeGuide.tsx
+        FollowKomo), then About and Visit, on one line. */}
     <footer className="site-footer" ref={footerRef}>
+      {/* The maidenhair and the leaf corners, back on the decision of the
+          owner's boss (24 December 2026; head office had asked for none). */}
       <div className="footer-fern footer-fern--left" aria-hidden="true" style={fern} />
       <div className="footer-fern footer-fern--right" aria-hidden="true" style={fern} />
       <Motif name="leaves" className="motif-corner motif-corner-left" />
       <Motif name="corner" className="motif-corner" />
       <div className="footer-inner">
-        <div className="footer-identity footer-step" style={step(0)}>
-          <a className="footer-brand" href={localHref("/")} aria-label={ui.homeLabel}>
-            <span className="wordmark footer-wordmark" aria-hidden="true" />
-            <span className="footer-place" aria-hidden="true">
-              {FOOTER_PLACE}
-            </span>
-          </a>
-          <p className="footer-tagline">{FOOTER_TAGLINE}</p>
-          {/* KOMO's social accounts (src/content/social.ts). */}
-          <SocialLinks className="footer-follow" />
-        </div>
-
         <nav className="footer-nav" aria-label={ui.footerNav}>
+          <div className="footer-group footer-social footer-step" style={step(0)}>
+            <h2>{home.follow.heading}</h2>
+            {/* KOMO's social accounts (src/content/social.ts). */}
+            <SocialLinks className="footer-follow" />
+          </div>
           {footerGroups.map((group, index) => (
             <div
               key={group.title}
@@ -150,14 +140,10 @@ export function SiteFooter() {
 
           <p className="footer-copyright">
             <span className="footer-rights">
-              © {new Date().getFullYear()} {FOOTER_COPYRIGHT_HOLDER}. {FOOTER_RIGHTS}
+              © {new Date().getFullYear()} {FOOTER_COPYRIGHT_HOLDER}{tr(". ")}{FOOTER_RIGHTS}
             </span>
-            <span className="footer-maker">
-              {FOOTER_MAKER.lead}{" "}
-              <a href={FOOTER_MAKER.href} target="_blank" rel="noopener">
-                {FOOTER_MAKER.name}
-              </a>
-            </span>
+            {/* No maker's credit (head office, 24 December 2026; put back
+                and removed again the same day on the owner's word). */}
           </p>
           <ColourSwitch />
         </div>

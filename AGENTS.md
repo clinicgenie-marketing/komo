@@ -13,6 +13,7 @@ This is the canonical project structure. Start with task-relevant files below. O
 - `src/content/treatments.ts` - The treatment menu: the one record of the official treatments (names, durations, options, statements, descriptions, steps, concerns), from `docs/content/KOMO_Treatment_Content.csv`, the latest official treatment content. The catalogue, category pages, treatment pages and trial cards read their facts from it; change a treatment fact there only
 - `src/content/launch.ts` - Launch visibility: the list of pages and the phase each opens in. It decides the build's pages, every link and `sitemap.xml`. Open a page here; do not edit `vite.config.ts` inputs
 - `instructions/SCREEN_OPTIMISATION.md` - Responsive design and screen-testing rules; read before layout or animation work
+- `instructions/ENTRANCE_ANIMATION.md` - The one entrance animation for every section; read before adding a section or page
 
 ## Styling
 

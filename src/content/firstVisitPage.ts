@@ -91,7 +91,7 @@ export const trials: FirstVisitTrial[] = [
     short: "Waterfall",
     heading: "I’d like a warm waterfall head massage",
     headingLines: ["I’d like a warm waterfall", "head massage"],
-    body: "Choose Aromatic Waterfall Relaxing Scalp SPA for aromatherapy, waterfall massage and warm steam at the basin.",
+    body: "Choose Aromatic Waterfall Relaxing Scalp SPA for aromatic oils, waterfall massage and warm steam at the basin.",
     duration: "50 minutes",
     price: "S$58 first visit",
     usual: "Usual S$198",
@@ -280,36 +280,36 @@ const trialPage = (id: string) => orchardTrials.find((item) => item.id === id)!.
 
 const guideCopy = {
   h1: ["Your first visit to", "KOMO Singapore"],
-  lead: "A head massage, a closer look at your scalp or care for dry ends? Compare three first visits from S$58.",
+  lead: "A slow head massage, a closer look at your scalp or care for dry ends? Choose from three treatments, starting at S$58 for your first visit.",
   action: { label: "Choose a treatment", href: `#${SELECTOR_ID}` },
   /** The guide's "Three matching treatment photos" under the opening (the
       owner, 21 December 2026: About's opening layout, the three photos
       below): each the hero of that treatment's own page. */
   photos: [
-    { name: "Waterfall Head Spa", image: images.sessions.waterfall, focus: "66% 50%" },
+    { name: "Aromatic Waterfall Relaxing Scalp SPA", image: images.sessions.waterfall, focus: "66% 50%" },
     { name: "Advanced Scalp Care", image: images.sessions.advancedHero, focus: "56% 40%" },
     { name: "Moisturising Cuticle Hair Care", image: images.sessions.moisturisingCuticleHero, focus: "58% 45%" },
   ],
 
   cards: {
-    heading: "Choose a treatment",
+    heading: "What would you like from your first visit?",
     items: [
       {
         id: "waterfall",
-        name: "Waterfall Head Spa",
-        need: "I’d like to unwind.",
-        body: "Enjoy warm running water, steam and a head massage.",
+        name: "Aromatic Waterfall Relaxing Scalp SPA",
+        need: "",
+        body: "Close your eyes as warm water flows over your scalp. Gentle steam follows, then a slow head massage once your hair is dry.",
         price: ["First visit", "S$58", "for 50 minutes."],
         link: {
-          label: "View Waterfall Head Spa",
+          label: "View Aromatic Waterfall Relaxing Scalp SPA",
           href: trialPage("waterfall"),
         },
       },
       {
         id: "advanced",
         name: "Advanced Scalp Care",
-        need: "My roots feel oily again by lunchtime.",
-        body: "Choose a scalp focus with your consultant. Includes gua sha and an ampoule.",
+        need: "",
+        body: "Tell us how your scalp feels between washes. We’ll choose an essence with you, then follow your head massage with gua sha and an ampoule.",
         price: ["First visit", "S$88", "for 60 minutes."],
         link: {
           label: "View Advanced Scalp Care",
@@ -319,8 +319,8 @@ const guideCopy = {
       {
         id: "moisturising-cuticle",
         name: "Moisturising Cuticle Hair Care",
-        need: "My ends catch when I brush.",
-        body: "Treat the lengths and ends to conditioning and warm steam.",
+        need: "",
+        body: "If your brush catches at the ends, we’ll work a moisturising treatment through your lengths and follow with warm steam.",
         price: ["First visit", "S$88", "for 65 minutes."],
         link: {
           label: "View Moisturising Cuticle Hair Care",
@@ -332,11 +332,11 @@ const guideCopy = {
 
   terms: {
     heading: "First visit terms",
-    body: "Check who qualifies, which outlets take part and what the price covers.",
+    body: "Choose one trial per new KOMO Singapore guest, subject to availability. Guests under 21 need a guardian’s guidance and consent. Trials cannot be combined with other offers, privileges or packages.",
     // The booking terms page (src/content/routes.ts: in private review, so
     // the link is inert on the live site until it opens).
     link: {
-      label: "Read first visit terms",
+      label: "View first visit terms",
       href: "/booking-terms/",
     } as GuideLink,
   },
@@ -350,13 +350,13 @@ const guideCopy = {
   /** Where, what guests say, and how to book: short notes side by side. */
   notes: [
     {
-      heading: "Find KOMO in Singapore",
+      heading: "Find your KOMO.",
       body: [],
       places: [
         { outlet: "orchard", address: "501 Orchard Road, Level 3, #03-03A" },
         { outlet: "hollandVillage", address: "7 Holland Village Way, Level 3, #03-11" },
       ],
-      link: { label: "See directions and opening hours", href: "/locations/" },
+      link: { label: "View locations and opening hours", href: "/locations/" },
     },
     {
       // "KOMO Orchard" (the owner, 18 December 2026); One Holland Village
@@ -374,27 +374,27 @@ const guideCopy = {
       },
     },
     {
-      heading: "How do I book?",
+      heading: "How do I arrange my first visit?",
       // NOT THE GUIDE'S FIRST SENTENCE ("Open KOMO’s booking system."):
       // there is no booking system yet; the visit request takes its place.
       body: [
-        "Send KOMO a visit request. Check the outlet and treatment before you send it. Look for confirmation of the date, time and location before travelling.",
+        "Send us your preferred studio, treatment and time. If you’re still choosing, tell us what you’d like from your visit. Your appointment is booked once we confirm your treatment, studio, date and time.",
       ],
       photo: images.firstVisitBooking,
-      action: { label: "Book now", href: "/contact/#visit-form" },
+      action: { label: "Request a visit", href: "/contact/#visit-form" },
     },
   ] as GuideNote[],
 
   closing: {
-    heading: "Ready to visit KOMO?",
+    heading: "Which first visit feels right for you?",
     // NOT THE GUIDE'S WORDS ("Choose your outlet, treatment and time in
     // KOMO’s booking system."): the visit request, until a booking system
     // exists.
-    body: "Choose your outlet and treatment in a visit request, and your outlet will confirm a time with you.",
-    cta: { label: "Book now", href: "/contact/#visit-form" } as GuideLink,
+    body: "Tell us which treatment you’d like to try and when. We’ll be in touch to confirm the details.",
+    cta: { label: "Request a visit", href: "/contact/#visit-form" } as GuideLink,
     still: {
       heading: "Still deciding?",
-      body: "Tell us what you’d like from your visit.",
+      body: "Tell us what you’ve noticed about your scalp or hair.",
       link: chat("Chat on WhatsApp"),
     },
   },

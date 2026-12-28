@@ -75,7 +75,7 @@ function stretchHold(p: number, extra: number) {
 }
 
 /** The solution named in the middle of the screen, by session category. */
-const SOLUTION: Record<SessionCategory, string> = { scalp: "Scalp Care", spa: "Scalp SPA" };
+const SOLUTION: Record<SessionCategory, string> = { scalp: "Scalp Care", spa: "Head Spa" };
 
 type Box = { l: number; t: number; w: number; h: number; rx: number; ry: number; rb: number };
 

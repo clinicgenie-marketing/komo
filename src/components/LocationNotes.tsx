@@ -23,6 +23,7 @@ export function LocationNotes({ id, notes }: { id: string; notes: LocationNote[]
           <h2 className="loc-card-name" id={`${note.id}-heading`}>
             {note.heading}
           </h2>
+          {note.address ? <p className="loc-note-address">{note.address}</p> : null}
           <p className="loc-lead">{note.text}</p>
           {note.link ? (
             <a

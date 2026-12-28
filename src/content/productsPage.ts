@@ -23,7 +23,7 @@ import { WHATSAPP } from "@/content/locationsPage";
 export const productsPage = {
   opening: {
     title: "KOMO products and ingredients",
-    lead: "What did your therapist use at the basin? Start with the name on the bottle. The same brand can appear on a shampoo, conditioner and scalp essence, each with different directions.",
+    lead: "Curious about the shampoo at the basin or the essence on your scalp? Start with the name on the bottle. We’ll show you where it’s used and what to look for on the label.",
     action: { label: "Explore scalp care", href: "/treatments/scalp-care/" },
     // The six scalp essences, 100 ml (the owner, 21 December 2026).
     image: images.sessions.essences100,
@@ -33,7 +33,7 @@ export const productsPage = {
     id: "scalp-oil-balancing-essence",
     heading: "A closer look at Scalp Oil Balancing Essence",
     paragraphs: [
-      "This is a leave in essence applied to the scalp. The label lists horse chestnut seed extract, niacinamide and menthol among its ingredients. These are three examples from the formula. Check the packaging for the full list.",
+      "KOMO Scalp Oil Balancing Essence is applied directly to the scalp and left in. The label lists horse chestnut seed extract, niacinamide and menthol among the ingredients. You’ll find the full list on the bottle.",
     ],
     // An essence applied to the scalp, as the paragraph says.
     photo: images.sessions.signatureHero,
@@ -42,7 +42,7 @@ export const productsPage = {
     {
       question: "How do I check a particular ingredient?",
       answer:
-        "Bring the exact product name or a clear photograph of the label. Ask your consultant to show you the bottle used for your session. Compare the full ingredient list on that bottle with the ingredient you are checking.",
+        "Bring the exact product name or a clear photograph of the label. Ask your specialist to show you the bottle used for your session. Compare the full ingredient list on that bottle with the ingredient you are checking.",
     },
     {
       question: "Reading a bottle at home",
@@ -57,7 +57,7 @@ export const productsPage = {
     {
       question: "Will every treatment use this essence?",
       answer:
-        "The product can vary with the service and the focus of your visit. Ask your consultant what they plan to use before you begin.",
+        "The product can vary with the service and the focus of your visit. Ask your specialist what they plan to use before you begin.",
     },
     {
       question: "Can I ask before visiting?",
@@ -68,14 +68,14 @@ export const productsPage = {
     {
       question: "Where will I see an essence used?",
       answer:
-        "Signature and Advanced both include a scalp essence. The formula depends on the focus you choose with your consultant.",
+        "Signature and Advanced both include a scalp essence. The formula depends on the focus you choose with your specialist.",
       link: { label: "Compare scalp care", href: "/treatments/scalp-care/" },
     },
   ],
   /** "Still deciding?" closes the page (the shared invitation's place). */
   closing: {
-    heading: ["Still deciding?"],
-    body: ["Tell us what you’d like from your visit."],
+    heading: ["Looking for a particular ingredient?"],
+    body: ["Send us the product name or a clear photo of the label. Tell us which ingredient you’d like to check before your visit."],
     cta: { label: "Request a visit", href: "/contact/#visit-form" },
     link: WHATSAPP ? { label: "Chat on WhatsApp", href: WHATSAPP } : undefined,
   },

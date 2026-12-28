@@ -59,7 +59,7 @@ import type { FinalRitualInvitation } from "@/sections/FinalRitual";
 export type TreatmentCta = { label: string; href: string };
 
 /** Every treatment page's way back, above its hero's eyebrow. */
-export const TREATMENTS_BACK: TreatmentCta = { label: "Back to Treatments", href: "/treatments/" };
+export const TREATMENTS_BACK: TreatmentCta = { label: "Back to treatments", href: "/treatments/" };
 
 /** A photograph and where its crop is centred (CSS object-position). */
 export type TreatmentPhoto = {
@@ -321,8 +321,17 @@ const closingFor = (name: string, short: string, cta: TreatmentCta): FinalRitual
     claims, which the field guide avoids (review of 19 December 2026). */
 const HELD_CONCERNS = ["Anxiety", "Poor Sleep"];
 
+/** Each page's own heading for the list (the owner's content check, 24
+    December 2026). */
+const CONCERNS_HEADING: Partial<Record<SessionId, string>> = {
+  "signature-scalp-care": "Choosing an essence",
+  "advanced-scalp-care": "Choose one area of care",
+  "aromatic-waterfall-relaxing-scalp-spa": "What you can look forward to",
+  "moisturising-cuticle-hair-care": "What this treatment focuses on",
+};
+
 const concernsOf = (id: SessionId) => ({
-  heading: "Targeted Concerns",
+  heading: CONCERNS_HEADING[id] ?? "Targeted Concerns",
   // The menu is already in Chinese on the Chinese site: hold back the
   // translated words too.
   items: menuSession(id).concerns.filter(
@@ -360,7 +369,7 @@ const chinesePages: Record<PageKey, IndividualTreatment> = {
       h1: "Scalp Care at KOMO Outlets",
       title: "KOMO Signature Scalp Care",
       intro:
-        "You know how your scalp feels on the way home. We want to know how it felt when you left the house, too. That difference helps your consultant understand what brings you in.",
+        "You know how your scalp feels on the way home. We want to know how it felt when you left the house, too. That difference helps your specialist understand what brings you in.",
       // Signature is no longer one of the three first visit trials (the
       // owner, 9 December 2026): its own visit request.
       cta: {
@@ -374,12 +383,12 @@ const chinesePages: Record<PageKey, IndividualTreatment> = {
     // As the benchmark (the Advanced page): the sheet's targeted concerns
     // and its statement for Signature.
     concerns: concernsOf(SIGNATURE),
-    quote: menuSession(SIGNATURE).statement,
+    quote: "You can decide on your essence when you arrive. Tell us about any ingredients or fragrances you avoid.",
     consultation: {
       eyebrow: "Understanding your scalp",
       heading: "What happens during a scalp consultation?",
       paragraphs: [
-        "Show us the area you want to discuss. AI assisted scalp analysis assesses features including oil balance, hydration and buildup. Look at the image with your consultant, then talk about how your scalp feels between washes. The conversation helps guide the choice of care.",
+        "Show us the area you want to discuss. AI Scalp & Hair Analysis assesses features including oil balance, hydration and buildup. Look at the image with your specialist, then talk about how your scalp feels between washes. The conversation helps guide the choice of care.",
       ],
       photos: {
         // The male guest (the owner, 8 December 2026: Signature only).
@@ -409,7 +418,7 @@ const chinesePages: Record<PageKey, IndividualTreatment> = {
           x: 0.43,
           y: 0.38,
           placement: "right",
-          heading: "AI assisted scalp analysis",
+          heading: "AI Scalp & Hair Analysis",
           body: "Assesses features including oil balance, hydration and buildup.",
           mobile: { placement: "above" },
         },
@@ -420,7 +429,7 @@ const chinesePages: Record<PageKey, IndividualTreatment> = {
       eyebrow: "Care, personalised",
       heading: "Which Signature option should I choose?",
       paragraphs: [
-        "Signature offers six options. Greasy roots by lunchtime? Ask about Oil Balancing. Dryness or discomfort after a wash? Ask your consultant to explain Hydrating and Soothing. You can decide together at the visit.",
+        "Signature offers six options. Greasy roots by lunchtime? Ask about Oil Balancing. Dryness or discomfort after a wash? Ask your specialist to explain Hydrating and Soothing. You can decide together at the visit.",
         "Before the session begins, ask to see the suggested formula and hear why it suits the preference you described.",
       ],
       options: menuSession(SIGNATURE).choice!.options,
@@ -469,13 +478,13 @@ const chinesePages: Record<PageKey, IndividualTreatment> = {
     // From the Waterfall sheet (the owner, 9 December 2026), in the
     // benchmark's layout (the Advanced page).
     concerns: concernsOf(WATERFALL),
-    quote: menuSession(WATERFALL).statement,
+    quote: "If you’d prefer a quiet visit, let us know before you settle in.",
     // 04.02
     consultation: {
       eyebrow: "The session",
       heading: "What happens during the Waterfall scalp spa?",
       paragraphs: [
-        "Over 50 minutes, the session moves through eight steps, from aromatherapy relaxation and a dual purifying cleanse to waterfall hydro-massage and warm scalp and hair steaming. With flowing water and calming fragrance working together, your scalp and mind return to a serene and deeply relaxed state.",
+        "Over 50 minutes, the session moves through eight steps, from aroma relaxation and a dual purifying cleanse to waterfall hydro-massage and warm scalp and hair steaming. With flowing water and calming fragrance working together, your scalp and mind return to a serene and deeply relaxed state.",
       ],
       // The close view of the waterfall (the owner, 9 December 2026).
       photos: { main: { image: images.sessions.waterfallCloseup, focus: "50% 45%" } },
@@ -485,12 +494,12 @@ const chinesePages: Record<PageKey, IndividualTreatment> = {
       // The owner's words, 10 December 2026.
       heading: "Which KOMO head spa includes scalp gua sha?",
       paragraphs: [
-        "Settle into Meridian Hydro Restoring Scalp SPA for a meridian head massage, scalp gua sha and a fine, hydrating mist. The 60-minute ritual is S$368 à la carte.",
+        "Settle into Meridian Hydro Restoring Scalp Spa for a meridian head massage, scalp gua sha and a fine, hydrating mist. The 60-minute ritual is S$368 à la carte.",
         "If you prefer warm water massage and steam, explore the 50-minute Waterfall session.",
       ],
       photo: { image: images.journey.massage, focus: "50% 40%", mobileFocus: "58% 40%" },
       cta: {
-        label: "Ask about Meridian at your outlet",
+        label: "Ask about Meridian Head Spa",
         href: `/contact/?service=scalp-spa&outlet=landmark-orchard&message=${encodeURIComponent(OFFICIAL_NAMES[MERIDIAN])}#visit-form`,
       },
     },
@@ -521,7 +530,7 @@ const chinesePages: Record<PageKey, IndividualTreatment> = {
     id: "moisturising-cuticle",
     route: "/treatments/hair-care/moisturising-cuticle/",
     hero: {
-      h1: "Hair Care at KOMO Outlets",
+      h1: "Hair care / 65 minutes",
       title: OFFICIAL_NAMES[CUTICLE],
       // The sheet's description, its first paragraph.
       intro: menuSession(CUTICLE).description[0],
@@ -548,7 +557,7 @@ const chinesePages: Record<PageKey, IndividualTreatment> = {
       eyebrow: "The ritual",
       heading: "What to expect from Moisturising Cuticle Hair Care",
       paragraphs: [
-        "Your 65-minute, eight-step ritual begins with aromatherapy and a dual purifying cleanse. Moisturising hair curling and warm steam for your scalp and hair help dry lengths feel smoother and easier to manage.",
+        "Your 65-minute, eight-step ritual begins with aroma relaxation and a dual purifying cleanse. Moisturising hair curling and warm steam for your scalp and hair help dry lengths feel smoother and easier to manage.",
       ],
       photos: { main: { image: images.concerns.problemDryEnds, focus: "50% 40%" } },
     },
@@ -618,7 +627,7 @@ const chineseAdvanced: IndividualTreatment = {
   },
   // The sheet's Targeted Concerns and its quote.
   concerns: concernsOf(ADVANCED),
-  quote: menuSession(ADVANCED).statement,
+  quote: "Let us know where you’d like a softer touch, especially around the temples or behind the ears.",
   consultation: {
     eyebrow: "Understanding your scalp",
     heading: "What happens during Advanced Scalp Care?",
@@ -687,8 +696,8 @@ const SIGNATURE_ENQUIRY = `/contact/?service=scalp-care&message=${encodeURICompo
     where the page is not published). */
 const FIRST_VISIT_TERMS: NonNullable<IndividualTreatment["hero"]["terms"]> = {
   heading: "First visit terms",
-  text: "Check who qualifies, which outlets take part and what the price covers.",
-  link: { label: "Read first visit terms", href: "/booking-terms/" },
+  text: "Available once per new guest at KOMO Singapore, subject to availability. Includes a consultation and AI Scalp & Hair Analysis.",
+  link: { label: "View first visit terms", href: "/booking-terms/" },
 };
 
 const answers = (
@@ -735,7 +744,7 @@ export const TREATMENT_PRESS: Partial<Record<string, TreatmentPress>> = {
 export const VISIT_TIME = {
   heading: "How much time should I allow?",
   paragraphs: [
-    "The minutes shown cover the treatment. If you have somewhere to be afterwards, check the full appointment length with your outlet before booking.",
+    "The time shown is for your treatment. Allow extra time for your consultation. If you have plans afterwards, tell us when you need to leave.",
   ],
   photo: images.mirror.discussion,
 };
@@ -753,12 +762,12 @@ export const VISIT_RATING = {
 
 /** The closing of every page but Signature's. */
 const readyToVisit = (href: string): FinalRitualInvitation => ({
-  heading: ["Ready to visit KOMO?"],
+  heading: ["When would you like to come in?"],
   // The guide: "Choose your outlet, treatment and time in KOMO’s booking
   // system." The visit form asks for the outlet and treatment; the team
   // confirms the time (the closing's earlier words).
-  body: ["Choose your outlet and treatment, and our team will be in touch to confirm your appointment."],
-  cta: { label: "Book now", href },
+  body: ["Tell us which studio and time suit you. We’ll be in touch to confirm your treatment, date and time."],
+  cta: { label: "Request a visit", href },
 });
 
 /** The guide's steps, its own short names (the menu's, in the menu's order). */
@@ -776,7 +785,7 @@ const sessionSteps = (items: string[], note: string, photos?: ImageSlot[]) => ({
 const closerLook = {
   heading: "A closer look at your scalp",
   paragraphs: [
-    "With AI assisted imaging, you can see a magnified view of your scalp alongside your consultant. Tell us how your roots feel between washes. Imaging supports that conversation and does not provide a medical diagnosis.",
+    "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. The image cannot provide a medical diagnosis.",
   ],
   photos: {
     main: { image: images.mirror.partingMale, focus: "60% 50%" },
@@ -798,22 +807,22 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     id: "signature",
     route: "/treatments/scalp-care/signature/",
     hero: {
-      h1: "Scalp Care at KOMO Outlets",
+      h1: "Scalp care / 45 minutes",
       title: "Signature Scalp Care in Singapore",
       heading: "title",
       intro:
-        "A double cleanse, conditioner and a head massage, finished with an essence chosen for your scalp. Allow 45 minutes for the treatment.",
-      cta: { label: "Ask about the Signature price", href: SIGNATURE_ENQUIRY },
+        "A thorough wash, a slow head massage and an essence chosen for your scalp. Let us know how your roots feel between washes and we’ll help you choose one of six.",
+      cta: { label: "Ask about Signature pricing", href: SIGNATURE_ENQUIRY },
       photo: { image: images.sessions.signatureHero, focus: "55% 40%", mobileFocus: "45% 40%" },
     },
     concerns: concernsOf(SIGNATURE),
-    quote: menuSession(SIGNATURE).statement,
+    quote: "You can decide on your essence when you arrive. Tell us about any ingredients or fragrances you avoid.",
     // "A closer look at your scalp": the scalp camera and the analysis
     // screen. No hotspots: theirs quoted the earlier paragraph.
     consultation: {
       heading: "A closer look at your scalp",
       paragraphs: [
-        "With AI assisted imaging, you can see a magnified view of your scalp alongside your consultant. Tell us how your roots feel between washes. Imaging supports that conversation and does not provide a medical diagnosis.",
+        "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. The image cannot provide a medical diagnosis.",
       ],
       photos: {
         main: { image: images.mirror.partingMale, focus: "60% 50%" },
@@ -821,12 +830,12 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         second: { image: images.mirror.discussion, focus: "60% 55%" },
       },
     },
-    // "Which essence should I ask about?": the paragraph names the six
+    // "Which essence suits my scalp?": the paragraph names the six
     // options, so they are not repeated as boxes.
     personalisation: {
-      heading: "Which essence should I ask about?",
+      heading: "Which essence suits my scalp?",
       paragraphs: [
-        "Choose from Hydrating, Oil Balancing, Soothing, Refreshing, Purifying and Strengthening. Mention how soon your roots feel oily, whether you use styling products and which fragrances you prefer.",
+        "For roots that feel heavy, ask about Oil Balancing. For dryness, consider Hydrating. Soothing and Refreshing focus on comfort, Purifying on visible flakes and Strengthening on care at the roots. We’ll help you choose one.",
       ],
       layout: "split",
       photo: { image: images.sessions.consideredCare, focus: "76% 45%", mobileFocus: "76% 45%" },
@@ -841,7 +850,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         "Scalp acupressure",
         "Double cleanse",
         "Conditioning",
-        "Gentle blow dry",
+        "Gentle blow-dry",
         "Head massage",
         "Scalp essence",
         "Finishing touch",
@@ -857,9 +866,9 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         images.steps.signature.finishing,
       ],
       ),
-      lead: "Your therapist applies the scalp essence selected for the focus of your visit.",
+      lead: "After the head massage, your specialist parts your hair and applies the chosen essence directly to your scalp.",
       concerns: concernsOf(SIGNATURE),
-      quote: menuSession(SIGNATURE).statement,
+      quote: "You can decide on your essence when you arrive. Tell us about any ingredients or fragrances you avoid.",
     },
     timeWithConsultation: true,
     timePhoto: images.mirror.tabletSignature,
@@ -867,16 +876,18 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     comparison: {
       heading: "Signature or Advanced?",
       paragraphs: [
-        "Signature takes 45 minutes and finishes with a selected essence. Advanced takes 60 minutes and adds scalp gua sha and an ampoule. You can compare the extra steps before choosing.",
+        "Both sessions include a double cleanse, conditioning and a head massage. Advanced adds 15 minutes, scalp gua sha and an ampoule.",
       ],
       items: [
         trialItem("signature", minutesOf(SIGNATURE), {
           toggle: "Signature",
-          cta: { label: "Ask about the Signature price", href: SIGNATURE_ENQUIRY },
+          description: "After your head massage, we apply one of six essences chosen with you.",
+          cta: { label: "Ask about Signature pricing", href: SIGNATURE_ENQUIRY },
         }),
         trialItem("advanced", minutesOf(ADVANCED), {
           toggle: "Advanced",
-          cta: { label: "Book Advanced Scalp Care", href: book("scalp-care", ADVANCED) },
+          description: "Focus on one scalp concern, with gua sha and an ampoule after the massage.",
+          cta: { label: "Request Advanced Scalp Care", href: book("scalp-care", ADVANCED) },
         }),
       ],
       // The Scalp Care page (not yet published: shown greyed until then).
@@ -889,9 +900,9 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       answers(
         [
           {
-            heading: "Is Signature a good place to start?",
+            heading: "When would I choose Signature?",
             paragraphs: [
-              "Perhaps your roots feel heavy again by lunchtime, or your scalp feels dry as soon as your hair is washed. Tell us when you first notice the change and how your scalp feels by evening. That gives your consultant a starting point when you compare the six options.",
+              "If you’d love a good wash and a head massage, with a little extra care at the roots, start here. Signature is the shorter scalp treatment and leaves out gua sha.",
             ],
           },
         ],
@@ -904,14 +915,31 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         {
           heading: "Does Signature include the Waterfall ritual?",
           paragraphs: [
-            "Signature includes a head massage. For flowing water and warm steam at the basin, see the",
+            "No. Signature includes two washes, a head massage and a scalp essence. Choose Waterfall for the stream of warm water and steam at the basin.",
           ],
-          link: { label: "Waterfall Head Spa", href: "/treatments/head-spa/waterfall/", after: "." },
         },
         {
           heading: "Can I choose my essence at the visit?",
           paragraphs: [
-            "Describe what you notice and ask the consultant to explain the suggested product before it is applied.",
+            "Yes. We’ll talk through the six options and show you the essence we suggest before we apply it.",
+          ],
+        },
+        {
+          heading: "Can I use the S$88 first visit offer for Signature?",
+          paragraphs: [
+            "The S$88 scalp care offer is for Advanced Scalp Care. If you prefer a shorter session without gua sha, ask us for the price of one Signature visit.",
+          ],
+        },
+        {
+          heading: "Do I need to buy the essence separately?",
+          paragraphs: [
+            "One application is part of the treatment. A bottle for home use is a separate purchase.",
+          ],
+        },
+        {
+          heading: "Can I be in and out in 45 minutes?",
+          paragraphs: [
+            "The treatment itself takes 45 minutes. Allow time for the consultation and for choosing your essence, especially on your first visit.",
           ],
         },
       ]),
@@ -919,8 +947,8 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
       "visit",
     ],
     closing: {
-      heading: ["Still deciding?"],
-      body: ["Tell us what you’d like from your visit."],
+      heading: ["Which essence would you choose?"],
+      body: ["Tell us when your roots start to feel oily, dry or uncomfortable. We can talk through your options and the price of one Signature session."],
       cta: {
         label: "Chat on WhatsApp",
         href: ORCHARD_WHATSAPP ? `https://wa.me/${ORCHARD_WHATSAPP}` : SIGNATURE_ENQUIRY,
@@ -934,18 +962,18 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     id: "waterfall",
     route: "/treatments/head-spa/waterfall/",
     hero: {
-      h1: "Head Spa at KOMO Outlets",
-      title: "Waterfall Head Spa in Singapore",
+      h1: "Head spa / 50 minutes",
+      title: "Aromatic Waterfall Relaxing Scalp SPA in Singapore",
       heading: "title",
       intro:
-        "Recline at the basin as warm water flows over your scalp. Gentle steam follows, then a blow dry and a slow head massage. First visit S$58 for 50 minutes.",
-      cta: { label: "Book Waterfall Head Spa", href: book("scalp-spa", WATERFALL) },
+        "If the rinse is your favourite part of a hair appointment, stay a little longer at the basin. Warm water flows over your scalp in a gentle, steady rhythm. First visit S$58.",
+      cta: { label: "Request Aromatic Waterfall Relaxing Scalp SPA", href: book("scalp-spa", WATERFALL) },
       terms: FIRST_VISIT_TERMS,
       // The guide's opening photograph: water flowing over a reclined guest.
       photo: { image: images.sessions.waterfall, focus: "85% 45%", mobileFocus: "62% 45%" },
     },
     concerns: concernsOf(WATERFALL),
-    quote: menuSession(WATERFALL).statement,
+    quote: "If you’d prefer a quiet visit, let us know before you settle in.",
     // As Signature and Advanced (the owner, 23 December 2026): the basin
     // first with its photograph, Is this the session for me? a section of
     // its own beside its own photograph, the closer look near the end.
@@ -953,9 +981,9 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     consultation: closerLookWith(images.mirror.scanningWaterfall),
     timePhoto: images.mirror.tabletWaterfall,
     personalisation: {
-      heading: "Is this the session for me?",
+      heading: "Is Waterfall right for me?",
       paragraphs: [
-        "Choose Waterfall if rinsing and massage are the parts of a salon visit you enjoy most. Tell us before you start if you would prefer a gentler touch or a change in water temperature.",
+        "Choose Waterfall if you love the sound and feel of running water. If the head massage is what you’d like to linger over, Meridian includes two, with a fine mist in between.",
       ],
       layout: "split",
       // A step photograph until its own comes (the owner will send more).
@@ -967,12 +995,12 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     steps: {
       ...sessionSteps(
         [
-          "Aromatherapy",
+          "Aroma",
           "Scalp acupressure",
           "Double cleanse",
           "Waterfall massage",
           "Warm steam",
-          "Gentle blow dry",
+          "Gentle blow-dry",
           "Head massage",
           "Finishing touch",
         ],
@@ -988,9 +1016,9 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
           images.steps.waterfall.finishing,
         ],
       ),
-      lead: "Your therapist massages your head by hand. Ask for lighter pressure whenever you like.",
+      lead: "Your head massage comes after the blow-dry. You can ask for a lighter touch at the temples or anywhere you prefer.",
       concerns: concernsOf(WATERFALL),
-      quote: menuSession(WATERFALL).statement,
+      quote: "If you’d prefer a quiet visit, let us know before you settle in.",
     },
     // How much time should I allow? as the closer look's second row, as
     // Signature and Advanced (the owner, 23 December 2026).
@@ -998,13 +1026,13 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     comparison: {
       heading: "Waterfall or Meridian?",
       paragraphs: [
-        "Choose Waterfall for the stream of warm water and steam. Meridian is a 60 minute session with a meridian head massage, fine mist and scalp gua sha.",
+        "Waterfall pairs a stream of warm water with steam and one head massage. Meridian takes ten minutes longer and includes two head massages, conditioning and scalp gua sha.",
       ],
       items: [
         trialItem("waterfall", minutesOf(WATERFALL), {
           toggle: "Waterfall",
           description: undefined,
-          cta: { label: "Book Waterfall Head Spa", href: book("scalp-spa", WATERFALL) },
+          cta: { label: "Request Aromatic Waterfall Relaxing Scalp SPA", href: book("scalp-spa", WATERFALL) },
         }),
         {
           id: "meridian",
@@ -1013,7 +1041,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
           duration: minutesOf(MERIDIAN),
           photo: { image: images.sessions.meridian, focus: "50% 40%" },
           cta: {
-            label: "Ask about Meridian at your outlet",
+            label: "Ask about Meridian Head Spa",
             href: `/contact/?service=scalp-spa&message=${encodeURIComponent(OFFICIAL_NAMES[MERIDIAN])}#visit-form`,
           },
         },
@@ -1027,7 +1055,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
           {
             heading: "What happens at the basin?",
             paragraphs: [
-              "Your therapist washes your hair twice. As you recline, a stream of warm water moves over your scalp. You can ask for a change in temperature.",
+              "After two washes, you’ll hear the water before you feel it moving through your hair. Tell us when the temperature feels just right. Warm steam follows.",
             ],
           },
         ],
@@ -1040,13 +1068,31 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         {
           heading: "Will my hair be washed and dried?",
           paragraphs: [
-            "Yes. The Waterfall sequence includes a double cleanse and a gentle blow dry. Ask the outlet about any additional styling before your visit.",
+            "Yes. Your treatment includes two washes and a gentle blow-dry before the final head massage. If you have a particular style in mind, ask us about it before you come.",
           ],
         },
         {
           heading: "Can I check the fragrance first?",
           paragraphs: [
-            "Tell the outlet about your preferences when you enquire. Ask which products are used and whether the aromatherapy step can be adjusted.",
+            "Yes. Waterfall begins with aroma relaxation. Tell us which scents you avoid when you send your request so we can discuss the products before your visit.",
+          ],
+        },
+        {
+          heading: "Does the S$58 first visit cover the full session?",
+          paragraphs: [
+            "Yes. The offer covers the 50-minute Aromatic Waterfall Relaxing Scalp SPA, including the running water, steam, blow-dry and massage. Your consultation and scalp analysis are also included.",
+          ],
+        },
+        {
+          heading: "Is the water running for all 50 minutes?",
+          paragraphs: [
+            "The Waterfall stream is one part of the visit. It comes after the two washes and before the steam. The 50 minutes cover the whole treatment.",
+          ],
+        },
+        {
+          heading: "Can I use the S$58 price again at another studio?",
+          paragraphs: [
+            "The offer is for one trial per new guest across KOMO Singapore. You can return to either studio for a regular Waterfall session.",
           ],
         },
       ]),
@@ -1061,13 +1107,13 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     id: "moisturising-cuticle",
     route: "/treatments/hair-care/moisturising-cuticle/",
     hero: {
-      h1: "Hair Care at KOMO Outlets",
+      h1: "Hair care / 65 minutes",
       title: "Moisturising Cuticle Hair Care in Singapore",
       heading: "title",
       intro:
-        "When your brush catches at the ends, give the lengths of your hair some attention. This session pairs conditioning with warm steam. First visit S$88 for 65 minutes.",
+        "If your brush glides through your hair and catches at the tips, we’ll give those last few centimetres extra attention with moisture and warm steam. First visit S$88.",
       cta: {
-        label: "Book Moisturising Cuticle Hair Care",
+        label: "Request Moisturising Cuticle Hair Care",
         href: book("hair-care", CUTICLE),
       },
       terms: FIRST_VISIT_TERMS,
@@ -1097,7 +1143,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     personalisation: {
       heading: "Looking after your ends at home",
       paragraphs: [
-        "Ask about Silky Smooth Conditioner if you would like to compare home care options. Check the label on the bottle for ingredients and directions.",
+        "For fine hair, try conditioner on the ends first. For dry or curly hair, work it through the lengths. Your specialist can show you where to apply KOMO Silky Smooth Conditioner.",
       ],
       photo: {
         image: { src: productRange.image.src, alt: productRange.image.alt, placeholder: false },
@@ -1111,19 +1157,19 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     steps: {
       ...sessionSteps(
         [
-          "Aromatherapy",
+          "Aroma",
           "Scalp acupressure",
           "Double cleanse",
           "Moisturising the lengths",
           "Warm steam",
-          "Gentle blow dry",
+          "Gentle blow-dry",
           "Head massage",
           "Finishing touch",
         ],
         "",
         [
           // Its own photographs (the owner, 23 December 2026); the
-          // aromatherapy step keeps Waterfall's.
+          // aroma relaxation step keeps Waterfall's.
           images.steps.waterfall.aromatherapy,
           images.steps.cuticle.acupressure,
           images.steps.cuticle.cleanse,
@@ -1134,7 +1180,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
           images.steps.cuticle.finishing,
         ],
       ),
-      lead: "Your therapist massages your head by hand. Ask for lighter pressure whenever you like.",
+      lead: "Once your hair is dry, lean back for a slow head massage. Let us know how much pressure you prefer.",
       concerns: concernsOf(CUTICLE),
     },
     // How much time should I allow? as the closer look's second row, as
@@ -1146,7 +1192,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
           {
             heading: "At the basin",
             paragraphs: [
-              "After washing your hair, your therapist works the treatment through the lengths and ends. Warm steam follows.",
+              "After two washes, your specialist works the treatment through your hair, paying particular attention to the ends you showed us. Then comes the warmth of the steam.",
             ],
           },
         ],
@@ -1158,13 +1204,13 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
           {
             heading: "Why focus on the ends?",
             paragraphs: [
-              "Your roots may feel oily by the evening even when your ends feel dry. Show your consultant where your brush catches or where you notice roughness. That helps you decide whether to spend this visit on your scalp or the lengths of your hair.",
+              "Your roots can feel oily by evening while your ends still feel dry. Show us where the texture changes. That helps us decide whether to focus on your scalp or your lengths.",
             ],
           },
           {
-            heading: "What does cuticle mean?",
+            heading: "What is the hair cuticle?",
             paragraphs: [
-              "The cuticle is the outside layer of a hair strand. This session focuses on how the surface of your hair feels as you run your fingers through it. Ask your therapist which formula they plan to use on the lengths.",
+              "The cuticle is the outer layer of each strand. It’s the surface you feel when you run a strand between your fingers. This treatment focuses on how smooth and manageable those lengths feel.",
             ],
           },
         ],
@@ -1178,7 +1224,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         {
           heading: "Which hair treatment should I choose?",
           paragraphs: [
-            "Start with Moisturising for rough or frizzy lengths. If your main concern is breakage or a change after colouring, compare the other two sessions on our hair care menu.",
+            "Choose Moisturising Cuticle for dry, frizzy ends. If strands are snapping, ask about Nourishing Cortex. If the change followed colouring, perming or frequent heat styling, compare Revitalising Chemical Damage Hair Care.",
           ],
           // The Hair Care page (not yet published: shown greyed until then).
           link: { label: "Compare hair treatments", href: "/treatments/hair-care/" },
@@ -1186,13 +1232,25 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         {
           heading: "Can I visit after a colour or perm?",
           paragraphs: [
-            "Contact the outlet with the date and type of service you had. The team can discuss the products and timing with you before you book.",
+            "Follow your stylist’s advice on when to wash your hair. This treatment includes two washes and steam, so tell us when you had your colour or perm before choosing a date.",
           ],
         },
         {
           heading: "How long will the finish last?",
           paragraphs: [
-            "The way your hair feels after washing and styling can vary. Ask your therapist what to expect with your own routine.",
+            "It varies with your texture, wash routine and styling. The best guide is how easily your hair combs through after the next few washes.",
+          ],
+        },
+        {
+          heading: "Will the treatment straighten my curls?",
+          paragraphs: [
+            "There’s no chemical straightening step. We focus on moisture through the lengths. Tell us how you like to wear your curls before the blow-dry.",
+          ],
+        },
+        {
+          heading: "Does the S$88 first visit include washing and drying?",
+          paragraphs: [
+            "Yes. The 65-minute treatment includes two washes, moisturising care, steam, a gentle blow-dry and a head massage.",
           ],
         },
       ]),
@@ -1208,12 +1266,12 @@ const englishAdvanced: IndividualTreatment = {
   id: "advanced",
   route: "/treatments/scalp-care/advanced/",
   hero: {
-    h1: "Scalp Care at KOMO Outlets",
+    h1: "Scalp care / 60 minutes",
     title: "Advanced Scalp Care in Singapore",
     heading: "title",
     intro:
-      "Choose one focus with your consultant. This 60 minute session includes a scalp essence, massage, gua sha and an ampoule. First visit S$88.",
-    cta: { label: "Book Advanced Scalp Care", href: book("scalp-care", ADVANCED) },
+      "Tell us what you’ve noticed between washes. We’ll choose a scalp essence with you and follow your head massage with gua sha and an ampoule. First visit S$88.",
+    cta: { label: "Request Advanced Scalp Care", href: book("scalp-care", ADVANCED) },
     terms: FIRST_VISIT_TERMS,
     // Lowered on wide screens (the owner, 18 December 2026).
     photo: {
@@ -1224,11 +1282,11 @@ const englishAdvanced: IndividualTreatment = {
     },
   },
   concerns: concernsOf(ADVANCED),
-  quote: menuSession(ADVANCED).statement,
+  quote: "Let us know where you’d like a softer touch, especially around the temples or behind the ears.",
   consultation: {
     heading: "A closer look at your scalp",
     paragraphs: [
-      "With AI assisted imaging, you can see a magnified view of your scalp alongside your consultant. Tell us how your roots feel between washes. Imaging supports that conversation and does not provide a medical diagnosis.",
+      "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. The image cannot provide a medical diagnosis.",
     ],
     photos: {
       // The long-haired guest at the scalp camera (Moisturising Cuticle's
@@ -1238,16 +1296,16 @@ const englishAdvanced: IndividualTreatment = {
       second: { image: images.mirror.discussion, focus: "60% 55%" },
     },
   },
-  // "Four ways to start the conversation": one focus per visit, so the
+  // "What would you like us to focus on?": one focus per visit, so the
   // menu's four option names are not set as boxes here.
   personalisation: {
-    heading: "Four ways to start the conversation",
+    heading: "What would you like us to focus on?",
     paragraphs: [
       "Oiliness. How long do your roots feel fresh after a wash?",
-      "Sensitivity. Which products or sensations have felt uncomfortable before?",
-      "Visible flakes. When do you notice them most, and how does your scalp feel at the time?",
-      "Changes in fullness. Where have you noticed a difference?",
-      "Ask what cosmetic scalp care can and cannot address.",
+      "Sensitivity. Are there products or scents you prefer to avoid?",
+      "Flakes and itch. When do you notice flakes, and does the same area itch?",
+      "Changes in fullness. Where did you first notice a difference?",
+      "We’ll choose one area of care together. If you’re worried about hair loss, a doctor can help you understand the cause.",
     ],
     numbered: 4,
     layout: "split",
@@ -1265,7 +1323,7 @@ const englishAdvanced: IndividualTreatment = {
       "Scalp acupressure",
       "Double cleanse",
       "Conditioning",
-      "Gentle blow dry",
+      "Gentle blow-dry",
       "Scalp essence",
       "Head massage",
       "Scalp gua sha",
@@ -1285,27 +1343,29 @@ const englishAdvanced: IndividualTreatment = {
       images.steps.advanced.finishing,
     ],
     ),
-    lead: "Your therapist applies a small portion of the selected formula to your scalp.",
+    lead: "Your specialist applies the essence before the head massage and the ampoule after gua sha.",
     concerns: concernsOf(ADVANCED),
-    quote: menuSession(ADVANCED).statement,
+    quote: "Let us know where you’d like a softer touch, especially around the temples or behind the ears.",
   },
   timeWithConsultation: true,
   // The long-haired guest with the tablet (swapped with Moisturising
   // Cuticle, the owner, 23 December 2026).
   timePhoto: images.mirror.tabletCuticle,
   comparison: {
-    heading: "Would Signature be enough?",
+    heading: "Would you prefer a shorter visit?",
     paragraphs: [
-      "If you mainly want a cleanse, conditioning and a head massage, explore the shorter Signature session. Choose Advanced if you would also like to include scalp gua sha and an ampoule.",
+      "Signature takes 45 minutes. Stay for the full hour with Advanced if you’d also like scalp gua sha and an ampoule.",
     ],
     items: [
       trialItem("advanced", minutesOf(ADVANCED), {
         toggle: "Advanced",
-        cta: { label: "Book Advanced Scalp Care", href: book("scalp-care", ADVANCED) },
+        description: "Choose Advanced for a scalp essence, head massage, gua sha and an ampoule.",
+        cta: { label: "Request Advanced Scalp Care", href: book("scalp-care", ADVANCED) },
       }),
       trialItem("signature", minutesOf(SIGNATURE), {
         toggle: "Signature",
-        cta: { label: "Ask about the Signature price", href: SIGNATURE_ENQUIRY },
+        description: "Choose Signature for a double cleanse, a head massage and one of six scalp essences.",
+        cta: { label: "Ask about Signature pricing", href: SIGNATURE_ENQUIRY },
       }),
     ],
     // The Scalp Care page (not yet published: shown greyed until then).
@@ -1321,7 +1381,7 @@ const englishAdvanced: IndividualTreatment = {
         {
           heading: "What is scalp gua sha?",
           paragraphs: [
-            "Your therapist moves a gua sha tool across your scalp. You can ask to see the tool and choose how much pressure feels comfortable.",
+            "After the warmth of your specialist’s hands, you’ll feel the smooth edge of a tool glide over your scalp. You can ask for lighter pressure at any time.",
           ],
         },
       ],
@@ -1332,15 +1392,33 @@ const englishAdvanced: IndividualTreatment = {
     "comparison",
     questions([
       {
-        heading: "Will I receive all four options?",
+        heading: "Can we focus on more than one concern?",
         paragraphs: [
-          "You and your consultant choose one focus for this visit. Ask which formula the therapist plans to use and where it will be applied.",
+          "We choose one focus for the session. If your roots feel oily and you also see flakes, tell us which bothers you most and when it happens.",
         ],
       },
       {
         heading: "What is an ampoule?",
         paragraphs: [
-          "Here it means a small portion of product applied to the scalp towards the end of your session. Ask to see the product label if you need to check an ingredient.",
+          "An ampoule holds a measured amount of scalp formula. Your specialist applies it along your partings after gua sha.",
+        ],
+      },
+      {
+        heading: "Is gua sha included in the S$88 first visit?",
+        paragraphs: [
+          "Yes. The trial covers the 60-minute Advanced session, including the essence, head massage, gua sha and ampoule.",
+        ],
+      },
+      {
+        heading: "I’ve tried Waterfall. Can I use the Advanced offer too?",
+        paragraphs: [
+          "The first visit offer is for one trial per new KOMO Singapore guest. You can request Advanced at its regular price on a later visit.",
+        ],
+      },
+      {
+        heading: "Does my visit request sign me up for a package?",
+        paragraphs: [
+          "No. You’re requesting one appointment. We can explain future visits and their prices if you’d like to explore them.",
         ],
       },
     ]),

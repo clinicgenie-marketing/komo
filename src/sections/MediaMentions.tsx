@@ -64,6 +64,7 @@ type OneFeature = { heading: string; publication: string; lead?: string; text: s
 
 export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
   const id = useId();
+  // The homepage's list; one treatment's feature has no entrance here.
   if (feature)
     return (
       <section className="press" aria-labelledby={`${id}-heading`}>
@@ -133,7 +134,7 @@ export function MediaMentions({ feature }: { feature?: OneFeature } = {}) {
                   <ArticleImage publication={item.publication} />
                   <span className="press-name">{nameLines(item.publication)}</span>
                   <span className="press-read">
-                    <span className="press-read-lead">{home.press.readAbout}</span>
+                    {home.press.readAbout ? <span className="press-read-lead">{home.press.readAbout}</span> : null}
                     <span className="press-read-title">{item.title}</span>
                   </span>
                 </a>

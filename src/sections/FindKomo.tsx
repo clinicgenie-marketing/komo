@@ -29,6 +29,7 @@ export function FindKomo({
       labelledBy={id}
       addresses={home.outlets.addresses}
       branchAbove
+      // The homepage only: the entrance (the owner, 28 December 2026).
       words={
         <>
           {anchor ? (
@@ -37,6 +38,7 @@ export function FindKomo({
           <h2 id={id} className="outlets-heading">
             {home.outlets.heading}
           </h2>
+          <p className="outlets-intro">{home.outlets.intro}</p>
           <p className="outlets-guide">
             <a className="session-detail-link" {...linkProps(home.outlets.link.href)}>
               {home.outlets.link.label} <Arrow />

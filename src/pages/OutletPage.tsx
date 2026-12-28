@@ -9,11 +9,11 @@
  *      edge (the owner's drawing, 11 December 2026). Phones: the building
  *      small beside the address, in the copy.
  *   2. The field guide's notes: the address and, at Orchard, its reviews.
- *   3. "Which sessions can I request here?": the homepage's trial
+ *   3. "What would you like from your first visit?": the homepage's trial
  *      collection (the field guide's three offer cards).
  *   4. The field guide's notes: first visit terms and the way in.
  *   5. The outlet's photographs: the homepage's viewer (src/sections/
- *      Outlets.tsx, `only`), without the outlet names, curve or address.
+ *      Outlets.tsx, `bare`), without the outlet names, curve or address.
  *   6. Getting here ("Your journey to KOMO"; the field guide's "from the
  *      MRT"): the Arrival Journey, or the building in a circle before the
  *      heading, the address and "Get directions" beside the street map,
@@ -78,6 +78,9 @@ import { CareJourney } from "@/sections/CareJourney";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { Outlets } from "@/sections/Outlets";
+import { OrchardTrials } from "@/sections/OrchardTrials";
+// The outlets' names with their addresses, as the homepage sets them.
+import "@/styles/find-komo.css";
 import { SiteHeader } from "@/sections/SiteHeader";
 import { fill, ui } from "@/content/ui";
 import { SHOW_USUAL_PRICES } from "@/content/orchardTrials";
@@ -610,16 +613,25 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
         {/* 3. The trial sessions: on the English site the field guide's
             three offer cards, each to its treatment's page; on the Chinese
             site each request opens the visit form with this outlet chosen. */}
-        <Sessions sessions={page.sessions} />
+        {/* The homepage's own section (the owner, 28 December 2026:
+            "follow main page ... consistency"); its terms line is beneath
+            its cards, so the notes after it leave theirs out. */}
+        <OrchardTrials closing={false} proof={false} anchor={page.sessions.id} />
 
         {/* 4. The field guide's: first visit terms and the way in. */}
-        {notes ? <LocationNotes id="op-visit" notes={notes.visit} /> : null}
+        {notes ? (
+          <LocationNotes
+            id="op-visit"
+            notes={notes.visit.filter((note) => note.id !== "op-first-visit-terms")}
+          />
+        ) : null}
 
-        {/* 5. The outlet's photographs: the homepage's viewer (Find your
-            KOMO) for this outlet alone, just the photographs: one large
+        {/* 5. The outlet's photographs, close under "Inside LANDMARK
+            Orchard" (the owner, 28 December 2026): the homepage's viewer
+            (Find your KOMO) for this outlet alone, just the photographs: one large
             photograph playing on its own, the glass dock of thumbnails
             beneath, full screen from the corner button. */}
-        <Outlets only={page.outletId} />
+        <Outlets bare start={page.outletId} />
 
         {/* Any other paragraph section of the outlet's copy (none now). */}
         {others.map((section) => (

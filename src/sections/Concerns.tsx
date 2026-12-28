@@ -21,8 +21,8 @@
  * change. On a mouse the ground drifts a few pixels towards the pointer, as
  * one plane.
  *
- * SELECTING. Nothing changes by itself: no rotation, no hover preview. A
- * concern is selected by its tab (click, tap, arrow keys, Home, End) or a
+ * SELECTING. No hover preview; the rotation (below) runs until a visitor
+ * chooses. A concern is selected by its tab (click, tap, arrow keys, Home, End) or a
  * sideways swipe on the photograph. The dot on the line slides to it; the
  * photograph clears from frost over the one before; the point, line,
  * close-up and words follow (CSS, overlapping, never blocking a click).
@@ -49,7 +49,17 @@
  * scrolls as usual. Phones, tablets and short windows have no lock: the
  * section is as tall as its content and scrolls normally.
  *
- * Reduced motion: no overlap, steam, entrance, drift or lock; a change
+ * ROTATION (the owner, 28 December 2026: "have the content ... rotate on
+ * its own. -its more about the endless scrolling"). The scroll lock above
+ * is switched off (index.css, --concerns-lock: 0svh), so the section is one
+ * screen of scrolling; while it is on screen the concerns change by
+ * themselves every ROTATE_MS, all six and round again, starting from the
+ * first once half of the photograph is in view. A mouse resting on the
+ * section does not stop it (the owner, 28 December 2026: "should play on
+ * its own"; the section fills the screen, so it hardly ever ran). It waits
+ * only for keyboard focus, and stops for good once a visitor chooses one.
+ *
+ * Reduced motion: no rotation, no overlap, steam, entrance, drift or lock; a change
  * switches at once.
  * ------------------------------------------------------------------------- */
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
@@ -69,6 +79,7 @@ import { Arrow } from "@/components/Arrow";
 import { TreatmentIcon } from "@/components/TreatmentIcon";
 import { SIZES, mediaColor, mediaEntry, responsive } from "@/lib/media";
 import { RelaxationShowcase } from "@/sections/concerns/RelaxationShowcase";
+import "@/styles/concerns-list.css";
 
 /** The Botanical Veil grounds (public/images/backgrounds), used as they are. */
 // Both toned to the deep greens of the official KOMO leaves (the owner,
@@ -79,7 +90,7 @@ const GROUND_RELAXATION = "/images/backgrounds/leaf-ground-03-komo.png";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 const standard = concerns.filter((item): item is Concern => item.kind === "concern");
-const relaxation = concerns.find((item): item is Relaxation => item.kind === "relaxation")!;
+const relaxation = concerns.find((item): item is Relaxation => item.kind === "relaxation");
 const COUNT = concerns.length;
 
 /** The concern the care to explore was last opened from, so the way back
@@ -90,8 +101,8 @@ let lastOpened = DEFAULT_CONCERN;
     first that recommends it. */
 function concernOf(id: string) {
   const opened = concerns[lastOpened];
-  if (opened.kind === "concern" && opened.care.treatment === id) return lastOpened;
-  return concerns.findIndex((item) => item.kind === "concern" && item.care.treatment === id);
+  if (opened.kind === "concern" && opened.care?.treatment === id) return lastOpened;
+  return concerns.findIndex((item) => item.kind === "concern" && item.care?.treatment === id);
 }
 
 /** Scroll position of Section 03's scene (the top of the sessions/range journey). */
@@ -200,6 +211,8 @@ function prefetchFull(src: string) {
 
 /** Milliseconds: the photographs' frost-to-clarity change (index.css). */
 const CLEAR_MS = 1100;
+/** Milliseconds each concern stays before the next takes its place. */
+const ROTATE_MS = 2000;
 /** Milliseconds: the entrance, start to finish (index.css `tshow-in`). */
 const ENTRANCE_MS = 1700;
 
@@ -256,6 +269,13 @@ export function Concerns() {
   // A change made at once (the way back from Section 03).
   const [instant, setInstant] = useState(false);
   const [seen, setSeen] = useState(false);
+  // The rotation: on until a visitor chooses a concern; resting while
+  // the keyboard focus is on the concerns.
+  const [auto, setAuto] = useState(true);
+  const resting = useRef(false);
+  // The section has properly arrived (half of it in view): the rotation
+  // begins here, so a visitor sees it from the first concern.
+  const [arrived, setArrived] = useState(false);
   const underTimer = useRef(0);
   // True from the care to explore until Section 03 has taken over: nothing
   // may change the photograph mid-zoom.
@@ -296,6 +316,7 @@ export function Concerns() {
       nothing on screen moves. */
   const choose = (index: number) => {
     if (opening.current) return;
+    setAuto(false);
     const next = ((index % COUNT) + COUNT) % COUNT;
     select(next);
     const lock = scrollLock();
@@ -332,6 +353,17 @@ export function Concerns() {
     };
   }, [still]);
 
+  // The rotation: the next concern every ROTATE_MS while the section can
+  // be seen, waiting while the keyboard focus is on it.
+  useEffect(() => {
+    if (still || !seen || !arrived || !auto) return;
+    const timer = window.setInterval(() => {
+      if (resting.current || opening.current || scrollLock()) return;
+      selectRef.current(band.current + 1);
+    }, ROTATE_MS);
+    return () => window.clearInterval(timer);
+  }, [still, seen, arrived, auto]);
+
   // The zoom into Section 03 and back (reflection.ts).
   useEffect(() => {
     let fallback = 0;
@@ -361,12 +393,13 @@ export function Concerns() {
       concern's photograph (Section 03). */
   const openCare = (index: number) => {
     const concern = concerns[index];
-    if (opening.current || concern.kind !== "concern") return;
+    if (opening.current || concern.kind !== "concern" || !concern.care) return;
+    const care = concern.care;
     lastOpened = index;
     // The photograph that grows is the one on show: finish any change.
     showAtOnce(index);
     // Section 03 is put into the page now, before anything moves.
-    flushSync(() => chooseTreatment(concern.care.treatment, concern.id));
+    flushSync(() => chooseTreatment(care.treatment, concern.id));
     const photo = photoRef.current;
     if (!photo || !document.getElementById("sessions")) return;
     opening.current = true;
@@ -378,7 +411,7 @@ export function Concerns() {
       src: concern.image.src,
       focus: concern.focus,
       poster,
-      fade: treatmentsRest(concern.care.treatment),
+      fade: treatmentsRest(care.treatment),
       targetY: sessionsScrollY,
       focusTarget: () => document.getElementById("sessions-heading"),
     });
@@ -416,10 +449,11 @@ export function Concerns() {
 
     const watch = new IntersectionObserver(
       ([entry]) => {
-        inView = entry.isIntersecting;
+        inView = entry.intersectionRatio >= 0.15;
+        if (entry.intersectionRatio >= 0.5) setArrived(true);
         sync();
       },
-      { threshold: 0.15 },
+      { threshold: [0.15, 0.5] },
     );
     watch.observe(stage.querySelector(".cshow-main") ?? stage);
     // GSAP reveals the stage through its inline style.
@@ -570,13 +604,27 @@ export function Concerns() {
           <span className="concerns-water" />
         </div>
 
-        <div className="tshow cshow">
+        {/* data-list (the owner, 24 December 2026: "simplify also with
+            scrolling like the komo experience -but the image is not whole
+            screen, but smaller beside it"): on desktop the concerns are a
+            numbered list beside a smaller photograph, the open one showing
+            its line, following the scroll (concerns-list.css). */}
+        <div
+          className="tshow cshow"
+          data-list
+          onFocus={(event) => {
+            resting.current = event.target.matches(":focus-visible");
+          }}
+          onBlur={() => {
+            resting.current = false;
+          }}
+        >
           {/* Zone A: heading and supporting line. */}
           <header className="tshow-head">
             <h2 className="concerns-heading" id={CONCERNS_HEADING_ID}>
               {CONCERN_DISCOVERY.heading}
             </h2>
-            <p className="concerns-lead">{CONCERN_DISCOVERY.lead}</p>
+            {CONCERN_DISCOVERY.lead ? <p className="concerns-lead">{CONCERN_DISCOVERY.lead}</p> : null}
           </header>
 
           {/* Zone B: the five concerns on one straight line. The dot is one
@@ -586,7 +634,7 @@ export function Concerns() {
               className="cnav"
               role="tablist"
               aria-labelledby={CONCERNS_HEADING_ID}
-              style={{ "--at": active } as CSSProperties}
+              style={{ "--at": active, "--cnav-count": COUNT } as CSSProperties}
             >
               <span className="cnav-line" aria-hidden="true" />
               <span className="cnav-marker" aria-hidden="true" />
@@ -607,7 +655,17 @@ export function Concerns() {
                   onKeyDown={(event) => onTabKey(event, index)}
                 >
                   <span className="cnav-dot" aria-hidden="true" />
-                  <span className="cnav-name">{concern.label}</span>
+                  <span className="cnav-num" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="cnav-words">
+                    <span className="cnav-name">{concern.label}</span>
+                    {concern.kind === "concern" && concern.body[0] ? (
+                      <span className="cnav-text">
+                        <span>{concern.body[0]}</span>
+                      </span>
+                    ) : null}
+                  </span>
                 </button>
               ))}
             </div>
@@ -739,6 +797,7 @@ export function Concerns() {
                         <p key={paragraph}>{paragraph}</p>
                       ))}
                     </div>
+{concern.care ? (
                     <button
                       type="button"
                       className="session-request cshow-care"
@@ -751,12 +810,13 @@ export function Concerns() {
                       </span>
                       <Arrow down />
                     </button>
+                    ) : null}
                   </div>
                 ))}
               </div>
             </div>
 
-            <RelaxationShowcase relaxation={relaxation} active={isRelaxation} />
+            {relaxation ? <RelaxationShowcase relaxation={relaxation} active={isRelaxation} /> : null}
           </div>
         </div>
       </div>

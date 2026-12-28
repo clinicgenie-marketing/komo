@@ -111,14 +111,14 @@ export const outlets: Outlet[] = [
       // To Section 08, Arrange your visit.
       // The outlet's own page (the owner, 8 December 2026), worded as on
       // the Locations cards (src/content/locationsPage.ts).
-      { label: "Visit the Orchard page", href: "/locations/landmark-orchard/", primary: true },
+      { label: "Explore LANDMARK Orchard", href: "/locations/landmark-orchard/", primary: true },
     ],
     intro:
       "Located in the heart of Orchard Road, our LANDMARK Orchard outlet offers a tranquil retreat from the city, with personalised head spa experiences, professional scalp analysis and dedicated scalp and hair care.",
     routes: [
       {
         by: "By MRT",
-        summary: "Orchard MRT · Exit 11 · 2–3 min walk.",
+        summary: "Orchard MRT, Exit 11. Allow two to three minutes to walk to the mall.",
         text: "Orchard MRT Station (NS22 / TE14), North-South Line and Thomson-East Coast Line. Recommended exit: Exit 11. Approximately 2–3 minutes’ walk to the mall. Follow the signs towards LANDMARK Orchard and proceed to Level 3.",
       },
       {
@@ -179,7 +179,7 @@ export const outlets: Outlet[] = [
       // The outlet's own page (the owner, 8 December 2026), worded as on
       // the Locations cards (src/content/locationsPage.ts).
       {
-        label: "Visit the Holland Village page",
+        label: "Explore One Holland Village",
         href: "/locations/one-holland-village/",
         primary: true,
       },
@@ -189,7 +189,7 @@ export const outlets: Outlet[] = [
     routes: [
       {
         by: "By MRT",
-        summary: "Holland Village MRT · Exit B · 3–5 min walk.",
+        summary: "Holland Village MRT, Exit B. Allow three to five minutes to walk to the mall.",
         text: "Holland Village MRT Station (CC21), Circle Line. Recommended exit: Exit B. Approximately 3–5 minutes’ walk to the mall. Follow the pedestrian route towards Lorong Liput and One Holland Village, then proceed to Level 3.",
       },
       {
@@ -213,7 +213,7 @@ export const outlets: Outlet[] = [
   {
     id: "greatWorld",
     name: "Great World · Coming soon",
-    text: "A new destination for personalised scalp and hair wellness. We look forward to welcoming you.",
+    text: "Our Great World studio is coming soon. Until then, visit us at LANDMARK Orchard or One Holland Village.",
     // The building: the outlet itself is not yet open.
     photo: images.outlets.greatWorld,
     map: images.outlets.maps.greatWorld,
@@ -224,7 +224,7 @@ export const outlets: Outlet[] = [
     ],
     actions: [],
     intro:
-      "A new destination for personalised scalp and hair wellness. We look forward to welcoming you.",
+      "Our Great World studio is coming soon. Until then, visit us at LANDMARK Orchard or One Holland Village.",
     routes: [],
   },
 ];

@@ -12,7 +12,7 @@
  * 02_P2-08_oily_scalp.md, 03_P2-09_flaky_itchy_scalp.md), word for word. It is WORKING EDITORIAL COPY, not approved for publication.
  * The homepage's own concern section (src/content/concernDiscovery.ts) is
  * approved and words the same two concerns differently ("My scalp feels
- * oily by lunchtime", "My scalp feels itchy, dry and flaky"); it is not
+ * oily by lunchtime", "Does your scalp feel dry, itchy or flaky?"); it is not
  * changed, and these pages do not borrow its words.
  *
  * PHOTOGRAPHS: approved KOMO photography the homepage already uses
@@ -179,7 +179,7 @@ export const oilyScalpArticle: ConcernArticle = {
   consultation: {
     heading: "A closer look at KOMO",
     paragraphs: [
-      "Tell us when you last washed your hair and how it usually feels by the end of the day. A close-up scalp image can give you and your consultant a shared point of reference.",
+      "Tell us when you last washed your hair and how it usually feels by the end of the day. A close-up scalp image can give you and your specialist a shared point of reference.",
     ],
     // The Care Journey's Scanning photograph, a 2.2:1 panorama: the crop
     // keeps the consultant, the guest and the close-up on the screen.

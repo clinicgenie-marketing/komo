@@ -12,7 +12,8 @@ import { OrchardTrials } from "@/sections/OrchardTrials";
 import { FinalRitual } from "@/sections/FinalRitual";
 import { SiteFooter } from "@/sections/Footer";
 import { aboutPage } from "@/content/aboutPage";
-import { HomeQuestions, ScalpAndAppointment } from "@/sections/HomeGuide";
+import { ScalpAndAppointment } from "@/sections/HomeGuide";
+import { ProductMatrix } from "@/sections/ProductMatrix";
 import { PHASE1_HOME, home } from "@/content/home";
 import "@/styles/home.css";
 // 00 Header: shared with the other pages (src/sections/SiteHeader.tsx).
@@ -78,14 +79,14 @@ export default function App() {
         {/* What's in the bottle?, after the reviews and before the press
             (field guide order; the owner, 20 December 2026). The concerns'
             "Explore" still zooms into its Section 03, wherever it sits. */}
-        {PHASE1_HOME ? <SessionsAndRange /> : null}
+        {PHASE1_HOME ? <ProductMatrix /> : null}
         {/* KOMO in the press: after guest feedback and products, before the
             outlets (field guide, trust page 86). */}
         <MediaMentions />
         {/* Find KOMO in Singapore: the section itself is unchanged; the
             English site gives it the guide's heading and line. */}
         {PHASE1_HOME ? <FindKomo anchor /> : <Outlets />}
-        {PHASE1_HOME ? <HomeQuestions /> : null}
+        {/* Head office (24 December 2026): the homepage has no questions. */}
         {/* The page's close: Ready to visit KOMO? (the Chinese site keeps the
             About page's own invitation, the owner, 17 December 2026). */}
         <FinalRitual invitation={PHASE1_HOME ? home.ready : aboutPage.closing} />

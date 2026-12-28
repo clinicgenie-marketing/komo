@@ -61,7 +61,7 @@ export const ABOUT_SEO = {
     path: "/images/about/share-about.jpg",
     width: 1200,
     height: 630,
-    alt: "A KOMO consultant sits beside a guest as she writes on a tablet, among green plants",
+    alt: "A KOMO specialist sits beside a guest as she writes on a tablet, among green plants",
   },
 
   organization: {

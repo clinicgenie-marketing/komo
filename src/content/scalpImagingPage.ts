@@ -51,7 +51,7 @@ export const scalpImagingPage = {
   hero: {
     eyebrow: "At the consultation",
     h1: "See your scalp up close",
-    lead: "During a scalp consultation, you and your consultant can look at a magnified view of a small area of your scalp. You can point to something on the screen, ask what you’re seeing and share how that area feels to you.",
+    lead: "During a scalp consultation, you and your specialist can look at a magnified view of a small area of your scalp. You can point to something on the screen, ask what you’re seeing and share how that area feels to you.",
     // The consultant shows the guest a magnified scalp image on a tablet
     // (1.83:1); the crops keep both of them and the screen.
     photo: {
@@ -84,7 +84,7 @@ export const scalpImagingPage = {
       {
         id: "together",
         title: "Look together",
-        text: "Your consultant talks through the image with you.",
+        text: "Your specialist talks through the image with you.",
         // A close crop of the opening photograph: the tablet in their
         // hands, without their faces.
         photo: { image: images.journey.imaging, focus: "52% 70%", zoom: 2.3 },

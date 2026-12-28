@@ -46,6 +46,8 @@ export const guide = <T,>(words: T, _before: T): T => words; // both languages, 
 export type LocationNote = {
   id: string;
   heading: string;
+  /** The full address, under the heading. */
+  address?: string;
   text: string;
   link?: { label: string; href: string; external?: boolean };
 };
@@ -118,6 +120,9 @@ export type LocationOutlet = {
   address: string[];
   /** "Level 3". Absent where the unit is not confirmed. */
   level?: string;
+  /** Opening hours, a line each, as on the outlet's Google listing
+      (checked 24 December 2026; the outlet pages carry the same). */
+  hours?: string[];
   /** A closing line where there is nothing to act on yet. */
   note?: string;
   /** This outlet's own photographs, the building first. The first is also
@@ -138,7 +143,6 @@ export type LocationOutlet = {
   awaiting: string[];
 };
 
-const EXPLORE = "Explore this outlet";
 const DIRECTIONS = "Get directions";
 
 export const locationOutlets: LocationOutlet[] = [
@@ -147,11 +151,12 @@ export const locationOutlets: LocationOutlet[] = [
     name: "LANDMARK Orchard",
     short: "Orchard",
     area: "Orchard",
-    eyebrow: "In the heart of Orchard",
-    status: "Accepting visit requests",
+    eyebrow: "From Orchard MRT",
+    status: "Open for visit requests",
     address: ["501 Orchard Road, #03-03A", "Singapore 238880"],
     level: "Level 3",
-    note: guide<string | undefined>("From Orchard MRT, take Exit 11.", undefined),
+    hours: ["Monday to Friday, 10.30am to 9pm.", "Saturday and Sunday, 10am to 7pm."],
+    note: guide<string | undefined>("Take Exit 11. Allow two to three minutes to walk to the mall.", undefined),
     photos: [
       // The building's name on the facade.
       { image: images.outlets.orchardGallery[0], label: "The building", focus: "50% 48%" },
@@ -160,7 +165,7 @@ export const locationOutlets: LocationOutlet[] = [
       { image: images.outlets.orchardGallery[1], label: "Waiting lounge" },
       { image: images.outlets.orchardGallery[3], label: "Consultation room" },
     ],
-    page: { label: EXPLORE, href: ORCHARD_PAGE },
+    page: { label: "Explore LANDMARK Orchard", href: ORCHARD_PAGE },
     directions: { label: guide("Get Orchard directions", DIRECTIONS), href: ORCHARD_MAP_URL },
     trials: true,
     routes: [
@@ -173,25 +178,26 @@ export const locationOutlets: LocationOutlet[] = [
         text: "Services 7, 36, 77, 105, 106 and 111 stop at Royal Thai Embassy, stop 09179, on Orchard Road. Walk towards Paterson Road for the mall entrance.",
       },
     ],
-    awaiting: ["Opening hours", "Telephone"],
+    awaiting: ["Telephone"],
   },
   {
     id: "one-holland-village",
     name: "One Holland Village",
     short: "Holland Village",
     area: "Holland Village",
-    eyebrow: "In the heart of Holland Village",
-    status: guide("Now open", "Accepting visit requests"),
+    eyebrow: "From Holland Village MRT",
+    status: guide("Open for visit requests", "Accepting visit requests"),
     address: ["7 Holland Village Way, #03-11", "Singapore 275748"],
     level: "Level 3",
-    note: guide<string | undefined>("From Holland Village MRT, take Exit B.", undefined),
+    hours: ["Monday to Friday, 10.30am to 8.30pm.", "Saturday and Sunday, 10am to 7pm."],
+    note: guide<string | undefined>("Take Exit B. Allow three to five minutes to walk to the mall.", undefined),
     photos: [
       { image: images.outlets.hollandVillageGallery[0], label: "The building" },
       { image: images.outlets.hollandVillage, label: "Storefront" },
       { image: images.outlets.hollandVillageGallery[2], label: "Waiting lounge" },
       { image: images.outlets.hollandVillageGallery[5], label: "Basin room" },
     ],
-    page: { label: EXPLORE, href: HOLLAND_VILLAGE_PAGE },
+    page: { label: "Explore One Holland Village", href: HOLLAND_VILLAGE_PAGE },
     directions: {
       label: guide("Get Holland Village directions", DIRECTIONS),
       href: HOLLAND_VILLAGE_MAP_URL,
@@ -207,19 +213,19 @@ export const locationOutlets: LocationOutlet[] = [
         text: "Services 7, 61, 75, 77, 165 and 970 serve Holland Village, stop 11261, and Opp Holland Village, stop 11269. From Holland Avenue, services 48, 61, 106 and 970 stop at Holland Village Station Exit A, stop 11419.",
       },
     ],
-    awaiting: ["Opening hours", "Telephone"],
+    awaiting: ["Telephone"],
   },
   {
     id: "great-world",
-    name: "Great World City",
+    name: "Great World",
     short: "Great World",
     area: "Coming soon",
-    eyebrow: "Our upcoming destination",
+    eyebrow: "Our next studio",
     status: "Coming soon",
     comingSoon: true,
-    description: "Another space for moments of calm.",
+    description: "We look forward to welcoming you to our new studio at Great World.",
     address: ["Great World, 1 Kim Seng Promenade", "Singapore 237994"],
-    note: "Opening details to be announced.",
+    note: "We’ll share the opening date here.",
     // The building: the outlet itself is not yet open.
     photos: [{ image: images.outlets.greatWorld, label: "The building", focus: "50% 48%" }],
     // Not open: nothing to visit, request or navigate to yet.
@@ -263,12 +269,12 @@ export const locationsPage = {
   title: "Find your KOMO",
   intro: {
     body: guide(
-      "Looking for a head spa or scalp treatment? Choose the studio that suits your journey.",
+      "Visit us at LANDMARK Orchard or One Holland Village for scalp care, hair treatments and head spa rituals in Singapore.",
       "Visit us at LANDMARK Orchard or One Holland Village for personalised scalp care and a little time to unwind. Our Great World City location is coming soon.",
     ),
     /** The opening's action, to the gallery (English only). */
     action: guide<{ label: string; href: string } | undefined>(
-      { label: "Choose an outlet", href: "#destinations" },
+      { label: "Choose a studio", href: "#destinations" },
       undefined,
     ),
     /** The opening photograph: the Holland Village styling floor (the
@@ -279,10 +285,10 @@ export const locationsPage = {
   /** The Destination Gallery (src/sections/DestinationGallery.tsx). */
   gallery: {
     id: "destinations",
-    eyebrow: "Our destinations",
+    eyebrow: "Our studios",
     // The field guide's; the owner's of 10 December 2026 on the Chinese site.
-    heading: guide("Choose an outlet", "A closer look at our spaces"),
-    lead: "Take a look inside our hair spas at LANDMARK Orchard and One Holland Village, and find directions for your visit.",
+    heading: guide("Which studio is closer to you?", "A closer look at our spaces"),
+    lead: "Both studios are on Level 3, a short walk from the MRT. Take a look inside and plan your way here.",
     /** The outlet shown first (its place in `locationOutlets`). */
     initial: 0,
     /** Spoken labels. "{name}", "{n}", "{total}" and "{label}" are filled
@@ -308,12 +314,12 @@ export const locationsPage = {
     // is no booking system yet: "Book now" opens the visit request form, so
     // its sentence names that form (the guide's "in KOMO's booking system").
     {
-      heading: ["Ready to visit KOMO?"],
+      heading: ["Where would you like to visit us?"],
       body: [
-        "Choose your outlet and treatment in the visit request form, and tell us when you’d like to come in.",
-        "Still deciding? Tell us what you’d like from your visit.",
+        "Mention your preferred studio, treatment and time in your request. Our team will confirm the details with you.",
+        "Still deciding between studios? Tell us where you’ll be travelling from.",
       ],
-      cta: { label: "Book now", href: VISIT_FORM },
+      cta: { label: "Request a visit", href: VISIT_FORM },
       link: WHATSAPP ? { label: "Chat on WhatsApp", href: WHATSAPP } : undefined,
     },
     {
@@ -355,7 +361,7 @@ export const locationsPage = {
         },
         {
           question: "Planning your first visit?",
-          answer: "Compare Waterfall Head Spa, Advanced Scalp Care and Moisturising Cuticle Hair Care.",
+          answer: "Compare Aromatic Waterfall Relaxing Scalp SPA, Advanced Scalp Care and Moisturising Cuticle Hair Care.",
           link: { label: "View first visits", href: FIRST_VISIT },
         },
         {

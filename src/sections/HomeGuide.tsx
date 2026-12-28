@@ -4,9 +4,9 @@
  * English site only (App.tsx): the Chinese homepage has no translation of
  * them yet.
  *
- *   ScalpAndAppointment  "A closer look at your scalp" beside the scalp
- *                        imaging photograph, then "At your appointment";
- *                        before The KOMO experience, which shows the visit.
+ *   ScalpAndAppointment  "A closer look at your scalp" and "At your
+ *                        appointment", each beside its own photograph, the
+ *                        two rows alternating sides; before the reviews.
  *   HomeQuestions        the three short questions after the outlets, as a
  *                        list in the site's question accordion.
  *   FollowKomo           "Follow KOMO Singapore" after the close, on the
@@ -14,33 +14,35 @@
  *                        footer (FinalRitual.tsx measures it through
  *                        `data-closing-part`), with the footer's icon links.
  *
- * ScalpAndAppointment moves with the scroll (three photographs, an outline
- * that moves between its two sections); the others have no motion.
+ * ScalpAndAppointment's two rows each come into view once (useTrialReveal);
+ * the others have no motion.
  * ------------------------------------------------------------------------- */
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef } from "react";
+import { useTrialReveal } from "@/components/TrialCollection";
 import { QuestionList } from "@/sections/GuideParts";
 import "@/styles/follow-komo.css";
 import { SocialLinks } from "@/components/SocialLinks";
 import { faqs } from "@/content/faqs";
 import { home } from "@/content/home";
 import { images } from "@/content/images";
-import { SIZES, mediaUrl, responsive } from "@/lib/media";
+import { mediaColor, mediaUrl, responsive } from "@/lib/media";
 
-/** The three photographs, in scroll order (the owner, 21 December 2026),
-    reused from The KOMO experience and the section's own: the scan close
-    up from the side, the imaging screen, the tablet shown to the guest.
-    `zoom` enlarges a photograph about `origin` inside its frame. */
-const NOTES_PHOTOS = [
-  { photo: images.journey.scanning, zoom: 1.5, origin: "44% 34%", focus: "44% 40%" },
-  { photo: images.mirror.imaging, zoom: 1, origin: "50% 50%", focus: "50% 50%" },
-  { photo: images.journey.imaging, zoom: 1, origin: "50% 40%", focus: "56% 50%" },
-] as const;
+/** Two photographs, one for each section (the owner, 24 December 2026:
+    "use only 2 image", laid out as the treatment pages' alternating
+    photograph and words): the scan close up from the side beside "A
+    closer look", the tablet shown to the guest beside "At your
+    appointment". `zoom` enlarges a photograph about `origin` inside its
+    frame. */
+const NOTES_PHOTOS = {
+  scalp: { photo: images.journey.scanning, zoom: 1.35, origin: "44% 34%", focus: "44% 40%" },
+  visit: { photo: images.journey.imaging, zoom: 1, origin: "50% 40%", focus: "56% 45%" },
+} as const;
 
-/** Phones and tablets: the third photograph, with "At your appointment". */
-const VISIT_PHOTO = NOTES_PHOTOS[2];
+/** The photographs' widths: half the page on wide screens, the column on
+    phones and tablets (home.css). */
+const NOTES_SIZES = "(max-width: 860px) 92vw, 600px";
 
 const FERN = "/images/backgrounds/leaf-ground-09.png";
-const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
 /** "A closer look at your scalp" on two lines (the owner, 21 December
     2026): "A closer look" / "at your scalp"; the Chinese the same way. */
@@ -56,101 +58,78 @@ const twoLines = (heading: string) => {
   );
 };
 
+/** One row: the photograph and the words beside it; `reverse` puts the
+    photograph on the right (wide screens; phones always photograph first). */
+function NotesRow({
+  id,
+  heading,
+  body,
+  photo,
+  reverse = false,
+}: {
+  id: string;
+  heading: React.ReactNode;
+  body: string;
+  photo: (typeof NOTES_PHOTOS)[keyof typeof NOTES_PHOTOS];
+  reverse?: boolean;
+}) {
+  const rowRef = useRef<HTMLElement>(null);
+  useTrialReveal(rowRef);
+  const { photo: image, zoom, origin, focus } = photo;
+  return (
+    <section
+      ref={rowRef}
+      className={`home-notes-row${reverse ? " home-notes-row--reverse" : ""}`}
+      aria-labelledby={id}
+    >
+      <figure className="home-notes-frame" style={{ backgroundColor: mediaColor(image.src) }}>
+        <img
+          className="home-notes-photo"
+          {...responsive(image.src, NOTES_SIZES)}
+          alt={image.alt}
+          loading="lazy"
+          decoding="async"
+          style={{
+            objectPosition: focus,
+            transform: zoom > 1 ? `scale(${zoom})` : undefined,
+            transformOrigin: origin,
+          }}
+        />
+      </figure>
+      <div className="home-notes-words">
+        <h2 className="home-notes-heading" id={id}>
+          {heading}
+        </h2>
+        <p className="home-notes-body">{body}</p>
+      </div>
+    </section>
+  );
+}
+
 export function ScalpAndAppointment() {
   const id = useId();
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [stage, setStage] = useState(0);
   const fern = { backgroundImage: `url("${mediaUrl(FERN, 1672, 1)}")` };
-
-  // The scroll: while the section is held (desktop) or passes (phones), the
-  // photograph changes in three steps; "At your appointment" comes with the
-  // third, as "A closer look" fades back (home.css). No outline (the owner,
-  // 21 December 2026).
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    let frame = 0;
-    let last = -1;
-    const update = () => {
-      frame = 0;
-      const rect = section.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const held = rect.height > vh * 1.5;
-      const p = held
-        ? clamp01(-rect.top / (rect.height - vh))
-        : clamp01((vh * 0.55 - rect.top) / rect.height);
-      const next = p < 1 / 3 ? 0 : p < 2 / 3 ? 1 : 2;
-      if (next !== last) {
-        last = next;
-        setStage(next);
-      }
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    const onResize = () => {
-      last = -1;
-      onScroll();
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onResize);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
-    };
-  }, []);
-
   return (
-    <div className="home-notes" ref={sectionRef}>
+    <div className="home-notes">
       <div className="home-notes-hold">
         {/* Soft blurred ferns at two corners (the destination gallery's
             leaves, the owner, 21 December 2026): decoration only. */}
         <div className="home-notes-fern home-notes-fern--top" aria-hidden="true" style={fern} />
         <div className="home-notes-fern home-notes-fern--foot" aria-hidden="true" style={fern} />
         <div className="home-notes-inner">
-          <div className="home-notes-frame">
-            {NOTES_PHOTOS.map(({ photo, zoom, origin, focus }, index) => (
-              <img
-                key={photo.src}
-                className={`home-notes-photo${index === stage ? " is-active" : ""}`}
-                {...responsive(photo.src, zoom > 1 ? "min(100vw, 1200px)" : SIZES.column)}
-                alt={index === stage ? photo.alt : ""}
-                aria-hidden={index === stage ? undefined : true}
-                loading="lazy"
-                decoding="async"
-                style={{ objectPosition: focus, transform: zoom > 1 ? `scale(${zoom})` : undefined, transformOrigin: origin }}
-              />
-            ))}
-          </div>
-          <div className={`home-notes-words${stage === 2 ? " is-visit" : ""}`}>
-            <section aria-labelledby={`${id}-scalp`}>
-              <h2 className="home-notes-heading" id={`${id}-scalp`}>
-                {twoLines(home.closerLook.heading)}
-              </h2>
-              <p className="home-notes-body">{home.closerLook.body}</p>
-            </section>
-            <section className="home-notes-visit" aria-labelledby={`${id}-visit`}>
-              {/* Phones and tablets (home.css): no turning photographs; the
-                  first stays above "A closer look" and the third leads "At
-                  your appointment" (the owner, 23 December 2026). */}
-              <div className="home-notes-visit-frame">
-                <img
-                  className="home-notes-visit-photo"
-                  {...responsive(VISIT_PHOTO.photo.src, SIZES.column)}
-                  alt={VISIT_PHOTO.photo.alt}
-                  loading="lazy"
-                  decoding="async"
-                  style={{ objectPosition: VISIT_PHOTO.focus }}
-                />
-              </div>
-              <h2 className="home-notes-heading" id={`${id}-visit`}>
-                {home.appointment.heading}
-              </h2>
-              <p className="home-notes-body">{home.appointment.body}</p>
-            </section>
-          </div>
+          <NotesRow
+            id={`${id}-scalp`}
+            heading={twoLines(home.closerLook.heading)}
+            body={home.closerLook.body}
+            photo={NOTES_PHOTOS.scalp}
+          />
+          <NotesRow
+            id={`${id}-visit`}
+            heading={home.appointment.heading}
+            body={home.appointment.body}
+            photo={NOTES_PHOTOS.visit}
+            reverse
+          />
         </div>
       </div>
     </div>

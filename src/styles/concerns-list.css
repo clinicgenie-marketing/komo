@@ -1,0 +1,172 @@
+/* "What have you noticed lately?" as a list (Concerns.tsx, data-list; the
+   owner, 24 December 2026): on desktop the six concerns are a numbered list
+   on the left, after the KOMO experience's steps, the open one showing its
+   line; the photograph is smaller, beside the list. The scroll lock already
+   opens one concern per band of scroll. Below 1024px the section keeps its
+   row of names, the photograph and the words beneath. */
+
+/* The number and the line live in the tab; off where the names are a row. */
+.cshow[data-list] :is(.cnav-num, .cnav-text) {
+  display: none;
+}
+
+.cshow[data-list] .cnav-words {
+  display: contents;
+}
+
+@media (min-width: 1024px) {
+  .tshow.cshow[data-list] {
+    align-items: center;
+    column-gap: clamp(40px, 6vw, 104px);
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: 1fr auto auto 1fr;
+  }
+
+  .cshow[data-list] .tshow-head {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0 0 clamp(20px, 3.4svh, 36px);
+    text-align: left;
+  }
+
+  .cshow[data-list] .concerns-heading {
+    font-size: clamp(30px, 3vw, 46px);
+    text-align: left;
+    text-wrap: balance;
+  }
+
+  .cshow[data-list] .tshow-nav {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0;
+    max-width: none;
+    width: 100%;
+  }
+
+  .cshow[data-list] .cshow-main {
+    align-self: stretch;
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+
+  /* The row of names' line, dot and marker have no place in a list. */
+  .cshow[data-list] :is(.cnav-line, .cnav-marker, .cnav-dot) {
+    display: none;
+  }
+
+  /* The list. */
+  .cshow[data-list] .cnav.cnav {
+    border-top: 1px solid var(--color-border);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    padding-top: clamp(10px, 1.6svh, 18px);
+    row-gap: clamp(4px, 0.9svh, 10px);
+  }
+
+  .cshow[data-list] .cnav .cnav-item.cnav-item {
+    align-items: start;
+    color: var(--green);
+    column-gap: 18px;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    height: auto;
+    justify-content: start;
+    justify-items: start;
+    min-height: 0;
+    opacity: 0.55;
+    padding: clamp(5px, 0.9svh, 9px) 0;
+    text-align: left;
+    transition: opacity 320ms ease;
+    width: 100%;
+  }
+
+  .cshow[data-list] .cnav .cnav-item:is(:hover, :focus-visible),
+  .cshow[data-list] .cnav .cnav-item[aria-selected="true"] {
+    opacity: 1;
+  }
+
+  .cshow[data-list] .cnav-num {
+    display: block;
+    font-family: "Lato", sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    /* On the name's first line. */
+    line-height: calc(clamp(20px, 1.7vw, 23px) * 1.25);
+    transition: font-size 320ms ease;
+  }
+
+  .cshow[data-list] .cnav-item[aria-selected="true"] .cnav-num {
+    font-size: 18px;
+    letter-spacing: 0.02em;
+  }
+
+  .cshow[data-list] .cnav-words {
+    border-left: 1px solid var(--color-border);
+    display: block;
+    padding-left: 18px;
+    text-align: left;
+    width: 100%;
+  }
+
+  .cshow[data-list] .cnav .cnav-name.cnav-name {
+    border: 0;
+    display: block;
+    font-family: "Lato", sans-serif;
+    font-size: clamp(20px, 1.7vw, 23px);
+    font-weight: 300;
+    letter-spacing: var(--tracking-title);
+    line-height: 1.25;
+    padding: 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  /* The open concern's line: it opens and closes by its own height. */
+  .cshow[data-list] .cnav-text {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 360ms ease,
+      opacity 280ms ease;
+  }
+
+  .cshow[data-list] .cnav-text > span {
+    font-size: clamp(15px, 1.1vw, 16px);
+    display: block;
+    font-weight: 400;
+    line-height: 1.4;
+    min-height: 0;
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .cshow[data-list] .cnav-item[aria-selected="true"] .cnav-text {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    padding: 8px 0 6px;
+  }
+
+  /* The photograph alone on the right, smaller; its words are in the list. */
+  .cshow[data-list] .cshow-standard {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .cshow[data-list] .cshow-info {
+    display: none;
+  }
+
+  .cshow[data-list] .cshow-figure {
+    max-width: min(100%, 560px);
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .cshow[data-list] :is(.cnav-item, .cnav-num, .cnav-text) {
+    transition: none;
+  }
+}

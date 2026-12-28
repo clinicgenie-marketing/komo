@@ -65,7 +65,7 @@ const allFooterGroups: FooterGroup[] = [
     wide: true,
     links: [
       { label: "Your First Visit", href: "/first-visit/" }, // header menu
-      { label: "Location", href: "/locations/" }, // the outlet directory
+      { label: "Locations", href: "/locations/" }, // the outlet directory
       { label: "Contact", href: "/contact/" }, // the visit request form (src/pages/Contact.tsx)
     ],
   },

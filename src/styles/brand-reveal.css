@@ -1,0 +1,50 @@
+/* The site's own entrance, part by part (src/lib/brandReveal.ts; the rule:
+   instructions/ENTRANCE_ANIMATION.md): the same
+   movement, blur and easing as "A closer look at your scalp" (home.css). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-brand="wait"] {
+    /* Over a part's own resting opacity (the branch's 0.6). */
+    opacity: 0 !important;
+    translate: 0 24px;
+  }
+
+  [data-brand="in"] {
+    transition:
+      opacity 1s cubic-bezier(0.22, 1, 0.36, 1) var(--brand-delay, 0s),
+      translate 1s cubic-bezier(0.22, 1, 0.36, 1) var(--brand-delay, 0s),
+      filter 1s cubic-bezier(0.22, 1, 0.36, 1) var(--brand-delay, 0s);
+  }
+
+  /* Photographs: out of a soft blur, settling inside their frames. */
+  :is(.pmatrix-photo, .outlet-stage, .press-list > li, .lr-card, .photo-beside-photo, .op-building, .uc-item)[data-brand="wait"] {
+    filter: blur(6px);
+  }
+
+  [data-brand="wait"] :is(.press-photo, .outlet-view, .lr-photo),
+  .pmatrix-photo[data-brand="wait"] img {
+    scale: 1.06;
+  }
+
+  [data-brand="in"] :is(.press-photo, .outlet-view, .lr-photo),
+  .pmatrix-photo[data-brand="in"] img {
+    transition:
+      scale 1.6s cubic-bezier(0.22, 1, 0.36, 1) var(--brand-delay, 0s),
+      opacity 0.9s ease;
+  }
+
+  /* A page's opening photograph (Contact, Treatments): shown at once, it
+     only settles as the words rise. */
+  .page-hero-photo {
+    overflow: clip;
+  }
+
+  .page-hero-photo img {
+    animation: brand-settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+@keyframes brand-settle {
+  from {
+    scale: 1.06;
+  }
+}

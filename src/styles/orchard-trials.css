@@ -237,12 +237,18 @@
 /* (Two classes: the palette colours every heading in <main> olive.) */
 .trials .trials-heading {
   color: var(--trials-ink);
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(28px, 3vw, 44px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
   line-height: var(--leading-display);
   text-wrap: balance;
+}
+
+/* The three circles a little closer under the words (the owner, 24
+   December 2026: "3 image can go up further"). */
+.trials .trials-grid {
+  margin-top: clamp(24px, 4vh, 40px);
 }
 
 .trials-intro {
@@ -314,32 +320,40 @@
    visit terms under the cards. Plain words on the green, the trials' own
    linen; each link a quiet line under its words, as The Final Ritual's
    second action. No entrance of their own. ---- */
-/* Two lines, one under the other: each label, then (two spaces on) its
-   rating or link on the same line (the owner, 18 December 2026). */
+/* One box (the owner, 21 December 2026; the six markets inside it, 24
+   December 2026: "KOMO in six markets line can be inside the review box",
+   so the first visits sit higher): a thin linen outline on a faint linen
+   wash. Above, the Orchard listing (the storefront in a circle on the
+   left, its name, address and rating stacked on the right); beneath a
+   fine rule, KOMO in six markets, its label and link on one line, under
+   the listing's words. */
 .trials-proof {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(28px, 4svh, 40px);
-  list-style: none;
-  margin: 0 auto clamp(64px, 10svh, 112px);
-  padding: 0;
-  text-align: center;
-}
-
-/* The Orchard listing, boxed (the owner, 21 December 2026): a thin linen
-   outline on a faint linen wash; the storefront in a circle on the left,
-   its name, address and rating stacked on the right. */
-.trials-proof-outlet {
-  align-items: center;
+  --proof-photo: clamp(76px, 9vw, 104px);
+  --proof-gap: clamp(18px, 3vw, 32px);
   background: color-mix(in srgb, var(--trials-ink) 6%, transparent);
   border: 1px solid color-mix(in srgb, var(--trials-ink) 32%, transparent);
   border-radius: 20px;
   display: flex;
-  gap: clamp(18px, 3vw, 32px);
+  flex-direction: column;
+  list-style: none;
+  margin: 0 auto clamp(40px, 6svh, 64px);
   max-width: 100%;
-  padding: clamp(16px, 2.5vw, 24px) clamp(20px, 3.5vw, 40px) clamp(16px, 2.5vw, 24px) clamp(16px, 2.5vw, 24px);
+  padding: clamp(16px, 2.5vw, 24px) clamp(20px, 3.5vw, 40px) clamp(14px, 2vw, 20px) clamp(16px, 2.5vw, 24px);
   text-align: left;
+  width: fit-content;
+}
+
+.trials-proof-outlet {
+  align-items: center;
+  display: flex;
+  gap: var(--proof-gap);
+}
+
+/* The six markets: beneath a fine rule, level with the listing's words. */
+.trials-proof > li:not(.trials-proof-outlet) {
+  border-top: 1px solid color-mix(in srgb, var(--trials-ink) 22%, transparent);
+  margin-top: clamp(14px, 2vw, 18px);
+  padding: clamp(12px, 1.6vw, 16px) 0 0 calc(var(--proof-photo) + var(--proof-gap));
 }
 
 .trials-proof-photo {
@@ -349,7 +363,7 @@
   flex: none;
   object-fit: cover;
   object-position: 74% 50%;
-  width: clamp(76px, 9vw, 104px);
+  width: var(--proof-photo);
 }
 
 .trials-proof-words {
@@ -358,13 +372,12 @@
   justify-items: start;
 }
 
-/* KOMO in six markets, after a space: its label and link on one line. */
+/* KOMO in six markets: its label and link on one line. */
 .trials-proof > li:not(.trials-proof-outlet) .trials-proof-words {
   align-items: center;
   column-gap: 1.5em;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   row-gap: 4px;
 }
 
@@ -451,6 +464,20 @@
 
 .trials-terms .trials-proof-text {
   margin-inline: auto;
+  /* Two or three even lines in place of one line the width of the screen
+     (the owner, 24 December 2026: "why is it in 1 whole line? split it
+     up"); the link on a line of its own beneath. */
+  max-width: 54ch;
+  text-wrap: balance;
+}
+
+.trials-terms .trials-proof-link {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  width: fit-content;
+  margin-inline: auto;
 }
 
 /* ---- Phones (the owner, 23 December 2026: "choose your visit title [1
@@ -461,16 +488,15 @@
 @media (max-width: 600px) {
   html .trials .trials-heading {
     font-size: min(7.6vw, 32px);
-    white-space: nowrap;
+    /* Two balanced lines (one line, nowrap, before: the longer heading of
+       24 December 2026 ran off the screen). */
+    text-wrap: balance;
   }
 
-  .trials-proof-outlet {
-    gap: 12px;
-    padding: 16px 16px 16px 12px;
-  }
-
-  .trials-proof-photo {
-    width: 60px;
+  .trials-proof {
+    --proof-photo: 60px;
+    --proof-gap: 12px;
+    padding: 16px 16px 14px 12px;
   }
 
   .trials-proof-outlet .trials-proof-text {
@@ -481,4 +507,33 @@
     letter-spacing: 0.14em;
     white-space: nowrap;
   }
+}
+
+/* ---- The curve dipping into the top of the green (the owner, 28 December
+   2026): the ivory above hangs down into the section as a shallow dome,
+   the footer's curve (index.css, .ritual::before). Wherever the section
+   sits within a page: the homepage, First Visit and each outlet's page. ---- */
+.trials--inline {
+  --dip: clamp(36px, 6vw, 84px);
+  overflow: hidden;
+  overflow: clip;
+  padding-top: calc(var(--dip) + clamp(56px, 9svh, 104px));
+}
+
+.trials-dip {
+  background: var(--warm-ivory);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  height: calc(var(--dip) * 2);
+  left: -12%;
+  pointer-events: none;
+  position: absolute;
+  right: -12%;
+  top: calc(var(--dip) * -1);
+  z-index: 1;
+}
+
+/* Held under the hero's steam (the homepage): the stage carries the
+   padding, so the room for the curve is added there. */
+.hero.is-scrubbed + .trials--inline .trials-stage {
+  padding-top: calc(var(--dip) + clamp(56px, 9svh, 104px));
 }

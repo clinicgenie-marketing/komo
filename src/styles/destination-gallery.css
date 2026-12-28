@@ -268,6 +268,7 @@
 /* The Locations facts' own type (.loc-facts dd). */
 .dg-description,
 .dg-address,
+.dg-hours,
 .dg-note {
   color: var(--body-text, var(--charcoal));
   font-size: clamp(15px, 1.1vw, 16px);
@@ -279,8 +280,14 @@
   font-style: normal;
 }
 
-.dg-address span {
+.dg-address span,
+.dg-hours span {
   display: block;
+}
+
+/* Opening hours, a line each, under the address. */
+.dg-hours {
+  margin-top: 12px;
 }
 
 .dg-description {
@@ -320,7 +327,7 @@
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Lato", sans-serif;
   min-width: 0;
   /* Room above the photograph for the line and its anchor. */
   padding: calc(var(--dg-line-h, 44px) + 4px) calc(var(--dg-gap) / 2) 10px;

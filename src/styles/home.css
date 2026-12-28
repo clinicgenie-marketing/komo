@@ -6,12 +6,14 @@
  * ======================================================================== */
 
 /* ---- A closer look at your scalp, At your appointment (HomeGuide.tsx):
-   the imaging photograph beside the two short sections. ---- */
+   two rows, each a photograph beside its words, alternating sides (the
+   owner, 24 December 2026: as the treatment pages' "Is Signature a good
+   place to start?" and "Which essence should I ask about?"). ---- */
 /* On The KOMO experience's linen foot, easing into the reviews' own top. */
 .home-notes {
   background: var(--soft-cream, var(--warm-ivory));
   color: var(--green);
-  padding: clamp(64px, 11vh, 120px) var(--pad);
+  padding: clamp(72px, 12vh, 140px) var(--pad);
   /* Over the care journey's photograph as it drifts down while leaving
      (its parallax, index.css), as the reviews were when they followed it:
      the photograph slides beneath this section, never over its words. */
@@ -20,50 +22,106 @@
 }
 
 .home-notes-inner {
-  align-items: center;
   display: grid;
-  gap: clamp(32px, 5vw, 80px);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   margin-inline: auto;
   max-width: 1200px;
+  row-gap: clamp(72px, 12vh, 128px);
 }
 
-/* The three photographs in one frame, one at a time (HomeGuide.tsx). */
+/* A row: two columns, about 50:50, as the treatment pages' (.tt-split). */
+.home-notes-row {
+  align-items: center;
+  column-gap: clamp(40px, 6vw, 104px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+/* The photograph: 5:4, up to 600px, against the words. */
 .home-notes-frame {
-  aspect-ratio: 4 / 3;
-  border-radius: 16px;
+  aspect-ratio: 5 / 4;
+  border-radius: 20px;
+  margin: 0 0 0 auto;
   overflow: hidden;
-  position: relative;
+  width: min(100%, 600px);
 }
 
 .home-notes-photo {
+  display: block;
   height: 100%;
-  inset: 0;
   object-fit: cover;
-  opacity: 0;
-  position: absolute;
-  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   width: 100%;
 }
 
-.home-notes-photo.is-active {
-  opacity: 1;
-}
-
+/* The words at a reading measure, held towards the photograph. */
 .home-notes-words {
-  display: grid;
-  gap: clamp(64px, 9vh, 96px);
-  position: relative;
+  max-width: 460px;
 }
 
-.home-notes-words > section {
-  position: relative;
-  z-index: 1;
+/* The second row: the words on the left, the photograph on the right. */
+.home-notes-row--reverse .home-notes-frame {
+  margin: 0 auto 0 0;
+  order: 2;
+}
+
+.home-notes-row--reverse .home-notes-words {
+  justify-self: end;
+  width: 100%;
+}
+
+.home-notes-heading {
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: var(--leading-display);
+  text-wrap: balance;
+}
+
+.home-notes-body {
+  color: var(--body-text, var(--green));
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: var(--leading-copy);
+  margin-top: clamp(12px, 2vh, 18px);
+  text-wrap: pretty;
+}
+
+/* Each row comes into view once (useTrialReveal): the photograph rises out
+   of a soft blur, settling inside its frame; the words follow. Transforms
+   and opacity only. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-notes-row[data-reveal] :is(.home-notes-frame, .home-notes-heading, .home-notes-body) {
+    transition:
+      opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 1s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .home-notes-row[data-reveal] .home-notes-photo {
+    transition: scale 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .home-notes-row[data-reveal="wait"] :is(.home-notes-frame, .home-notes-heading, .home-notes-body) {
+    opacity: 0;
+    translate: 0 24px;
+  }
+
+  .home-notes-row[data-reveal="wait"] .home-notes-frame {
+    filter: blur(6px);
+  }
+
+  .home-notes-row[data-reveal="wait"] .home-notes-photo {
+    scale: 1.06;
+  }
+
+  .home-notes-row[data-reveal="in"] .home-notes-heading {
+    transition-delay: 0.2s;
+  }
+
+  .home-notes-row[data-reveal="in"] .home-notes-body {
+    transition-delay: 0.35s;
+  }
 }
 
 /* Soft blurred ferns at two corners, as the destination gallery's
    (destination-gallery.css, .dg-fern): toned to the muted greens,
-   multiplied onto the ivory, faded out well before the photograph and
+   multiplied onto the ivory, faded out well before the photographs and
    the words. */
 .home-notes-hold {
   isolation: isolate;
@@ -93,136 +151,47 @@
   -webkit-mask-image: radial-gradient(ellipse 100% 50% at 100% 50%, #000 20%, transparent 96%);
   mask-image: radial-gradient(ellipse 100% 50% at 100% 50%, #000 20%, transparent 96%);
   right: calc(-1 * var(--pad));
-  top: clamp(8px, 4vh, 48px);
+  top: calc(-1 * clamp(40px, 8vh, 96px));
 }
 
 .home-notes-fern--foot {
   background-position: 0 100%;
-  bottom: clamp(8px, 4vh, 48px);
+  bottom: calc(-1 * clamp(40px, 8vh, 96px));
   left: calc(-1 * var(--pad));
   -webkit-mask-image: radial-gradient(ellipse 100% 50% at 0 50%, #000 20%, transparent 96%);
   mask-image: radial-gradient(ellipse 100% 50% at 0 50%, #000 20%, transparent 96%);
 }
 
-/* Wide screens: the section is held on screen while the scroll turns the
-   three photographs. The photograph leads: wider than the words and
-   taller than both their sections (the owner, 21 December 2026). */
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .home-notes {
-    height: 300svh;
-    padding: 0 var(--pad);
-  }
-
-  .home-notes-hold {
-    align-items: center;
-    display: flex;
-    height: 100svh;
-    position: sticky;
-    top: 0;
-  }
-
+/* ---- Tablets and phones: one column, each photograph above its words. ---- */
+@media (max-width: 860px) {
   .home-notes-inner {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    width: 100%;
+    row-gap: clamp(64px, 12vw, 96px);
   }
 
-  .home-notes-frame {
-    aspect-ratio: auto;
-    height: min(74svh, 680px);
-  }
-  /* "At your appointment" waits for the third photograph (the owner,
-     21 December 2026); its place is kept, so nothing moves. */
-  .home-notes-visit {
-    opacity: 0;
-    transition:
-      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-      translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    translate: 0 16px;
-  }
-
-  .is-visit .home-notes-visit {
-    opacity: 1;
-    translate: 0 0;
-  }
-
-  /* ...and "A closer look" fades back as it does (the owner, 21 December
-     2026), so one section leads at a time. */
-  .home-notes-words > section:not(.home-notes-visit) {
-    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .is-visit > section:not(.home-notes-visit) {
-    opacity: 0.3;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-notes-photo {
-    transition: none;
-  }
-}
-
-.home-notes-heading {
-  font-size: clamp(28px, 3vw, 44px);
-  line-height: var(--leading-display);
-  text-wrap: balance;
-}
-
-.home-notes-body {
-  color: var(--body-text, var(--green));
-  font-size: clamp(16px, 1.2vw, 18px);
-  line-height: var(--leading-copy);
-  margin-top: clamp(12px, 2vh, 18px);
-  text-wrap: pretty;
-}
-
-@media (max-width: 899px) {
-  .home-notes-inner {
+  .home-notes-row {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* The third photograph's own frame, for "At your appointment": phones and
-   tablets only (below). */
-.home-notes-visit-frame {
-  display: none;
-}
-
-/* ---- Phones and tablets, where the photograph and the words stack (the
-   owner, 23 December 2026: "just use 1st image for a closer look, 3rd
-   image for at your appointment ... and flip the leaf to the right empty
-   space"): no turning; the first photograph above "A closer look", the
-   third above "At your appointment", and the lower fern turned to the
-   right-hand side. ---- */
-@media (max-width: 899px) {
-  .home-notes-photo {
-    transition: none;
+    row-gap: clamp(28px, 6vw, 40px);
   }
 
-  .home-notes-frame .home-notes-photo:first-child {
-    opacity: 1;
-  }
-
-  .home-notes-frame .home-notes-photo:not(:first-child) {
-    opacity: 0;
-  }
-
-  .home-notes-visit-frame {
+  .home-notes-frame,
+  .home-notes-row--reverse .home-notes-frame {
     aspect-ratio: 4 / 3;
-    border-radius: 16px;
-    display: block;
-    margin-bottom: clamp(24px, 4vh, 32px);
-    overflow: hidden;
+    margin-inline: auto;
+    order: 0;
+    width: min(100%, 640px);
   }
 
-  .home-notes-visit-photo {
-    height: 100%;
-    object-fit: cover;
+  .home-notes-words,
+  .home-notes-row--reverse .home-notes-words {
+    justify-self: stretch;
+    margin-inline: auto;
+    max-width: 640px;
     width: 100%;
   }
 
+  /* The lower fern on the right-hand side's empty space (the owner, 23
+     December 2026). */
   .home-notes-fern--foot {
-    bottom: -56px;
     left: auto;
     right: calc(-1 * var(--pad));
     transform: scaleX(-1);

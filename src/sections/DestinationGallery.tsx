@@ -85,6 +85,7 @@ export type Destination = {
   description?: string;
   address: string[];
   level?: string;
+  hours?: string[];
   note?: string;
   /** This outlet's photographs; the first is also its thumbnail. */
   photos: readonly DestinationPhoto[];
@@ -570,6 +571,13 @@ export function DestinationGallery({
                   ))}
                   {destination.level ? <span>{destination.level}</span> : null}
                 </address>
+                {destination.hours ? (
+                  <p className="dg-hours">
+                    {destination.hours.map((line) => (
+                      <span key={line}>{line}</span>
+                    ))}
+                  </p>
+                ) : null}
                 {destination.note ? <p className="dg-note">{destination.note}</p> : null}
                 {destination.page || destination.directions ? (
                   <div className="dg-actions">

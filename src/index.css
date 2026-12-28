@@ -1,4 +1,4 @@
-/* Fonts (DM Sans, Manrope) are self-hosted: imported in src/main.tsx. */
+/* The font (Lato) is self-hosted: imported in src/main.tsx. */
 @import "tailwindcss";
 /* The site's palette, Botanical Harmony (rules scoped to
    html[data-palette="ivory"], set in index.html, so order does not matter).
@@ -6,6 +6,8 @@
 @import "./styles/palette-ivory.css";
 /* The eight KOMO colours, on trial (html[data-colours="komo8"]). */
 @import "./styles/palette-komo8.css";
+/* Head office's visual round: what the review takes away. */
+@import "./styles/head-office-visual.css";
 
 /* shadcn-style colour tokens for ui components (the review swiper etc.), mapped
    to KOMO's palette so bg-card, text-muted-foreground etc. work. Official KOMO
@@ -90,7 +92,7 @@
   body {
     background: var(--green);
     color: var(--cream);
-    font-family: "DM Sans", sans-serif;
+    font-family: "Lato", sans-serif;
     margin: 0;
     overflow-x: hidden;
   }
@@ -105,7 +107,7 @@
   h1,
   h2,
   h3 {
-    font-family: "Manrope", sans-serif;
+    font-family: "Lato", sans-serif;
     font-weight: 300;
     letter-spacing: var(--tracking-title);
   }
@@ -267,7 +269,7 @@
 
 .menu-link {
   display: inline-block;
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(20px, 1.6vw, 24px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
@@ -295,7 +297,7 @@
 
 .menu-sublink {
   display: inline-block;
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(14px, 1.05vw, 16px);
   font-weight: 400;
   line-height: 1.4;
@@ -983,16 +985,16 @@
  * scrubbed timeline in src/sections/Hero.tsx.
  * ------------------------------------------------------------------------- */
 :root {
-  /* Scroll distance of the sequence. The timeline (Hero.tsx) runs in 930
-     units (TRACK) stretched over this distance, so every step keeps its
+  /* Scroll distance of the sequence. The timeline (Hero.tsx) runs in 750
+     units (TRACK; 930 before 28 December 2026) stretched over this distance, so every step keeps its
      place in the sequence at any length. Shortened by 40 % (the owner,
      17 December 2026; 930svh before): change the 0.6 here to lengthen or
      shorten the whole hero, steam included. */
   --hero-pace: 0.6;
-  --hero-scroll: calc(930svh * var(--hero-pace));
+  --hero-scroll: calc(750svh * var(--hero-pace));
   /* How long Section 02's stage is held on screen over the hero's last
      stretch (from before full steam cover until the steam has cleared):
-     150 of the timeline's 930 units, at the same pace. */
+     150 of the timeline's 750 units, at the same pace. */
   --steam-pin: calc(150svh * var(--hero-pace));
   /* Lower edge of the hero copy; Section 02's heading settles on the same line. */
   --hero-copy-bottom: clamp(56px, 13svh, 150px);
@@ -1166,7 +1168,7 @@
 }
 
 .hero-concern-title {
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(19px, min(1.62vw, 3.1svh), 28px);
   font-weight: 400;
   letter-spacing: var(--tracking-title);
@@ -1434,7 +1436,7 @@
 
 /* The display line (the H1 is the eyebrow above it). */
 .hero-title {
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-weight: 300;
   letter-spacing: var(--tracking-title);
   margin-top: clamp(12px, 1.8vh, 18px);
@@ -1506,8 +1508,15 @@
   /* hero-2's words just above the basin's rim (the owner, 17 December
      2026), always clear of the header bar. */
   .hero-approach {
-    bottom: auto;
-    top: max(calc(var(--header-top) + var(--header-h) + 40px), 26svh);
+    /* Brought down to the middle of the screen, a little below centre,
+       between the leaves that hang from the top and the ones that rise
+       from the foot (the owner, 24 December 2026: "bring the text down,
+       prevent the background leaves from touching"). Centred by its
+       margins, as the opening copy: GSAP owns its transform. */
+    bottom: 0;
+    height: fit-content;
+    margin-block: auto;
+    top: max(calc(var(--header-top) + var(--header-h) + 24px), 10svh);
   }
 
   /* hero-1 and hero-2 on hero-3's left margin (.hero-concern-list). */
@@ -1542,7 +1551,7 @@
 /* Eyebrow: small uppercase label. Also the hero's H1 ("Care in Harmony"),
    so the heading defaults (Manrope, title tracking) are reset here. */
 .hero-eyebrow {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Lato", sans-serif;
   font-weight: 400;
   font-size: 13px;
   letter-spacing: 0.14em;
@@ -1629,6 +1638,16 @@
   font-size: 13px;
   line-height: 1.3;
   margin-top: -4px;
+}
+
+/* "First visits from S$58": a quiet line beside the button, under it where
+   the two do not fit on one line. */
+.hero-price {
+  flex-basis: 100%;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  margin: 0;
 }
 
 .hero-copy :focus-visible {
@@ -2984,7 +3003,7 @@
 }
 
 .handover-solution {
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(44px, 7.5vw, 112px);
   font-weight: 200;
   letter-spacing: -0.01em;
@@ -3964,7 +3983,7 @@ h3.visit-copy {
 
 .name-line {
   display: block;
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(36px, 5.4cqw, 88px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
@@ -4171,7 +4190,7 @@ h3.visit-copy {
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(16px, 1.6vw, 24px);
   font-weight: 300;
   justify-content: center;
@@ -4205,7 +4224,7 @@ h3.visit-copy {
 
 .outlet-tab-note {
   bottom: calc(100% + 2px);
-  font-family: "DM Sans", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: 13px;
   left: 50%;
   letter-spacing: 0.04em;
@@ -4242,8 +4261,12 @@ h3.visit-copy {
   --flow: 0.9s cubic-bezier(0.65, 0, 0.35, 1);
   --curve-d: clamp(22px, 2.8vw, 44px);
   --dock-h: 112px;
+  /* The room the dock keeps at its left and right ends (the owner, 24
+     December 2026: "the left and right edge needs more space"). */
+  --outlet-dock-edge: clamp(16px, 2vw, 24px);
   /* Never wider than a sixth of the dock's room, so six thumbnails fit the
-     narrowest tablet (cqw: of this stage, where the thumbnail uses it). */
+     narrowest tablet (cqw: of this stage, where the thumbnail uses it); the
+     dock refines it by its own count (.outlet-dock). */
   --thumb-w: min(clamp(84px, 7vw, 104px), (100cqw - 74px) / 6);
   container-type: inline-size;
   margin: clamp(16px, 2.4vh, 26px) auto 0;
@@ -4305,7 +4328,7 @@ h3.visit-copy {
 .outlet-view-name {
   color: var(--cream);
   display: grid;
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(28px, 4vw, 56px);
   font-weight: 300;
   inset: 0;
@@ -4318,7 +4341,7 @@ h3.visit-copy {
 
 .outlet-view-name small {
   display: block;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: 15px;
   letter-spacing: 0.08em;
   margin-top: 8px;
@@ -4416,8 +4439,16 @@ h3.visit-copy {
   height: var(--dock-h);
   left: 50%;
   max-width: calc(100% - 16px);
-  padding: 10px 4px 0 10px;
+  padding: 10px var(--outlet-dock-edge) 0;
   position: absolute;
+  /* Its thumbnails never wider than its room shared among them (--thumbs,
+     set here by Outlets.tsx), so every one fits with room at both ends:
+     the stage less the dock's 16px margin, its two ends and its rim, and
+     the 8px gaps (cqw: of the stage, where the thumbnail uses it). */
+  --thumb-w: min(
+    clamp(84px, 7vw, 104px),
+    (100cqw - 16px - 2 * var(--outlet-dock-edge) - 2px - (var(--thumbs, 6) - 1) * 8px) / var(--thumbs, 6)
+  );
   translate: -50% 0;
   z-index: 4;
 }
@@ -4802,8 +4833,9 @@ a.outlet-map:focus-visible {
 
   .outlet-thumbs {
     align-self: stretch;
-    padding: 10px 10px 0;
-    scroll-padding-inline: 10px;
+    /* More room at its ends (the owner, 24 December 2026). */
+    padding: 10px 16px 0;
+    scroll-padding-inline: 16px;
   }
 
   .outlet-thumbs li {
@@ -5595,7 +5627,7 @@ a.outlet-map:focus-visible {
    than the wordmark (no serif or italic face is loaded on this site). */
 .footer-tagline {
   color: rgb(from var(--soft-cream, var(--cream)) r g b / 0.92);
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(17px, 1.45vw, 21px);
   font-weight: 300;
   letter-spacing: 0.01em;
@@ -5700,7 +5732,7 @@ a.outlet-map:focus-visible {
 }
 
 .press-name {
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(17px, 1.3vw, 19px);
   font-weight: 400;
   line-height: 1.3;
@@ -6347,9 +6379,8 @@ a.outlet-map:focus-visible {
 
 /* The Contact page shows the social icons just above the footer
    (Contact.tsx, .fvp-follow): not twice in a row. */
-main.fvp ~ .site-footer .footer-follow {
-  display: none;
-}
+/* (Rule removed, head office's round, 24 December 2026: the footer's own
+   column is now the one place the social icons show.) */
 
 /* ---------------------------------------------------------------------------
  * PRESERVED, not on the homepage: the card-06 → bottle close-up handover
@@ -7086,17 +7117,18 @@ html .range-card[data-on] .range-card-go {
   --cnav-box: 20px;
   --cnav-top: 12px;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* One column per concern (Concerns.tsx sets --cnav-count). */
+  grid-template-columns: repeat(var(--cnav-count, 5), minmax(0, 1fr));
   position: relative;
 }
 
 /* From the first point's centre to the last's. */
 .cnav-line {
   height: 1px;
-  left: 10%;
+  left: calc(50% / var(--cnav-count, 5));
   pointer-events: none;
   position: absolute;
-  right: 10%;
+  right: calc(50% / var(--cnav-count, 5));
   top: calc(var(--cnav-top) + var(--cnav-box) / 2 - 0.5px);
 }
 
@@ -7112,7 +7144,7 @@ html .range-card[data-on] .range-card-go {
   top: var(--cnav-top);
   transform: translateX(calc(var(--at, 0) * 100%));
   transition: transform 0.6s var(--tshow-ease);
-  width: 20%;
+  width: calc(100% / var(--cnav-count, 5));
   z-index: 1;
 }
 
@@ -7410,7 +7442,7 @@ html .range-card[data-on] .range-card-go {
 }
 
 .cshow-title {
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(26px, 2.4vw, 36px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
@@ -7584,7 +7616,7 @@ html .range-card[data-on] .range-card-go {
 }
 
 .relax-name {
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(21px, 1.8vw, 26px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
@@ -7764,7 +7796,9 @@ html .range-card[data-on] .range-card-go {
   }
 
   .hero.is-scrubbed + .concerns {
-    --concerns-lock: 250svh;
+    /* No scroll hold any more (the owner, 28 December 2026: the concerns
+       rotate on their own, Concerns.tsx); 250svh brings it back. */
+    --concerns-lock: 0svh;
     height: auto;
     min-height: calc(100svh + var(--steam-pin) + var(--concerns-lock));
   }
@@ -7781,7 +7815,7 @@ html .range-card[data-on] .range-card-go {
      but the scroll lock stays: the stage is held from the screen's top for
      --concerns-lock, then the page moves on (Concerns.tsx, scrollLock). */
   .hero.is-scrubbed ~ .trials + .concerns {
-    --concerns-lock: 250svh;
+    --concerns-lock: 0svh;
     display: block;
     height: auto;
     min-height: calc(100svh + var(--concerns-lock));
@@ -8016,7 +8050,7 @@ html .range-card[data-on] .range-card-go {
 }
 
 .sessions-title {
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(32px, 3.4vw, 52px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
@@ -8054,7 +8088,7 @@ html .range-card[data-on] .range-card-go {
   border-radius: 999px;
   color: var(--green);
   display: inline-block;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -8112,7 +8146,7 @@ html .range-card[data-on] .range-card-go {
 }
 
 .session-choice-name {
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(19px, 1.5vw, 23px);
   font-weight: 400;
   line-height: 1.25;
@@ -8525,7 +8559,7 @@ html .range-card[data-on] .range-card-go {
 }
 
 .range-card-name {
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: 1.38em;
   font-weight: 300;
   letter-spacing: var(--tracking-title);
@@ -8688,7 +8722,7 @@ html .range-card[data-on] .range-card-go {
 }
 
 .range-heading {
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(28px, 3vw, 46px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
@@ -9212,7 +9246,7 @@ html[data-closing] .site-footer.site-footer {
 
 .ritual-heading {
   color: var(--cream);
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   /* The section headings' own size (.fvp-title, .loc-title, .abt-title,
      the homepage's), not a display size (the owner, 10 December 2026). */
   font-size: clamp(28px, 3vw, 44px);
@@ -9474,7 +9508,7 @@ html[data-closing] .site-footer.site-footer {
 
 .care-heading {
   color: var(--green);
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(32px, 3.6vw, 52px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
@@ -9578,7 +9612,9 @@ html[data-closing] .site-footer.site-footer {
   --care-title-lh: 28px;
   column-gap: clamp(14px, 1.6vw, 20px);
   display: grid;
-  grid-template-columns: 2.4ch 1.5px minmax(0, 1fr);
+  /* The number's column holds the open stage's larger number, so every
+     row's line stays in one place. */
+  grid-template-columns: 30px 1.5px minmax(0, 1fr);
   position: relative;
 }
 
@@ -9586,11 +9622,21 @@ html[data-closing] .site-footer.site-footer {
   font-size: 14px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.06em;
-  line-height: 20px;
+  /* Centred on the title's first line, at either size. */
+  line-height: var(--care-title-lh);
   opacity: 0.6;
-  /* On the title's first line. */
-  padding-top: calc(10px + (var(--care-title-lh) - 20px) / 2);
-  transition: opacity 0.3s ease;
+  padding-top: 10px;
+  transition:
+    opacity 0.3s ease,
+    font-size 0.4s var(--care-ease);
+  white-space: nowrap;
+}
+
+/* The open stage's number, larger (the owner, 24 December 2026: "the
+   scroll number can be bigger when its turn"). */
+.care-step[data-state="active"] .care-step-number {
+  font-size: 22px;
+  letter-spacing: 0.02em;
 }
 
 /* The stage's stretch of the line: faint, the journey ahead; drawn over in
@@ -9627,7 +9673,7 @@ html[data-closing] .site-footer.site-footer {
 }
 
 .care-step-title {
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(20px, 1.7vw, 23px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
@@ -9702,12 +9748,16 @@ html[data-closing] .site-footer.site-footer {
 }
 
 .care-step-words {
-  padding-top: 6px;
+  /* A clearer gap under the step's title now that the lines beneath sit
+     closer (the owner, 24 December 2026; 6px before). */
+  padding-top: 12px;
 }
 
 .care-body {
   font-size: clamp(16px, 1.15vw, 17px);
-  line-height: var(--leading-copy);
+  /* Half the space between its lines (the owner, 24 December 2026:
+     "paragraph spacing smaller, 1/2 of now"; 1.65 before). */
+  line-height: 1.33;
   max-width: 30em;
   text-wrap: pretty;
 }
@@ -9755,10 +9805,14 @@ html[data-closing] .site-footer.site-footer {
    photographs run the whole width of the screen. ---- */
 @media (min-width: 1024px) {
   .care {
-    /* The pane's width; on very wide screens, where the page's content
-       starts well in from the screen's edge, a little less, so it never
-       reaches far across the photograph. */
-    --care-rail-w: clamp(310px, min(28vw, 36vw - var(--care-edge)), 400px);
+    /* Where the pane's left edge sits: further left than the page's
+       content edge, halfway to the screen's edge, but never inside the
+       page's padding (the owner, 24 December 2026: "move the box more to
+       the left, and widen a little"). */
+    --care-pane-edge: max(var(--pad), calc(var(--care-edge) * 0.5));
+    /* The pane's width: wide enough for the heading in two lines and each
+       stage's words in two; never reaching far across the photograph. */
+    --care-rail-w: clamp(340px, min(30vw, 40vw - var(--care-pane-edge)), 480px);
   }
 
   /* The photograph is the whole screen: no margins above or below. */
@@ -9832,6 +9886,8 @@ html[data-closing] .site-footer.site-footer {
     display: block;
     grid-area: 1 / 1;
     margin-block: calc(var(--header-top) + var(--header-h) + 16px) clamp(24px, 3vw, 44px);
+    /* From the content edge back to --care-pane-edge. */
+    margin-left: calc(var(--care-pane-edge) - var(--care-edge));
     padding: clamp(20px, 2.2vw, 30px) clamp(22px, 2.4vw, 32px);
     position: relative;
     width: var(--care-rail-w);
@@ -10089,7 +10145,7 @@ html[data-closing] .site-footer.site-footer {
 }
 
 .reviews-heading {
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(28px, 3vw, 44px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
@@ -10190,7 +10246,7 @@ html[data-closing] .site-footer.site-footer {
    name as the card's title, the source as its small second line, the
    review as its body. No link line. */
 .review-name {
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: 22px;
   font-weight: 300;
   letter-spacing: var(--tracking-title);
@@ -10341,7 +10397,7 @@ html[data-closing] .site-footer.site-footer {
    the longer page titles. */
 .page-hero-title {
   color: var(--green);
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(34px, min(4.4vw, 8.6svh), 72px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
@@ -10668,6 +10724,12 @@ html[data-closing] .site-footer.site-footer {
     margin-bottom: 0;
   }
 
+  /* The line under the heading, where a section has one: clear of it
+     (they touched). */
+  .reviews > .reviews-heading + .reviews-intro {
+    margin-top: 12px;
+  }
+
   .reviews > .reviews-carousel {
     margin-top: 44px;
   }
@@ -10731,6 +10793,7 @@ html[data-closing] .site-footer.site-footer {
       .product > .product-heading,
       .tshow-head > .concerns-heading,
       .reviews > .reviews-heading,
+      .question-list-title,
       .trials-head > .trials-heading,
       .fvp-section > .fvp-title,
       .fvr > .ritual-heading,
@@ -10810,6 +10873,40 @@ html[data-closing] .site-footer.site-footer {
   }
 }
 
+/* Chinese site: line breaks (src/lib/zhTypeset.ts). A word kept whole, and
+   headings, questions and short centred lines with their lines evened
+   out, so none ends on a single character. */
+zh-keep {
+  white-space: nowrap;
+}
+
+/* Over each section's own wrapping (some set `pretty`). */
+[data-zh-set="head"],
+[data-zh-set="centre"] {
+  text-wrap: balance !important;
+}
+
+/* Chinese site: the other small spaced labels (durations, "opening soon",
+   the route's lead word, breadcrumbs, table headings), as the eyebrows
+   above: wide tracking only opens gaps between Chinese characters. */
+:lang(zh)
+  :is(
+    .relax-time,
+    .lr-soon-label,
+    .outlet-route span,
+    .uc-eyebrow,
+    .tc-breadcrumb ol,
+    .tc-table thead th,
+    .dg-tab-no
+  ) {
+  letter-spacing: 0.06em;
+}
+
+/* Chinese site: nothing under 12px (11.5px reads too small in Chinese). */
+:lang(zh) :is(.range-tab-note, .kg-hq, .kg-soon) {
+  font-size: 12px;
+}
+
 /* TEMPORARY (the owner, 21 December 2026): the hidden colour switch, a faint
    dot centred under the footer's last line (src/sections/Footer.tsx,
    ColourSwitch). Half new colours, half earlier. Remove with it. */
@@ -10872,6 +10969,17 @@ html[data-closing] .site-footer.site-footer {
     margin-top: var(--eyebrow-drop);
   }
 
+  /* hero-2's label as close to its heading (the owner, 24 December 2026:
+     "still so far from 'a little attention'"). Chinese fills its line to
+     the top, so it keeps a little more. */
+  .hero-approach > .hero-eyebrow + .hero-h2 {
+    margin-top: 2px;
+  }
+
+  :lang(zh) .hero-approach > .hero-eyebrow + .hero-h2 {
+    margin-top: 8px;
+  }
+
   :lang(zh) :is(
     .hero-copy > .hero-eyebrow:has(+ .hero-title),
     .abt-eyebrow:has(+ .abt-hero-title),
@@ -10879,6 +10987,17 @@ html[data-closing] .site-footer.site-footer {
     .page-hero .hero-eyebrow:has(+ .page-hero-title)
   ) {
     --eyebrow-drop: 0.5lh;
+  }
+}
+
+/* The same on phones, where the copy scale set 16px. */
+@media (max-width: 760px) {
+  .hero-approach > .hero-eyebrow + .hero-h2 {
+    margin-top: 6px;
+  }
+
+  :lang(zh) .hero-approach > .hero-eyebrow + .hero-h2 {
+    margin-top: 10px;
   }
 }
 
@@ -10902,9 +11021,11 @@ html[data-closing] .site-footer.site-footer {
     --scene-h: calc(var(--hero-photo-h) / 0.9);
   }
 
+  /* Two lines since head office's longer title (24 December 2026); one
+     line, nowrap, before. */
   #main .hero .hero-copy > .hero-eyebrow + .hero-title {
     font-size: min(7.6vw, 38px);
-    white-space: nowrap;
+    text-wrap: balance;
   }
 
   #main .hero .hero-concern-heading {
@@ -10941,13 +11062,13 @@ html[data-closing] .site-footer.site-footer {
  * ... like wix style", then "remove the texts, have icon only, not full
  * width, but rounded rectangle glass behind"; then "do not make booking
  * special, make all consistent, centralise, background more transparent").
- * WhatsApp, Call, Book Now (a calendar) and, once the visitor has
- * scrolled, Back to top: four alike icon keys on one rounded rectangle of
- * clear Warm Cream glass, centred at the foot of the screen. It replaces the round
- * icons pinned there before (.float-contact, no longer drawn). Back to
- * top (BackToTop.tsx) is its own button, placed in the dock's last slot;
- * the dock widens, about its middle, to make room for it. The page keeps room at
- * its foot, so the footer's last line is never under it.
+ * WhatsApp and Call as icon keys, then Book Now in words, on one
+ * rounded rectangle of clear Warm Cream glass, centred at the foot of the
+ * screen. It replaces the round icons pinned there before (.float-contact,
+ * no longer drawn). No Back to top on phones (the owner, 24 December 2026:
+ * the dock keeps only the ways to get in touch); wider screens keep its
+ * round button. The page keeps room at its foot, so the footer's last line
+ * is never under the dock.
  * ------------------------------------------------------------------------- */
 .action-bar {
   display: none;
@@ -10965,6 +11086,14 @@ html[data-closing] .site-footer.site-footer {
 
   body {
     padding-bottom: calc(var(--action-bar-h) + env(safe-area-inset-bottom));
+  }
+
+  /* That room is the footer's own, in its green: it reaches down over the
+     body's padding (a transparent border its background paints under), so
+     no ivory strip is left beneath the page's last line. */
+  .site-footer {
+    border-bottom: calc(var(--action-bar-h) + env(safe-area-inset-bottom)) solid transparent;
+    margin-bottom: calc(-1 * (var(--action-bar-h) + env(safe-area-inset-bottom)));
   }
 
   .action-bar {
@@ -10986,17 +11115,11 @@ html[data-closing] .site-footer.site-footer {
     transform: translateX(-50%);
     transition:
       opacity 0.3s ease,
-      padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
       transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
       visibility 0.35s;
     /* Beneath the header (50) and the section handovers (40 and up), as
        Back to top. */
     z-index: 39;
-  }
-
-  /* Room for Back to top in the last slot once it shows. */
-  body:has(.back-to-top[data-shown]) .action-bar {
-    padding-right: calc(var(--dock-pad) + var(--dock-gap) + var(--dock-key));
   }
 
   /* Each key a soft light tile on the clear glass, so the icons read over
@@ -11024,6 +11147,18 @@ html[data-closing] .site-footer.site-footer {
     width: 22px;
   }
 
+  /* Book Now in words (the owner, 24 December 2026): the same key, as
+     wide as its label. */
+  .action-bar-item--book {
+    font-family: "Lato", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    padding-inline: 18px;
+    white-space: nowrap;
+    width: auto;
+  }
+
   .action-bar-item:focus-visible {
     outline: 2px solid var(--green);
     outline-offset: 2px;
@@ -11040,35 +11175,15 @@ html[data-closing] .site-footer.site-footer {
     display: none;
   }
 
-  /* Back to top: the dock's last slot, a key like the others, on the
-     dock's glass (no glass of its own). */
+  /* No Back to top on phones (the owner, 24 December 2026). */
   .back-to-top {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: rgb(from var(--soft-cream, #fdf8ee) r g b / 0.62);
-    border: 0;
-    border-radius: 12px;
-    bottom: calc(var(--dock-edge) + env(safe-area-inset-bottom) + var(--dock-pad) + 1px);
-    box-shadow: none;
-    height: var(--dock-key);
-    /* The last slot of the centred dock, four keys wide once it shows:
-       half the dock's width right of the middle, less its border, its
-       padding and the key itself. */
-    left: calc(50% + 2 * var(--dock-key) + 1.5 * var(--dock-gap) + var(--dock-pad) + 1px - var(--dock-pad) - 1px - var(--dock-key));
-    right: auto;
-    width: var(--dock-key);
-    /* Above the dock (39). */
-    z-index: 40;
+    display: none;
   }
 
-  .back-to-top:hover {
-    background: rgb(from var(--soft-cream, #fdf8ee) r g b / 0.85);
-  }
-
-  /* While the hero holds the screen (data-in-hero, Hero.tsx) the dock and
-     Back to top step aside, so the opening words, the price and the
-     concerns' close-ups are never under them; the header's Book Now
-     stays. They rise into place once the hero is left. */
+  /* While the hero holds the screen (data-in-hero, Hero.tsx) the dock
+     steps aside, so the opening words, the price and the
+     concerns' close-ups are never under it; the header's Book Now
+     shows meanwhile (below). It rises into place once the hero is left. */
   html[data-in-hero] .action-bar {
     opacity: 0;
     pointer-events: none;
@@ -11076,7 +11191,18 @@ html[data-closing] .site-footer.site-footer {
     visibility: hidden;
   }
 
-  html[data-in-hero] .back-to-top {
+  /* One Book Now at a time (the owner, 24 December 2026: "the book now on
+     the top menu can disappear ... as we have one on the bottom already"):
+     the header's steps aside wherever the dock shows, and is there only
+     while the hero holds the screen and the dock waits. Its place is kept,
+     so the bar does not shift. */
+  .site-header .header-cta {
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s;
+  }
+
+  html:not([data-in-hero]) .site-header .header-cta {
     opacity: 0;
     pointer-events: none;
     visibility: hidden;
@@ -11233,7 +11359,7 @@ html[data-closing] .site-footer.site-footer {
   }
 
   .range-tab-name {
-    font-family: "Manrope", sans-serif;
+    font-family: "Lato", sans-serif;
     font-size: 15px;
     line-height: 1.2;
   }
@@ -11286,3 +11412,254 @@ html[data-closing] .site-footer.site-footer {
     animation: none;
   }
 }
+
+/* A link to a retired page (src/content/routes.ts, isRetired): off the
+   page altogether, whatever its own display rule. */
+[data-retired] {
+  display: none !important;
+}
+
+/* A row that held only a link to a retired page takes no room. */
+.trials-action:has(> [data-retired]:only-child),
+.abt-actions:has(> [data-retired]:only-child) {
+  display: none;
+}
+
+/* Six concerns on one line on a phone (head office's six, 24 December
+   2026): smaller names, each within its own column. */
+@media (max-width: 639px) {
+  .cnav-name {
+    font-size: 10px;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Head office's longer hero title and paragraph (24 December 2026), on
+   desktop: the title in two lines at a smaller size, so the copy stays
+   clear of the header and off her hair. */
+@media (min-width: 1024px) {
+  .hero .hero-copy > .hero-eyebrow + .hero-title {
+    font-size: clamp(30px, min(3.5vw, 7svh), 60px);
+    line-height: 1.1;
+    max-width: 17ch;
+  }
+
+  .hero .hero-copy > .hero-lead {
+    font-size: clamp(15px, 1.15vw, 18px);
+    max-width: min(100%, 40ch);
+    text-wrap: pretty;
+  }
+}
+
+/* "Understand your scalp" with more than three concerns (head office's six,
+   24 December 2026): the names and their lines only (two columns on a phone); no small
+   pictures, scalp points or connecting lines, which were drawn for three. */
+.hero-concerns[data-plain] :is(.hero-connector, .hero-concern-thumb) {
+  display: none;
+}
+
+.hero-concerns[data-plain] .hero-concern-list ul {
+  gap: clamp(10px, 2.4svh, 26px);
+}
+
+.hero-concerns[data-plain] .hero-concern-heading {
+  margin-bottom: clamp(16px, 3.6svh, 36px);
+}
+
+.hero-concerns[data-plain] .hero-concern {
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* A lighter list (the owner, 24 December 2026: "too much information here,
+   can the sub text be smaller, also dots before each condition"): a small
+   green dot before each name, its line smaller and quieter beneath, set in
+   from the dot so the names read first. */
+.hero-concerns[data-plain] .hero-concern-text {
+  padding-left: 18px;
+}
+
+.hero-concerns[data-plain] .hero-concern-title {
+  position: relative;
+}
+
+/* On the name, so it arrives and leaves with it. */
+.hero-concerns[data-plain] .hero-concern-title::before {
+  background: var(--green);
+  border-radius: 50%;
+  content: "";
+  height: 6px;
+  left: -18px;
+  position: absolute;
+  /* The middle of the name's first line (1.2 leading). */
+  top: calc(0.6em - 3px);
+  width: 6px;
+}
+
+.hero-concerns[data-plain] .hero-concern-body {
+  font-size: clamp(13px, min(0.95vw, 1.9svh), 15px);
+  margin-top: clamp(2px, 0.5svh, 5px);
+  opacity: 0.78;
+}
+
+@media (max-width: 639px) {
+  .hero-concerns[data-plain] .hero-concern-list {
+    width: auto;
+  }
+
+  .hero-concerns[data-plain] .hero-concern-text {
+    padding-left: 13px;
+  }
+
+  .hero-concerns[data-plain] .hero-concern-title::before {
+    height: 5px;
+    left: -13px;
+    top: calc(0.6em - 2.5px);
+    width: 5px;
+  }
+
+  .hero-concerns[data-plain] .hero-concern-list ul {
+    gap: 14px 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-concerns[data-plain] .hero-concern-title {
+    font-size: 17px;
+  }
+
+  .hero-concerns[data-plain] .hero-concern-body {
+    font-size: 12.5px;
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * The footer, head office's round (24 December 2026): no logo; "Follow KOMO
+ * Singapore", About and Visit as three plain columns on one line, the legal
+ * row beneath. Phones: the three stacked and centred. Last, so it holds.
+ * ------------------------------------------------------------------------- */
+.site-footer .footer-inner.footer-inner {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.site-footer .footer-nav.footer-nav {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-content: normal;
+}
+
+/* The social icons: a row of round keys, not the columns' text links. */
+.site-footer .footer-social .footer-follow.footer-follow {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 10px;
+  justify-content: flex-start;
+  margin-top: 6px;
+}
+
+.site-footer .footer-social .follow-link.follow-link {
+  display: grid;
+  padding: 0;
+  place-items: center;
+}
+
+.site-footer .footer-social .follow-link::after {
+  content: none;
+}
+
+@media (min-width: 761px) {
+  .site-footer .footer-nav.footer-nav {
+    border-top: 0;
+    column-gap: var(--footer-gap);
+    padding-top: 0;
+    text-align: left;
+  }
+
+  /* The heading on one line, as About and Visit. */
+  .site-footer .footer-social h2 {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-footer .footer-nav.footer-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-footer .footer-social {
+    padding-bottom: 28px;
+  }
+
+  .site-footer .footer-social .footer-follow.footer-follow {
+    justify-content: center;
+    margin-top: 14px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * The menu bar, head office's round (24 December 2026: "the menu bar is not
+ * clear"). The floating bar was a see-through sage glass, so over the dark
+ * green sections its words sat on a murky mix. It is now Warm Cream, nearly
+ * solid (a little of the page still shows through the blur), with its words
+ * always Deep Forest Green: readable on every ground.
+ * ------------------------------------------------------------------------- */
+html[data-palette] .site-header.site-header[data-layout="floating"]::after {
+  background: rgb(from var(--cream) r g b / 0.92);
+  border-color: rgb(from var(--green) r g b / 0.1);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 8px 28px rgb(20 30 24 / 0.16);
+}
+
+html[data-palette] .site-header.site-header[data-layout="floating"][data-shown] :is(.menu-toggle, .header-lang, .wordmark),
+html[data-palette] .site-header.site-header[data-layout="floating"][data-shown] :is(.menu-toggle, .header-lang, .wordmark) [data-tone],
+html[data-palette] .site-header.site-header[data-layout="floating"][data-shown] :is(.menu-toggle, .header-lang, .wordmark)[data-tone] {
+  color: var(--green);
+  filter: none;
+}
+
+/* The words of the bar a little larger and firmer (13px before). */
+.site-header .menu-toggle,
+.site-header .header-lang {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* "The KOMO approach" on the homepage hero: its bold opening line in two
+   set lines (approach.ts, statement; the owner, 28 December 2026). The
+   other two sentences keep their measure. */
+.hero-approach-statement > span {
+  display: block;
+}
+
+/* Phones: the full copy width, so the second line stays whole. */
+#main .hero-approach > .hero-approach-statement {
+  max-width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .hero .hero-approach {
+    max-width: none;
+  }
+
+  .hero .hero-approach > .hero-h2 + .hero-approach-body {
+    font-size: clamp(15px, 1.2vw, 18px);
+    max-width: none;
+    white-space: nowrap;
+  }
+}
+
+/* The KOMO approach (the owner, 24 December 2026: "title in 2 lines, scalp
+   wellness move close to title"): the bold line sits just under the heading. */
+.hero .hero-approach > .hero-h2 + .hero-approach-body {
+  margin-top: clamp(8px, 1.2vh, 14px);
+}
+
+/* More air between it and "KOMO redefines care..." (the owner, 28 December
+   2026: "leave a bigger gap"). */
+.hero .hero-approach > .hero-approach-statement + .hero-approach-body {
+  margin-top: clamp(24px, 3.6vh, 36px);
+}
+

@@ -11,6 +11,8 @@ export const hero: {
   title: string;
   lead: string;
   primary: HeroAction;
+  /** A short price line beside the button. */
+  price?: string;
   secondary?: HeroAction & { note: string };
 } = phase1(
   { ...home.hero },
@@ -46,19 +48,8 @@ export const heroConcerns = {
   heading: "Understand your scalp",
   cards: [
     {
-      title: "Thinning along the parting",
-      body: "Noticing a **wider parting** or changes in hair fullness?",
-      // Her parting at the crown, where the falling water meets the scalp.
-      spot: { x: 0.672, y: 0.275 },
-      image: {
-        src: "/images/concerns/thinning-parting.jpg",
-        alt: "Two hands part a woman’s dark hair along the middle, showing the scalp along the parting",
-      },
-    },
-    {
-      title: "Oily or itchy scalp",
-      body: "Roots that feel **greasy quickly** or a scalp that frequently feels itchy.",
-      // The upper hairline on the left of the picture, at her temple.
+      title: "Oiliness",
+      body: "Oily, greasy hair with unpleasant odour.",
       spot: { x: 0.589, y: 0.394 },
       image: {
         src: "/images/concerns/oily-itchy-scalp.jpg",
@@ -66,13 +57,48 @@ export const heroConcerns = {
       },
     },
     {
-      title: "Dry, flaking scalp",
-      body: "Experiencing **visible flakes**, dryness or scalp tightness?",
-      // Further down the same hairline, just above her ear.
+      title: "Sensitivity",
+      body: "Itchy, red, and tight scalp.",
       spot: { x: 0.589, y: 0.51 },
       image: {
         src: "/images/concerns/dry-flaking-scalp.jpg",
         alt: "Dark hair seen from directly above, with small white flakes along the parting",
+      },
+    },
+    {
+      title: "Dandruff",
+      body: "Visible flakes shedding from scalp.",
+      spot: { x: 0.589, y: 0.51 },
+      image: {
+        src: "/images/concerns/dry-flaking-scalp.jpg",
+        alt: "Dark hair seen from directly above, with small white flakes along the parting",
+      },
+    },
+    {
+      title: "Hair Loss",
+      body: "Excessive shedding and thinning hair.",
+      spot: { x: 0.672, y: 0.275 },
+      image: {
+        src: "/images/concerns/thinning-parting.jpg",
+        alt: "Two hands part a woman’s dark hair along the middle, showing the scalp along the parting",
+      },
+    },
+    {
+      title: "Greying",
+      body: "Loss of hair colour, premature greying.",
+      spot: { x: 0.672, y: 0.275 },
+      image: {
+        src: "/images/concerns/thinning-parting.jpg",
+        alt: "Two hands part a woman’s dark hair along the middle, showing the scalp along the parting",
+      },
+    },
+    {
+      title: "Damaged Hair",
+      body: "Split ends, dryness, frizz, and breakage.",
+      spot: { x: 0.589, y: 0.394 },
+      image: {
+        src: "/images/concerns/oily-itchy-scalp.jpg",
+        alt: "A woman lifts her dark hair at the parting with her fingertips, looking down",
       },
     },
   ],

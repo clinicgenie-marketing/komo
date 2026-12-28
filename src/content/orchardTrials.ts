@@ -17,7 +17,7 @@
  * usual S$368, 60 min. Signature stays as `signatureTrial`, outside the
  * set, for its own page's comparison.
  */
-import { localise } from "@/content/i18n";
+import { localise, isZh } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 import {
   OFFICIAL_NAMES,
@@ -70,7 +70,7 @@ export const orchardTrialRequest = (category: TreatmentId, name: string) =>
 export const signatureTrial: OrchardTrial = {
   id: "signature",
   ...fromMenu("signature-scalp-care"),
-  nameLines: ["Signature", "Scalp Care"],
+  nameLines: [isZh ? "经典" : "Signature", "Scalp Care"],
   description: "Six scalp treatment options, matched gently to how your scalp feels.",
   trialPrice: "S$58 trial",
   usualPrice: "Usual S$198",
@@ -89,8 +89,8 @@ export const orchardTrials: OrchardTrial[] = [
   {
     id: "waterfall",
     ...fromMenu("aromatic-waterfall-relaxing-scalp-spa"),
-    nameLines: ["Aromatic Waterfall", "Relaxing Scalp SPA"],
-    description: "A head spa ritual of warm water, aromatherapy and gentle steam.",
+    nameLines: isZh ? ["芳香瀑布", "舒缓头皮 SPA"] : ["Aromatic Waterfall", "Relaxing Scalp SPA"],
+    description: "A head spa ritual of warm water, aromatic oils and gentle steam.",
     trialPrice: "S$58 trial",
     usualPrice: "Usual S$198",
     // Waterfall's thumbnail: the close view (the owner, 10 December 2026).
@@ -108,7 +108,7 @@ export const orchardTrials: OrchardTrial[] = [
   {
     id: "advanced",
     ...fromMenu("advanced-scalp-care"),
-    nameLines: ["Advanced", "Scalp Care"],
+    nameLines: [isZh ? "进阶" : "Advanced", "Scalp Care"],
     description: "A targeted treatment for moderate to persistent scalp concerns.",
     trialPrice: "S$88 trial",
     usualPrice: "Usual S$368",

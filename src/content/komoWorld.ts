@@ -48,10 +48,12 @@ export type KomoPlace = {
 
 export const komoWorld = {
   heading: "KOMO around the world",
-  lead: "KOMO cares for scalps and hair in six countries, from Brazil to Southeast Asia, with its Global HQ here in Singapore.",
-  hq: "Global HQ",
-  outlet: "outlet",
-  outlets: "outlets",
+  lead: "Singapore is home to KOMO’s global headquarters. You’ll also find our studios in Malaysia, Thailand, Vietnam, Indonesia and Brazil.",
+  hq: "Global headquarters",
+  /** "{n}" is the number of studios open; "{n}" in `soonCount` those to come. */
+  outlet: "{n} studio open",
+  outlets: "{n} studios open",
+  soonCount: ", {n} coming soon",
   soon: "Opening soon",
   linksHeading: "Find KOMO online",
   linkNames: {
@@ -65,7 +67,7 @@ export const komoWorld = {
     links: "All links",
   } satisfies Record<KomoLink["kind"], string>,
   /** Beneath the panel: when the details were gathered, and from where. */
-  asOf: "Outlet details as of 22 December 2026, from KOMO’s websites and store listings in each country. Outlets and opening dates can change, so please check with the outlet before you visit.",
+  asOf: "Opening hours and studio details can change. Check with the studio before travelling.",
   places: [
     {
       id: "singapore",
@@ -122,7 +124,7 @@ export const komoOutlets: Record<string, KomoOutlet[]> = {
   singapore: [
     { name: "KOMO LANDMARK Orchard", address: "501 Orchard Road, #03-03A, Singapore 238880" },
     { name: "KOMO One Holland Village", address: "7 Holland Village Way, #03-11, Singapore 275748" },
-    { name: "KOMO Great World City", address: "Great World, 1 Kim Seng Promenade, Singapore 237994", soon: true },
+    { name: "KOMO Great World", address: "Great World, 1 Kim Seng Promenade, Singapore 237994", soon: true },
   ],
   malaysia: [
     { name: "KOMO Sri Petaling", address: "76-1, Jalan Radin Tengah, Bandar Baru Sri Petaling, 57000 Kuala Lumpur" },

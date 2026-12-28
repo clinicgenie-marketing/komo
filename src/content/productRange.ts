@@ -57,6 +57,11 @@ export type RangeProduct = {
   ingredients?: string[];
   howToUse?: string[];
   careNotes?: string[];
+  /** The homepage's one sentence for this product, and its shorter form in
+      the homepage's list (the owner's content check, 24 December 2026). The
+      price list's `description` stays for the Products page. */
+  line?: string;
+  short?: string;
   /** An approved cut-out of this exact bottle. */
   bottle?: { src: string; width: number; height: number; alt: string };
 };
@@ -70,6 +75,8 @@ export const rangeProducts: RangeProduct[] = (
     {
       slug: "anti-dandruff-shampoo",
       name: "Anti-Dandruff Shampoo",
+      line: "Cleansing care for a scalp prone to flakes.",
+      short: "For a scalp prone to flakes",
       category: "wash",
       size: "280 ml",
       price: "S$65.00",
@@ -80,6 +87,7 @@ export const rangeProducts: RangeProduct[] = (
     {
       slug: "strengthening-shampoo",
       name: "Strengthening Shampoo",
+      short: "Care at the roots",
       category: "wash",
       size: "280 ml",
       price: "S$65.00",
@@ -88,6 +96,8 @@ export const rangeProducts: RangeProduct[] = (
     {
       slug: "soothing-shampoo",
       name: "Soothing Shampoo",
+      line: "A gentle wash for scalp comfort and hydration.",
+      short: "For scalp comfort and hydration",
       category: "wash",
       size: "280 ml",
       price: "S$65.00",
@@ -98,6 +108,8 @@ export const rangeProducts: RangeProduct[] = (
     {
       slug: "colour-care-shampoo",
       name: "Colour Care Shampoo",
+      line: "Gentle cleansing for colour-treated hair.",
+      short: "For colour-treated hair",
       category: "wash",
       size: "280 ml",
       price: "S$65.00",
@@ -107,6 +119,8 @@ export const rangeProducts: RangeProduct[] = (
     {
       slug: "oil-control-shampoo",
       name: "Oil Control Shampoo",
+      line: "A refreshing cleanse for excess oil and build-up.",
+      short: "For excess oil and build-up",
       category: "wash",
       size: "280 ml",
       price: "S$65.00",
@@ -117,6 +131,7 @@ export const rangeProducts: RangeProduct[] = (
     {
       slug: "silky-smooth-conditioner",
       name: "Silky Smooth Conditioner",
+      line: "Conditioning for softer, more manageable lengths.",
       category: "care",
       size: "280 ml",
       price: "S$65.00",
@@ -150,6 +165,7 @@ export const rangeProducts: RangeProduct[] = (
     {
       slug: "scalp-oil-balancing-essence",
       name: "Scalp Oil Balancing Essence",
+      line: "Leave-in care for roots that feel oily.",
       category: "nourish",
       size: "100 ml",
       price: "S$160.00",
@@ -160,6 +176,7 @@ export const rangeProducts: RangeProduct[] = (
     {
       slug: "scalp-hydrating-essence",
       name: "Scalp Hydrating Essence",
+      line: "Moisture for a scalp that feels dry.",
       category: "nourish",
       size: "100 ml",
       price: "S$160.00",

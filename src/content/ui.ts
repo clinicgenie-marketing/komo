@@ -12,7 +12,7 @@ export const ui = {
   // 18 December 2026, W01). The Chinese twins: src/content/zh/ui.ts.
   homeTitle: "Scalp Treatments and Head Spa in Singapore | KOMO",
   homeDescription:
-    "Explore KOMO scalp treatments, relaxing head spa sessions and hair care in Singapore. Compare three first visit options from S$58 and find your outlet.",
+    "Compare scalp treatments, head spas and hair care at KOMO Wellness in Singapore. First visits start at S$58. Find us in Orchard and Holland Village.",
   language: "Language",
   mainNav: "Main",
   footerNav: "Footer",
@@ -20,24 +20,29 @@ export const ui = {
   backToTop: "Back to top",
   /** Beside a trial price: "S$58 first visit". */
   firstVisitPrice: "first visit",
-  soundOn: "Sound on",
-  soundOff: "Sound off",
+  soundOn: "Waterfall sounds on",
+  soundOff: "Waterfall sounds off",
   careJourney: {
     eyebrow: "The KOMO experience",
-    title: "From the first look to the finishing touch",
+    title: "Personalised Scalp Care Process",
     lead: "Thoughtful care, from the moment you arrive.",
   },
   /** The Final Ritual's own invitation (FinalRitual.tsx). */
   ritual: {
     eyebrow: "A moment for you",
     heading: ["Let everything else", "wait a little."],
-    body: ["Warm water. Gentle touch. Thoughtful care.", "A moment that belongs entirely to you."],
+    body: [
+      "Come for the sound of running water or the slow rhythm of a head massage.",
+      "Tell us which part you’re looking forward to most.",
+    ],
     cta: "Request a visit",
-    micro: "Visiting for the first time? We’ll guide you.",
+    micro: "Still choosing? We can help you compare treatments.",
   },
   outlets: {
     tabs: "Outlets",
     closePhotos: "Close full screen photographs",
+    previousPhoto: "Previous photograph",
+    nextPhoto: "Next photograph",
     /** "{name}" is the outlet's name. */
     map: "Map of {name}: get directions in Google Maps",
     viewPhotos: "View {name} photographs full screen",
@@ -46,7 +51,7 @@ export const ui = {
     address: "Address",
     findUs: "Find us",
     firstVisit: "First visit",
-    back: "Back to Locations",
+    back: "Back to locations",
     /** "{alt}" is the photograph's description. */
     showLarger: "Show larger: {alt}",
     busServices: "Bus services",
@@ -65,7 +70,7 @@ export const ui = {
   relaxation: "Relaxation services",
   menu: "Menu",
   /** Beside the sound toggle, for screen readers. */
-  ambience: ": waterfall ambience",
+  ambience: "",
   /** The treatment catalogue on /treatments/ (TreatmentCollection.tsx). */
   collection: {
     /** A category's treatment count, by number: [2] is "Two treatments". */
@@ -84,9 +89,9 @@ export const ui = {
   drag: "Drag to explore",
   viewProduct: "View product",
   rangeNotes: {
-    wash: "Cleanse & refresh",
-    care: "Condition & maintain",
-    nourish: "Replenish & nourish",
+    wash: "Cleanse the scalp and hair",
+    care: "Condition the lengths",
+    nourish: "Apply a scalp essence",
   },
 };
 

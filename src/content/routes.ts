@@ -12,7 +12,7 @@
  * Destinations: docs/content/CTA_Destination_Map.csv.
  */
 import { enPath, isZh, isZhPath, zhPath } from "@/content/i18n";
-import { launchPages } from "@/content/launch";
+import { BACKGROUND_PATHS, RETIRED_PATHS, launchPages } from "@/content/launch";
 
 /** Development and the private build (`pnpm build:all`): every built page. */
 export const SHOW_ALL_PAGES = import.meta.env.DEV || import.meta.env.VITE_SHOW_ALL_PAGES === "true";
@@ -65,12 +65,32 @@ export function localHref(href: string) {
   return LIVE.has(twin) ? twin + rest : href;
 }
 
+/** Retired pages (src/content/launch.ts, RETIRED): the Treatment pages and
+    Products & Ingredients. A link to one is taken off the page in every
+    build: linkProps hides the element ([data-retired], index.css), menus
+    and footer columns drop the entry (publicLinks). */
+const RETIRED_SET = new Set(RETIRED_PATHS);
+/** Pages kept in the background (launch.ts, `background`): live at their
+    addresses, with every link to them removed in the same way, except on
+    a background page itself, where they still lead to one another. */
+const BACKGROUND_SET = new Set(BACKGROUND_PATHS);
+const onBackgroundPage = () =>
+  typeof window !== "undefined" && BACKGROUND_SET.has(window.location.pathname);
+export function isRetired(href: string | undefined) {
+  if (!href || !href.startsWith("/")) return false;
+  const path = href.split(/[?#]/)[0];
+  if (RETIRED_SET.has(enPathOf(href)) || RETIRED_SET.has(path)) return true;
+  return (BACKGROUND_SET.has(enPathOf(href)) || BACKGROUND_SET.has(path)) && !onBackgroundPage();
+}
+const enPathOf = (href: string) => enPath(href.split(/[?#]/)[0]);
+
 /** The homepage, in either language. */
 const onHome = () => enPath(window.location.pathname) === "/";
 
 /** True when `href` leads to a live page (query and anchor ignored). In
     the private preview every link counts as live (PREVIEW_LINKS). */
 export function isLive(href: string) {
+  if (isRetired(href)) return false;
   if (PREVIEW_LINKS) return true;
   if (/^(https?:|mailto:|tel:)/.test(href)) return true;
   if (href.startsWith("#")) return true;
@@ -92,6 +112,7 @@ export function isBuilt(href: string) {
  * 9 December 2026); the language switch is the only way across.
  */
 export function linkProps(href: string) {
+  if (isRetired(href)) return { hidden: true, "aria-hidden": true, "data-retired": href } as const;
   const pending = { "aria-disabled": true, "data-pending": href } as const;
   if (!isLive(href)) return pending;
   const local = localHref(href);
@@ -109,7 +130,8 @@ type ListedLink = { href: string; review?: boolean; hidden?: boolean; children?:
     page is not live is shown disabled by linkProps. The exception is an
     entry marked `review`, left out until its page is linked. */
 export function publicLinks<T extends ListedLink>(links: T[]): T[] {
-  const shown = (link: ListedLink) => !link.hidden && (!link.review || isLive(link.href));
+  const shown = (link: ListedLink) =>
+    !link.hidden && !isRetired(link.href) && (!link.review || isLive(link.href));
   return links
     .filter(shown)
     .map((link) => (link.children ? { ...link, children: link.children.filter(shown) } : link));

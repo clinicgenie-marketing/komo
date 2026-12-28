@@ -872,10 +872,10 @@ export function SessionsAndRange() {
     >
       <span className="range-card-name">{item.name}</span>
       <span className="range-card-body" data-copy="full">
-        {item.description}
+        {item.line ?? item.description}
       </span>
       <span className="range-card-body" data-copy="short">
-        {shortLine(item.description)}
+        {shortLine(item.line ?? item.description)}
       </span>
       {/* The arrow alone; the words are for screen readers. */}
       <span className="range-card-go">
@@ -1171,7 +1171,7 @@ export function SessionsAndRange() {
                     : linkProps(RANGE_WORDS.link.href))}
                 >
                   <span className="range-card-name">{item.name}</span>
-                  <span className="range-card-body">{shortLine(item.description)}</span>
+                  <span className="range-card-body">{item.short ?? shortLine(item.line ?? item.description)}</span>
                   <span className="range-card-go">
                     <span className="sr-only">{ui.viewProduct}</span>
                     <Arrow />

@@ -187,7 +187,15 @@ export function HeroConcerns() {
   };
 
   return (
-    <div className="hero-concerns" ref={blockRef} data-connector="off">
+    <div
+      className="hero-concerns"
+      ref={blockRef}
+      data-connector="off"
+      /* More than three concerns (head office's six, 24 December 2026):
+         words only, in two columns; the pictures, points and lines are for
+         three (index.css, "hero-concerns[data-plain]"). */
+      data-plain={heroConcerns.cards.length > 3 ? "" : undefined}
+    >
       {/* The scalp points and their lines: decorative, and clicks pass
           through. */}
       <div className="hero-connector" aria-hidden="true">

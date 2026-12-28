@@ -30,14 +30,24 @@ export const CONCERN_DISCOVERY = {
   // The Phase 1 field guide's heading (src/content/home.ts); the Chinese
   // site keeps the one before it.
   heading: phase1(home.noticed.heading, "What brings you to KOMO?"),
-  lead: "Choose what sounds familiar. We’ll show you what you can explore during a visit.",
+  lead: "",
   /** The small label above each care recommendation. */
   careEyebrow: "Care to explore",
   /** The link from a concern to its treatment page. */
   pageLink: "Learn more",
 };
 
-export type ConcernId = "oil-balance" | "scalp-comfort" | "hair-changes" | "dry-lengths";
+export type ConcernId =
+  | "oil-balance"
+  | "scalp-comfort"
+  | "hair-changes"
+  | "dry-lengths"
+  | "oiliness"
+  | "sensitivity"
+  | "dandruff"
+  | "hair-loss"
+  | "greying"
+  | "damaged-hair";
 
 /** A point on a concern's photograph and the close-up it leads to. */
 export type ConcernCloseUp = {
@@ -65,7 +75,7 @@ export type Concern = {
   closeUp?: ConcernCloseUp;
   /** The care to explore: the action as the copy words it, the treatment
       category it opens (Section 03) and that category's page. */
-  care: { label: string; treatment: TreatmentId; href: string };
+  care?: { label: string; treatment: TreatmentId; href: string };
   /** The answer in Section 03 (Solutions): the sessions and options of that
       treatment that speak to this concern, by their menu names
       (src/content/treatments.ts). They are marked there. */
@@ -115,148 +125,74 @@ export const CLOSE_UP_NOTE = tr(
 const requestHref = (service: string) =>
   `/contact/?service=scalp-spa&message=${encodeURIComponent(service)}#visit-form`;
 
-export const concerns: [Concern, Concern, Concern, Concern, Relaxation] = [
+/**
+ * HEAD OFFICE'S SIX CONCERNS (review "新加坡新建官网优化意见", applied 24
+ * December 2026), in their wording: a name and one line each, no care
+ * recommendation and no Relaxation showcase (the Treatment pages are
+ * retired, src/content/launch.ts). The photographs are the section's
+ * earlier ones, STAND-INS until the official library's pictures are
+ * supplied (Sensitivity and Greying have none of their own).
+ */
+export const concerns: (Concern | Relaxation)[] = [
   {
     kind: "concern",
-    id: "oil-balance",
-    label: "Oil balance",
-    heading: phase1(home.noticed.oilBalance.heading, "My scalp feels oily by lunchtime"),
-    body: [
-      "Washed this morning, heavy again by lunch. We know how tiring that feels. Tell us how soon the oil returns, and Oil Balancing, our gentle oily scalp treatment, can meet you there.",
-    ],
-    image: {
-      ...images.concerns.problemOilyGreen,
-      alt: "Woman at a café table running her fingers through her hair roots, looking away",
-    },
+    id: "oiliness",
+    label: "Oiliness",
+    heading: "Oiliness",
+    body: ["Oily, greasy hair with unpleasant odour."],
+    image: images.concerns.problemOilyGreen,
     focus: "50% 30%",
-    care: {
-      label: phase1(home.noticed.oilBalance.care, "See Signature Scalp Care"),
-      treatment: "scalp-care",
-      href: TREATMENT_PAGES["scalp-care"]!,
-    },
-    answer: { options: ["Oil Balancing", "Oil Rebalancing"] },
+    answer: {},
   },
   {
     kind: "concern",
-    id: "scalp-comfort",
-    label: "Scalp comfort",
-    heading: "My scalp feels itchy, dry and flaky",
-    body: [
-      "Some days it’s flakes on a dark collar. Other days, it’s an itch or a tightness after washing that no one else notices. Tell us which bothers you most, and we’ll take it gently from there.",
-    ],
-    image: {
-      ...images.concerns.problemFlaky,
-      alt: "Man noticing dandruff flakes on a dark shirt collar at work",
-    },
+    id: "sensitivity",
+    label: "Sensitivity",
+    heading: "Sensitivity",
+    body: ["Itchy, red, and tight scalp."],
+    image: images.concerns.hairChanges,
+    focus: "50% 40%",
+    answer: {},
+  },
+  {
+    kind: "concern",
+    id: "dandruff",
+    label: "Dandruff",
+    heading: "Dandruff",
+    body: ["Visible flakes shedding from scalp."],
+    image: images.concerns.problemFlaky,
     focus: "55% 40%",
-    care: {
-      label: "Explore the Six Signature Options",
-      treatment: "scalp-care",
-      href: TREATMENT_PAGES["scalp-care"]!,
-    },
-    answer: {
-      options: [
-        "Purifying",
-        "Soothing",
-        "Hydrating",
-        "Sensitivity Relief",
-        "Dandruff Control & Itch Relief",
-      ],
-    },
+    answer: {},
   },
   {
     kind: "concern",
-    id: "hair-changes",
-    label: "Hair changes",
-    heading: "I’m worried about hair loss at my parting",
-    body: [
-      "That moment in the mirror can stay with you. Show us where you first noticed the change, and we’ll look closely together and talk through cosmetic scalp care. Grey hairs are welcome too.",
-    ],
-    image: {
-      ...images.concerns.problemParting,
-      alt: "Woman checking her hair parting in the bathroom mirror",
-    },
+    id: "hair-loss",
+    label: "Hair Loss",
+    heading: "Hair Loss",
+    body: ["Excessive shedding and thinning hair."],
+    image: images.concerns.problemParting,
     focus: "50% 30%",
-    care: {
-      label: "See What the Signature Visit Includes",
-      treatment: "scalp-care",
-      href: TREATMENT_PAGES["scalp-care"]!,
-    },
-    // PROPOSED, to confirm: Strengthening and Hair Thinning Control, by
-    // their names; the copy names no option for this concern.
-    answer: { options: ["Strengthening", "Hair Thinning Control"] },
+    answer: {},
   },
   {
     kind: "concern",
-    id: "dry-lengths",
-    label: "Dry lengths",
-    heading: phase1(home.noticed.dryLengths.heading, "My hair feels dry and frizzy at the ends"),
-    body: [
-      "Your roots feel fine, but the ends feel rough. That’s alright, we’ll begin right where you feel it, with Moisturising Cuticle Hair Care, our gentle frizzy hair treatment for dry lengths.",
-    ],
-    image: {
-      ...images.concerns.problemDryEnds,
-      alt: "Woman checking dry, frizzy ends of her long hair",
-    },
-    focus: "55% 40%",
-    // The copy gives this concern no close-up: no hotspot, inset or note.
-    care: {
-      label: phase1(home.noticed.dryLengths.care, "Explore Moisturising Cuticle Hair Care"),
-      treatment: "hair-care",
-      href: TREATMENT_PAGES["hair-care"]!,
-    },
-    answer: { sessions: ["Moisturising Cuticle Hair Care"] },
+    id: "greying",
+    label: "Greying",
+    heading: "Greying",
+    body: ["Loss of hair colour, premature greying."],
+    image: images.concerns.problemOily,
+    focus: "50% 30%",
+    answer: {},
   },
   {
-    kind: "relaxation",
-    id: "relaxation",
-    label: "Relaxation",
-    heading: phase1(
-      home.noticed.relaxation.heading,
-      "I’m here for the massage. Waterfall or gua sha?",
-    ),
-    proposed: {
-      heading: "Two ways to unwind.",
-      line: "The rhythm of water. The precision of touch.",
-    },
-    services: [
-      {
-        id: "meridian",
-        toggle: "Gua sha",
-        ritual: "The Touch Ritual",
-        // Name and duration: the treatment menu (src/content/treatments.ts).
-        name: menuSession("meridian-hydro-restoring-scalp-spa").name,
-        minutes: menuSession("meridian-hydro-restoring-scalp-spa").minutes!,
-        body: "An hour that is fully yours. A meridian head massage, hydrating micro mist and gentle gua sha, from your temples to your crown.",
-        cta: {
-          label: "Request Meridian Scalp Gua Sha",
-          href: requestHref(OFFICIAL_NAMES["meridian-hydro-restoring-scalp-spa"]),
-        },
-        image: images.sessions.meridian,
-        focus: "50% 45%",
-      },
-      {
-        id: "waterfall",
-        toggle: "Waterfall",
-        ritual: "The Water Ritual",
-        name: menuSession("aromatic-waterfall-relaxing-scalp-spa").name,
-        minutes: menuSession("aromatic-waterfall-relaxing-scalp-spa").minutes!,
-        body: "Warm water flowing through your hair, an aromatic scalp massage and soft steam. A head spa moment that asks only that you rest.",
-        cta: {
-          label: "Request Waterfall Scalp Spa",
-          href: requestHref(OFFICIAL_NAMES["aromatic-waterfall-relaxing-scalp-spa"]),
-        },
-        // The close-up: her face and the falling water (the owner,
-        // 10 December 2026).
-        image: images.sessions.waterfallCloseup,
-        focus: "58% 45%",
-      },
-    ],
-    // The field guide's "Compare head spas" (review of 19 December 2026).
-    compare: phase1<Relaxation["compare"]>(
-      { label: home.noticed.relaxation.care, href: TREATMENT_PAGES["scalp-spa"]! },
-      undefined,
-    ),
+    kind: "concern",
+    id: "damaged-hair",
+    label: "Damaged Hair",
+    heading: "Damaged Hair",
+    body: ["Split ends, dryness, frizz, and breakage."],
+    image: images.concerns.problemDryEnds,
+    focus: "55% 40%",
+    answer: {},
   },
 ];
 

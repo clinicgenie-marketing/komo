@@ -39,7 +39,7 @@
  * shows no Google score: the guide leaves it out until its listing is
  * matched, and never borrows Orchard's.
  */
-import { localise } from "@/content/i18n";
+import { localise, isZh } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 import {
   HOLLAND_VILLAGE_MAP_URL,
@@ -260,7 +260,7 @@ const ORCHARD_PLACE = "KOMO+Scalp+Wellness+501+Orchard+Road+Singapore+238880";
 const HOLLAND_VILLAGE_PLACE = "KOMO+Scalp+Wellness+7+Holland+Village+Way+Singapore+275748";
 
 /** The Arrival Journey's own words, the same on every outlet's page. */
-const ARRIVAL_WORDS = { eyebrow: "Your journey to KOMO", question: "How are you arriving?" };
+const ARRIVAL_WORDS = { eyebrow: "Getting here", question: "How are you arriving?" };
 
 /* ---- The sections every outlet page shares ----------------------------- */
 
@@ -325,7 +325,7 @@ const sanctuaryFor = (
   firstVisit: {
     eyebrow: "Your first visit",
     offers: FIRST_VISIT_OFFERS,
-    cta: { label: "Compare first visits", href: FIRST_VISIT_TRIALS },
+    cta: { label: "Explore first visit treatments", href: FIRST_VISIT_TRIALS },
   },
 });
 
@@ -333,8 +333,8 @@ const sanctuaryFor = (
     homepage's photographs, names, durations and prices
     (src/content/orchardTrials.ts), with the copybook's sentence for each. */
 const SESSION_WORDS: Record<string, string> = {
-  advanced: "Choose one of four targeted scalp care options with your consultant.",
-  waterfall: "Come for aromatherapy, waterfall massage and warm steam.",
+  advanced: "Choose one of four targeted scalp care options with your specialist.",
+  waterfall: "Come for aromatic oils, waterfall massage and warm steam.",
   "moisturising-cuticle": "Choose this for dry or frizzy hair lengths.",
 };
 
@@ -344,20 +344,20 @@ const SESSION_WORDS: Record<string, string> = {
 type GuideCard = { nameLines: [string, string]; description: string; view: string };
 const GUIDE_CARDS: Record<string, GuideCard> = {
   waterfall: {
-    nameLines: ["Waterfall", "Head Spa"],
-    description: "I’d like to unwind. Enjoy warm running water, steam and a head massage.",
-    view: "View Waterfall Head Spa",
+    nameLines: isZh ? ["芳香瀑布", "舒缓头皮 SPA"] : ["Aromatic Waterfall", "Relaxing Scalp SPA"],
+    description: "Close your eyes as warm water flows over your scalp. Gentle steam follows, then a slow head massage once your hair is dry.",
+    view: "View Aromatic Waterfall Relaxing Scalp SPA",
   },
   advanced: {
-    nameLines: ["Advanced", "Scalp Care"],
+    nameLines: [isZh ? "进阶" : "Advanced", "Scalp Care"],
     description:
-      "My roots feel oily again by lunchtime. Choose a scalp focus with your consultant. Includes gua sha and an ampoule.",
+      "Tell us how your scalp feels between washes. We’ll choose an essence with you, then follow your head massage with gua sha and an ampoule.",
     view: "View Advanced Scalp Care",
   },
   "moisturising-cuticle": {
     nameLines: ["Moisturising Cuticle", "Hair Care"],
     description:
-      "My ends catch when I brush. Treat the lengths and ends to conditioning and warm steam.",
+      "If your brush catches at the ends, we’ll work a moisturising treatment through your lengths and follow with warm steam.",
     view: "View Moisturising Cuticle Hair Care",
   },
 };
@@ -375,7 +375,7 @@ export type OutletSessions = {
     with this page's outlet chosen. */
 const sessionsFor = (outlet: OutletKey): OutletSessions => ({
   id: "sessions",
-  heading: "Which sessions can I request here?",
+  heading: "What would you like from your first visit?",
   items: orchardTrials.map((trial) =>
     guide<OutletSessions["items"][number]>(
       // The field guide's card: its name, the guest's words, and the
@@ -409,18 +409,34 @@ const beforeYouTravel = (outlet: OutletKey): OutletSection => ({
   actions: [{ label: `Request my ${PLACES[outlet].short} visit`, href: visitForm(outlet) }],
 });
 
+/** The closing's words, each outlet its own (the owner's content check,
+    24 December 2026). */
+const READY_WORDS: Record<OutletKey, { heading: string; paragraphs: string[] }> = {
+  orchard: {
+    heading: "When will you be in Orchard?",
+    paragraphs: [
+      "Mention LANDMARK Orchard and a time that suits you in your message. We’ll be in touch to confirm the details.",
+      "Fitting a visit between appointments? Tell us when you need to leave.",
+    ],
+  },
+  hollandVillage: {
+    heading: "When would you like to visit Holland Village?",
+    paragraphs: [
+      "Mention One Holland Village and your preferred time in your message. We’ll be in touch to confirm the details.",
+      "If you’re coming together, let us know how many appointments you’d like.",
+    ],
+  },
+};
+
 /** The closing invitation in the field guide's words ("Ready to visit
     Orchard?" and "Still deciding?"). Its "in KOMO's booking system" names
     the visit request form instead: there is no booking system yet. */
 const readyToVisit = (outlet: OutletKey, place: string): OutletSection => ({
   id: "before-you-travel",
-  heading: `Ready to visit ${PLACES[outlet].short}?`,
-  paragraphs: [
-    `Check that ${place} is selected in the visit request form before sending your request.`,
-    "Still deciding? Tell us what you’d like from your visit.",
-  ],
+  heading: READY_WORDS[outlet].heading,
+  paragraphs: READY_WORDS[outlet].paragraphs,
   actions: [
-    { label: `Book at ${PLACES[outlet].short}`, href: visitForm(outlet) },
+    { label: `Request a visit at ${PLACES[outlet].short}`, href: visitForm(outlet) },
     ...(WHATSAPP ? [{ label: "Chat on WhatsApp", href: WHATSAPP }] : []),
   ],
 });
@@ -429,22 +445,22 @@ const readyToVisit = (outlet: OutletKey, place: string): OutletSection => ({
 const FIRST_VISIT_TERMS: LocationNote = {
   id: "op-first-visit-terms",
   heading: "First visit terms",
-  text: "Check who qualifies, which outlets take part and what the price covers.",
+  text: "New to KOMO Singapore? Choose one first visit offer. Your consultation and AI Scalp & Hair Analysis are included. Appointments are subject to availability.",
   // The booking terms page (unpublished: linkProps leaves it inert).
-  link: { label: "Read first visit terms", href: "/booking-terms/" },
+  link: { label: "View first visit terms", href: "/booking-terms/" },
 };
 
 const HOW_MUCH_TIME = {
   question: "How much time should I allow?",
   answer:
-    "The minutes shown cover the treatment. If you have somewhere to be afterwards, check the full appointment length with your outlet before booking.",
+    "The time shown is for your treatment. Allow extra time for your consultation. If you have plans afterwards, tell us when you need to leave.",
 };
 
 const closerLook = (photo: ImageSlot, focus?: string) => ({
   id: "closer-look",
   heading: "A closer look at your scalp",
   paragraphs: [
-    "With AI assisted imaging, you can see a magnified view of your scalp alongside your consultant. Tell us how your roots feel between washes. Imaging supports that conversation and does not provide a medical diagnosis.",
+    "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. The image cannot provide a medical diagnosis.",
   ],
   photo,
   focus,
@@ -456,11 +472,11 @@ export const orchardPage: OutletPageCopy = {
   name: "LANDMARK Orchard",
   outletId: "orchard",
   hero: {
-    eyebrow: "LANDMARK Orchard · Accepting visit requests",
+    eyebrow: "LANDMARK Orchard",
     h1: guide("Head spa and scalp treatments in Orchard", "KOMO Wellness at LANDMARK Orchard"),
     lead: guide(
-      "Find KOMO Wellness at LANDMARK Orchard. Choose a head spa, scalp care or conditioning for dry ends. First visits from S$58.",
-      "Come up to Level 3 at LANDMARK Orchard on Orchard Road. Inside, you can take a closer look at your scalp with a consultant or settle into the basin for a waterfall head spa.",
+      "Step in from Orchard Road and take the lift to Level 3. There’s time for a closer look at your scalp, a slow head massage or warm water through your hair. First visits from S$58.",
+      "Come up to Level 3 at LANDMARK Orchard on Orchard Road. Inside, you can take a closer look at your scalp with a specialist or settle into the basin for a waterfall head spa.",
     ),
     note: "501 Orchard Road, #03-03A, LANDMARK Orchard, Singapore 238880.",
     // The storefront: the reception and corridor, cropped beneath the lit
@@ -470,7 +486,7 @@ export const orchardPage: OutletPageCopy = {
     image: images.outlets.orchard,
     focus: "100% 72%",
     primary: guide(
-      { label: "Book at Orchard", href: visitForm("orchard") },
+      { label: "Request a visit at Orchard", href: visitForm("orchard") },
       { label: "Find my Orchard trial", href: "#sessions" },
     ),
   },
@@ -498,9 +514,9 @@ export const orchardPage: OutletPageCopy = {
   },
   gettingHere: {
     id: "getting-here",
-    heading: guide("Getting here from Orchard MRT", "Getting to KOMO Orchard"),
+    heading: guide("From Orchard MRT to our door", "Getting to KOMO Orchard"),
     lead: guide(
-      "Orchard station serves the North South and Thomson East Coast Lines. Use Exit 11 and follow the signs for LANDMARK Orchard. Take the lift or escalator to Level 3. Allow about two to three minutes for the walk from the exit, plus time to reach the unit.",
+      "Take Exit 11 at Orchard MRT (NS22 or TE14) and follow the signs to LANDMARK Orchard. Allow two to three minutes to walk to the mall, then take the lift or escalator to Level 3.",
       "501 Orchard Road, #03-03A, LANDMARK Orchard, Singapore 238880. KOMO is on Level 3.",
     ),
     // In the Arrival Journey's order: MRT, bus, taxi, car.
@@ -509,7 +525,7 @@ export const orchardPage: OutletPageCopy = {
         by: "By MRT",
         key: "Orchard MRT, Exit 11",
         tags: ["NS22 / TE14", "2–3 min walk"],
-        text: "Follow the signs for LANDMARK Orchard, then go up to Level 3.",
+        text: "Follow the signs for LANDMARK Orchard. You’ll find KOMO at #03-03A.",
         label: "MRT",
         // The lines' names: the homepage's directions (src/content/outlets.ts).
         facts: ["North-South and Thomson-East Coast Lines", "NS22 / TE14", "2–3 min walk"],
@@ -521,7 +537,7 @@ export const orchardPage: OutletPageCopy = {
         by: "By bus",
         key: "Royal Thai Embassy stop, 09179",
         tags: ["7", "36", "77", "105", "106", "111"],
-        text: "On Orchard Road. Walk towards Paterson Road for the mall entrance.",
+        text: "From the stop on Orchard Road, walk towards Paterson Road for the mall entrance.",
         label: "Bus",
         facts: ["Bus services 7, 36, 77, 105, 106, 111"],
         nav: { label: "Plan my bus journey", href: transitTo(ORCHARD_PLACE) },
@@ -531,7 +547,7 @@ export const orchardPage: OutletPageCopy = {
         by: "By taxi or private hire",
         key: "501 Orchard Road",
         tags: ["LANDMARK Orchard"],
-        text: "Inside the mall, take the lift or escalator to #03-03A.",
+        text: "Ask for LANDMARK Orchard at 501 Orchard Road. Once inside, take the lift or escalator to Level 3.",
         label: "Taxi",
         // The taxi stand on Angullia Park, at the building's corner.
         markers: [{ x: 638, y: 772, label: "Taxi stand, Angullia Park" }],
@@ -544,7 +560,7 @@ export const orchardPage: OutletPageCopy = {
         by: "By car",
         key: "Car park via Angullia Park",
         tags: ["Mall parking rates"],
-        text: "Take the mall lift to Level 3, unit #03-03A.",
+        text: "From the car park, take the lift to Level 3 and look for unit #03-03A.",
         label: "Car",
         // Where the driveway off Angullia Park goes down to the car park.
         markers: [{ x: 768, y: 841, label: "Car park via Angullia Park" }],
@@ -581,7 +597,7 @@ export const orchardPage: OutletPageCopy = {
         {
           id: "op-address",
           heading: "LANDMARK Orchard",
-          text: "501 Orchard Road, #03-03A, Singapore 238880. Level 3. From Orchard MRT, take Exit 11.",
+          text: "Level 3, #03-03A, 501 Orchard Road, Singapore 238880. From Orchard MRT, take Exit 11.",
           link: { label: "Get Orchard directions", href: ORCHARD_MAP_URL, external: true },
         },
         // Hours and telephone as on the outlet's Google listing, 21 December
@@ -607,14 +623,15 @@ export const orchardPage: OutletPageCopy = {
         {
           id: "op-inside",
           heading: "Inside LANDMARK Orchard",
-          text: "Look for the KOMO entrance at unit #03-03A. If you are coming in for a scalp consultation, tell us how your roots feel towards the end of the day. For the Waterfall ritual, ask about the massage and steam before you settle in.",
+          address: "501 Orchard Road, Level 3, #03-03A, Singapore 238880",
+          text: "Look for the KOMO sign at #03-03A. Take a look inside, from the curved shelves at reception to the consultation room and the basins where you’ll settle back for your wash.",
         },
       ],
       travel: [
         {
           id: "op-other-ways",
           heading: "Bus, taxi or car",
-          text: "By bus, look for the Royal Thai Embassy stop, 09179. For a taxi, enter 501 Orchard Road.\nIf driving, approach the car park from Angullia Park.",
+          text: "Alight at Royal Thai Embassy (09179) if you’re coming by bus. For a taxi, enter 501 Orchard Road. For parking, approach the mall from Angullia Park.",
           link: { label: "Plan my Orchard journey", href: journeyTo(ORCHARD_PLACE), external: true },
         },
       ],
@@ -640,13 +657,13 @@ export const hollandVillagePage: OutletPageCopy = {
   name: "One Holland Village",
   outletId: "hollandVillage",
   hero: {
-    eyebrow: "One Holland Village · Accepting visit requests",
+    eyebrow: "One Holland Village",
     h1: guide(
       "Head spa and scalp treatments in Holland Village",
       "KOMO Wellness at One Holland Village",
     ),
     lead: guide(
-      "KOMO Wellness is now open at One Holland Village. Choose a head spa, scalp care or conditioning for dry ends. First visits from S$58.",
+      "A short walk from Holland Village MRT, you’ll find us on Level 3. Come with a question about your scalp or simply for a quiet hour at the basin. First visits from S$58.",
       "Nestled within the vibrant Holland Village neighbourhood, our One Holland Village outlet offers a relaxing environment for personalised head spa experiences, professional scalp analysis and scalp and hair wellness.",
     ),
     note: "7 Holland Village Way, #03-11, One Holland Village, Singapore 275748.",
@@ -655,7 +672,7 @@ export const hollandVillagePage: OutletPageCopy = {
     // wall added above the sign for this, 10 December 2026).
     focus: "50% 58%",
     primary: {
-      label: guide("Book at Holland Village", "Request my Holland Village visit"),
+      label: guide("Request a visit at Holland Village", "Request my Holland Village visit"),
       href: visitForm("hollandVillage"),
     },
   },
@@ -684,9 +701,9 @@ export const hollandVillagePage: OutletPageCopy = {
   },
   gettingHere: {
     id: "getting-here",
-    heading: guide("From Holland Village MRT", "Getting to One Holland Village"),
+    heading: guide("From Holland Village MRT to our door", "Getting to One Holland Village"),
     lead: guide(
-      "On the Circle Line, alight at Holland Village, CC21. Take Exit B towards Lorong Liput and Holland Village Way. Allow about three to five minutes for the walk to the mall, then make your way upstairs.",
+      "Take Exit B at Holland Village MRT (CC21). Walk towards Lorong Liput and Holland Village Way. Allow three to five minutes to reach the mall, then head up to Level 3.",
       "7 Holland Village Way, #03-11, One Holland Village, Singapore 275748. Use Holland Village Way for the mall entrance. The outlet is on Level 3.",
     ),
     routes: [
@@ -694,7 +711,7 @@ export const hollandVillagePage: OutletPageCopy = {
         by: "By MRT",
         key: "Holland Village MRT, Exit B",
         tags: ["CC21", "3–5 min walk"],
-        text: "Walk towards Lorong Liput and Holland Village Way, then go up to Level 3.",
+        text: "Walk towards Lorong Liput, then follow Holland Village Way to the mall.",
         label: "MRT",
         // The line's name: the homepage's directions (src/content/outlets.ts).
         facts: ["Circle Line", "CC21", "3–5 min walk"],
@@ -706,7 +723,7 @@ export const hollandVillagePage: OutletPageCopy = {
         by: "By bus",
         key: "Holland Village stop, 11261",
         tags: ["7", "61", "75", "77", "165", "970"],
-        text: "Or Opp Holland Village, 11269. On Holland Avenue: 48, 61, 106 and 970 stop at Holland Village Station Exit A, 11419.",
+        text: "You can also alight at Opp Holland Village (11269). On Holland Avenue, bus services 48, 61, 106 and 970 stop at Holland Village Station Exit A (11419).",
         label: "Bus",
         facts: ["Bus services 7, 61, 75, 77, 165, 970"],
         nav: { label: "Plan my bus journey", href: transitTo(HOLLAND_VILLAGE_PLACE) },
@@ -718,9 +735,9 @@ export const hollandVillagePage: OutletPageCopy = {
       },
       {
         by: "By taxi or private hire",
-        key: "One Holland Village",
-        tags: ["Drop-off point"],
-        text: "Set it as your destination, then go up to Level 3.",
+        key: "7 Holland Village Way",
+        tags: ["One Holland Village drop-off point"],
+        text: "From the entrance, take the lift or escalator to Level 3, unit #03-11.",
         label: "Taxi",
         // The lay-by on Holland Village Way, at the mall's entrance.
         markers: [{ x: 520, y: 995, label: "Drop-off point, Holland Village Way" }],
@@ -733,7 +750,7 @@ export const hollandVillagePage: OutletPageCopy = {
         by: "By car",
         key: "9A Holland Drive",
         tags: ["Singapore 278942", "Mall parking rates"],
-        text: "Navigate here for the car park, then take the lift to Level 3, unit #03-11.",
+        text: "Use this address for the car park. Take the lift to Level 3 and look for #03-11.",
         label: "Car",
         // The basement car park's ramp, off Holland Village Way.
         markers: [{ x: 429, y: 648, label: "Car park entrance, Holland Village Way" }],
@@ -778,7 +795,7 @@ export const hollandVillagePage: OutletPageCopy = {
         {
           id: "op-address",
           heading: "One Holland Village",
-          text: "Now open. 7 Holland Village Way, #03-11, Singapore 275748. Level 3. From Holland Village MRT, take Exit B.",
+          text: "Level 3, #03-11, 7 Holland Village Way, Singapore 275748. From Holland Village MRT, take Exit B.",
           link: {
             label: "Get Holland Village directions",
             href: HOLLAND_VILLAGE_MAP_URL,
@@ -808,15 +825,16 @@ export const hollandVillagePage: OutletPageCopy = {
         FIRST_VISIT_TERMS,
         {
           id: "op-inside",
-          heading: "Finding the studio",
-          text: "Once inside One Holland Village, take the lift or escalator to Level 3. Look for unit #03-11. If you are meeting someone after your session, ask the team what time you can expect to finish.",
+          heading: "Inside One Holland Village",
+          address: "7 Holland Village Way, Level 3, #03-11, Singapore 275748",
+          text: "Enter One Holland Village on Holland Village Way. Take the lift or escalator to Level 3 and look for the KOMO sign at #03-11.",
         },
       ],
       travel: [
         {
           id: "op-other-ways",
           heading: "Arriving by bus, taxi or car",
-          text: "The Holland Village bus stop is 11261. For a taxi, use 7 Holland Village Way.\nIf driving, check the car park approach via Holland Drive before you set out.",
+          text: "By bus, alight at Holland Village (11261) or Opp Holland Village (11269). For a taxi, use 7 Holland Village Way. For parking, enter 9A Holland Drive.",
           link: {
             label: "Plan my Holland Village journey",
             href: journeyTo(HOLLAND_VILLAGE_PLACE),

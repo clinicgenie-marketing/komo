@@ -1,5 +1,5 @@
 /** 02 What brings you in? — copy from docs/content/KOMO_Homepage_Content.md. */
-import { localise } from "@/content/i18n";
+import { localise, tr } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 import { sessions } from "@/content/sessions";
 
@@ -11,7 +11,8 @@ export const CONCERNS_HEADING = "What brings you in?";
  */
 export const CONCERNS_HEADING_ID = "concerns-heading";
 
-const sessionName = (short: string) => sessions.find((session) => session.short === short)!.name;
+// The short names are already in the page's language by now (sessions.ts).
+const sessionName = (short: string) => sessions.find((session) => session.short === tr(short))!.name;
 
 export type MirrorAction = {
   label: string;
@@ -67,7 +68,7 @@ export const mirrors: Mirror[] = [
     reflects: sessionName("Advanced"),
     icon: icon("KOMO-02-3-Brush.svg"),
     label: "I’m seeing more hair in my brush.",
-    body: "You can look at the area that concerns you with a KOMO consultant and discuss how you care for your scalp. Finding the cause of hair loss calls for a medical assessment.",
+    body: "You can look at the area that concerns you with a KOMO specialist and discuss how you care for your scalp. Finding the cause of hair loss calls for a medical assessment.",
     // Information only: leads to Section 03 with all four in full colour.
     actions: [{ label: "Read About Hair Fall and Thinning", matches: null }],
   },

@@ -16,10 +16,10 @@ import { treatments, type TreatmentId } from "@/content/treatments";
 
 export const treatmentsPage = {
   title: "Scalp Care, Head Spa & Hair Treatments | KOMO",
-  h1: "Find care for your scalp, your hair or your time out",
+  h1: "Scalp care, hair care or a little time to unwind?",
   intro: {
-    heading: "Start with your reason for visiting",
-    body: "Choose a starting point for scalp care, relaxation or care for dry and rough hair. You do not need to select a service before making an enquiry.",
+    heading: "Treatments at KOMO Singapore",
+    body: "Perhaps your roots feel heavy by midday, or the ends of your hair catch when you brush. You might simply be looking forward to a head massage. Start with what brings you here.",
     /** Where the introduction points visitors who are unsure. */
     help: { label: "Help me choose", href: "/contact/?service=help#visit-form" },
     image: images.mirror.discussion,
@@ -28,19 +28,19 @@ export const treatmentsPage = {
   navLabel: "Treatment categories",
   /** Beneath the five categories. */
   timeNote:
-    "Listed service times may differ from the total time needed for your visit. Confirm the appointment duration with the outlet.",
+    "Times shown cover the treatment. Allow a little longer for your consultation.",
   deciding: {
     heading: "Still deciding?",
-    body: "Tell us whether your main interest is your scalp, your hair or time to relax. Select “Help me choose” if you would like to discuss the options.",
+    body: "Tell us what you notice most and how much time you have. We can narrow the choice down together.",
     action: { label: "Help me choose", href: "/contact/?service=help#visit-form" },
   },
   before: {
-    heading: "Before arranging your visit",
-    body: "Your first visit guide covers enquiries, appointment confirmation and the details to settle before attending. If you have had a reaction to a product or a recent hair service, mention this when discussing suitability.",
-    scope: "These cosmetic care and spa services do not replace medical assessment or treatment.",
+    heading: "Before your visit",
+    body: "If you’ve recently coloured or permed your hair, tell us when. If you avoid a particular ingredient, send its name so we can discuss the products before you come.",
+    scope: "KOMO provides cosmetic scalp and hair care. A doctor can assess ongoing symptoms or concerns about hair loss.",
     links: [
       { label: "Plan your first visit", href: "/first-visit/" },
-      { label: "Find an outlet", href: "/locations/" },
+      { label: "Find a studio", href: "/locations/" },
     ],
   },
 };
@@ -77,11 +77,11 @@ export const treatmentDetailLinks: Record<string, { label: string; href: string 
     href: "/treatments/scalp-care/advanced/",
   },
   [tr("Aromatic Waterfall Relaxing Scalp SPA")]: {
-    label: "Explore the Waterfall Head Spa",
+    label: "Explore Aromatic Waterfall Relaxing Scalp SPA",
     href: "/treatments/head-spa/waterfall/",
   },
   [tr("Moisturising Cuticle Hair Care")]: {
-    label: "Explore Moisturising Hair Care",
+    label: "Explore Moisturising Cuticle Hair Care",
     href: "/treatments/hair-care/moisturising-cuticle/",
   },
 };
@@ -95,7 +95,7 @@ export const treatmentCategoryLinks: Record<string, { label: string; href: strin
   "scalp-care": { label: "Explore Scalp Care", href: "/treatments/scalp-care/" },
   "deep-scalp-care": { label: "Explore Deep Scalp Care", href: "/treatments/deep-scalp-care/" },
   "hair-care": { label: "Explore Hair Care", href: "/treatments/hair-care/" },
-  "scalp-spa": { label: "Explore Scalp SPA", href: "/treatments/head-spa/" },
+  "scalp-spa": { label: "Compare head spas", href: "/treatments/head-spa/" },
   // Featured Treatment has no page of its own (field guide W09, 20
   // December 2026): its three sessions are listed here in full, each with
   // its own anchor (#tension-relief-therapy), so no link leads away.

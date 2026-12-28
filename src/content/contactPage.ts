@@ -27,7 +27,7 @@ export const contactPage = {
     lead: "Ready to visit, have a question, or not sure where to begin? Tell us which outlet suits you and what’s on your mind, and your outlet will write back.",
     body: "Your appointment is set once the outlet confirms your service, date and time with you.",
     action: { label: "Request a visit", href: "#visit-form" },
-    secondary: { label: "See what your first visit is like", href: "/first-visit/" },
+    secondary: { label: "What to expect on your first visit", href: "/first-visit/" },
     // The Holland Village reception.
     image: images.outlets.hollandVillageGallery[1],
     focus: "50% 50%",
@@ -38,8 +38,8 @@ export const contactPage = {
     // The owner's form (22 December 2026), as on KOMO's earlier website:
     // a heading and one line, then five fields, one under another, each a
     // label over an underline, and Send. No dropdowns.
-    heading: "Book an appointment",
-    lead: "Consult with our KOMO experts for a personalised hair & scalp experience",
+    heading: "Tell us about your visit",
+    lead: "In your message, you can include a preferred studio, treatment, date and time. A question about your scalp or hair is welcome too.",
     /** Beside each required field's label, and its key above the fields. */
     requiredMark: "*",
     requiredNote: "* Required",
@@ -106,10 +106,10 @@ export const contactPage = {
       },
       minutes: "min",
     },
-    submit: "Send",
+    submit: "Send visit request",
     /** Under the button: sending is a request, never a reserved time. */
-    note: "Sending this form is a visit request. Your appointment is confirmed only when the outlet confirms the service, date and time with you.",
-    privacyLead: "How we handle your details:",
+    note: "We’ll be in touch to confirm your studio, treatment, date and time. Your appointment is booked once you receive that confirmation.",
+    privacyLead: "How we use your details:",
     privacy: { label: "Privacy Policy", href: "/privacy/" },
     errorSummary: "Please check the highlighted fields.",
     /** On the button while the request is on its way. */
@@ -198,12 +198,12 @@ const chat: ContactGuideLink | undefined = WHATSAPP.pending
   : { label: "Chat on WhatsApp", href: WHATSAPP.href, external: true };
 
 const guideCopy = {
-  h1: "Book a visit at KOMO Singapore",
+  h1: "Request a visit at KOMO Singapore",
   // NOT THE GUIDE'S WORDS ("Choose your treatment, outlet and time in KOMO’s
   // booking system."): the visit request form, as on KOMO's current site (the
   // owner, 22 December 2026: five fields, no booking steps).
-  lead: "Send us your details below, and KOMO will get back to you to arrange your visit: the outlet, treatment, date and time.",
-  action: { label: "Book now", href: `#${contactPage.form.id}` },
+  lead: "Let us know where and when you’d like to visit. If you’re still choosing a treatment, tell us what you’d like from your time with us.",
+  action: { label: "Request a visit", href: `#${contactPage.form.id}` },
 
   /** After the form, on the closing green, in the guide's order. */
   help: [

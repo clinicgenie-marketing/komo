@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { m, useMotionValueEvent, useReducedMotion, useScroll, type Variants } from "motion/react";
-import { CalendarCheck, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { Arrow } from "@/components/Arrow";
 import { WhatsAppMark } from "@/components/WhatsAppMark";
 import { PREVIEW_LINKS, isBuilt, isLive, menuLinkProps, sharedLinkProps } from "@/content/routes";
@@ -19,6 +19,8 @@ import { LANG, enPath, zhPath } from "@/content/i18n";
 import { ZH_SITE_LIVE } from "@/content/launch";
 import { localHref } from "@/content/routes";
 import { ui } from "@/content/ui";
+import { useBrandReveal } from "@/lib/brandReveal";
+import "@/styles/brand-reveal.css";
 
 /* ---------------------------------------------------------------------------
  * 00 Header
@@ -421,9 +423,11 @@ function ContactIcons({ className }: { className: string }) {
   );
 }
 
-/** Phones: WhatsApp, Call and Book Now as icon keys on one glass dock at
-    the bottom right, Back to top joining as the last key (the owner, 23
-    December 2026). Styles: .action-bar (index.css). */
+/** Phones: WhatsApp and Call as icon keys and Book Now in words, on one
+    glass dock centred at the foot of the screen (the owner, 23 and 24
+    December 2026); no Back to top there. While it shows, the header's own
+    Book Now steps aside, so only one is on screen. Styles: .action-bar
+    (index.css). */
 function ActionBar() {
   return (
     <nav className="action-bar" aria-label={BAR_LABEL}>
@@ -448,13 +452,9 @@ function ActionBar() {
           <Phone strokeWidth={1.5} aria-hidden="true" />
         </a>
       ) : null}
-      <a
-        className="action-bar-item"
-        aria-label={HEADER_CTA}
-        title={HEADER_CTA}
-        {...sharedLinkProps(HEADER_CTA_HREF)}
-      >
-        <CalendarCheck strokeWidth={1.5} aria-hidden="true" />
+      {/* Book Now in words, not an icon (the owner, 24 December 2026). */}
+      <a className="action-bar-item action-bar-item--book" {...sharedLinkProps(HEADER_CTA_HREF)}>
+        {HEADER_CTA}
       </a>
     </nav>
   );
@@ -470,6 +470,8 @@ const HIDE_AFTER = 16;
 const SHOW_AFTER = 10;
 
 export function SiteHeader() {
+  // Every page has the header: it runs the site's entrance for the page.
+  useBrandReveal();
   const [panel, setPanel] = useState<Panel>(null);
   // Toggle state only for now; the Chinese site is connected here later.
   // The page's language, from its address; choosing the other one goes to

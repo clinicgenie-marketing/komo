@@ -587,58 +587,58 @@
     ]
   },
   "/images/press/press-harpers-bazaar.jpg": {
-    "width": 756,
-    "height": 1344,
-    "color": "#e8c8a8",
-    "hash": "ec68159b",
+    "width": 941,
+    "height": 1672,
+    "color": "#d8b898",
+    "hash": "50970164",
     "webp": [
       [
         128,
-        "/media/press-harpers-bazaar-128.ec68159b.webp"
+        "/media/press-harpers-bazaar-128.50970164.webp"
       ],
       [
         224,
-        "/media/press-harpers-bazaar-224.ec68159b.webp"
+        "/media/press-harpers-bazaar-224.50970164.webp"
       ],
       [
         336,
-        "/media/press-harpers-bazaar-336.ec68159b.webp"
+        "/media/press-harpers-bazaar-336.50970164.webp"
       ],
       [
         560,
-        "/media/press-harpers-bazaar-560.ec68159b.webp"
+        "/media/press-harpers-bazaar-560.50970164.webp"
       ],
       [
-        756,
-        "/media/press-harpers-bazaar-756.ec68159b.webp"
+        880,
+        "/media/press-harpers-bazaar-880.50970164.webp"
       ]
     ]
   },
   "/images/press/press-vogue.jpg": {
     "width": 941,
     "height": 1672,
-    "color": "#282818",
-    "hash": "77cd2531",
+    "color": "#e8e8d8",
+    "hash": "514de11d",
     "webp": [
       [
         128,
-        "/media/press-vogue-128.77cd2531.webp"
+        "/media/press-vogue-128.514de11d.webp"
       ],
       [
         224,
-        "/media/press-vogue-224.77cd2531.webp"
+        "/media/press-vogue-224.514de11d.webp"
       ],
       [
         336,
-        "/media/press-vogue-336.77cd2531.webp"
+        "/media/press-vogue-336.514de11d.webp"
       ],
       [
         560,
-        "/media/press-vogue-560.77cd2531.webp"
+        "/media/press-vogue-560.514de11d.webp"
       ],
       [
         880,
-        "/media/press-vogue-880.77cd2531.webp"
+        "/media/press-vogue-880.514de11d.webp"
       ]
     ]
   },
@@ -646,55 +646,55 @@
     "width": 941,
     "height": 1672,
     "color": "#181808",
-    "hash": "f2d0f290",
+    "hash": "6aed2b82",
     "webp": [
       [
         128,
-        "/media/press-grazia-128.f2d0f290.webp"
+        "/media/press-grazia-128.6aed2b82.webp"
       ],
       [
         224,
-        "/media/press-grazia-224.f2d0f290.webp"
+        "/media/press-grazia-224.6aed2b82.webp"
       ],
       [
         336,
-        "/media/press-grazia-336.f2d0f290.webp"
+        "/media/press-grazia-336.6aed2b82.webp"
       ],
       [
         560,
-        "/media/press-grazia-560.f2d0f290.webp"
+        "/media/press-grazia-560.6aed2b82.webp"
       ],
       [
         880,
-        "/media/press-grazia-880.f2d0f290.webp"
+        "/media/press-grazia-880.6aed2b82.webp"
       ]
     ]
   },
   "/images/press/press-womens-weekly.jpg": {
     "width": 941,
     "height": 1672,
-    "color": "#383818",
-    "hash": "2376d9d2",
+    "color": "#e8d8c8",
+    "hash": "b95c75a0",
     "webp": [
       [
         128,
-        "/media/press-womens-weekly-128.2376d9d2.webp"
+        "/media/press-womens-weekly-128.b95c75a0.webp"
       ],
       [
         224,
-        "/media/press-womens-weekly-224.2376d9d2.webp"
+        "/media/press-womens-weekly-224.b95c75a0.webp"
       ],
       [
         336,
-        "/media/press-womens-weekly-336.2376d9d2.webp"
+        "/media/press-womens-weekly-336.b95c75a0.webp"
       ],
       [
         560,
-        "/media/press-womens-weekly-560.2376d9d2.webp"
+        "/media/press-womens-weekly-560.b95c75a0.webp"
       ],
       [
         880,
-        "/media/press-womens-weekly-880.2376d9d2.webp"
+        "/media/press-womens-weekly-880.b95c75a0.webp"
       ]
     ]
   },

@@ -50,6 +50,7 @@ import {
 } from "@/content/firstVisitPage";
 import { linkProps } from "@/content/routes";
 import { mediaUrl } from "@/lib/media";
+import { OrchardTrials } from "@/sections/OrchardTrials";
 
 /** The homepage trials' ground (OrchardTrials.tsx). */
 const TRIALS_GROUND = "/images/home/treatment-bg-3.png";
@@ -397,55 +398,10 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
             (the owner, 21 December 2026). */}
         <FirstVisitOpening copy={guide} />
 
-        <section
-          className="fvp-section fvp-selector trials-host"
-          id={SELECTOR_ID}
-          // The homepage's "Choose your first visit" ground: the botanical
-          // picture on deep green (orchard-trials.css, .trials--inline).
-          style={{ "--closing-image": `url("${mediaUrl(TRIALS_GROUND, 1672, 1)}")` } as React.CSSProperties}
-          ref={cardsRef}
-          aria-labelledby="fvp-selector-heading"
-        >
-          <h2 className="fvp-title" id="fvp-selector-heading">
-            {guide.cards.heading}
-          </h2>
-          <TrialCollection items={cards} sizes={TRIAL_PHOTO_SIZES}>
-            {(card) => (
-              <>
-                <h3 className="trials-name">{card.name}</h3>
-                <TrialTime duration={card.price[2]} />
-                {/* The guest's words first, a little stronger. */}
-                <p className="trials-description">
-                  <strong>{card.need}</strong> {card.body}
-                </p>
-                {/* "First visit S$58 for 50 minutes.": the price large, as
-                    on the homepage's trials; read in order. */}
-                <div className="trials-price trials-offer">
-                  <p className="trials-offer-main">
-                    <span>{card.price[0]}</span> <strong>{card.price[1]}</strong>
-                  </p>
-                  <p className="trials-offer-usual">{card.price[2]}</p>
-                </div>
-                <div className="trials-action">
-                  <a className="arrange-button fvp-trial-choose" {...guideLink(card.link)}>
-                    {card.link.label} <Arrow />
-                  </a>
-                </div>
-              </>
-            )}
-          </TrialCollection>
-
-          {/* Beside the prices: who qualifies and what the price covers. */}
-          <div className="fvp-terms">
-            <h3>{guide.terms.heading}</h3>
-            <p>
-              {guide.terms.body}{" "}
-              <a className="fvp-inline-link" {...guideLink(guide.terms.link)}>
-                {guide.terms.link.label}
-              </a>
-            </p>
-          </div>
-        </section>
+        {/* The first visit offers exactly as the homepage shows them (the
+            owner, 28 December 2026: "follow main page for the other pages
+            for this section ... consistency"): src/sections/OrchardTrials.tsx. */}
+        <OrchardTrials closing={false} proof={false} anchor={SELECTOR_ID} />
 
         {/* What guests say: the homepage's reviews by outlet, in place of
             the Orchard rating (the owner, 21 December 2026). */}

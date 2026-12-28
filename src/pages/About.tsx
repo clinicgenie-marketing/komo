@@ -31,11 +31,13 @@
  *                layout): the words, three numbered steps, the scalp
  *                imaging note and the treatments link on the left; the
  *                basin photograph in a large organic shape on the right.
- *   At the basin (16 December 2026, in the layout of The Science of
- *                Care): the eyebrow and heading centred; three
- *                photographs (the waterfall at the basin, large; the same
- *                moment closer and the massage, stacked) joined by a fine
- *                branching line; then the words and the Waterfall link.
+ *   At the basin (16 December 2026; recomposed 24 December 2026): three
+ *                photographs as river stones in the page's organic frames
+ *                (the waterfall at the basin in a tall arch; the waterfall
+ *                massage and the head massage in two smaller stones),
+ *                each picture drifting slowly
+ *                inside its stone; the words and the Waterfall link beside
+ *                them.
  *   (Our people was removed, the owner, 16 December 2026.)
  *   Meet KOMO    The Destination Showcase (V1.0, About Us V3.0, 02.07):
  *                the homepage's "Find your KOMO" section itself
@@ -108,8 +110,6 @@ import { isZh, tr } from "@/content/i18n";
 import { SiteFooter } from "@/sections/Footer";
 import { SiteHeader } from "@/sections/SiteHeader";
 import { SHOW_USUAL_PRICES } from "@/content/orchardTrials";
-import { FaqSection } from "@/sections/GuideParts";
-import { faqs } from "@/content/faqs";
 
 /** The hero's leaf: the upper-left branch of the site's leaf ground
     (public/images/backgrounds), from its optimised copy. */
@@ -162,17 +162,16 @@ const SIZES = {
   basin: "(max-width: 600px) 180vw, 1340px",
   // Its circle: about a quarter of the composition's width, a square crop
   // of a 4:3 photograph drawn three times closer.
-  // The Science of Care. The large photograph: a 4:3 crop of a 2.19:1
-  // photograph, so it is drawn 1.64 times its frame (the inner width on
-  // phones; at most some 640px in the gallery).
-  scienceMain: "(max-width: 699px) 145vw, min(88vw, 1050px)",
-  // The view on the screen: the same photograph drawn 2.3 times as
-  // close, some 3 times its frame (at most some 375px; side by side on
-  // phones, one under another on the narrowest).
-  scienceObservation: "(max-width: 359px) 265vw, (max-width: 699px) 142vw, min(97vw, 1160px)",
-  // The consultant showing an image: a 1.83:1 photograph in a frame of
-  // about 1.6:1.
-  scienceProcess: "(max-width: 359px) 96vw, (max-width: 699px) 52vw, min(35vw, 420px)",
+  // At the basin. The large photograph: a tall arch (about 0.78:1) cut
+  // from a 2.19:1 photograph, so it is drawn some 2.8 times its frame's
+  // width (some 400px beside the words; on phones a 1.35:1 frame across
+  // the inner width).
+  scienceMain: "(max-width: 359px) 150vw, (max-width: 699px) 170vw, min(82vw, 1200px)",
+  // The waterfall massage, upper right: a 1.25:1 photograph in a pebble of
+  // about 1:1 (some 290px; on phones half the width).
+  scienceObservation: "(max-width: 359px) 110vw, (max-width: 699px) 66vw, min(34vw, 440px)",
+  // The massage: a round stone of a 1.83:1 photograph (some 210px).
+  scienceProcess: "(max-width: 359px) 160vw, (max-width: 699px) 62vw, min(30vw, 400px)",
   // The panorama, as the hero's. The photograph is 2.5:1: a little wider
   // than its 2.4:1 frame, 1.25 times a tablet's 2:1 frame and 1.9 times a
   // phone's 4:3 frame.
@@ -282,7 +281,9 @@ function Hero() {
         <p className="abt-hero-title">
           {headline.map((line, index) => (
             <Fragment key={line}>
-              {index > 0 && " "}
+              {/* A space joins the lines where they run on (phones); Chinese
+                  takes none between its characters. */}
+              {index > 0 && !isZh && " "}
               <span>{line}</span>
             </Fragment>
           ))}
@@ -290,7 +291,9 @@ function Hero() {
         <p className="abt-hero-lead">
           {lead.map((line, index) => (
             <Fragment key={line}>
-              {index > 0 && " "}
+              {/* A space joins the lines where they run on (phones); Chinese
+                  takes none between its characters. */}
+              {index > 0 && !isZh && " "}
               <span>{line}</span>
             </Fragment>
           ))}
@@ -343,7 +346,7 @@ function Copy({
 }) {
   return (
     <div className="abt-copy">
-      <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p>
+      {eyebrow ? <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p> : null}
       <h2 className="abt-title" id={id} ref={headingRef}>
         {heading}
       </h2>
@@ -576,7 +579,7 @@ function Pillars({
               </div>
               <div className="abt-pillar-words">
                 <h3 className="abt-pillar-name">{pillar.name}</h3>
-                <p className="abt-pillar-text">{pillar.description}</p>
+                {pillar.description ? <p className="abt-pillar-text">{pillar.description}</p> : null}
               </div>
             </li>
           );
@@ -666,7 +669,7 @@ function Pillars({
  * is simply there.
  */
 function Story() {
-  const { eyebrow, heading, paragraphs, photo } = page.story;
+  const { eyebrow, heading, paragraphs, points, photo } = page.story;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
@@ -676,7 +679,7 @@ function Story() {
     <section ref={sectionRef} className="abt-section abt-story" aria-labelledby={id}>
       <div className="abt-story-grid">
         <div className="abt-copy abt-story-head">
-          <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p>
+          {eyebrow ? <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p> : null}
           <h2 className="abt-title" id={id}>
             {heading}
           </h2>
@@ -701,6 +704,13 @@ function Story() {
           {paragraphs.map((paragraph, index) => (
             <p key={index} className="abt-body">
               <Text text={paragraph} />
+            </p>
+          ))}
+          {points.map((point) => (
+            <p key={point.title} className="abt-body">
+              <strong>{point.title}</strong>
+              <br />
+              {point.text}
             </p>
           ))}
         </div>
@@ -737,7 +747,7 @@ function Philosophy() {
     <section ref={sectionRef} className="abt-section abt-philosophy" aria-labelledby={id}>
       <div className="abt-circle">
         <div className="abt-copy abt-circle-copy">
-          <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p>
+          {eyebrow ? <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p> : null}
           <h2 className="abt-title" id={id}>
             {heading}
           </h2>
@@ -754,47 +764,37 @@ function Philosophy() {
   );
 }
 
-/**
- * The Science of Care's branching line, in the gallery's own units (its
- * width is 100; about-page.css places the photographs in the same units).
- * One stem leaves a dot on the edge of the large photograph, level with
- * the screen in it, and runs to a dot on the edge of the first small
- * photograph; a shoot leaves the stem for the second. `wide` is the
- * gallery with the two small photographs stacked on the right; `narrow`
- * is the phone's, with them side by side beneath. Decoration only.
- */
-const SCIENCE_LINES = {
-  wide: {
-    viewBox: "0 0 100 44.25",
-    stem: "M59 26C60.6 26.1 61.7 24.6 62.3 21.6C63 17.6 63.2 11.2 65.5 11",
-    shoot: "M60.3 25.66C61.6 25.5 62.2 27.2 62.8 28.9C63.4 30.6 64.1 31.4 65.5 31.5",
-  },
-  narrow: {
-    viewBox: "0 0 100 116",
-    stem: "M72 75C71.6 79.4 60 80.4 46 80C36 79.7 24.6 79.6 24 84",
-    shoot: "M71.3 77.6C72.6 80.2 76.6 80.6 77 84",
-  },
-} as const;
+/** How far each picture drifts inside its stone as the gallery crosses
+    the screen, in shares of its own height: the arch slowest, the round
+    stone most, as if seen through water at different depths
+    (about-page.css, --abt-drift). */
+const SCIENCE_DEPTHS = { main: 0.022, observation: 0.03, process: 0.036 } as const;
 
 /**
- * At the basin (the owner's copy, 16 December 2026) in the layout of The
- * Science of Care (V1.0, About Us V3.0, 02.05): the eyebrow and heading
- * centred; beneath them three photographs as one composition (the
- * waterfall at the basin, large, on the left; the same moment closer and
- * the massage, stacked on the right) joined by a fine branching line;
- * then the paragraphs and the Waterfall link, centred.
- * The page's cream turns softly to pale sage behind the photographs and
- * back (about-page.css).
+ * At the basin (the owner's copy, 16 December 2026; recomposed 24
+ * December 2026: "a relax way for viewers to feel"): three photographs as
+ * river stones in the page's own organic frames (the arch of Our story,
+ * the pebble of The KOMO approach): the waterfall at the basin in a tall
+ * arch on the left; upper right the waterfall massage in a pebble; lower
+ * right the head massage in a round stone. No connecting line (the
+ * owner, 24 December 2026: "remove connecting line"). Beside them (beneath on phones and
+ * tablets) the eyebrow, heading, paragraphs and the Waterfall link.
+ * The page's cream turns softly to pale sage behind the stones and back
+ * (about-page.css).
  *
  * In the markup: eyebrow, heading, the three photographs in that order,
- * the paragraphs. That is the order on every screen. The line and its
- * dots are decoration (hidden from assistive technology); the
- * photographs are not links and nothing here takes focus.
+ * the paragraphs. The photographs are not links and nothing here takes
+ * focus.
  *
- * Three entrances, each once, as it comes into view (useTrialReveal): the
- * heading; the photographs, each clearing from a light frost, then the
- * line; the paragraphs. With reduced motion, or without the script,
- * everything is simply there.
+ * Motion, all of it slow and none of it looping:
+ *   - Entrances, each once, as it comes into view (useTrialReveal): the
+ *     words rise; the stones surface one after another, out of a soft
+ *     blur, settling as they rise; the paragraphs rise.
+ *   - As the page scrolls, each picture drifts inside its stone, the arch
+ *     slowest and the round stone most (SCIENCE_DEPTHS), so the three
+ *     read as layers seen through water. The stones themselves stay still.
+ * With reduced motion, or without the script, everything is simply there
+ * and nothing drifts.
  */
 function ScalpImaging() {
   const { eyebrow, heading, paragraphs, link, photos } = page.imaging;
@@ -806,41 +806,58 @@ function ScalpImaging() {
   useTrialReveal(galleryRef);
   useTrialReveal(textRef);
 
+  // The drift: --abt-drift runs from -1, as the gallery enters at the
+  // screen's foot, to 1 as it leaves at the top. One read per frame, only
+  // while scrolling and only while it is on screen.
+  useEffect(() => {
+    const gallery = galleryRef.current;
+    if (!gallery || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = gallery.getBoundingClientRect();
+      const view = window.innerHeight;
+      if (rect.bottom < 0 || rect.top > view) return;
+      const progress = (view - rect.top) / (view + rect.height);
+      gallery.style.setProperty("--abt-drift", (progress * 2 - 1).toFixed(4));
+    };
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", request);
+      window.removeEventListener("resize", request);
+    };
+  }, []);
+
   return (
     <section ref={sectionRef} className="abt-section abt-science" aria-labelledby={id}>
       <div className="abt-science-inner">
         <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={[]} />
         <div className="abt-science-gallery" ref={galleryRef}>
-          <Photo
-            photo={photos.main}
-            sizes={SIZES.scienceMain}
-            className="abt-science-photo abt-science-main"
-          />
-          <Photo
-            photo={photos.observation}
-            sizes={SIZES.scienceObservation}
-            className="abt-science-photo abt-science-observation"
-          />
-          <Photo
-            photo={photos.process}
-            sizes={SIZES.scienceProcess}
-            className="abt-science-photo abt-science-process"
-          />
-          {(["wide", "narrow"] as const).map((key) => (
-            <svg
+          {(["main", "observation", "process"] as const).map((key) => (
+            <div
               key={key}
-              className={`abt-science-line abt-science-line-${key}`}
-              viewBox={SCIENCE_LINES[key].viewBox}
-              aria-hidden="true"
-              focusable="false"
+              className={`abt-science-stone abt-science-stone-${key}`}
+              style={{ "--abt-depth": SCIENCE_DEPTHS[key] } as CSSProperties}
             >
-              <path data-to="observation" d={SCIENCE_LINES[key].stem} />
-              <path data-to="process" d={SCIENCE_LINES[key].shoot} />
-            </svg>
+              <Photo
+                photo={photos[key]}
+                sizes={
+                  key === "main"
+                    ? SIZES.scienceMain
+                    : key === "observation"
+                      ? SIZES.scienceObservation
+                      : SIZES.scienceProcess
+                }
+                className={`abt-science-photo abt-science-${key}`}
+              />
+            </div>
           ))}
-          <span className="abt-science-dot" data-at="origin" aria-hidden="true" />
-          <span className="abt-science-dot" data-at="observation" aria-hidden="true" />
-          <span className="abt-science-dot" data-at="process" aria-hidden="true" />
         </div>
         <div className="abt-science-text" ref={textRef}>
           {paragraphs.map((paragraph, index) => (
@@ -890,7 +907,7 @@ function Basin() {
     <section ref={sectionRef} className="abt-section abt-basin" aria-labelledby={id}>
       <div className="abt-touch">
         <div className="abt-copy">
-          <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p>
+          {eyebrow ? <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p> : null}
           <h2 className="abt-title" id={id}>
             {heading}
           </h2>
@@ -1046,7 +1063,7 @@ function Team() {
     <section ref={sectionRef} className="abt-section abt-team" aria-labelledby={id}>
       <Photo photo={photo} sizes="100vw" className="abt-team-photo" />
       <div className="abt-team-copy">
-        <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p>
+        {eyebrow ? <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p> : null}
         <h2 className="abt-title" id={id}>
           {heading}
         </h2>
@@ -1135,8 +1152,8 @@ export function AboutPage() {
             21 December 2026; FirstVisit below is kept, unused) */}
         <Team />
 
-        {/* The owner's FAQ document's questions (W02), after the story. */}
-        <FaqSection block={faqs.about} className="abt-faq" />
+        {/* The questions (W02) were removed (the owner, 28 December 2026):
+            one was left, and Our team above already answers it. */}
 
         {/* Invitation */}
         {/* Find KOMO in Singapore: the homepage's locations section, the

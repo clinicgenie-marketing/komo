@@ -7,7 +7,7 @@
  * without a destination for now (`href` keeps the existing route, where one
  * exists; The Straits Times feature URL is not in the project).
  */
-import { localise, tr } from "@/content/i18n";
+import { localise, tr, isZh } from "@/content/i18n";
 import { images, type ImageSlot } from "@/content/images";
 
 export type VisitChapter = "mirror" | "basin";
@@ -46,41 +46,43 @@ export const chapterOrder: VisitChapter[] = ["mirror", "basin"];
 export const visitPhotos: VisitPhoto[] = [
   {
     ...images.journey.scanning,
-    caption: "Scanning",
-    body: "Show us what’s changed. Your scalp check starts there.",
+    caption: "Professional In-depth One-on-One Consultation",
+    body: "Understand each customer’s needs and lifestyle habits.",
     chapter: "mirror",
   },
   {
     ...images.journey.imaging,
-    caption: "Imaging",
-    body: "A close scalp analysis lets us see that spot together.",
+    // Its own Chinese: the hero's eyebrow shares the English words.
+    caption: "AI Scalp & Hair Analysis",
+    body: "AI-powered assessment of key scalp health indicators.",
     // No links here: the other five steps have none (the owner,
     // 21 December 2026).
     chapter: "mirror",
   },
   {
     ...images.journey.discussion,
-    caption: "Discussion",
-    body: "We talk it through slowly, with time for every question.",
+    caption: "Personalised Treatment Plan",
+    body: "Professional analysis to identify and recommend the most suitable treatment plan.",
     chapter: "mirror",
   },
   {
     ...images.journey.cleansing,
-    caption: "Cleansing",
-    body: "Warm water and gentle scalp cleansing, chosen for you.",
+    // Its own Chinese: "At the basin" is also a section's eyebrow.
+    caption: "Scalp & Hair Care Treatment",
+    body: "Address scalp and hair concerns through a multi-dimensional care approach.",
     chapter: "basin",
   },
   {
     ...images.journey.massage,
-    caption: "Massage",
-    body: "A slow head massage, with scalp gua sha for Meridian.",
+    caption: "Standardised In-Store Service Procedures",
+    body: "Standardised SOPs, refined customer experience and a results-oriented approach.",
     chapter: "basin",
   },
   // The therapist mists Scalp Balancing Essence onto the guest's scalp.
   {
     ...images.journey.care,
-    caption: "Care",
-    body: "Gentle scalp care to finish. The bottle is yours to see.",
+    caption: "Service Follow-up & Optimisation",
+    body: "Monitor post-treatment progress and continuously optimise the care plan.",
     chapter: "basin",
   },
 ];

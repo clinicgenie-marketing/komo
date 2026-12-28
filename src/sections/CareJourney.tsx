@@ -89,6 +89,9 @@ const FOCUS: Record<string, Focus> = {
   // The hand on the bottle and the guest's face.
   Care: { clear: 0.34, x: 0.55, stacked: "58% 40%" },
 };
+/** The six photographs in order (their captions are words, and change with
+    the language; the focus belongs to the photograph). */
+const FOCUS_ORDER = ["Scanning", "Imaging", "Discussion", "Cleansing", "Massage", "Care"];
 const DEFAULT_FOCUS: Focus = { clear: 0.3, x: 0.5, stacked: "50% 50%" };
 
 const pad = (value: number) => String(value).padStart(2, "0");
@@ -361,7 +364,7 @@ export function CareJourney() {
             >
               {visitPhotos.map((photo, index) => {
                 const entry = mediaEntry(photo.src);
-                const focus = FOCUS[photo.caption] ?? DEFAULT_FOCUS;
+                const focus = FOCUS[FOCUS_ORDER[index]] ?? DEFAULT_FOCUS;
                 return (
                   <img
                     key={photo.caption}

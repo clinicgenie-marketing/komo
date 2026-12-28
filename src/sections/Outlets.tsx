@@ -59,7 +59,8 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { Maximize2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import "@/styles/outlet-dots.css";
 import { Arrow } from "@/components/Arrow";
 import { Pin } from "@/components/Pin";
 import { Motif } from "@/components/Motif";
@@ -111,7 +112,15 @@ const MAP_SIZES = "(max-width: 639px) 92vw, 380px";
 
 /** An outlet's street map: a small card; a link to its directions where
     the outlet has them. */
-function OutletMap({ map, name, href }: { map: ImageSlot; name: string; href?: string }) {
+function OutletMap({
+  map,
+  name,
+  href,
+}: {
+  map: ImageSlot;
+  name: string;
+  href?: string;
+}) {
   const entry = mediaEntry(map.src);
   const picture = (
     <img
@@ -151,8 +160,16 @@ export function Outlets({
   leadOnly,
   addresses,
   branchAbove,
+  bare,
+  start,
   children,
 }: {
+  /** An outlet's own page: the photographs of `start` alone, with no names,
+      curve, heading, address or map (the owner, 28 December 2026). They
+      stand close under the page's own words. */
+  bare?: boolean;
+  /** The outlet shown first; with `bare`, the only one. */
+  start?: OutletId;
   only?: OutletId;
   /** A short address under each outlet's name in the tabs (the homepage,
       the owner, 18 December 2026), keyed by outlet id. */
@@ -167,19 +184,27 @@ export function Outlets({
 } = {}) {
   const id = useId();
   const panelId = `${id}-panel`;
-  const sectionRef = useRef<HTMLElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const lightboxRef = useRef<HTMLDialogElement>(null);
   // Shared with Section 08, which shows the selected outlet's own action.
   const shared = useActiveOutlet();
-  const selected = only ?? shared;
+  useLayoutEffect(() => {
+    if (start) setActiveOutlet(start);
+  }, [start]);
+  const alone = only ?? (bare ? start : undefined);
+  const selected = alone ?? shared;
   // The outlets in the frame: all three, or the one page's outlet.
-  const shownOutlets = only ? outlets.filter((item) => item.id === only) : outlets;
-  const tabRefs = useRef<Partial<Record<OutletId, HTMLButtonElement | null>>>({});
+  const shownOutlets = alone
+    ? outlets.filter((item) => item.id === alone)
+    : outlets;
+  const tabRefs = useRef<Partial<Record<OutletId, HTMLElement | null>>>({});
   // An outlet chosen elsewhere that is not shown here: the first instead.
-  const index = Math.max(0, outlets.findIndex((outlet) => outlet.id === selected));
+  const index = Math.max(
+    0,
+    outlets.findIndex((outlet) => outlet.id === selected),
+  );
   const outlet = outlets[index];
   // An outlet's photographs here: its gallery, or its first alone.
   const galleryOf = (item: (typeof outlets)[number]) =>
@@ -188,7 +213,9 @@ export function Outlets({
   const count = gallery.length;
   const labelOf = (at: number) => outlet.labels?.[at] ?? `Photograph ${at + 1}`;
 
-  const [still, setStill] = useState(() => window.matchMedia(REDUCED_MOTION).matches);
+  const [still, setStill] = useState(
+    () => window.matchMedia(REDUCED_MOTION).matches,
+  );
   // The photograph the gallery is on, and one the pointer rests on.
   const [committed, setCommitted] = useState(0);
   const [preview, setPreview] = useState<number | null>(null);
@@ -225,7 +252,10 @@ export function Outlets({
     const item = list.children[committed] as HTMLElement | undefined;
     if (!item) return;
     const left = item.offsetLeft - (list.clientWidth - item.offsetWidth) / 2;
-    list.scrollTo({ left: Math.max(0, left), behavior: still ? "auto" : "smooth" });
+    list.scrollTo({
+      left: Math.max(0, left),
+      behavior: still ? "auto" : "smooth",
+    });
   }, [committed, selected, still]);
   const next = (() => {
     // The next photograph that has not failed (itself, if none other).
@@ -276,13 +306,20 @@ export function Outlets({
   }, [wanted, loaded, gallery]);
 
   useLayoutEffect(() => {
-    const view = frameRef.current?.querySelector<HTMLElement>(".outlet-view[data-active]");
+    const view = frameRef.current?.querySelector<HTMLElement>(
+      ".outlet-view[data-active]",
+    );
     if (!view) return;
-    const shots = Array.from(view.querySelectorAll<HTMLElement>(".outlet-slide"));
+    const shots = Array.from(
+      view.querySelectorAll<HTMLElement>(".outlet-slide"),
+    );
     const target = shots.find((shot) => shot.dataset.at === String(shown));
     if (!target) return;
     const first = shots.every((shot) => !shot.style.opacity);
-    crossfadeTo(shots, target, level, { seconds: FADE_S, instant: still || first });
+    crossfadeTo(shots, target, level, {
+      seconds: FADE_S,
+      instant: still || first,
+    });
   }, [shown, selected, still]);
 
   useEffect(() => {
@@ -348,10 +385,15 @@ export function Outlets({
       const centre = tab.offsetLeft + name.offsetLeft + name.offsetWidth / 2;
       tabs.style.setProperty("--line-x", `${centre}px`);
       // Beneath the address, where the name has one.
-      const foot = tab.querySelector<HTMLElement>(".outlet-tab-address") ?? name;
-      tabs.style.setProperty("--line-y", `${tab.offsetTop + foot.offsetTop + foot.offsetHeight}px`);
+      const foot =
+        tab.querySelector<HTMLElement>(".outlet-tab-address") ?? name;
+      tabs.style.setProperty(
+        "--line-y",
+        `${tab.offsetTop + foot.offsetTop + foot.offsetHeight}px`,
+      );
       // The curve dips into the photograph beneath the selected name.
-      const offset = tabs.getBoundingClientRect().left - stage.getBoundingClientRect().left;
+      const offset =
+        tabs.getBoundingClientRect().left - stage.getBoundingClientRect().left;
       stage.style.setProperty("--curve-x", `${centre + offset}px`);
     };
     place();
@@ -387,45 +429,64 @@ export function Outlets({
   };
 
   const markLoaded = (src: string) =>
-    setLoaded((current) => (current.has(src) ? current : new Set(current).add(src)));
+    setLoaded((current) =>
+      current.has(src) ? current : new Set(current).add(src),
+    );
   const markFailed = (src: string) =>
-    setFailed((current) => (current.has(src) ? current : new Set(current).add(src)));
+    setFailed((current) =>
+      current.has(src) ? current : new Set(current).add(src),
+    );
 
   /** Which of the selected outlet's photographs are in the page: the lead
       one, those on show or wanted, the next in line, and any already seen. */
   const mounted = (outletId: OutletId, at: number, src: string) => {
     if (at === 0) return true;
     if (outletId !== selected) return seen.current.has(src);
-    if (at === shown || at === wanted || at === committed || at === next) seen.current.add(src);
+    if (at === shown || at === wanted || at === committed || at === next)
+      seen.current.add(src);
     return seen.current.has(src);
   };
 
   return (
     <section
-      id={only || words ? undefined : "visit"}
-      className={[only ? "outlets outlets--single" : "outlets", className]
+      id={only || words || bare ? undefined : "visit"}
+      className={[
+        only ? "outlets outlets--single" : "outlets",
+        bare && "outlets--bare",
+        className,
+      ]
         .filter(Boolean)
         .join(" ")}
-      ref={sectionRef}
-      {...(only
+      {...(only || bare
         ? { "aria-label": `${nameParts(outlet.name)[0]} photographs` }
         : { "aria-labelledby": labelledBy ?? `${id}-heading` })}
     >
       {only ? null : (
         <>
-          {words ? (
+          {bare ? null : words ? (
             <>
               {/* Another page's own words, then the same branch (or the
                   branch first, above them). */}
-              {branchAbove ? <Motif name="branch" className="motif-divider outlets-branch-above" /> : null}
+              {branchAbove ? (
+                <Motif
+                  name="branch"
+                  className="motif-divider outlets-branch-above"
+                />
+              ) : null}
               {words}
-              {branchAbove ? null : <Motif name="branch" className="motif-divider" />}
+              {branchAbove ? null : (
+                <Motif name="branch" className="motif-divider" />
+              )}
             </>
           ) : (
             <>
               {/* The header's booking links land here: each outlet carries its
                   own booking or enquiry action. */}
-              <span id={VISIT_ANCHOR} className="outlets-anchor" aria-hidden="true" />
+              <span
+                id={VISIT_ANCHOR}
+                className="outlets-anchor"
+                aria-hidden="true"
+              />
               <h2 id={`${id}-heading`} className="outlets-heading">
                 {OUTLETS_HEADING}
                 <Motif name="branch" className="motif-divider" />
@@ -433,41 +494,54 @@ export function Outlets({
             </>
           )}
 
-          <div className="outlet-tabs" role="tablist" aria-label={ui.outlets.tabs} ref={tabsRef}>
-            {outlets.map((item) => {
-              const [name, note] = nameParts(item.name);
-              // With addresses under the names, "Coming soon" takes the
-              // address's place, under the name (the owner, 21 December 2026).
-              const below = addresses ? (addresses[item.id] ?? note) : undefined;
-              return (
-                <button
-                  key={item.id}
-                  ref={(node) => {
-                    tabRefs.current[item.id] = node;
-                  }}
-                  type="button"
-                  role="tab"
-                  id={`${id}-tab-${item.id}`}
-                  className="outlet-tab"
-                  data-soon={note ? "" : undefined}
-                  aria-selected={selected === item.id}
-                  aria-controls={panelId}
-                  tabIndex={selected === item.id ? 0 : -1}
-                  onClick={() => selectOutlet(item.id)}
-                  onKeyDown={onTabKey}
-                >
-                  {/* The note sits above the name (index.css), so every
+          {alone ? null : (
+            <div
+              className="outlet-tabs"
+              role="tablist"
+              aria-label={ui.outlets.tabs}
+              ref={tabsRef}
+            >
+              {outlets.map((item) => {
+                const [name, note] = nameParts(item.name);
+                // With addresses under the names, "Coming soon" takes the
+                // address's place, under the name (the owner, 21 December 2026).
+                const below = addresses
+                  ? (addresses[item.id] ?? note)
+                  : undefined;
+                return (
+                  <button
+                    key={item.id}
+                    ref={(node) => {
+                      tabRefs.current[item.id] = node;
+                    }}
+                    type="button"
+                    role="tab"
+                    id={`${id}-tab-${item.id}`}
+                    className="outlet-tab"
+                    data-soon={note ? "" : undefined}
+                    aria-selected={selected === item.id}
+                    aria-controls={panelId}
+                    tabIndex={selected === item.id ? 0 : -1}
+                    onClick={() => selectOutlet(item.id)}
+                    onKeyDown={onTabKey}
+                  >
+                    {/* The note sits above the name (index.css), so every
                       outlet's name lies on one line. */}
-                  <span className="outlet-tab-name">
-                    {note && !below ? <span className="outlet-tab-note">{note}</span> : null}
-                    {name}
-                  </span>
-                  {below ? <span className="outlet-tab-address">{below}</span> : null}
-                </button>
-              );
-            })}
-            <span className="outlet-tab-line" aria-hidden="true" />
-          </div>
+                    <span className="outlet-tab-name">
+                      {note && !below ? (
+                        <span className="outlet-tab-note">{note}</span>
+                      ) : null}
+                      {name}
+                    </span>
+                    {below ? (
+                      <span className="outlet-tab-address">{below}</span>
+                    ) : null}
+                  </button>
+                );
+              })}
+              <span className="outlet-tab-line" aria-hidden="true" />
+            </div>
+          )}
         </>
       )}
 
@@ -476,8 +550,12 @@ export function Outlets({
         ref={stageRef}
         // With no details beneath, the photograph is what the outlets' tabs
         // control.
-        {...(leadOnly && !only
-          ? { id: panelId, role: "tabpanel", "aria-labelledby": `${id}-tab-${selected}` }
+        {...((leadOnly || bare) && !alone
+          ? {
+              id: panelId,
+              role: "tabpanel",
+              "aria-labelledby": `${id}-tab-${selected}`,
+            }
           : {})}
         // Keyboard focus on a gallery control holds the autoplay (a mouse
         // click's focus does not).
@@ -486,7 +564,8 @@ export function Outlets({
           setFocused(target.matches(":focus-visible"));
         }}
         onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+          if (!event.currentTarget.contains(event.relatedTarget))
+            setFocused(false);
         }}
       >
         {/* One frame; every outlet's photographs (or its field) lie in it.
@@ -497,7 +576,7 @@ export function Outlets({
           ref={frameRef}
           // The curve sits under the selected name: under the last, it can
           // reach the top right corner (index.css, .outlet-expand).
-          data-curve-end={index === outlets.length - 1 || undefined}
+          data-curve-end={(!alone && index === outlets.length - 1) || undefined}
           onPointerDown={(event) => {
             if (event.pointerType === "mouse" || count < 2) return;
             swipe.current = { x: event.clientX, y: event.clientY };
@@ -543,7 +622,8 @@ export function Outlets({
                         decoding="async"
                         draggable={false}
                         ref={(node) => {
-                          if (node?.complete && node.naturalWidth) markLoaded(photo.src);
+                          if (node?.complete && node.naturalWidth)
+                            markLoaded(photo.src);
                         }}
                         onLoad={() => markLoaded(photo.src)}
                         onError={() => markFailed(photo.src)}
@@ -582,6 +662,38 @@ export function Outlets({
               >
                 <Maximize2 aria-hidden="true" />
               </button>
+              {/* Dots in place of the thumbnail dock (the owner, 24 December
+                  2026; outlet-dots.css): arrows at the sides to step
+                  through, and what the photograph shows at the lower right. */}
+              {count > 1 ? (
+                <>
+                  <button
+                    type="button"
+                    className="outlet-step outlet-step--prev"
+                    aria-label={ui.outlets.previousPhoto}
+                    onClick={() => pick(committed - 1)}
+                  >
+                    <ChevronLeft aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className="outlet-step outlet-step--next"
+                    aria-label={ui.outlets.nextPhoto}
+                    onClick={() => pick(committed + 1)}
+                  >
+                    <ChevronRight aria-hidden="true" />
+                  </button>
+                </>
+              ) : null}
+              {outlet.labels?.[wanted] ? (
+                <p
+                  className="outlet-caption"
+                  aria-hidden="true"
+                  key={`${selected}:${wanted}`}
+                >
+                  {labelOf(wanted)}
+                </p>
+              ) : null}
             </>
           ) : null}
         </div>
@@ -590,7 +702,7 @@ export function Outlets({
             the photograph beneath the selected outlet's name. It belongs to
             the outlet, not the photograph: it travels, as one shape, only
             when the outlet changes. */}
-        {only ? null : <span className="outlet-curve" aria-hidden="true" />}
+        {alone ? null : <span className="outlet-curve" aria-hidden="true" />}
 
         {/* The dock: the selected outlet's photographs, directly. Resting
             on one previews it; choosing one keeps it. */}
@@ -598,6 +710,9 @@ export function Outlets({
           <div
             key={selected}
             className="outlet-dock"
+            data-dots
+            // How many thumbnails share its width (index.css --thumb-w).
+            style={{ "--thumbs": count } as React.CSSProperties}
             role="group"
             aria-label={`${outlet.name} photographs`}
             onPointerEnter={(event) => {
@@ -620,7 +735,11 @@ export function Outlets({
                       className="outlet-thumb"
                       data-shown={at === wanted || undefined}
                       aria-current={current ? "true" : undefined}
-                      aria-label={fill(ui.photograph, { label: labelOf(at), n: at + 1, total: count })}
+                      aria-label={fill(ui.photograph, {
+                        label: labelOf(at),
+                        n: at + 1,
+                        total: count,
+                      })}
                       onPointerEnter={(event) => {
                         if (event.pointerType !== "mouse") return;
                         window.clearTimeout(hoverTimer.current);
@@ -655,7 +774,9 @@ export function Outlets({
                               counting
                                 ? ({
                                     animationDuration: `${at === 0 ? LEAD_S : STAY_S}s`,
-                                    animationPlayState: playing ? "running" : "paused",
+                                    animationPlayState: playing
+                                      ? "running"
+                                      : "paused",
                                   } as CSSProperties)
                                 : undefined
                             }
@@ -674,7 +795,7 @@ export function Outlets({
 
       {/* All three share one cell sized by the tallest, so a change never
           moves the page; only the selected one is shown and exposed. */}
-      {only || leadOnly ? null : (
+      {only || leadOnly || bare ? null : (
         <div className="outlet-details">
           {outlets.map((item) => {
             const active = item.id === selected;
@@ -684,7 +805,11 @@ export function Outlets({
                 className="outlet-detail"
                 data-active={active || undefined}
                 {...(active
-                  ? { id: panelId, role: "tabpanel", "aria-labelledby": `${id}-tab-${item.id}` }
+                  ? {
+                      id: panelId,
+                      role: "tabpanel",
+                      "aria-labelledby": `${id}-tab-${item.id}`,
+                    }
                   : { "aria-hidden": true, inert: true })}
               >
                 {/* The outlet's street map: a small card beside the address.
@@ -708,9 +833,17 @@ export function Outlets({
                       {item.actions.map((action) => (
                         <li key={action.label}>
                           <a
-                            className={action.primary ? "session-request" : "session-detail-link"}
+                            className={
+                              action.primary
+                                ? "session-request"
+                                : "session-detail-link"
+                            }
                             {...(action.external
-                              ? { href: action.href, target: "_blank", rel: "noopener noreferrer" }
+                              ? {
+                                  href: action.href,
+                                  target: "_blank",
+                                  rel: "noopener noreferrer",
+                                }
                               : linkProps(action.href))}
                           >
                             {action.pin ? <Pin /> : null}
@@ -791,7 +924,11 @@ export function Outlets({
                     <button
                       type="button"
                       aria-current={at === committed ? "true" : undefined}
-                      aria-label={fill(ui.photograph, { label: labelOf(at), n: at + 1, total: count })}
+                      aria-label={fill(ui.photograph, {
+                        label: labelOf(at),
+                        n: at + 1,
+                        total: count,
+                      })}
                       onClick={() => pick(at)}
                     >
                       <img

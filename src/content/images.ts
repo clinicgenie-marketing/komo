@@ -42,71 +42,71 @@ export const images = {
   // About, the opening photograph (supplied 21 December 2026).
   aboutHero: komo(
     "about/komo-therapist-drying-hair.jpg",
-    "A KOMO therapist blow-dries a guest’s long hair, the two of them smiling in a softly lit round mirror",
+    "A KOMO specialist blow-dries a guest’s long hair, the two of them smiling in a softly lit round mirror",
   ),
   // Signature and Advanced Scalp Care, Your session step by step: one
   // photograph per step, in the menu's order (the owner, 22 December 2026).
   // Advanced has a female guest, Signature a male guest.
   steps: {
     advanced: {
-      acupressure: komo("steps/advanced/advanced-scalp-acupressure.jpg", "A KOMO therapist works her fingertips through a smiling guest's wet hair at the basin"),
-      cleanse: komo("steps/advanced/advanced-double-cleanse.jpg", "A KOMO therapist rinses a guest's long hair with the shower head as she rests at the basin, eyes closed"),
-      conditioning: komo("steps/advanced/advanced-conditioning.jpg", "A KOMO therapist works conditioner through a guest's hair at the basin, a towel at her shoulders"),
-      blowDry: komo("steps/advanced/advanced-gentle-blow-dry.jpg", "A KOMO therapist blow-dries a guest's long hair before a softly lit round mirror"),
-      essence: komo("steps/advanced/advanced-scalp-essence.jpg", "A KOMO therapist sprays scalp essence along a guest's parting as she reclines"),
-      massage: komo("steps/advanced/advanced-head-massage.jpg", "A KOMO therapist presses gently at a guest's temples as she rests with a KOMO eye pillow"),
-      guaSha: komo("steps/advanced/advanced-scalp-gua-sha.jpg", "A KOMO therapist moves a black gua sha tool across a guest's scalp as she rests in a KOMO eye mask"),
+      acupressure: komo("steps/advanced/advanced-scalp-acupressure.jpg", "A KOMO specialist works her fingertips through a smiling guest's wet hair at the basin"),
+      cleanse: komo("steps/advanced/advanced-double-cleanse.jpg", "A KOMO specialist rinses a guest's long hair with the shower head as she rests at the basin, eyes closed"),
+      conditioning: komo("steps/advanced/advanced-conditioning.jpg", "A KOMO specialist works conditioner through a guest's hair at the basin, a towel at her shoulders"),
+      blowDry: komo("steps/advanced/advanced-gentle-blow-dry.jpg", "A KOMO specialist blow-dries a guest's long hair before a softly lit round mirror"),
+      essence: komo("steps/advanced/advanced-scalp-essence.jpg", "A KOMO specialist sprays scalp essence along a guest's parting as she reclines"),
+      massage: komo("steps/advanced/advanced-head-massage.jpg", "A KOMO specialist presses gently at a guest's temples as she rests with a KOMO eye pillow"),
+      guaSha: komo("steps/advanced/advanced-scalp-gua-sha.jpg", "A KOMO specialist moves a black gua sha tool across a guest's scalp as she rests in a KOMO eye mask"),
       ampoule: komo("steps/advanced/advanced-ampoule-application.jpg", "An airbrush applies an ampoule along a guest's parting as she rests with a KOMO eye pillow"),
-      finishing: komo("steps/advanced/advanced-finishing-touch.jpg", "A KOMO therapist brushes a smiling guest's long waves after her session"),
+      finishing: komo("steps/advanced/advanced-finishing-touch.jpg", "A KOMO specialist brushes a smiling guest's long waves after her session"),
     },
     // Waterfall (the owner, 23 December 2026: "use these images first");
     // Moisturising Cuticle has its own below, all but aromatherapy.
     waterfall: {
       // Framed from its left edge, so the amber bottle stays in (the owner).
       aromatherapy: {
-        ...komo("steps/waterfall/waterfall-aromatherapy.jpg", "A KOMO therapist warms a few drops of aromatherapy oil between her palms, an amber dropper bottle beside her"),
+        ...komo("steps/waterfall/waterfall-aromatherapy.jpg", "A KOMO specialist warms a few drops of aromatic oil between her palms, an amber dropper bottle beside her"),
         focus: "0% 55%",
       },
-      acupressure: komo("steps/waterfall/waterfall-scalp-acupressure.jpg", "A KOMO therapist works her fingertips through a guest's curls at the basin"),
-      cleanse: komo("steps/waterfall/waterfall-double-cleanse.jpg", "A KOMO therapist rinses a guest's curls with the hand shower at the basin"),
-      waterfall: komo("steps/waterfall/waterfall-waterfall-massage.jpg", "Water falls from the KOMO waterfall head onto a guest's curls as a therapist holds a white device to her hair"),
+      acupressure: komo("steps/waterfall/waterfall-scalp-acupressure.jpg", "A KOMO specialist works her fingertips through a guest's curls at the basin"),
+      cleanse: komo("steps/waterfall/waterfall-double-cleanse.jpg", "A KOMO specialist rinses a guest's curls with the hand shower at the basin"),
+      waterfall: komo("steps/waterfall/waterfall-waterfall-massage.jpg", "Water falls from the KOMO waterfall head onto a guest's curls as a specialist holds a white device to her hair"),
       steam: komo("steps/waterfall/waterfall-warm-steam.jpg", "Warm steam rises around a guest's hair at the basin as she rests with a KOMO eye pillow"),
-      blowDry: komo("steps/waterfall/waterfall-gentle-blow-dry.jpg", "A KOMO therapist blow-dries a seated guest's curls"),
-      massage: komo("steps/waterfall/waterfall-head-massage.jpg", "A KOMO therapist cradles a guest's head as she rests with a KOMO eye pillow"),
-      finishing: komo("steps/waterfall/waterfall-finishing-touch.jpg", "A KOMO therapist combs a seated guest's curls with a wooden brush"),
+      blowDry: komo("steps/waterfall/waterfall-gentle-blow-dry.jpg", "A KOMO specialist blow-dries a seated guest's curls"),
+      massage: komo("steps/waterfall/waterfall-head-massage.jpg", "A KOMO specialist cradles a guest's head as she rests with a KOMO eye pillow"),
+      finishing: komo("steps/waterfall/waterfall-finishing-touch.jpg", "A KOMO specialist combs a seated guest's curls with a wooden brush"),
     },
     // Moisturising Cuticle's own (the owner, 23 December 2026); its
     // aromatherapy step keeps Waterfall's (no guest in it).
     cuticle: {
-      acupressure: komo("steps/cuticle/cuticle-scalp-acupressure.jpg", "A KOMO therapist works her fingertips through a guest's wet hair at the basin"),
-      cleanse: komo("steps/cuticle/cuticle-double-cleanse.jpg", "A KOMO therapist rinses a guest's long hair with the hand shower as she rests at the basin, eyes closed"),
-      moisturising: komo("steps/cuticle/cuticle-moisturising-lengths.jpg", "A KOMO therapist works moisturising care through the lengths of a seated guest's pinned, wet hair"),
+      acupressure: komo("steps/cuticle/cuticle-scalp-acupressure.jpg", "A KOMO specialist works her fingertips through a guest's wet hair at the basin"),
+      cleanse: komo("steps/cuticle/cuticle-double-cleanse.jpg", "A KOMO specialist rinses a guest's long hair with the hand shower as she rests at the basin, eyes closed"),
+      moisturising: komo("steps/cuticle/cuticle-moisturising-lengths.jpg", "A KOMO specialist works moisturising care through the lengths of a seated guest's pinned, wet hair"),
       steam: komo("steps/cuticle/cuticle-warm-steam.jpg", "Warm steam rises around a guest's hair at the basin beneath the KOMO water head as she rests with a KOMO eye pillow"),
-      blowDry: komo("steps/cuticle/cuticle-gentle-blow-dry.jpg", "A KOMO therapist blow-dries a seated guest's long hair before a softly lit round mirror"),
-      massage: komo("steps/cuticle/cuticle-head-massage.jpg", "A KOMO therapist presses gently at a guest's temples as she rests with a KOMO eye pillow"),
-      finishing: komo("steps/cuticle/cuticle-finishing-touch.jpg", "A KOMO therapist brushes a seated guest's long auburn hair with a wooden brush"),
+      blowDry: komo("steps/cuticle/cuticle-gentle-blow-dry.jpg", "A KOMO specialist blow-dries a seated guest's long hair before a softly lit round mirror"),
+      massage: komo("steps/cuticle/cuticle-head-massage.jpg", "A KOMO specialist presses gently at a guest's temples as she rests with a KOMO eye pillow"),
+      finishing: komo("steps/cuticle/cuticle-finishing-touch.jpg", "A KOMO specialist brushes a seated guest's long auburn hair with a wooden brush"),
     },
     signature: {
-      acupressure: komo("steps/signature/signature-scalp-acupressure.jpg", "A KOMO therapist works her fingertips through a male guest's wet hair at the basin"),
+      acupressure: komo("steps/signature/signature-scalp-acupressure.jpg", "A KOMO specialist works her fingertips through a male guest's wet hair at the basin"),
       cleanse: komo("steps/signature/signature-double-cleanse.jpg", "Water runs from the shower head over a male guest's hair at the basin"),
-      conditioning: komo("steps/signature/signature-conditioning.jpg", "A KOMO therapist works conditioner through a male guest's hair at the basin, a towel at his shoulders"),
-      blowDry: komo("steps/signature/signature-gentle-blow-dry.jpg", "A KOMO therapist blow-dries a male guest's hair as he sits in a grey jumper"),
-      massage: komo("steps/signature/signature-head-massage.jpg", "A KOMO therapist cradles the side of a male guest's head as he lies back with a KOMO eye pillow"),
-      essence: komo("steps/signature/signature-scalp-essence.jpg", "A KOMO therapist sprays scalp essence into a male guest's hair as he reclines"),
-      finishing: komo("steps/signature/signature-finishing-touch.jpg", "A KOMO therapist styles a seated male guest's hair at the end of his session"),
+      conditioning: komo("steps/signature/signature-conditioning.jpg", "A KOMO specialist works conditioner through a male guest's hair at the basin, a towel at his shoulders"),
+      blowDry: komo("steps/signature/signature-gentle-blow-dry.jpg", "A KOMO specialist blow-dries a male guest's hair as he sits in a grey jumper"),
+      massage: komo("steps/signature/signature-head-massage.jpg", "A KOMO specialist cradles the side of a male guest's head as he lies back with a KOMO eye pillow"),
+      essence: komo("steps/signature/signature-scalp-essence.jpg", "A KOMO specialist sprays scalp essence into a male guest's hair as he reclines"),
+      finishing: komo("steps/signature/signature-finishing-touch.jpg", "A KOMO specialist styles a seated male guest's hair at the end of his session"),
     },
   },
   // Advanced Scalp Care, Four ways to start the conversation (the owner, 22
   // December 2026, in place of the consultant with the male guest).
   advancedConversation: komo(
     "steps/advanced/advanced-conversation.jpg",
-    "A KOMO consultant talks a guest through KOMO scalp essences on the table between them",
+    "A KOMO specialist talks a guest through KOMO scalp essences on the table between them",
   ),
   // First Visit, How do I book? (supplied 18 December 2026; replaced 21
   // December 2026).
   firstVisitBooking: komo(
     "first-visit/komo-therapist-brushing-hair.jpg",
-    "A KOMO therapist in a black apron gently brushing a guest’s damp hair as she sits wrapped in a white towel",
+    "A KOMO specialist in a black apron gently brushing a guest’s damp hair as she sits wrapped in a white towel",
   ),
   // 02 Hero
   hero: {
@@ -151,12 +151,12 @@ export const images = {
   sessions: {
     signature: komo(
       "scenes/concern-oil-balance.jpg",
-      "A KOMO therapist mists a male guest's scalp as he rests at the basin, eyes closed",
+      "A KOMO specialist mists a male guest's scalp as he rests at the basin, eyes closed",
     ),
     // Also the Deep Scalp Care treatment (Section 02).
     advanced: komo(
       "scenes/deep-scalp-care.png",
-      "A KOMO therapist applies scalp essence along a guest's parting with a fine airbrush",
+      "A KOMO specialist applies scalp essence along a guest's parting with a fine airbrush",
     ),
     // The Advanced Scalp Care page's hero: an ampoule airbrushed along the
     // guest's parting (the owner, 18 December 2026).
@@ -185,17 +185,17 @@ export const images = {
     ),
     advancedHero: komo(
       "scenes/advanced-hero.jpg",
-      "A KOMO therapist airbrushes an ampoule along a smiling guest's parting",
+      "A KOMO specialist airbrushes an ampoule along a smiling guest's parting",
     ),
     // The Signature treatment page's hero: the male guest, essence misted.
     signatureHero: komo(
       "scenes/signature-hero.jpg",
-      "A KOMO therapist mists Scalp Balancing Essence onto a male guest's hair as he reclines, eyes closed",
+      "A KOMO specialist mists Scalp Balancing Essence onto a male guest's hair as he reclines, eyes closed",
     ),
     // /first-visit/ Considered Care, under "Before you choose".
     consideredCare: komo(
       "scenes/considered-care-products.jpg",
-      "A KOMO consultant talks a guest through two KOMO shampoos on the table between them",
+      "A KOMO specialist talks a guest through two KOMO shampoos on the table between them",
     ),
     // Every Waterfall photograph on the site, the Waterfall page's hero
     // included (the owner, 8 December 2026).
@@ -219,21 +219,21 @@ export const images = {
     // the hands (about 1.4x closer), so the thumbnails show them large.
     moisturisingCuticleThumb: komo(
       "scenes/trial-moisturising-cuticle-thumb.jpg",
-      "A KOMO therapist works through a guest's damp curls with both hands as she sits before a round lit mirror, a towel over her shoulders",
+      "A KOMO specialist works through a guest's damp curls with both hands as she sits before a round lit mirror, a towel over her shoulders",
     ),
     // The Moisturising Cuticle page's hero (the owner, 10 December 2026):
     // the thumbnail's photograph, whole.
     moisturisingCuticleHero: komo(
       "scenes/moisturising-cuticle-hero.jpg",
-      "A KOMO therapist works through a guest's damp curls with both hands as she sits before a round lit mirror, a towel over her shoulders",
+      "A KOMO specialist works through a guest's damp curls with both hands as she sits before a round lit mirror, a towel over her shoulders",
     ),
     moisturisingCuticle: komo(
       "scenes/trial-moisturising-cuticle.jpg",
-      "A KOMO therapist works treatment through a guest's damp curls at the basin as she rests, eyes closed, wrapped in a white towel",
+      "A KOMO specialist works treatment through a guest's damp curls at the basin as she rests, eyes closed, wrapped in a white towel",
     ),
     meridian: komo(
       "scenes/meridian-gua-sha.jpg",
-      "A KOMO therapist draws a gua sha tool along a guest's hairline as she rests under a KOMO eye pillow",
+      "A KOMO specialist draws a gua sha tool along a guest's hairline as she rests under a KOMO eye pillow",
     ),
   },
 
@@ -242,14 +242,14 @@ export const images = {
     // The same scene with the male guest: the Signature page only.
     partingMale: komo(
       "scenes/scalp-consultation-male.jpg",
-      "A KOMO consultant holds a scalp camera to a seated male guest's hair, the magnified scalp image on a screen beside them",
+      "A KOMO specialist holds a scalp camera to a seated male guest's hair, the magnified scalp image on a screen beside them",
     ),
     // The Care Journey's Scanning photograph (journey.scanning): one file
     // for the scene (the earlier render, scalp-consultation.png, was
     // removed with the update of 11 December 2026).
     parting: komo(
       "scenes/first-look-scanning.jpg",
-      "A KOMO consultant holds a scalp camera to a guest's parting, the close-up shown on a screen beside them",
+      "A KOMO specialist holds a scalp camera to a guest's parting, the close-up shown on a screen beside them",
     ),
     imaging: komo(
       "scenes/scalp-analysis-workstation.png",
@@ -261,57 +261,57 @@ export const images = {
     // guest has dark curls, Cuticle's long, highlighted waves.
     scanningWaterfall: komo(
       "scenes/scalp-consultation-waterfall.jpg",
-      "A KOMO consultant holds a scalp camera to a curly-haired guest's crown, the magnified scalp image on a screen beside them",
+      "A KOMO specialist holds a scalp camera to a curly-haired guest's crown, the magnified scalp image on a screen beside them",
     ),
     scanningCuticle: komo(
       "scenes/scalp-consultation-cuticle.jpg",
-      "A KOMO consultant holds a scalp camera to a long-haired guest's crown, the magnified scalp image on a screen beside them",
+      "A KOMO specialist holds a scalp camera to a long-haired guest's crown, the magnified scalp image on a screen beside them",
     ),
     tabletWaterfall: komo(
       "scenes/time-discussion-waterfall.jpg",
-      "A KOMO consultant shows a curly-haired guest her scalp image on a tablet, beside a tall green plant",
+      "A KOMO specialist shows a curly-haired guest her scalp image on a tablet, beside a tall green plant",
     ),
     // Signature's (the owner, 23 December 2026): the male guest.
     tabletSignature: komo(
       "scenes/time-discussion-signature.jpg",
-      "A KOMO consultant shows a male guest his scalp image on a tablet, beside a tall green plant",
+      "A KOMO specialist shows a male guest his scalp image on a tablet, beside a tall green plant",
     ),
     // Moisturising Cuticle's A closer look at your scalp (the owner, 23
     // December 2026, after the swap with Advanced).
     scanningMoisturising: komo(
       "scenes/scalp-consultation-moisturising.jpg",
-      "A KOMO consultant holds the scalp camera to a seated guest's long auburn hair as her scalp shows on the screen at the analysis desk",
+      "A KOMO specialist holds the scalp camera to a seated guest's long auburn hair as her scalp shows on the screen at the analysis desk",
     ),
     tabletCuticle: komo(
       "scenes/time-discussion-cuticle.jpg",
-      "A KOMO consultant shows a long-haired guest her scalp image on a tablet, beside a tall green plant",
+      "A KOMO specialist shows a long-haired guest her scalp image on a tablet, beside a tall green plant",
     ),
     // The Care Journey's Discussion photograph (journey.discussion): one
     // file for the scene.
     discussion: komo(
       "scenes/first-look-discussion.jpg",
-      "A KOMO consultant sits with a guest as she writes on a tablet, among green plants",
+      "A KOMO specialist sits with a guest as she writes on a tablet, among green plants",
     ),
   },
   basin: {
     // Supplied photograph.
     basin: komo(
       "scenes/basin-shampoo.jpg",
-      "A therapist lathers a guest's hair at the basin as she rests, eyes closed",
+      "A specialist lathers a guest's hair at the basin as she rests, eyes closed",
     ),
     massage: komo(
       "scenes/head-massage.jpg",
-      "A KOMO therapist massages a guest's hairline as she rests under a KOMO eye pillow",
+      "A KOMO specialist massages a guest's hairline as she rests under a KOMO eye pillow",
     ),
     // The Care Journey's Care step (Section 05): journey.care's file.
     care: komo(
       "scenes/first-look-care.jpg",
-      "A KOMO therapist mists Scalp Balancing Essence onto a guest's scalp as she reclines, eyes closed",
+      "A KOMO specialist mists Scalp Balancing Essence onto a guest's scalp as she reclines, eyes closed",
     ),
     // The start of the bottle handover into Section 05.
     treatment: komo(
       "scenes/scalp-care-treatment.png",
-      "A KOMO therapist mists a guest's scalp with Scalp Balancing Essence as she rests",
+      "A KOMO specialist mists a guest's scalp with Scalp Balancing Essence as she rests",
     ),
   },
 
@@ -320,27 +320,27 @@ export const images = {
   journey: {
     scanning: komo(
       "scenes/first-look-scanning.jpg",
-      "A KOMO consultant holds a scalp camera to a seated guest's hair, the close-up on a screen beside them under a lit chart of scalp concerns",
+      "A KOMO specialist holds a scalp camera to a seated guest's hair, the close-up on a screen beside them under a lit chart of scalp concerns",
     ),
     imaging: komo(
       "scenes/first-look-imaging.jpg",
-      "A KOMO consultant shows a seated guest a magnified image of her scalp on a tablet, beside a tall palm",
+      "A KOMO specialist shows a seated guest a magnified image of her scalp on a tablet, beside a tall palm",
     ),
     discussion: komo(
       "scenes/first-look-discussion.jpg",
-      "A KOMO consultant leans in beside a guest as she writes on a tablet, among green plants and white flowers",
+      "A KOMO specialist leans in beside a guest as she writes on a tablet, among green plants and white flowers",
     ),
     cleansing: komo(
       "scenes/first-look-cleansing.jpg",
-      "A KOMO therapist lathers a guest's hair at the basin as she rests in a white robe, eyes closed",
+      "A KOMO specialist lathers a guest's hair at the basin as she rests in a white robe, eyes closed",
     ),
     massage: komo(
       "scenes/first-look-massage.jpg",
-      "A KOMO therapist draws a gua sha tool through a guest's hair as she rests under a KOMO eye pillow",
+      "A KOMO specialist draws a gua sha tool through a guest's hair as she rests under a KOMO eye pillow",
     ),
     care: komo(
       "scenes/first-look-care.jpg",
-      "A KOMO therapist mists Scalp Balancing Essence onto a guest's scalp as she reclines, eyes closed",
+      "A KOMO specialist mists Scalp Balancing Essence onto a guest's scalp as she reclines, eyes closed",
     ),
   },
 
@@ -378,7 +378,7 @@ export const images = {
     ),
     hairChanges: komo(
       "scenes/concern-hair-changes.jpg",
-      "A KOMO therapist applies scalp essence along a guest's parting with a fine airbrush",
+      "A KOMO specialist applies scalp essence along a guest's parting with a fine airbrush",
     ),
   },
 
@@ -398,7 +398,7 @@ export const images = {
   arrange: {
     procedure: komo(
       "scenes/scalp-care-treatment.png",
-      "A KOMO therapist misting a guest's scalp as she rests with her eyes closed",
+      "A KOMO specialist misting a guest's scalp as she rests with her eyes closed",
     ),
   },
 
@@ -553,7 +553,7 @@ export const images = {
     },
     lensCamera: {
       src: "/images/about/lens-camera.png",
-      alt: "A KOMO consultant holds the scalp camera to the top of a guest's hair",
+      alt: "A KOMO specialist holds the scalp camera to the top of a guest's hair",
       placeholder: false,
     },
     // /about/, Our people: the team photograph (supplied 16 December

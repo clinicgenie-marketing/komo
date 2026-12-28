@@ -85,7 +85,7 @@ export const sessions: Session[] = [
     short: "Meridian",
     category: "spa",
     summary: "Focused pressure and gua sha.",
-    body: "Your therapist works across the scalp with their fingertips and a rounded gua sha tool. Tell them which areas you enjoy and how the pressure feels as they go.",
+    body: "Your specialist works across the scalp with their fingertips and a rounded gua sha tool. Tell them which areas you enjoy and how the pressure feels as they go.",
     minutes: 60,
     explore: { label: "Explore Meridian", href: "/treatments/meridian-hydro-restoring-scalp-spa/" },
     image: images.sessions.meridian,

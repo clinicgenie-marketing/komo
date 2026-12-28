@@ -13,7 +13,7 @@
 
 .tp :is(h1, h2, h3) {
   color: var(--green);
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   text-wrap: balance;
 }
 

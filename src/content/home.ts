@@ -41,10 +41,15 @@ export const home = {
       guide's opening sentence is split between the display line and the
       lead (the price first, the line the hero was drawn for). */
   hero: {
-    h1: "Scalp treatments and head spa in Singapore",
-    title: "First visits from S$58",
-    lead: "Your scalp deserves as much attention as your hair. At KOMO Wellness, you can start with a scalp cleanse, a slow head massage or care for dry ends.",
-    primary: { label: "Compare first visits", href: "#orchard-trials" },
+    h1: "Professional Scalp & Hair Wellness in Singapore",
+    title: "Integrative Care for Your Scalp & Hair",
+    // Head office's paragraph, its first and last sentences only (the
+    // owner, 24 December 2026: "so long"). The whole paragraph is on the
+    // About page (src/content/aboutPage.ts).
+    lead: "At KOMO, we believe beauty and confidence start at the roots. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.",
+    primary: { label: "Explore first visit treatments", href: "#orchard-trials" },
+    /** Beside the button (the owner's content check, 24 December 2026). */
+    price: "First visits from S$58",
   },
 
   /** Beside the first visit cards, before their heading: the Orchard
@@ -62,33 +67,33 @@ export const home = {
       link: { label: "Read Orchard reviews", href: ORCHARD_REVIEWS_HREF, external: true },
     },
     {
-      heading: "KOMO in six markets",
+      heading: "KOMO around the world",
       text: null,
-      link: { label: "Explore KOMO around the world", href: ABOUT_MAP_HREF, external: false },
+      link: { label: "Discover our story", href: ABOUT_MAP_HREF, external: false },
     },
   ],
 
   /** "Choose your first visit": the three offer cards (orchardTrials.ts
       keeps the records; these are the homepage's words for them). */
   firstVisits: {
-    heading: "Choose your first visit",
-    intro: "Start with the part of the visit you’re looking forward to most.",
+    heading: "What would you like from your first visit?",
+    intro: "A little time to unwind, a closer look at your scalp or some attention to dry ends. Choose where you’d like to begin.",
     cards: {
       waterfall: {
-        nameLines: ["Waterfall", "Head Spa"],
-        description: "I’d like to unwind. Enjoy warm running water, steam and a head massage.",
-        action: "View Waterfall Head Spa",
+        nameLines: isZh ? ["芳香瀑布", "舒缓头皮 SPA"] : ["Aromatic Waterfall", "Relaxing Scalp SPA"],
+        description: "Close your eyes as warm water flows over your scalp. Gentle steam follows, then a slow head massage once your hair is dry.",
+        action: "View Aromatic Waterfall Relaxing Scalp SPA",
       },
       advanced: {
-        nameLines: ["Advanced", "Scalp Care"],
+        nameLines: [isZh ? "进阶" : "Advanced", "Scalp Care"],
         description:
-          "My roots feel oily again by lunchtime. Choose a scalp focus with your consultant. Includes gua sha and an ampoule.",
+          "Tell us how your scalp feels between washes. We’ll choose an essence with you, then follow your head massage with gua sha and an ampoule.",
         action: "View Advanced Scalp Care",
       },
       "moisturising-cuticle": {
         nameLines: ["Moisturising Cuticle", "Hair Care"],
         description:
-          "My ends catch when I brush. Treat the lengths and ends to conditioning and warm steam.",
+          "If your brush catches at the ends, we’ll work a moisturising treatment through your lengths and follow with warm steam.",
         action: "View Moisturising Cuticle Hair Care",
       },
     } as Record<string, { nameLines: [string, string]; description: string; action: string }>,
@@ -96,8 +101,8 @@ export const home = {
         grey it out in builds until it is published. */
     terms: {
       heading: "First visit terms",
-      text: "Check who qualifies, which outlets take part and what the price covers.",
-      link: { label: "Read first visit terms", href: "/booking-terms/" },
+      text: "New to KOMO Singapore? Choose one first visit offer. Your consultation and AI Scalp & Hair Analysis are included. Appointments are subject to availability.",
+      link: { label: "View first visit terms", href: "/booking-terms/" },
     },
   },
 
@@ -107,20 +112,20 @@ export const home = {
     heading: "What have you noticed lately?",
     oilBalance: {
       heading: "Roots feel heavy soon after washing?",
-      care: "Compare scalp treatments",
+      care: "Explore oily scalp care",
     },
-    dryLengths: { heading: "Ends feel rough after colouring?", care: "Explore hair care" },
+    dryLengths: { heading: "Hair feeling rough after colouring?", care: "Explore hair care" },
     relaxation: { heading: "Prefer a quiet hour at the basin?", care: "Compare head spas" },
   },
 
   closerLook: {
     heading: "A closer look at your scalp",
-    body: "With AI assisted imaging, you can see a magnified view of your scalp alongside your consultant. Tell us how your roots feel between washes. Imaging supports that conversation and does not provide a medical diagnosis.",
+    body: "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. The image cannot provide a medical diagnosis.",
   },
 
   appointment: {
-    heading: "At your appointment",
-    body: "Start with what you’ve noticed and how much time you have. Your consultant can explain the options and products. At the basin, tell your therapist how warm you like the water and how much pressure feels comfortable.",
+    heading: "Make yourself comfortable.",
+    body: "A little warmer, a little lighter, or perhaps a quiet moment to yourself. Tell your specialist how you like the water, the massage and the pace of your visit.",
   },
 
   /** The Google reviews. Amanda Yong's review is the first card; her line
@@ -137,8 +142,8 @@ export const home = {
   products: {
     heading: "What’s in the bottle?",
     intro:
-      "See which botanical ingredients appear on our Scalp Oil Balancing Essence label and where the essence is applied.",
-    link: { label: "Explore products", href: "/products-and-ingredients/" },
+      "From the shampoo at the basin to the essence applied along your parting, get to know the products we use at KOMO and the ingredients behind them.",
+    link: { label: "Explore products and ingredients", href: "/products-and-ingredients/" },
   },
 
   /** The two homepage features (trust page 86); the full list is About's. */
@@ -149,9 +154,9 @@ export const home = {
         (press.ts). */
     /** "Read about" on its own line, the treatment's name beneath (the
         owner, 21 December 2026); each a link to the article (press.ts). */
-    readAbout: "Read about",
+    readAbout: "",
     features: [
-      { publication: "Harper’s BAZAAR Singapore", title: "Waterfall Head Spa" },
+      { publication: "Harper’s BAZAAR Singapore", title: "Aromatic Waterfall Relaxing Scalp SPA" },
       { publication: "Vogue Singapore", title: "Advanced Scalp Care" },
       { publication: "GRAZIA Singapore", title: "Hair Fortifying Treatment" },
       { publication: "The Singapore Women’s Weekly", title: "Meridian Hydro Restoring Scalp SPA" },
@@ -159,14 +164,16 @@ export const home = {
   },
 
   outlets: {
-    heading: "Find KOMO in Singapore",
+    heading: "Find your KOMO.",
+    /** One sentence under the heading (the owner's content check, 24 December 2026). */
+    intro: "Visit us at LANDMARK Orchard or One Holland Village for scalp care, hair treatments and head spa rituals in Singapore.",
     /** Under each outlet's name, so the names are not said twice (the
         owner, 18 December 2026). */
     addresses: {
       orchard: "501 Orchard Road, Level 3, #03-03A",
       hollandVillage: "7 Holland Village Way, Level 3, #03-11",
     },
-    link: { label: "See directions and opening hours", href: "/locations/" },
+    link: { label: "View locations and opening hours", href: "/locations/" },
   },
 
   /** Short questions, after the outlets. */
@@ -174,7 +181,7 @@ export const home = {
     {
       question: "How much time should I allow?",
       answer:
-        "The minutes shown cover the treatment. If you have somewhere to be afterwards, check the full appointment length with your outlet before booking.",
+        "The time shown is for your treatment. Allow extra time for your consultation. If you have plans afterwards, tell us when you need to leave.",
     },
     {
       question: "Which visit includes flowing water?",
@@ -189,9 +196,10 @@ export const home = {
   /** The close. KOMO has no booking system yet: the guide's "in KOMO’s
       booking system" is said as the visit request the form makes. */
   ready: {
-    heading: ["Ready to visit KOMO?"],
-    body: ["Choose your outlet and treatment, and request a visit."],
-    cta: { label: "Book now", href: BOOK_HREF },
+    heading: ["Let everything else wait a little."],
+    body: ["Whether it’s a question about your scalp or a little time to yourself, we’d love to welcome you to KOMO."],
+    cta: { label: "Request a visit", href: BOOK_HREF },
+    link: { label: "View locations", href: "/locations/" },
   },
 
   /** After the close, on its ground (trust page 88). */

@@ -55,7 +55,18 @@ const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
     first visit"); the Chinese site keeps the records' own. */
 const guide = PHASE1_HOME ? home.firstVisits : null;
 
-export function OrchardTrials({ closing = true }: { closing?: boolean }) {
+export function OrchardTrials({
+  closing = true,
+  anchor = "orchard-trials",
+  proof = true,
+}: {
+  /** The Orchard listing above the heading (the homepage only: another
+      page has its own outlet's details). */
+  proof?: boolean;
+  closing?: boolean;
+  /** The section's id (another page's own anchor for it). */
+  anchor?: string;
+}) {
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const waterRef = useRef<HTMLCanvasElement>(null);
@@ -127,7 +138,7 @@ export function OrchardTrials({ closing = true }: { closing?: boolean }) {
   return (
     <section
       className={closing ? "trials trials-host" : "trials trials-host trials--inline"}
-      id="orchard-trials"
+      id={anchor}
       ref={sectionRef}
       style={
         closing
@@ -144,11 +155,15 @@ export function OrchardTrials({ closing = true }: { closing?: boolean }) {
           Elsewhere neither has any effect (display: none / contents). */}
       <div className="trials-overlap" aria-hidden="true" />
       <div className="trials-stage" ref={stageRef} data-hero-stage>
+      {/* The curve dipping into the top of the green: the ivory above hangs
+          down into it as a shallow dome, as the footer's does (the owner,
+          28 December 2026: "i want the curve dipping"). */}
+      {closing ? null : <span className="trials-dip" aria-hidden="true" />}
       <canvas className="trials-water" ref={waterRef} aria-hidden="true" />
       <div className="trials-inner">
         {/* Before the heading (Phase 1 field guide): the Orchard listing
             near the offers, and the short link to KOMO around the world. */}
-        {guide ? (
+        {guide && proof ? (
           <ul className="trials-proof">
             {home.proof.map((item, index) => (
               <li key={item.heading} className={index === 0 ? "trials-proof-outlet" : undefined}>

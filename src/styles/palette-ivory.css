@@ -227,6 +227,22 @@ html[data-palette="ivory"] .hero-shade {
   }
 }
 
+/* hero-2's words on a denser veil of the same ivory, so no leaf of the
+   photograph shows against them (the owner, 24 December 2026). Reaches
+   further left and up, where the leaves are; gone before the face. */
+@media (orientation: landscape), (min-width: 1101px) {
+  html[data-palette="ivory"] .hero-approach::before {
+    background: radial-gradient(
+      closest-side,
+      rgb(from var(--warm-ivory) r g b / 0.94) 0%,
+      rgb(from var(--warm-ivory) r g b / 0.9) 58%,
+      rgb(from var(--warm-ivory) r g b / 0.55) 80%,
+      rgb(from var(--warm-ivory) r g b / 0) 100%
+    );
+    inset: -42% -30% -42% -55%;
+  }
+}
+
 html[data-palette="ivory"] :is(.hero-lead, .hero-approach-body) {
   color: var(--body-text, var(--charcoal));
 }

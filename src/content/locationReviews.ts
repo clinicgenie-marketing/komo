@@ -36,7 +36,7 @@ export const locationReviewsCopy = {
   eyebrow: tr("In our guests’ words"),
   heading: tr("Over 600 Google reviews."),
   intro: tr(
-    "Discover what our guests have to say about their scalp and hair care experiences across KOMO Wellness in Singapore.",
+    "Hear from guests who have visited us at LANDMARK Orchard and One Holland Village.",
   ),
   source: tr("Google review"),
 };
@@ -82,7 +82,7 @@ export const locationReviews: LocationReview[] = [
     soon: {
       label: tr("Coming soon"),
       text: tr(
-        "A new space for scalp and hair care is taking shape at Great World. We look forward to welcoming you soon.",
+        "We look forward to welcoming you to our new studio at Great World.",
       ),
     },
   },

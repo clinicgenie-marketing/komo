@@ -54,7 +54,7 @@
    each a line of their own where the screen is wide enough. */
 .fvp .fvo-title {
   color: var(--green);
-  font-family: "Manrope", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: clamp(34px, min(4.4vw, 8.6svh), 72px);
   font-weight: 300;
   letter-spacing: var(--tracking-title);
@@ -115,7 +115,7 @@
 
 .fvo-photo figcaption {
   color: var(--green);
-  font-family: "DM Sans", sans-serif;
+  font-family: "Lato", sans-serif;
   font-size: 14px;
   letter-spacing: 0.02em;
   line-height: 1.4;

@@ -319,8 +319,8 @@ export function KomoGlobe({ className }: { className?: string }) {
                 {current.hq ? <span className="kg-hq">{komoWorld.hq}</span> : null}
               </h3>
               <p className="kg-count">
-                {count} {count === 1 ? komoWorld.outlet : komoWorld.outlets}
-                {soon ? ` · ${soon} ${komoWorld.soon.toLowerCase()}` : ""}
+                {(count === 1 ? komoWorld.outlet : komoWorld.outlets).replace("{n}", String(count))}
+                {soon ? komoWorld.soonCount.replace("{n}", String(soon)) : ""}
               </p>
               <p className="kg-cities">{current.cities}</p>
             </div>
