@@ -7,30 +7,39 @@
  * owner, 21 December 2026). Temporarily, the faint dot at the foot of the
  * footer (src/lib/colours.ts) swaps back to the earlier colours for review.
  *
+ * The official KOMO colour kit (the owner, 28 December 2026: "Match, keep
+ * brown"): the greens and the stone take the kit's own values; the brown
+ * body copy stays, which the kit does not name. The kit's pink #F5D6D8 and
+ * blue #A9D4D4 are never used (the owner, the same day).
+ *
  * Colour only. It re-points the palette's tokens (palette-ivory.css), so
  * every rule that already reads them follows. Decorative lines may use the
  * colours with opacity; photography, logo and packaging are untouched.
  *
  *   Dark Earth Brown     #422B20  body copy, h3s, supporting text
- *   Deep Olive Green     #576651  h2s, h4s, buttons
- *   Deep Forest Green    #223D33  navigation, deep ink, dark sections, footer,
+ *   Deep Green (深绿)     #64715D  h2s, h4s, buttons; eyebrows, icons, organic
+ *                                 and functional lines (was olive #576651
+ *                                 and sage #63725E)
+ *   Darkest Green        #263F31  navigation, deep ink, dark sections, footer,
  *                                 button hover
- *   Pale Botanical Green #D4DCC7  botanical surfaces, selected states
- *   Muted Sage Green     #63725E  eyebrows, icons, organic and functional lines
- *   Warm Stone           #E7E3D9  neutral supporting surfaces
+ *   KOMO Green (KOMO 绿)  #D5DCC8  botanical surfaces, selected states
+ *   KOMO Green, half     over Cream: soft supporting surfaces, in place of
+ *     strength           the earlier Warm Stone #E7E3D9. The kit's light grey
+ *                        #EFEFEF was tried here and read cold and bluish
+ *                        beside the cream.
  *   Muted Gold           #E0C58F  restrained decorative accents
- *   Warm Cream           #FDF8EE  page canvas, panels, text on dark
+ *   Cream (奶白)          #FDF8EE  page canvas, panels, text on dark
  * ------------------------------------------------------------------------- */
 
 html[data-palette="ivory"][data-colours="komo8"] {
   --komo-earth: #422b20;
-  --komo-olive: #576651;
-  --komo-forest: #223d33;
-  --komo-pale-green: #d4dcc7;
-  --komo-sage: #63725e;
-  --komo-stone: #e7e3d9;
+  --komo-olive: #64715d;
+  --komo-forest: #263f31;
+  --komo-pale-green: #d5dcc8;
+  --komo-sage: #64715d;
   --komo-gold: #e0c58f;
   --komo-cream: #fdf8ee;
+  --komo-stone: color-mix(in srgb, var(--komo-pale-green) 50%, var(--komo-cream));
 
   /* Surfaces: one cream (the near-white panels join it). */
   --ivory: var(--komo-cream);
@@ -52,7 +61,7 @@ html[data-palette="ivory"][data-colours="komo8"] {
   --olive: var(--komo-forest);
   --footer-green: var(--komo-forest);
 
-  /* Words. Earth 12.4:1 on cream; Olive 5.8:1; Sage 4.8:1. */
+  /* Words. Earth 12.4:1 on cream; Deep Green 4.9:1. */
   --body-text: var(--komo-earth);
   --charcoal: var(--komo-earth);
   --h3-ink: var(--komo-earth);
@@ -61,8 +70,8 @@ html[data-palette="ivory"][data-colours="komo8"] {
   --color-muted-foreground: var(--komo-olive);
   --eyebrow-ink: var(--komo-sage);
 
-  /* Buttons: Deep Olive, the water rising in Deep Forest; cream labels
-     (5.8:1 and 11.1:1). */
+  /* Buttons: Deep Green, the water rising in the Darkest Green; cream
+     labels (4.9:1 and 10.8:1). */
   --btn-fill: var(--komo-olive);
   --btn-water: var(--komo-forest);
 
@@ -74,7 +83,7 @@ html[data-palette="ivory"][data-colours="komo8"] {
   --taupe: var(--komo-sage);
   --stone: var(--komo-sage);
   --accent-eucalyptus: var(--komo-sage);
-  --accent-botanical: rgb(99 114 94 / 0.72);
+  --accent-botanical: rgb(from var(--komo-sage) r g b / 0.72);
 
   /* Accents with no place of their own now (not in use): to the eight. */
   --accent-mineral: var(--komo-sage);

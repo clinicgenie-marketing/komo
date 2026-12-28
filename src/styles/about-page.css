@@ -1643,7 +1643,7 @@
    ------------------------------------------------------------------------ */
 .abt-section.abt-science {
   /* The eyebrow in the heading's olive green, as in the sections above. */
-  --eyebrow-ink: var(--h2-ink);
+  --eyebrow-ink: var(--olive);
   background: linear-gradient(
     to bottom,
     rgb(from var(--color-muted) r g b / 0) 0%,

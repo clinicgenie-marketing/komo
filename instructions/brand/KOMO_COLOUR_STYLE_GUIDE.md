@@ -5,24 +5,25 @@
 **Status:** Implemented in `src/styles/palette-ivory.css` (the live palette)  
 **Supersedes:** the photograph-informed Botanical Harmony values (2 December 2026) and the 8 December photo-sampled heading and selection colours. All other established design decisions remain unchanged.
 
-## 0. The eight KOMO colours (21 December 2026): the live palette
+## 0. The official KOMO colour kit (28 December 2026): the live palette
 
-The owner has reduced the palette to eight colours: the seven of the original KOMO website plus Warm Cream from the Brand Overview. They are on **every page** (English and Chinese) through `src/styles/palette-komo8.css` (`<html data-colours="komo8">` in each page's HTML). The sections below describe the earlier colours, which the eight re-point.
+The owner received KOMO's official colour kit and chose "Match, keep brown": the site's greens and its stone moved to the kit; the brown body copy stays. This replaces the eight colours of 21 December 2026. It is on **every page** (English and Chinese) through `src/styles/palette-komo8.css` (`<html data-colours="komo8">` in each page's HTML). The sections below describe the earlier colours, which this palette re-points.
 
 **Temporary, for review:** a faint dot centred under the footer's last line (`ColourSwitch` in `src/sections/Footer.tsx`, styles at the end of `src/index.css`) swaps to the earlier colours and back, remembered in the browser (`src/lib/colours.ts`; also `?colours=current` / `?colours=komo8`). Remove all three for the final version.
 
-| Colour | HEX | Website role | Tokens it takes over |
-|---|---|---|---|
-| Dark Earth Brown | `#422B20` | Body copy, h3s, supporting text, keyboard focus | `--body-text`, `--charcoal`, `--h3-ink`, `--focus-bronze` |
-| Deep Olive Green | `#576651` | h2s, h4s, primary buttons | `--water-ritual` (h2), `--h4-ink`, `--btn-fill` |
-| Deep Forest Green | `#223D33` | Navigation, deep ink, footer, dark sections, button hover | `--green`, `--olive`, `--footer-green`, `--btn-water` |
-| Pale Botanical Green | `#D4DCC7` | Botanical surfaces, selected states | `--sage`, `--sage-soft`, `--leaf-lime` |
-| Muted Sage Green | `#63725E` | Eyebrows, icons, organic and functional lines (decorative lines at 72% opacity) | `--eyebrow-ink`, `--functional-line`, `--accent-eucalyptus`, `--accent-botanical`, `--taupe` |
-| Warm Stone | `#E7E3D9` | Neutral supporting surfaces | `--sunlit-sand`, `--color-muted` |
-| Muted Gold | `#E0C58F` | Restrained decorative accents (about 1%) | `--accent-amber` (not yet used) |
-| Warm Cream | `#FDF8EE` | Page canvas, panels, text on dark | `--ivory`, `--warm-ivory`, `--soft-cream`, `--cream` |
+| Colour | HEX | In the kit | Website role | Tokens it takes over |
+|---|---|---|---|---|
+| Cream (奶白) | `#FDF8EE` | Yes | Page canvas, panels, text on dark | `--ivory`, `--warm-ivory`, `--soft-cream`, `--cream` |
+| KOMO Green (KOMO 绿) | `#D5DCC8` | Yes | Botanical surfaces, selected states | `--sage`, `--sage-soft`, `--leaf-lime` |
+| KOMO Green at half strength over Cream | 50% mix | A tint of two kit colours | Soft supporting surfaces (KOMO in the press, open questions, Still deciding?) | `--sunlit-sand`, `--color-muted` |
+| Deep Green (深绿) | `#64715D` | Yes | h2s, h4s, primary buttons, eyebrows, icons, organic and functional lines | `--water-ritual` (h2), `--h4-ink`, `--btn-fill`, `--eyebrow-ink`, `--functional-line`, `--accent-eucalyptus`, `--accent-botanical`, `--taupe` |
+| Darkest Green | `#263F31` | Yes (supporting) | Navigation, deep ink, footer, dark sections, button hover | `--green`, `--olive`, `--footer-green`, `--btn-water` |
+| Dark Earth Brown | `#422B20` | No: kept by the owner | Body copy, h3s, supporting text, keyboard focus | `--body-text`, `--charcoal`, `--h3-ink`, `--focus-bronze` |
+| Muted Gold | `#E0C58F` | No | Not in use | `--accent-amber` |
 
-Contrast on Warm Cream: Earth 12.4:1, Forest 11.1:1, Olive 5.8:1, Sage 4.8:1; cream on an Olive button 5.8:1. Sage and Olive are under 4.5:1 on Pale Botanical Green, so small text there takes Earth or Forest. Opacity, gradients and glass may use the eight; photography, logo and packaging stay as they are, and WhatsApp, Google and review-star colours remain third-party exceptions.
+Also in the kit: White `#FFFFFF`, Grey `#B2B9AE` (too pale for text on cream, 1.9:1) and Light Grey `#EFEFEF` (tried for the soft surfaces; it reads cold and bluish beside the cream). **Never use the kit's pink `#F5D6D8` or blue `#A9D4D4`** (the owner, 28 December 2026).
+
+Contrast on Cream: Earth 12.4:1, Darkest Green 10.8:1, Deep Green 4.9:1; cream on a Deep Green button 4.9:1. Deep Green is under 4.5:1 on KOMO Green and on its tint, so small text there takes Earth or the Darkest Green. Opacity, gradients and glass may use these colours; photography, logo and packaging stay as they are, and WhatsApp, Google and review-star colours remain third-party exceptions.
 
 ## 1. Sources
 

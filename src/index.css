@@ -10916,7 +10916,7 @@ zh-keep {
 
 .footer-colour-switch {
   -webkit-tap-highlight-color: transparent;
-  background: linear-gradient(90deg, #576651 50%, #5f6e5c 50%);
+  background: linear-gradient(90deg, #64715d 50%, #5f6e5c 50%);
   border: 1px solid rgb(from var(--soft-cream, var(--cream)) r g b / 0.35);
   border-radius: 50%;
   bottom: -22px;
