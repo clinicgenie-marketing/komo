@@ -12,46 +12,31 @@
  * /api, so there the form shows its confirmation without sending, and says
  * so.
  *
- * TWO FORMS while the owner compares them (22 December 2026): the simple
- * one here (five details in rounded boxes) and the detailed one
- * (src/sections/contact/BookingForm.tsx: outlet, treatment, date and time
- * first); two dots above the form choose (FormVersions, temporary).
+ * ONE FORM (the owner, 28 December 2026): the booking form
+ * (src/sections/contact/BookingForm.tsx), with what MASE needs to book. The
+ * simple five-detail form it was compared with is gone.
  *
- * Arrival: a `message` in the address is prefilled. In the simple form a
- * `service` or `outlet` (/contact/?service=help#visit-form, from buttons
- * across the site) has no field; it goes with the request, unseen.
- * /contact/#visit-form opens the form with its placeholders.
+ * Arrival: links across the site may choose the outlet (?outlet=holland),
+ * a treatment (its name at the start of ?message=) or "Help me choose"
+ * (?service=help); BookingForm reads them. /contact/#visit-form opens the
+ * form.
  *
  * Copy, fields and links: src/content/contactPage.ts. Links to pages that
  * are not built yet render as plain text (src/content/routes.ts). Styles:
  * the form's, shared with /first-visit/ (src/styles/first-visit-page.css).
  * ------------------------------------------------------------------------- */
 import { SocialLinks } from "@/components/SocialLinks";
-import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { BookingForm } from "@/sections/contact/BookingForm";
-import {
-  DETAILS,
-  DetailFields,
-  Honeypot,
-  SendAndFoot,
-  SentView,
-  detailErrors,
-  emptyDetails,
-  type Detail,
-  type Details,
-} from "@/sections/contact/formParts";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
 import { PageHero } from "@/components/PageHero";
 import {
   contactGuide as guide,
   contactPage as page,
-  outletOptions,
-  OLD_OUTLET_VALUES,
-  serviceOptions,
   type ContactGuideLink,
 } from "@/content/contactPage";
-import { isZh, tr } from "@/content/i18n";
+import { tr } from "@/content/i18n";
 import { linkProps } from "@/content/routes";
 import { SIZES, responsive } from "@/lib/media";
 import { FinalRitual } from "@/sections/FinalRitual";
@@ -63,154 +48,6 @@ import { faqs } from "@/content/faqs";
 /** The request section's botanical ground: maidenhair leaves in the corners
     of a soft ivory field, quiet through the middle (public/images/backgrounds). */
 const SANCTUARY_GROUND = "/images/backgrounds/leaf-ground-09.png";
-
-/**
- * The form has no outlet or treatment choice, but a link may still name one
- * (/contact/?service=help, ?outlet=holland, from buttons across the site): it
- * goes with the request, unseen, so the team knows where the visitor came
- * from. Anything else is ignored.
- */
-function linkedChoices() {
-  const params = new URLSearchParams(window.location.search);
-  const pick = (options: { value: string; label: string; disabled?: boolean }[], key: string) => {
-    const given = params.get(key)?.toLowerCase();
-    const wanted = (key === "outlet" && given && OLD_OUTLET_VALUES[given]) || given;
-    return (
-      options.find((o) => !o.disabled && (o.value === wanted || o.label.toLowerCase() === wanted))
-        ?.value ?? ""
-    );
-  };
-  return { outlet: pick(outletOptions, "outlet"), service: pick(serviceOptions, "service") };
-}
-
-/** The SIMPLE form: the visitor's five details in rounded boxes, as on the
-    first design (the owner, 22 December 2026). */
-function VisitForm() {
-  const id = useId();
-  const copy = page.form;
-  const [values, setValues] = useState<Details>(emptyDetails);
-  const [errors, setErrors] = useState<Partial<Record<Detail, string>>>({});
-  const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [failed, setFailed] = useState(false);
-  // A field no visitor sees: automated senders fill it (api/visit-request.ts).
-  const [company, setCompany] = useState("");
-  const formRef = useRef<HTMLFormElement>(null);
-
-  const set = (field: Detail, value: string) => {
-    setValues((current) => ({ ...current, [field]: value }));
-    // An error clears as soon as its field is corrected.
-    setErrors((current) => {
-      if (!current[field]) return current;
-      const next = { ...current };
-      delete next[field];
-      return next;
-    });
-  };
-
-  // Validate, send, and show the confirmation only once the request is
-  // stored. A failure keeps the form and everything typed in it.
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
-    if (sending) return;
-    const found = detailErrors(values);
-    setErrors(found);
-    setFailed(false);
-    const first = DETAILS.find(({ field }) => found[field]);
-    if (first) {
-      formRef.current
-        ?.querySelector<HTMLElement>(`#${CSS.escape(`${id}-${first.field}`)}`)
-        ?.focus();
-      return;
-    }
-    // The local dev server has no /api: the confirmation, marked as unsent.
-    if (import.meta.env.DEV) {
-      setSent(true);
-      return;
-    }
-    setSending(true);
-    try {
-      const response = await fetch("/api/visit-request", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...values,
-          ...linkedChoices(),
-          company,
-          locale: isZh ? "zh" : "en",
-        }),
-      });
-      const answer: { ok?: boolean } = await response.json();
-      if (!response.ok || !answer.ok) throw new Error(`visit request: ${response.status}`);
-      setSent(true);
-    } catch {
-      setFailed(true);
-    } finally {
-      setSending(false);
-    }
-  };
-
-  if (sent) {
-    return (
-      <SentView
-        heading={copy.sent.heading}
-        body={copy.sent.body}
-        rows={DETAILS.map(({ field }) => [copy.fields[field].label, values[field]])}
-        onAgain={() => {
-          setValues(emptyDetails());
-          setSent(false);
-        }}
-      />
-    );
-  }
-
-  const hasErrors = Object.keys(errors).length > 0;
-
-  return (
-    <form className="fvp-form ct-form ct-form--boxes" ref={formRef} onSubmit={submit} noValidate>
-      <p className="fvp-required-note">{copy.requiredNote}</p>
-      <DetailFields id={id} values={values} errors={errors} onChange={set} />
-      <Honeypot id={id} value={company} onChange={setCompany} />
-      <SendAndFoot
-        sending={sending}
-        summary={hasErrors ? copy.errorSummary : failed ? copy.failed : ""}
-      />
-    </form>
-  );
-}
-
-type Version = "simple" | "detailed";
-
-/**
- * TEMPORARY (the owner, 22 December 2026): two dots above the form choose
- * between the simple form and the detailed one (src/sections/contact/
- * BookingForm.tsx) while the owner compares them. ?form=detailed opens the
- * detailed one. Remove the dots and the form not chosen once decided.
- */
-function FormVersions() {
-  const [version, setVersion] = useState<Version>(() =>
-    new URLSearchParams(window.location.search).get("form") === "detailed" ? "detailed" : "simple",
-  );
-  const names = page.form.versions;
-  return (
-    <>
-      <div className="ct-versions" role="group" aria-label={`${names.simple} / ${names.detailed}`}>
-        {(["simple", "detailed"] as const).map((v) => (
-          <button
-            key={v}
-            type="button"
-            className="ct-version-dot"
-            aria-label={names[v]}
-            title={names[v]}
-            aria-pressed={version === v}
-            onClick={() => setVersion(v)}
-          />
-        ))}
-      </div>
-      {version === "detailed" ? <BookingForm /> : <VisitForm />}
-    </>
-  );
-}
 
 /**
  * Section 02, The Botanical Sanctuary: its one-time entrance and the
@@ -366,7 +203,7 @@ export function ContactPage() {
             </div>
             {/* The owner's form (22 December 2026): no eyebrow or motif,
                 the heading and its line straight above the fields. */}
-            <FormVersions />
+            <BookingForm />
           </div>
         </section>
 

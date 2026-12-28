@@ -415,14 +415,14 @@ const READY_WORDS: Record<OutletKey, { heading: string; paragraphs: string[] }> 
   orchard: {
     heading: "When will you be in Orchard?",
     paragraphs: [
-      "Mention LANDMARK Orchard and a time that suits you in your message. We’ll be in touch to confirm the details.",
+      "Choose LANDMARK Orchard and a time that suits you. We’ll be in touch to confirm the details.",
       "Fitting a visit between appointments? Tell us when you need to leave.",
     ],
   },
   hollandVillage: {
     heading: "When would you like to visit Holland Village?",
     paragraphs: [
-      "Mention One Holland Village and your preferred time in your message. We’ll be in touch to confirm the details.",
+      "Choose One Holland Village and your preferred time. We’ll be in touch to confirm the details.",
       "If you’re coming together, let us know how many appointments you’d like.",
     ],
   },
@@ -623,7 +623,6 @@ export const orchardPage: OutletPageCopy = {
         {
           id: "op-inside",
           heading: "Inside LANDMARK Orchard",
-          address: "501 Orchard Road, Level 3, #03-03A, Singapore 238880",
           text: "Look for the KOMO sign at #03-03A. Take a look inside, from the curved shelves at reception to the consultation room and the basins where you’ll settle back for your wash.",
         },
       ],
@@ -826,7 +825,6 @@ export const hollandVillagePage: OutletPageCopy = {
         {
           id: "op-inside",
           heading: "Inside One Holland Village",
-          address: "7 Holland Village Way, Level 3, #03-11, Singapore 275748",
           text: "Enter One Holland Village on Holland Village Way. Take the lift or escalator to Level 3 and look for the KOMO sign at #03-11.",
         },
       ],

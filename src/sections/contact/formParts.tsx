@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------------------
- * The parts the Contact page's two forms share (src/pages/Contact.tsx: the
- * simple form, and the detailed one in ./BookingForm.tsx): the visitor's
+ * The parts of the Contact page's booking form (./BookingForm.tsx) that are
+ * not about the booking itself: the visitor's
  * five details in rounded boxes, first and last name side by side, phone
  * and email beneath, the message the full width (the owner, 22 December
  * 2026, after the first design); the send button with what sending means
@@ -8,7 +8,7 @@
  * and the confirmation.
  *
  * Copy: src/content/contactPage.ts. Styles: src/styles/first-visit-page.css
- * (".ct-" rules, "The two forms").
+ * (".ct-" rules, "The booking form").
  * ------------------------------------------------------------------------- */
 import { useEffect, useRef, type ReactNode } from "react";
 import { Arrow } from "@/components/Arrow";

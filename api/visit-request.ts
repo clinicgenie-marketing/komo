@@ -3,32 +3,38 @@
  * (src/pages/Contact.tsx) sends here. A Vercel Function: the rest of the site
  * is static.
  *
- * Two forms send here while the owner compares them (Contact.tsx, the two
- * dots above the form): the SIMPLE one, the visitor's five details, and the
- * DETAILED one, which also carries an outlet, treatment, date and time.
+ * The booking form (src/sections/contact/BookingForm.tsx) sends the
+ * visitor's five details with an outlet, treatments, date and time: a
+ * DETAILED request. A SIMPLE one, the five details alone, is the form taken
+ * off the site on 28 December 2026: still accepted, so a page left open in a
+ * visitor's browser from before does not lose their request.
  *
  * It checks the request again (the browser's checks can be skipped), books
  * a detailed one in MASE (BOKA) when that is connected (api/_mase.ts), then
  * adds one row to the `komo_visit_requests` table in Supabase
  * (supabase/migrations/). The table has row level security on and no
  * policies: only this function, holding the server key, reads or writes it.
+ * Then it emails the outlet (api/_notify.ts), once that is set up.
  *
  * Environment (set on the Vercel project by the Supabase integration):
  * SUPABASE_URL, and SUPABASE_SECRET_KEY or SUPABASE_SERVICE_ROLE_KEY.
  * Neither key is ever sent to the browser.
  *
  * Answers: 200 { ok: true } · 400 { ok: false, fields: [...] } ·
- * 405 · 413 · 500 (not configured) · 502 (the database refused the row).
+ * 405 · 413 · 502 (MASE refused the time, or the request could be neither
+ * saved nor emailed).
  * ------------------------------------------------------------------------- */
 
-import { createAppointment, maseOn, projectsFor, storeId, type Wanted } from "./_mase";
+import { availableTimes, createAppointment, maseOn, projectsFor, storeId, type Wanted } from "./_mase.js";
+import { notifyOutlet } from "./_notify.js";
 import {
   DATE_SHAPE,
+  HELP_TREATMENT,
   MAX_TREATMENTS,
   TIME_SHAPE,
   bookingDates,
   isBookingOutlet,
-} from "../src/lib/bookingSlots";
+} from "../src/lib/bookingSlots.js";
 
 const TABLE = "komo_visit_requests";
 
@@ -142,14 +148,23 @@ export default {
     // MASE connected: a detailed request's appointment is made there first.
     // If MASE refuses (the time was just taken, say), the visitor is told
     // and nothing is stored, so trying again makes no duplicate.
+    // "Help me choose" has no treatment to book yet: stored for the outlet.
     let appointment = "";
-    if (detailed && isBookingOutlet(outlet) && maseOn()) {
+    // MASE's own word on it: confirmed, or pending the outlet (the visitor
+    // is then told it is a request, not yet an appointment).
+    let confirmed = false;
+    const undecided = sessions.some((s) => s.id === HELP_TREATMENT);
+    if (detailed && !undecided && isBookingOutlet(outlet) && maseOn()) {
       try {
         const compId = await storeId(outlet);
         const projects = await projectsFor(compId, sessions);
-        appointment =
-          (await createAppointment({ compId, projects, date, time, firstName, lastName, email, phone, remark: message })) ||
-          "booked";
+        // The time is checked again just before booking: the page may have
+        // been open a while, and the request can be sent without the page.
+        const free = await availableTimes(compId, projects.map((p) => p.code), date);
+        if (!free.includes(time)) return json(502, { ok: false, reason: "booking" });
+        const made = await createAppointment({ compId, projects, date, time, firstName, lastName, email, phone, remark: message });
+        appointment = made.ref || "booked";
+        confirmed = made.confirmed;
       } catch (error) {
         console.error("visit-request: MASE", error);
         return json(502, { ok: false, reason: "booking" });
@@ -161,51 +176,78 @@ export default {
     // head of `message`.
     const url = process.env.SUPABASE_URL;
     const key = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (!url || !key) {
-      console.error("visit-request: SUPABASE_URL or the server key is not set");
-      // Booked in MASE all the same: that is what counts.
-      return appointment ? json(200, { ok: true, booked: true }) : json(500, { ok: false });
-    }
+    if (!url || !key) console.error("visit-request: SUPABASE_URL or the server key is not set");
 
     const head = detailed
       ? [
           `Requested: ${sessions.map((s) => s.name).join(" + ")}, ${date} ${time}`,
-          appointment ? `MASE appointment: ${appointment}` : "Not in MASE (not connected): to be booked by the outlet",
+          appointment
+            ? `MASE appointment: ${appointment}${confirmed ? "" : " (pending: not yet confirmed in MASE)"}`
+            : undecided
+              ? "Not in MASE: the guest would like help choosing a treatment"
+              : "Not in MASE (not connected): to be booked by the outlet",
         ].join("\n")
       : "";
 
-    const stored = await fetch(`${url.replace(/\/$/, "")}/rest/v1/${TABLE}`, {
-      method: "POST",
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        "Content-Type": "application/json",
-        Prefer: "return=minimal",
-      },
-      body: JSON.stringify({
-        // The table's outlet, outlet_name and service columns are required
-        // (supabase/migrations/): a simple request without them says so.
-        outlet: outlet in OUTLETS ? outlet : "none",
-        outlet_name: OUTLETS[outlet] ?? "Not chosen",
-        service: detailed ? sessions.map((s) => s.id).join("+") : SERVICE.test(service) ? service : "none",
-        first_name: firstName,
-        last_name: lastName || null,
-        phone,
-        email,
-        message: [head, message].filter(Boolean).join("\n\n") || null,
-        locale,
-      }),
-    }).catch((error: unknown) => {
-      console.error("visit-request: could not reach Supabase", error);
-      return null;
-    });
+    const save = async () => {
+      if (!url || !key) return false;
+      const stored = await fetch(`${url.replace(/\/$/, "")}/rest/v1/${TABLE}`, {
+        method: "POST",
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify({
+          // The table's outlet, outlet_name and service columns are required
+          // (supabase/migrations/): a simple request without them says so.
+          outlet: outlet in OUTLETS ? outlet : "none",
+          outlet_name: OUTLETS[outlet] ?? "Not chosen",
+          service: detailed ? sessions.map((s) => s.id).join("+") : SERVICE.test(service) ? service : "none",
+          first_name: firstName,
+          last_name: lastName || null,
+          phone,
+          email,
+          message: [head, message].filter(Boolean).join("\n\n") || null,
+          locale,
+        }),
+      }).catch((error: unknown) => {
+        console.error("visit-request: could not reach Supabase", error);
+        return null;
+      });
 
-    if (!stored?.ok) {
       // The reason is logged for us; the visitor is told only that it failed.
-      if (stored) console.error("visit-request: Supabase answered", stored.status, await stored.text());
-      if (!appointment) return json(502, { ok: false });
-    }
+      if (stored && !stored.ok) console.error("visit-request: Supabase answered", stored.status, await stored.text());
+      return Boolean(stored?.ok);
+    };
 
-    return json(200, { ok: true, booked: Boolean(appointment) });
+    const notice = notifyOutlet({
+      outlet,
+      outletName: OUTLETS[outlet] ?? "No outlet chosen",
+      treatments: sessions.map((s) => s.name),
+      date: detailed ? date : "",
+      time: detailed ? time : "",
+      firstName,
+      lastName,
+      phone,
+      email,
+      message,
+      locale,
+      todo: confirmed
+        ? `Booked in MASE (${appointment}). Nothing to do.`
+        : appointment
+          ? `In MASE as pending (${appointment}). Please confirm it with the guest.`
+          : undecided
+            ? "Not in MASE. The guest would like help choosing a treatment: please contact them."
+            : "Not in MASE. Please contact the guest to confirm, and add the appointment.",
+    });
+    const [saved, emailed] = await Promise.all([save(), notice]);
+
+    // Received when any one of the three has it: MASE, our record, or the
+    // outlet's inbox. Otherwise the visitor is told it failed.
+    if (!appointment && !saved && !emailed) return json(502, { ok: false });
+
+    return json(200, { ok: true, booked: confirmed });
   },
 };

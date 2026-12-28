@@ -1,13 +1,15 @@
 /* ---------------------------------------------------------------------------
- * The DETAILED form on /contact/ (the owner calls it "complicated"): what
- * MASE (BOKA) needs to book a visit: the outlet as two tiles, the
+ * The booking form on /contact/, the only one since 28 December 2026 (the
+ * owner): what MASE (BOKA) needs to book a visit: the outlet, the
  * treatments from dropdowns grouped by category (one, or up to
  * MAX_TREATMENTS done back to back in the order chosen, in one MASE
- * appointment: api/_mase.ts), the date on a two-week
- * calendar and the time as buttons (the owner, 22 December 2026), then the visitor's five details as
- * in the simple form (./formParts.tsx). Brought back on 22 December 2026
- * from 51e5d55 so the owner can compare the two; the two dots above the
- * form choose (src/pages/Contact.tsx).
+ * appointment: api/_mase.ts), the date on a month
+ * calendar and the time as buttons (the owner, 22 December 2026), after the
+ * visitor's five details (./formParts.tsx).
+ *
+ * "Help me choose" stands in for a treatment (the site's "Help me choose"
+ * buttons, and the FAQ's promise that a request can come before a choice):
+ * on its own, by the outlet's opening hours, and never booked in MASE.
  *
  * It sends to /api/visit-request with the booking fields, which books in
  * MASE once MASE_TOKEN is set on Vercel (api/_mase.ts) and until then
@@ -16,14 +18,15 @@
  * has no /api: the opening hours are worked out here and nothing is sent.
  *
  * Arrival: ?outlet= chooses the outlet, a treatment's name at the start of
- * ?message= chooses the treatment, and the message is prefilled; all stay
- * editable.
+ * ?message= chooses the treatment, ?service=help "Help me choose", and the
+ * message is prefilled; all stay editable.
  * ------------------------------------------------------------------------- */
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { contactPage as page, outletOptions, OLD_OUTLET_VALUES } from "@/content/contactPage";
 import { isZh } from "@/content/i18n";
 import { OFFICIAL_NAMES, menuSessions, treatments } from "@/content/treatments";
 import {
+  HELP_TREATMENT,
   MAX_TREATMENTS,
   bookingDates,
   isBookingOutlet,
@@ -69,7 +72,7 @@ function initialValues(): Values {
   const named = menuSessions.find((s) => details.message.startsWith(OFFICIAL_NAMES[s.id]));
   return {
     outlet: isBookingOutlet(outlet) ? outlet : "",
-    sessions: [named?.id ?? ""],
+    sessions: [named?.id ?? (params.get("service") === HELP_TREATMENT ? HELP_TREATMENT : "")],
     date: "",
     time: "",
     ...details,
@@ -129,6 +132,18 @@ function timeLabel(time: string) {
   return `${((h + 11) % 12) + 1}${min ? `.${String(min).padStart(2, "0")}` : ""}${h < 12 ? "am" : "pm"}`;
 }
 
+/** A chosen line: a treatment on the menu, or "Help me choose". `official`:
+    its English name, as the server and the outlet read it. */
+type Chosen = { id: string; name: string; official: string; minutes: number | null };
+function lookUp(id: string): Chosen[] {
+  if (id === HELP_TREATMENT) {
+    return [{ id, name: page.form.booking.session.help, official: "Help me choose", minutes: null }];
+  }
+  return menuSessions
+    .filter((s) => s.id === id)
+    .map((s) => ({ id: s.id, name: s.name, official: OFFICIAL_NAMES[s.id], minutes: s.minutes ?? null }));
+}
+
 /** `hours`: the times are the outlet's opening hours, not MASE's free
     times, so the form says the outlet will confirm. */
 type Times = { state: "waiting" | "loading" | "ready" | "failed"; list: string[]; hours?: boolean };
@@ -153,7 +168,8 @@ export function BookingForm() {
   const [monthIndex, setMonthIndex] = useState(0);
   const bookable = useMemo(() => new Set(dates), [dates]);
   // The chosen treatments, in order (lines not chosen yet left out).
-  const chosen = values.sessions.flatMap((sid) => menuSessions.filter((s) => s.id === sid));
+  const chosen = values.sessions.flatMap(lookUp);
+  const undecided = values.sessions.includes(HELP_TREATMENT);
   const key = chosen.map((s) => s.id).join("+");
   const total = chosen.every((s) => s.minutes) ? totalMinutes(chosen.map((s) => s.minutes)) : null;
 
@@ -189,7 +205,7 @@ export function BookingForm() {
     const query = new URLSearchParams({ outlet, date });
     for (const s of chosen) {
       query.append("session", s.id);
-      query.append("name", OFFICIAL_NAMES[s.id]);
+      query.append("name", s.official);
       query.append("minutes", String(s.minutes ?? ""));
     }
     fetch(`/api/booking-times?${query}`, { signal: controller.signal })
@@ -220,7 +236,10 @@ export function BookingForm() {
     }
   };
   const setSession = (index: number, value: string) =>
-    setSessions(values.sessions.map((s, i) => (i === index ? value : s)));
+    // "Help me choose" stands alone: the other lines go.
+    setSessions(
+      value === HELP_TREATMENT ? [value] : values.sessions.map((s, i) => (i === index ? value : s)),
+    );
   const addSession = () => {
     if (values.sessions.length < MAX_TREATMENTS) setSessions([...values.sessions, ""]);
   };
@@ -252,7 +271,7 @@ export function BookingForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...values,
-          sessions: chosen.map((s) => ({ id: s.id, name: OFFICIAL_NAMES[s.id], minutes: s.minutes })),
+          sessions: chosen.map((s) => ({ id: s.id, name: s.official, minutes: s.minutes })),
           company,
           locale: isZh ? "zh" : "en",
         }),
@@ -420,6 +439,9 @@ export function BookingForm() {
                   <SelectValue placeholder={copy.booking.session.placeholder} />
                 </SelectTrigger>
                 <SelectContent position="popper" sideOffset={6} className="arrange-menu ct-session-menu">
+                  <SelectItem value={HELP_TREATMENT} className="arrange-option">
+                    <span className="ct-option-name">{copy.booking.session.help}</span>
+                  </SelectItem>
                   {treatments.map((treatment) => (
                     <SelectGroup key={treatment.id}>
                       <SelectLabel className="ct-session-category">{treatment.name}</SelectLabel>
@@ -469,7 +491,7 @@ export function BookingForm() {
             {total ? `${isZh ? "" : " "}${copy.booking.session.total.replace("{n}", String(total))}` : ""}
           </p>
         ) : null}
-        {values.sessions.length < MAX_TREATMENTS && values.sessions.every(Boolean) ? (
+        {values.sessions.length < MAX_TREATMENTS && values.sessions.every(Boolean) && !undecided ? (
           <button type="button" className="ct-session-add" onClick={addSession}>
             <span aria-hidden="true">+</span> {copy.booking.session.add}
           </button>

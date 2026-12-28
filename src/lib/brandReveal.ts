@@ -37,7 +37,7 @@ const PARTS = [
   // Questions, wherever a list of them stands (GuideParts.tsx).
   ".question-list-head, .question-list .faqa-item",
   // A photograph beside words (GuideParts.tsx).
-  ".photo-beside-photo, .fvp-notes-leaf, .photo-beside-words > *",
+  ".photo-beside-photo, .photo-beside-words > *",
   // About: the team, KOMO around the world.
   ".abt-team-copy > *",
   ".kg-stage, .kg-head, .kg-list, .kg-panel, .kg-asof",

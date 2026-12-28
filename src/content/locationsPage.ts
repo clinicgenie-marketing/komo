@@ -46,8 +46,6 @@ export const guide = <T,>(words: T, _before: T): T => words; // both languages, 
 export type LocationNote = {
   id: string;
   heading: string;
-  /** The full address, under the heading. */
-  address?: string;
   text: string;
   link?: { label: string; href: string; external?: boolean };
 };

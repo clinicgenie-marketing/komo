@@ -11,14 +11,11 @@
  * moved here unchanged. Link labels and destinations follow
  * docs/content/CTA_Destination_Map.csv.
  *
- * THE FORM IS A LAYOUT PREVIEW. The Designer Guide's form specification
- * (G07) is not in the project, so the fields, their order, which are
- * required and every message below are working assumptions to review.
- * Nothing is sent or stored: see src/pages/Contact.tsx.
+ * THE FORM SENDS (api/visit-request.ts): see
+ * src/sections/contact/BookingForm.tsx.
  */
 import { isZh, localise } from "@/content/i18n";
 import { images } from "@/content/images";
-import { treatments } from "@/content/treatments";
 
 export const contactPage = {
   h1: "Talk to KOMO",
@@ -35,20 +32,16 @@ export const contactPage = {
 
   form: {
     id: "visit-form",
-    // The owner's form (22 December 2026), as on KOMO's earlier website:
-    // a heading and one line, then five fields, one under another, each a
-    // label over an underline, and Send. No dropdowns.
+    // The booking form (the owner, 28 December 2026): the visitor's five
+    // details, then the outlet, treatment, date and time MASE needs.
     heading: "Tell us about your visit",
-    lead: "In your message, you can include a preferred studio, treatment, date and time. A question about your scalp or hair is welcome too.",
+    lead: "Choose your studio and treatment, then a date and time that suit you. A question about your scalp or hair is welcome too.",
     /** Beside each required field's label, and its key above the fields. */
     requiredMark: "*",
     requiredNote: "* Required",
     /** At the right of an optional field's label. */
     optional: "Optional",
-    /** The two forms the owner is comparing (the two dots above the form;
-        temporary, 22 December 2026): their names, for screen readers. */
-    versions: { simple: "Simple form", detailed: "Detailed form" },
-    /** The visitor's details, in rounded boxes (both forms). */
+    /** The visitor's details, in rounded boxes. */
     fields: {
       firstName: {
         label: "First name",
@@ -69,15 +62,17 @@ export const contactPage = {
       },
       message: { label: "Message", placeholder: "Please enter your message" },
     },
-    /** What MASE (BOKA) needs to book a visit (the detailed form only),
-        before the visitor's details: chosen with tiles and buttons, never
-        dropdowns. */
+    /** What MASE (BOKA) needs to book a visit, after the visitor's
+        details. */
     booking: {
       outlet: { label: "Outlet", placeholder: "Please choose an outlet", error: "Choose an outlet." },
       session: {
         label: "Treatment",
         placeholder: "Please choose a treatment",
         error: "Choose a treatment.",
+        /** For a visitor still deciding (HELP_TREATMENT,
+            src/lib/bookingSlots.ts): the outlet arranges it with them. */
+        help: "Help me choose",
         /** More than one (up to MAX_TREATMENTS, src/lib/bookingSlots.ts). */
         add: "Add another treatment",
         remove: "Remove treatment",
@@ -123,7 +118,7 @@ export const contactPage = {
     sent: {
       /** The local dev server only: it has no /api, so nothing is sent. */
       localTag: "Local preview: nothing was sent",
-      /** The detailed form, when MASE has made the appointment. */
+      /** When MASE has made the appointment. */
       bookedHeading: "Your appointment is booked",
       bookedBody: "See you at KOMO. If anything changes, the outlet will be in touch.",
       heading: "We have your visit request",
@@ -142,20 +137,6 @@ export const contactPage = {
     },
   },
 };
-
-/**
- * The form's choices. `value` is what a link carries in the address
- * (/contact/?service=help#visit-form, ?outlet=holland), as in the
- * CSV.
- */
-export const HELP_SERVICE = "help";
-
-/** The treatment categories (src/content/treatments.ts, so the list follows
-    the treatment menu), then "Help me choose". */
-export const serviceOptions = [
-  ...treatments.map((treatment) => ({ value: treatment.id as string, label: treatment.name })),
-  { value: HELP_SERVICE, label: "Help me choose" },
-];
 
 /** The open outlets only. Great World is not listed: the field guide puts
     the coming-soon notice on the Locations page alone, and never books an
@@ -238,7 +219,7 @@ const guideCopy = {
 export const contactGuide: typeof guideCopy | undefined = guideCopy; // both languages, 20 December 2026
 
 // The Chinese site (src/content/i18n.ts).
-localise({ contactPage, HELP_SERVICE, serviceOptions, outletOptions, guideCopy });
+localise({ contactPage, outletOptions, guideCopy });
 // The phrase book's "Treatment" is the outlets' treatment area (护理区); here
 // it is the treatment booked.
 if (isZh) contactPage.form.booking.session.label = "护理项目";

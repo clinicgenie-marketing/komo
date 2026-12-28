@@ -253,13 +253,13 @@
   text-align: center;
 }
 
-.loc-notes[data-count="1"] :is(.loc-card-name, .loc-note-address, .loc-lead, .session-detail-link) {
+.loc-notes[data-count="1"] :is(.loc-card-name, .loc-lead, .session-detail-link) {
   margin-inline: auto;
 }
 
-/* The heading and the address the width of the note: site-wide, tablets and
+/* The heading the width of the note: site-wide, tablets and
    phones hold copy to a narrow measure. */
-#main .loc-notes[data-count="1"] :is(.loc-card-name, .loc-note-address) {
+#main .loc-notes[data-count="1"] .loc-card-name {
   max-width: 100%;
 }
 
@@ -287,15 +287,6 @@
   /* A line break written in the words starts a new line ("If driving"
      on its own; the owner, 18 December 2026). */
   white-space: pre-line;
-}
-
-/* The outlet's full address, under the heading (the owner, 28 December
-   2026). */
-.loc-note-address {
-  color: var(--green);
-  font-size: 16px;
-  line-height: 1.5;
-  margin-top: 10px;
 }
 
 .loc-note .session-detail-link {

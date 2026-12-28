@@ -1616,7 +1616,6 @@ html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link
 }
 
 .fvp .lr + .fvp-notes .photo-beside {
-  background: var(--soft-cream);
   border-radius: clamp(24px, 3vw, 40px);
   box-shadow: 0 30px 70px -36px rgb(0 0 0 / 0.35);
   max-width: 1240px;
@@ -1634,11 +1633,25 @@ html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link
   border-image: linear-gradient(var(--warm-ivory) calc(100% - var(--notes-overlap)), transparent 0) fill 0 / 0 / 0 100vw;
 }
 
-/* How do I book?: a eucalyptus sprig on the white box at its lower right,
-   framed by the box: its cut stem runs off the corner and the box's
-   rounded edge crops it, so no end shows (the owner, 21 December 2026).
-   Under the words and the photograph. */
-.fvp-notes .photo-beside {
+/* The box on the footer's green (the owner, 28 December 2026: "change the
+   box colour to the footer green background with the leafs"): the same
+   botanical picture under the footer's own depth of shade, cream words, the
+   closing's cream button, and the footer's faint maidenhair at the lower
+   right, cropped by the box's rounded edge, under the words. */
+.fvp .lr + .fvp-notes .photo-beside {
+  --body-text: var(--cream);
+  --btn-fill: var(--cream);
+  --btn-focus: var(--cream);
+  --btn-ink: var(--green);
+  --btn-reflect: rgb(255 255 255 / 0.55);
+  --btn-water: var(--sage-soft);
+  --h2-ink: var(--cream);
+  --notes-shade: rgb(from var(--closing-shade-tone) r g b / 0.62);
+  background:
+    linear-gradient(var(--notes-shade), var(--notes-shade)),
+    var(--closing-image, none) center / cover no-repeat,
+    var(--green);
+  color: var(--cream);
   isolation: isolate;
   overflow: clip;
   position: relative;
@@ -1649,24 +1662,24 @@ html .fvp .fvp-selector :is(h2, h3, .trials-description strong, .fvp-inline-link
   z-index: 1;
 }
 
-.fvp-notes-leaf {
+/* index.css .footer-fern, the right-hand one: the branch mirrored. */
+.fvp-notes-fern {
+  aspect-ratio: 5 / 4;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 240% auto;
   bottom: 0;
-  height: auto;
+  filter: grayscale(1) invert(1) brightness(2.2) contrast(1.6) blur(1px);
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 0 100%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 100% 100% at 0 100%, #000 30%, transparent 80%);
+  mix-blend-mode: screen;
+  opacity: 0.2;
   pointer-events: none;
   position: absolute;
   right: 0;
-  /* The sprig as cut (stem to the lower right, buds to the upper left). */
   scale: -1 1;
-  translate: 16% 20%;
-  width: clamp(170px, 17vw, 300px);
+  width: clamp(200px, 30vw, 440px);
   z-index: 0;
-}
-
-@media (max-width: 860px) {
-  .fvp-notes-leaf {
-    translate: 18% 22%;
-    width: clamp(120px, 38vw, 170px);
-  }
 }
 
 /* ---- Landing page order (the owner, 21 December 2026): the offers, the
@@ -1945,7 +1958,7 @@ textarea.ct-control {
 }
 
 
-/* ---- The booking choices MASE needs (the detailed form, src/sections/contact/BookingForm.tsx): outlet,
+/* ---- The booking choices MASE needs (src/sections/contact/BookingForm.tsx): outlet,
    treatment, date and time, as tiles and buttons in the form's own look
    (no dropdowns, the owner): fine brown outlines on the page, filled dark
    brown when chosen. The radio buttons underneath carry the keyboard. ---- */
@@ -2122,10 +2135,10 @@ textarea.ct-control {
   box-shadow: none;
 }
 
-/* ---- The two forms (the owner, 22 December 2026): the visitor's details
+/* ---- The booking form (the owner, 22 December 2026): the visitor's details
    in the rounded boxes of the first design (src/sections/contact/
-   formParts.tsx), pairs side by side, Send and its notes beneath; in the
-   detailed form the tiles take the same boxes, filled green when chosen. ---- */
+   formParts.tsx), pairs side by side, Send and its notes beneath; the
+   times take the same boxes, filled green when chosen. ---- */
 .fvp-request .fvp-form.ct-form--boxes {
   gap: 24px;
 }
@@ -2172,49 +2185,7 @@ html:lang(zh) .fvp-request .ct-box::placeholder {
   color: rgb(from var(--green) r g b / 0.72);
 }
 
-/* TEMPORARY: the two dots that choose the form (Contact.tsx, FormVersions),
-   above the card, centred. */
-.ct-versions {
-  display: flex;
-  gap: 14px;
-  justify-content: center;
-  margin-top: clamp(24px, 4vh, 36px);
-}
-
-.ct-version-dot {
-  background: transparent;
-  border: 1.5px solid var(--green);
-  border-radius: 50%;
-  cursor: pointer;
-  height: 12px;
-  padding: 0;
-  position: relative;
-  transition: background 0.2s ease;
-  width: 12px;
-}
-
-/* A comfortable target round the small dot. */
-.ct-version-dot::after {
-  content: "";
-  inset: -14px;
-  position: absolute;
-}
-
-.ct-version-dot[aria-pressed="true"] {
-  background: var(--green);
-}
-
-.ct-version-dot:focus-visible {
-  outline: 2px solid rgb(from var(--green) r g b / 0.35);
-  outline-offset: 3px;
-}
-
-.ct-versions + .fvp-form.ct-form,
-.ct-versions + .fvp-sent {
-  margin-top: 16px;
-}
-
-/* The detailed form's treatment dropdown (the owner, 22 December 2026):
+/* The treatment dropdown (the owner, 22 December 2026):
    the menu's categories as small headings, each treatment with its minutes
    at the right; the open list no taller than a comfortable read. */
 .ct-session-menu {
@@ -2319,7 +2290,7 @@ html:lang(zh) .fvp-request .ct-box::placeholder {
   outline-offset: 2px;
 }
 
-.ct-choice[aria-invalid="true"] .ct-day {
+.ct-choice[aria-invalid="true"] .ct-day:not(.ct-day--off) {
   border-color: var(--focus-bronze);
 }
 

@@ -117,6 +117,10 @@ export function openingHoursTimes(outlet: BookingOutlet, date: string, minutes: 
     owner, 22 December 2026). */
 export const MAX_TREATMENTS = 3;
 
+/** "Help me choose" in place of a treatment: on its own, never sent to
+    MASE (there is nothing to book yet); the outlet arranges it. */
+export const HELP_TREATMENT = "help";
+
 /** The time several treatments take together; one without minutes on the
     menu counts as DEFAULT_MINUTES. */
 export const totalMinutes = (list: (number | null | undefined)[]) =>

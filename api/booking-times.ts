@@ -2,15 +2,16 @@
  * GET /api/booking-times?outlet=holland&date=2026-12-24&session=…&name=…&minutes=60
  * (session, name and minutes once per treatment, up to MAX_TREATMENTS, in
  * the visitor's order)
- * The detailed form's times (src/sections/contact/BookingForm.tsx). With
+ * The booking form's times (src/sections/contact/BookingForm.tsx). With
  * MASE connected (api/_mase.ts), MASE's free times for the treatments
  * together; without it, the outlet's opening hours for their total length
  * (src/lib/bookingSlots.ts).
  * Answers 200 { ok: true, source: "mase" | "hours", times: ["10:30", …] }.
  * ------------------------------------------------------------------------- */
-import { availableTimes, maseOn, projectsFor, storeId, type Wanted } from "./_mase";
+import { availableTimes, maseOn, projectsFor, storeId, type Wanted } from "./_mase.js";
 import {
   DATE_SHAPE,
+  HELP_TREATMENT,
   bookingDates,
   isBookingOutlet,
   openingHoursTimes,
@@ -18,7 +19,7 @@ import {
   minutesOf,
   MAX_TREATMENTS,
   totalMinutes,
-} from "../src/lib/bookingSlots";
+} from "../src/lib/bookingSlots.js";
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), {
@@ -50,7 +51,8 @@ export default {
     ) {
       return json(400, { ok: false });
     }
-    if (!maseOn()) {
+    // "Help me choose": nothing for MASE to look up yet, so opening hours.
+    if (!maseOn() || ids.includes(HELP_TREATMENT)) {
       const length = totalMinutes(wanted.map((w) => w.minutes));
       return json(200, { ok: true, source: "hours", times: openingHoursTimes(outlet, date, length) });
     }

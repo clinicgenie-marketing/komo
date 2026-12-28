@@ -20,7 +20,9 @@
  * in the visitor's order, each starting when the one before ends by its
  * `occupyDuration` ("use this for consecutive scheduling", List projects).
  * ------------------------------------------------------------------------- */
-import { clock, minutesOf, type BookingOutlet } from "../src/lib/bookingSlots";
+// The ".js" in the api files' own imports is needed: Vercel runs each file as
+// it is, and without it every request fails (found 28 December 2026).
+import { clock, minutesOf, type BookingOutlet } from "../src/lib/bookingSlots.js";
 
 const OUTLET_ENV: Record<BookingOutlet, string> = {
   "landmark-orchard": "MASE_STORE_LANDMARK_ORCHARD",
@@ -73,12 +75,17 @@ async function call<T>(method: "GET" | "POST", path: string, body?: unknown): Pr
 export async function storeId(outlet: BookingOutlet): Promise<string> {
   const fixed = process.env[OUTLET_ENV[outlet]];
   if (fixed) return fixed;
-  const chain = await call<{ companyList?: { id: string; compName: string; status?: number }[] }>(
+  const chain = await call<{
+    companyList?: { id: string; compName: string; status?: number; canReserve?: number }[];
+  }>(
     "GET",
     "/api/v1/mase/reserve/shops",
   );
-  const store = chain?.companyList?.find((s) => OUTLET_WORDS[outlet].test(s.compName));
-  if (!store) throw new MaseError(`no MASE store matches ${outlet}; set ${OUTLET_ENV[outlet]}`);
+  // An inactive store (status 0) is passed over; one that takes no online
+  // bookings (canReserve 0) is not booked into.
+  const store = chain?.companyList?.find((s) => OUTLET_WORDS[outlet].test(s.compName) && s.status !== 0);
+  if (!store) throw new MaseError(`no active MASE store matches ${outlet}; set ${OUTLET_ENV[outlet]}`);
+  if (store.canReserve === 0) throw new MaseError(`MASE store "${store.compName}" does not accept online bookings`);
   return store.id;
 }
 
@@ -144,29 +151,77 @@ export type Booking = {
   remark: string;
 };
 
-/** Creates the appointment; its ID or number when MASE gives one. */
-export async function createAppointment(b: Booking): Promise<string> {
-  // A Singapore number in national form (8 digits), with its country code.
-  let digits = b.phone.replace(/\D/g, "");
-  if (digits.length === 10 && digits.startsWith("65")) digits = digits.slice(2);
+/** Calling codes of two digits; one starting 1 or 7 has one digit, every
+    other has three (the international numbering plan). */
+const TWO_DIGIT_CODES = new Set(
+  "20 27 30 31 32 33 34 36 39 40 41 43 44 45 46 47 48 49 51 52 53 54 55 56 57 58 60 61 62 63 64 65 66 81 82 84 86 90 91 92 93 94 95 98".split(" "),
+);
+
+/** The country of a calling code, where one code is one country and our
+    guests are likely to have it; MASE's `phoneCountryCodeIso` is optional. */
+const CODE_ISO: Record<string, string> = {
+  "65": "SG", "60": "MY", "62": "ID", "63": "PH", "66": "TH", "84": "VN", "86": "CN", "852": "HK",
+  "853": "MO", "886": "TW", "81": "JP", "82": "KR", "91": "IN", "61": "AU", "64": "NZ", "44": "GB",
+};
+
+/**
+ * A phone number as MASE takes it: the national number, with its calling
+ * code apart. Eight digits alone is a Singapore number; "+60 12…" or
+ * "0060 12…" is read by its calling code. Null when the country cannot be
+ * told (the number then goes in the appointment's remark, never under a
+ * wrong country).
+ */
+export function masePhone(phone: string) {
+  const international = /^\s*(\+|00)/.test(phone);
+  let digits = phone.replace(/\D/g, "");
+  if (!international) {
+    if (digits.length === 10 && digits.startsWith("65")) digits = digits.slice(2);
+    return digits.length === 8 && /^[3689]/.test(digits)
+      ? { customerPhone: digits, phoneCountryCode: "+65", phoneCountryCodeIso: "SG" }
+      : null;
+  }
+  if (!phone.trim().startsWith("+")) digits = digits.slice(2);
+  const code = /^[17]/.test(digits) ? digits.slice(0, 1) : TWO_DIGIT_CODES.has(digits.slice(0, 2)) ? digits.slice(0, 2) : digits.slice(0, 3);
+  // A national number written with its trunk "0" after the code: "+60 012…".
+  const national = digits.slice(code.length).replace(/^0+/, "");
+  if (national.length < 6) return null;
+  return {
+    customerPhone: national,
+    phoneCountryCode: `+${code}`,
+    ...(CODE_ISO[code] ? { phoneCountryCodeIso: CODE_ISO[code] } : {}),
+  };
+}
+
+/** A new appointment: MASE's number for it, and whether MASE holds it as
+    confirmed (status 1) or still pending the outlet (0, or not said). */
+export type Made = { ref: string; confirmed: boolean };
+
+/** Creates the appointment. Throws when MASE refuses or rejects it. */
+export async function createAppointment(b: Booking): Promise<Made> {
+  const phone = b.phone ? masePhone(b.phone) : null;
+  // A number whose country is unclear still reaches the outlet, in the remark.
+  const remark = [b.remark, b.phone && !phone ? `Phone: ${b.phone}` : ""].filter(Boolean).join("\n");
   const result = await call<unknown>("POST", "/api/v1/mase/reserve", {
     compId: b.compId,
     customerFirstName: b.firstName,
     customerLastName: b.lastName || undefined,
     customerName: [b.firstName, b.lastName].filter(Boolean).join(" "),
     customerEmail: b.email,
-    ...(digits ? { customerPhone: digits, phoneCountryCode: "+65", phoneCountryCodeIso: "SG" } : {}),
+    ...(phone ?? {}),
     // One item per treatment, back to back from the chosen time.
     items: b.projects.map((project, i) => {
       const start = b.projects.slice(0, i).reduce((m, p) => m + p.occupy, minutesOf(b.time));
       return { itemCode: project.code, reserveTime: `${b.date} ${clock(start)}`, assign: 0 };
     }),
     reserveNum: 1,
-    remark: b.remark || undefined,
+    remark: remark || undefined,
     // Needed for MASE's appointment webhooks (the docs, "Create an appointment").
     subSource: "OPENAPI",
   });
-  if (typeof result === "string") return result;
+  if (typeof result === "string") return { ref: result, confirmed: false };
   const r = (result ?? {}) as Record<string, unknown>;
-  return String(r.appointmentNo ?? r.appointmentId ?? r.id ?? "");
+  // The docs, "Create an appointment": status 0 pending, 1 confirmed,
+  // 2 rejected or cancelled.
+  if (r.status === 2) throw new MaseError(`MASE rejected the appointment: ${String(r.statusDesc ?? "")}`);
+  return { ref: String(r.appointmentNo ?? r.appointmentId ?? r.id ?? ""), confirmed: r.status === 1 };
 }

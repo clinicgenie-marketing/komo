@@ -362,6 +362,12 @@ type Guide = NonNullable<typeof firstVisitGuide>;
 
 /** A guide link: an outside page opens in a new tab; a page of this site
     goes through the site's link helper (inert until its page is live). */
+/** The footer's maidenhair (Footer.tsx, FERN), on the How do I arrange my
+    first visit? box. */
+const NOTES_FERN: CSSProperties = {
+  backgroundImage: `url("${mediaUrl("/images/backgrounds/leaf-ground-09.png", 1672, 1)}")`,
+};
+
 const guideLink = (link: GuideLink) =>
   link.external ? { href: link.href, target: "_blank", rel: "noreferrer" } : linkProps(link.href);
 
@@ -423,20 +429,10 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
                 placeholder={note.placeholder}
                 photo={note.photo}
                 decor={
-                  /* A eucalyptus sprig from About's still life, its cut stem
-                     behind the photograph's lower right corner (the owner,
-                     21 December 2026). Decoration. */
-                  <img
-                    className="fvp-notes-leaf"
-                    src="/images/first-visit/komo-eucalyptus-sprig.png"
-                    width={440}
-                    height={300}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                  />
+                  /* The footer's faint maidenhair at the green box's lower
+                     right corner, in place of the eucalyptus sprig (the
+                     owner, 28 December 2026). Decoration. */
+                  <div className="fvp-notes-fern" aria-hidden="true" style={NOTES_FERN} />
                 }
               >
                 {note.action ? (

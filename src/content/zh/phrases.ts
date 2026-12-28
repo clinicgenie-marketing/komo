@@ -2454,10 +2454,6 @@ export default {
     "请输入您的电话号码",
   "Please enter your message":
     "请输入您的留言",
-  "Simple form":
-    "简单表格",
-  "Detailed form":
-    "详细表格",
   "Outlet":
     "门店",
   "Date":
@@ -2918,8 +2914,8 @@ export default {
     "了解首次体验",
   "Tell us about your visit":
     "告诉我们您的预约安排",
-  "In your message, you can include a preferred studio, treatment, date and time. A question about your scalp or hair is welcome too.":
-    "留言时，您可以注明门店、护理项目、日期和时间。有关头皮或头发的问题，也欢迎写在这里。",
+  "Choose your studio and treatment, then a date and time that suit you. A question about your scalp or hair is welcome too.":
+    "选择门店和护理项目，再选您方便的日期和时间。有关头皮或头发的问题，也欢迎写在留言里。",
   "We’ll be in touch to confirm your studio, treatment, date and time. Your appointment is booked once you receive that confirmation.":
     "我们会与您联系，确认门店、护理项目、日期和时间。收到确认通知后，预约才正式生效。",
   "Arranging your visit":
@@ -2996,14 +2992,14 @@ export default {
     "还没决定去哪家？告诉我们您从哪里出发。",
   "When will you be in Orchard?":
     "您什么时候会到 Orchard？",
-  "Mention LANDMARK Orchard and a time that suits you in your message. We’ll be in touch to confirm the details.":
-    "请在留言中注明 LANDMARK Orchard 和方便的时段，我们会与您确认详情。",
+  "Choose LANDMARK Orchard and a time that suits you. We’ll be in touch to confirm the details.":
+    "请选择 LANDMARK Orchard 和方便的时段，我们会与您确认详情。",
   "Fitting a visit between appointments? Tell us when you need to leave.":
     "前后另有安排？告诉我们您最迟几点需要离开。",
   "When would you like to visit Holland Village?":
     "您想什么时候来 Holland Village？",
-  "Mention One Holland Village and your preferred time in your message. We’ll be in touch to confirm the details.":
-    "请在留言中注明 One Holland Village 和方便的时段，我们会与您确认详情。",
+  "Choose One Holland Village and your preferred time. We’ll be in touch to confirm the details.":
+    "请选择 One Holland Village 和方便的时段，我们会与您确认详情。",
   "If you’re coming together, let us know how many appointments you’d like.":
     "如果结伴前来，请告诉我们一共几位。",
   "After your head massage, we apply one of six essences chosen with you.":
