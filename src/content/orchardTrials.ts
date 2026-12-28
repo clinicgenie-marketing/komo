@@ -89,7 +89,7 @@ export const orchardTrials: OrchardTrial[] = [
   {
     id: "waterfall",
     ...fromMenu("aromatic-waterfall-relaxing-scalp-spa"),
-    nameLines: isZh ? ["芳香瀑布", "舒缓头皮 SPA"] : ["Aromatic Waterfall", "Relaxing Scalp SPA"],
+    nameLines: isZh ? ["芳香瀑布", "舒缓头皮SPA"] : ["Aromatic Waterfall", "Relaxing Scalp SPA"],
     description: "A head spa ritual of warm water, aromatic oils and gentle steam.",
     trialPrice: "S$58 trial",
     usualPrice: "Usual S$198",

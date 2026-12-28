@@ -2,15 +2,16 @@
 export default {
   ui: {
     homeLabel: "KOMO Wellness 首页",
-    homeTitle: "KOMO 新加坡 | 头皮护理、深层护发与头部 SPA",
+    homeTitle: "KOMO 新加坡 | 头皮护理、深层护发与头部SPA",
     homeDescription:
-      "比较新加坡 KOMO Wellness 的头皮护理、头部 SPA 和护发项目。首次体验 S$58 起，您可以选择 Orchard 或 Holland Village 门店。",
+      "比较新加坡 KOMO Wellness 的头皮护理、头部SPA和护发项目。首次体验 S$58 起，您可以选择 Orchard 或 Holland Village 门店。",
     language: "语言",
     mainNav: "主导航",
     footerNav: "页脚导航",
     legalNav: "法律信息",
     backToTop: "返回顶部",
     firstVisitPrice: "首次体验",
+    rated: "{n} 分",
     soundOn: "瀑布水声已开启",
     soundOff: "瀑布水声已关闭",
     careJourney: {

@@ -27,15 +27,19 @@ before launch.**
 - Make no claim the English does not make (no medical or result promises).
 - One half-width space between Chinese and Latin letters or numbers:
   `KOMO 头皮护理`, `45 分钟`, `S$58 首次体验`. None next to full-width
-  punctuation.
+  punctuation. **Except SPA**, which takes none: `头部SPA与头皮护理` (the
+  Chinese review, 28 December 2026).
+- From the same review: 和护理师一起 (not 与), 收尾仪式 (not 结束仪式), 温暖蒸汽
+  (not 温暖的蒸汽), 可见头屑. Signature, Advanced and Moisturising are written
+  经典头皮护理, 进阶头皮护理 and 滋润毛鳞片护发 in Chinese text; Waterfall and
+  Meridian may stay English.
 - Full-width punctuation: ，。？！：；、（）“”. Keep ` · ` separators as they are.
 - Keep `**bold**` markers and `{slot}` placeholders exactly.
 
 ## Keep in English (proper names)
 
-KOMO · KOMO Wellness · the treatments' short forms inside sentences and on
-toggles (Signature, Advanced, Waterfall, Meridian, Moisturising Hair Care);
-full treatment names are translated (table below) · product
+KOMO · KOMO Wellness · Waterfall and Meridian inside sentences and on
+toggles; every other treatment name is translated (table below) · product
 names · outlet and place names (LANDMARK Orchard, One Holland Village, Great
 World City, Wheelock Place, Orchard Road, MRT station names and codes) ·
 addresses and unit numbers · Google, WhatsApp, Google Maps · customer reviews
@@ -47,12 +51,12 @@ addresses and unit numbers · Google, WhatsApp, Google Maps · customer reviews
 |---|---|
 | Scalp Care (category) | 头皮护理 |
 | Deep Scalp Care | 深层头皮护理 |
-| Scalp SPA / Head Spa | 头部 SPA |
+| Scalp SPA / Head Spa | 头部SPA |
 | Hair Care | 护发 |
 | Signature Scalp Care | 经典头皮护理 |
 | Advanced Scalp Care | 进阶头皮护理 |
-| Aromatic Waterfall Relaxing Scalp SPA | 芳香瀑布舒缓头皮 SPA |
-| Meridian Hydro Restoring Scalp SPA | 经络水润修护头皮 SPA |
+| Aromatic Waterfall Relaxing Scalp SPA | 芳香瀑布舒缓头皮SPA |
+| Meridian Hydro Restoring Scalp SPA | 经络水润修护头皮SPA |
 | Moisturising Cuticle Hair Care | 滋润毛鳞片护发 |
 | treatment / session | 护理 |
 | first visit (noun) | 首次到访 |
@@ -66,8 +70,7 @@ addresses and unit numbers · Google, WhatsApp, Google Maps · customer reviews
 | Book Now | 立即预约 |
 | Help me choose | 帮我选择 |
 | outlet | 门店 |
-| consultant | 顾问 |
-| therapist | 护理师 |
+| specialist | 护理师 |
 | scalp consultation | 头皮咨询 |
 | AI assisted scalp analysis | AI 辅助头皮检测 |
 | scalp imaging | 头皮影像检测 |
@@ -77,7 +80,7 @@ addresses and unit numbers · Google, WhatsApp, Google Maps · customer reviews
 | ampoule | 安瓶精华 |
 | scalp essence | 头皮精华 |
 | acupressure | 穴位按压 |
-| aromatherapy | 芳香疗法 |
+| aroma relaxation | 香薰 |
 | steam | 蒸汽 |
 | basin | 洗发台 |
 | blow-dry | 吹干 |

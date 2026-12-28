@@ -20,6 +20,8 @@ export const ui = {
   backToTop: "Back to top",
   /** Beside a trial price: "S$58 first visit". */
   firstVisitPrice: "first visit",
+  /** Read aloud in place of the stars. */
+  rated: "Rated {n} out of 5",
   soundOn: "Waterfall sounds on",
   soundOff: "Waterfall sounds off",
   careJourney: {

@@ -344,7 +344,7 @@ const SESSION_WORDS: Record<string, string> = {
 type GuideCard = { nameLines: [string, string]; description: string; view: string };
 const GUIDE_CARDS: Record<string, GuideCard> = {
   waterfall: {
-    nameLines: isZh ? ["芳香瀑布", "舒缓头皮 SPA"] : ["Aromatic Waterfall", "Relaxing Scalp SPA"],
+    nameLines: isZh ? ["芳香瀑布", "舒缓头皮SPA"] : ["Aromatic Waterfall", "Relaxing Scalp SPA"],
     description: "Close your eyes as warm water flows over your scalp. Gentle steam follows, then a slow head massage once your hair is dry.",
     view: "View Aromatic Waterfall Relaxing Scalp SPA",
   },

@@ -67,7 +67,7 @@ export function Stars({
           />
         ))}
       </span>
-      <span className="sr-only">Rated {rating} out of 5</span>
+      <span className="sr-only">{fill(ui.rated, { n: rating })}</span>
     </div>
   );
 }

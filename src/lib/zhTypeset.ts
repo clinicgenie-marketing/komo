@@ -26,6 +26,7 @@ import { isZh } from "@/content/i18n";
 /** Words the browser's own dictionary splits, from the site's glossary
     (src/content/zh/GLOSSARY.md) and its headings. Longest first wins. */
 const WORDS = [
+  "头部SPA", "头皮SPA", "瀑布SPA",
   "毛鳞片", "护发素", "洗发台", "洗发露", "护理师", "个性化", "怎么办", "几件事", "一小时", "共同点",
   "慢下来", "新加坡", "免洗", "头皮", "秀发", "发根", "发尾", "发丝", "发缝", "发量", "发色", "头发",
   "护发", "洗发", "洗头", "染发", "白发", "到访", "首次", "初次", "深层", "滋润", "毛躁", "什么",
