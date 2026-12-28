@@ -307,6 +307,9 @@ html[data-palette] .op .care,
 }
 
 .op .outlets.outlets--bare {
+  /* The page's own ivory shows: a second ground of the same colour drew a
+     hairline at its foot on screens scaled to 125% or 150%. */
+  background: transparent;
   padding-top: 0;
 }
 

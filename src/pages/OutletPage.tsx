@@ -8,32 +8,34 @@
  *      down into the next section, with the address in a glass box on its
  *      edge (the owner's drawing, 11 December 2026). Phones: the building
  *      small beside the address, in the copy.
- *   2. The field guide's notes: the address and, at Orchard, its reviews.
- *   3. "What would you like from your first visit?": the homepage's trial
- *      collection (the field guide's three offer cards).
- *   4. The field guide's notes: first visit terms and the way in.
- *   5. The outlet's photographs: the homepage's viewer (src/sections/
+ *   2. The building's photograph, then the field guide's notes: the address
+ *      and the opening hours.
+ *   3. The field guide's note: the way in ("Inside LANDMARK Orchard").
+ *   4. The outlet's photographs: the homepage's viewer (src/sections/
  *      Outlets.tsx, `bare`), without the outlet names, curve or address.
- *   6. Getting here ("Your journey to KOMO"; the field guide's "from the
+ *   5. Getting here ("Your journey to KOMO"; the field guide's "from the
  *      MRT"): the Arrival Journey, or the building in a circle before the
  *      heading, the address and "Get directions" beside the street map,
  *      then one card per mode of travel.
- *   7. The field guide's notes: bus, taxi or car, and a timing question.
- *   8. (Not shown since 21 December 2026: the field guide's "A closer
- *      look at your scalp".)
- *   9. The homepage's "The KOMO experience" (CareJourney.tsx): the six
+ *   6. The field guide's notes: bus, taxi or car.
+ *   7. The planning questions (FaqSection).
+ *   8. What guests say: the Google reviews by outlet (LocationReviews).
+ *   9. "What would you like from your first visit?": the homepage's trial
+ *      section (OrchardTrials), its terms line beneath the cards.
+ *  10. The homepage's "The KOMO experience" (CareJourney.tsx): the six
  *      steps of a visit, one photograph each, moved by the scroll. In
  *      place of the step inside, The Quiet Sanctuary; that section
  *      (QuietSanctuary.tsx) and its copy (`sanctuary`, outletPages.ts)
  *      are kept, not shown.
- *  10. The field guide's note: "How much time should I allow?".
  *  11. "Ready to visit" (Before you travel on the Chinese site), in the
  *      homepage's closing invitation (the green, FinalRitual) in place of
  *      its own words.
  *   Then the footer.
  *
- * The order is the Phase 1 field guide's (18 December 2026, W15 and W16:
- * its phone layout, top to bottom); its short sections are rows of notes
+ * The order began as the Phase 1 field guide's (18 December 2026, W15 and
+ * W16). On 28 December 2026 the owner moved the way in and the photographs
+ * up to follow the address, and the reviews and offers down to follow the
+ * questions. The guide's short sections are rows of notes
  * (src/components/LocationNotes.tsx), as tall as their words. They are
  * English only: the Chinese site has the same order without them, and the
  * earlier words. Before the guide, One Holland Village's page was the
@@ -588,13 +590,7 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
           </a>
         </SplitHero>
 
-        {/* 2. The field guide's: the address and, at Orchard, its reviews,
-            beside the offer. */}
-        {/* What guests say as the section's title (Orchard only), the
-            building, then the address (the owner, 18 December 2026). */}
-        {/* What guests say: the homepage's reviews by outlet, in place of
-            the Orchard rating (the owner, 21 December 2026). */}
-        {notes?.reviews ? <LocationReviews id={notes.reviews.id} /> : null}
+        {/* 2. The building, then the address and opening hours. */}
         {notes?.building ? (
           <div className="op-parts op-parts--reviews">
             {notes.building ? (
@@ -610,15 +606,8 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
         ) : null}
         {notes ? <LocationNotes id="op-glance" notes={notes.glance} /> : null}
 
-        {/* 3. The trial sessions: on the English site the field guide's
-            three offer cards, each to its treatment's page; on the Chinese
-            site each request opens the visit form with this outlet chosen. */}
-        {/* The homepage's own section (the owner, 28 December 2026:
-            "follow main page ... consistency"); its terms line is beneath
-            its cards, so the notes after it leave theirs out. */}
-        <OrchardTrials closing={false} proof={false} anchor={page.sessions.id} />
-
-        {/* 4. The field guide's: first visit terms and the way in. */}
+        {/* 3. The way in, right after the address and hours (the owner,
+            28 December 2026). The first visit terms are under the offers. */}
         {notes ? (
           <LocationNotes
             id="op-visit"
@@ -626,7 +615,7 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
           />
         ) : null}
 
-        {/* 5. The outlet's photographs, close under "Inside LANDMARK
+        {/* 4. The outlet's photographs, close under "Inside LANDMARK
             Orchard" (the owner, 28 December 2026): the homepage's viewer
             (Find your KOMO) for this outlet alone, just the photographs: one large
             photograph playing on its own, the glass dock of thumbnails
@@ -644,7 +633,7 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
           />
         ))}
 
-        {/* 6. Getting here. With the outlet's Arrival Journey settings (One
+        {/* 5. Getting here. With the outlet's Arrival Journey settings (One
             Holland Village): the Arrival Journey, its ways of travelling the
             outlet's own routes. Otherwise the earlier section: the building
             in a circle before the heading, the address and the directions
@@ -728,22 +717,34 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
           </section>
         )}
 
-        {/* 7. The field guide's: the other ways of arriving, and a question
+        {/* 6. The field guide's: the other ways of arriving, and a question
             about timing. */}
         {notes ? <LocationNotes id="op-travel" notes={notes.travel} /> : null}
 
-        {/* 8. The field guide's "A closer look at your scalp" is not shown
+        {/* The field guide's "A closer look at your scalp" is not shown
             (the owner, 21 December 2026: out of place here). Its words stay
             in outletPages.ts. */}
 
-        {/* 9. The field guide's timing questions, in the homepage's
-            question list (the owner, 18 December 2026), before the
-            six steps (21 December 2026). */}
+        {/* 7. The field guide's timing questions, in the homepage's
+            question list (the owner, 18 December 2026). */}
         <FaqSection
           block={page.outletId === "orchard" ? faqs.orchard : faqs.hollandVillage}
           className="op-faq"
           ground={FAQ_GROUND}
         />
+
+        {/* 8. What guests say, together with the first visit offers, after
+            the questions (the owner, 28 December 2026): the homepage's
+            reviews by outlet (21 December 2026). */}
+        {notes?.reviews ? <LocationReviews id={notes.reviews.id} /> : null}
+
+        {/* 9. The trial sessions: on the English site the field guide's
+            three offer cards, each to its treatment's page; on the Chinese
+            site each request opens the visit form with this outlet chosen. */}
+        {/* The homepage's own section (the owner, 28 December 2026:
+            "follow main page ... consistency"); its terms line is beneath
+            its cards, so the notes after it leave theirs out. */}
+        <OrchardTrials closing={false} proof={false} anchor={page.sessions.id} />
 
         {/* 10. The homepage's "The KOMO experience" (CareJourney.tsx), the
             six steps of a visit, as it is there and on Your First Visit. */}

@@ -409,9 +409,9 @@ export default {
     "KOMO Orchard 的休息区：绿植间摆放着低矮的奶油色沙发和圆桌，旁边是陈列 KOMO 产品的亮灯橡木架和一块屏幕",
   "The styling floor at KOMO Orchard: cream styling chairs facing round backlit mirrors, with white curtains between the oak stations":
     "KOMO Orchard 的造型区：奶油色造型椅面对圆形背光镜，橡木工作台之间挂着白色帘幕",
-  "The consultation room at KOMO Holland Village: a cream chair at an oak desk with a scalp analysis screen and a white orchid, beside lit shelves of KOMO products":
+  "The consultation room at KOMO Holland Village: a cream chair at an oak desk with an AI Scalp & Hair Analysis screen and a white orchid, beside lit shelves of KOMO products":
     "KOMO Holland Village 的咨询室：橡木桌前一张奶油色椅子，桌上有头皮检测屏幕与一盆白色兰花，旁边是亮灯的 KOMO 产品陈列架",
-  "The consultation room at KOMO Orchard: a cream chair at an oak desk with a scalp analysis screen, beneath a lit chart of scalp and hair concerns":
+  "The consultation room at KOMO Orchard: a cream chair at an oak desk with an AI Scalp & Hair Analysis screen, beneath a lit chart of scalp and hair concerns":
     "KOMO Orchard 的咨询室：橡木桌前一张奶油色椅子，桌上有头皮检测屏幕，上方是亮灯的头皮与头发问题图表",
   "The basin room at KOMO Orchard: cream reclining basin beds with rolled grey towels, shelves of white towels and an arched doorway beyond":
     "KOMO Orchard 的洗护区：奶油色躺式洗发床上放着卷好的灰色毛巾，旁边是白毛巾架，远处是拱形门洞",
@@ -751,7 +751,7 @@ export default {
     "告诉我们您想关注的部位。AI 头皮与头发检测会评估油脂平衡、水分与堆积物等指标。与护理师一起查看影像，聊聊两次洗头之间头皮的感受。这番沟通，有助于为您选择合适的护理。",
   "A KOMO specialist holds a scalp camera to a seated male guest's hair, the magnified scalp image on a screen beside them":
     "KOMO 护理师将头皮镜头贴近坐着的男士客人的头发，放大的头皮影像显示在旁边的屏幕上",
-  "KOMO's scalp analysis screen on a desk, showing a magnified scalp image beside its findings, with a hair follicle chart on the wall behind":
+  "KOMO's AI Scalp & Hair Analysis screen on a desk, showing a magnified scalp image beside its findings, with a hair follicle chart on the wall behind":
     "桌上的 KOMO 头皮检测屏幕显示放大的头皮影像与检测结果，后方墙上是毛囊图表",
   "A KOMO specialist sits with a guest as she writes on a tablet, among green plants":
     "绿植之间，KOMO 护理师陪伴正在平板电脑上书写的客人",
@@ -998,7 +998,7 @@ export default {
   "Available separately for your home hair care routine. S$65 for 280 ml.":
     "可另行选购，用于居家头发护理。280 毫升 S$65。",
   "Which KOMO head spa includes scalp gua sha?":
-    "KOMO 哪一款头部 SPA包含头皮刮痧？",
+    "KOMO 哪一款头部 SPA 包含头皮刮痧？",
   "Settle into Meridian Hydro Restoring Scalp SPA for a meridian head massage, scalp gua sha and a fine, hydrating mist. The 60-minute ritual is S$368 à la carte.":
     "在经络水润修护头皮 SPA 中放松身心，享受经络头部按摩、头皮刮痧与细腻的补水喷雾。60 分钟的护理单次价格为 S$368。",
   "If you prefer warm water massage and steam, explore the 50-minute Waterfall session.":
@@ -1240,7 +1240,7 @@ export default {
   "The session":
     "护理过程",
   "What happens during the Waterfall scalp spa?":
-    "Waterfall 头皮 SPA包含什么？",
+    "Waterfall 头皮 SPA 包含什么？",
   "Over 50 minutes, the session moves through eight steps, from aroma relaxation and a dual purifying cleanse to waterfall hydro-massage and warm scalp and hair steaming. With flowing water and calming fragrance working together, your scalp and mind return to a serene and deeply relaxed state.":
     "50 分钟的护理共有八个步骤，从芳香放松、双重净化清洁，到瀑布水流按摩与头皮及头发温热蒸汽。流动的水与安神的香气相互配合，让头皮与身心回到宁静、深度放松的状态。",
   "Eight steps in 50 minutes":
@@ -1485,7 +1485,7 @@ export default {
   "Six everyday care options, with a scalp essence chosen for your session.":
     "六种日常护理选项，并按您的护理选用头皮精华。",
   "Signature is a starting point for everyday scalp care. Tell your specialist what you’ve noticed between washes. Together, you’ll choose one focus for the session, whether that’s hydration, oil balance or a more soothing experience.":
-    "Signature 是日常头皮护理的起点。告诉护理师您在两次洗头之间注意到的情况，一起为这次护理选定一个重点：保湿、控油平衡，或更舒缓的体验。",
+    "经典头皮护理是日常头皮护理的起点。告诉护理师您在两次洗头之间注意到的情况，一起为这次护理选定一个重点：保湿、控油平衡，或更舒缓的体验。",
   "Your specialist begins with scalp acupressure, then cleanses twice and conditions the lengths of your hair. After a gentle blow-dry, there’s time for a head massage. Your specialist then applies a scalp essence for your chosen focus before the closing ritual.":
     "护理师先进行头皮穴位按压，接着双重清洁，并为发丝做护发素护理。轻柔吹干后，有一段头部按摩时间。随后护理师按您选定的重点涂上头皮精华，再进入结束仪式。",
   "Choose one of six care options":
@@ -1493,7 +1493,7 @@ export default {
   "Four options for recurring concerns, with scalp gua sha and an ampoule application.":
     "四种选项针对反复出现的困扰，包含头皮刮痧与安瓶精华。",
   "Advanced gives you more time to focus on a concern you keep noticing, such as oiliness, sensitivity or flaking. Your specialist helps you select one of the four options below for that visit.":
-    "Advanced 让您有更多时间专注于反复注意到的困扰，例如出油、敏感或头皮屑。护理师会协助您为这次到访从以下四种选项中选择一种。",
+    "进阶头皮护理让您有更多时间专注于反复注意到的困扰，例如出油、敏感或头皮屑。护理师会协助您为这次到访从以下四种选项中选择一种。",
   "The session opens with scalp acupressure, a double cleanse, conditioning and a gentle blow-dry. Your specialist then applies a targeted scalp essence and massages your head. After the head massage, your specialist uses a gua sha tool along the scalp and applies an ampoule before the closing ritual.":
     "护理从头皮穴位按压、双重清洁、护发素护理与轻柔吹干开始。护理师随后涂上针对性的头皮精华并按摩头部。头部按摩之后，护理师沿头皮使用刮痧工具，并涂上安瓶精华，再进入结束仪式。",
   "Choose one of four care options":
@@ -1501,7 +1501,7 @@ export default {
   "Plan your visit":
     "预约须知",
   "You can request a visit before deciding between Signature and Advanced. Select **Help me choose** on the visit form and tell us how your scalp has been feeling. The listed times cover the service itself. When your preferred outlet confirms your appointment, you can check how much time to allow for the whole visit.":
-    "您可以在决定 Signature 或 Advanced 之前先预约到访。在预约表格中选择 **帮我选择**，并告诉我们您的头皮近来的感觉。所列时间仅为护理本身；您选择的门店确认预约时，可再确认整个到访需预留多少时间。",
+    "您可以在决定经典或进阶头皮护理之前先预约到访。在预约表格中选择 **帮我选择**，并告诉我们您的头皮近来的感觉。所列时间仅为护理本身；您选择的门店确认预约时，可再确认整个到访需预留多少时间。",
   "Your specialist begins with scalp acupressure, a double cleanse and conditioner through the lengths. After a gentle blow-dry, they apply a scalp tonic, then move into a head massage, scalp gua sha and an ampoule application. Towards the end, you can settle back for a neck and shoulder massage before the infrared light step.":
     "护理师先进行头皮穴位按压、双重清洁，并为发丝涂上护发素。轻柔吹干后涂上头皮养护液，接着进行头部按摩、头皮刮痧与安瓶精华。接近尾声时，您可以放松享受肩颈按摩，之后是红外线光步骤。",
   "You might first notice a change at your parting, at your temples or when you gather your hair back. KOMO’s three Deep Scalp Care sessions give you a way to discuss what you’ve noticed and choose a focus for your visit. Each includes scalp gua sha, an ampoule application and time for a neck and shoulder massage.":
@@ -1539,7 +1539,7 @@ export default {
   "If the sound and feel of flowing water are what draw you to a head spa, this is the session to explore.":
     "如果吸引您的是流水的声音与触感，这就是值得一试的头部 SPA。",
   "After aroma relaxation and scalp acupressure, your specialist washes your scalp and hair twice. As you recline at the basin, water flows over your scalp for the waterfall hydro-massage. Warm steam follows. Your specialist gently blow-dries your hair, then gives you a soothing head massage before the closing ritual.":
-    "经过香薰与头皮穴位按压后，护理师为您双重清洗头皮与头发。您躺在洗发台上，水流过头皮，进行瀑布 SPA按摩，随后是温暖的蒸汽。护理师轻柔吹干您的头发，再为您进行舒缓的头部按摩，最后进入结束仪式。",
+    "经过香薰与头皮穴位按压后，护理师为您双重清洗头皮与头发。您躺在洗发台上，水流过头皮，进行瀑布 SPA 按摩，随后是温暖的蒸汽。护理师轻柔吹干您的头发，再为您进行舒缓的头部按摩，最后进入结束仪式。",
   "If massage is the part of a visit you look forward to, the Meridian session gives you several ways to experience touch.":
     "如果按摩是您最期待的部分，Meridian 护理让您以多种方式感受手法的触感。",
   "After aroma relaxation, scalp acupressure and a double cleanse, your specialist begins the meridian head massage. A fine, hydrating mist follows, then conditioner and a gentle blow-dry. Towards the end of the session, your specialist massages your head by hand, then uses a gua sha tool along your scalp before the closing ritual.":
@@ -1801,7 +1801,7 @@ export default {
   "Waterfall massage":
     "瀑布 SPA",
   "Waterfall or Meridian?":
-    "瀑布 SPA和经络按摩，怎么选？",
+    "瀑布 SPA 和经络按摩，怎么选？",
   "Choose Waterfall for the stream of warm water and steam. Meridian is a 60 minute session with a meridian head massage, fine mist and scalp gua sha.":
     "想要温暖水流与蒸汽，请选择 Waterfall。Meridian 为 60 分钟护理，包含经络头部按摩、细腻喷雾与头皮刮痧。",
   "Compare both head spas":
@@ -1887,7 +1887,7 @@ export default {
   "Perhaps your roots feel heavy again by lunchtime, or your scalp feels dry as soon as your hair is washed. Tell us when you first notice the change and how your scalp feels by evening. That gives your specialist a starting point when you compare the six options.":
     "也许到了午餐时间发根又觉得厚重，或一洗完头头皮就觉得干。告诉我们您最早何时注意到变化，以及傍晚时头皮的感觉。比较六种选项时，这能给护理师一个起点。",
   "Does Signature include the Waterfall ritual?":
-    "经典头皮护理包含瀑布 SPA吗？",
+    "经典头皮护理包含瀑布 SPA 吗？",
   "Signature includes a head massage. For flowing water and warm steam at the basin, see the":
     "Signature 包括头部按摩。如想在洗发台享受流水与温暖蒸汽，请参阅",
   "Can I choose my essence at the visit?":
@@ -3137,7 +3137,7 @@ export default {
   "Is the water running for all 50 minutes?":
     "整整 50 分钟都会有水流过头皮吗？",
   "The Waterfall stream is one part of the visit. It comes after the two washes and before the steam. The 50 minutes cover the whole treatment.":
-    "不会。瀑布 SPA安排在两遍洗发之后、蒸汽护理之前。50 分钟是整项护理的时长。",
+    "不会。瀑布 SPA 安排在两遍洗发之后、蒸汽护理之前。50 分钟是整项护理的时长。",
   "Will the treatment straighten my curls?":
     "做完护理，卷发会变直吗？",
   "There’s no chemical straightening step. We focus on moisture through the lengths. Tell us how you like to wear your curls before the blow-dry.":
@@ -3220,8 +3220,8 @@ export default {
     "我们会先为您提供咨询和免费的 AI 头皮与头发检测。三项护理都包括双重清洁、头部按摩和轻柔吹干。",
   "Does the S$58 first visit cover the full session?":
     "S$58 的首次体验价包含整套护理吗？",
-  "Yes. The offer covers the 50-minute Aromatic Waterfall Relaxing Scalp SPA, including the running water, steam, blow-dry and massage. Your consultation and scalp analysis are also included.":
-    "包含。您可以体验完整的 50 分钟芳香瀑布舒缓头皮 SPA，包括温水冲淋、蒸汽、吹干和按摩。咨询和头皮分析也包含在体验价内。",
+  "Yes. The offer covers the 50-minute Aromatic Waterfall Relaxing Scalp SPA, including the running water, steam, blow-dry and massage. Your consultation and AI Scalp & Hair Analysis are also included.":
+    "包含。您可以体验完整的 50 分钟芳香瀑布舒缓头皮 SPA，包括温水冲淋、蒸汽、吹干和按摩。咨询和 AI 头皮与头发检测也包含在体验价内。",
   "Can I use the S$58 price again at another studio?":
     "换一家门店，还能再享用 S$58 的首次体验价吗？",
   "The offer is for one trial per new guest across KOMO Singapore. You can return to either studio for a regular Waterfall session.":
@@ -3308,8 +3308,8 @@ export default {
     "新加坡专业头皮与头发养护",
   "Integrative Care for Your Scalp & Hair":
     "头皮与发丝的整合式养护",
-  "At KOMO, we believe beauty and confidence start at the roots. Through integration of AI diagnostics, herbal science, and standardized experience, we nurture the scalp to restore balance and bring out your personal glow. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.":
-    "在 KOMO，我们相信美与自信从发根开始。我们将 AI 检测、草本科学与标准化的服务体验融为一体，悉心养护头皮，帮助它恢复平衡，让您焕发属于自己的光彩。这不只是一次护理，更是一段走出 SPA 之后依然留在身上的舒缓时光。",
+  "At KOMO, we believe beauty and confidence start at the roots. Through integration of AI Scalp & Hair Analysis, herbal science, and standardized experience, we nurture the scalp to restore balance and bring out your personal glow. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.":
+    "在 KOMO，我们相信美与自信从发根开始。我们将 AI 头皮与头发检测、草本科学与标准化的服务体验融为一体，悉心养护头皮，帮助它恢复平衡，让您焕发属于自己的光彩。这不只是一次护理，更是一段走出 SPA 之后依然留在身上的舒缓时光。",
   "At KOMO, we believe beauty and confidence start at the roots. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.":
     "在 KOMO，我们相信美与自信从发根开始。这不只是一次护理，更是一段走出 SPA 之后依然留在身上的舒缓时光。",
   "True wellness begins":

@@ -532,6 +532,18 @@
   z-index: 1;
 }
 
+/* Under an ivory section (First Visit, the outlets' pages): the ivory
+   starts 3px above the green, covering its edge, so no hairline of green
+   shows there on screens scaled to 125% or 150%. Only the sides are cut
+   (the curve is wider than the screen). */
+:is(.op, .fvp) .trials--inline {
+  overflow: clip visible;
+}
+
+:is(.op, .fvp) .trials-dip {
+  clip-path: inset(calc(var(--dip) - 3px) 0 0);
+}
+
 /* Held under the hero's steam (the homepage): the stage carries the
    padding, so the room for the curve is added there. */
 .hero.is-scrubbed + .trials--inline .trials-stage {

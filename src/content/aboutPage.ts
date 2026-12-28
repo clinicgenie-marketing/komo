@@ -91,7 +91,7 @@ export const aboutPage = {
     // begins the second, "the gentle rhythm of massage." is the third.
     // Wide screens keep these lines; narrower ones let it flow.
     lead: [
-      "At KOMO, we believe beauty and confidence start at the roots. Through integration of AI diagnostics, herbal science, and standardized experience, we nurture the scalp to restore balance and bring out your personal glow. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.",
+      "At KOMO, we believe beauty and confidence start at the roots. Through integration of AI Scalp & Hair Analysis, herbal science, and standardized experience, we nurture the scalp to restore balance and bring out your personal glow. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.",
     ],
     // The consultant beside a guest as she writes. Wide screens show the
     // whole width as a panorama (2.4:1; a little is cropped above and

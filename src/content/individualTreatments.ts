@@ -1080,7 +1080,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
         {
           heading: "Does the S$58 first visit cover the full session?",
           paragraphs: [
-            "Yes. The offer covers the 50-minute Aromatic Waterfall Relaxing Scalp SPA, including the running water, steam, blow-dry and massage. Your consultation and scalp analysis are also included.",
+            "Yes. The offer covers the 50-minute Aromatic Waterfall Relaxing Scalp SPA, including the running water, steam, blow-dry and massage. Your consultation and AI Scalp & Hair Analysis are also included.",
           ],
         },
         {

@@ -253,7 +253,7 @@ export const images = {
     ),
     imaging: komo(
       "scenes/scalp-analysis-workstation.png",
-      "KOMO's scalp analysis screen on a desk, showing a magnified scalp image beside its findings, with a hair follicle chart on the wall behind",
+      "KOMO's AI Scalp & Hair Analysis screen on a desk, showing a magnified scalp image beside its findings, with a hair follicle chart on the wall behind",
     ),
     // Waterfall's and Moisturising Cuticle's own consultation photographs
     // (the owner, 23 December 2026): the scalp camera for A closer look at
@@ -433,7 +433,7 @@ export const images = {
       ),
       komo(
         "location/orchard/komo-orchard-consultation-room.jpg",
-        "The consultation room at KOMO Orchard: a cream chair at an oak desk with a scalp analysis screen, beneath a lit chart of scalp and hair concerns",
+        "The consultation room at KOMO Orchard: a cream chair at an oak desk with an AI Scalp & Hair Analysis screen, beneath a lit chart of scalp and hair concerns",
       ),
       komo(
         "location/orchard/komo-orchard-basin-room.jpg",
@@ -510,7 +510,7 @@ export const images = {
       // The consultation room (supplied 10 December 2026).
       komo(
         "location/holland-village/komo-holland-village-consultation-room.jpg",
-        "The consultation room at KOMO Holland Village: a cream chair at an oak desk with a scalp analysis screen and a white orchid, beside lit shelves of KOMO products",
+        "The consultation room at KOMO Holland Village: a cream chair at an oak desk with an AI Scalp & Hair Analysis screen and a white orchid, beside lit shelves of KOMO products",
       ),
       komo(
         "location/holland-village/komo-holland-village-basin-room.jpg",

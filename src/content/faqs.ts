@@ -81,6 +81,8 @@ export const faqs = {
   },
 
   /** W04 Treatment Menu */
+  // Without head office's red-boxed questions (review of 24 December 2026;
+  // the last two removed 28 December 2026).
   treatments: {
     eyebrow: "Choosing a treatment",
     heading: "What would you like to know?",
@@ -90,16 +92,8 @@ export const faqs = {
         "Both scalp treatments include conditioner for the lengths. Choose scalp care if your roots feel heavy soon after washing. If brushing out tangles takes the most time, start with hair care.",
       ),
       q(
-        "What is the difference between Scalp Care and Deep Scalp Care?",
-        "Signature and Advanced focus on cleansing, massage and a scalp essence. Deep Scalp Care also includes a neck and shoulder massage and infrared light, with a different formula for each treatment.",
-      ),
-      q(
         "Which head spa gives me more time for massage?",
         "Meridian includes a head massage after the wash and another once your hair is dry. Choose Waterfall if the feel of warm water flowing over your scalp is what you enjoy most.",
-      ),
-      q(
-        "Does KOMO offer treatments for product build-up?",
-        "Yes. Scalp & Hair Pre-cleanse is for oil and styling residue on the scalp and hair. Scalp Exfoliation Cleanse focuses on build-up at the roots.",
       ),
       q(
         "How can I find out the cost of a single visit?",
