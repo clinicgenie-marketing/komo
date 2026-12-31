@@ -99,7 +99,7 @@ export const requestLabel = (session: Session) => `Request ${session.short}`;
 /** 03.6 Single visit quote. */
 export const quotePanel = {
   heading: "Planning for one visit?",
-  body: "Ask your KOMO outlet for the GST-inclusive price, the total time from arrival to departure and whether a single visit is available.",
+  body: "Ask your KOMO store for the GST-inclusive price, the total time from arrival to departure and whether a single visit is available.",
   action: "Get a Single Visit Quote",
 };
 

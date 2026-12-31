@@ -82,7 +82,7 @@ export const locationReviews: LocationReview[] = [
     soon: {
       label: tr("Coming soon"),
       text: tr(
-        "We look forward to welcoming you to our new studio at Great World.",
+        "We look forward to welcoming you to our new store at Great World.",
       ),
     },
   },

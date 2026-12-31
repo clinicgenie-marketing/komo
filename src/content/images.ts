@@ -39,10 +39,22 @@ export const images = {
     "about/komo-team.jpg",
     "The KOMO team in their aprons, with two colleagues in black and white, standing together before the reception and its lit shelves of KOMO products",
   ),
-  // About, the opening photograph (supplied 21 December 2026).
+  // About, the opening photograph: the Orchard store (the owner, 31
+  // December 2026).
   aboutHero: komo(
-    "about/komo-therapist-drying-hair.jpg",
-    "A KOMO specialist blow-dries a guest’s long hair, the two of them smiling in a softly lit round mirror",
+    "about/orchard-storefront-wide.jpg",
+    "The KOMO Orchard storefront: the lit KOMO sign above the entrance, the reception desk and arched product shelves on the right, a display screen and planter on the left",
+  ),
+  // About, KOMO Philosophy: one photograph for the four pillars (the
+  // owner's official set, 31 December 2026).
+  aboutPhilosophy: komo(
+    "about/philosophy-hair.jpg",
+    "A head of long, glossy black hair in profile, strands sweeping across the face against a plain warm backdrop",
+  ),
+  // About, Why KOMO (the owner's official set, 31 December 2026).
+  aboutWhy: komo(
+    "about/scalp-care-drops.jpg",
+    "A KOMO specialist parts a guest's hair and applies drops of scalp care to the scalp as the guest lies back at the basin in a white towel",
   ),
   // Signature and Advanced Scalp Care, Your session step by step: one
   // photograph per step, in the menu's order (the owner, 22 December 2026).
@@ -102,13 +114,19 @@ export const images = {
     "steps/advanced/advanced-conversation.jpg",
     "A KOMO specialist talks a guest through KOMO scalp essences on the table between them",
   ),
-  // First Visit, How do I book? (supplied 18 December 2026; replaced 21
-  // December 2026).
+  // First Visit, How do I arrange my first visit? (the owner's official set,
+  // 31 December 2026).
   firstVisitBooking: komo(
-    "first-visit/komo-therapist-brushing-hair.jpg",
-    "A KOMO specialist in a black apron gently brushing a guest’s damp hair as she sits wrapped in a white towel",
+    "first-visit/basin-hair-wash.jpg",
+    "A guest rests at the wash basin, eyes closed and wrapped in a towel, as two hands wash the hair in a soft lather",
   ),
   // 02 Hero
+  // The opening banner's two slides (HeroBanner.tsx): the official
+  // photographs, graded, from the owner (31 December 2026).
+  banner: {
+    opening: komo("scenes/home-hero-wash.jpg", "A guest rests at the basin, eyes closed and smiling, as a KOMO specialist works foam through her long dark hair"),
+    approach: komo("scenes/home-hero-waterfall.jpg", "Warm water falls from the waterfall head over a guest's hair as a KOMO specialist holds a massager to her scalp, her eyes closed"),
+  },
   hero: {
     // Supplied photograph: water falling on a guest's scalp at the basin.
     first: {
@@ -192,10 +210,16 @@ export const images = {
       "scenes/signature-hero.jpg",
       "A KOMO specialist mists Scalp Balancing Essence onto a male guest's hair as he reclines, eyes closed",
     ),
-    // /first-visit/ Considered Care, under "Before you choose".
+    // The treatment pages' conversation photograph.
     consideredCare: komo(
       "scenes/considered-care-products.jpg",
       "A KOMO specialist talks a guest through two KOMO shampoos on the table between them",
+    ),
+    // /first-visit/ Before your first visit (the owner's official set, 31
+    // December 2026).
+    beforeFirstVisit: komo(
+      "first-visit/scalp-care-chair.jpg",
+      "A KOMO specialist mists an essence onto a guest's scalp with a spray pen as the guest lies back in a cream treatment chair",
     ),
     // Every Waterfall photograph on the site, the Waterfall page's hero
     // included (the owner, 8 December 2026).
@@ -204,10 +228,23 @@ export const images = {
       "scenes/waterfall-hero.jpg",
       "Warm water falls from the KOMO waterfall head onto a guest's dark curly hair as she rests at the basin in a white robe, eyes closed",
     ),
+    // The three first visit trials' circles (orchardTrials.ts): the official
+    // photographs, graded, from the owner (31 December 2026).
+    trialWaterfall: komo(
+      "scenes/first-visit-waterfall.jpg",
+      "Water falls from the waterfall head over a guest's hair as a KOMO specialist holds a massager to her scalp, a KOMO eye mask over her eyes",
+    ),
+    trialAdvanced: komo(
+      "scenes/first-visit-advanced.jpg",
+      "A KOMO specialist airbrushes an ampoule through a guest's long dark hair as she looks down, smiling",
+    ),
+    trialMoisturisingCuticle: komo(
+      "scenes/first-visit-moisturising-cuticle.jpg",
+      "A KOMO specialist works through a guest's damp curls with both hands, a towel around her shoulders",
+    ),
     // The Waterfall page's second photograph: the same moment, closer.
-    // Also Waterfall's thumbnail wherever the treatments are pictured
-    // small (the trial circles, /treatments/, About), the owner,
-    // 10 December 2026.
+    // Also Waterfall's thumbnail on /treatments/ (the owner, 10 December
+    // 2026).
     waterfallCloseup: komo(
       "scenes/waterfall-closeup.jpg",
       "A close view of warm water falling from the KOMO waterfall head over a guest's curls at the basin",
@@ -315,8 +352,52 @@ export const images = {
     ),
   },
 
-  // 05 Your KOMO Care Journey: one wide photograph per stage, made for the
-  // full-screen slideshow (the other sections keep their own crops).
+  // 05 The KOMO experience: one upright photograph per step, from the
+  // owner's official set (31 December 2026). The analysis is a
+  // retouched copy: the original's screen shows a guest's name, birth date
+  // and telephone number, which must never be published.
+  process: {
+    consultation: komo(
+      "scenes/process-consultation.jpg",
+      "A KOMO specialist talks a guest through a tablet as they sit together on a cream sofa",
+    ),
+    analysis: komo(
+      "scenes/process-analysis.jpg",
+      "A guest looks at the scalp test report on a screen, with its chart of scalp health indicators",
+    ),
+    plan: komo(
+      "scenes/process-plan.jpg",
+      "A guest fills in the KOMO scalp and hair profile on a green clipboard",
+    ),
+    treatment: komo(
+      "scenes/process-treatment.jpg",
+      "Warm water falls over a guest's hair as a KOMO specialist holds a massager to her scalp, a KOMO eye mask over her eyes",
+    ),
+    service: komo(
+      "scenes/process-service.jpg",
+      "A specialist mists an ampoule along a guest's parting with a fine spray pen",
+    ),
+    followUp: komo(
+      "scenes/process-follow-up.jpg",
+      "KOMO Scalp Oil Balancing Essence is sprayed onto a guest's scalp as she rests, eyes closed",
+    ),
+  },
+
+  // The homepage's "A closer look at your scalp" and "Make yourself
+  // comfortable" (the owner, 31 December 2026). The report is the same
+  // retouched copy as process.analysis, wider: never the original.
+  homeNotes: {
+    report: komo(
+      "scenes/scalp-report-wide.jpg",
+      "A guest looks at the scalp test report on a screen as a hand shows a model of the scalp beside it",
+    ),
+    massage: komo(
+      "scenes/basin-head-massage.jpg",
+      "A guest smiles, eyes closed, at the wash basin as two hands massage the scalp, a candle glowing beside them",
+    ),
+  },
+
+  // The earlier first-visit photographs, wide (other pages use them).
   journey: {
     scanning: komo(
       "scenes/first-look-scanning.jpg",
@@ -375,6 +456,16 @@ export const images = {
     problemDryEnds: komo(
       "scenes/problem-dry-ends.jpg",
       "A woman in a bathrobe, her hair still wet from the shower, frowns at the dry ends between her fingers",
+    ),
+    // The owner's photographs for Sensitivity and Greying (30 December
+    // 2026), "What have you noticed lately?" (concernDiscovery.ts).
+    sensitivity: komo(
+      "scenes/concern-sensitivity.jpg",
+      "A man in a linen shirt sits at the wheel of his car, one hand at his scalp as he looks up at the mirror",
+    ),
+    greying: komo(
+      "scenes/concern-greying.jpg",
+      "A woman with silver strands through her long dark hair smiles on a city street, a camera in her hands",
     ),
     hairChanges: komo(
       "scenes/concern-hair-changes.jpg",
@@ -523,22 +614,7 @@ export const images = {
     ],
   },
 
-  // /about/, Our philosophy: the four pillars' portraits (the owner, 11
-  // December 2026). Each is one square frame cut, at its full resolution,
-  // from a sheet of four studio portraits of the same person: Health the
-  // calm three-quarter look with the hair up (the sheet's lower right), Joy
-  // the laugh with eyes closed, Beauty the hand at the cheek, Vitality the
-  // level smile. Health's sheet was shot on a lighter, warmer backdrop than
-  // the other three, so in that one file the backdrop alone is toned down
-  // to theirs (about rgb 194 178 161); her face, hair, skin and knit top are
-  // the sheet's own pixels. A new Health frame needs the same step.
-  // Decorative (the pillar's name is beside each), so their alt text is
-  // empty.
   about: {
-    pillarHealth: { src: "/images/about/pillar-health.jpg", alt: "", placeholder: false },
-    pillarJoy: { src: "/images/about/pillar-joy.jpg", alt: "", placeholder: false },
-    pillarBeauty: { src: "/images/about/pillar-beauty.jpg", alt: "", placeholder: false },
-    pillarVitality: { src: "/images/about/pillar-vitality.jpg", alt: "", placeholder: false },
     // /about/, scalp imaging (The Connected Observation V1.0, 11 December
     // 2026): the two circular details. Each is a square crop of the
     // approved scanning photograph (scenes/first-look-scanning.jpg, 2400px
@@ -562,7 +638,7 @@ export const images = {
     // masks but the one in front. 1536 by 1024.
     team: {
       src: "/images/about/team.jpg",
-      alt: "KOMO's team stand together in a bright outlet corridor, several in KOMO aprons, making heart shapes with their hands",
+      alt: "KOMO's team stand together in a bright store corridor, several in KOMO aprons, making heart shapes with their hands",
       placeholder: false,
     },
     // /about/, the two botanical still lifes that stand on the cream in

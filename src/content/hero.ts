@@ -22,7 +22,7 @@ export const hero: {
     /** Display line: the large type, styled as before but not the H1. */
     title: "A closer look at your scalp",
     /** `\n` starts a new line. */
-    lead: "Roots that feel oily by lunch. Ends that catch between your fingers. Or simply the wish for warm water, a scalp massage and a little time with your eyes closed.\n\nAt KOMO Outlets, we start there.",
+    lead: "Roots that feel oily by lunch. Ends that catch between your fingers. Or simply the wish for warm water, a scalp massage and a little time with your eyes closed.\n\nAt KOMO Stores, we start there.",
     primary: { label: "Explore my concern", href: "/treatments/" },
     /** `note`: the small caption under the button. */
     secondary: { label: "Find my KOMO Trial", note: "from S$58", href: "/contact/#visit-form" },
@@ -39,6 +39,8 @@ export const hero: {
  * `body`: `**…**` marks the words set in semibold.
  * `spot`: the concern's point ON THE PHOTOGRAPH (hero-3), as fractions of
  * its width and height. Always on her hair, never her face or the basin.
+ * `icon`: the client's own drawing for the concern (30 December 2026), beside
+ * its name; all six share one frame, so they keep one scale.
  * `image`: the close-ups are small WebP thumbnails (scripts/media.config.mjs,
  * profile "thumb"; run `pnpm media` after replacing one).
  */
@@ -49,6 +51,7 @@ export const heroConcerns = {
   cards: [
     {
       title: "Oiliness",
+      icon: "/images/icons/concern-oiliness.svg",
       body: "Oily, greasy hair with unpleasant odour.",
       spot: { x: 0.589, y: 0.394 },
       image: {
@@ -58,6 +61,7 @@ export const heroConcerns = {
     },
     {
       title: "Sensitivity",
+      icon: "/images/icons/concern-sensitivity.svg",
       body: "Itchy, red, and tight scalp.",
       spot: { x: 0.589, y: 0.51 },
       image: {
@@ -67,6 +71,7 @@ export const heroConcerns = {
     },
     {
       title: "Dandruff",
+      icon: "/images/icons/concern-dandruff.svg",
       body: "Visible flakes shedding from scalp.",
       spot: { x: 0.589, y: 0.51 },
       image: {
@@ -76,6 +81,7 @@ export const heroConcerns = {
     },
     {
       title: "Hair Loss",
+      icon: "/images/icons/concern-hair-loss.svg",
       body: "Excessive shedding and thinning hair.",
       spot: { x: 0.672, y: 0.275 },
       image: {
@@ -85,6 +91,7 @@ export const heroConcerns = {
     },
     {
       title: "Greying",
+      icon: "/images/icons/concern-greying.svg",
       body: "Loss of hair colour, premature greying.",
       spot: { x: 0.672, y: 0.275 },
       image: {
@@ -94,6 +101,7 @@ export const heroConcerns = {
     },
     {
       title: "Damaged Hair",
+      icon: "/images/icons/concern-damaged-hair.svg",
       body: "Split ends, dryness, frizz, and breakage.",
       spot: { x: 0.589, y: 0.394 },
       image: {
@@ -104,5 +112,23 @@ export const heroConcerns = {
   ],
 };
 
+/**
+ * CAMPAIGN BANNERS (head office, point 15: "so campaign banners can be
+ * swapped in"). Each is shown whole, before the opening's own two slides.
+ *
+ *   computer  1920 × 786     phone  873 × 1224
+ *
+ * Put the two files in public/images/banners/ and add an entry:
+ *   { computer: "/images/banners/x-1920x786.jpg", phone: "/images/banners/x-873x1224.jpg",
+ *     alt: "What the banner says", href: "/first-visit/" }
+ * The header lies over the top of the banner (about 100px of the 1920 × 786
+ * file, 160px of the 873 × 1224 one): keep words and logos below that.
+ * On computers the curve under the banner stays cream for a campaign, so
+ * its artwork is never cut.
+ * Empty the list to take the campaign down.
+ */
+export type CampaignBanner = { computer: string; phone: string; alt: string; href?: string };
+export const campaignBanners: CampaignBanner[] = [];
+
 // The Chinese site (src/content/i18n.ts).
-localise({ hero, heroConcerns });
+localise({ hero, heroConcerns, campaignBanners });

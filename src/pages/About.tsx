@@ -17,20 +17,14 @@
  *                round them and a KOMO leaf branch; the words on the
  *                right. Phones and tablets: the heading, the photographs,
  *                then the paragraphs.
- *   Philosophy   The Living Circle (V1.0, About Us V3.0, 02.03): the
- *                eyebrow, heading and paragraph centred with a KOMO
- *                branch beneath; round them the four pillars as circular
- *                portraits (Health upper left, Joy upper right, Beauty
- *                lower left, Vitality lower right), each with its name
- *                and one sentence beneath, on one fine elliptical line
- *                with a dot beside each portrait; then the original KOMO
- *                line and the brand line. Below 1200px: the words, the
- *                branch, the pillars two by two with a wave under each
- *                row, then the two lines.
+ *   Philosophy   The eyebrow, heading and the four pillars' names on the
+ *                left; one photograph for all four, in an irregular
+ *                shape, on the right.
  *   The KOMO approach (16 December 2026, in At the basin's place and
  *                layout): the words, three numbered steps, the scalp
- *                imaging note and the treatments link on the left; the
- *                basin photograph in a large organic shape on the right.
+ *                imaging note and the treatments link on the right;
+ *                the basin photograph in a large organic shape on the left
+ *                (31 December 2026).
  *   At the basin (16 December 2026; recomposed 24 December 2026): three
  *                photographs as river stones in the page's organic frames
  *                (the waterfall at the basin in a tall arch; the waterfall
@@ -76,7 +70,6 @@ import {
   Fragment,
   useId,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -84,18 +77,13 @@ import {
 } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
 import { Arrow } from "@/components/Arrow";
-import { Motif } from "@/components/Motif";
 import {
-  archFor,
-  CURVE_DOT,
-  CURVE_HALO,
   TrialCollection,
   useTrialReveal,
 } from "@/components/TrialCollection";
 import {
   aboutPage as page,
   type AboutPhoto,
-  type AboutPillar,
   type AboutText,
 } from "@/content/aboutPage";
 import { images } from "@/content/images";
@@ -123,29 +111,15 @@ const LEAF = "/images/backgrounds/leaf-ground-08-komo.png";
     behind the arch's upper left shoulder. */
 const STORY_LEAF = images.about.botanicalBeaker;
 
-/** From a pillar's portrait down to its dot on the wave, in px. The names
-    sit the same distance beneath the dot (about-page.css,
-    .abt-pillar-words). */
-const DOT_GAP = 24;
-
-/** The Living Circle's line: how far from a portrait's edge its dot
-    sits, in px. */
-const ORBIT_DOT_GAP = 12;
-
-// The waves here (under the pillars, under the two details) are the site's
-// main curve with its dots (TrialCollection.tsx): this page's pillars are
-// its model.
-
-/** How wide each photograph is drawn, its crop included (about-page.css). */
 const SIZES = {
   // Our story's leaf, about half the story's stage.
   storyLeaf: "(max-width: 860px) 50vw, min(24vw, 300px)",
-  // A pillar's portrait: at most 224px round the Living Circle; half of
-  // the gallery (at most 208px) where the pillars stand two by two.
-  pillar: "(max-width: 1199px) min(42vw, 208px), 224px",
-  // The hero's photograph, from edge to edge of the screen. It is 2.19:1:
-  // tablets crop it to 2:1 (drawn about 1.1 times the screen's width) and
-  // phones to 4:3 (about 1.65 times).
+  // The philosophy's photograph: a 5:6 crop of a 0.57:1 one, so it is
+  // drawn at its frame's own width.
+  philosophy: "(max-width: 600px) 88vw, 520px",
+  // The hero's photograph, from edge to edge of the screen. It is 1.81:1:
+  // shown whole across tablets and up; phones crop it to 4:3 (drawn about
+  // 1.5 times the screen's width).
   hero: "(max-width: 600px) 165vw, (max-width: 1023px) 110vw, 100vw",
   // A first visit trial's circle (the trial collection): 280px stacked,
   // 340px at most side by side.
@@ -156,22 +130,15 @@ const SIZES = {
   story: "(max-width: 600px) 130vw, 920px",
   // Its circle: under a third of the composition's width, a square crop
   // of a 1.49:1 photograph, drawn closer.
-  // At the basin's shape: a 7:8 crop of a 2.19:1 photograph, so it is
-  // drawn about 2.5 times its frame (some 0.8 of the inner width on
+  // At the basin's shape: a 7:8 crop of a 1.78:1 photograph, so it is
+  // drawn about 2 times its frame (some 0.8 of the inner width on
   // phones; at most some 530px beside the words).
   basin: "(max-width: 600px) 180vw, 1340px",
   // Its circle: about a quarter of the composition's width, a square crop
   // of a 4:3 photograph drawn three times closer.
-  // At the basin. The large photograph: a tall arch (about 0.78:1) cut
-  // from a 2.19:1 photograph, so it is drawn some 2.8 times its frame's
-  // width (some 400px beside the words; on phones a 1.35:1 frame across
-  // the inner width).
-  scienceMain: "(max-width: 359px) 150vw, (max-width: 699px) 170vw, min(82vw, 1200px)",
-  // The waterfall massage, upper right: a 1.25:1 photograph in a pebble of
-  // about 1:1 (some 290px; on phones half the width).
-  scienceObservation: "(max-width: 359px) 110vw, (max-width: 699px) 66vw, min(34vw, 440px)",
-  // The massage: a round stone of a 1.83:1 photograph (some 210px).
-  scienceProcess: "(max-width: 359px) 160vw, (max-width: 699px) 62vw, min(30vw, 400px)",
+  // At the basin: a 4:5 crop of a 0.74:1 photograph, so it is drawn at its
+  // frame's own width, a little larger for the drift.
+  science: "(max-width: 600px) 96vw, 590px",
   // The panorama, as the hero's. The photograph is 2.5:1: a little wider
   // than its 2.4:1 frame, 1.25 times a tablet's 2:1 frame and 1.9 times a
   // phone's 4:3 frame.
@@ -359,299 +326,6 @@ function Copy({
   );
 }
 
-/** A wave of the pillars: the homepage's Shallow Harmony Arch (archFor)
-    under one row of portraits. */
-type Wave = {
-  /** Its top, from the top of the gallery. */
-  top: number;
-  /** How far the page runs on past the gallery, each side: the line goes
-      to both edges of the page. */
-  bleed: { left: number; right: number };
-  arch: ReturnType<typeof archFor>;
-  /** The pillars of this row, by their place in the list. */
-  pillars: number[];
-};
-
-/** The Living Circle's line, in the gallery's own pixels: an ellipse
-    through the centres of the four portraits, and a dot beside each. */
-type Orbit = {
-  width: number;
-  height: number;
-  cx: number;
-  cy: number;
-  rx: number;
-  ry: number;
-  dots: { x: number; y: number }[];
-  portraits: { x: number; y: number; r: number }[];
-};
-
-/**
- * The circle through the four portraits' centres (two rows of two, set
- * symmetrically on its diagonals: the owner, 17 December 2026, in place
- * of the earlier wide ellipse), and the place of each dot: on the line,
- * ORBIT_DOT_GAP clear of its portrait, on the side towards the top (upper
- * portraits) or the foot (lower portraits) of the circle.
- */
-function orbitFor(
-  width: number,
-  height: number,
-  portraits: { x: number; y: number; r: number }[],
-): Orbit | null {
-  const cx = portraits.reduce((sum, { x }) => sum + x, 0) / portraits.length;
-  const cy = portraits.reduce((sum, { y }) => sum + y, 0) / portraits.length;
-  const dx = Math.abs(portraits[0].x - cx);
-  const dy = Math.abs(portraits[0].y - cy);
-  if (!dx || !dy) return null;
-  const rx = Math.hypot(dx, dy);
-  const ry = rx;
-  const dots = portraits.map(({ x, y, r }) => {
-    // Along the line from the portrait's centre towards the ellipse's top
-    // or foot, to the first point clear of the portrait.
-    let t = Math.atan2((y - cy) / ry, (x - cx) / rx);
-    const goal = y < cy ? -Math.PI / 2 : Math.PI / 2;
-    const step = x < cx === y < cy ? 0.002 : -0.002;
-    let at = { x, y };
-    for (let n = 0; n < 2000 && Math.abs(t - goal) > 0.002; n++) {
-      t += step;
-      at = { x: cx + rx * Math.cos(t), y: cy + ry * Math.sin(t) };
-      if (Math.hypot(at.x - x, at.y - y) >= r + ORBIT_DOT_GAP) break;
-    }
-    return at;
-  });
-  return { width, height, cx, cy, rx, ry, dots, portraits };
-}
-
-/**
- * The four pillars: equal circular portraits, each with its name (an H3)
- * and one sentence on what it means here beneath it. In the markup they
- * are one list, in order: Health, Joy, Beauty, Vitality.
- *
- * Wide screens (the Living Circle, about-page.css): the list shares its
- * section's grid, so the portraits stand round the words (Health upper
- * left, Joy upper right, Beauty lower left, Vitality lower right), and
- * one fine ellipse runs through their centres, behind them, with a dot
- * beside each. Narrower screens: two by two, a fine wave beneath each row
- * with a dot exactly under each portrait (the trial collection's arch,
- * archFor), the line running on to both edges of the page.
- *
- * Both lines are drawn in the gallery's own pixels from the measured
- * places of the portraits, and measured again whenever the gallery or its
- * section changes size; which one is drawn follows the layout the styles
- * have chosen (the gallery is a grid only round the circle). They are
- * decoration (hidden from assistive technology). The names and sentences
- * are real text in the list.
- *
- * The portraits are not links: nothing here takes focus. Under a mouse a
- * portrait draws a little closer inside its circle and, on the wave, its
- * dot answers.
- */
-function Pillars({
-  pillars,
-  stageRef,
-}: {
-  pillars: AboutPillar[];
-  stageRef: RefObject<HTMLDivElement | null>;
-}) {
-  const listRef = useRef<HTMLUListElement>(null);
-  const [waves, setWaves] = useState<Wave[]>([]);
-  const [orbit, setOrbit] = useState<Orbit | null>(null);
-  const [active, setActive] = useState<number | null>(null);
-
-  useLayoutEffect(() => {
-    const list = listRef.current;
-    const stage = stageRef.current;
-    if (!list || !stage) return;
-    const section = list.closest<HTMLElement>(".abt-section");
-    const measure = () => {
-      const box = list.getBoundingClientRect();
-      const photos = Array.from(list.querySelectorAll<HTMLElement>(".abt-pillar-photo"));
-      if (!photos.length || !box.width) return;
-      const rects = photos.map((photo) => photo.getBoundingClientRect());
-
-      // Round the circle: one circle, and no waves.
-      if (getComputedStyle(stage).display === "grid" && rects.length === 4) {
-        setWaves([]);
-        setOrbit(
-          orbitFor(
-            box.width,
-            box.height,
-            rects.map((rect) => ({
-              x: rect.left - box.left + rect.width / 2,
-              y: rect.top - box.top + rect.height / 2,
-              r: rect.width / 2,
-            })),
-          ),
-        );
-        return;
-      }
-
-      // Two by two: a wave under each row. The section is the page's full
-      // width: the line runs to its edges.
-      const page = section?.getBoundingClientRect() ?? box;
-      const bleed = {
-        left: Math.max(0, Math.ceil(box.left - page.left)),
-        right: Math.max(0, Math.ceil(page.right - box.right)),
-      };
-      const rows = new Map<number, { index: number; rect: DOMRect }[]>();
-      rects.forEach((rect, index) => {
-        const key = Math.round(rect.top - box.top);
-        rows.set(key, [...(rows.get(key) ?? []), { index, rect }]);
-      });
-      setOrbit(null);
-      setWaves(
-        [...rows.values()].map((row) => {
-          const arch = archFor(
-            box.width,
-            row.map(({ rect }) => rect.left - box.left + rect.width / 2),
-            undefined,
-            bleed,
-          );
-          return {
-            // The dots sit at the arch's apexes (parts[].y).
-            top: row[0].rect.bottom - box.top + DOT_GAP - arch.parts[0].y,
-            bleed,
-            arch,
-            pillars: row.map(({ index }) => index),
-          };
-        }),
-      );
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(list);
-    if (section) observer.observe(section);
-    return () => observer.disconnect();
-  }, [stageRef]);
-
-  /** Where a pillar's dot is on its wave: its row, and how far along
-      (0–1). Its dot arrives as the line reaches it. */
-  const placeOf = (index: number) => {
-    for (let row = 0; row < waves.length; row++) {
-      const at = waves[row].pillars.indexOf(index);
-      if (at >= 0) return { row, at: waves[row].arch.parts[at].at };
-    }
-    return { row: Math.floor(index / 2), at: ((index % 2) + 0.5) / 2 };
-  };
-
-  return (
-    <div className="abt-pillars-stage" ref={stageRef}>
-      <ul className="abt-pillars-list" ref={listRef}>
-        {pillars.map((pillar, index) => {
-          const { row, at } = placeOf(index);
-          const image = pillar.photo?.image;
-          const entry = image ? mediaEntry(image.src) : undefined;
-          return (
-            <li
-              key={pillar.id}
-              className="abt-pillar"
-              style={{ "--i": index, "--row": row, "--at": at.toFixed(3) } as CSSProperties}
-              onPointerEnter={(event) => {
-                if (event.pointerType === "mouse") setActive(index);
-              }}
-              onPointerLeave={() => setActive((current) => (current === index ? null : current))}
-            >
-              <div
-                className="abt-pillar-photo"
-                data-placeholder={image ? undefined : ""}
-                style={
-                  image
-                    ? ({
-                        backgroundColor: mediaColor(image.src),
-                        "--abt-focus": pillar.photo?.focus,
-                      } as CSSProperties)
-                    : undefined
-                }
-              >
-                {/* The name and sentence beneath say what the portrait stands
-                    for: the picture itself is decoration (empty alt), and
-                    no one's identity is described. */}
-                {image ? (
-                  <img
-                    {...responsive(image.src, SIZES.pillar)}
-                    width={entry?.width}
-                    height={entry?.height}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                  />
-                ) : null}
-              </div>
-              <div className="abt-pillar-words">
-                <h3 className="abt-pillar-name">{pillar.name}</h3>
-                {pillar.description ? <p className="abt-pillar-text">{pillar.description}</p> : null}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      {orbit ? (
-        <svg
-          className="abt-orbit"
-          viewBox={`0 0 ${orbit.width} ${orbit.height}`}
-          width={orbit.width}
-          height={orbit.height}
-          aria-hidden="true"
-          focusable="false"
-        >
-          {/* From its left end, over the top: Health, Joy, Vitality, Beauty. */}
-          <path
-            className="abt-orbit-line"
-            pathLength={1}
-            d={
-              `M${orbit.cx - orbit.rx} ${orbit.cy}` +
-              `A${orbit.rx} ${orbit.ry} 0 1 1 ${orbit.cx + orbit.rx} ${orbit.cy}` +
-              `A${orbit.rx} ${orbit.ry} 0 1 1 ${orbit.cx - orbit.rx} ${orbit.cy}`
-            }
-          />
-          {/* One arrowhead midway between each two portraits, all
-              pointing clockwise: Health, Joy, Vitality, Beauty and round
-              again (the owner, 21 December 2026). */}
-          {[-90, 0, 90, 180].map((deg, index) => {
-            const t = (deg * Math.PI) / 180;
-            const x = orbit.cx + orbit.rx * Math.cos(t);
-            const y = orbit.cy + orbit.ry * Math.sin(t);
-            return (
-              <g key={deg} transform={`translate(${x} ${y}) rotate(${deg + 90})`}>
-                <path
-                  className="abt-orbit-dot abt-orbit-arrow"
-                  d="M-3.5 -5L3.5 0L-3.5 5"
-                  style={{ "--i": index } as CSSProperties}
-                />
-              </g>
-            );
-          })}
-        </svg>
-      ) : null}
-      <div className="abt-pillars-waves" aria-hidden="true">
-        {waves.map((wave, row) => (
-          <svg
-            key={wave.pillars.join("-")}
-            className="abt-pillars-wave"
-            viewBox={`${-wave.bleed.left} 0 ${wave.bleed.left + wave.arch.width + wave.bleed.right} ${wave.arch.height}`}
-            width={wave.bleed.left + wave.arch.width + wave.bleed.right}
-            height={wave.arch.height}
-            focusable="false"
-            style={{ top: wave.top, left: -wave.bleed.left, "--row": row } as CSSProperties}
-          >
-            <path className="abt-wave-line" d={wave.arch.path} pathLength={1} />
-            {wave.arch.parts.map((part, at) => (
-              <g
-                key={pillars[wave.pillars[at]].id}
-                data-on={active === wave.pillars[at] || undefined}
-                style={{ "--at": part.at.toFixed(3) } as CSSProperties}
-              >
-                <circle className="abt-wave-halo" cx={part.x} cy={part.y} r={CURVE_HALO} />
-                <circle className="abt-wave-dot" cx={part.x} cy={part.y} r={CURVE_DOT} />
-              </g>
-            ))}
-          </svg>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /**
  * Our story, The Organic Narrative (V1.0, About Us V3.0, 02.02): on wide
  * screens the photographs on the left and the words on the right, set
@@ -720,84 +394,70 @@ function Story() {
 }
 
 /**
- * Philosophy, The Living Circle (V1.0, About Us V3.0, 02.03): one
- * composition on the cream. In the markup, and so for a screen reader
- * and on phones: the words (eyebrow, heading, paragraph) with a KOMO
- * branch beneath them, the four pillars in order (Health, Joy, Beauty,
- * Vitality), then the original KOMO line. Wide
- * screens set the words in the middle of the pillars by grid placement
- * alone (about-page.css): nothing is written twice.
+ * Philosophy: the eyebrow and heading with the four pillars' names (Health,
+ * Joy, Beauty, Vitality) on the left, and one photograph standing for all
+ * four, in an irregular shape, on the right (the owner, 31 December 2026,
+ * in place of the four portraits round a circle). The page's photographs
+ * so run left, right, left. Phones and tablets: the words, then the
+ * photograph.
  *
- * The branch is the site's own KOMO branch motif (Motif), decoration.
- *
- * Three entrances, each once, as it comes into view (useTrialReveal): the
- * words; the pillars from Health to Vitality, then their line and its
- * dots; the closing line (round the circle it follows the pillars' own
- * entrance). With reduced motion, or without the script, everything
- * is simply there.
+ * Two entrances, each once, as it comes into view (useTrialReveal): the
+ * words, and the photograph. With reduced motion, or without the script,
+ * everything is simply there.
  */
 function Philosophy() {
-  const { eyebrow, heading, paragraphs, pillars } = page.philosophy;
+  const { eyebrow, heading, pillars, photo } = page.philosophy;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
-  const pillarsRef = useRef<HTMLDivElement>(null);
+  const mediaRef = useRef<HTMLDivElement>(null);
   useTrialReveal(sectionRef);
-  useTrialReveal(pillarsRef);
+  useTrialReveal(mediaRef);
   return (
     <section ref={sectionRef} className="abt-section abt-philosophy" aria-labelledby={id}>
-      <div className="abt-circle">
-        <div className="abt-copy abt-circle-copy">
-          {eyebrow ? <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p> : null}
+      <div className="abt-rhythm">
+        <div className="abt-copy">
+          <p className="hero-eyebrow abt-eyebrow">{eyebrow}</p>
           <h2 className="abt-title" id={id}>
             {heading}
           </h2>
-          {paragraphs.map((paragraph, index) => (
-            <p key={index} className="abt-body">
-              <Text text={paragraph} />
-            </p>
-          ))}
-          <Motif name="branch" className="abt-circle-branch" />
+          <ul className="abt-pillars">
+            {pillars.map(({ id: key, name }) => (
+              <li key={key}>
+                <h3 className="abt-pillar-name">{name}</h3>
+              </li>
+            ))}
+          </ul>
         </div>
-        <Pillars pillars={pillars} stageRef={pillarsRef} />
+        <div className="abt-rhythm-media" ref={mediaRef}>
+          <Photo photo={photo} sizes={SIZES.philosophy} className="abt-rhythm-photo" />
+        </div>
       </div>
     </section>
   );
 }
 
-/** How far each picture drifts inside its stone as the gallery crosses
-    the screen, in shares of its own height: the arch slowest, the round
-    stone most, as if seen through water at different depths
-    (about-page.css, --abt-drift). */
-const SCIENCE_DEPTHS = { main: 0.022, observation: 0.03, process: 0.036 } as const;
+/** How far the picture drifts inside its shape as it crosses the screen,
+    in shares of its own height (about-page.css, --abt-drift). */
+const SCIENCE_DEPTH = 0.022;
 
 /**
- * At the basin (the owner's copy, 16 December 2026; recomposed 24
- * December 2026: "a relax way for viewers to feel"): three photographs as
- * river stones in the page's own organic frames (the arch of Our story,
- * the pebble of The KOMO approach): the waterfall at the basin in a tall
- * arch on the left; upper right the waterfall massage in a pebble; lower
- * right the head massage in a round stone. No connecting line (the
- * owner, 24 December 2026: "remove connecting line"). Beside them (beneath on phones and
- * tablets) the eyebrow, heading, paragraphs and the Waterfall link.
- * The page's cream turns softly to pale sage behind the stones and back
- * (about-page.css).
+ * At the basin (the owner's copy, 16 December 2026): one photograph in the
+ * page's own organic frame (31 December 2026, the owner: "just 1 image
+ * will do", in place of three): the guest at the basin under the falling
+ * water. Beside it (beneath on phones and tablets) the eyebrow, heading,
+ * paragraphs and the Waterfall link.
  *
- * In the markup: eyebrow, heading, the three photographs in that order,
- * the paragraphs. The photographs are not links and nothing here takes
- * focus.
+ * In the markup: eyebrow, heading, the photograph, the paragraphs. The
+ * photograph is not a link and nothing here takes focus but the link.
  *
- * Motion, all of it slow and none of it looping:
- *   - Entrances, each once, as it comes into view (useTrialReveal): the
- *     words rise; the stones surface one after another, out of a soft
- *     blur, settling as they rise; the paragraphs rise.
- *   - As the page scrolls, each picture drifts inside its stone, the arch
- *     slowest and the round stone most (SCIENCE_DEPTHS), so the three
- *     read as layers seen through water. The stones themselves stay still.
- * With reduced motion, or without the script, everything is simply there
- * and nothing drifts.
+ * Motion, slow and never looping: the words rise and the photograph
+ * surfaces out of a soft blur, once, as each comes into view
+ * (useTrialReveal); as the page scrolls the picture drifts a little inside
+ * its shape. With reduced motion, or without the script, everything is
+ * simply there and nothing drifts.
  */
 function ScalpImaging() {
-  const { eyebrow, heading, paragraphs, link, photos } = page.imaging;
+  const { eyebrow, heading, paragraphs, link, photo } = page.imaging;
   const id = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
@@ -839,25 +499,9 @@ function ScalpImaging() {
       <div className="abt-science-inner">
         <Copy id={id} eyebrow={eyebrow} heading={heading} paragraphs={[]} />
         <div className="abt-science-gallery" ref={galleryRef}>
-          {(["main", "observation", "process"] as const).map((key) => (
-            <div
-              key={key}
-              className={`abt-science-stone abt-science-stone-${key}`}
-              style={{ "--abt-depth": SCIENCE_DEPTHS[key] } as CSSProperties}
-            >
-              <Photo
-                photo={photos[key]}
-                sizes={
-                  key === "main"
-                    ? SIZES.scienceMain
-                    : key === "observation"
-                      ? SIZES.scienceObservation
-                      : SIZES.scienceProcess
-                }
-                className={`abt-science-photo abt-science-${key}`}
-              />
-            </div>
-          ))}
+          <div className="abt-science-stone" style={{ "--abt-depth": SCIENCE_DEPTH } as CSSProperties}>
+            <Photo photo={photo} sizes={SIZES.science} className="abt-science-photo" />
+          </div>
         </div>
         <div className="abt-science-text" ref={textRef}>
           {paragraphs.map((paragraph, index) => (

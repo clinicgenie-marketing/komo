@@ -29,13 +29,14 @@ import { mediaColor, mediaUrl, responsive } from "@/lib/media";
 
 /** Two photographs, one for each section (the owner, 24 December 2026:
     "use only 2 image", laid out as the treatment pages' alternating
-    photograph and words): the scan close up from the side beside "A
-    closer look", the tablet shown to the guest beside "At your
-    appointment". `zoom` enlarges a photograph about `origin` inside its
-    frame. */
+    photograph and words): the scalp report on its screen beside "A closer
+    look", the head massage beside "Make yourself comfortable" (the owner,
+    31 December 2026). The massage is an upright photograph: its frame
+    holds the guest's face and both hands. `zoom` enlarges a photograph
+    about `origin` inside its frame. */
 const NOTES_PHOTOS = {
-  scalp: { photo: images.journey.scanning, zoom: 1.35, origin: "44% 34%", focus: "44% 40%" },
-  visit: { photo: images.journey.imaging, zoom: 1, origin: "50% 40%", focus: "56% 45%" },
+  scalp: { photo: images.homeNotes.report, zoom: 1, origin: "50% 50%", focus: "100% 50%" },
+  visit: { photo: images.homeNotes.massage, zoom: 1, origin: "50% 50%", focus: "50% 76%" },
 } as const;
 
 /** The photographs' widths: half the page on wide screens, the column on

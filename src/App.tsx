@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { LazyMotion, domAnimation } from "motion/react";
-import { Hero } from "@/sections/Hero";
+import { HeroBanner } from "@/sections/HeroBanner";
 import { Concerns } from "@/sections/Concerns";
 import { SessionsAndRange } from "@/sections/SessionsAndRange";
 import { CareJourney } from "@/sections/CareJourney";
@@ -56,7 +56,7 @@ export default function App() {
           content/home.ts. The guide's new sections are on the English site
           only. */}
       <main id="main">
-        <Hero />
+        <HeroBanner />
         {/* The Orchard listing, KOMO in six markets, Choose your first visit
             and the first visit terms: the hero's "Compare first visits"
             lands here. */}

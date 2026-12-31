@@ -43,10 +43,8 @@ export const home = {
   hero: {
     h1: "Professional Scalp & Hair Wellness in Singapore",
     title: "Integrative Care for Your Scalp & Hair",
-    // Head office's paragraph, its first and last sentences only (the
-    // owner, 24 December 2026: "so long"). The whole paragraph is on the
-    // About page (src/content/aboutPage.ts).
-    lead: "At KOMO, we believe beauty and confidence start at the roots. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.",
+    // Head office's paragraph, whole (second round, 31 December 2026).
+    lead: "At KOMO, we believe beauty and confidence start at the roots. Through integration of AI Scalp & Hair Analysis, herbal science, and standardized experience, we nurture the scalp to restore balance and bring out your personal glow. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.",
     primary: { label: "Explore first visit treatments", href: "#orchard-trials" },
     /** Beside the button (the owner's content check, 24 December 2026). */
     price: "First visits from S$58",
@@ -80,7 +78,7 @@ export const home = {
     intro: "A little time to unwind, a closer look at your scalp or some attention to dry ends. Choose where you’d like to begin.",
     cards: {
       waterfall: {
-        nameLines: isZh ? ["芳香瀑布", "舒缓头皮SPA"] : ["Aromatic Waterfall", "Relaxing Scalp SPA"],
+        nameLines: isZh ? ["香薰瀑布", "放松"] : ["Aromatic Waterfall", "Relaxing Scalp SPA"],
         description: "Close your eyes as warm water flows over your scalp. Gentle steam follows, then a slow head massage once your hair is dry.",
         action: "View Aromatic Waterfall Relaxing Scalp SPA",
       },
@@ -91,7 +89,7 @@ export const home = {
         action: "View Advanced Scalp Care",
       },
       "moisturising-cuticle": {
-        nameLines: ["Moisturising Cuticle", "Hair Care"],
+        nameLines: ["Moisturising Cuticle", isZh ? "养发" : "Hair Care"],
         description:
           "If your brush catches at the ends, we’ll work a moisturising treatment through your lengths and follow with warm steam.",
         action: "View Moisturising Cuticle Hair Care",
@@ -101,7 +99,7 @@ export const home = {
         grey it out in builds until it is published. */
     terms: {
       heading: "First visit terms",
-      text: "New to KOMO Singapore? Choose one first visit offer. Your consultation and AI Scalp & Hair Analysis are included. Appointments are subject to availability.",
+      text: "New to KOMO Singapore? Choose one first-visit offer. Your consultation and AI Scalp & Hair Analysis are included. Appointments are subject to availability.",
       link: { label: "View first visit terms", href: "/booking-terms/" },
     },
   },
@@ -120,7 +118,7 @@ export const home = {
 
   closerLook: {
     heading: "A closer look at your scalp",
-    body: "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. The image cannot provide a medical diagnosis.",
+    body: "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. This image is for reference only.",
   },
 
   appointment: {

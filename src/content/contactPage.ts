@@ -21,8 +21,8 @@ export const contactPage = {
   h1: "Talk to KOMO",
   intro: {
     heading: "Say hello",
-    lead: "Ready to visit, have a question, or not sure where to begin? Tell us which outlet suits you and what’s on your mind, and your outlet will write back.",
-    body: "Your appointment is set once the outlet confirms your service, date and time with you.",
+    lead: "Ready to visit, have a question, or not sure where to begin? Tell us which store suits you and what’s on your mind, and your store will write back.",
+    body: "Your appointment is set once the store confirms your service, date and time with you.",
     action: { label: "Request a visit", href: "#visit-form" },
     secondary: { label: "What to expect on your first visit", href: "/first-visit/" },
     // The Holland Village reception.
@@ -35,7 +35,7 @@ export const contactPage = {
     // The booking form (the owner, 28 December 2026): the visitor's five
     // details, then the outlet, treatment, date and time MASE needs.
     heading: "Tell us about your visit",
-    lead: "Choose your studio and treatment, then a date and time that suit you. A question about your scalp or hair is welcome too.",
+    lead: "Choose your store and treatment, then a date and time that suit you. A question about your scalp or hair is welcome too.",
     /** Beside each required field's label, and its key above the fields. */
     requiredMark: "*",
     requiredNote: "* Required",
@@ -58,6 +58,8 @@ export const contactPage = {
       phone: {
         label: "Phone",
         placeholder: "Please enter your phone number",
+        // Required since 29 December 2026: MASE books no visit without one.
+        error: "Enter a phone number the store can reach you on.",
         invalid: "Check the phone number.",
       },
       message: { label: "Message", placeholder: "Please enter your message" },
@@ -65,7 +67,7 @@ export const contactPage = {
     /** What MASE (BOKA) needs to book a visit, after the visitor's
         details. */
     booking: {
-      outlet: { label: "Outlet", placeholder: "Please choose an outlet", error: "Choose an outlet." },
+      outlet: { label: "Store", placeholder: "Please choose a store", error: "Choose a store." },
       session: {
         label: "Treatment",
         placeholder: "Please choose a treatment",
@@ -90,20 +92,20 @@ export const contactPage = {
       time: {
         label: "Time",
         error: "Choose a time.",
-        waiting: "Choose an outlet, a treatment and a date to see the times.",
+        waiting: "Choose a store, a treatment and a date to see the times.",
         loading: "Finding free times",
         none: "No times left on this day. Please choose another date.",
         failed: "We could not load the times just now. Please try again, or WhatsApp us.",
         /** Under the times while they are the opening hours, not MASE's
             free times (until MASE is connected; the owner, 22 December
             2026). */
-        hours: "These times follow the outlet’s opening hours. The outlet will confirm availability with you.",
+        hours: "These times follow the store’s opening hours. The store will confirm availability with you.",
       },
       minutes: "min",
     },
     submit: "Send visit request",
     /** Under the button: sending is a request, never a reserved time. */
-    note: "We’ll be in touch to confirm your studio, treatment, date and time. Your appointment is booked once you receive that confirmation.",
+    note: "We’ll be in touch to confirm your store, treatment, date and time. Your appointment is booked once you receive that confirmation.",
     privacyLead: "How we use your details:",
     privacy: { label: "Privacy Policy", href: "/privacy/" },
     errorSummary: "Please check the highlighted fields.",
@@ -120,7 +122,7 @@ export const contactPage = {
       localTag: "Local preview: nothing was sent",
       /** When MASE has made the appointment. */
       bookedHeading: "Your appointment is booked",
-      bookedBody: "See you at KOMO. If anything changes, the outlet will be in touch.",
+      bookedBody: "See you at KOMO. If anything changes, the store will be in touch.",
       heading: "We have your visit request",
       body: "KOMO will write back to arrange your visit with you. Until then, this is not yet a confirmed appointment.",
       summary: "Your request",
@@ -133,7 +135,7 @@ export const contactPage = {
       // opens on every page (src/content/contact.ts). Set `pending: true` to
       // show it without a link again.
       whatsapp: { label: "WhatsApp us", href: "https://wa.me/6580877376", pending: false },
-      call: { label: "Find an outlet to call", href: "/locations/" },
+      call: { label: "Find a store to call", href: "/locations/" },
     },
   },
 };
@@ -195,21 +197,21 @@ const guideCopy = {
     },
     {
       heading: "Have a question?",
-      body: "Tell us which service or outlet you’re considering.",
+      body: "Tell us which service or store you’re considering.",
       link: chat,
     },
     {
       heading: "How do I know my visit is confirmed?",
-      body: "Check your booking confirmation for the outlet, date and time. If it hasn’t arrived, contact the outlet before making another booking.",
+      body: "Check your booking confirmation for the store, date and time. If it hasn’t arrived, contact the store before making another booking.",
     },
     {
       heading: "Need to change a visit?",
-      body: "Contact the outlet shown on your confirmation.",
-      link: { label: "View outlet contacts", href: "/locations/" },
+      body: "Contact the store shown on your confirmation.",
+      link: { label: "View store contacts", href: "/locations/" },
     },
     {
       heading: "Booking page won’t open?",
-      body: "Message the team with your preferred outlet and treatment.",
+      body: "Message the team with your preferred store and treatment.",
       link: chat,
     },
   ] as { heading: string; body: string; link?: ContactGuideLink }[],

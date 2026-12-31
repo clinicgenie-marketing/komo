@@ -1,19 +1,40 @@
-/* HEAD OFFICE'S VISUAL ROUND (review "新加坡新建官网优化意见", 24 December
-   2026). One place for what the review takes away, so each can be brought
-   back by deleting its rule here; the components are unchanged.
+/* HEAD OFFICE'S VISUAL ROUNDS (review "新加坡新建官网优化意见", 24 December
+   2026, and the second feedback "新加坡官网二次反馈", 31 December 2026: "strictly
+   follow"). One place for what the reviews take away and for the two
+   backgrounds they allow, so each can be brought back by deleting its rule
+   here; the components are unchanged.
 
-   Put back since, on the decision of the owner's boss (24 December 2026):
-   the leaves, the water ripple and the footer's "Powered by Clinic Genie".
-   Still removed: the wavy decorative lines and their dots.
+   The site with its leaves, ripple and dark green sections is kept whole in
+   the backup of 31 December 2026 (branch snapshot/2026-12-31-before-round-2).
 
-   KEPT on purpose, because they do a job: the selected tab's underline
-   (.outlet-tab-line), the photo strip's countdown (.outlet-thumb-line) and
-   the care steps' progress line (.care-step-line). */
+   KEPT, because they do a job: the selected tab's underline
+   (.outlet-tab-line), the photo strip's countdown (.outlet-thumb-line), the
+   care steps' progress line (.care-step-line) and the arrows on links and
+   on the photo galleries' keys. */
 
-/* ---- 7. The leaves are BACK (the owner's boss, 24 December 2026): the
-   rule that hid every leaf drawing, leaf ground and fern was removed. ---- */
+/* ---- 10. No leaves: every leaf drawing, leaf ground and fern. (Leaves
+   inside photographs go with the new photographs. The one exception is the
+   small leaf before About's four points: the owner, 31 December 2026.) ---- */
+.motif,
+.leaf-ground,
+[class*="-fern"],
+.concerns-grounds,
+.concerns-botanical,
+.fvc-botanical,
+.abt-hero-leaf,
+.abt-story-leaf,
+.fvo-leaf,
+.fvp-notes-leaf,
+.fvp-request-leaves,
+.tt-lens-ground,
+.tt-visit-leaf,
+.handover-branch,
+.handover-branch-glow,
+.uc-line-branch,
+.ritual-branch,
 
-/* ---- 5. No decorative lines: the wavy lines and their dots. ---- */
+/* ---- 7. No decorative lines: the wavy lines, their dots, About's circle
+   and its arrows. ---- */
 .trials-arch,
 .cnav-line,
 .cnav-marker,
@@ -23,17 +44,15 @@
 .dg-rule,
 .qs-line,
 .qs-rule,
-/* .abt-orbit is BACK (the owner, 28 December 2026): About's circle with its
-   arrows says the four turn into one another; it is not decoration. */
-.abt-pillars-waves,
-.abt-wave-line,
 .harmony-wave,
-.wave-corner {
+.wave-corner,
+
+/* ---- 13. No water ripple (also off in src/lib/waterRipple.ts). ---- */
+.ritual-water,
+.trials-water,
+.ritual-ripples {
   display: none !important;
 }
-
-/* ---- 10.1 The water ripple is BACK too (same decision): switched on
-   again in src/lib/waterRipple.ts. ---- */
 
 /* "What have you noticed lately?": with the line and dots gone the names
    are plain text tabs, the selected one underlined. */
@@ -49,4 +68,172 @@
 
 .cnav .cnav-item[aria-selected="true"] .cnav-name {
   border-bottom-color: currentColor;
+}
+
+/* ---- 9. Backgrounds: KOMO green #D5DCC8 or cream #FDF8EE, flat. The
+   sections that stood on the dark leafy green (the first visit offers)
+   take KOMO green, with forest and earth words and the site's own button. The closing invitation is the footer's green
+   (below). ---- */
+html[data-palette="ivory"][data-colours="komo8"]
+  :is(.trials, .trials-stage, .fvp-selector, .fvc--ground):not(#_) {
+  background: var(--komo-pale-green);
+}
+
+html[data-palette="ivory"][data-colours="komo8"]
+  :is(.trials, .fvp-selector):not(#_) {
+  --body-text: var(--komo-earth);
+  --btn-fill: var(--komo-olive);
+  --btn-focus: var(--komo-earth);
+  --btn-ink: var(--komo-cream);
+  --btn-water: var(--komo-forest);
+  --cream: var(--komo-forest);
+  --eyebrow-ink: var(--komo-forest);
+  --h2-ink: var(--komo-forest);
+  --soft-cream: var(--komo-forest);
+  --trials-ink: var(--komo-forest);
+  --trials-line: var(--komo-olive);
+  --trials-quiet: var(--komo-earth);
+  color: var(--komo-earth);
+}
+
+/* The closing invitation and the footer are one green (the owner, 31
+   December 2026: "use the darker green instead of 2 different colour"):
+   cream words, the button in cream. */
+html[data-palette="ivory"][data-colours="komo8"] .ritual:not(#_) {
+  --body-text: var(--komo-cream);
+  --btn-fill: var(--komo-cream);
+  --btn-focus: var(--komo-cream);
+  --btn-ink: var(--komo-forest);
+  --btn-water: var(--komo-pale-green);
+  --cream: var(--komo-cream);
+  --eyebrow-ink: var(--komo-cream);
+  --h2-ink: var(--komo-cream);
+  --ritual-foot: var(--komo-olive);
+  --ritual-mist: var(--komo-cream);
+  --soft-cream: var(--komo-cream);
+  background: var(--komo-olive);
+  color: var(--komo-cream);
+}
+
+/* First Visit's How do I arrange my first visit? box: the darkest green (the
+   owner, 31 December 2026), as The KOMO experience's words; cream words, the
+   button in cream. Its paragraph's lines are evened out, and its photograph
+   sits low, on the guest's face and the hands. */
+html[data-palette="ivory"][data-colours="komo8"] .fvp-notes .photo-beside:not(#_) {
+  --body-text: var(--komo-cream);
+  --btn-fill: var(--komo-cream);
+  --btn-focus: var(--komo-cream);
+  --btn-ink: var(--komo-forest);
+  --btn-water: var(--komo-pale-green);
+  --cream: var(--komo-cream);
+  --h2-ink: var(--komo-cream);
+  --soft-cream: var(--komo-cream);
+  background: var(--komo-forest);
+  color: var(--komo-cream);
+}
+
+.fvp-notes .photo-beside-lead {
+  text-wrap: balance;
+}
+
+.fvp-notes .photo-beside-photo {
+  object-position: 50% 85%;
+}
+
+/* First Visit: Find your KOMO and Before your first visit stand together on
+   the kit's white (the owner, 31 December 2026). With the leaves gone the
+   phones no longer need the room that was left for them. */
+html[data-palette="ivory"][data-colours="komo8"] .fvp :is(.fvp-find, .fvc--botanical):not(#_) {
+  background: #ffffff;
+}
+
+/* The curve over the store photograph's top edge takes the same white. */
+html[data-palette="ivory"][data-colours="komo8"] .fvp .fvp-find .outlet-curve:not(#_) {
+  background: #ffffff;
+}
+
+.fvp .fvc--botanical.fvc--botanical {
+  padding-top: clamp(56px, 10svh, 120px);
+}
+
+/* The dark veils that lay behind the words. */
+.trials::after,
+.fvp .fvp-selector::before,
+.ritual-veil {
+  display: none !important;
+}
+
+/* The treatment pages' comparison and its questions stood on deep green
+   too: KOMO green, their inks turned back from cream. */
+html[data-palette="ivory"][data-colours="komo8"]
+  :is(.tt--signature, .tt--advanced, .tt--waterfall, .tt--moisturising-cuticle)
+  :is(.tt-choose, .tt-choose + .tt-answers--questions):not(#_) {
+  --accent-eucalyptus: var(--komo-forest);
+  --body-text: var(--komo-earth);
+  --btn-fill: var(--komo-olive);
+  --btn-ink: var(--komo-cream);
+  --color-muted: var(--komo-cream);
+  --cream: var(--komo-cream);
+  --eyebrow-ink: var(--komo-forest);
+  --faqa-rule: rgb(from var(--komo-forest) r g b / 0.25);
+  --green: var(--komo-forest);
+  --h2-ink: var(--komo-forest);
+  --h3-ink: var(--komo-forest);
+  --water-ritual: var(--komo-forest);
+  background: var(--komo-pale-green);
+  color: var(--komo-earth);
+}
+
+html[data-palette="ivory"][data-colours="komo8"]
+  :is(.tt-choose, .tt-choose + .tt-answers--questions):not(#_)
+  .faqa-link {
+  color: var(--komo-forest);
+  text-decoration-color: currentColor;
+}
+
+html[data-palette="ivory"][data-colours="komo8"] .tt-choose:not(#_) .arrange-button {
+  --sweep: var(--komo-forest);
+  color: var(--komo-cream);
+}
+
+/* In-between tints (a paler green, a warm beige) become one of the two. */
+html[data-palette="ivory"][data-colours="komo8"] :is(.press-panel, .tc-glance, .abt-science):not(#_) {
+  --eyebrow-ink: var(--komo-forest);
+  --h2-ink: var(--komo-forest);
+  background: var(--komo-pale-green);
+}
+
+html[data-palette="ivory"][data-colours="komo8"] .care:not(#_) {
+  --care-foot: var(--komo-cream);
+  --care-top: var(--komo-cream);
+}
+
+/* The footer: the mid green of head office's own footer (their page 4),
+   with cream words (4.9:1). */
+html[data-palette="ivory"][data-colours="komo8"] .site-footer:not(#_) {
+  background: var(--komo-olive);
+  color: var(--komo-cream);
+  --footer-ink: var(--komo-cream);
+}
+
+.site-footer :is(.footer-group a, .footer-legal a, .footer-rights, .footer-maker) {
+  opacity: 1;
+}
+
+/* The small labels and the unselected concerns at full strength: at part
+   strength they were under the readable minimum on the flat cream. */
+.hero-eyebrow:not(#_),
+.footer-base :is(.footer-copyright, .footer-rights, .footer-maker) {
+  opacity: 1;
+}
+
+/* The homepage concerns' foot faded to a beige. */
+html[data-palette="ivory"][data-colours="komo8"] :is(.concerns, .concerns-ivory):not(#_) {
+  --concerns-foot: var(--komo-cream);
+}
+
+/* The footer's edge now shows (it carried on the closing section's
+   picture): room between it and the first headings. */
+.site-footer:not(#_) .footer-inner.footer-inner {
+  padding-top: clamp(40px, 6svh, 64px);
 }

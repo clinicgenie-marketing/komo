@@ -64,13 +64,6 @@ export type AboutText = string | (string | AboutLink)[];
 export type AboutPillar = {
   id: string;
   name: string;
-  /** One sentence on what the pillar means at KOMO (V2.0's proposed
-      wording: not an official KOMO definition, and not a claim of
-      benefit). */
-  description: string;
-  /** Its portrait, drawn as a circle. `null` until the approved portrait
-      is in the project: a plain tonal circle stands in its place. */
-  photo: AboutPhoto | null;
 };
 
 export const aboutPage = {
@@ -93,16 +86,13 @@ export const aboutPage = {
     lead: [
       "At KOMO, we believe beauty and confidence start at the roots. Through integration of AI Scalp & Hair Analysis, herbal science, and standardized experience, we nurture the scalp to restore balance and bring out your personal glow. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.",
     ],
-    // The consultant beside a guest as she writes. Wide screens show the
-    // whole width as a panorama (2.4:1; a little is cropped above and
-    // below, the faces kept); phones a 4:3 crop that holds both faces and
-    // the tablet between them.
     photo: {
-      // The owner's photograph of 21 December 2026: a therapist drying a
-      // guest's hair before the round mirror.
+      // The owner's photograph of 31 December 2026: the Orchard store.
+      // Wide screens show its whole width, the KOMO sign clear of the
+      // curve; phones the right two thirds, with the sign and the desk.
       image: images.aboutHero,
-      focus: "50% 34%",
-      mobileFocus: "55% 40%",
+      focus: "50% 0%",
+      mobileFocus: "90% 0%",
     } as AboutPhoto,
   },
 
@@ -149,50 +139,16 @@ export const aboutPage = {
     eyebrow: "KOMO Philosophy",
     heading: "A balanced rhythm of life begins from the scalp",
     // Head office's unified wording (24 December 2026): no paragraph.
-    paragraphs: [] as string[],
-    /**
-     * The four pillars, in this order (The Living Circle V1.0: Health
-     * upper left, Joy upper right, Beauty lower left, Vitality lower
-     * right): Health (a woman of East Asian and European heritage,
-     * freckles, loosely tied auburn hair), Joy (a blonde woman, laughing,
-     * cream knitwear), Beauty (a brunette woman, long loose waves,
-     * champagne blouse) and Vitality (a Korean man, dark textured hair,
-     * cream knitwear).
-     *
-     * The portraits are the owner's (11 December 2026): one frame of each
-     * person's studio sheet (src/content/images.ts, `images.about`). With
-     * `photo: null` a pillar shows a plain tonal circle instead.
-     */
+    /** The four pillars, in this order. */
     pillars: [
-      {
-        id: "health",
-        name: "Health",
-        description:
-          "",
-        photo: { image: images.about.pillarHealth },
-      },
-      {
-        id: "joy",
-        name: "Joy",
-        description:
-          "",
-        photo: { image: images.about.pillarJoy },
-      },
-      {
-        id: "beauty",
-        name: "Beauty",
-        description:
-          "",
-        photo: { image: images.about.pillarBeauty },
-      },
-      {
-        id: "vitality",
-        name: "Vitality",
-        description:
-          "",
-        photo: { image: images.about.pillarVitality },
-      },
+      { id: "health", name: "Health" },
+      { id: "joy", name: "Joy" },
+      { id: "beauty", name: "Beauty" },
+      { id: "vitality", name: "Vitality" },
     ] as AboutPillar[],
+    // One photograph for all four (the owner, 31 December 2026). It is
+    // 0.57:1; the shape shows a 5:6 crop with the profile and the hair.
+    photo: { image: images.aboutPhilosophy, focus: "50% 24%" } as AboutPhoto,
     // The closing line "Where Science Meets Refinement" was removed here
     // (the owner, 17 December 2026); the footer keeps it.
   },
@@ -235,20 +191,16 @@ export const aboutPage = {
     ] as AboutStep[],
     note: "AI Scalp & Hair Analysis guides cosmetic care. It cannot diagnose a medical condition.",
     link: { label: "Explore our treatments", href: "/treatments/" } as AboutLink,
-    // The Intimate Ritual (V1.0, About Us V3.0, 02.04): the therapist's
-    // hands in a guest's lathered hair at the basin. The photograph is a
-    // wide one (2.19:1); the shape shows a 7:8 crop of its middle that
-    // keeps the guest's face and hair, the basin, and the therapist with
-    // both hands. The guest's shoulders and the trolley of bottles are
-    // outside it.
-    photo: { image: images.journey.cleansing, focus: "61.4% 50%" } as AboutPhoto,
+    // The specialist applying scalp care at the basin (31 December 2026).
+    // The photograph is a wide one (1.78:1); the shape shows a 7:8 crop
+    // that keeps the bottle, the guest's parting, and the specialist.
+    photo: { image: images.aboutWhy, focus: "72% 50%" } as AboutPhoto,
   },
 
   /**
    * At the basin (copy from the owner, 16 December 2026), in the place of
-   * Understanding scalp images: the eyebrow and heading centred, the
-   * three-photograph composition of The Science of Care, now of the
-   * Waterfall head spa and the basin, then the words and a link to the
+   * Understanding scalp images: the eyebrow and heading, one
+   * photograph of the waterfall massage, then the words and a link to the
    * Waterfall page (About.tsx, ScalpImaging).
    */
   imaging: {
@@ -263,22 +215,9 @@ export const aboutPage = {
       label: "Explore Aromatic Waterfall Relaxing Scalp SPA",
       href: "/treatments/head-spa/waterfall/",
     } as AboutLink,
-    // Approved photographs the site already uses, each with this page's
-    // crop. The files are not changed.
-    photos: {
-      // The large photograph: warm water falling from the waterfall head
-      // onto a guest's curls at the basin (the Waterfall page's hero),
-      // cropped to a tall arch about her face and the falling water.
-      main: { image: images.sessions.waterfall, focus: "64% 50%" } as AboutPhoto,
-      // Upper right (the owner, 24 December 2026): the waterfall massage,
-      // the water head over her curls and the therapist's white device.
-      observation: {
-        image: images.steps.waterfall.waterfall,
-        focus: "58% 40%",
-      } as AboutPhoto,
-      // The massage that follows: a therapist at the guest's hairline.
-      process: { image: images.basin.massage, focus: "50% 50%" } as AboutPhoto,
-    },
+    // The official photograph, graded, from the owner (31 December 2026):
+    // the falling water, the massager and the KOMO eye mask in one picture.
+    photo: { image: images.sessions.trialWaterfall, focus: "50% 45%" } as AboutPhoto,
   },
 
   /**

@@ -48,11 +48,11 @@ export type KomoPlace = {
 
 export const komoWorld = {
   heading: "KOMO around the world",
-  lead: "Singapore is home to KOMO’s global headquarters. You’ll also find our studios in Malaysia, Thailand, Vietnam, Indonesia and Brazil.",
+  lead: "Singapore is home to KOMO’s global headquarters. You’ll also find our stores in Malaysia, Thailand, Vietnam, Indonesia and Brazil.",
   hq: "Global headquarters",
-  /** "{n}" is the number of studios open; "{n}" in `soonCount` those to come. */
-  outlet: "{n} studio open",
-  outlets: "{n} studios open",
+  /** "{n}" is the number of stores open; "{n}" in `soonCount` those to come. */
+  outlet: "{n} store open",
+  outlets: "{n} stores open",
   soonCount: ", {n} coming soon",
   soon: "Opening soon",
   linksHeading: "Find KOMO online",
@@ -67,7 +67,7 @@ export const komoWorld = {
     links: "All links",
   } satisfies Record<KomoLink["kind"], string>,
   /** Beneath the panel: when the details were gathered, and from where. */
-  asOf: "Opening hours and studio details can change. Check with the studio before travelling.",
+  asOf: "Opening hours and store details can change. Check with the store before travelling.",
   places: [
     {
       id: "singapore",

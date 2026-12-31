@@ -10,13 +10,21 @@ export default {
     footerNav: "页脚导航",
     legalNav: "法律信息",
     backToTop: "返回顶部",
+    banner: {
+      role: "轮播",
+      slide: "第 {n} 张，共 {count} 张",
+      previous: "上一张",
+      next: "下一张",
+      pause: "暂停轮播",
+      play: "播放轮播",
+    },
     firstVisitPrice: "首次体验",
     rated: "{n} 分",
     soundOn: "瀑布水声已开启",
     soundOff: "瀑布水声已关闭",
     careJourney: {
       eyebrow: "KOMO 护理体验",
-      title: "从了解头皮到完成护理",
+      title: "您的专属头皮护理流程",
       lead: "从您到店的那一刻起，用心照护。",
     },
     ritual: {

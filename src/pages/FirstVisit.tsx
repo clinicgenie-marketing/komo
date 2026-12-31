@@ -407,7 +407,7 @@ function GuideFirstVisit({ guide }: { guide: Guide }) {
         {/* The first visit offers exactly as the homepage shows them (the
             owner, 28 December 2026: "follow main page for the other pages
             for this section ... consistency"): src/sections/OrchardTrials.tsx. */}
-        <OrchardTrials closing={false} proof={false} anchor={SELECTOR_ID} />
+        <OrchardTrials closing={false} proof={false} terms={false} anchor={SELECTOR_ID} />
 
         {/* What guests say: the homepage's reviews by outlet, in place of
             the Orchard rating (the owner, 21 December 2026). */}

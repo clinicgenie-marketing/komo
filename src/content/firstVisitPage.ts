@@ -162,19 +162,19 @@ export const firstVisitPage = {
     art: {
       eyebrow: "Your first visit",
       title: "The KOMO Ritual",
-      place: "KOMO Outlets",
+      place: "KOMO Stores",
       tag: "Voucher preview",
       note: "Illustrative only",
     },
     heading: "How does the first visit voucher work?",
-    body: "Choose your preferred treatment, save your trial voucher reference and request a visit to a KOMO outlet. Our team will confirm your treatment, date and time.",
+    body: "Choose your preferred treatment, save your trial voucher reference and request a visit to a KOMO store. Our team will confirm your treatment, date and time.",
     action: "Find my voucher",
     // NOT IN P002: the preview card's labels (see the note at the top).
     card: {
       tag: "Preview only",
       eyebrow: "KOMO · First visit voucher",
       // Every outlet, not one (the owner, 9 December 2026).
-      at: "KOMO Outlets",
+      at: "KOMO Stores",
       // Which they are, on the same line (the owner, 10 December 2026).
       // Open outlets only: the coming-soon notice is the Locations page's
       // alone (field guide; review of 19 December 2026).
@@ -203,7 +203,7 @@ export const firstVisitPage = {
       {
         question: "How much time should I set aside?",
         answer:
-          "Allow 60 minutes for the Advanced session, 50 for Waterfall or 65 for Moisturising Cuticle Hair Care. Ask your outlet about the full appointment time when arranging your visit.",
+          "Allow 60 minutes for the Advanced session, 50 for Waterfall or 65 for Moisturising Cuticle Hair Care. Ask your store about the full appointment time when arranging your visit.",
       },
       // "Where can I use my voucher?" is gone: it named Great World City,
       // which is not open (Phase 1 field guide, 18 December 2026).
@@ -218,7 +218,7 @@ export const firstVisitPage = {
     eyebrow: "Your Ritual Awaits",
     heading: ["Already know your choice?"],
     body: [
-      "Request a visit and tell us which trial you’d like. Your outlet will confirm your treatment, date and time.",
+      "Request a visit and tell us which trial you’d like. Your store will confirm your treatment, date and time.",
     ],
     cta: { label: "Request a visit", href: "/contact/#visit-form" },
     link: { label: "Compare the trials", href: `#${SELECTOR_ID}` },
@@ -378,7 +378,7 @@ const guideCopy = {
       // NOT THE GUIDE'S FIRST SENTENCE ("Open KOMO’s booking system."):
       // there is no booking system yet; the visit request takes its place.
       body: [
-        "Send us your preferred studio, treatment and time. If you’re still choosing, tell us what you’d like from your visit. Your appointment is booked once we confirm your treatment, studio, date and time.",
+        "Send us your preferred store, treatment and time. If you’re still choosing, tell us what you’d like from your visit. Your appointment is booked once we confirm your treatment, store, date and time.",
       ],
       photo: images.firstVisitBooking,
       action: { label: "Request a visit", href: "/contact/#visit-form" },

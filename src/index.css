@@ -9462,15 +9462,13 @@ html[data-closing] .site-footer.site-footer {
 
 /* ===========================================================================
  * 05 Your KOMO Care Journey (CareJourney.tsx): the heading; one
- * photograph across the whole screen, which changes with the stage; and a
- * rail of the six stages, each with its number and a fine line. The open
- * stage shows its words. On desktop the section is held on screen while
- * the scroll moves through the six stages (the scroll lock, below), and the
- * open stage's line fills with that scroll. No timer.
+ * upright photograph beside the steps, which changes with them. The open
+ * step shows its words. The section is held on screen while the scroll
+ * moves through the six steps (the scroll lock, below), and the open step's
+ * line fills with that scroll. No timer.
  *
- * The rules up to "Desktop" are the stacked composition (phones, tablets):
- * the photograph first, the rail beneath it. On desktop the rail lies
- * inside the photograph, over its left, on a pane of linen glass.
+ * The rules up to "Two columns" are the stacked composition (phones): the
+ * heading, the photograph, then the rail.
  * ======================================================================== */
 .care {
   /* The colours of its neighbours: the products' backdrop above, Visit
@@ -9478,23 +9476,32 @@ html[data-closing] .site-footer.site-footer {
   --care-top: var(--warm-ivory);
   --care-foot: var(--warm-ivory);
   --care-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --care-radius: 24px;
-  /* Where the page's content begins (the photograph runs past it to the
-     screen's edges; what lies on it lines up with the heading). */
-  --care-edge: max(var(--pad), calc(50vw - 620px));
-  /* The full-width photograph is 100vw, which counts the scrollbar. */
-  overflow-x: clip;
   /* The cream beige of the product list above, all the way down, easing
      into Visit KOMO's own colour at the foot: no green, no hard edges. */
   background: linear-gradient(var(--care-top) 0, var(--care-top) 68%, var(--care-foot) 100%);
   color: var(--green);
-  padding: clamp(64px, 11vh, 120px) var(--pad) clamp(64px, 10vh, 112px);
   position: relative;
 }
 
+/* The words' side stands on the darkest KOMO green, in cream; the photograph
+   fills its own side to the edges (the owner, 31 December 2026: "another
+   background colour for the texts side, the images to be full height of the
+   section", "change the background to the darkest green", #263f31). */
 .care-view {
-  margin: 0 auto;
-  max-width: 1240px;
+  --care-ink: var(--komo-cream, #fdf8ee);
+  --eyebrow-ink: var(--care-ink);
+  --h2-ink: var(--care-ink);
+  background: var(--komo-forest, #263f31);
+  padding-block: clamp(48px, 9vh, 80px);
+}
+
+#main .care-view
+  :is(.care-eyebrow, .care-heading, .care-step-number, .care-step-title, .care-step-button, .care-body) {
+  color: var(--care-ink);
+}
+
+.care-view :is(.care-head, .care-rail) {
+  padding-inline: var(--pad);
 }
 
 /* Eyebrow and heading: set from the left, above the rail. */
@@ -9534,17 +9541,13 @@ html[data-closing] .site-footer.site-footer {
   order: -2;
 }
 
-/* One frame, edge to edge of the screen, out of the composition's margins:
-   no corners. The photographs lie in it; the count sits on its lower
-   edge. */
+/* One frame, edge to edge; the photographs lie in it. */
 .care-figure {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   isolation: isolate;
-  margin-left: calc(50% - 50vw);
   order: -1;
   overflow: hidden;
   position: relative;
-  width: 100vw;
 }
 
 .care-photos {
@@ -9558,7 +9561,6 @@ html[data-closing] .site-footer.site-footer {
   height: 100%;
   inset: 0;
   object-fit: cover;
-  object-position: var(--care-focus-stacked, 50% 50%);
   opacity: 0;
   position: absolute;
   transition: opacity 0s linear 0.6s;
@@ -9569,32 +9571,6 @@ html[data-closing] .site-footer.site-footer {
   opacity: 1;
   transition: opacity 0.6s ease;
   z-index: 1;
-}
-
-/* Linen glass, of the product cards' family (.range-card). */
-.care-chip {
-  -webkit-backdrop-filter: blur(14px) saturate(130%);
-  backdrop-filter: blur(14px) saturate(130%);
-  background: rgb(from var(--soft-cream, #faf5eb) r g b / 0.72);
-  border: 1px solid rgb(255 255 255 / 0.5);
-  bottom: clamp(12px, 1.6vw, 20px);
-  color: var(--green);
-  position: absolute;
-  z-index: 2;
-}
-
-.care-chip {
-  border-radius: 999px;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  left: var(--care-edge);
-  letter-spacing: 0.08em;
-  line-height: 20px;
-  padding: 7px 14px;
-}
-
-.care-chip span {
-  font-weight: 500;
 }
 
 /* ---- The rail: number, line, and the stage ---- */
@@ -9624,7 +9600,7 @@ html[data-closing] .site-footer.site-footer {
   letter-spacing: 0.06em;
   /* Centred on the title's first line, at either size. */
   line-height: var(--care-title-lh);
-  opacity: 0.6;
+  opacity: 0.95;
   padding-top: 10px;
   transition:
     opacity 0.3s ease,
@@ -9643,14 +9619,14 @@ html[data-closing] .site-footer.site-footer {
    green once the stage is behind; and filling, top to bottom, while the
    stage is open. */
 .care-step-line {
-  background: color-mix(in srgb, var(--green) 20%, transparent);
+  background: color-mix(in srgb, var(--care-ink) 30%, transparent);
   border-radius: 1px;
   overflow: hidden;
   position: relative;
 }
 
 .care-step-fill {
-  background: var(--green);
+  background: var(--care-ink);
   inset: 0;
   position: absolute;
   scale: 1 0;
@@ -9682,9 +9658,10 @@ html[data-closing] .site-footer.site-footer {
 
 /* The title is the control; its target is the whole row. */
 .care-step-button {
-  color: var(--green);
   cursor: pointer;
-  opacity: 0.62;
+  /* Only just set back: cream on this green has no room to fade further
+     and stay readable (4.5:1). The open step is bold instead. */
+  opacity: 0.95;
   text-align: left;
   transition: opacity 0.3s ease;
 }
@@ -9697,6 +9674,7 @@ html[data-closing] .site-footer.site-footer {
 
 .care-step[data-state="active"] .care-step-button {
   cursor: default;
+  font-weight: 700;
   opacity: 1;
 }
 
@@ -9715,7 +9693,7 @@ html[data-closing] .site-footer.site-footer {
 
 .care-step-button:focus-visible {
   border-radius: 6px;
-  outline: 2px solid var(--focus-bronze, var(--green));
+  outline: 2px solid var(--care-ink);
   outline-offset: 4px;
 }
 
@@ -9793,174 +9771,136 @@ html[data-closing] .site-footer.site-footer {
   translate: 0 16px;
 }
 
-/* ---- Tablets: a wider frame. ---- */
-@media (min-width: 640px) {
-  .care-figure {
-    aspect-ratio: 16 / 10;
-  }
-}
-
-/* ---- Desktop: the rail inside the photograph, over its left, on a pane
-   of linen glass (the sessions scene's panel family). The frame and the
-   photographs run the whole width of the screen. ---- */
-@media (min-width: 1024px) {
+/* ---- Two columns (tablets and computers): the heading and the steps on
+   the left, on deep green; the photograph on the right, the section's full
+   height and out to the screen's edge. One screen tall, but never taller
+   than the screen is wide, so an upright tablet's photograph is not a
+   sliver. ---- */
+@media (min-width: 768px) {
   .care {
-    /* Where the pane's left edge sits: further left than the page's
-       content edge, halfway to the screen's edge, but never inside the
-       page's padding (the owner, 24 December 2026: "move the box more to
-       the left, and widen a little"). */
-    --care-pane-edge: max(var(--pad), calc(var(--care-edge) * 0.5));
-    /* The pane's width: wide enough for the heading in two lines and each
-       stage's words in two; never reaching far across the photograph. */
-    --care-rail-w: clamp(340px, min(30vw, 40vw - var(--care-pane-edge)), 480px);
+    --care-h: min(100svh, 100vw);
   }
 
-  /* The photograph is the whole screen: no margins above or below. */
-  .care {
+  .care-view {
     padding-block: 0;
   }
 
-  /* No fade over the photograph's top edge: the trial prices' green now
-     sits straight above it (the owner, 17 December 2026: the white
-     gradient that scrolled over the photograph is removed). */
-
-  /* One row, at least a screen tall (taller where the pane needs it). The
-     row carries the height and the frame is stretched to it: when the
-     frame set its own (a minimum height, or a percentage of the row), its
-     photographs, which are sized from the frame (cqh), read that height
-     as nothing wherever the scroll lock is off (shorter screens, reduced
-     motion) and lay over its top half only. */
   .care-stage {
-    align-items: center;
-    grid-template-rows: minmax(100svh, auto);
+    gap: 0;
+    /* 40 / 60 (the owner, 31 December 2026). */
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    min-height: var(--care-h);
+  }
+
+  .care-pane {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(var(--header-top) + var(--header-h) + 12px) clamp(24px, 4vw, 64px)
+      clamp(24px, 5svh, 56px) max(var(--pad), calc(50vw - 620px));
+  }
+
+  .care-view :is(.care-head, .care-rail) {
+    padding-inline: 0;
   }
 
   .care-figure {
-    align-self: stretch;
     aspect-ratio: auto;
-    grid-area: 1 / 1;
-    height: auto;
     order: 0;
   }
 
-  /* Each photograph at its own shape (--care-ratio), as tall as the frame
-     (or wider than the frame where the screen is wider than it), slid
-     sideways so its subject (--care-clear of the way across:
-     CareJourney.tsx, FOCUS) begins just right of the pane, but never so
-     far that an edge of the frame shows. */
-  .care-figure {
-    container-type: size;
-  }
-
-  .care-photo {
-    --care-w: max(100cqw, 100cqh * var(--care-ratio, 1.78));
-    --care-h: calc(var(--care-w) / var(--care-ratio, 1.78));
-    bottom: auto;
-    height: var(--care-h);
-    /* The people (--care-x of the way across: CareJourney.tsx, FOCUS)
-       a little right of the frame's middle, at 60% of its width (the
-       owner, 17 December 2026), but never so far that an edge of the
-       frame shows. */
-    left: clamp(
-      100cqw - var(--care-w),
-      0.6 * 100cqw - var(--care-x, 0.5) * var(--care-w),
-      0px
-    );
-    /* (Preflight caps an image at its container's width.) */
-    max-width: none;
-    right: auto;
-    top: calc((100cqh - var(--care-h)) * var(--care-y, 0.4));
-    width: var(--care-w);
-  }
-
-  /* The pane: the heading, then the rail, on linen glass in the same cell
-     as the photograph, centred in its height (clear of the header), its
-     left edge on the page's content edge. */
-  .care-pane {
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    backdrop-filter: blur(18px) saturate(140%);
-    background: rgb(from var(--cream) r g b / 0.84);
-    border: 1px solid rgb(255 255 255 / 0.5);
-    border-radius: var(--care-radius);
-    box-shadow: 0 18px 50px rgb(20 28 22 / 0.12);
-    display: block;
-    grid-area: 1 / 1;
-    margin-block: calc(var(--header-top) + var(--header-h) + 16px) clamp(24px, 3vw, 44px);
-    /* From the content edge back to --care-pane-edge. */
-    margin-left: calc(var(--care-pane-edge) - var(--care-edge));
-    padding: clamp(20px, 2.2vw, 30px) clamp(22px, 2.4vw, 32px);
-    position: relative;
-    width: var(--care-rail-w);
-    z-index: 2;
-  }
-
-  /* In the pane: the heading at the pane's own scale, a fine rule
-     between it and the stages. */
   .care-heading {
-    font-size: clamp(24px, 2.1vw, 32px);
-    max-width: none;
+    font-size: clamp(30px, min(3.4vw, 5.6svh), 48px);
   }
 
   .care-head {
-    border-bottom: 1px solid rgb(from var(--green) r g b / 0.14);
-    margin-bottom: clamp(12px, 1.6vh, 18px);
-    padding-bottom: clamp(12px, 1.6vh, 18px);
-  }
-
-  /* The count, lower right: the rail has the left. */
-  .care-chip {
-    bottom: clamp(16px, 2vw, 26px);
-    left: auto;
-    right: var(--care-edge);
+    margin-bottom: clamp(16px, 3svh, 32px);
   }
 }
 
-/* ---- The scroll lock on phones and tablets (the owner, 9 December 2026;
-   screens tall enough to hold it, not with reduced motion). The section is
-   one screen (100svh), held while the page scrolls --care-lock more: the
-   heading at the top, the photograph filling the middle, and the open
-   stage's number, title and words at the foot, changing with the band the
-   scroll is in (CareJourney.tsx reads the same hold as on desktop). The
-   six stages share one place at the foot, so it never changes height: the
-   tallest stage's words set it (--care-open-h). ---- */
-@media (max-width: 1023px) and (min-height: 560px) {
+/* A narrower words' side: smaller steps, so all six fit one screen. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .care-pane {
+    padding-right: 24px;
+  }
+
+  .care-step {
+    --care-title-lh: 24px;
+    column-gap: 12px;
+  }
+
+  .care-step-title {
+    font-size: 18px;
+  }
+
+  .care-step-main {
+    padding-block: 8px;
+  }
+
+  .care-step-number {
+    padding-top: 8px;
+  }
+
+  .care-body {
+    font-size: 16px;
+  }
+}
+
+/* ---- The scroll lock (screens tall enough to hold it, not with reduced
+   motion): the section is held on screen while the page scrolls --care-lock
+   more, six equal bands, one per step (CareJourney.tsx reads the hold from
+   here). ---- */
+@media (max-width: 767px) and (min-height: 560px), (min-width: 768px) and (min-height: 700px) {
   .care:not([data-still]) {
     --care-lock: 300svh;
-    --care-out: 0svh;
-    padding-block: 0;
   }
 
   .care:not([data-still]) .care-view {
-    display: flex;
-    flex-direction: column;
-    height: 100svh;
-    /* Clear of the header at the top; the scene's foot below. */
-    padding-block: calc(var(--header-top) + var(--header-h) + 16px) 24px;
     position: sticky;
     top: 0;
   }
 
+  /* The length of the hold: room beneath the view, inside the section. */
   .care:not([data-still])::after {
     content: "";
     display: block;
     height: var(--care-lock);
   }
+}
+
+/* Upright tablets: held in the middle of the screen. */
+@media (min-width: 768px) and (min-height: 700px) {
+  .care:not([data-still]) .care-view {
+    top: calc((100svh - var(--care-h)) / 2);
+  }
+}
+
+/* Phones: the heading, the photograph and the open step, all in view at
+   once, clear of the action bar at the foot. The six steps share one place;
+   the longest one's words set its height (--care-open-h). */
+@media (max-width: 767px) and (min-height: 560px) {
+  /* One screen of green; the photograph takes the height the words leave. */
+  .care:not([data-still]) .care-view {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100svh;
+    padding-block: calc(var(--header-top) + var(--header-h) + 16px) 88px;
+  }
 
   .care:not([data-still]) .care-stage {
-    flex: 1 1 auto;
     gap: 16px;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    min-height: 0;
+    grid-template-rows: auto minmax(160px, 1fr) auto;
   }
 
-  /* The photograph takes whatever the heading and the stage leave. */
   .care:not([data-still]) .care-figure {
     aspect-ratio: auto;
-    height: 100%;
-    min-height: 0;
   }
 
-  /* One stage at a time, all in the same place at the foot. */
+  /* Two lines on the narrowest phones. */
+  .care:not([data-still]) .care-heading {
+    font-size: min(32px, 8.2vw);
+  }
+
   .care:not([data-still]) .care-rail {
     display: grid;
   }
@@ -9984,74 +9924,9 @@ html[data-closing] .site-footer.site-footer {
       visibility 0s;
   }
 
-  /* No opening and closing: the stage's words are simply there with it. */
+  /* No opening and closing: the step's words are simply there with it. */
   .care:not([data-still]) .care-step-body {
     transition: none;
-  }
-}
-
-/* ---- The scroll lock (desktop screens tall enough to hold it, not with
-   reduced motion). The heading and the slideshow are held on screen, just
-   for --care-lock more scroll: six equal bands, one per stage, and the
-   open stage follows the band the scroll is in (CareJourney.tsx). The
-   held view is exactly one screen (100svh), from the top: the heading
-   clears the header, and the photograph takes the height it leaves, to
-   the screen's foot. ---- */
-@media (min-width: 1024px) and (min-height: 700px) {
-  .care:not([data-still]) {
-    --care-lock: 300svh;
-    /* After the last stage: the ease-out. The view is still held for this
-       much scroll, but moves up from rest, gathering speed until it moves
-       with the page as the hold ends (--care-out-y, CareJourney.tsx). It
-       travels half this distance, so the section beneath is drawn up by
-       that half: it meets the photograph's foot exactly as the hold ends,
-       never a gap, never over it. */
-    --care-out: 40svh;
-    margin-bottom: calc(var(--care-out) / -2);
-    padding-block: 0;
-  }
-
-  .care:not([data-still]) .care-view {
-    display: flex;
-    flex-direction: column;
-    height: 100svh;
-    position: sticky;
-    top: 0;
-    translate: 0 calc(var(--care-out-y, 0) * -1px);
-  }
-
-  /* The length of the hold: room beneath the view, inside the section, for
-     it to stay held through. */
-  .care:not([data-still])::after {
-    content: "";
-    display: block;
-    height: calc(var(--care-lock) + var(--care-out));
-  }
-
-  .care:not([data-still]) .care-stage {
-    flex: 1 1 auto;
-    grid-template-rows: minmax(0, 1fr);
-    min-height: 0;
-  }
-
-  .care:not([data-still]) .care-pane {
-    margin-block: calc(var(--header-top) + var(--header-h) + 12px) clamp(14px, 2vh, 28px);
-  }
-
-  /* Parallax as the section leaves, after the last stage (--care-par: the
-     scroll past the six stages, px; CareJourney.tsx). The pane leaves
-     fastest, the heading a little ahead of the page, and the photograph
-     drifts down within its frame, slower than the page, as the deep
-     ground: scaled from its foot by as much as it drifts (--care-par-s),
-     so the frame's top edge is always covered. Transforms, not the
-     entrance's translate, so neither waits on the other. */
-  .care:not([data-still]) .care-pane {
-    transform: translateY(calc(var(--care-par, 0) * -0.4px));
-  }
-
-  .care:not([data-still]) .care-photos {
-    transform: translateY(calc(var(--care-par, 0) * 0.3px)) scale(var(--care-par-s, 1));
-    transform-origin: 50% 100%;
   }
 }
 
@@ -11232,35 +11107,6 @@ zh-keep {
   }
 }
 
-/* ---- Phones (the owner, 23 December 2026: "The KOMO experience ... make
-   the image shorter so we can zoom out more [half the current size], with
-   better people placement framed nicely. with the image smaller, the text
-   below can be seen when changing image"): during the scroll lock the
-   photograph is a 3:2 band, about half its old height, so the wide
-   photographs show nearly whole, and the open stage's words sit just
-   beneath it, clear of the action bar at the foot. ---- */
-@media (max-width: 600px) and (min-height: 560px) {
-  /* The held view only as tall as what it holds (then: "the images can be
-     taller 20 percent more, also pull up the next section, the gap too
-     wide"): the section after it follows the words directly when the
-     hold ends, not a screen's foot later. */
-  .care:not([data-still]) .care-view {
-    height: auto;
-    padding-bottom: 32px;
-  }
-
-  .care:not([data-still]) .care-stage {
-    align-content: start;
-    grid-template-rows: auto auto auto;
-  }
-
-  /* 5:4, a fifth taller than the 3:2 band. */
-  .care:not([data-still]) .care-figure {
-    aspect-ratio: 5 / 4;
-    height: auto;
-  }
-}
-
 /* ---- Phones (the owner, 23 December 2026: "the 2 section background
    should blend", What have you noticed lately? into The KOMO experience):
    the concerns' foot settles into the next section's warm ivory over a
@@ -11472,28 +11318,41 @@ zh-keep {
 }
 
 /* A lighter list (the owner, 24 December 2026: "too much information here,
-   can the sub text be smaller, also dots before each condition"): a small
-   green dot before each name, its line smaller and quieter beneath, set in
-   from the dot so the names read first. */
+   can the sub text be smaller"), with the client's own icon for each concern
+   beside its name in place of the dots (the owner, 30 December 2026). The
+   icon stands in the middle of the name and its line, and is part of the
+   words' block, so it arrives and leaves with them. */
+.hero-concern-icon {
+  display: none;
+}
+
 .hero-concerns[data-plain] .hero-concern-text {
-  padding-left: 18px;
+  --icon-w: clamp(36px, min(3.2vw, 6svh), 56px);
+  align-items: center;
+  column-gap: clamp(11px, 1vw, 18px);
+  display: grid;
+  grid-template-columns: var(--icon-w) minmax(0, 1fr);
 }
 
-.hero-concerns[data-plain] .hero-concern-title {
-  position: relative;
+.hero-concerns[data-plain] .hero-concern-icon {
+  aspect-ratio: 87 / 64;
+  background: var(--water-ritual); /* Deep Green, as the heading */
+  display: block;
+  grid-row: 1 / span 2;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+  width: 100%;
 }
 
-/* On the name, so it arrives and leaves with it. */
-.hero-concerns[data-plain] .hero-concern-title::before {
-  background: var(--green);
-  border-radius: 50%;
-  content: "";
-  height: 6px;
-  left: -18px;
-  position: absolute;
-  /* The middle of the name's first line (1.2 leading). */
-  top: calc(0.6em - 3px);
-  width: 6px;
+.hero-concerns[data-plain] :is(.hero-concern-title, .hero-concern-body) {
+  grid-column: 2;
+}
+
+/* Portrait tablets: the width alone would make it too small. */
+@media (orientation: portrait) and (min-width: 640px) and (max-width: 1100px) {
+  .hero-concerns[data-plain] .hero-concern-text {
+    --icon-w: 46px;
+  }
 }
 
 .hero-concerns[data-plain] .hero-concern-body {
@@ -11508,14 +11367,18 @@ zh-keep {
   }
 
   .hero-concerns[data-plain] .hero-concern-text {
-    padding-left: 13px;
+    --icon-w: 32px;
+    column-gap: 8px;
   }
 
-  .hero-concerns[data-plain] .hero-concern-title::before {
-    height: 5px;
-    left: -13px;
-    top: calc(0.6em - 2.5px);
-    width: 5px;
+  /* Two narrow columns: the icon beside the name, the line the full width
+     beneath, so it does not break into four. */
+  .hero-concerns[data-plain] .hero-concern-icon {
+    grid-row: 1;
+  }
+
+  .hero-concerns[data-plain] .hero-concern-body {
+    grid-column: 1 / -1;
   }
 
   .hero-concerns[data-plain] .hero-concern-list ul {

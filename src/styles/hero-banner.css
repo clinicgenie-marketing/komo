@@ -1,0 +1,467 @@
+/* ---------------------------------------------------------------------------
+ * 01 The opening banner (src/sections/HeroBanner.tsx). Head office's sizes:
+ * 1920 × 786 on computers, 873 × 1224 on phones. Flat cream behind the
+ * words, no leaves, lines or ripple.
+ * ------------------------------------------------------------------------- */
+.hb {
+  background: var(--warm-ivory);
+  /* Full bleed behind the clear header, as the earlier opening (the owner,
+     31 December 2026). The header covers the banner's top 70px or so: keep
+     words and logos in campaign artwork below that. */
+  margin-top: calc(-1 * var(--header-h));
+  position: relative;
+}
+
+.hb-stage {
+  aspect-ratio: 1920 / 786;
+  display: grid;
+  overflow: clip;
+  position: relative;
+  width: 100%;
+}
+
+/* The slides share one box and fade in place. */
+.hb-slide {
+  display: grid;
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  position: relative;
+  transition:
+    opacity 0.7s ease,
+    visibility 0s 0.7s;
+  visibility: hidden;
+}
+
+.hb-slide[data-on] {
+  opacity: 1;
+  transition:
+    opacity 0.7s ease,
+    visibility 0s;
+  visibility: visible;
+}
+
+/* Each photograph stands at the right, its guest clear of the words, and its
+   left edge melts into the cream (--hb-melt, of the photograph's width).
+   --hb-w: how much of the banner it takes; --hb-focus: which part shows. */
+.hb-photo {
+  height: 100%;
+  inset: 0 0 auto auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--hb-melt));
+  mask-image: linear-gradient(90deg, transparent, #000 var(--hb-melt));
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--hb-focus);
+  position: absolute;
+  width: var(--hb-w);
+}
+
+/* 1 A wide photograph: her face, the foam and both hands. */
+.hb-slide[data-slide="opening"] {
+  --hb-focus: 0% 45%;
+  --hb-melt: 34%;
+  --hb-w: 80%;
+}
+
+/* 2 A tall photograph: from the waterfall head down to the massager. */
+.hb-slide[data-slide="approach"] {
+  --hb-focus: 50% 79%;
+  --hb-melt: 30%;
+  --hb-w: 60%;
+}
+
+/* The name on the specialist's apron would stand behind the site's own logo:
+   that corner melts into the cream too. */
+.hb-slide[data-slide="approach"] .hb-photo {
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 var(--hb-melt)),
+    radial-gradient(46% 34% at 8% 0, transparent 62%, #000 100%);
+  mask-image:
+    linear-gradient(90deg, transparent, #000 var(--hb-melt)),
+    radial-gradient(46% 34% at 8% 0, transparent 62%, #000 100%);
+}
+
+/* A soft cream veil under the words as well, clear by the guest's face. */
+.hb-slide:has(.hb-copy)::before {
+  background: linear-gradient(
+    90deg,
+    var(--warm-ivory) 20%,
+    rgb(from var(--warm-ivory) r g b / 0.86) 32%,
+    rgb(from var(--warm-ivory) r g b / 0.6) 41%,
+    rgb(from var(--warm-ivory) r g b / 0.2) 48%,
+    rgb(from var(--warm-ivory) r g b / 0) 53%
+  );
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: 1;
+}
+
+/* A campaign banner is shown whole: its box and the stage's are the same. */
+.hb-campaign,
+.hb-campaign-link {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.hb-campaign {
+  object-fit: cover;
+}
+
+.hb-campaign-link:focus-visible {
+  outline: 3px solid var(--komo-earth);
+  outline-offset: -6px;
+}
+
+/* ---- Words ---- */
+.hb-copy {
+  align-self: center;
+  color: var(--body-text);
+  max-width: min(42vw, 760px);
+  padding: 16px 0 16px var(--pad);
+  position: relative;
+  z-index: 2;
+}
+
+.hb-copy .hero-eyebrow {
+  color: var(--komo-olive);
+  opacity: 1;
+}
+
+.hb-title {
+  color: var(--komo-olive);
+  font-family: "Lato", sans-serif;
+  font-size: clamp(30px, 3.4vw, 64px);
+  font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.12;
+  margin-top: clamp(8px, 0.9vw, 16px);
+  text-wrap: balance;
+}
+
+.hb-line {
+  display: block;
+}
+
+.hb-lead {
+  font-size: clamp(16px, 1.15vw, 21px);
+  line-height: 1.55;
+  margin-top: clamp(10px, 1vw, 18px);
+  text-wrap: pretty;
+}
+
+.hb-lead--strong {
+  font-weight: 700;
+}
+
+.hb-lead--below {
+  display: none;
+}
+
+.hb-action {
+  margin-top: clamp(16px, 1.6vw, 30px);
+}
+
+.hb-price {
+  color: var(--komo-earth);
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.hb-link {
+  color: var(--komo-forest);
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.hb-link:focus-visible {
+  outline-color: var(--focus-bronze);
+}
+
+/* ---- The keys: sound, pause, back, on. ---- */
+.hb-keys {
+  align-items: center;
+  background: rgb(from var(--warm-ivory) r g b / 0.92);
+  border-radius: 100px;
+  bottom: clamp(12px, 1.6vw, 28px);
+  color: var(--komo-forest);
+  display: flex;
+  padding: 2px 6px;
+  position: absolute;
+  right: var(--pad);
+  z-index: 3;
+}
+
+.hb-key {
+  align-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  height: 44px;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+  width: 44px;
+}
+
+.hb-key svg {
+  height: 19px;
+  stroke-width: 1.6;
+  width: 19px;
+}
+
+.hb-key:active {
+  background: var(--komo-pale-green);
+}
+
+@media (hover: hover) {
+  .hb-key:hover {
+    background: var(--komo-pale-green);
+  }
+}
+
+.hb-key:focus-visible {
+  outline: 2px solid var(--focus-bronze);
+  outline-offset: -2px;
+}
+
+.hb-count {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  min-width: 34px;
+  text-align: center;
+}
+
+/* ---- Tablets and computers: the photograph runs on below the 1920 × 786
+   into the curve that dips into the green (the owner, 31 December 2026).
+   The curve is .trials-dip's (orchard-trials.css): 124% wide, --dip deep.
+   A campaign banner keeps its exact box, with ivory in the curve. ---- */
+@media (min-width: 761px) {
+  .hb {
+    --dip: clamp(36px, 6vw, 84px);
+    background: none;
+    z-index: 2;
+  }
+
+  .hb-stage {
+    --curve:
+      linear-gradient(#000 0 0) top / 100% calc(100% - 2 * var(--dip)) no-repeat,
+      radial-gradient(
+          62% 100% at 50% 0,
+          #000 99.4%,
+          transparent
+        )
+        bottom / 100% calc(2 * var(--dip) + 1px) no-repeat;
+    background: var(--warm-ivory);
+    box-sizing: content-box;
+    -webkit-mask: var(--curve);
+    mask: var(--curve);
+    padding-bottom: var(--dip);
+  }
+
+  .hb-photo {
+    height: calc(100% + var(--dip));
+  }
+
+  .hb-slide:has(.hb-copy)::before {
+    bottom: calc(-1 * var(--dip));
+  }
+
+  .hb-keys {
+    bottom: calc(var(--dip) + clamp(12px, 1.6vw, 28px));
+  }
+}
+
+/* Medium windows: 1920 × 786 is short here, so the words start clear of the
+   header, and the banner grows a little when they need it. */
+@media (min-width: 1101px) and (max-width: 1439px) {
+  .hb-copy {
+    padding-top: calc(var(--header-top) + var(--header-h) + 12px);
+  }
+
+  .hb-campaign {
+    object-fit: contain;
+  }
+}
+
+/* Small laptops and tablets: the words need more height than 1920 × 786
+   gives at this width. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hb-stage {
+    aspect-ratio: auto;
+    min-height: 540px;
+  }
+
+  .hb-copy {
+    padding-top: calc(var(--header-top) + var(--header-h) + 12px);
+  }
+
+  /* Whole, not trimmed at the sides, in this taller box. */
+  .hb-campaign {
+    object-fit: contain;
+  }
+
+  .hb-copy {
+    max-width: 52vw;
+  }
+
+  /* The box is squarer here: the wide photograph is drawn smaller, from the
+     foot of the banner up, so her face and both hands fit beside the words. */
+  .hb-slide[data-slide="opening"] {
+    --hb-focus: 42% 100%;
+    --hb-w: 62%;
+  }
+
+  .hb-slide[data-slide="opening"] .hb-photo {
+    bottom: calc(-1 * var(--dip));
+    height: calc(82% + var(--dip));
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent, #000 var(--hb-melt)),
+      linear-gradient(transparent, #000 26%);
+    mask-image:
+      linear-gradient(90deg, transparent, #000 var(--hb-melt)),
+      linear-gradient(transparent, #000 26%);
+    top: auto;
+  }
+
+  .hb-slide[data-slide="approach"] {
+    --hb-focus: 50% 94%;
+    --hb-w: 70%;
+  }
+
+  .hb-slide:has(.hb-copy)::before {
+    background: linear-gradient(
+      90deg,
+      var(--warm-ivory) 30%,
+      rgb(from var(--warm-ivory) r g b / 0.86) 42%,
+      rgb(from var(--warm-ivory) r g b / 0.5) 51%,
+      rgb(from var(--warm-ivory) r g b / 0) 62%
+    );
+  }
+}
+
+/* ---- Phones: 873 × 1224, the photograph above, the words beneath. ---- */
+@media (max-width: 760px) {
+  .hb-stage {
+    aspect-ratio: 873 / 1224;
+    --hb-share: 0.415;
+  }
+
+  .hb-slide {
+    align-content: start;
+    grid-template-rows: calc(100vw * 1224 / 873 * var(--hb-share)) auto;
+  }
+
+  /* A campaign banner fills the whole 873 × 1224. */
+  .hb-slide:not(:has(.hb-copy)) {
+    grid-template-rows: 100%;
+  }
+
+  /* The opening has the fewest words, so the largest photograph. */
+  .hb-slide[data-slide="opening"] {
+    --hb-focus: 78% 50%;
+    --hb-share: 0.53;
+  }
+
+  /* The end of the waterfall, her face and the massager. */
+  .hb-slide[data-slide="approach"] {
+    --hb-focus: 50% 71%;
+  }
+
+  .hb-slide:has(.hb-copy) {
+    overflow: clip;
+  }
+
+  .hb-photo {
+    grid-row: 1;
+    height: 100%;
+    inset: auto;
+    /* Lowered from the top of the screen and fading in there, so the logo
+       and Menu stand on plain cream, clear of the guest's hair. */
+    -webkit-mask-image: linear-gradient(transparent, #000 34px);
+    mask-image: linear-gradient(transparent, #000 34px);
+    position: static;
+    translate: 0 28px;
+    width: 100%;
+  }
+
+  .hb-slide:has(.hb-copy)::before {
+    content: none;
+  }
+
+  /* Nothing lies over this one but the header: it starts at the very top
+     and fades in lower, so the logo stands clear of the dark waterfall head. */
+  .hb-slide[data-slide="approach"] .hb-photo {
+    -webkit-mask-image: linear-gradient(transparent 34px, #000 92px);
+    mask-image: linear-gradient(transparent 34px, #000 92px);
+    translate: none;
+  }
+
+  .hb-copy {
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    background: var(--warm-ivory);
+    grid-row: 2;
+    max-width: none;
+    padding: 14px var(--pad) 4px;
+  }
+
+  .hb-copy .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .hb-title {
+    font-size: clamp(27px, 8vw, 40px);
+    margin-top: 6px;
+  }
+
+  .hb-lead {
+    font-size: 15px;
+    line-height: 1.4;
+    margin-top: 7px;
+  }
+
+  .hb-lead--in {
+    display: none;
+  }
+
+  .hb .hb-lead.hb-lead--below:not(#_) {
+    color: var(--body-text);
+    display: block;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    max-width: none;
+    padding: 12px var(--pad) 40px;
+  }
+
+  .hb-action {
+    align-self: flex-start;
+    margin-top: 18px;
+  }
+
+  .hb-link {
+    align-self: flex-start;
+    margin-top: 0;
+  }
+
+  /* Beneath the banner, so nothing lies over it. */
+  .hb-keys {
+    justify-content: center;
+    padding: 0;
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-slide,
+  .hb-slide[data-on] {
+    transition: none;
+  }
+}

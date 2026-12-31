@@ -9,31 +9,75 @@
   --fvc-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Desktop: heading column about 31%, questions about 62%, the rest the
-   gap between them. Content-driven height. */
+/* Desktop: the photograph and the questions half and half (the owner, 31
+   December 2026: "50/50, title 1 line, image bigger, faq smaller"). */
 .fvc-inner {
   align-items: start;
-  column-gap: 7%;
+  column-gap: clamp(32px, 5vw, 72px);
   display: grid;
-  grid-template-columns: 31fr 62fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
-/* Sticky only does anything when the questions are the taller column. */
-.fvc-head {
-  position: sticky;
-  top: calc(var(--header-top) + var(--header-h) + 28px);
+/* The eyebrow and title above, then the questions start level with the
+   photograph's top edge. */
+@media (min-width: 861px) {
+  .fvc-inner > .fvc-head {
+    display: contents;
+  }
+
+  .fvc-inner :is(.fvc-eyebrow, .fvc-title) {
+    grid-column: 1 / -1;
+  }
+
+  .fvc-inner > .fvc-list {
+    margin-top: clamp(22px, 3.4vh, 34px);
+  }
+}
+
+/* The questions a step smaller than the site's other lists. */
+.fvc .fvc-list {
+  --faqa-gap: 14px;
+  --faqa-pad: clamp(12px, 1.3vw, 18px);
+  --faqa-tile: 32px;
+}
+
+.fvc .fvc-list .faqa-toggle {
+  min-height: 52px;
+  padding-block: 15px;
+}
+
+.fvc .fvc-list .faqa-item[data-open] .faqa-toggle {
+  padding-bottom: 6px;
+}
+
+.fvc .fvc-list .faqa-question-text {
+  font-size: 17px;
+}
+
+.fvc .fvc-list .faqa-tile svg {
+  height: 16px;
+  width: 16px;
 }
 
 .fvc-eyebrow {
   color: var(--green);
 }
 
+/* One line at every width. */
 .fvc-title {
+  font-size: clamp(22px, 7.4vw, 28px);
   margin-top: 12px;
+  white-space: nowrap;
+}
+
+@media (min-width: 600px) {
+  .fvc-title {
+    font-size: clamp(28px, 3vw, 44px);
+  }
 }
 
 /* The photograph under the heading, in place of the curve: the site's
-   rounded photo frame, landscape, the consultant and guest across it. */
+   rounded photo frame, landscape, the specialist and guest across it. */
 .fvc-photo {
   aspect-ratio: 4 / 3;
   border-radius: 18px;
@@ -45,9 +89,8 @@
   display: block;
   height: 100%;
   object-fit: cover;
-  /* Further right in the photograph (the owner, 17 December 2026), so
-     the guest sits further left in the frame, the consultant still in. */
-  object-position: 85% 45%;
+  /* The specialist's face and the guest's head both in the frame. */
+  object-position: 12% 50%;
   width: 100%;
 }
 
@@ -109,10 +152,6 @@
   .fvc-inner {
     grid-template-columns: minmax(0, 1fr);
     row-gap: clamp(26px, 4vh, 36px);
-  }
-
-  .fvc-head {
-    position: static;
   }
 }
 

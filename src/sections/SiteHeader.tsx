@@ -235,6 +235,15 @@ const visible = (element: Element | null, min = 0.5) =>
 
 /** Which hero frame (1–3) is behind the header line, or null if none. */
 function heroFrameAt(y: number): 1 | 2 | 3 | null {
+  // The opening banner (HeroBanner.tsx): its two slides take the tones of the
+  // first two frames. A campaign banner takes the page's own tones.
+  const banner = document.querySelector<HTMLElement>(".hb-stage");
+  if (banner) {
+    const rect = banner.getBoundingClientRect();
+    if (rect.top > y || rect.bottom <= y) return null;
+    const slide = banner.querySelector<HTMLElement>(".hb-slide[data-on]")?.dataset.slide;
+    return slide === "opening" ? 1 : slide === "approach" ? 2 : null;
+  }
   const hero = document.querySelector<HTMLElement>(".hero");
   if (!hero) return null;
   const within = (element: Element | null) => {

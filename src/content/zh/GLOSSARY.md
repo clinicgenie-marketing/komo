@@ -31,7 +31,7 @@ before launch.**
   Chinese review, 28 December 2026).
 - From the same review: 和护理师一起 (not 与), 收尾仪式 (not 结束仪式), 温暖蒸汽
   (not 温暖的蒸汽), 可见头屑. Signature, Advanced and Moisturising are written
-  经典头皮护理, 进阶头皮护理 and 滋润毛鳞片护发 in Chinese text; Waterfall and
+  经典头皮护理, 进阶头皮护理 and 水润毛鳞片养发 in Chinese text; Waterfall and
   Meridian may stay English.
 - Full-width punctuation: ，。？！：；、（）“”. Keep ` · ` separators as they are.
 - Keep `**bold**` markers and `{slot}` placeholders exactly.
@@ -55,9 +55,9 @@ addresses and unit numbers · Google, WhatsApp, Google Maps · customer reviews
 | Hair Care | 护发 |
 | Signature Scalp Care | 经典头皮护理 |
 | Advanced Scalp Care | 进阶头皮护理 |
-| Aromatic Waterfall Relaxing Scalp SPA | 芳香瀑布舒缓头皮SPA |
+| Aromatic Waterfall Relaxing Scalp SPA | 香薰瀑布放松 |
 | Meridian Hydro Restoring Scalp SPA | 经络水润修护头皮SPA |
-| Moisturising Cuticle Hair Care | 滋润毛鳞片护发 |
+| Moisturising Cuticle Hair Care | 水润毛鳞片养发 |
 | treatment / session | 护理 |
 | first visit (noun) | 首次到访 |
 | first visit trial / trial | 首次体验 |

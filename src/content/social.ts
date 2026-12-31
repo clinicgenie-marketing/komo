@@ -6,6 +6,7 @@
  * src/components/SocialMark.tsx).
  */
 import { ORCHARD_WHATSAPP } from "@/content/contact";
+import { localise } from "@/content/i18n";
 
 export type SocialPlatform =
   | "instagram"
@@ -54,3 +55,5 @@ const ALL_SOCIAL: SocialLink[] = [
 export const socialLinks = ALL_SOCIAL.filter(
   (link): link is SocialLink & { href: string } => link.href !== null,
 );
+
+localise({ socialLinks });

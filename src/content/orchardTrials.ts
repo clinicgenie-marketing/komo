@@ -89,13 +89,12 @@ export const orchardTrials: OrchardTrial[] = [
   {
     id: "waterfall",
     ...fromMenu("aromatic-waterfall-relaxing-scalp-spa"),
-    nameLines: isZh ? ["芳香瀑布", "舒缓头皮SPA"] : ["Aromatic Waterfall", "Relaxing Scalp SPA"],
+    nameLines: isZh ? ["香薰瀑布", "放松"] : ["Aromatic Waterfall", "Relaxing Scalp SPA"],
     description: "A head spa ritual of warm water, aromatic oils and gentle steam.",
     trialPrice: "S$58 trial",
     usualPrice: "Usual S$198",
-    // Waterfall's thumbnail: the close view (the owner, 10 December 2026).
-    image: images.sessions.waterfallCloseup,
-    focus: "58% 45%",
+    image: images.sessions.trialWaterfall,
+    focus: "50% 44%",
     cta: {
       label: "Choose Waterfall",
       href: orchardTrialRequest(
@@ -112,8 +111,8 @@ export const orchardTrials: OrchardTrial[] = [
     description: "A targeted treatment for moderate to persistent scalp concerns.",
     trialPrice: "S$88 trial",
     usualPrice: "Usual S$368",
-    image: images.sessions.advanced,
-    focus: "50% 45%",
+    image: images.sessions.trialAdvanced,
+    focus: "50% 28%",
     cta: {
       label: "Choose Advanced",
       href: orchardTrialRequest("scalp-care", OFFICIAL_NAMES["advanced-scalp-care"]),
@@ -123,12 +122,12 @@ export const orchardTrials: OrchardTrial[] = [
   {
     id: "moisturising-cuticle",
     ...fromMenu("moisturising-cuticle-hair-care"),
-    nameLines: ["Moisturising Cuticle", "Hair Care"],
+    nameLines: ["Moisturising Cuticle", isZh ? "养发" : "Hair Care"],
     description: "A frizzy hair treatment that brings comfort back to dry lengths.",
     trialPrice: "S$88 trial",
     usualPrice: "Usual S$288",
-    image: images.sessions.moisturisingCuticleThumb,
-    focus: "50% 50%",
+    image: images.sessions.trialMoisturisingCuticle,
+    focus: "50% 72%",
     cta: {
       label: "Choose Moisturising Cuticle",
       href: orchardTrialRequest("hair-care", OFFICIAL_NAMES["moisturising-cuticle-hair-care"]),

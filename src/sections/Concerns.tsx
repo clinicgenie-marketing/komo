@@ -79,7 +79,7 @@ import { Arrow } from "@/components/Arrow";
 import { TreatmentIcon } from "@/components/TreatmentIcon";
 import { SIZES, mediaColor, mediaEntry, responsive } from "@/lib/media";
 import { RelaxationShowcase } from "@/sections/concerns/RelaxationShowcase";
-import "@/styles/concerns-list.css";
+import "@/styles/concerns-row.css";
 
 /** The Botanical Veil grounds (public/images/backgrounds), used as they are. */
 // Both toned to the deep greens of the official KOMO leaves (the owner,
@@ -217,7 +217,7 @@ const ROTATE_MS = 2000;
 const ENTRANCE_MS = 1700;
 
 /** Drawn width of the photograph (css px). */
-const PHOTO_SIZES = "(max-width: 1023px) 92vw, min(52vw, 660px)";
+const PHOTO_SIZES = "(max-width: 1100px) 92vw, 1000px";
 /** Drawn width of a close-up (css px). */
 const CLOSEUP_SIZES = "(max-width: 1023px) 27vw, 190px";
 
@@ -604,14 +604,13 @@ export function Concerns() {
           <span className="concerns-water" />
         </div>
 
-        {/* data-list (the owner, 24 December 2026: "simplify also with
-            scrolling like the komo experience -but the image is not whole
-            screen, but smaller beside it"): on desktop the concerns are a
-            numbered list beside a smaller photograph, the open one showing
-            its line, following the scroll (concerns-list.css). */}
+        {/* data-row (the owner, 31 December 2026: "desktop to follow tablet
+            version, image to be as big as the 6 keypoints, keypoints faded,
+            only the mentioned is highlighted, also the text to be above the
+            image"): one arrangement at every width, set in concerns-row.css. */}
         <div
           className="tshow cshow"
-          data-list
+          data-row
           onFocus={(event) => {
             resting.current = event.target.matches(":focus-visible");
           }}
@@ -655,16 +654,17 @@ export function Concerns() {
                   onKeyDown={(event) => onTabKey(event, index)}
                 >
                   <span className="cnav-dot" aria-hidden="true" />
-                  <span className="cnav-num" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   <span className="cnav-words">
-                    <span className="cnav-name">{concern.label}</span>
-                    {concern.kind === "concern" && concern.body[0] ? (
-                      <span className="cnav-text">
-                        <span>{concern.body[0]}</span>
-                      </span>
+                    {concern.kind === "concern" && concern.icon ? (
+                      <span
+                        className="cnav-icon"
+                        style={{ "--icon": `url("${concern.icon}")` } as CSSProperties}
+                        aria-hidden="true"
+                      />
                     ) : null}
+                    <span className="cnav-name" data-name={concern.label}>
+                      {concern.label}
+                    </span>
                   </span>
                 </button>
               ))}
@@ -790,7 +790,10 @@ export function Concerns() {
                     data-active={index === shown || undefined}
                     inert={index !== shown}
                   >
-                    <h3 className="cshow-title">{concern.heading}</h3>
+                    {/* Not when it only repeats the name chosen above. */}
+                    {concern.heading !== concern.label ? (
+                      <h3 className="cshow-title">{concern.heading}</h3>
+                    ) : null}
                     {concern.question ? <p className="cshow-question">{concern.question}</p> : null}
                     <div className="cshow-body">
                       {concern.body.map((paragraph) => (

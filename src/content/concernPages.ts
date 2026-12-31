@@ -190,7 +190,7 @@ export const oilyScalpArticle: ConcernArticle = {
     heading: "Explore your next step",
     links: [
       {
-        label: "At a KOMO outlet",
+        label: "At a KOMO store",
         link: { label: "Explore Scalp Care", href: "/treatments/scalp-care/" },
       },
       {

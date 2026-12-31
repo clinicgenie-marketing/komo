@@ -126,7 +126,7 @@ export const treatmentSubpages: Record<
     ],
     plan: {
       heading: "Plan your visit",
-      body: "You can request a visit before deciding between Signature and Advanced. Select **Help me choose** on the visit form and tell us how your scalp has been feeling. The listed times cover the service itself. When your preferred outlet confirms your appointment, you can check how much time to allow for the whole visit.",
+      body: "You can request a visit before deciding between Signature and Advanced. Select **Help me choose** on the visit form and tell us how your scalp has been feeling. The listed times cover the service itself. When your preferred store confirms your appointment, you can check how much time to allow for the whole visit.",
     },
   },
 
@@ -166,7 +166,7 @@ export const treatmentSubpages: Record<
     ],
     plan: {
       heading: "Plan your visit",
-      body: "If thinning and a change in fullness both sound familiar, select **Help me choose** on the visit form. You can describe what you’ve noticed in your own words and discuss which session you’d prefer. Your chosen outlet will confirm the service, date and time with you. The times above cover the service itself. Ask your outlet how long to allow for the whole visit.",
+      body: "If thinning and a change in fullness both sound familiar, select **Help me choose** on the visit form. You can describe what you’ve noticed in your own words and discuss which session you’d prefer. Your chosen store will confirm the service, date and time with you. The times above cover the service itself. Ask your store how long to allow for the whole visit.",
     },
   },
 
@@ -200,7 +200,7 @@ export const treatmentSubpages: Record<
     ],
     plan: {
       heading: "Plan your visit",
-      body: "Tell us which studio and time suit you, along with any scents you avoid or preferences for massage pressure. Allow time for a consultation as well as your head spa. Your studio will confirm your treatment, date and time.",
+      body: "Tell us which store and time suit you, along with any scents you avoid or preferences for massage pressure. Allow time for a consultation as well as your head spa. Your store will confirm your treatment, date and time.",
     },
   },
 
@@ -240,7 +240,7 @@ export const treatmentSubpages: Record<
     ],
     plan: {
       heading: "Plan your visit",
-      body: "If more than one session sounds familiar, select **Help me choose** on the visit form. Mention how your hair feels and when you last coloured, permed or heat-styled it. Your preferred outlet will confirm the service, date and time with you. The listed times cover the service itself. Ask your outlet how long to allow for the whole visit.",
+      body: "If more than one session sounds familiar, select **Help me choose** on the visit form. Mention how your hair feels and when you last coloured, permed or heat-styled it. Your preferred store will confirm the service, date and time with you. The listed times cover the service itself. Ask your store how long to allow for the whole visit.",
     },
   },
 
@@ -275,7 +275,7 @@ export const treatmentSubpages: Record<
     ),
     plan: {
       heading: "Plan your visit",
-      body: "If you’re unsure which session to choose, select **Help me choose** on the visit form. Your preferred outlet will confirm the service, date and time with you. The listed times cover the service itself. Ask your outlet how long to allow for the whole visit.",
+      body: "If you’re unsure which session to choose, select **Help me choose** on the visit form. Your preferred store will confirm the service, date and time with you. The listed times cover the service itself. Ask your store how long to allow for the whole visit.",
     },
   },
 };

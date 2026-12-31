@@ -1,9 +1,10 @@
 /* ---------------------------------------------------------------------------
  * /first-visit/ 02.04 Considered Care V2.1: "The Quiet Dialogue".
  *
- * Two columns on the page's warm cream. Left (sticky on desktop, where the
- * questions are the taller column): the eyebrow, "Before you choose" and a
- * photograph of a consultant talking a guest through two KOMO shampoos. Right: the site's FAQ accordion
+ * Two columns on the page's warm cream. The title on one
+ * line across the top; left, a
+ * photograph of a specialist caring for a guest's scalp in the treatment
+ * chair (31 December 2026). Right: the site's FAQ accordion
  * (src/components/FaqAccordion.tsx), one icon for each question.
  *
  * Behaviour: question 01 starts open; one open at a time; choosing the open
@@ -39,9 +40,8 @@ type Copy = {
   items: { question: string; answer: string; link?: { label: string; href: string } }[];
 };
 
-/** Drawn width: the heading column on desktop (about 31% of the content),
-    the content's full width below 861px. */
-const PHOTO_SIZES = "(max-width: 860px) 100vw, 30vw";
+/** Drawn width: half the content on desktop, its full width below 861px. */
+const PHOTO_SIZES = "(max-width: 860px) 100vw, 640px";
 
 /** `copy`: another set of questions in the same section (the field
     guide's, on the English page); P002's without it. Every row carries the
@@ -85,11 +85,11 @@ export function ConsideredCare({
           </h2>
           <figure
             className="fvc-photo"
-            style={{ backgroundColor: mediaColor(images.sessions.consideredCare.src) }}
+            style={{ backgroundColor: mediaColor(images.sessions.beforeFirstVisit.src) }}
           >
             <img
-              {...responsive(images.sessions.consideredCare.src, PHOTO_SIZES)}
-              alt={images.sessions.consideredCare.alt}
+              {...responsive(images.sessions.beforeFirstVisit.src, PHOTO_SIZES)}
+              alt={images.sessions.beforeFirstVisit.alt}
               loading="lazy"
               decoding="async"
             />

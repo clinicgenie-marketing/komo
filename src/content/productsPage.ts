@@ -47,7 +47,7 @@ export const productsPage = {
     {
       question: "Reading a bottle at home",
       answer:
-        "Start with the product name, then look for the ingredient list and directions on your own bottle. If two labels look different, bring a photo of each and we can compare them with the product at the studio.",
+        "Start with the product name, then look for the ingredient list and directions on your own bottle. If two labels look different, bring a photo of each and we can compare them with the product at the store.",
     },
     {
       question: "Scalp or lengths?",
@@ -62,7 +62,7 @@ export const productsPage = {
     {
       question: "Can I ask before visiting?",
       answer:
-        "Yes. Tell us the name of the product and what you would like to check. If it was used during an earlier visit, tell us the outlet and the session name.",
+        "Yes. Tell us the name of the product and what you would like to check. If it was used during an earlier visit, tell us the store and the session name.",
       link: { label: "Ask about a product", href: "/contact/" },
     },
     {

@@ -1,0 +1,186 @@
+/* "What have you noticed lately?" (Concerns.tsx, data-row; the owner, 31
+   December 2026): one arrangement at every width. The heading on one line,
+   the six concerns in a row, the chosen one's line, then its photograph, as
+   wide as the row. The other five stand back. */
+
+.tshow.cshow[data-row] {
+  max-width: 1000px;
+}
+
+/* One line, also on a phone: "What have you noticed lately?" is about 13.4
+   times its own letter size. */
+#main .cshow[data-row] .tshow-head > .concerns-heading {
+  font-size: clamp(19px, calc((100vw - 2 * var(--pad)) / 13.6), 46px);
+  max-width: none;
+  white-space: nowrap;
+}
+
+/* Sixteen full-width characters in Chinese. */
+html:lang(zh) #main .cshow[data-row] .tshow-head > .concerns-heading {
+  font-size: clamp(16px, calc((100vw - 2 * var(--pad)) / 16.4), 46px);
+  text-wrap: nowrap;
+}
+
+/* As tall as its content, at every width. */
+.concerns:has(.cshow[data-row]) {
+  height: auto;
+  min-height: 0;
+  /* Clear room before the next section (the owner, 31 December 2026). */
+  padding-bottom: clamp(56px, 10svh, 112px);
+}
+
+/* ---- The row ---- */
+.cshow[data-row] .tshow-nav {
+  margin-top: clamp(20px, 3.4vh, 34px);
+  max-width: none;
+}
+
+.cshow[data-row] .cnav .cnav-item {
+  color: var(--komo-forest);
+  justify-content: flex-start;
+  min-height: 44px;
+}
+
+.cshow[data-row] .cnav-words {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* The client's own icon for each concern (the owner, 30 December 2026). */
+.cshow[data-row] .cnav-icon {
+  aspect-ratio: 87 / 64;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+  opacity: 0.1;
+  transition: opacity 0.4s ease;
+  width: clamp(30px, 5vw, 56px);
+}
+
+/* Far back (the owner, 31 December 2026: "fade more", "not enough fade",
+   then "10 percent visibility"). Under the usual contrast for reading, so a name comes forward
+   under the pointer or the keyboard, phones keep a little more (their names
+   are small), and a visitor who asks for more contrast gets it. */
+.cshow[data-row] .cnav .cnav-name {
+  opacity: 0.1;
+  transition: opacity 0.4s ease;
+}
+
+.cshow[data-row] .cnav-item:is(:hover, :focus-visible) .cnav-icon {
+  opacity: 0.7;
+}
+
+/* The chosen one in the darkest green. */
+html[data-palette] .concerns .cshow[data-row] .cnav .cnav-item[aria-selected="true"] {
+  color: var(--komo-forest);
+}
+
+.cshow[data-row] .cnav-item[aria-selected="true"] .cnav-icon,
+.cshow[data-row] .cnav .cnav-item:is(:hover, :focus-visible, [aria-selected="true"]) .cnav-name {
+  opacity: 1;
+}
+
+.cshow[data-row] .cnav .cnav-item[aria-selected="true"] .cnav-name {
+  border-bottom-color: currentColor;
+  font-weight: 700;
+}
+
+@media (max-width: 639px) {
+  .cshow[data-row] .cnav .cnav-item:not([aria-selected="true"]) .cnav-name {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .cshow[data-row] .cnav .cnav-item:not([aria-selected="true"]) :is(.cnav-icon, .cnav-name) {
+    opacity: 0.75;
+  }
+}
+
+/* From a large phone up the row runs from edge to edge of the photograph:
+   the first name starts where it starts, the last ends where it ends. */
+@media (min-width: 640px) {
+  .cshow[data-row] .cnav {
+    grid-template-columns: repeat(var(--cnav-count), auto);
+    justify-content: space-between;
+  }
+
+  .cshow[data-row] .cnav .cnav-item {
+    padding-inline: 0;
+  }
+
+  .cshow[data-row] .cnav .cnav-name {
+    font-size: clamp(16px, 1.5vw, 19px);
+    white-space: nowrap;
+  }
+
+  /* The bold name's room is kept, so nothing shifts as it is chosen. */
+  .cshow[data-row] .cnav-name::after {
+    content: attr(data-name);
+    display: block;
+    font-weight: 700;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+}
+
+/* ---- The chosen one: its line, then its photograph ---- */
+.cshow[data-row] .cshow-main {
+  container: none;
+  flex: none;
+  margin-top: clamp(14px, 2.4vh, 22px);
+}
+
+.cshow[data-row] .cshow-standard {
+  gap: clamp(14px, 2.4vh, 22px);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cshow[data-row] .cshow-info {
+  margin: 0;
+  max-width: none;
+  order: -1;
+  text-align: center;
+}
+
+.cshow[data-row] .cshow-panel {
+  align-items: center;
+}
+
+.cshow[data-row] .cshow-body {
+  font-size: clamp(16px, 1.4vw, 19px);
+  margin-top: 0;
+  max-width: none;
+}
+
+.cshow[data-row] .cshow-figure {
+  max-width: none;
+  width: 100%;
+}
+
+.cshow[data-row] .cshow-note:empty {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .cshow[data-row] .tshow-photo {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Computers: the full width of the row, as tall as the screen allows. */
+@media (min-width: 1024px) {
+  .cshow[data-row] .tshow-photo {
+    aspect-ratio: auto;
+    height: clamp(440px, 100svh - 370px, 640px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cshow[data-row] :is(.cnav-icon, .cnav-name) {
+    transition: none;
+  }
+}

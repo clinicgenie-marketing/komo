@@ -25,7 +25,7 @@
  * saved nor emailed).
  * ------------------------------------------------------------------------- */
 
-import { availableTimes, createAppointment, maseOn, projectsFor, storeId, type Wanted } from "./_mase.js";
+import { availableTimes, createAppointment, maseOn, masePhone, projectsFor, storeId, type Wanted } from "./_mase.js";
 import { notifyOutlet } from "./_notify.js";
 import {
   DATE_SHAPE,
@@ -141,7 +141,17 @@ export default {
       if (!TIME_SHAPE.test(time)) fields.push("time");
     }
     if (!firstName) fields.push("firstName");
-    if (phone && phone.replace(/\D/g, "").length < 8) fields.push("phone");
+    // A booking needs a phone number (MASE books no visit without a mobile:
+    // "The contact mobile cannot be empty", its sandbox, 29 December 2026),
+    // and with MASE connected one whose country MASE can be told.
+    const mustBook = detailed && !sessions.some((s) => s.id === HELP_TREATMENT);
+    if (
+      detailed
+        ? phone.replace(/\D/g, "").length < 8 || (mustBook && maseOn() && !masePhone(phone))
+        : phone && phone.replace(/\D/g, "").length < 8
+    ) {
+      fields.push("phone");
+    }
     if (!/^\S+@\S+\.\S+$/.test(email)) fields.push("email");
     if (fields.length > 0) return json(400, { ok: false, fields });
 

@@ -276,7 +276,14 @@ export function BookingForm() {
           locale: isZh ? "zh" : "en",
         }),
       });
-      const answer: { ok?: boolean; booked?: boolean; reason?: string } = await response.json();
+      const answer: { ok?: boolean; booked?: boolean; reason?: string; fields?: string[] } =
+        await response.json();
+      if (answer.fields?.includes("phone")) {
+        // A number MASE cannot take (its country is unclear, say).
+        setErrors((e) => ({ ...e, phone: page.form.fields.phone.invalid }));
+        formRef.current?.querySelector<HTMLElement>('[data-field="phone"] input')?.focus();
+        return;
+      }
       if (answer.reason === "booking") {
         // The time was taken meanwhile: choose again from fresh times.
         setFailed("booking");

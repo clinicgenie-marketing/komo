@@ -62,6 +62,9 @@ export type Concern = {
   id: ConcernId;
   /** Navigation label, also the eyebrow above the heading. */
   label: string;
+  /** The client's own drawing for the concern, beside its name (the same six
+      as the hero's "Understand your scalp", src/content/hero.ts). */
+  icon?: string;
   /** The customer's own words. */
   heading: string;
   /** Absent where the copy gives none. */
@@ -129,14 +132,15 @@ const requestHref = (service: string) =>
  * HEAD OFFICE'S SIX CONCERNS (review "新加坡新建官网优化意见", applied 24
  * December 2026), in their wording: a name and one line each, no care
  * recommendation and no Relaxation showcase (the Treatment pages are
- * retired, src/content/launch.ts). The photographs are the section's
- * earlier ones, STAND-INS until the official library's pictures are
- * supplied (Sensitivity and Greying have none of their own).
+ * retired, src/content/launch.ts). Sensitivity and Greying show the owner's
+ * photographs (30 December 2026); the others are the section's earlier
+ * ones, STAND-INS until the official library's pictures are supplied.
  */
 export const concerns: (Concern | Relaxation)[] = [
   {
     kind: "concern",
     id: "oiliness",
+    icon: "/images/icons/concern-oiliness.svg",
     label: "Oiliness",
     heading: "Oiliness",
     body: ["Oily, greasy hair with unpleasant odour."],
@@ -147,16 +151,18 @@ export const concerns: (Concern | Relaxation)[] = [
   {
     kind: "concern",
     id: "sensitivity",
+    icon: "/images/icons/concern-sensitivity.svg",
     label: "Sensitivity",
     heading: "Sensitivity",
     body: ["Itchy, red, and tight scalp."],
-    image: images.concerns.hairChanges,
-    focus: "50% 40%",
+    image: images.concerns.sensitivity,
+    focus: "40% 50%",
     answer: {},
   },
   {
     kind: "concern",
     id: "dandruff",
+    icon: "/images/icons/concern-dandruff.svg",
     label: "Dandruff",
     heading: "Dandruff",
     body: ["Visible flakes shedding from scalp."],
@@ -167,6 +173,7 @@ export const concerns: (Concern | Relaxation)[] = [
   {
     kind: "concern",
     id: "hair-loss",
+    icon: "/images/icons/concern-hair-loss.svg",
     label: "Hair Loss",
     heading: "Hair Loss",
     body: ["Excessive shedding and thinning hair."],
@@ -177,16 +184,18 @@ export const concerns: (Concern | Relaxation)[] = [
   {
     kind: "concern",
     id: "greying",
+    icon: "/images/icons/concern-greying.svg",
     label: "Greying",
     heading: "Greying",
     body: ["Loss of hair colour, premature greying."],
-    image: images.concerns.problemOily,
-    focus: "50% 30%",
+    image: images.concerns.greying,
+    focus: "50% 14%",
     answer: {},
   },
   {
     kind: "concern",
     id: "damaged-hair",
+    icon: "/images/icons/concern-damaged-hair.svg",
     label: "Damaged Hair",
     heading: "Damaged Hair",
     body: ["Split ends, dryness, frizz, and breakage."],

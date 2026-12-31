@@ -282,3 +282,15 @@
     columns: 1;
   }
 }
+
+/* The narrowest phones: a long treatment name takes a second line rather
+   than run past the edge of the screen (31 December 2026). */
+@media (max-width: 359px) {
+  .session-detail-link.tc-detail-link {
+    background-image: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    white-space: normal;
+  }
+}

@@ -9,9 +9,10 @@
    two rows, each a photograph beside its words, alternating sides (the
    owner, 24 December 2026: as the treatment pages' "Is Signature a good
    place to start?" and "Which essence should I ask about?"). ---- */
-/* On The KOMO experience's linen foot, easing into the reviews' own top. */
+/* On white, the kit's own (the owner, 31 December 2026), between The KOMO
+   experience's dark green and the reviews' cream. */
 .home-notes {
-  background: var(--soft-cream, var(--warm-ivory));
+  background: #ffffff;
   color: var(--green);
   padding: clamp(72px, 12vh, 140px) var(--pad);
   /* Over the care journey's photograph as it drifts down while leaving

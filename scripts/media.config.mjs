@@ -54,15 +54,16 @@ export const profiles = {
  * index.html (only the opening hero frame should have it).
  */
 export const sources = [
-  // 01 Hero: hero-1 is the first screen (LCP); hero-2 and hero-3 follow.
+  // 01 The opening banner: its first slide is the first screen (LCP). `sizes`
+  // is the same as that photograph's own in src/sections/HeroBanner.tsx.
   {
-    src: "/images/placeholders/hero-1.jpg",
+    src: "/images/scenes/home-hero-wash.jpg",
     profile: "hero",
-    preload: {
-      sizes:
-        "(orientation: portrait) and (max-width: 1100px) 107vh, (max-aspect-ratio: 16/9) 178vh, 100vw",
-    },
+    preload: { sizes: "(max-width: 760px) 150vw, (max-width: 1100px) 130vw, 82vw" },
   },
+  { src: "/images/scenes/home-hero-waterfall.jpg", profile: "scene" },
+  // The earlier full-screen opening's three (Hero.tsx, kept, not in use).
+  { src: "/images/placeholders/hero-1.jpg", profile: "hero" },
   { src: "/images/placeholders/hero-2.jpg", profile: "hero" },
   { src: "/images/placeholders/hero-3.jpg", profile: "hero" },
 
@@ -110,12 +111,6 @@ export const sources = [
   { src: "/images/concerns/dry-flaking-scalp.jpg", profile: "thumb" },
   { src: "/images/concerns/thinning-parting.jpg", profile: "thumb" },
 
-  // /about/ Our philosophy: the four pillars' circular portraits (square
-  // crops of the owner's portrait sheets: src/content/images.ts).
-  { src: "/images/about/pillar-health.jpg", profile: "thumb" },
-  { src: "/images/about/pillar-joy.jpg", profile: "thumb" },
-  { src: "/images/about/pillar-beauty.jpg", profile: "thumb" },
-  { src: "/images/about/pillar-vitality.jpg", profile: "thumb" },
   // KOMO in the press: one tall image per publication (the owner's
   // magazine images, 21 December 2026), drawn about 160px wide.
   { src: "/images/press/press-harpers-bazaar.jpg", profile: "thumb" },
@@ -158,10 +153,13 @@ export const sources = [
   { src: "/images/scenes/problem-dry-ends.jpg", profile: "scene" },
   { src: "/images/scenes/concern-oil-balance.jpg", profile: "scene" },
   { src: "/images/scenes/concern-hair-changes.jpg", profile: "scene" },
+  { src: "/images/scenes/concern-sensitivity.jpg", profile: "scene" },
+  { src: "/images/scenes/concern-greying.jpg", profile: "scene" },
   { src: "/images/scenes/concern-relaxation-waterfall.jpg", profile: "scene" },
 
-  // /first-visit/ Considered Care: beside "Before you choose".
+  // The treatment pages' conversation; /first-visit/ Before your first visit.
   { src: "/images/scenes/considered-care-products.jpg", profile: "scene" },
+  { src: "/images/first-visit/scalp-care-chair.jpg", profile: "scene" },
 
   // The Signature treatment page's hero.
   { src: "/images/scenes/signature-hero.jpg", profile: "hero" },
@@ -183,8 +181,22 @@ export const sources = [
   { src: "/images/scenes/waterfall-closeup.jpg", profile: "scene" },
 
   // 05 Care Journey: its six wide stage photographs, drawn up to 135vw.
+  // The KOMO experience, one upright photograph per step.
+  { src: "/images/scenes/process-consultation.jpg", profile: "scene" },
+  { src: "/images/scenes/process-analysis.jpg", profile: "scene" },
+  { src: "/images/scenes/process-plan.jpg", profile: "scene" },
+  { src: "/images/scenes/process-treatment.jpg", profile: "scene" },
+  { src: "/images/scenes/process-service.jpg", profile: "scene" },
+  { src: "/images/scenes/process-follow-up.jpg", profile: "scene" },
+  // The homepage's two photographs beside words (HomeGuide.tsx).
+  { src: "/images/scenes/scalp-report-wide.jpg", profile: "scene" },
+  { src: "/images/scenes/basin-head-massage.jpg", profile: "scene" },
   { src: "/images/scenes/first-look-scanning.jpg", profile: "hero" },
   { src: "/images/scenes/first-look-imaging.jpg", profile: "hero" },
+  // The first visit trials' three circles (31 December 2026).
+  { src: "/images/scenes/first-visit-waterfall.jpg", profile: "scene" },
+  { src: "/images/scenes/first-visit-advanced.jpg", profile: "scene" },
+  { src: "/images/scenes/first-visit-moisturising-cuticle.jpg", profile: "scene" },
   { src: "/images/scenes/trial-moisturising-cuticle.jpg", profile: "scene" },
   { src: "/images/scenes/trial-moisturising-cuticle-thumb.jpg", profile: "scene" },
   // The Moisturising Cuticle page's hero: the same photograph, whole.
@@ -255,8 +267,10 @@ export const sources = [
     profile: "scene",
   },
   // First Visit, How do I book? (supplied 18 December 2026).
-  { src: "/images/first-visit/komo-therapist-brushing-hair.jpg", profile: "scene" },
-  { src: "/images/about/komo-therapist-drying-hair.jpg", profile: "hero" },
+  { src: "/images/first-visit/basin-hair-wash.jpg", profile: "scene" },
+  { src: "/images/about/orchard-storefront-wide.jpg", profile: "hero" },
+  { src: "/images/about/scalp-care-drops.jpg", profile: "scene" },
+  { src: "/images/about/philosophy-hair.jpg", profile: "scene" },
   { src: "/images/about/komo-team.jpg", profile: "hero" },
   // Signature and Advanced, Your session step by step: a photograph per step
   // (the owner, 22 December 2026), and Advanced's conversation photograph.

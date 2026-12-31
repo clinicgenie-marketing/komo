@@ -261,14 +261,13 @@
 }
 
 /* The photograph: from one edge of the screen to the other (out through
-   the hero's own side padding), with no corners or frame. About 2.6:1, a
-   little shallower than the photograph itself (2.19:1), so both figures,
-   their faces and the tablet between them are kept; on a very wide, short
-   screen it gives up some height (to 2.9:1) before it would fill the
-   view. */
+   the hero's own side padding), with no corners or frame. About 2.2:1, a
+   little shallower than the photograph itself (1.81:1), so the store's
+   sign and its desk are both kept; on a very wide, short screen it gives
+   up some height (to 2.9:1) before it would fill the view. */
 .abt-hero-photo {
   border-radius: 0;
-  height: clamp(100vw / 2.9, 82svh, 100vw / 2.6);
+  height: clamp(100vw / 2.9, 82svh, 100vw / 2.2);
   margin: clamp(40px, 6svh, 64px) calc(-1 * var(--pad)) 0;
 }
 
@@ -279,8 +278,9 @@
 .abt-hero-photo::before {
   background: var(--warm-ivory);
   content: "";
-  height: var(--abt-hero-curve);
-  inset: 0 0 auto;
+  /* A pixel past the photograph's edge, so no hairline of it shows. */
+  height: calc(var(--abt-hero-curve) + 1px);
+  inset: -1px 0 auto;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100C80 7.5 65 10 50 10S20 7.5 0 0Z'/%3E%3C/svg%3E")
     0 0 / 100% 100% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100C80 7.5 65 10 50 10S20 7.5 0 0Z'/%3E%3C/svg%3E")
@@ -288,6 +288,13 @@
   pointer-events: none;
   position: absolute;
   z-index: 1;
+}
+
+/* The frame's first pixel rows are left to the cream, so no hairline of
+   the photograph shows along the top. */
+.abt-hero-photo {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 3px, #000 3px);
+  mask-image: linear-gradient(to bottom, transparent 3px, #000 3px);
 }
 
 /* Tablets: a little deeper, so the two figures stay a good size. */
@@ -384,8 +391,8 @@
 
   .abt-hero-photo {
     animation: abt-hero-unveil 1.1s var(--abt-ease) 0.48s both;
-    -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent);
-    mask-image: linear-gradient(to bottom, #000 68%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 3px, #000 3px, #000 68%, transparent);
+    mask-image: linear-gradient(to bottom, transparent 3px, #000 3px, #000 68%, transparent);
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
     /* At rest the mask's solid part covers the whole photograph. */
@@ -394,17 +401,20 @@
   }
 }
 
-/* The parallax (About.tsx, Hero): the picture is drawn 40% taller than
-   its frame and moves through that margin inside the arched frame as the
-   page scrolls, slower than the frame (--abt-shift, -1 to 1: 18% of the
-   frame's height up or down). Still with reduced motion. */
+/* The parallax (About.tsx, Hero): the picture is drawn at its whole width,
+   its top just above the frame, and moves a little inside the arched frame
+   as the page scrolls (--abt-shift, -1 to 1). Kept small, so the KOMO sign
+   near the photograph's top always stays clear of the curve. Still with
+   reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   .abt-hero-photo img {
-    height: 140%;
+    aspect-ratio: 1.81;
+    height: auto;
     left: 0;
+    min-height: 108%;
     position: absolute;
-    top: -20%;
-    translate: 0 calc(var(--abt-shift, 0) * 13%);
+    top: -3.6%;
+    translate: 0 calc(var(--abt-shift, 0) * 2.6%);
     will-change: translate;
   }
 }
@@ -491,9 +501,9 @@
 /* ---- The photographs' stage: every part is placed in shares of it, so
    the composition keeps its proportions at any width. ---- */
 .abt-story-media {
-  aspect-ratio: 106 / 125;
+  aspect-ratio: 4 / 5;
   margin-top: clamp(32px, 8vw, 48px);
-  max-width: 479px;
+  max-width: 448px;
   position: relative;
 }
 
@@ -503,14 +513,14 @@
    own proportions (cover). */
 .abt-story-arch {
   aspect-ratio: 4 / 5;
-  left: 5.66%;
+  left: 0;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cpath d='M0 48C0 21 22 0 50 0C78 0 100 21 100 48V100C100 114 90 123 74 124C58 125 42 119 26 120C10 121 0 114 0 100Z'/%3E%3C/svg%3E")
     0 0 / 100% 100% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cpath d='M0 48C0 21 22 0 50 0C78 0 100 21 100 48V100C100 114 90 123 74 124C58 125 42 119 26 120C10 121 0 114 0 100Z'/%3E%3C/svg%3E")
     0 0 / 100% 100% no-repeat;
   position: absolute;
   top: 0;
-  width: 94.34%;
+  width: 100%;
 }
 
 .abt-story-photo {
@@ -546,12 +556,6 @@
    heading on the foot of its row and the paragraphs on the head of
    theirs, so the words stay together about the photographs' middle. */
 @media (min-width: 1024px) {
-  /* The still life rises 0.42 of its width (clamp(220px, 27vw, 500px))
-     out of the philosophy: the words end 16px above it. */
-  .abt-section.abt-story {
-    padding-bottom: calc(clamp(220px, 27vw, 500px) * 0.42 + 16px);
-  }
-
   .abt-story-grid {
     column-gap: clamp(48px, 5.5vw, 80px);
     display: grid;
@@ -564,7 +568,8 @@
     grid-column: 1;
     grid-row: 1 / 3;
     margin-top: 0;
-    max-width: none;
+    max-width: 558px;
+    width: 100%;
   }
 
   .abt-story-head {
@@ -646,152 +651,60 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Philosophy: The Living Circle (V1.0, About Us V3.0, 02.03). One
-   composition on the page's cream, with no card or band of its own:
-
-     the words      eyebrow, heading and paragraph, centred, with the KOMO
-                    branch motif beneath them;
-     the pillars    four equal circular portraits, each with its name and
-                    one sentence beneath (About.tsx, Pillars);
-     the line       round the circle, one fine sage ellipse through the
-                    portraits' centres, behind them, with a dot beside
-                    each; two by two, a fine sage wave beneath each row
-                    with a dot under each portrait;
-     the close      the original KOMO philosophy line, a dot, then the
-                    brand line, centred.
-
-   From 1200px (the Living Circle) the words stand in the middle and the
-   pillars round them: Health upper left, Joy upper right, Beauty lower
-   left, Vitality lower right. Below that the words come first, then the
-   pillars two by two, in the same order.
-
-   Its foot is the next section's own top padding, so the cream runs on
-   with no divider. Heights follow the content.
+   Philosophy (the owner, 31 December 2026: one photograph for the four
+   pillars, in an irregular shape). The words on the left: eyebrow, heading
+   and the four names two by two; the photograph on the right, so the
+   page's photographs run left, right, left. Tablets and phones: the words,
+   then the photograph. Its foot is the next section's own top padding.
    ------------------------------------------------------------------------ */
 .abt-section.abt-philosophy {
-  /* The eyebrow and the brand line in the heading's olive green, as in
-     the hero and Our story. */
+  /* The eyebrow in the heading's olive green, as in the hero and Our
+     story. */
   --eyebrow-ink: var(--h2-ink);
-  isolation: isolate;
   max-width: none;
-  /* Cut at the page's sides only: the waves run to both edges. */
-  overflow-x: clip;
-  overflow-y: visible;
   padding-bottom: 0;
-  position: relative;
-  text-align: center;
 }
 
 .abt-philosophy .abt-eyebrow {
-  margin-inline: auto;
   opacity: 1;
 }
 
-/* "Our philosophy" sits close above "Care in Harmony" (the owner, 17
-   December 2026). */
-.abt-philosophy .abt-eyebrow + .abt-title {
-  margin-top: 2px;
-}
-
-.abt-circle {
+.abt-rhythm {
   margin-inline: auto;
-  max-width: 1360px;
+  max-width: var(--abt-max);
 }
 
-/* ---- The words ---- */
-.abt-circle-copy {
-  margin-inline: auto;
-  max-width: 960px;
+.abt-rhythm .abt-title {
+  text-wrap: balance;
 }
 
-/* The heading and paragraph keep the page's own sizes and spacing
-   (.abt-title, .abt-body: the site's section heading and lead); here
-   they are only centred. */
-.abt-philosophy .abt-title {
-  margin-inline: auto;
-  max-width: 14em;
-}
-
-.abt-philosophy .abt-body {
-  margin-inline: auto;
-  max-width: 38em;
-}
-
-/* The KOMO branch (Motif, index.css .motif: the drawing in the current
-   colour), beneath the words. Decoration. */
-.abt-circle-branch {
-  color: var(--accent-eucalyptus);
-  margin: clamp(24px, 3.2vh, 32px) auto 0;
-  width: clamp(96px, 9vw, 128px);
-}
-
-/* ---- The pillars ---- */
-/* The gallery: the list and, laid over it, its line. Two by two: two
-   portraits of at most 208px, in columns wide enough for their sentence. */
-.abt-pillars-stage {
-  --abt-pillar-gap: clamp(24px, 5vw, 56px);
-  margin: clamp(40px, 6vh, 56px) auto 0;
-  max-width: calc(2 * 288px + var(--abt-pillar-gap));
-  position: relative;
-}
-
-.abt-pillars-list {
+.abt-pillars {
   display: grid;
-  gap: 40px var(--abt-pillar-gap);
+  gap: clamp(18px, 2.6vh, 26px) clamp(24px, 3vw, 40px);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   list-style: none;
-  margin: 0;
+  margin: clamp(24px, 4vh, 40px) 0 0;
+  max-width: 26em;
   padding: 0;
 }
 
-.abt-pillar {
+.abt-pillars > li {
   align-items: center;
   display: flex;
-  flex-direction: column;
-  min-width: 0;
+  gap: 12px;
 }
 
-.abt-pillar-photo {
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  max-width: 208px;
-  overflow: hidden;
-  position: relative;
-  width: 100%;
-  /* Over the line, which runs behind it. */
-  z-index: 1;
+/* The FAQ's leaf (--leaf-shape, index.css: the shape behind each question's
+   icon), small and solid, before each name (the owner, 31 December 2026). */
+.abt-pillars > li::before {
+  background: var(--komo-olive, #64715d);
+  border-radius: var(--leaf-shape);
+  content: "";
+  flex: none;
+  height: 18px;
+  width: 18px;
 }
 
-/* Until its approved portrait is in the project (aboutPage.ts): a plain
-   circle in a warm neutral of the palette. */
-.abt-pillar-photo[data-placeholder] {
-  background: color-mix(in srgb, var(--sunlit-sand) 45%, var(--warm-ivory));
-}
-
-.abt-pillar-photo img {
-  display: block;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  object-position: var(--abt-focus, 50% 30%);
-  transition: scale 0.9s var(--abt-ease);
-  width: 100%;
-}
-
-/* Its name and sentence. Two by two the name sits close under its
-   portrait (the owner, 28 December 2026: "move the text nearer to
-   image"); the wave and its dot, which needed 48px here, are hidden
-   (head-office-visual.css). */
-.abt-pillar-words {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  margin-top: 16px;
-  max-width: 100%;
-}
-
-/* The site's card heading (harmony-composition.css,
-   .harmony-card-heading). */
 .abt-pillar-name {
   color: var(--green);
   font-family: "Lato", sans-serif;
@@ -801,370 +714,76 @@
   line-height: var(--leading-title);
 }
 
-/* The site's card description (.harmony-card-description), held to a
-   short measure inside its own column. */
-.abt-pillar-text {
-  font-size: 16px;
-  line-height: var(--leading-copy);
-  margin-top: 8px;
-  max-width: 16em;
-  /* Centred, a few short lines: evenly broken. */
-  text-wrap: balance;
+/* The irregular shape: a mask over the photograph (its own drawing, a
+   relation of Why KOMO's, not its copy). */
+.abt-rhythm-media {
+  aspect-ratio: 5 / 6;
+  margin-top: clamp(32px, 8vw, 48px);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' preserveAspectRatio='none'%3E%3Cpath d='M30 4C48 -3 72 0 86 13C99 25 101 42 99 58C97 73 101 84 95 98C88 114 70 121 52 119C37 117 29 110 17 105C4 99 -1 86 1 70C3 56 0 46 3 33C6 19 16 9 30 4Z'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' preserveAspectRatio='none'%3E%3Cpath d='M30 4C48 -3 72 0 86 13C99 25 101 42 99 58C97 73 101 84 95 98C88 114 70 121 52 119C37 117 29 110 17 105C4 99 -1 86 1 70C3 56 0 46 3 33C6 19 16 9 30 4Z'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+  max-width: 448px;
 }
 
-/* The waves (two by two): decoration, over the gallery; they take no
-   pointer. Each line runs past the gallery to both edges of the page
-   (About.tsx sets its left and width); its overshoot is cut there. */
-.abt-pillars-waves {
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
+.abt-rhythm-photo {
+  border-radius: 0;
+  height: 100%;
 }
 
-.abt-pillars-wave {
-  display: block;
-  left: 0;
-  max-width: none;
-  overflow: clip;
-  overflow-clip-margin: 0px;
-  position: absolute;
+@media (min-width: 1024px) {
+  .abt-rhythm {
+    align-items: center;
+    column-gap: clamp(48px, 5.5vw, 80px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(500px, 47%);
+  }
+
+  /* The words stand close to the photograph, not at the page's left edge
+     (the owner, 31 December 2026): as wide as the heading's longer line,
+     at the end of their column. */
+  .abt-rhythm .abt-copy {
+    justify-self: end;
+    max-width: 100%;
+    width: calc(10.5 * clamp(28px, 3vw, 44px));
+  }
+
+  .abt-rhythm .abt-copy:lang(zh) {
+    width: calc(8.8 * clamp(28px, 3vw, 44px));
+  }
+
+  .abt-rhythm-media {
+    justify-self: end;
+    margin-top: 0;
+    max-width: 500px;
+    width: 100%;
+  }
 }
 
-.abt-wave-line {
-  fill: none;
-  stroke: var(--accent-eucalyptus);
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  stroke-linecap: round;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
+/* Under a mouse the photograph draws a little closer inside its shape, as
+   Why KOMO's. */
+.abt-rhythm-photo img {
+  transition: scale 1.4s var(--abt-ease);
 }
 
-.abt-wave-dot,
-.abt-wave-halo {
-  fill: var(--accent-eucalyptus);
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-/* A dot grows by a ring of its own colour under the pointer (not by its
-   scale, which the entrance times). */
-.abt-wave-dot {
-  stroke: var(--accent-eucalyptus);
-  stroke-width: 0;
-  transition:
-    fill 0.4s ease,
-    stroke 0.4s ease,
-    stroke-width 0.4s var(--abt-ease),
-    opacity 0.3s ease,
-    scale 0.4s var(--abt-ease);
-}
-
-.abt-wave-halo {
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-/* The ellipse (round the circle; About.tsx draws it in the gallery's own
-   pixels): decoration, behind the portraits; it takes no pointer and runs
-   a little past the gallery on both sides. It is still once drawn. */
-.abt-orbit {
-  display: block;
-  left: 0;
-  max-width: none;
-  overflow: visible;
-  pointer-events: none;
-  position: absolute;
-  top: 0;
-}
-
-.abt-orbit-line {
-  fill: none;
-  stroke: var(--accent-eucalyptus);
-  stroke-linecap: round;
-  stroke-width: 1;
-}
-
-.abt-orbit-dot {
-  fill: var(--accent-eucalyptus);
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-/* Under a mouse (the portraits are not links: no pointer, no focus): the
-   portrait draws a little closer inside its circle, which keeps its size,
-   and on the wave its dot answers. The name is always in view. */
-@media (hover: hover) {
-  .abt-pillar:hover .abt-pillar-photo img {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .abt-rhythm-photo:hover img {
     scale: 1.035;
   }
 }
 
-.abt-pillars-wave g[data-on] .abt-wave-dot {
-  fill: var(--green);
-  stroke: var(--green);
-  stroke-width: 2.5px;
-}
-
-.abt-pillars-wave g[data-on] .abt-wave-halo {
-  opacity: 0.26;
-}
-
-/* ---- From 1200px: the Living Circle as a true circle (the owner, 17
-   December 2026, in place of the wide ellipse). One circle of
-   --abt-ring across; the words in its middle; the four portraits drawn in
-   close, centred on its diagonals (Health upper left, Joy upper right,
-   Beauty lower left, Vitality lower right), the line passing behind
-   them; each pillar's name and sentence outside the circle, beside its
-   portrait (right-aligned on the left, left-aligned on the right). The
-   words and the gallery share one grid cell; the list stays one list. ---- */
-@media (min-width: 1200px) {
-  /* The faces drawn in towards the title (the owner, 17 December 2026):
-     a smaller circle, the portraits a larger share of it. */
-  .abt-circle {
-    --abt-ring: clamp(520px, 43vw, 620px);
-    --abt-portrait: calc(var(--abt-ring) * 0.32);
-    display: grid;
-    place-items: center;
-  }
-
-  .abt-circle-copy {
-    grid-area: 1 / 1;
-    max-width: calc(var(--abt-ring) * 0.64);
-    position: relative;
-    z-index: 2;
-  }
-
-  /* The gallery: a square the circle's size, over the words' cell. Only
-     its pillars take the pointer, so the words can still be selected. */
-  .abt-pillars-stage {
-    display: grid;
-    grid-area: 1 / 1;
-    height: var(--abt-ring);
-    margin: 0;
-    max-width: none;
-    pointer-events: none;
-    width: var(--abt-ring);
-  }
-
-  .abt-pillars-list {
-    display: block;
-    height: 100%;
-    position: relative;
-  }
-
-  /* A portrait centred on the circle at 45 degrees: 0.3536 of the
-     diameter from the centre, across and down. */
-  .abt-pillar {
-    --abt-dx: -1;
-    --abt-dy: -1;
-    display: block;
-    left: calc(50% + var(--abt-dx) * var(--abt-ring) * 0.35355 - var(--abt-portrait) / 2);
-    pointer-events: auto;
-    position: absolute;
-    top: calc(50% + var(--abt-dy) * var(--abt-ring) * 0.35355 - var(--abt-portrait) / 2);
-    width: var(--abt-portrait);
-  }
-
-  .abt-pillar:nth-child(even) {
-    --abt-dx: 1;
-  }
-
-  .abt-pillar:nth-child(n + 3) {
-    --abt-dy: 1;
-  }
-
-  .abt-pillar-photo {
-    max-width: none;
-    width: 100%;
-  }
-
-  /* The name and sentence, outside the circle, level with the portrait's
-     centre. */
-  .abt-pillar-words {
-    --abt-words-gap: clamp(24px, 2.4vw, 36px);
-    margin: 0;
-    position: absolute;
-    top: 50%;
-    translate: 0 -50%;
-    width: clamp(200px, 17vw, 245px);
-  }
-
-  .abt-pillar:nth-child(odd) .abt-pillar-words {
-    align-items: flex-end;
-    right: calc(100% + var(--abt-words-gap));
-    text-align: right;
-  }
-
-  .abt-pillar:nth-child(even) .abt-pillar-words {
-    align-items: flex-start;
-    left: calc(100% + var(--abt-words-gap));
-    text-align: left;
-  }
-
-  .abt-pillar-words .abt-pillar-text {
-    text-wrap: pretty;
-  }
-
-  .abt-pillars-waves {
-    display: none;
-  }
-}
-
-/* Our story's foot already holds this section off (wide screens,
-   about-page.css, Our story): no second gap above it. */
-@media (min-width: 1024px) {
-  .abt-section.abt-philosophy {
-    padding-top: 0;
-  }
-}
-
-/* More air between the circle and The KOMO approach (the owner, 17
-   December 2026): about 210px in all on a desktop screen. */
-@media (min-width: 1200px) {
-  .abt-section.abt-philosophy {
-    padding-bottom: clamp(72px, 10vh, 120px);
-  }
-}
-
-/* ---- The entrances, each once, as it comes into view (useTrialReveal).
-   The words rise line by line (the shared rules at the foot of this
-   file), the branch after them. The pillars rise one by one from Health
-   to Vitality; then their line is drawn and its dots arrive. Round the
-   circle the pillars begin a moment after the words, the branch follows
-   the line, and the close follows the branch; two by two the close has
-   its own entrance. ---- */
-.abt-pillars-stage {
-  --abt-pillars-start: 0s;
-}
-
-.abt-pillars-stage[data-reveal="wait"] .abt-pillar {
+/* Its entrance, once, as it comes into view: out of the cream. */
+.abt-philosophy .abt-rhythm-media[data-reveal="wait"] .abt-rhythm-photo {
   opacity: 0;
-  translate: 0 10px;
 }
 
-.abt-pillars-stage[data-reveal="in"] .abt-pillar {
-  transition:
-    opacity 0.7s ease calc(var(--abt-pillars-start) + var(--i, 0) * 0.13s),
-    translate 0.8s var(--abt-ease) calc(var(--abt-pillars-start) + var(--i, 0) * 0.13s);
+.abt-philosophy .abt-rhythm-media[data-reveal="in"] .abt-rhythm-photo {
+  transition: opacity 0.9s ease 0.25s;
 }
 
-/* The waves: a second row follows the first. */
-.abt-pillars-stage[data-reveal="wait"] .abt-wave-line {
-  stroke-dashoffset: 1;
-}
-
-.abt-pillars-stage[data-reveal="wait"] .abt-wave-dot {
-  opacity: 0;
-  scale: 0.3;
-}
-
-.abt-pillars-stage[data-reveal="in"] .abt-wave-line {
-  transition: stroke-dashoffset 1.2s cubic-bezier(0.45, 0, 0.3, 1)
-    calc(0.45s + var(--row, 0) * 0.45s);
-}
-
-.abt-pillars-stage[data-reveal="in"] .abt-wave-dot {
-  transition:
-    fill 0.4s ease,
-    stroke 0.4s ease,
-    stroke-width 0.4s var(--abt-ease),
-    opacity 0.3s ease calc(0.45s + var(--row, 0) * 0.45s + var(--at, 0) * 1.1s),
-    scale 0.45s var(--abt-ease) calc(0.45s + var(--row, 0) * 0.45s + var(--at, 0) * 1.1s);
-}
-
-/* The ellipse: drawn from its left end over the top, only while it
-   enters (at rest it is a plain line). */
-.abt-pillars-stage[data-reveal] .abt-orbit-line {
-  stroke-dasharray: 1;
-}
-
-.abt-pillars-stage[data-reveal="wait"] .abt-orbit-line {
-  stroke-dashoffset: 1;
-}
-
-.abt-pillars-stage[data-reveal="wait"] .abt-orbit-dot {
-  opacity: 0;
-  scale: 0.3;
-}
-
-.abt-pillars-stage[data-reveal="in"] .abt-orbit-line {
-  transition: stroke-dashoffset 1.3s cubic-bezier(0.45, 0, 0.3, 1)
-    calc(var(--abt-pillars-start) + 0.6s);
-}
-
-.abt-pillars-stage[data-reveal="in"] .abt-orbit-dot {
-  transition:
-    opacity 0.4s ease calc(var(--abt-pillars-start) + 1.5s + var(--i, 0) * 0.1s),
-    scale 0.5s var(--abt-ease) calc(var(--abt-pillars-start) + 1.5s + var(--i, 0) * 0.1s);
-}
-
-@media (min-width: 1200px) {
-  .abt-pillars-stage {
-    --abt-pillars-start: 0.4s;
-  }
-
-  /* The branch, after the line (the shared rule's own delay: --i). */
-  .abt-philosophy .abt-circle-copy > .abt-circle-branch {
-    --i: 18;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .abt-pillar-photo img,
-  .abt-wave-dot,
-  .abt-wave-halo {
-    transition: none;
-  }
-
-  .abt-pillar:hover .abt-pillar-photo img {
-    scale: none;
-  }
-}
-
-/* Tablets and phones: a little air under the close, as before. */
-@media (max-width: 860px) {
-  .abt-section.abt-philosophy {
-    padding-bottom: 16px;
-  }
-}
-
-/* Phones: the words on the left axis, in the shared copy wrapper, the
-   branch beneath them on the same axis; the pillars and the close stay
-   centred. */
 @media (max-width: 600px) {
-  .abt-circle-copy {
-    margin-inline: 0;
-    max-width: var(--copy-w);
-    text-align: left;
-  }
-
-  .abt-philosophy .abt-eyebrow,
-  .abt-philosophy .abt-title,
-  .abt-philosophy .abt-body {
-    margin-inline: 0;
-  }
-
-  .abt-circle-branch {
-    margin: 24px 0 0;
-    width: 96px;
-  }
-
-  .abt-pillars-stage {
-    --abt-pillar-gap: 24px;
-    margin-top: 40px;
-  }
-}
-
-/* The narrowest phones: a column is too narrow for a sentence, so the
-   pillars stand one under another, in the same order. */
-@media (max-width: 359px) {
-  .abt-pillars-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .abt-pillar-photo {
-    max-width: 200px;
+  .abt-rhythm-media {
+    margin-top: 32px;
   }
 }
 
@@ -1174,8 +793,8 @@
    leaf:
 
      the words        eyebrow, heading, paragraphs and one text link, on
-                      the left (about 42%);
-     the composition  on the right, one stage (.abt-basin-media) of fixed
+                      the right (about 42%; the owner, 31 December 2026);
+     the composition  on the left, one stage (.abt-basin-media) of fixed
                       proportions, 100 by 114.3:
 
        the shape      the therapist's hands at the basin, 7:8, in a large
@@ -1188,15 +807,14 @@
 
    Markup order (About.tsx): the words, the link, the composition; the
    order on phones and tablets. From 1024px the words and the link stand
-   beside the composition, level with its middle. The section after it
-   keeps its own top padding, so this one has no foot of its own. Heights
-   follow the content.
+   beside the composition, level with its middle. As much space beneath as
+   above (the owner, 31 December 2026: the section after it now stands on
+   its own green). Heights follow the content.
    ------------------------------------------------------------------------ */
 .abt-section.abt-basin {
   /* The eyebrow in the heading's olive green, as in the sections above. */
   --eyebrow-ink: var(--h2-ink);
   max-width: none;
-  padding-bottom: 0;
 }
 
 .abt-basin .abt-eyebrow {
@@ -1333,34 +951,34 @@
 }
 
 @media (min-width: 1024px) {
-  /* The words and the link share the left column as one block, level
+  /* The words and the link share the right column as one block, level
      with the composition's middle: the composition spans all the rows;
      the spare rows above and below take up any difference in height. */
   .abt-touch {
     column-gap: clamp(48px, 5.5vw, 80px);
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     grid-template-rows: 1fr auto auto 1fr;
   }
 
   .abt-touch > .abt-copy {
-    grid-column: 1;
+    grid-column: 2;
     grid-row: 2;
   }
 
   /* 32 to 40px from the last paragraph to the link's words (the link is
      44px tall, for touch, with some 12px above its words). */
   .abt-touch > .abt-actions {
-    grid-column: 1;
+    grid-column: 2;
     grid-row: 3;
     margin-top: clamp(20px, 3vh, 28px);
   }
 
   .abt-touch > .abt-basin-media {
     align-self: center;
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 1 / -1;
-    justify-self: end;
+    justify-self: start;
     margin-top: 0;
     max-width: 528px;
     width: 100%;
@@ -1407,13 +1025,6 @@
 @keyframes abt-basin-settle {
   from {
     scale: 1.025;
-  }
-}
-
-/* From 860px down: a little air under the composition, as before. */
-@media (max-width: 860px) {
-  .abt-section.abt-basin {
-    padding-bottom: 16px;
   }
 }
 
@@ -1621,25 +1232,10 @@
 }
 
 /* ---------------------------------------------------------------------------
-   At the basin (About.tsx, ScalpImaging; recomposed 24 December 2026, the
-   owner: "follow this page organic shaped frame for image ... a relax way
-   for views to feel"). No card, rule or shadow:
-
-     the stones   three photographs as river stones, in this page's own
-                  organic frames (masks): the waterfall at the basin in a
-                  tall arch on the left, as Our story's arch; upper right
-                  the waterfall massage in a pebble, as The KOMO
-                  approach's; lower right the head massage in a round
-                  stone; no connecting line (the owner, 24 December
-                  2026);
-     the words    eyebrow, heading, paragraphs and the Waterfall link:
-                  beside the stones from 1024px, beneath them below.
-
-   The ground: the page's cream turns softly to Pale Grey Green behind the
-   stones and back to cream before the section ends, edge to edge, with no
-   boundary.
-
-   The gallery is placed in shares of its own width (100 units).
+   At the basin (About.tsx, ScalpImaging). No card, rule or shadow: one
+   photograph in this page's own organic frame (a mask; 31 December 2026,
+   the owner: "just 1 image will do"), with the eyebrow, heading, words and
+   the Waterfall link beside it from 1024px, round it on smaller screens.
    ------------------------------------------------------------------------ */
 .abt-section.abt-science {
   /* The eyebrow in the heading's olive green, as in the sections above. */
@@ -1677,48 +1273,19 @@
   margin-inline: auto;
 }
 
-/* ---- The gallery. Phones first (100 x 124): the arch across the width
-   (100 x 74); beneath it, after a space of 8, the pebble
-   (54 x 42) and the round stone (38 x 36) side by side. ---- */
+/* ---- The photograph: as wide as the page's other photographs. ---- */
 .abt-science-gallery {
-  aspect-ratio: 100 / 124;
   margin: clamp(32px, 8vw, 48px) auto 0;
-  position: relative;
+  max-width: 448px;
 }
 
-/* A stone: the frame, placed and shaped; the photograph fills it. */
+/* Its shape: a pebble, round enough at the top left to keep the water head
+   whole. */
 .abt-science-stone {
+  --abt-stone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 40C0 16 16 2 40 1C62 0 84 -1 94 14C102 26 100 46 99 64C98 84 88 98 66 99C50 100 38 95 22 97C8 99 0 88 0 72Z'/%3E%3C/svg%3E");
+  aspect-ratio: 4 / 5;
   -webkit-mask: var(--abt-stone) 0 0 / 100% 100% no-repeat;
   mask: var(--abt-stone) 0 0 / 100% 100% no-repeat;
-  position: absolute;
-}
-
-/* The arch: a round, slightly uneven top, as Our story's; a soft wave
-   along its foot. */
-.abt-science-stone-main {
-  --abt-stone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50C0 22 18 0 46 0C76 0 100 20 100 50V84C100 95 94 100 84 100H60C44 100 34 97 20 98C6 99 0 94 0 84Z'/%3E%3C/svg%3E");
-  height: 59.677%;
-  left: 0;
-  top: 0;
-  width: 100%;
-}
-
-/* The pebble: as The KOMO approach's. */
-.abt-science-stone-observation {
-  --abt-stone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 40C0 16 16 2 40 1C62 0 84 -1 94 14C102 26 100 46 99 64C98 84 88 98 66 99C50 100 38 95 22 97C8 99 0 88 0 72Z'/%3E%3C/svg%3E");
-  height: 33.871%;
-  left: 0;
-  top: 66.129%;
-  width: 54%;
-}
-
-/* The round stone: a circle, a little uneven. */
-.abt-science-stone-process {
-  --abt-stone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M52 0C80 1 100 22 100 50C100 78 79 100 50 100C22 100 0 79 0 50C0 22 24 -1 52 0Z'/%3E%3C/svg%3E");
-  height: 29.032%;
-  left: 62%;
-  top: 69.355%;
-  width: 38%;
 }
 
 .abt-science-photo {
@@ -1733,38 +1300,7 @@
   content: none;
 }
 
-/* ---- From 700px (100 x 80): the arch on the left (56 x 72, from 8 down),
-   a space of 4, the pebble upper right (40 x 42) and the
-   round stone beneath it, set in a little (29 x 29). ---- */
-@media (min-width: 700px) {
-  .abt-science-gallery {
-    aspect-ratio: 100 / 80;
-    margin-top: clamp(40px, 6vh, 56px);
-    max-width: 760px;
-  }
-
-  .abt-science-stone-main {
-    height: 90%;
-    top: 10%;
-    width: 56%;
-  }
-
-  .abt-science-stone-observation {
-    height: 52.5%;
-    left: 60%;
-    top: 0;
-    width: 40%;
-  }
-
-  .abt-science-stone-process {
-    height: 36.25%;
-    left: 65%;
-    top: 60%;
-    width: 29%;
-  }
-}
-
-/* ---- The words: centred beneath the stones, in the page's own sizes
+/* ---- The words: centred beneath the photograph, in the page's own sizes
    (.abt-body). ---- */
 .abt-science-text {
   margin-top: clamp(32px, 6vh, 56px);
@@ -1811,9 +1347,9 @@
   }
 }
 
-/* ---- From 1024px: side by side. The stones on the left; the eyebrow,
-   heading, words and link on the right, left-aligned, in a narrower
-   measure with more air round them, level with the stones' middle. ---- */
+/* ---- From 1024px: side by side. The photograph on the left, on the same
+   axis as Why KOMO's; the eyebrow, heading, words and link on the right,
+   left-aligned, level with its middle. ---- */
 @media (min-width: 1024px) {
   .abt-section.abt-science {
     padding-block: clamp(96px, 15vh, 168px);
@@ -1822,7 +1358,7 @@
   .abt-science-inner {
     column-gap: clamp(56px, 7vw, 112px);
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr);
+    grid-template-columns: min(540px, 47%) minmax(0, 1fr);
     grid-template-rows: 1fr auto auto 1fr;
   }
 
@@ -1863,45 +1399,10 @@
   }
 }
 
-/* The narrowest phones: half the width is too small to read a
-   photograph, so the three stones stand one under another, in the same
-   order. */
-@media (max-width: 359px) {
-  .abt-science-gallery {
-    aspect-ratio: auto;
-    display: grid;
-    gap: 16px;
-  }
-
-  .abt-science-stone {
-    height: auto;
-    left: auto;
-    position: relative;
-    top: auto;
-    width: 100%;
-  }
-
-  .abt-science-stone-main {
-    aspect-ratio: 4 / 3;
-  }
-
-  .abt-science-stone-observation {
-    aspect-ratio: 5 / 4;
-  }
-
-  .abt-science-stone-process {
-    aspect-ratio: 1;
-    justify-self: center;
-    width: 78%;
-  }
-}
-
-/* ---- The drift (About.tsx: --abt-drift, -1 to 1 as the gallery crosses
-   the screen; --abt-depth per stone): each picture, drawn a little larger
-   than its stone, moves slowly inside it, the arch least and the round
-   stone most, the way things seen through water move at different
-   depths. The stones stay still. Under a mouse a picture draws a little
-   closer (the photographs are not links: no pointer, no focus). ---- */
+/* ---- The drift (About.tsx: --abt-drift, -1 to 1 as the photograph
+   crosses the screen): the picture, drawn a little larger than its shape,
+   moves slowly inside it; the shape stays still. Under a mouse it draws a
+   little closer. ---- */
 .abt-science-photo img {
   transition: scale 1.4s var(--abt-ease);
 }
@@ -1919,14 +1420,10 @@
   }
 }
 
-/* ---- Entrance, Surfacing (About.tsx, ScalpImaging: three scopes, each
-   once) ----
-   The eyebrow and heading rise (the page's shared entrance). The stones
-   surface one after another, slowly: out of a soft blur and a little
-   below, each picture settling inside its stone as it rises (the arch,
-   then the pebble, then the round stone). The paragraphs rise as they come
-   into view. With reduced motion, or without the script, the attribute is
-   never set and everything is simply there. */
+/* ---- Entrance, Surfacing (About.tsx, ScalpImaging), each part once ----
+   The eyebrow and heading rise (the page's shared entrance); the
+   photograph surfaces slowly out of a soft blur; the paragraphs rise. With
+   reduced motion, or without the script, everything is simply there. */
 .abt-science-gallery[data-reveal="wait"] .abt-science-stone {
   filter: blur(8px);
   opacity: 0;
@@ -1939,21 +1436,13 @@
 
 .abt-science-gallery[data-reveal="in"] .abt-science-stone {
   transition:
-    filter 1.4s var(--abt-ease) var(--abt-surface, 0s),
-    opacity 1.2s ease var(--abt-surface, 0s),
-    translate 1.8s var(--abt-ease) var(--abt-surface, 0s);
+    filter 1.4s var(--abt-ease),
+    opacity 1.2s ease,
+    translate 1.8s var(--abt-ease);
 }
 
 .abt-science-gallery[data-reveal="in"] .abt-science-photo {
-  transition: scale 2.2s var(--abt-ease) var(--abt-surface, 0s);
-}
-
-.abt-science-stone-observation {
-  --abt-surface: 0.3s;
-}
-
-.abt-science-stone-process {
-  --abt-surface: 0.55s;
+  transition: scale 2.2s var(--abt-ease);
 }
 
 .abt-science-text[data-reveal="wait"] > * {
@@ -2163,8 +1652,7 @@
     margin-top: 16px;
   }
 
-  .abt-title + .abt-body,
-  .abt-philosophy .abt-title + .abt-body {
+  .abt-title + .abt-body {
     margin-top: 24px;
   }
 
@@ -2198,16 +1686,6 @@
   margin-top: 8px;
 }
 
-
-/* The Living Circle's arrowheads (in place of its dots): open, in the
-   line's own colour, a little firmer than the line. */
-.abt-orbit-arrow {
-  fill: none;
-  stroke: var(--accent-eucalyptus);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.6;
-}
 
 /* The KOMO approach: titles only, each with "Read more" beneath; a
    rollover (or a tap, or a key) opens its words (the owner, 21 December

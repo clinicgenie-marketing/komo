@@ -70,12 +70,12 @@ export const faqs = {
     heading: "Before your first visit",
     items: [
       q(
-        "Can I try a different offer at the other studio?",
+        "Can I try a different first-visit offer at the other store?",
         "Each new guest can choose one trial across KOMO Singapore. If you’ve already used an offer at Orchard or Holland Village, you can request another treatment at its regular price.",
       ),
       q(
         "How can I check the total for one visit?",
-        "Tell us which treatment and studio you have in mind. Ask for the total including GST, with any optional extras listed separately, so you can decide before your visit.",
+        "Tell us which treatment and store you have in mind. Ask for the total including GST, with any optional extras listed separately, so you can decide before your visit.",
       ),
     ],
   },
@@ -97,7 +97,7 @@ export const faqs = {
       ),
       q(
         "How can I find out the cost of a single visit?",
-        "First visits start at S$58 for Aromatic Waterfall Relaxing Scalp SPA. For a regular visit, tell us which treatment and studio you have in mind. Ask for the total including GST and any optional extras listed separately.",
+        "First visits start at S$58 for Aromatic Waterfall Relaxing Scalp SPA. For a regular visit, tell us which treatment and store you have in mind. Ask for the total including GST and any optional extras listed separately.",
       ),
     ],
   },
@@ -125,7 +125,7 @@ export const faqs = {
       ),
       q(
         "How long does a scalp treatment take?",
-        "Signature Scalp Care takes 45 minutes, while Advanced Scalp Care takes 60 minutes. Check with your outlet if you need to plan around another appointment.",
+        "Signature Scalp Care takes 45 minutes, while Advanced Scalp Care takes 60 minutes. Check with your store if you need to plan around another appointment.",
       ),
     ],
   },
@@ -165,19 +165,19 @@ export const faqs = {
     items: [
       q(
         "Where can I find KOMO Wellness in Singapore?",
-        "You can visit KOMO Wellness at LANDMARK Orchard on Orchard Road and at One Holland Village. Both studios are located on Level 3.",
+        "You can visit KOMO Wellness at LANDMARK Orchard on Orchard Road and at One Holland Village. Both stores are located on Level 3.",
       ),
       q(
-        "How do I choose between the Orchard and Holland Village outlets?",
-        "Choose the location that fits most naturally into your day. Orchard is convenient for the city centre, while Holland Village is easily reached from the Circle Line. You can explore each studio before booking.",
+        "How do I choose between the Orchard and Holland Village stores?",
+        "Choose the location that fits most naturally into your day. Orchard is convenient for the city centre, while Holland Village is easily reached from the Circle Line. You can explore each store before booking.",
       ),
       q(
-        "Which MRT station is closest to each KOMO outlet?",
+        "Which MRT station is closest to each KOMO store?",
         "For LANDMARK Orchard, alight at Orchard MRT and take Exit 11. For One Holland Village, alight at Holland Village MRT and take Exit B.",
       ),
       q(
-        "Can I use my first-visit offer at either outlet?",
-        "Check the participating outlets listed in your first-visit terms before selecting your appointment. Our team can help you confirm which offers are available at your preferred location.",
+        "Can I use my first-visit offer at either store?",
+        "Check the participating stores listed in your first-visit terms before selecting your appointment. Our team can help you confirm which offers are available at your preferred location.",
       ),
     ],
   },
@@ -197,11 +197,11 @@ export const faqs = {
       ),
       q(
         "Can I fit a treatment in before another appointment?",
-        "Waterfall takes 50 minutes, Advanced Scalp Care 60 and Moisturising Cuticle Hair Care 65. Allow extra time for your first consultation and tell us when you need to leave.",
+        "Aromatic Waterfall Relaxing Scalp SPA takes 50 minutes, Advanced Scalp Care 60 and Moisturising Cuticle Hair Care 65. Allow extra time for your first consultation and tell us when you need to leave.",
       ),
       q(
-        "I’ve visited One Holland Village. Can I use a first visit offer at Orchard?",
-        "The offer is for guests new to KOMO Singapore. If you’ve visited our Holland Village studio, you can request your Orchard treatment at the regular menu price.",
+        "I’ve visited One Holland Village. Can I use a first-visit offer at Orchard?",
+        "The offer is for guests new to KOMO Singapore. If you’ve visited our Holland Village store, you can request your Orchard treatment at the regular menu price.",
       ),
     ],
   },
@@ -220,12 +220,12 @@ export const faqs = {
         "You can request two appointments together. Tell us which treatment each of you would like and when. The team will check that both places are available.",
       ),
       q(
-        "Can we each use a first visit offer?",
-        "If you’re both new to KOMO Singapore and meet the offer terms, each of you can choose one trial. You can choose different treatments.",
+        "Can we each use a first-visit offer?",
+        "If you’re both new to KOMO Singapore and meet the first-visit offer terms, each of you can choose one trial. You can choose different treatments.",
       ),
       q(
         "I’m meeting friends afterwards. How much time should I allow?",
-        "Allow 50 minutes for Waterfall, 60 for Advanced Scalp Care or 65 for Moisturising Cuticle Hair Care, plus time for your consultation. Let us know when you need to leave.",
+        "Allow 50 minutes for Aromatic Waterfall Relaxing Scalp SPA, 60 for Advanced Scalp Care or 65 for Moisturising Cuticle Hair Care, plus time for your consultation. Let us know when you need to leave.",
       ),
     ],
   },
@@ -241,20 +241,20 @@ export const faqs = {
       ),
       q(
         "Can I ask for the price of one visit?",
-        "Yes. Message us with the studio and treatment you have in mind. We can explain what’s included and give you a single-visit quote with GST and any optional extras shown separately.",
+        "Yes. Message us with the store and treatment you have in mind. We can explain what’s included and give you a single-visit quote with GST and any optional extras shown separately.",
         whatsapp,
       ),
       q(
         "How do I know my appointment is confirmed?",
-        "Look for a message confirming the studio, treatment, date and time. If you haven’t heard back, contact us before making another request.",
+        "Look for a message confirming the store, treatment, date and time. If you haven’t heard back, contact us before making another request.",
       ),
       q(
         "How can I change an existing appointment?",
-        "Contact the studio on your confirmation. Give us your name, original appointment time and a day or time that works better for you. We’ll check availability.",
+        "Contact the store on your confirmation. Give us your name, original appointment time and a day or time that works better for you. We’ll check availability.",
       ),
       q(
         "Can I come in today?",
-        "Call LANDMARK Orchard on +65 8087 7376 or One Holland Village on +65 8275 9988 before setting out. You can also message us with your preferred studio and time.",
+        "Call LANDMARK Orchard on +65 8087 7376 or One Holland Village on +65 8275 9988 before setting out. You can also message us with your preferred store and time.",
         whatsapp,
       ),
     ],

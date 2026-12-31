@@ -12,12 +12,21 @@ export const ui = {
   // 18 December 2026, W01). The Chinese twins: src/content/zh/ui.ts.
   homeTitle: "Scalp Treatments and Head Spa in Singapore | KOMO",
   homeDescription:
-    "Compare scalp treatments, head spas and hair care at KOMO Wellness in Singapore. First visits start at S$58. Find us in Orchard and Holland Village.",
+    "Compare scalp treatments, head spas and hair care at KOMO Scalp & Hair Wellness Singapore. First visits start at S$58. Find us in Orchard and Holland Village.",
   language: "Language",
   mainNav: "Main",
   footerNav: "Footer",
   legalNav: "Legal",
   backToTop: "Back to top",
+  /** The homepage's opening banner (HeroBanner.tsx). */
+  banner: {
+    role: "carousel",
+    slide: "Slide {n} of {count}",
+    previous: "Previous slide",
+    next: "Next slide",
+    pause: "Pause the slides",
+    play: "Play the slides",
+  },
   /** Beside a trial price: "S$58 first visit". */
   firstVisitPrice: "first visit",
   /** Read aloud in place of the stars. */
@@ -41,7 +50,7 @@ export const ui = {
     micro: "Still choosing? We can help you compare treatments.",
   },
   outlets: {
-    tabs: "Outlets",
+    tabs: "Stores",
     closePhotos: "Close full screen photographs",
     previousPhoto: "Previous photograph",
     nextPhoto: "Next photograph",

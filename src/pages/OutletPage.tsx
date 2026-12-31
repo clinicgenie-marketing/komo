@@ -91,8 +91,10 @@ import { SHOW_USUAL_PRICES } from "@/content/orchardTrials";
 const LOCATIONS_BACK = { label: ui.locations.back, href: "/locations/" };
 
 /** The arrival maps are drawn from OpenStreetMap's street data: its
-    licence asks for this credit wherever they are shown. */
-const MAP_CREDIT = { label: "© OpenStreetMap", href: "https://www.openstreetmap.org/copyright" };
+    licence asks for this credit wherever they are shown. Words only, no
+    link (head office, point 21, 31 December 2026: no links to other
+    companies' own websites). */
+const MAP_CREDIT = { label: "© OpenStreetMap contributors, ODbL" };
 
 /** Drawn widths (outlet-page.css). */
 const SIDE_SIZES = "(max-width: 860px) 100vw, 50vw";
@@ -577,7 +579,7 @@ export function OutletPage({ page }: { page: OutletPageCopy }) {
         <SplitHero
           id="op-h1"
           eyebrow={hero.eyebrow}
-          title={hero.h1}
+          title={hero.h1.replace(" | ", "\u00a0| ")}
           lead={hero.lead}
           back={LOCATIONS_BACK}
           aside={<Landmark building={page.building} address={hero.note} />}

@@ -103,6 +103,20 @@ export default {
     "改善稀疏",
   "Deep Scalp Care":
     "深层头皮护理",
+  "A man in a linen shirt sits at the wheel of his car, one hand at his scalp as he looks up at the mirror":
+    "一位身穿亚麻衬衫的男士坐在驾驶座上，一手扶着头皮，抬眼看向后视镜",
+  "A woman with silver strands through her long dark hair smiles on a city street, a camera in her hands":
+    "一位黑色长发间带有银丝的女士手持相机，在城市街头微笑",
+  "A guest rests at the basin, eyes closed and smiling, as a KOMO specialist works foam through her long dark hair":
+    "客人闭目微笑，躺在洗头盆边，KOMO 护理师将泡沫揉入她的深色长发",
+  "Warm water falls from the waterfall head over a guest's hair as a KOMO specialist holds a massager to her scalp, her eyes closed":
+    "温热的水流从瀑布花洒落在客人的头发上，KOMO 护理师手持按摩仪按摩她的头皮，她闭目休息",
+  "Water falls from the waterfall head over a guest's hair as a KOMO specialist holds a massager to her scalp, a KOMO eye mask over her eyes":
+    "水流从瀑布花洒落在客人的头发上，KOMO 护理师手持按摩仪按摩她的头皮，她戴着 KOMO 眼罩",
+  "A KOMO specialist airbrushes an ampoule through a guest's long dark hair as she looks down, smiling":
+    "KOMO 护理师用喷枪将安瓶精华喷在客人的深色长发上，她低头微笑",
+  "A KOMO specialist works through a guest's damp curls with both hands, a towel around her shoulders":
+    "KOMO 护理师双手梳理客人湿润的卷发，她肩上披着毛巾",
   "A KOMO specialist applies scalp essence along a guest's parting with a fine airbrush":
     "KOMO 护理师用细喷枪沿客人的发缝涂抹头皮精华",
   "Hair loss, scalp tightness and stress.":
@@ -142,14 +156,14 @@ export default {
   "Care for the hair itself: frizz and dryness, dullness and breakage, and hair left fragile by perming, colouring or heat styling.":
     "专为头发本身而设：毛躁与干燥、暗哑与断发，以及因烫发、染发或热造型而变得脆弱的头发。",
   "Time to unwind at the basin, with aroma relaxation, waterfall hydro-massage and warm steaming, or meridian head massage and scalp gua sha.":
-    "在洗发台放松身心：香薰、瀑布式水流按摩与温热蒸汽，或经络头部按摩与头皮刮痧。",
+    "在洗发台放松片刻：香薰、瀑布式水流按摩与温热蒸汽，或经络头部按摩与头皮刮痧。",
   "Focused treatments to add to your visit: a pre-cleanse or exfoliating cleanse for build-up and oiliness, and tension relief for the neck and shoulders.":
     "可加入您到访行程的专项护理：针对堆积物与出油的预清洁或去角质清洁，以及舒缓肩颈紧绷的护理。",
   "Scalp care and head spa in Singapore":
     "新加坡头皮护理与头部SPA",
   "A closer look at your scalp":
-    "一起看看头皮的细节",
-  "Roots that feel oily by lunch. Ends that catch between your fingers. Or simply the wish for warm water, a scalp massage and a little time with your eyes closed.\n\nAt KOMO Outlets, we start there.":
+    "细看您的头皮",
+  "Roots that feel oily by lunch. Ends that catch between your fingers. Or simply the wish for warm water, a scalp massage and a little time with your eyes closed.\n\nAt KOMO Stores, we start there.":
     "午饭时发根已经出油，发尾在指间打结，或者只是想要温暖的水流、一次头皮按摩，和一段闭目休息的时光。\n\n在 KOMO 各门店，一切从这里开始。",
   "Explore my concern":
     "了解我的困扰",
@@ -158,7 +172,7 @@ export default {
   "from S$58":
     "S$58 起",
   "A closer look":
-    "头皮近观",
+    "细看头皮",
   "Understand your scalp":
     "了解您的头皮",
   "Thinning along the parting":
@@ -254,13 +268,13 @@ export default {
   "My hair feels dry and frizzy at the ends":
     "发尾干燥、毛躁",
   "Your roots feel fine, but the ends feel rough. That’s alright, we’ll begin right where you feel it, with Moisturising Cuticle Hair Care, our gentle frizzy hair treatment for dry lengths.":
-    "发根状态很好，发尾却很粗糙。没关系，我们就从您感受最深的地方开始：滋润毛鳞片护发，专为干燥发丝而设的温和毛躁发护理。",
+    "发根状态很好，发尾却很粗糙。没关系，我们就从您感受最深的地方开始：水润毛鳞片养发，专为干燥发丝而设的温和毛躁发护理。",
   "Woman checking dry, frizzy ends of her long hair":
     "查看长发干燥毛躁发尾的女士",
   "Explore Moisturising Cuticle Hair Care":
-    "了解滋润毛鳞片护发",
+    "了解水润毛鳞片养发",
   "Relaxation":
-    "放松身心",
+    "舒缓放松",
   "I’m here for the massage. Waterfall or gua sha?":
     "我是来放松的。选 Waterfall 还是刮痧？",
   "Two ways to unwind.":
@@ -319,7 +333,7 @@ export default {
     "了解 Meridian",
   "Planning for one visit?":
     "只打算来一次？",
-  "Ask your KOMO outlet for the GST-inclusive price, the total time from arrival to departure and whether a single visit is available.":
+  "Ask your KOMO store for the GST-inclusive price, the total time from arrival to departure and whether a single visit is available.":
     "可向您的 KOMO 门店询问含 GST 的价格、从到达到离开的总时长，以及是否提供单次到访。",
   "Get a Single Visit Quote":
     "获取单次到访报价",
@@ -366,7 +380,7 @@ export default {
   "Which KOMO trial is right for you?":
     "哪一款 KOMO 首次体验更适合您？",
   "For dry lengths, try Moisturising Cuticle.":
-    "若发丝干燥，不妨试试滋润毛鳞片护发。",
+    "若发丝干燥，不妨试试水润毛鳞片养发。",
   "45 min":
     "45 分钟",
   "Six scalp treatment options, matched gently to how your scalp feels.":
@@ -392,7 +406,7 @@ export default {
   "Usual S$288":
     "原价 S$288",
   "Choose Moisturising Cuticle":
-    "选择滋润毛鳞片护发",
+    "选择水润毛鳞片养发",
   "A guest’s view from the consultation chair":
     "来自咨询椅上的客人心声",
   "Hear from our customers":
@@ -403,6 +417,10 @@ export default {
     "找到您身边的 KOMO",
   "LANDMARK Orchard seen from the street: a stone and green glass facade with the building's name, above planted borders":
     "从街道看 LANDMARK Orchard：石材与绿色玻璃外墙上写着大楼名称，下方是绿植花坛",
+  "A KOMO specialist parts a guest's hair and applies drops of scalp care to the scalp as the guest lies back at the basin in a white towel":
+    "KOMO 护理师拨开客人的头发，将头皮护理精华滴在头皮上，客人裹着白毛巾躺在洗头盆旁",
+  "A head of long, glossy black hair in profile, strands sweeping across the face against a plain warm backdrop":
+    "一头乌黑亮泽长发的侧影，发丝拂过脸庞，背景为素净的暖色",
   "The KOMO Orchard storefront: the lit KOMO sign above the entrance, the reception desk and arched product shelves on the right, a display screen and planter on the left":
     "KOMO Orchard 门店外观：入口上方是亮灯的 KOMO 招牌，右侧是接待台和拱形产品架，左侧是展示屏与盆栽",
   "The waiting lounge at KOMO Orchard: a low cream sofa and round table among plants, beside lit oak shelves of KOMO products and a screen":
@@ -439,7 +457,7 @@ export default {
     "查看路线",
   "Visit the Orchard page":
     "前往 Orchard 门店页面",
-  "Located in the heart of Orchard Road, our LANDMARK Orchard outlet offers a tranquil retreat from the city, with personalised head spa experiences, professional scalp analysis and dedicated scalp and hair care.":
+  "Located in the heart of Orchard Road, our LANDMARK Orchard store offers a tranquil retreat from the city, with personalised head spa experiences, professional scalp analysis and dedicated scalp and hair care.":
     "我们的 LANDMARK Orchard 门店位于 Orchard Road 中心地带，为您在都市中提供一处宁静的休憩之所，带来个性化头部SPA体验、专业头皮检测，以及用心的头皮与头发护理。",
   "By MRT":
     "搭地铁",
@@ -485,7 +503,7 @@ export default {
     "私人护理室",
   "Visit the Holland Village page":
     "前往 Holland Village 门店页面",
-  "Nestled within the vibrant Holland Village neighbourhood, our One Holland Village outlet offers a relaxing environment for personalised head spa experiences, professional scalp analysis and scalp and hair wellness.":
+  "Nestled within the vibrant Holland Village neighbourhood, our One Holland Village store offers a relaxing environment for personalised head spa experiences, professional scalp analysis and scalp and hair wellness.":
     "我们的 One Holland Village 门店坐落在充满活力的 Holland Village 社区，在轻松惬意的环境中，为您带来个性化头部SPA体验、专业头皮检测，以及头皮与秀发的养护。",
   "Holland Village MRT · Exit B · 3–5 min walk.":
     "Holland Village 地铁站 · B 出口 · 步行 3⁠–⁠5 分钟。",
@@ -513,6 +531,22 @@ export default {
     "镜前",
   "At the basin":
     "洗护时光",
+  "A KOMO specialist talks a guest through a tablet as they sit together on a cream sofa":
+    "KOMO 护理师与客人同坐在米白色沙发上，拿着平板电脑为客人讲解",
+  "A guest looks at the scalp test report on a screen as a hand shows a model of the scalp beside it":
+    "客人看着屏幕上的头皮检测报告，旁边有人手持头皮模型讲解",
+  "A guest smiles, eyes closed, at the wash basin as two hands massage the scalp, a candle glowing beside them":
+    "客人闭目微笑，躺在洗头盆旁接受头部按摩，身旁烛光温暖",
+  "A guest looks at the scalp test report on a screen, with its chart of scalp health indicators":
+    "客人看着屏幕上的头皮检测报告与头皮健康指标图表",
+  "A guest fills in the KOMO scalp and hair profile on a green clipboard":
+    "客人在绿色文件夹上填写 KOMO 头皮与头发资料表",
+  "Warm water falls over a guest's hair as a KOMO specialist holds a massager to her scalp, a KOMO eye mask over her eyes":
+    "温水流过客人的头发，KOMO 护理师以按摩仪护理头皮，客人戴着 KOMO 眼罩",
+  "A specialist mists an ampoule along a guest's parting with a fine spray pen":
+    "护理师以细雾喷笔，沿客人的发缝喷上安瓶精华",
+  "KOMO Scalp Oil Balancing Essence is sprayed onto a guest's scalp as she rests, eyes closed":
+    "客人闭目休息，头皮喷上 KOMO 头皮控油平衡精华",
   "A KOMO specialist holds a scalp camera to a seated guest's hair, the close-up on a screen beside them under a lit chart of scalp concerns":
     "KOMO 护理师将头皮镜头贴近坐着的客人的头发，特写画面显示在旁边的屏幕上，上方是亮灯的头皮问题图表",
   "Scanning":
@@ -562,7 +596,7 @@ export default {
   "head massage":
     "瀑布式头部按摩",
   "Choose Aromatic Waterfall Relaxing Scalp SPA for aromatic oils, waterfall massage and warm steam at the basin.":
-    "选择芳香瀑布舒缓头皮SPA，在洗发台享受香薰、瀑布式按摩与温热蒸汽。",
+    "选择香薰瀑布放松，在洗发台享受香薰、瀑布式按摩与温热蒸汽。",
   "50 minutes":
     "50 分钟",
   "My hair feels rough through the ends":
@@ -572,11 +606,11 @@ export default {
   "through the ends":
     "摸起来很粗糙",
   "Choose Moisturising Cuticle Hair Care for dryness and frizz along the lengths. Show us where your hair starts to catch.":
-    "选择滋润毛鳞片护发，照护发丝的干燥与毛躁。告诉我们头发从哪里开始打结。",
+    "选择水润毛鳞片养发，照护发丝的干燥与毛躁。告诉我们头发从哪里开始打结。",
   "65 minutes":
     "65 分钟",
   "Choose Moisturising Hair Care":
-    "选择滋润毛鳞片护发",
+    "选择水润毛鳞片养发",
   "Your first visit with KOMO":
     "您的 KOMO 首次到访",
   "Step into KOMO,":
@@ -601,7 +635,7 @@ export default {
     "您的首次到访",
   "The KOMO Ritual":
     "KOMO 护理仪式",
-  "KOMO Outlets":
+  "KOMO Stores":
     "KOMO 各门店",
   "Voucher preview":
     "体验券预览",
@@ -609,7 +643,7 @@ export default {
     "仅供示意",
   "How does the first visit voucher work?":
     "首次体验券如何使用？",
-  "Choose your preferred treatment, save your trial voucher reference and request a visit to a KOMO outlet. Our team will confirm your treatment, date and time.":
+  "Choose your preferred treatment, save your trial voucher reference and request a visit to a KOMO store. Our team will confirm your treatment, date and time.":
     "选择心仪的护理，保存体验券编号，并预约到访 KOMO 门店。我们的团队会与您确认护理项目、日期与时间。",
   "Find my voucher":
     "查看我的体验券",
@@ -637,15 +671,15 @@ export default {
     "需要预留多长时间？",
   "Where can I use my voucher?":
     "体验券可以在哪些门店使用？",
-  "At any of our KOMO outlets: LANDMARK Orchard, One Holland Village and Great World City.":
+  "At any of our KOMO stores: LANDMARK Orchard, One Holland Village and Great World City.":
     "任何一家 KOMO 门店均可使用：LANDMARK Orchard、One Holland Village 与 Great World City。",
-  "Find a KOMO outlet":
+  "Find a KOMO store":
     "查找 KOMO 门店",
   "Your Ritual Awaits":
     "您的护理仪式在等您",
   "Already know your choice?":
     "已经决定好了吗？",
-  "Request a visit and tell us which trial you’d like. Your outlet will confirm your treatment, date and time.":
+  "Request a visit and tell us which trial you’d like. Your store will confirm your treatment, date and time.":
     "预约到访，并告诉我们您想体验哪一款项目。门店会与您确认护理项目、日期和时间。",
   "Compare the trials":
     "比较各款体验",
@@ -655,23 +689,23 @@ export default {
     "联系 KOMO",
   "Say hello":
     "打个招呼",
-  "Ready to visit, have a question, or not sure where to begin? Tell us which outlet suits you and what’s on your mind, and your outlet will write back.":
+  "Ready to visit, have a question, or not sure where to begin? Tell us which store suits you and what’s on your mind, and your store will write back.":
     "准备到访、有疑问，或不知从何开始？告诉我们哪家门店适合您，以及您想了解什么，门店将尽快回复您。",
-  "Your appointment is set once the outlet confirms your service, date and time with you.":
+  "Your appointment is set once the store confirms your service, date and time with you.":
     "门店与您确认服务项目、日期和时间后，您的预约才算完成。",
   "See what your first visit is like":
     "了解首次到访的体验",
-  "Tell us your preferred outlet and what interests you.":
+  "Tell us your preferred store and what interests you.":
     "告诉我们您偏好的门店，以及您感兴趣的项目。",
   "* Required":
     "* 必填",
   "Optional":
     "选填",
-  "Preferred outlet":
+  "Preferred store":
     "偏好的门店",
-  "Choose an outlet":
+  "Choose a store":
     "选择门店",
-  "Choose the outlet you would like to visit.":
+  "Choose the store you would like to visit.":
     "请选择您想到访的门店。",
   "What are you interested in?":
     "您对什么感兴趣？",
@@ -689,28 +723,28 @@ export default {
     "姓氏",
   "Phone":
     "电话",
-  "The outlet uses this to reply to your request.":
+  "The store uses this to reply to your request.":
     "门店将通过此号码回复您的预约申请。",
-  "Enter a phone number the outlet can reach you on.":
+  "Enter a phone number the store can reach you on.":
     "请输入门店可以联系到您的电话号码。",
   "Email":
     "电邮地址",
   "Enter your email address.":
-    "请输入您的电子邮件地址。",
+    "请输入您的电邮地址。",
   "Check the email address.":
-    "请检查电子邮件地址。",
+    "请检查电邮地址。",
   "Anything else we should know?":
     "还有什么需要我们知道的吗？",
   "Mention product sensitivities, previous reactions or recent hair services. Please do not send medical records or identification documents.":
     "请告诉我们您是否对产品敏感、曾有的过敏反应或近期做过的头发护理。请勿发送病历或身份证件。",
   "Send visit request":
     "提交预约申请",
-  "Sending this form is a visit request. Your appointment is confirmed only when the outlet confirms the service, date and time with you.":
+  "Sending this form is a visit request. Your appointment is confirmed only when the store confirms the service, date and time with you.":
     "提交此表格即为预约申请。门店与您确认服务项目、日期和时间后，预约才算确认。",
   "How we handle your details:":
     "我们如何处理您的资料：",
   "Please check the highlighted fields.":
-    "请检查标出的栏位。",
+    "请检查标出来的地方。",
   "Sending your request":
     "正在发送您的预约申请",
   "We could not send your request just now. Please try again, or WhatsApp us instead.":
@@ -719,7 +753,7 @@ export default {
     "本地预览：未发送任何信息",
   "We have your visit request":
     "我们已收到您的预约申请",
-  "Your outlet will write back to arrange a service, date and time with you. Until then, this is not yet a confirmed appointment.":
+  "Your store will write back to arrange a service, date and time with you. Until then, this is not yet a confirmed appointment.":
     "门店将尽快回复您，与您确认服务项目、日期和时间。在此之前，预约尚未确认。",
   "Your request":
     "您的申请",
@@ -729,13 +763,13 @@ export default {
     "想直接聊聊？",
   "WhatsApp us":
     "WhatsApp 联系我们",
-  "Find an outlet to call":
+  "Find a store to call":
     "查找门店电话",
   "Help me choose":
     "帮我选择",
   "Back to Treatments":
     "返回护理项目",
-  "Scalp Care at KOMO Outlets":
+  "Scalp Care at KOMO Stores":
     "KOMO 门店头皮护理",
   "You know how your scalp feels on the way home. We want to know how it felt when you left the house, too. That difference helps your specialist understand what brings you in.":
     "您知道回家路上头皮的感受，我们则想知道您出门时它的状态。这两者之间的差别，能帮助护理师了解您来访的原因。",
@@ -767,6 +801,8 @@ export default {
     "我该选择哪一种经典头皮护理选项？",
   "Before the session begins, ask to see the suggested formula and hear why it suits the preference you described.":
     "护理开始前，您可要求查看建议的配方，并了解它为何契合您描述的护理需求。",
+  "A KOMO specialist mists an essence onto a guest's scalp with a spray pen as the guest lies back in a cream treatment chair":
+    "KOMO 护理师用喷雾笔将精华喷洒在客人头皮上，客人躺在米色护理椅上休息",
   "A KOMO specialist talks a guest through two KOMO shampoos on the table between them":
     "KOMO 护理师向客人介绍桌上的两款 KOMO 洗发水",
   "Finding your ritual":
@@ -781,11 +817,11 @@ export default {
     "比较三款首次体验",
   "Request Signature Scalp Care at KOMO":
     "在 KOMO 预约经典头皮护理",
-  "Choose the KOMO outlet that suits you best. Your voucher holds the Signature price, and our team will be in touch to confirm your appointment.":
+  "Choose the KOMO store that suits you best. Your voucher holds the Signature price, and our team will be in touch to confirm your appointment.":
     "选择最适合您的 KOMO 门店。您的体验券保留经典头皮护理的优惠价，我们的团队会尽快与您联系确认预约。",
   "Choose Signature · S$58":
     "选择经典头皮护理 · S$58",
-  "Head Spa at KOMO Outlets":
+  "Head Spa at KOMO Stores":
     "KOMO 门店头部SPA",
   "Get my S$58 Waterfall voucher":
     "领取我的 S$58 Waterfall 体验券",
@@ -793,15 +829,15 @@ export default {
     "哪一款头部SPA包括头皮刮痧？",
   "Meridian Hydro Restoring Scalp SPA combines meridian head massage, hydrating micro mist and scalp gua sha. It is S$368 à la carte for 60 minutes. Waterfall is the 50 minute session with warm water massage and steam.":
     "经络水润修护头皮SPA结合经络头部按摩、保湿微雾与头皮刮痧，单次 60 分钟 S$368。Waterfall 为 50 分钟，包括温水按摩与蒸汽。",
-  "Ask your KOMO outlet about Meridian":
+  "Ask your KOMO store about Meridian":
     "向您的 KOMO 门店咨询 Meridian",
   "Request Aromatic Waterfall Relaxing Scalp SPA at KOMO":
-    "在 KOMO 预约芳香瀑布舒缓头皮SPA",
-  "Choose the KOMO outlet that suits you best. Your voucher holds the Waterfall price, and our team will be in touch to confirm your appointment.":
+    "在 KOMO 预约香薰瀑布放松",
+  "Choose the KOMO store that suits you best. Your voucher holds the Waterfall price, and our team will be in touch to confirm your appointment.":
     "选择最适合您的 KOMO 门店。您的体验券保留 Waterfall 的优惠价，我们的团队会尽快与您联系确认预约。",
   "Choose Waterfall · S$58":
     "选择 Waterfall · S$58",
-  "Hair Care at KOMO Outlets":
+  "Hair Care at KOMO Stores":
     "KOMO 门店护发",
   "Get my S$88 hair care voucher":
     "领取我的 S$88 护发体验券",
@@ -816,14 +852,14 @@ export default {
   "Compare first visit trials":
     "比较首次体验",
   "Request Moisturising Cuticle Hair Care at KOMO":
-    "在 KOMO 预约滋润毛鳞片护发",
-  "Choose the KOMO outlet that suits you best. Your voucher holds the Moisturising Hair Care price, and our team will be in touch to confirm your appointment.":
-    "选择最适合您的 KOMO 门店。您的体验券保留滋润毛鳞片护发的优惠价，我们的团队会尽快与您联系确认预约。",
+    "在 KOMO 预约水润毛鳞片养发",
+  "Choose the KOMO store that suits you best. Your voucher holds the Moisturising Hair Care price, and our team will be in touch to confirm your appointment.":
+    "选择最适合您的 KOMO 门店。您的体验券保留水润毛鳞片养发的优惠价，我们的团队会尽快与您联系确认预约。",
   "Choose Moisturising Hair Care · S$88":
-    "选择滋润毛鳞片护发 · S$88",
+    "选择水润毛鳞片养发 · S$88",
   "Request Advanced Scalp Care at KOMO":
     "在 KOMO 预约进阶头皮护理",
-  "Choose the KOMO outlet that suits you best. Your voucher holds the Advanced price, and our team will be in touch to confirm your appointment.":
+  "Choose the KOMO store that suits you best. Your voucher holds the Advanced price, and our team will be in touch to confirm your appointment.":
     "选择最适合您的 KOMO 门店。您的体验券保留进阶头皮护理的优惠价，我们的团队会尽快与您联系确认预约。",
   "Accepting visit requests":
     "接受预约到访",
@@ -857,17 +893,17 @@ export default {
     "开业日期",
   "Unit number":
     "单位号码",
-  "Find a KOMO Wellness outlet in Singapore":
+  "Find a KOMO Wellness store in Singapore":
     "查找新加坡 KOMO Wellness 门店",
   "Visit KOMO at LANDMARK Orchard or One Holland Village. KOMO at Great World City is coming soon.":
     "欢迎到访 KOMO LANDMARK Orchard 或 One Holland Village 门店。KOMO Great World City 门店即将开业。",
-  "KOMO outlets":
+  "KOMO stores":
     "KOMO 门店",
   "Getting here":
     "交通指南",
-  "(available when the outlet opens)":
+  "(available when the store opens)":
     "（门店开业后提供）",
-  "Outlet photograph to be supplied":
+  "Store photograph to be supplied":
     "门店照片待提供",
   "Awaiting confirmation":
     "待确认",
@@ -927,7 +963,7 @@ export default {
     "告诉我们您偏好的时间，收到 Orchard 团队的确认后再出发。",
   "Request my Orchard visit":
     "预约到访 Orchard 门店",
-  "Compare all first visit offers":
+  "Compare all first-visit offers":
     "比较所有首次体验优惠",
   "One Holland Village · Accepting visit requests":
     "One Holland Village · 接受预约到访",
@@ -939,7 +975,7 @@ export default {
     "走进 KOMO One Holland Village",
   "Getting to One Holland Village":
     "如何前往 One Holland Village",
-  "7 Holland Village Way, #03-11, One Holland Village, Singapore 275748. Use Holland Village Way for the mall entrance. The outlet is on Level 3.":
+  "7 Holland Village Way, #03-11, One Holland Village, Singapore 275748. Use Holland Village Way for the mall entrance. The store is on Level 3.":
     "7 Holland Village Way, #03-11, One Holland Village, Singapore 275748。商场入口位于 Holland Village Way，门店在三楼。",
   "Holland Village MRT, Exit B":
     "Holland Village 地铁站，B 出口",
@@ -1000,10 +1036,10 @@ export default {
   "Which KOMO head spa includes scalp gua sha?":
     "KOMO 哪一款头部SPA包含头皮刮痧？",
   "Settle into Meridian Hydro Restoring Scalp SPA for a meridian head massage, scalp gua sha and a fine, hydrating mist. The 60-minute ritual is S$368 à la carte.":
-    "在经络水润修护头皮SPA中放松身心，享受经络头部按摩、头皮刮痧与细腻的补水喷雾。60 分钟的护理单次价格为 S$368。",
+    "在经络水润修护头皮SPA中放松片刻，享受经络头部按摩、头皮刮痧与细腻的补水喷雾。60 分钟的护理单次价格为 S$368。",
   "If you prefer warm water massage and steam, explore the 50-minute Waterfall session.":
     "如果您更喜欢温水按摩与蒸汽，可了解 50 分钟的 Waterfall 护理。",
-  "Ask about Meridian at your outlet":
+  "Ask about Meridian at your store":
     "向您的门店咨询 Meridian",
   "A closer look at our spaces":
     "走近我们的空间",
@@ -1053,7 +1089,7 @@ export default {
     "位于 Holland Village 中心地带",
   "Our upcoming destination":
     "即将开业的门店",
-  "Explore this outlet":
+  "Explore this store":
     "了解这家门店",
   "Another space for moments of calm.":
     "又一处让您静下来的空间。",
@@ -1070,20 +1106,20 @@ export default {
   "for yourself.":
     "片刻开始。",
   "Waterfall trial S$58. Advanced or Moisturising Cuticle trial S$88.":
-    "Waterfall 首次体验 S$58。进阶头皮护理或滋润毛鳞片护发首次体验 S$88。",
+    "Waterfall 首次体验 S$58。进阶头皮护理或水润毛鳞片养发首次体验 S$88。",
   "Available at LANDMARK Orchard and One Holland Village.":
     "LANDMARK Orchard 与 One Holland Village 门店均可体验。",
   "Explore your first visit":
     "了解首次到访",
   "Send us your preferred timing, then look for the Holland Village team’s confirmation before coming down.":
     "告诉我们您偏好的时间，收到 Holland Village 团队的确认后再出发。",
-  "Which outlet can I visit today?":
+  "Which store can I visit today?":
     "今天可以到访哪家门店？",
-  "Both KOMO outlets are open. KOMO One Holland Village is at 7 Holland Village Way, #03-11, on Level 3. KOMO Orchard is at 501 Orchard Road, #03-03A, LANDMARK Orchard, where you can compare first visit trials.":
+  "Both KOMO stores are open. KOMO One Holland Village is at 7 Holland Village Way, #03-11, on Level 3. KOMO Orchard is at 501 Orchard Road, #03-03A, LANDMARK Orchard, where you can compare first visit trials.":
     "两家 KOMO 门店均已开业。KOMO One Holland Village 位于 7 Holland Village Way 三楼 #03-11。KOMO Orchard 位于 501 Orchard Road, LANDMARK Orchard #03-03A，在那里您可以比较各款首次体验。",
   "Compare Orchard first visits":
     "比较 Orchard 首次体验",
-  "Both KOMO outlets are open. KOMO Orchard is at 501 Orchard Road, #03-03A, LANDMARK Orchard, on Level 3. KOMO One Holland Village is at 7 Holland Village Way, #03-11, where you can compare first visit trials.":
+  "Both KOMO stores are open. KOMO Orchard is at 501 Orchard Road, #03-03A, LANDMARK Orchard, on Level 3. KOMO One Holland Village is at 7 Holland Village Way, #03-11, where you can compare first visit trials.":
     "两家 KOMO 门店均已开业。KOMO Orchard 位于 501 Orchard Road, LANDMARK Orchard 三楼 #03-03A。KOMO One Holland Village 位于 7 Holland Village Way #03-11，在那里您可以比较各款首次体验。",
   "Compare Holland Village first visits":
     "比较 Holland Village 首次体验",
@@ -1141,8 +1177,8 @@ export default {
     "60 分钟",
   "S$88 first visit":
     "首次体验 S$88",
-  "Allow 60 minutes for the Advanced session, 50 for Waterfall or 65 for Moisturising Cuticle Hair Care. Ask your outlet about the full appointment time when arranging your visit.":
-    "进阶头皮护理约需 60 分钟，Waterfall 约 50 分钟，滋润毛鳞片护发约 65 分钟。安排到访时，可向门店询问整个预约所需的时间。",
+  "Allow 60 minutes for the Advanced session, 50 for Waterfall or 65 for Moisturising Cuticle Hair Care. Ask your store about the full appointment time when arranging your visit.":
+    "进阶头皮护理约需 60 分钟，Waterfall 约 50 分钟，水润毛鳞片养发约 65 分钟。安排到访时，可向门店询问整个预约所需的时间。",
   "Choose Hair Care for rough, dry ends, Advanced for persistent scalp concerns, or Waterfall for a warm waterfall massage.":
     "发尾粗糙干燥，选择护发；头皮困扰反复出现，选择进阶头皮护理；渴望温暖的瀑布式按摩，选择 Waterfall。",
   "Get my S$88 Advanced voucher":
@@ -1164,7 +1200,7 @@ export default {
   "Waterfall trial":
     "Waterfall 首次体验",
   "Advanced or Moisturising Cuticle trial":
-    "进阶头皮护理或滋润毛鳞片护发首次体验",
+    "进阶头皮护理或水润毛鳞片养发首次体验",
   "Choose one of four targeted scalp care options with your specialist.":
     "和护理师一起从四种专项头皮护理选项中选择其一。",
   "Over 60 minutes, the session moves through nine steps, from scalp acupressure relaxation and a dual purifying cleanse to targeted scalp essence care and a calming finishing ritual. The care chosen for your scalp guides each one.":
@@ -1236,13 +1272,13 @@ export default {
   "Poor Sleep":
     "睡眠不佳",
   "A soothing and restorative scalp SPA designed to release your tension and calm your senses.":
-    "一场舒缓而修复的头皮SPA，为释放紧绷、安抚身心而设。",
+    "一场舒缓而修复的头皮SPA，为舒缓头皮紧绷、安抚感官而设。",
   "The session":
     "护理过程",
   "What happens during the Waterfall scalp spa?":
     "Waterfall 头皮SPA包含什么？",
   "Over 50 minutes, the session moves through eight steps, from aroma relaxation and a dual purifying cleanse to waterfall hydro-massage and warm scalp and hair steaming. With flowing water and calming fragrance working together, your scalp and mind return to a serene and deeply relaxed state.":
-    "50 分钟的护理共有八个步骤，从芳香放松、双重净化清洁，到瀑布水流按摩与头皮及头发温热蒸汽。流动的水与安神的香气相互配合，让头皮与身心回到宁静、深度放松的状态。",
+    "50 分钟的护理共有八个步骤，从芳香放松、双重净化清洁，到瀑布水流按摩与头皮及头发温热蒸汽。流动的水与安神的香气相互配合，让头皮回到宁静、深度放松的状态。",
   "Eight steps in 50 minutes":
     "50 分钟，八个步骤",
   "Waterfall Hydro-Massage":
@@ -1252,13 +1288,13 @@ export default {
   "Waterfall or Advanced?":
     "Waterfall 还是进阶头皮护理？",
   "Choose Waterfall to release tension and calm your senses at the basin, or Advanced for targeted care of persistent scalp concerns.":
-    "想在洗发台前释放紧绷、安抚身心，请选择 Waterfall；若是针对反复出现的头皮困扰，请选择进阶头皮护理。",
+    "想在洗发台前舒缓紧绷、安抚感官，请选择 Waterfall；若是针对反复出现的头皮困扰，请选择进阶头皮护理。",
   "This treatment replenishes moisture-binding polysaccharides, helps seal raised cuticles, and smooths frizz for a softer, more moisturised, silkier finish.":
     "此护理补充锁水多糖，帮助闭合翘起的毛鳞片，并抚平毛躁，让秀发更柔软、更滋润、更丝滑。",
   "A moisturising and smoothing treatment designed to repair lifted or damaged cuticles and refine surface texture.":
     "一款滋润顺滑护理，专为修护翘起或受损的毛鳞片、细化发丝表面质感而设。",
   "What happens during Moisturising Cuticle Hair Care?":
-    "滋润毛鳞片护发包含什么？",
+    "水润毛鳞片养发包含什么？",
   "Over 65 minutes, the session moves through eight steps, from aroma relaxation and a dual purifying cleanse to moisturising hair curling and warm scalp and hair steaming. As deep moisturisation and cuticle repair work together, your hair becomes smoother, shinier and easier to manage, restoring a healthy, moisturised gloss.":
     "65 分钟的护理共有八个步骤，从芳香放松、双重净化清洁，到滋润卷发护理与头皮及头发温热蒸汽。深层滋润与毛鳞片修护相互配合，让秀发更顺滑、更有光泽、更易打理，重现健康润泽的光彩。",
   "Eight steps in 65 minutes":
@@ -1276,21 +1312,21 @@ export default {
   "KOMO Advanced Scalp Care":
     "KOMO 进阶头皮护理",
   "Aromatic Waterfall Relaxing Scalp Spa":
-    "芳香瀑布舒缓头皮SPA",
+    "香薰瀑布放松",
   "Aromatic Waterfall Relaxing Scalp SPA":
-    "芳香瀑布舒缓头皮SPA",
+    "香薰瀑布放松",
   "Aromatic Waterfall Scalp Spa":
-    "芳香瀑布头皮SPA",
+    "香薰瀑布放松",
   "Meridian Hydro Restoring Scalp SPA":
     "经络水润修护头皮SPA",
   "Moisturising Cuticle Hair Care":
-    "滋润毛鳞片护发",
+    "水润毛鳞片养发",
   "Aromatic Waterfall":
-    "芳香瀑布",
+    "香薰瀑布",
   "Relaxing Scalp SPA":
     "舒缓头皮SPA",
   "Moisturising Cuticle":
-    "滋润毛鳞片",
+    "水润毛鳞片",
   "Hair Fortifying Treatment":
     "强韧护发护理",
   "Polypeptide Colour Shield Treatment":
@@ -1321,7 +1357,7 @@ export default {
     "从头皮护理、放松，或干燥粗糙发丝的护理中选一个起点。咨询前无需先做决定。",
   "Treatment categories":
     "护理类别",
-  "Listed service times may differ from the total time needed for your visit. Confirm the appointment duration with the outlet.":
+  "Listed service times may differ from the total time needed for your visit. Confirm the appointment duration with the store.":
     "所列服务时长可能与到访所需的总时间不同，请向门店确认预约时长。",
   "Still deciding?":
     "还没想好选哪一项？",
@@ -1335,16 +1371,16 @@ export default {
     "这些美容护理与SPA服务不能取代专业的医疗评估或治疗。",
   "Plan your first visit":
     "查看首次到店指南",
-  "Find an outlet":
+  "Find a store":
     "查找门店",
   "Explore Signature Scalp Care":
     "了解经典头皮护理",
   "Explore Advanced Scalp Care":
     "了解进阶头皮护理",
   "Explore the Aromatic Waterfall Relaxing Scalp SPA":
-    "了解芳香瀑布舒缓头皮SPA",
+    "了解香薰瀑布放松",
   "Explore Moisturising Hair Care":
-    "了解滋润毛鳞片护发",
+    "了解水润毛鳞片养发",
   "Explore Scalp Care":
     "了解头皮护理",
   "Explore Deep Scalp Care":
@@ -1449,9 +1485,9 @@ export default {
   "For a little while, there is nowhere else you need to be.":
     "在这片刻里，您哪儿也不必去。",
   "Experience it for yourself with our Aromatic Aromatic Waterfall Relaxing Scalp SPA.":
-    "在我们的芳香瀑布舒缓头皮SPA中亲自体验。",
+    "在我们的香薰瀑布放松中亲自体验。",
   "Discover the Aromatic Waterfall Relaxing Scalp SPA":
-    "了解芳香瀑布舒缓头皮SPA",
+    "了解香薰瀑布放松",
   "Start with how you feel today. Your specialist can explain the treatment and price before you decide.":
     "从您今天的感受开始。在您决定之前，护理师会先说明护理内容与价格。",
   "I would like to unwind.":
@@ -1500,7 +1536,7 @@ export default {
     "从四种护理选项中选择一种",
   "Plan your visit":
     "预约须知",
-  "You can request a visit before deciding between Signature and Advanced. Select **Help me choose** on the visit form and tell us how your scalp has been feeling. The listed times cover the service itself. When your preferred outlet confirms your appointment, you can check how much time to allow for the whole visit.":
+  "You can request a visit before deciding between Signature and Advanced. Select **Help me choose** on the visit form and tell us how your scalp has been feeling. The listed times cover the service itself. When your preferred store confirms your appointment, you can check how much time to allow for the whole visit.":
     "您可以在决定经典或进阶之前先预约到访。在预约表格中选择 **帮我选择**，并告诉我们您的头皮近来感觉如何。所列时间仅为护理本身；您选择的门店确认预约时，可再确认整个到访需预留多少时间。",
   "Your specialist begins with scalp acupressure, a double cleanse and conditioner through the lengths. After a gentle blow-dry, they apply a scalp tonic, then move into a head massage, scalp gua sha and an ampoule application. Towards the end, you can settle back for a neck and shoulder massage before the infrared light step.":
     "护理师先进行头皮穴位按压、双重清洁，并为发丝涂上护发素。轻柔吹干后涂上头皮养护液，接着进行头部按摩、头皮刮痧与安瓶精华。接近尾声时，您可以放松享受肩颈按摩，之后是红外线光步骤。",
@@ -1526,7 +1562,7 @@ export default {
     "如果您觉得发根不如以前丰盈，并想随着年龄增长了解头皮护理，双重胶原再生护理是 KOMO 以胶原为重点的护理。",
   "After scalp acupressure, a double cleanse, conditioner and a gentle blow-dry, your specialist moves straight into a head massage. Scalp gua sha and an ampoule application follow. The final part of the visit includes a neck and shoulder massage and an infrared light step.":
     "经过头皮穴位按压、双重清洁、护发素与轻柔吹干后，护理师直接进入头部按摩，接着是头皮刮痧与安瓶精华。到访的最后部分包括肩颈按摩与红外线光步骤。",
-  "If thinning and a change in fullness both sound familiar, select **Help me choose** on the visit form. You can describe what you’ve noticed in your own words and discuss which session you’d prefer. Your chosen outlet will confirm the service, date and time with you. The times above cover the service itself. Ask your outlet how long to allow for the whole visit.":
+  "If thinning and a change in fullness both sound familiar, select **Help me choose** on the visit form. You can describe what you’ve noticed in your own words and discuss which session you’d prefer. Your chosen store will confirm the service, date and time with you. The times above cover the service itself. Ask your store how long to allow for the whole visit.":
     "如果稀疏与丰盈度的变化您都似曾相识，请在预约表格中选择 **帮我选择**。您可以用自己的话描述注意到的情况，并讨论想选择哪项护理。您选择的门店会与您确认护理项目、日期与时间。以上时间仅为护理本身，整个到访需预留多久，请向门店确认。",
   "Head Spa":
     "头部SPA",
@@ -1544,11 +1580,11 @@ export default {
     "如果按摩是您最期待的部分，Meridian 护理让您以多种方式感受手法的触感。",
   "After aroma relaxation, scalp acupressure and a double cleanse, your specialist begins the meridian head massage. A fine, hydrating mist follows, then conditioner and a gentle blow-dry. Towards the end of the session, your specialist massages your head by hand, then uses a gua sha tool along your scalp before the closing ritual.":
     "经过香薰、头皮穴位按压与双重清洁后，护理师开始经络头部按摩，接着是细腻的补水喷雾，然后是护发素与轻柔吹干。接近尾声时，护理师以双手按摩头部，再沿头皮使用刮痧工具，最后进入收尾仪式。",
-  "If you’re unsure which session to choose, select **Help me choose** on the visit form. You can mention any fragrance sensitivities or preferences around touch and water temperature when arranging your visit. Your preferred outlet will confirm the service, date and time with you. The listed times cover the service itself. Ask your outlet how long to allow for the whole visit.":
+  "If you’re unsure which session to choose, select **Help me choose** on the visit form. You can mention any fragrance sensitivities or preferences around touch and water temperature when arranging your visit. Your preferred store will confirm the service, date and time with you. The listed times cover the service itself. Ask your store how long to allow for the whole visit.":
     "如果不确定选择哪项护理，请在预约表格中选择 **帮我选择**。安排到访时，您可以告诉我们是否对香味敏感，以及对按摩力度与水温的偏好。您选择的门店会与您确认护理项目、日期与时间。所列时间仅为护理本身，整个到访需预留多久，请向门店确认。",
   "After aroma relaxation, scalp acupressure and a double cleanse, your specialist treats the lengths and follows with warm steam. There’s time after the blow-dry for a head massage and scalp gua sha.":
     "经过香薰、头皮穴位按压与双重清洁后，护理师为发丝进行护理，再以温暖蒸汽跟进。吹干之后，还有头部按摩与头皮刮痧的时间。",
-  "If you’re unsure which session to choose, select **Help me choose** on the visit form. Your preferred outlet will confirm the service, date and time with you. The listed times cover the service itself. Ask your outlet how long to allow for the whole visit.":
+  "If you’re unsure which session to choose, select **Help me choose** on the visit form. Your preferred store will confirm the service, date and time with you. The listed times cover the service itself. Ask your store how long to allow for the whole visit.":
     "如果不确定选择哪项护理，请在预约表格中选择 **帮我选择**。您选择的门店会与您确认护理项目、日期与时间。所列时间仅为护理本身，整个到访需预留多久，请向门店确认。",
   "How do your lengths and ends feel between washes? Roughness when you run your fingers through your hair, ends that snap as you brush, or a change in texture after colouring can each point you towards a different session. All three include a double cleanse, warm steam and a gentle blow-dry.":
     "两次洗头之间，您的发丝与发尾感觉如何？手指穿过头发时的粗糙、梳头时断裂的发尾，或染发后发质的变化，都可能让您选择不同的护理。三项护理都包括双重清洁、温暖蒸汽与轻柔吹干。",
@@ -1570,7 +1606,7 @@ export default {
     "回想上一次染发或烫发，或一段时间频繁使用热造型。如果此后发丝变得更干、容易互相勾缠，或梳头时断裂，这项护理就专注于这种发质变化。",
   "Your specialist begins with aroma relaxation, scalp acupressure and a double cleanse, then treats the fragile lengths before steaming your scalp and hair. A gentle blow-dry, head massage and scalp gua sha follow.":
     "护理师先进行香薰、头皮穴位按压与双重清洁，接着护理脆弱的发丝，再以蒸汽护理头皮与头发。之后是轻柔吹干、头部按摩与头皮刮痧。",
-  "If more than one session sounds familiar, select **Help me choose** on the visit form. Mention how your hair feels and when you last coloured, permed or heat-styled it. Your preferred outlet will confirm the service, date and time with you. The listed times cover the service itself. Ask your outlet how long to allow for the whole visit.":
+  "If more than one session sounds familiar, select **Help me choose** on the visit form. Mention how your hair feels and when you last coloured, permed or heat-styled it. Your preferred store will confirm the service, date and time with you. The listed times cover the service itself. Ask your store how long to allow for the whole visit.":
     "如果不止一项护理听起来都适合您，请在预约表格中选择 **帮我选择**。告诉我们您头发的感觉，以及上一次染发、烫发或热造型的时间。您选择的门店会与您确认护理项目、日期与时间。所列时间仅为护理本身，整个到访需预留多久，请向门店确认。",
   // The guide's words on every Chinese page (both languages follow the
   // guide, 20 December 2026). Machine translated: to be reviewed.
@@ -1606,11 +1642,11 @@ export default {
     "查看前往 Holland Village 的路线",
   "KOMO Wellness locations in Singapore":
     "KOMO Wellness 新加坡门店",
-  "Looking for a head spa or scalp treatment? Choose the studio that suits your journey.":
+  "Looking for a head spa or scalp treatment? Choose the store that suits your journey.":
     "在找头部SPA或头皮护理？选择最顺路的门店。",
   "Ready to visit KOMO?":
     "准备好来 KOMO 了吗？",
-  "Choose your outlet and treatment in the visit request form, and tell us when you’d like to come in.":
+  "Choose your store and treatment in the visit request form, and tell us when you’d like to come in.":
     "在预约表格中选择门店与护理，并告诉我们您希望何时到访。",
   "Still deciding? Tell us what you’d like from your visit.":
     "还在考虑？告诉我们您希望这次到访获得什么。",
@@ -1626,7 +1662,7 @@ export default {
     "在 Google 查看 Orchard 的评价",
   "Great World is coming soon":
     "Great World 即将开业",
-  "We’re getting our Great World studio ready. For now, you can visit us at LANDMARK Orchard or One Holland Village.":
+  "We’re getting our Great World store ready. For now, you can visit us at LANDMARK Orchard or One Holland Village.":
     "我们正在筹备 Great World 门店。目前欢迎您到 LANDMARK Orchard 或 One Holland Village 光临。",
   "Which station is closer to my route?":
     "哪个地铁站更顺路？",
@@ -1635,15 +1671,15 @@ export default {
   "Planning your first visit?":
     "正在计划首次到访？",
   "Compare Aromatic Waterfall Relaxing Scalp SPA, Advanced Scalp Care and Moisturising Cuticle Hair Care.":
-    "比较芳香瀑布舒缓头皮SPA、进阶头皮护理与滋润毛鳞片护发。",
+    "比较香薰瀑布放松、进阶头皮护理与水润毛鳞片养发。",
   "View first visits":
     "查看首次体验",
-  "Can I visit either outlet?":
+  "Can I visit either store?":
     "两家门店都可以去吗？",
-  "Check the outlets listed in your offer terms before choosing a time.":
+  "Check the stores listed in your offer terms before choosing a time.":
     "选择时间前，请先查看优惠条款中列出的门店。",
-  "Head spa and scalp treatments in Orchard":
-    "Orchard 头部SPA与头皮护理",
+  "KOMO Wellness | Head spa and scalp treatments in Orchard":
+    "Orchard 的头部SPA与头皮护理",
   "Find KOMO Wellness at LANDMARK Orchard. Choose a head spa, scalp care or conditioning for dry ends. First visits from S$58.":
     "KOMO Wellness 位于 LANDMARK Orchard。您可选择头部SPA、头皮护理或干燥发尾的护发素护理。首次体验 S$58 起。",
   "Book at Orchard":
@@ -1655,7 +1691,7 @@ export default {
   "I’d like to unwind. Enjoy warm running water, steam and a head massage.":
     "我想放松一下。享受温暖水流、蒸汽与头部按摩。",
   "View Aromatic Waterfall Relaxing Scalp SPA":
-    "查看芳香瀑布舒缓头皮SPA",
+    "查看香薰瀑布放松",
   "My roots feel oily again by lunchtime. Choose a scalp focus with your specialist. Includes gua sha and an ampoule.":
     "到了午餐时间，发根又出油了。和护理师一起选择头皮护理重点。包含刮痧与安瓶精华。",
   "View Advanced Scalp Care":
@@ -1663,12 +1699,12 @@ export default {
   "My ends catch when I brush. Treat the lengths and ends to conditioning and warm steam.":
     "梳头时发尾容易卡住。为发丝与发尾做护发素护理，搭配温暖蒸汽。",
   "View Moisturising Cuticle Hair Care":
-    "查看滋润毛鳞片护发",
+    "查看水润毛鳞片养发",
   "501 Orchard Road, #03-03A, Singapore 238880. Level 3. From Orchard MRT, take Exit 11.":
     "501 Orchard Road, #03-03A, Singapore 238880。3 楼。从 Orchard 地铁站 11 号出口出站。",
   "First visit terms":
     "首次体验条款",
-  "Check who qualifies, which outlets take part and what the price covers.":
+  "Check who qualifies, which stores take part and what the price covers.":
     "查看适用对象、参与门店，以及价格包含的内容。",
   "Read first visit terms":
     "阅读首次体验条款",
@@ -1679,7 +1715,7 @@ export default {
   "Look for the KOMO entrance at unit #03-03A. If you are coming in for a scalp consultation, tell us how your roots feel towards the end of the day. For the Waterfall ritual, ask about the massage and steam before you settle in.":
     "请找到 #03-03A 的 KOMO 入口。如果您来做头皮咨询，请告诉我们一天快结束时发根的感觉。若选择 Waterfall 护理，可在开始前先询问按摩与蒸汽的安排。",
   "Bus, taxi or car":
-    "搭巴士、德士或自驾前往",
+    "搭巴士、出租车或自驾前往",
   "By bus, look for the Royal Thai Embassy stop, 09179. For a taxi, enter 501 Orchard Road.\nIf driving, approach the car park from Angullia Park.":
     "乘巴士请在 Royal Thai Embassy 站（09179）下车。乘出租车请输入 501 Orchard Road。\n自驾请从 Angullia Park 进入停车场。",
   "Plan my Orchard journey":
@@ -1690,7 +1726,7 @@ export default {
     "请告诉我们您需要离开的时间。确定行程前，请 Orchard 团队确认整个预约所需的时间。",
   "How much time should I allow?":
     "需要预留多少时间？",
-  "The minutes shown cover the treatment. If you have somewhere to be afterwards, check the full appointment length with your outlet before booking.":
+  "The minutes shown cover the treatment. If you have somewhere to be afterwards, check the full appointment length with your store before booking.":
     "所示分钟数仅为护理本身。如果之后另有安排，请在预约前向门店确认整个预约所需的时间。",
   "With AI Scalp & Hair Analysis, you can see a magnified view of your scalp alongside your specialist. Tell us how your roots feel between washes. Imaging supports that conversation and does not provide a medical diagnosis.":
     "借助 AI 头皮与头发检测，您可以和护理师一起看到放大的头皮影像。告诉我们两次洗头之间发根的感觉。影像检测用于辅助这次交流，不提供医疗诊断。",
@@ -1698,8 +1734,8 @@ export default {
     "准备好来 Orchard 了吗？",
   "Check that LANDMARK Orchard is selected in the visit request form before sending your request.":
     "发送申请前，请确认预约表格中已选择 LANDMARK Orchard。",
-  "Head spa and scalp treatments in Holland Village":
-    "Holland Village 头部SPA与头皮护理",
+  "KOMO Wellness | Head spa and scalp treatments in Holland Village":
+    "Holland Village 的头部SPA与头皮护理",
   "KOMO Wellness is now open at One Holland Village. Choose a head spa, scalp care or conditioning for dry ends. First visits from S$58.":
     "KOMO Wellness 现已在 One Holland Village 开业。您可选择头部SPA、头皮护理或干燥发尾的护发素护理。首次体验 S$58 起。",
   "Book at Holland Village":
@@ -1710,7 +1746,7 @@ export default {
     "搭乘环线在 Holland Village（CC21）下车，从 B 出口往 Lorong Liput 与 Holland Village Way 方向出站。步行到商场约三到五分钟，然后上楼。",
   "Now open. 7 Holland Village Way, #03-11, Singapore 275748. Level 3. From Holland Village MRT, take Exit B.":
     "现已开业。7 Holland Village Way, #03-11, Singapore 275748。3 楼。从 Holland Village 地铁站 B 出口出站。",
-  "Finding the studio":
+  "Finding the store":
     "如何找到门店",
   "Once inside One Holland Village, take the lift or escalator to Level 3. Look for unit #03-11. If you are meeting someone after your session, ask the team what time you can expect to finish.":
     "进入 One Holland Village 后，搭电梯或扶梯到 3 楼，找到 #03-11。如果护理后另有约会，请向团队询问大约何时结束。",
@@ -1746,14 +1782,14 @@ export default {
     "温热蒸汽",
   "Your specialist massages your head by hand. Ask for lighter pressure whenever you like.":
     "护理师以双手按摩您的头部。随时可以要求力度轻一些。",
-  "Choose your outlet and treatment, and our team will be in touch to confirm your appointment.":
+  "Choose your store and treatment, and our team will be in touch to confirm your appointment.":
     "选择门店与护理，我们的团队会与您联系确认预约。",
   "Moisturising Cuticle Hair Care in Singapore":
-    "新加坡滋润毛鳞片护发",
+    "新加坡水润毛鳞片养发",
   "When your brush catches at the ends, give the lengths of your hair some attention. This session pairs conditioning with warm steam. First visit S$88 for 65 minutes.":
     "梳子在发尾卡住时，就该照顾一下发丝了。这项护理结合护发素护理与温暖蒸汽。首次体验 65 分钟 S$88。",
   "Book Moisturising Cuticle Hair Care":
-    "预约滋润毛鳞片护发",
+    "预约水润毛鳞片养发",
   "After washing your hair, your specialist works the treatment through the lengths and ends. Warm steam follows.":
     "洗发之后，护理师将护理产品抹匀于发丝与发尾，随后是温暖蒸汽。",
   "Looking after your ends at home":
@@ -1778,18 +1814,18 @@ export default {
     "比较护发项目",
   "Can I visit after a colour or perm?":
     "刚染发或烫发，可以做护发吗？",
-  "Contact the outlet with the date and type of service you had. The team can discuss the products and timing with you before you book.":
+  "Contact the store with the date and type of service you had. The team can discuss the products and timing with you before you book.":
     "请告诉门店您做过的项目与日期。团队可在您预约前与您讨论产品与时间安排。",
   "How long will the finish last?":
     "效果能维持多久？",
   "The way your hair feels after washing and styling can vary. Ask your specialist what to expect with your own routine.":
     "洗发与造型之后头发的感觉会有所不同。请向护理师了解按您的日常习惯可以期待什么。",
   "Aromatic Waterfall Relaxing Scalp SPA in Singapore":
-    "新加坡芳香瀑布舒缓头皮SPA",
+    "新加坡香薰瀑布放松",
   "Recline at the basin as warm water flows over your scalp. Gentle steam follows, then a blow dry and a slow head massage. First visit S$58 for 50 minutes.":
     "躺在洗发台上，让温水流过头皮，随后是轻柔蒸汽，再吹干并进行缓慢的头部按摩。首次体验 50 分钟 S$58。",
   "Book Aromatic Waterfall Relaxing Scalp SPA":
-    "预约芳香瀑布舒缓头皮SPA",
+    "预约香薰瀑布放松",
   "What happens at the basin?":
     "洗护时，我会体验到什么？",
   "Your specialist washes your hair twice. As you recline, a stream of warm water moves over your scalp. You can ask for a change in temperature.":
@@ -1808,11 +1844,11 @@ export default {
     "比较两项头部SPA",
   "Will my hair be washed and dried?":
     "会帮我洗发和吹干吗？",
-  "Yes. The Waterfall sequence includes a double cleanse and a gentle blow dry. Ask the outlet about any additional styling before your visit.":
+  "Yes. The Waterfall sequence includes a double cleanse and a gentle blow dry. Ask the store about any additional styling before your visit.":
     "会。Waterfall 的流程包括双重清洁与轻柔吹干。如需额外造型，请在到访前向门店询问。",
   "Can I check the fragrance first?":
     "可以先闻闻香味吗？",
-  "Tell the outlet about your preferences when you enquire. Ask which products are used and whether the aroma step can be adjusted.":
+  "Tell the store about your preferences when you enquire. Ask which products are used and whether the aroma step can be adjusted.":
     "咨询时请告诉门店您的偏好。可以询问使用哪些产品，以及香薰步骤能否调整。",
   "Oiliness":
     "出油",
@@ -1903,12 +1939,12 @@ export default {
   "Follow KOMO Singapore":
     "关注 KOMO 新加坡",
   "See the Aromatic Waterfall Relaxing Scalp SPA in motion.":
-    "观看芳香瀑布舒缓头皮SPA的实景影片。",
+    "观看香薰瀑布放松的实景影片。",
   "Instagram @komowellnesssg, Facebook komowellness.sg, TikTok @komowellness.sg and Xiaohongshu.":
     "Instagram @komowellnesssg、Facebook komowellness.sg、TikTok @komowellness.sg 与小红书。",
   "Book a visit at KOMO Singapore":
     "预约到访 KOMO 新加坡",
-  "Send us your details below, and KOMO will get back to you to arrange your visit: the outlet, treatment, date and time.":
+  "Send us your details below, and KOMO will get back to you to arrange your visit: the store, treatment, date and time.":
     "请在下方留下您的资料，KOMO 会与您联系，为您安排到访的门店、护理项目、日期与时间。",
   "Where can I visit?":
     "可以去哪里？",
@@ -1916,24 +1952,24 @@ export default {
     "可选择 LANDMARK Orchard 或 One Holland Village。",
   "Have a question?":
     "有疑问？",
-  "Tell us which service or outlet you’re considering.":
+  "Tell us which service or store you’re considering.":
     "告诉我们您在考虑哪项护理或哪家门店。",
   "How do I know my visit is confirmed?":
     "怎么知道预约已确认？",
-  "Check your booking confirmation for the outlet, date and time. If it hasn’t arrived, contact the outlet before making another booking.":
+  "Check your booking confirmation for the store, date and time. If it hasn’t arrived, contact the store before making another booking.":
     "请查看预约确认中的门店、日期与时间。如果还没收到，请先联系门店，再考虑重新预约。",
   "Need to change a visit?":
     "需要更改预约？",
-  "Contact the outlet shown on your confirmation.":
+  "Contact the store shown on your confirmation.":
     "请联系确认信息上的门店。",
-  "View outlet contacts":
+  "View store contacts":
     "查看门店联系方式",
   "Booking page won’t open?":
     "预约页面打不开？",
-  "Message the team with your preferred outlet and treatment.":
+  "Message the team with your preferred store and treatment.":
     "请把您想去的门店与护理发信息告诉团队。",
   "Your first visit to":
-    "初次到访",
+    "首次到访",
   "KOMO Singapore":
     "KOMO 新加坡",
   "A head massage, a closer look at your scalp or care for dry ends? Compare three first visits from S$58.":
@@ -1963,7 +1999,7 @@ export default {
   "What if my roots are oily and my ends feel dry?":
     "发根出油、发尾却干燥怎么办？",
   "Both can happen at once. Choose Advanced if you want to focus on your scalp. Choose Moisturising if it’s the way your ends feel that bothers you most.":
-    "两者可能同时出现。想专注于头皮，请选择进阶头皮护理；如果最困扰您的是发尾的感觉，请选择滋润毛鳞片护发。",
+    "两者可能同时出现。想专注于头皮，请选择进阶头皮护理；如果最困扰您的是发尾的感觉，请选择水润毛鳞片养发。",
   "At your appointment":
     "到访当天",
   "Start with what you’ve noticed and how much time you have. Your specialist can explain the options and products. At the basin, tell your specialist how warm you like the water and how much pressure feels comfortable.":
@@ -1972,9 +2008,9 @@ export default {
     "在 Google 查看 LANDMARK Orchard 的评价",
   "How do I book?":
     "如何预约？",
-  "Send KOMO a visit request. Check the outlet and treatment before you send it. Look for confirmation of the date, time and location before travelling.":
+  "Send KOMO a visit request. Check the store and treatment before you send it. Look for confirmation of the date, time and location before travelling.":
     "向 KOMO 发送预约申请。发送前请确认门店与护理。出发前请等候日期、时间与地点的确认。",
-  "Choose your outlet and treatment in a visit request, and your outlet will confirm a time with you.":
+  "Choose your store and treatment in a visit request, and your store will confirm a time with you.":
     "在预约申请中选择门店与护理，门店会与您确认时间。",
   "Read Orchard reviews":
     "查看 Orchard 的评价",
@@ -1999,7 +2035,7 @@ export default {
   "KOMO in the press":
     "媒体报道",
   "Read about Aromatic Waterfall Relaxing Scalp SPA":
-    "阅读关于芳香瀑布舒缓头皮SPA的报道",
+    "阅读关于香薰瀑布放松的报道",
   "Read about Advanced Scalp Care":
     "阅读关于进阶头皮护理的报道",
   "Which visit includes flowing water?":
@@ -2010,7 +2046,7 @@ export default {
     "可以先了解产品吗？",
   "Yes. Tell us the name or ingredient you want to check before your visit.":
     "可以。到访前告诉我们您想了解的产品名称或成分。",
-  "Choose your outlet and treatment, and request a visit.":
+  "Choose your store and treatment, and request a visit.":
     "选择门店与护理，然后预约到访。",
   "Photo to come:":
     "照片待补：",
@@ -2044,7 +2080,7 @@ export default {
     "请带上准确的产品名称，或一张清晰的标签照片。请护理师给您看本次护理所用的那一瓶，再把瓶上的完整成分表与您要查的成分对照。",
   "Reading a bottle at home":
     "在家看瓶身标签",
-  "Start with the product name, then look for the ingredient list and directions on your own bottle. If two labels look different, bring a photo of each and we can compare them with the product at the studio.":
+  "Start with the product name, then look for the ingredient list and directions on your own bottle. If two labels look different, bring a photo of each and we can compare them with the product at the store.":
     "先看产品名称，再找您手上那瓶的成分表和使用说明。如果两个标签看起来不一样，请各拍一张照片带来，我们可以在门店与产品对照。",
   "Scalp or lengths?":
     "用在头皮还是发丝？",
@@ -2056,7 +2092,7 @@ export default {
     "所用产品会因护理项目和本次重点而不同。开始前，请问问护理师打算用哪款。",
   "Can I ask before visiting?":
     "到访前可以先问吗？",
-  "Yes. Tell us the name of the product and what you would like to check. If it was used during an earlier visit, tell us the outlet and the session name.":
+  "Yes. Tell us the name of the product and what you would like to check. If it was used during an earlier visit, tell us the store and the session name.":
     "可以。告诉我们产品名称和您想了解的内容。如果是之前到访时用过的，请告诉我们门店和护理名称。",
   "Ask about a product":
     "咨询产品",
@@ -2107,7 +2143,7 @@ export default {
   "Press feature about Signature Scalp Care to come":
     "关于经典头皮护理的媒体报道待补充",
   "Press feature about Moisturising Cuticle Hair Care to come":
-    "关于滋润毛鳞片护发的媒体报道待补充",
+    "关于水润毛鳞片养发的媒体报道待补充",
   "Article image, 200 × 500 px":
     "文章配图，200 × 500 像素",
   "Read about Hair Fortifying Treatment":
@@ -2125,17 +2161,19 @@ export default {
   "What is included in my first-visit treatment?":
     "首次体验护理包含哪些内容？",
   "Each first-visit option follows a different ritual. Waterfall focuses on relaxation, Advanced on scalp care, and Moisturising on the lengths and ends of your hair. You can review the treatment steps and offer terms before booking.":
-    "每项首次体验都有各自的护理流程：Waterfall 侧重放松，进阶头皮护理侧重头皮护理，滋润毛鳞片护发侧重发丝与发尾。预约前，您可以先查看护理步骤和优惠条款。",
+    "每项首次体验都有各自的护理流程：Waterfall 侧重放松，进阶头皮护理侧重头皮护理，水润毛鳞片养发侧重发丝与发尾。预约前，您可以先查看护理步骤和优惠条款。",
   "Both can happen at the same time. Choose Advanced Scalp Care if your scalp is your main concern, or Moisturising Cuticle Hair Care if your ends need more attention.":
-    "两者可能同时出现。如果您最在意的是头皮，请选择进阶头皮护理；如果发尾更需要照顾，请选择滋润毛鳞片护发。",
+    "两者可能同时出现。如果您最在意的是头皮，请选择进阶头皮护理；如果发尾更需要照顾，请选择水润毛鳞片养发。",
   "How much time should I allow for my first visit?":
     "首次到访需要预留多长时间？",
-  "Waterfall takes 50 minutes, Advanced takes 60 minutes and Moisturising takes 65 minutes. Allow additional time for your consultation and check the full appointment duration with your outlet.":
-    "Waterfall 需时 50 分钟，进阶头皮护理需时 60 分钟，滋润毛鳞片护发需时 65 分钟。请为咨询预留额外时间，并向门店确认完整的预约时长。",
+  "Waterfall takes 50 minutes, Advanced takes 60 minutes and Moisturising takes 65 minutes. Allow additional time for your consultation and check the full appointment duration with your store.":
+    "Waterfall 需时 50 分钟，进阶头皮护理需时 60 分钟，水润毛鳞片养发需时 65 分钟。请为咨询预留额外时间，并向门店确认完整的预约时长。",
   "How do I book my first visit?":
     "如何预约首次到访？",
-  "Choose your preferred treatment and outlet in a visit request, and your outlet will confirm an available time with you. Check your appointment confirmation before making your way to the studio.":
+  "Choose your preferred treatment and store in a visit request, and your store will confirm an available time with you. Check your appointment confirmation before making your way to the store.":
     "在预约申请中选择您想要的护理与门店，门店会与您确认可预约的时间。前往门店前，请先查看您的预约确认。",
+  "A guest rests at the wash basin, eyes closed and wrapped in a towel, as two hands wash the hair in a soft lather":
+    "客人裹着毛巾，闭目躺在洗头盆旁，双手正以细腻泡沫为其洗发",
   "A KOMO specialist in a black apron gently brushing a guest’s damp hair as she sits wrapped in a white towel":
     "身穿黑色围裙的 KOMO 护理师轻柔地为披着白毛巾的顾客梳理湿发",
   "A KOMO specialist blow-dries a guest’s long hair, the two of them smiling in a softly lit round mirror":
@@ -2161,11 +2199,11 @@ export default {
   "Which KOMO treatment should I try first?":
     "第一次该先尝试哪项 KOMO 护理？",
   "If you would like to unwind, explore Aromatic Waterfall Relaxing Scalp SPA. For scalp concerns, consider Advanced Scalp Care. If your lengths feel dry or rough, Moisturising Cuticle Hair Care may be a good place to begin.":
-    "想好好放松，可以了解芳香瀑布舒缓头皮SPA。若在意头皮状况，可考虑进阶头皮护理。若发丝干燥粗糙，滋润毛鳞片护发会是不错的开始。",
-  "Our three first-visit treatments range from 50 to 65 minutes. If you have plans afterwards, check with your chosen outlet for the full appointment duration.":
+    "想好好放松，可以了解香薰瀑布放松。若在意头皮状况，可考虑进阶头皮护理。若发丝干燥粗糙，水润毛鳞片养发会是不错的开始。",
+  "Our three first-visit treatments range from 50 to 65 minutes. If you have plans afterwards, check with your chosen store for the full appointment duration.":
     "我们的三项首次体验护理为 50 至 65 分钟。如之后另有安排，请向您选择的门店确认整个预约所需时间。",
   "Our Aromatic Waterfall Relaxing Scalp SPA brings together warm flowing water, gentle steam and a slow head massage.":
-    "我们的芳香瀑布舒缓头皮SPA结合温暖水流、柔和蒸汽与舒缓的头部按摩。",
+    "我们的香薰瀑布放松结合温暖水流、柔和蒸汽与舒缓的头部按摩。",
   "Can I check a product before my visit?":
     "到访前可以先了解某款产品吗？",
   "Of course. Share the product name or ingredient you would like to check with our team before your appointment.":
@@ -2207,7 +2245,7 @@ export default {
   "Which treatment should I choose for relaxation?":
     "想放松的话该选哪项护理？",
   "Explore Aromatic Waterfall Relaxing Scalp SPA if you enjoy warm flowing water and gentle massage. If you prefer a massage-focused ritual with scalp gua sha, consider Meridian Hydro Restoring Scalp SPA.":
-    "如果您喜欢温暖水流与轻柔按摩，可以了解芳香瀑布舒缓头皮SPA。若偏好以按摩为主、搭配头皮刮痧的仪式，可考虑经络水润修护头皮SPA。",
+    "如果您喜欢温暖水流与轻柔按摩，可以了解香薰瀑布放松。若偏好以按摩为主、搭配头皮刮痧的仪式，可考虑经络水润修护头皮SPA。",
   "Does KOMO offer treatments for product build-up?":
     "KOMO 有针对产品残留的护理吗？",
   "Yes. Scalp and Hair Pre Cleanse focuses on oil and residue, while Scalp Exfoliation Cleanse includes an exfoliating step. Tell your specialist about the products you use regularly.":
@@ -2236,7 +2274,7 @@ export default {
     "请把两种情况都告诉我们。护理师会说明头皮如何清洁、发丝如何护理。您也可以了解我们的护发护理。",
   "How long does a scalp treatment take?":
     "头皮护理需要多长时间？",
-  "Signature Scalp Care takes 45 minutes, while Advanced Scalp Care takes 60 minutes. Check with your outlet if you need to plan around another appointment.":
+  "Signature Scalp Care takes 45 minutes, while Advanced Scalp Care takes 60 minutes. Check with your store if you need to plan around another appointment.":
     "经典头皮护理为 45 分钟，进阶头皮护理为 60 分钟。如需配合其他行程，请向门店确认。",
   "Caring for your hair":
     "呵护您的头发",
@@ -2245,11 +2283,11 @@ export default {
   "Which KOMO hair treatment is suitable for dry or frizzy hair?":
     "头发干燥毛躁，适合哪项 KOMO 护发？",
   "Moisturising Cuticle Hair Care focuses on conditioning dry, rough or frizzy lengths and ends. The treatment includes warm steam and a gentle finish.":
-    "滋润毛鳞片护发着重滋润干燥、粗糙或毛躁的发丝与发尾，护理包含温热蒸汽与轻柔收尾。",
+    "水润毛鳞片养发着重滋润干燥、粗糙或毛躁的发丝与发尾，护理包含温热蒸汽与轻柔收尾。",
   "What is the difference between the three hair care treatments?":
     "三项护发有什么不同？",
   "Moisturising Cuticle focuses on dryness and texture. Nourishing Cortex is designed for dull lengths and hair that breaks easily. Revitalising Chemical Damage focuses on changes after colouring, perming or heat styling.":
-    "滋润毛鳞片着重干燥与发质手感；滋养发芯适合暗淡、易断的头发；化学损伤焕活则针对染发、烫发或热造型后的变化。",
+    "水润毛鳞片着重干燥与发质手感；滋养发芯适合暗淡、易断的头发；化学损伤焕活则针对染发、烫发或热造型后的变化。",
   "How do the three hair care treatments begin?":
     "三项护发如何开始？",
   "Each begins with aromatic oils, gentle pressure on the scalp and a double cleanse. Your specialist then works through your lengths with the products selected for your treatment.":
@@ -2261,26 +2299,26 @@ export default {
   "How long does a hair treatment take?":
     "护发需要多长时间？",
   "Moisturising Cuticle Hair Care takes 65 minutes. Nourishing Cortex and Revitalising Chemical Damage Hair Care each take 70 minutes.":
-    "滋润毛鳞片护发为 65 分钟，滋养发芯护发与化学损伤焕活护发各为 70 分钟。",
+    "水润毛鳞片养发为 65 分钟，滋养发芯护发与化学损伤焕活护发各为 70 分钟。",
   "Planning your visit":
-    "规划您的到访",
+    "到店指南",
   "Finding your way to KOMO.":
-    "前往 KOMO 的路线。",
+    "怎么来 KOMO",
   "Where can I find KOMO Wellness in Singapore?":
     "KOMO Wellness 在新加坡哪里？",
-  "You can visit KOMO Wellness at LANDMARK Orchard on Orchard Road and at One Holland Village. Both studios are located on Level 3.":
+  "You can visit KOMO Wellness at LANDMARK Orchard on Orchard Road and at One Holland Village. Both stores are located on Level 3.":
     "您可以前往乌节路的 LANDMARK Orchard 或 One Holland Village 的 KOMO Wellness，两家门店都位于三楼。",
-  "How do I choose between the Orchard and Holland Village outlets?":
+  "How do I choose between the Orchard and Holland Village stores?":
     "Orchard 与 Holland Village 门店该怎么选？",
-  "Choose the location that fits most naturally into your day. Orchard is convenient for the city centre, while Holland Village is easily reached from the Circle Line. You can explore each studio before booking.":
-    "选择最方便融入您一天行程的地点即可。Orchard 靠近市中心，Holland Village 则可经环线轻松抵达。预约前可以先了解两家门店。",
-  "Which MRT station is closest to each KOMO outlet?":
+  "Choose the location that fits most naturally into your day. Orchard is convenient for the city centre, while Holland Village is easily reached from the Circle Line. You can explore each store before booking.":
+    "看哪家顺路就好。Orchard 靠近市中心，Holland Village 搭环线就能到。预约前，可以先看看两家门店的介绍。",
+  "Which MRT station is closest to each KOMO store?":
     "离各家 KOMO 门店最近的是哪个地铁站？",
   "For LANDMARK Orchard, alight at Orchard MRT and take Exit 11. For One Holland Village, alight at Holland Village MRT and take Exit B.":
     "前往 LANDMARK Orchard，请在 Orchard 地铁站下车，从 11 号出口出站。前往 One Holland Village，请在 Holland Village 地铁站下车，从 B 出口出站。",
-  "Can I use my first-visit offer at either outlet?":
+  "Can I use my first-visit offer at either store?":
     "首次体验优惠可以在任一门店使用吗？",
-  "Check the participating outlets listed in your first-visit terms before selecting your appointment. Our team can help you confirm which offers are available at your preferred location.":
+  "Check the participating stores listed in your first-visit terms before selecting your appointment. Our team can help you confirm which offers are available at your preferred location.":
     "选择预约前，请查看首次体验条款中列出的参与门店。我们的团队可以帮您确认您想去的门店提供哪些优惠。",
   "Visiting us in Orchard":
     "前往 Orchard 门店",
@@ -2292,7 +2330,7 @@ export default {
     "我们位于 501 Orchard Road, Singapore 238880 三楼 #03-03A 单位。乘电梯或扶梯到三楼，找到 KOMO 入口即可。",
   "How do I get to KOMO from Orchard MRT?":
     "如何从 Orchard 地铁站前往 KOMO？",
-  "Take Exit 11 and follow the signs towards LANDMARK Orchard. The walk from the exit takes approximately two to three minutes, with additional time to reach our studio on Level 3.":
+  "Take Exit 11 and follow the signs towards LANDMARK Orchard. The walk from the exit takes approximately two to three minutes, with additional time to reach our store on Level 3.":
     "从 11 号出口出站，按指示牌前往 LANDMARK Orchard。从出口步行约两至三分钟，再预留一些时间上到三楼门店。",
   "Can I fit a treatment in before another appointment?":
     "护理后还有其他安排，时间来得及吗？",
@@ -2306,7 +2344,7 @@ export default {
     "前往 Holland Village 门店",
   "Where is KOMO Wellness at One Holland Village?":
     "KOMO Wellness 在 One Holland Village 的哪里？",
-  "Our studio is on Level 3, unit #03-11, at 7 Holland Village Way, Singapore 275748. Take the lift or escalator to Level 3 once you arrive at the mall.":
+  "Our store is on Level 3, unit #03-11, at 7 Holland Village Way, Singapore 275748. Take the lift or escalator to Level 3 once you arrive at the mall.":
     "门店位于 7 Holland Village Way, Singapore 275748 三楼 #03-11 单位。到达商场后，乘电梯或扶梯到三楼即可。",
   "How do I get to KOMO from Holland Village MRT?":
     "如何从 Holland Village 地铁站前往 KOMO？",
@@ -2326,23 +2364,23 @@ export default {
     "预约小帮手。",
   "How do I book an appointment with KOMO Wellness?":
     "如何预约 KOMO Wellness？",
-  "Send us a visit request with your preferred outlet and treatment, and your outlet will confirm an available time with you. Review your appointment details once your confirmation arrives.":
+  "Send us a visit request with your preferred store and treatment, and your store will confirm an available time with you. Review your appointment details once your confirmation arrives.":
     "发送预约申请，写明您想去的门店与护理，门店会与您确认可预约的时间。收到确认后，请核对预约详情。",
   "Can I speak with the KOMO team before booking?":
     "预约前可以先和 KOMO 团队聊聊吗？",
-  "Of course. Message us on WhatsApp with your preferred outlet and any questions about our treatments. We can help you explore your options before you decide.":
+  "Of course. Message us on WhatsApp with your preferred store and any questions about our treatments. We can help you explore your options before you decide.":
     "当然可以。通过 WhatsApp 告诉我们您想去的门店以及对护理的任何疑问，我们会在您决定前帮您了解各项选择。",
   "How do I know my appointment is confirmed?":
     "如何知道预约已确认？",
-  "Your booking confirmation should show your appointment date, time and outlet. If you have not received confirmation, contact the relevant studio before making another booking.":
+  "Your booking confirmation should show your appointment date, time and store. If you have not received confirmation, contact the relevant store before making another booking.":
     "预约确认会列明预约日期、时间与门店。如尚未收到确认，请先联系相关门店，再考虑重新预约。",
   "How can I change an existing appointment?":
     "如何更改已有预约？",
-  "Contact the outlet listed in your booking confirmation. Share your appointment details and preferred alternative time so our team can check availability.":
+  "Contact the store listed in your booking confirmation. Share your appointment details and preferred alternative time so our team can check availability.":
     "请联系预约确认中列出的门店，提供预约详情与希望改约的时间，以便团队查看空档。",
   "What should I do if the booking page will not open?":
     "预约页面打不开怎么办？",
-  "Send us a WhatsApp message with your preferred outlet and treatment. Our team can help you with the next steps.":
+  "Send us a WhatsApp message with your preferred store and treatment. Our team can help you with the next steps.":
     "请通过 WhatsApp 告诉我们您想去的门店与护理，团队会协助您完成后续步骤。",
   "KOMO around the world":
     "世界各地的 KOMO",
@@ -2356,7 +2394,7 @@ export default {
     "印度尼西亚",
   "Brazil":
     "巴西",
-  "KOMO’s Global HQ, with our studios at LANDMARK Orchard and One Holland Village.":
+  "KOMO’s Global HQ, with our stores at LANDMARK Orchard and One Holland Village.":
     "KOMO 全球总部，门店位于 LANDMARK Orchard 与 One Holland Village。",
   "Part of the KOMO family in Southeast Asia.":
     "东南亚的 KOMO 大家庭成员。",
@@ -2377,14 +2415,14 @@ export default {
   "Check the phone number.":
     "请检查电话号码。",
   "KOMO will write back to arrange your visit with you. Until then, this is not yet a confirmed appointment.":
-    "KOMO 将回复您，与您安排到访。在此之前，这还不是已确认的预约。",
+    "我们会回复您，一起定好时间。收到我们的确认之前，预约还没有成立。",
   "KOMO cares for scalps and hair in six countries, from Brazil to Southeast Asia, with its Global HQ here in Singapore.":
     "KOMO 在六个国家为头皮与秀发提供护理，从巴西到东南亚，全球总部就在新加坡。",
   "Global HQ":
     "全球总部",
-  "outlet":
+  "store":
     "家门店",
-  "outlets":
+  "stores":
     "家门店",
   "Opening soon":
     "即将开业",
@@ -2408,7 +2446,7 @@ export default {
     "雅加达、唐格朗与泗水",
   "São Paulo":
     "圣保罗",
-  "Outlet details as of 22 December 2026, from KOMO’s websites and store listings in each country. Outlets and opening dates can change, so please check with the outlet before you visit.":
+  "Store details as of 22 December 2026, from KOMO’s websites and store listings in each country. Stores and opening dates can change, so please check with the store before you visit.":
     "门店资料更新至 2026 年 12 月 22 日，来源为 KOMO 各国官网及商场门店资料。门店与开业日期可能有所变动，到访前请先与门店确认。",
   "A KOMO specialist works her fingertips through a smiling guest's wet hair at the basin":
     "KOMO 护理师在洗头盆边，用指腹按揉面带微笑的客人湿发间的头皮",
@@ -2449,18 +2487,18 @@ export default {
   "Please enter your last name":
     "请输入您的姓氏",
   "Please enter your email address":
-    "请输入您的电子邮箱",
+    "请输入您的电邮地址",
   "Please enter your phone number":
     "请输入您的电话号码",
   "Please enter your message":
     "请输入您的留言",
-  "Outlet":
+  "Store":
     "门店",
   "Date":
     "日期",
   "Time":
     "时间",
-  "Choose an outlet.":
+  "Choose a store.":
     "请选择门店。",
   "Choose a treatment.":
     "请选择护理项目。",
@@ -2470,7 +2508,7 @@ export default {
     "请选择时间。",
   "Today":
     "今天",
-  "Choose an outlet, a treatment and a date to see the times.":
+  "Choose a store, a treatment and a date to see the times.":
     "选择门店、护理项目与日期后即可查看可预约时间。",
   "Finding free times":
     "正在查找可预约时间",
@@ -2484,7 +2522,7 @@ export default {
     "该时间无法预约，请选择其他时间，或通过 WhatsApp 联系我们。",
   "Your appointment is booked":
     "您的预约已成功",
-  "See you at KOMO. If anything changes, the outlet will be in touch.":
+  "See you at KOMO. If anything changes, the store will be in touch.":
     "期待在 KOMO 与您见面。如有任何变动，门店会与您联系。",
   "Please choose a treatment":
     "请选择护理项目",
@@ -2496,9 +2534,9 @@ export default {
     "护理项目将按此顺序依次进行。",
   "Total time: {n} min.":
     "总时长：{n} 分钟。",
-  "Please choose an outlet":
+  "Please choose a store":
     "请选择门店",
-  "These times follow the outlet’s opening hours. The outlet will confirm availability with you.":
+  "These times follow the store’s opening hours. The store will confirm availability with you.":
     "以上时间依门店营业时间列出，门店将与您确认是否有空档。",
   "Previous month":
     "上个月",
@@ -2599,9 +2637,9 @@ export default {
   "Warm water flows through your hair as you rest at the basin. Gentle steam follows, with a slow head massage before you leave.":
     "躺下来，感受温水缓缓流过发间，再享受蒸汽的暖意。离开前，还有一段舒缓的头部按摩。",
   "Request Aromatic Waterfall Relaxing Scalp SPA":
-    "预约芳香瀑布舒缓头皮SPA",
-  "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. The image cannot provide a medical diagnosis.":
-    "借助 AI 头皮与头发检测，您可以和护理师一起看清发根周围的皮肤，连平时看不到的后脑勺也能看清。影像可帮助您选择合适的护理，不用于医疗诊断。",
+    "预约香薰瀑布放松",
+  "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. This image is for reference only.":
+    "通过 AI 头皮与头发检测，您和专业护理师可以清晰观察发根周围的头皮状况，甚至包括后脑勺等难以自行观察的区域。通过共同了解头皮状况，帮助您选择更适合自己的护理方案。（检测图像仅用于头皮状况观察与护理参考，不能作为医学诊断依据。）",
   "Make yourself comfortable.":
     "怎么舒服，就怎么来。",
   "A little warmer, a little lighter, or perhaps a quiet moment to yourself. Tell your specialist how you like the water, the massage and the pace of your visit.":
@@ -2615,7 +2653,7 @@ export default {
   "How much does a first visit to KOMO cost?":
     "第一次来 KOMO，护理费用是多少？",
   "Aromatic Waterfall Relaxing Scalp SPA is S$58 for 50 minutes. Advanced Scalp Care is S$88 for 60 minutes and Moisturising Cuticle Hair Care is S$88 for 65 minutes. These prices are for eligible first visits.":
-    "芳香瀑布舒缓头皮SPA为 50 分钟 S$58，进阶头皮护理为 60 分钟 S$88，滋润毛鳞片护发为 65 分钟 S$88。以上价格仅适用于符合首次体验条件的顾客。",
+    "香薰瀑布放松为 50 分钟 S$58，进阶头皮护理为 60 分钟 S$88，水润毛鳞片养发为 65 分钟 S$88。以上价格仅适用于符合首次体验条件的顾客。",
   "Allow 50 to 65 minutes for your treatment, plus time for your consultation. If you have plans afterwards, let us know when you need to leave.":
     "护理需 50 至 65 分钟，咨询需另留时间。如果之后另有安排，请告诉我们您最迟几点需要离开。",
   "Does requesting a visit commit me to a package?":
@@ -2631,7 +2669,7 @@ export default {
   "Perhaps your roots feel heavy by midday, or the ends of your hair catch when you brush. You might simply be looking forward to a head massage. Start with what brings you here.":
     "也许一到中午，发根就开始油塌。也许梳头时，梳子总卡在发尾。又或者，您只是想好好享受一次头部按摩。不妨从这里开始选。",
   "Explore Aromatic Waterfall Relaxing Scalp SPA":
-    "了解芳香瀑布舒缓头皮SPA",
+    "了解香薰瀑布放松",
   "Times shown cover the treatment. Allow a little longer for your consultation.":
     "以上为护理时长，请另留一些时间咨询。",
   "Tell us what you notice most and how much time you have. We can narrow the choice down together.":
@@ -2640,8 +2678,6 @@ export default {
     "最近染过或烫过头发？请告诉我们具体日期。如有想避开的成分，也可以提前发来名称，方便我们在您到店前一起核对产品。",
   "KOMO provides cosmetic scalp and hair care. A doctor can assess ongoing symptoms or concerns about hair loss.":
     "KOMO 提供美容性质的头皮护理和护发服务。如果不适持续，或您担心掉发，建议请医生评估。",
-  "Find a studio":
-    "查找门店",
   "Choosing a treatment":
     "如何选择护理",
   "What would you like to know?":
@@ -2655,15 +2691,15 @@ export default {
   "Which head spa gives me more time for massage?":
     "哪项头部SPA的按摩时间更充裕？",
   "Meridian includes a head massage after the wash and another once your hair is dry. Choose Waterfall if the feel of warm water flowing over your scalp is what you enjoy most.":
-    "经络水润修护头皮SPA包括两次头部按摩，洗发后一次，吹干后再一次。如果您最享受温水流过头皮的感觉，可以选择芳香瀑布舒缓头皮SPA。",
+    "经络水润修护头皮SPA包括两次头部按摩，洗发后一次，吹干后再一次。如果您最享受温水流过头皮的感觉，可以选择香薰瀑布放松。",
   "Yes. Scalp & Hair Pre-cleanse is for oil and styling residue on the scalp and hair. Scalp Exfoliation Cleanse focuses on build-up at the roots.":
     "有。头皮与头发预清洁着重洗去油脂和造型产品残留。头皮去角质清洁则侧重清除发根处的积聚物。",
   "How can I find out the cost of a single visit?":
     "如何查询单次护理的总费用？",
-  "First visits start at S$58 for Aromatic Waterfall Relaxing Scalp SPA. For a regular visit, tell us which treatment and studio you have in mind. Ask for the total including GST and any optional extras listed separately.":
-    "芳香瀑布舒缓头皮SPA首次体验 S$58 起。想了解单次原价，请告诉我们您想去的门店和护理项目。您可以请门店提供含消费税（GST）的总价，并另列自选项目的费用。",
+  "First visits start at S$58 for Aromatic Waterfall Relaxing Scalp SPA. For a regular visit, tell us which treatment and store you have in mind. Ask for the total including GST and any optional extras listed separately.":
+    "香薰瀑布放松首次体验 S$58 起。想了解单次原价，请告诉我们您想去的门店和护理项目。您可以请门店提供含消费税（GST）的总价，并另列自选项目的费用。",
   "Do you look forward to the sound of warm water, or wish the head massage would last a little longer? At KOMO, you can choose between Waterfall and Meridian.":
-    "您最期待的是听着水声放松，还是希望头部按摩再久一点？在 KOMO，您可以选择芳香瀑布舒缓头皮SPA或经络水润修护头皮SPA。",
+    "您最期待的是听着水声放松，还是希望头部按摩再久一点？在 KOMO，您可以选择香薰瀑布放松或经络水润修护头皮SPA。",
   "If the rinse is your favourite part of a salon visit, stay a little longer at the basin.":
     "如果每次到发廊，最享受的就是冲洗头发的那几分钟，不妨让这段时光再长一点。",
   "After aroma relaxation and scalp acupressure, we wash your hair twice. Close your eyes as warm water flows over your scalp. Steam follows, then a gentle blow-dry and a slow head massage. First visit S$58.":
@@ -2715,21 +2751,21 @@ export default {
   "After two washes, you’ll hear the water before you feel it moving through your hair. Tell us when the temperature feels just right. Warm steam follows.":
     "洗过两遍头发，您会先听见轻轻的水声，再感觉到温水流过发间。水温刚刚好时，告诉护理师一声。接着，便是蒸汽的暖意。",
   "Is Waterfall right for me?":
-    "芳香瀑布舒缓头皮SPA适合我吗？",
+    "香薰瀑布放松适合我吗？",
   "Choose Waterfall if you love the sound and feel of running water. If the head massage is what you’d like to linger over, Meridian includes two, with a fine mist in between.":
-    "喜欢听水声、感受水流轻抚头皮，可以选择芳香瀑布舒缓头皮SPA。希望按摩时间更长一些，则可以试试经络水润修护头皮SPA，两次按摩之间还会喷上细腻的保湿微雾。",
+    "喜欢听水声、感受水流轻抚头皮，可以选择香薰瀑布放松。希望按摩时间更长一些，则可以试试经络水润修护头皮SPA，两次按摩之间还会喷上细腻的保湿微雾。",
   "Waterfall pairs a stream of warm water with steam and one head massage. Meridian takes ten minutes longer and includes two head massages, conditioning and scalp gua sha.":
-    "芳香瀑布舒缓头皮SPA包括温水冲淋、蒸汽和一次头部按摩。经络水润修护头皮SPA多 10 分钟，包括两次头部按摩、护发和头皮刮痧。",
+    "香薰瀑布放松包括温水冲淋、蒸汽和一次头部按摩。经络水润修护头皮SPA多 10 分钟，包括两次头部按摩、护发和头皮刮痧。",
   "Yes. Your treatment includes two washes and a gentle blow-dry before the final head massage. If you have a particular style in mind, ask us about it before you come.":
     "会的。护理师会为您洗两遍头发，轻轻吹干后再按摩头部。如有喜欢的造型，请在到店前先向我们咨询。",
   "Yes. Waterfall begins with aroma relaxation. Tell us which scents you avoid when you send your request so we can discuss the products before your visit.":
-    "可以。芳香瀑布舒缓头皮SPA从香薰开始。预约时告诉我们您想避开的香味，方便我们提前和您讨论产品选择。",
+    "可以。香薰瀑布放松从香薰开始。预约时告诉我们您想避开的香味，方便我们提前和您讨论产品选择。",
   "Hair care / 65 minutes":
     "护发 / 65 分钟",
   "If your brush glides through your hair and catches at the tips, we’ll give those last few centimetres extra attention with moisture and warm steam. First visit S$88.":
     "梳头时一路顺畅，偏偏到了发尾就卡住？我们会用保湿护发产品和温热蒸汽，细心滋润发尾这几厘米。首次体验 S$88。",
   "Request Moisturising Cuticle Hair Care":
-    "预约滋润毛鳞片护发",
+    "预约水润毛鳞片养发",
   "After two washes, your specialist works the treatment through your hair, paying particular attention to the ends you showed us. Then comes the warmth of the steam.":
     "洗过两遍头发后，护理师会将护发产品均匀抹在发丝上，特别照顾您提到的干涩发尾。接着，您会感受到蒸汽的暖意。",
   "Your roots can feel oily by evening while your ends still feel dry. Show us where the texture changes. That helps us decide whether to focus on your scalp or your lengths.":
@@ -2741,7 +2777,7 @@ export default {
   "For fine hair, try conditioner on the ends first. For dry or curly hair, work it through the lengths. Your specialist can show you where to apply KOMO Silky Smooth Conditioner.":
     "发丝细软，可以先从发尾抹起。头发干燥或有自然卷，可以从发中抹至发尾。护理师可以示范 KOMO Silky Smooth Conditioner 适合涂在哪些部位。",
   "Choose Moisturising Cuticle for dry, frizzy ends. If strands are snapping, ask about Nourishing Cortex. If the change followed colouring, perming or frequent heat styling, compare Revitalising Chemical Damage Hair Care.":
-    "发尾干燥毛躁，可以选滋润毛鳞片护发。发丝容易断，可以了解滋养发芯护发。若发质在染烫或频繁高温造型后出现变化，不妨比较一下化学损伤焕活护发。",
+    "发尾干燥毛躁，可以选水润毛鳞片养发。发丝容易断，可以了解滋养发芯护发。若发质在染烫或频繁高温造型后出现变化，不妨比较一下化学损伤焕活护发。",
   "Follow your stylist’s advice on when to wash your hair. This treatment includes two washes and steam, so tell us when you had your colour or perm before choosing a date.":
     "染烫后何时可以洗头，请先听取发型师的建议。这项护理包括两遍洗发和蒸汽护理，预约前请告诉我们上次染烫的日期。",
   "It varies with your texture, wash routine and styling. The best guide is how easily your hair combs through after the next few washes.":
@@ -2750,17 +2786,17 @@ export default {
     "想享受头部按摩、了解头皮状况，还是滋润干燥的发尾？看看三项首次体验有何不同，体验价从 S$58 起。",
   "How do I arrange my first visit?":
     "如何预约首次体验？",
-  "Send us your preferred studio, treatment and time. If you’re still choosing, tell us what you’d like from your visit. Your appointment is booked once we confirm your treatment, studio, date and time.":
+  "Send us your preferred store, treatment and time. If you’re still choosing, tell us what you’d like from your visit. Your appointment is booked once we confirm your treatment, store, date and time.":
     "告诉我们您想去的门店、想体验的项目和方便的时段。还没选好，也可以先聊聊您的期待。待我们与您确认项目、门店、日期和时间后，预约才正式生效。",
   "Before your first visit":
     "第一次来之前",
   "Choose Advanced Scalp Care if your roots feel heavy soon after washing. It includes conditioner for your lengths. If your main concern is tangling, consider Moisturising Cuticle Hair Care.":
-    "如果洗头后发根很快又油塌，可以选进阶头皮护理，护理师也会用护发素滋润发丝。若最困扰您的是发尾打结，不妨考虑滋润毛鳞片护发。",
+    "如果洗头后发根很快又油塌，可以选进阶头皮护理，护理师也会用护发素滋润发丝。若最困扰您的是发尾打结，不妨考虑水润毛鳞片养发。",
   "Allow 50 minutes for Aromatic Waterfall Relaxing Scalp SPA, 60 for Advanced Scalp Care or 65 for Moisturising Cuticle Hair Care. Your consultation takes a little extra time.":
-    "芳香瀑布舒缓头皮SPA需 50 分钟，进阶头皮护理需 60 分钟，滋润毛鳞片护发需 65 分钟。请另留一些时间咨询。",
+    "香薰瀑布放松需 50 分钟，进阶头皮护理需 60 分钟，水润毛鳞片养发需 65 分钟。请另留一些时间咨询。",
   "How can I check the total for one visit?":
     "怎样确认一次护理的总费用？",
-  "Tell us which treatment and studio you have in mind. Ask for the total including GST, with any optional extras listed separately, so you can decide before your visit.":
+  "Tell us which treatment and store you have in mind. Ask for the total including GST, with any optional extras listed separately, so you can decide before your visit.":
     "告诉我们您想去的门店和护理项目。到店前，您可以请门店提供含消费税（GST）的总价，并另列自选项目的费用，再决定是否预约。",
   "Tell us which treatment you’d like to try and when. We’ll be in touch to confirm the details.":
     "告诉我们您想体验的护理和方便的时段，我们会与您联系，确认详情。",
@@ -2795,7 +2831,7 @@ export default {
   "The water a little warmer. A lighter touch at your temples. Small details can make all the difference when you settle back at the basin.":
     "水温再暖一点，按到太阳穴时再轻一点。躺下洗头时，正是这些小细节，让人觉得格外舒服。",
   "During Aromatic Waterfall Relaxing Scalp SPA, a gentle stream flows over your scalp, followed by warm steam.":
-    "体验芳香瀑布舒缓头皮SPA时，先让温水轻轻流过头皮，再感受蒸汽的暖意。",
+    "体验香薰瀑布放松时，先让温水轻轻流过头皮，再感受蒸汽的暖意。",
   "Once your hair is dry, there’s still a slow head massage to enjoy.":
     "吹干头发后，还有一段轻缓的头部按摩。",
   "The people behind your care.":
@@ -2816,15 +2852,15 @@ export default {
     "使用产品前，可以先看看成分吗？",
   "Yes. We can show you the label on the shampoo, conditioner or essence suggested for your visit. If you avoid a particular ingredient, you can send us its name beforehand.":
     "可以。我们会给您看这次建议使用的洗发水、护发素或精华的标签。如有想避开的成分，也可以提前把名称发给我们。",
-  "Singapore is home to KOMO’s global headquarters. You’ll also find our studios in Malaysia, Thailand, Vietnam, Indonesia and Brazil.":
+  "Singapore is home to KOMO’s global headquarters. You’ll also find our stores in Malaysia, Thailand, Vietnam, Indonesia and Brazil.":
     "KOMO 的全球总部设在新加坡。在马来西亚、泰国、越南、印度尼西亚和巴西，也能找到我们的门店。",
-  "Opening hours and studio details can change. Check with the studio before travelling.":
+  "Opening hours and store details can change. Check with the store before travelling.":
     "营业时间和门店信息可能有所调整，出发前请先向门店确认。",
   "Visit us at LANDMARK Orchard or One Holland Village for scalp care, hair treatments and head spa rituals in Singapore.":
     "欢迎到新加坡 LANDMARK Orchard 或 One Holland Village 的 KOMO 门店，体验头皮护理、护发和头部SPA。",
-  "Our studios":
+  "Our stores":
     "我们的门店",
-  "Both studios are on Level 3, a short walk from the MRT. Take a look inside and plan your way here.":
+  "Both stores are on Level 3, a short walk from the MRT. Take a look inside and plan your way here.":
     "两家门店都在商场三楼，从地铁站步行几分钟就能到。先看看店内环境，再选一条方便的路线。",
   "From Orchard MRT":
     "从 Orchard 地铁站出发",
@@ -2834,13 +2870,13 @@ export default {
     "开放预约",
   "Take Exit B. Allow three to five minutes to walk to the mall.":
     "从 B 出口步行约 3 至 5 分钟即可抵达商场。",
-  "Our next studio":
+  "Our next store":
     "我们的下一家门店",
-  "We look forward to welcoming you to our new studio at Great World.":
+  "We look forward to welcoming you to our new store at Great World.":
     "期待在 Great World 新店与您见面。",
   "We’ll share the opening date here.":
     "开业日期将在这里公布。",
-  "Mention your preferred studio, treatment and time in your request. Our team will confirm the details with you.":
+  "Mention your preferred store, treatment and time in your request. Our team will confirm the details with you.":
     "请在留言中注明门店、护理项目和方便的时段，我们会与您确认详情。",
   "LANDMARK Orchard":
     "LANDMARK Orchard",
@@ -2870,8 +2906,8 @@ export default {
     "可以预约今天的护理吗？",
   "Call the Orchard team on +65 8087 7376 before heading over. We can check which treatments and times are still available.":
     "出发前请致电 Orchard 门店 +65 8087 7376，我们会为您查询当天还有哪些护理项目和时段可选。",
-  "Waterfall takes 50 minutes, Advanced Scalp Care 60 and Moisturising Cuticle Hair Care 65. Allow extra time for your first consultation and tell us when you need to leave.":
-    "芳香瀑布舒缓头皮SPA需 50 分钟，进阶头皮护理需 60 分钟，滋润毛鳞片护发需 65 分钟。首次咨询请另留时间，也请告诉我们您最迟几点需要离开。",
+  "Aromatic Waterfall Relaxing Scalp SPA takes 50 minutes, Advanced Scalp Care 60 and Moisturising Cuticle Hair Care 65. Allow extra time for your first consultation and tell us when you need to leave.":
+    "香薰瀑布放松需 50 分钟，进阶头皮护理需 60 分钟，水润毛鳞片养发需 65 分钟。首次咨询请另留时间，也请告诉我们您最迟几点需要离开。",
   "One Holland Village":
     "One Holland Village",
   "A short walk from Holland Village MRT, you’ll find us on Level 3. Come with a question about your scalp or simply for a quiet hour at the basin. First visits from S$58.":
@@ -2904,8 +2940,8 @@ export default {
     "可以一起提出预约申请。告诉我们两位各自想做的护理和方便的时间，门店会确认该时段是否还有两个空位。",
   "I’m meeting friends afterwards. How much time should I allow?":
     "护理后约了朋友，需要预留多久？",
-  "Allow 50 minutes for Waterfall, 60 for Advanced Scalp Care or 65 for Moisturising Cuticle Hair Care, plus time for your consultation. Let us know when you need to leave.":
-    "芳香瀑布舒缓头皮SPA需 50 分钟，进阶头皮护理需 60 分钟，滋润毛鳞片护发需 65 分钟。咨询需另留时间，请告诉我们您最迟几点需要离开。",
+  "Allow 50 minutes for Aromatic Waterfall Relaxing Scalp SPA, 60 for Advanced Scalp Care or 65 for Moisturising Cuticle Hair Care, plus time for your consultation. Let us know when you need to leave.":
+    "香薰瀑布放松需 50 分钟，进阶头皮护理需 60 分钟，水润毛鳞片养发需 65 分钟。咨询需另留时间，请告诉我们您最迟几点需要离开。",
   "Request a visit at KOMO Singapore":
     "预约 KOMO 新加坡的护理",
   "Let us know where and when you’d like to visit. If you’re still choosing a treatment, tell us what you’d like from your time with us.":
@@ -2913,10 +2949,10 @@ export default {
   "What to expect on your first visit":
     "了解首次体验",
   "Tell us about your visit":
-    "告诉我们您的预约安排",
-  "Choose your studio and treatment, then a date and time that suit you. A question about your scalp or hair is welcome too.":
+    "填写预约信息",
+  "Choose your store and treatment, then a date and time that suit you. A question about your scalp or hair is welcome too.":
     "选择门店和护理项目，再选您方便的日期和时间。有关头皮或头发的问题，也欢迎写在留言里。",
-  "We’ll be in touch to confirm your studio, treatment, date and time. Your appointment is booked once you receive that confirmation.":
+  "We’ll be in touch to confirm your store, treatment, date and time. Your appointment is booked once you receive that confirmation.":
     "我们会与您联系，确认门店、护理项目、日期和时间。收到确认通知后，预约才正式生效。",
   "Arranging your visit":
     "预约前后常见问题",
@@ -2926,11 +2962,11 @@ export default {
     "可以。告诉我们您最近留意到的变化，或这次最想体验什么。我们会和您一起比较各项护理的内容和时长。",
   "Can I ask for the price of one visit?":
     "可以先问单次护理的价格吗？",
-  "Yes. Message us with the studio and treatment you have in mind. We can explain what’s included and give you a single-visit quote with GST and any optional extras shown separately.":
+  "Yes. Message us with the store and treatment you have in mind. We can explain what’s included and give you a single-visit quote with GST and any optional extras shown separately.":
     "可以。发信息告诉我们您想去的门店和护理项目。我们会说明护理包含哪些服务，提供含消费税（GST）的单次报价，并另列自选项目的费用。",
-  "Look for a message confirming the studio, treatment, date and time. If you haven’t heard back, contact us before making another request.":
+  "Look for a message confirming the store, treatment, date and time. If you haven’t heard back, contact us before making another request.":
     "收到列明门店、护理项目、日期和时间的确认信息，预约就成立了。若还没收到回复，请先联系我们，以免重复申请。",
-  "Contact the studio on your confirmation. Give us your name, original appointment time and a day or time that works better for you. We’ll check availability.":
+  "Contact the store on your confirmation. Give us your name, original appointment time and a day or time that works better for you. We’ll check availability.":
     "请联系确认信息中列出的门店，提供您的姓名、原预约时间和想改到的日期或时段。我们会为您查询是否还有空位。",
   "Curious about the shampoo at the basin or the essence on your scalp? Start with the name on the bottle. We’ll show you where it’s used and what to look for on the label.":
     "想知道洗发时用了哪款洗发水，或涂在头皮上的是哪款精华？先看看瓶身上的名称。我们会为您介绍产品用在哪些部位，以及如何看懂标签。",
@@ -2940,13 +2976,13 @@ export default {
     "听听到过 LANDMARK Orchard 和 One Holland Village 两家门店的顾客，怎么说起他们的护理体验。",
   "View locations and opening hours":
     "查看门店位置与营业时间",
-  "Our Great World studio is coming soon. Until then, visit us at LANDMARK Orchard or One Holland Village.":
+  "Our Great World store is coming soon. Until then, visit us at LANDMARK Orchard or One Holland Village.":
     "Great World 新店即将开业。在此之前，欢迎到 LANDMARK Orchard 或 One Holland Village 体验护理。",
   "The time shown is for your treatment. Allow extra time for your consultation. If you have plans afterwards, tell us when you need to leave.":
     "页面列出的是护理时长，请另留一些时间咨询。如果之后另有安排，告诉我们您最迟几点需要离开。",
   "What would you like from your first visit?":
     "第一次来，您最期待什么？",
-  "Tell us which studio and time suit you. We’ll be in touch to confirm your treatment, date and time.":
+  "Tell us which store and time suit you. We’ll be in touch to confirm your treatment, date and time.":
     "告诉我们您想去的门店和方便的时段，我们会与您联系，确认护理项目、日期和时间。",
   "Explore first visit treatments":
     "了解首次体验项目",
@@ -2988,7 +3024,7 @@ export default {
     "到店前，请把产品名称或清晰的标签照片发给我们，并注明您想核对的成分。",
   "Tell us what you’ve noticed about your scalp or hair.":
     "不妨说说您最近留意到的头皮或发质变化。",
-  "Still deciding between studios? Tell us where you’ll be travelling from.":
+  "Still deciding between stores? Tell us where you’ll be travelling from.":
     "还没决定去哪家？告诉我们您从哪里出发。",
   "When will you be in Orchard?":
     "您什么时候会到 Orchard？",
@@ -3014,9 +3050,7 @@ export default {
     "吹干头发后，护理师会为您按摩头部。太阳穴或其他部位若想按得轻一些，随时告诉我们就好。",
   "Once your hair is dry, lean back for a slow head massage. Let us know how much pressure you prefer.":
     "吹干头发后，舒适地靠好，享受一段轻缓的头部按摩。喜欢怎样的力度，告诉护理师就好。",
-  "Choose a studio":
-    "选择门店",
-  "Which studio is closer to you?":
+  "Which store is closer to you?":
     "哪家门店离您更近？",
   "Explore LANDMARK Orchard":
     "了解 LANDMARK Orchard 门店",
@@ -3054,12 +3088,12 @@ export default {
     "温水冲淋、温热蒸汽和一次头部按摩。",
   "Two head massages, hydrating micro-mist, conditioning and scalp gua sha.":
     "两次头部按摩、保湿微雾、护发和头皮刮痧。",
-  "Tell us which studio and time suit you, along with any scents you avoid or preferences for massage pressure. Allow time for a consultation as well as your head spa. Your studio will confirm your treatment, date and time.":
+  "Tell us which store and time suit you, along with any scents you avoid or preferences for massage pressure. Allow time for a consultation as well as your head spa. Your store will confirm your treatment, date and time.":
     "告诉我们您想去的门店和方便的时段。如有想避开的香味或偏好的按摩力度，也欢迎提前说明。除了头部SPA，请另留一些时间咨询。门店会与您确认护理项目、日期和时间。",
   "Gentle blow-dry":
     "轻柔吹干",
   "No. Signature includes two washes, a head massage and a scalp essence. Choose Waterfall for the stream of warm water and steam at the basin.":
-    "不包含。经典护理包括两遍洗发、头部按摩和头皮精华。如果您想体验温水冲淋和蒸汽，可以选择芳香瀑布舒缓头皮SPA。",
+    "不包含。经典护理包括两遍洗发、头部按摩和头皮精华。如果您想体验温水冲淋和蒸汽，可以选择香薰瀑布放松。",
   "Sensitivity. Are there products or scents you prefer to avoid?":
     "敏感：有哪些产品或香味是您想避开的？",
   "Flakes and itch. When do you notice flakes, and does the same area itch?":
@@ -3112,13 +3146,13 @@ export default {
     "护理后",
   "Before you leave, we’ll show you the products we used and explain how to care for your scalp and hair at home.":
     "离开前，我们会给您看看今天用过的产品，也会告诉您回家后如何照顾头皮和头发。",
-  "{n} studio open":
+  "{n} store open":
     "{n} 家门店营业中",
-  "{n} studios open":
+  "{n} stores open":
     "{n} 家门店营业中",
   ", {n} coming soon":
     " · 另有 {n} 家即将开业",
-  "Can I use the S$88 first visit offer for Signature?":
+  "Can I use the S$88 first-visit offer for Signature?":
     "经典头皮护理也适用 S$88 首次体验价吗？",
   "The S$88 scalp care offer is for Advanced Scalp Care. If you prefer a shorter session without gua sha, ask us for the price of one Signature visit.":
     "S$88 的头皮护理首次体验价适用于进阶头皮护理。若您想选时间较短、不含刮痧的经典护理，欢迎向我们查询单次价格。",
@@ -3186,9 +3220,9 @@ export default {
     "呵护发根",
   "Can I come in today?":
     "今天可以到店做护理吗？",
-  "Call LANDMARK Orchard on +65 8087 7376 or One Holland Village on +65 8275 9988 before setting out. You can also message us with your preferred studio and time.":
+  "Call LANDMARK Orchard on +65 8087 7376 or One Holland Village on +65 8275 9988 before setting out. You can also message us with your preferred store and time.":
     "出发前请致电 LANDMARK Orchard（+65 8087 7376）或 One Holland Village（+65 8275 9988）。也可以发信息告诉我们您想去的门店和方便的时间。",
-  "New to KOMO Singapore? Choose one first visit offer. Your consultation and AI Scalp & Hair Analysis are included. Appointments are subject to availability.":
+  "New to KOMO Singapore? Choose one first-visit offer. Your consultation and AI Scalp & Hair Analysis are included. Appointments are subject to availability.":
     "首次到访 KOMO 新加坡的顾客可任选一项体验，包含咨询和 AI 头皮与头发检测。可预约时段以门店确认为准。",
   "Available once per new guest at KOMO Singapore, subject to availability. Includes a consultation and AI Scalp & Hair Analysis.":
     "每位首次到访 KOMO 新加坡的顾客可享一次体验，包含咨询和 AI 头皮与头发检测。可预约时段以门店确认为准。",
@@ -3198,17 +3232,17 @@ export default {
     "首次体验价包含什么？",
   "All three trials include a consultation and complimentary AI Scalp & Hair Analysis. Your treatment includes two washes, a head massage and a gentle blow-dry.":
     "三项体验都包括咨询和免费的 AI 头皮与头发检测。护理过程中，护理师会为您洗两遍头发、按摩头部，并轻轻吹干头发。",
-  "Can I try a different offer at the other studio?":
+  "Can I try a different first-visit offer at the other store?":
     "换一家门店，还能享用另一项首次体验价吗？",
   "Each new guest can choose one trial across KOMO Singapore. If you’ve already used an offer at Orchard or Holland Village, you can request another treatment at its regular price.":
-    "每位新顾客在 KOMO 新加坡的所有门店合计可享一次首次体验价。若已在 Orchard 或 Holland Village 体验过，下次可以按原价预约其他护理。",
-  "I’ve visited One Holland Village. Can I use a first visit offer at Orchard?":
+    "每位新顾客在 KOMO 新加坡旗下门店均可选择体验一次试用项目。如果您已在乌节路店（Orchard）或荷兰村店（Holland Village）使用过优惠体验，则仍可选择其他护理项目，但需按照该项目的正常价格付费。",
+  "I’ve visited One Holland Village. Can I use a first-visit offer at Orchard?":
     "去过 One Holland Village 门店，还能在 Orchard 享用首次体验价吗？",
-  "The offer is for guests new to KOMO Singapore. If you’ve visited our Holland Village studio, you can request your Orchard treatment at the regular menu price.":
+  "The offer is for guests new to KOMO Singapore. If you’ve visited our Holland Village store, you can request your Orchard treatment at the regular menu price.":
     "首次体验价仅限初次到访 KOMO 新加坡的顾客。若您已去过 Holland Village 门店，仍可按原价预约 Orchard 门店的护理。",
-  "Can we each use a first visit offer?":
+  "Can we each use a first-visit offer?":
     "我们两人都能享用首次体验价吗？",
-  "If you’re both new to KOMO Singapore and meet the offer terms, each of you can choose one trial. You can choose different treatments.":
+  "If you’re both new to KOMO Singapore and meet the first-visit offer terms, each of you can choose one trial. You can choose different treatments.":
     "若两位都是第一次到访 KOMO 新加坡，并符合体验条款，就可以各选一项体验。两人可以选择不同的护理。",
   "What’s included in my first visit?":
     "首次体验价包含哪些服务？",
@@ -3217,14 +3251,14 @@ export default {
   "Does the S$58 first visit cover the full session?":
     "S$58 的首次体验价包含整套护理吗？",
   "Yes. The offer covers the 50-minute Aromatic Waterfall Relaxing Scalp SPA, including the running water, steam, blow-dry and massage. Your consultation and AI Scalp & Hair Analysis are also included.":
-    "包含。您可以体验完整的 50 分钟芳香瀑布舒缓头皮SPA，包括温水冲淋、蒸汽、吹干和按摩。咨询和 AI 头皮与头发检测也包含在体验价内。",
-  "Can I use the S$58 price again at another studio?":
+    "包含。您可以体验完整的 50 分钟香薰瀑布放松，包括温水冲淋、蒸汽、吹干和按摩。咨询和 AI 头皮与头发检测也包含在体验价内。",
+  "Can I use the S$58 price again at another store?":
     "换一家门店，还能再享用 S$58 的首次体验价吗？",
-  "The offer is for one trial per new guest across KOMO Singapore. You can return to either studio for a regular Waterfall session.":
-    "每位新顾客在 KOMO 新加坡仅限享用一次首次体验价。之后，您可以在任一家门店按原价预约芳香瀑布舒缓头皮SPA。",
+  "The offer is for one trial per new guest across KOMO Singapore. You can return to either store for a regular Waterfall session.":
+    "每位新顾客在 KOMO 新加坡仅限享用一次首次体验价。之后，您可以在任一家门店按原价预约香薰瀑布放松。",
   "I’ve tried Waterfall. Can I use the Advanced offer too?":
-    "体验过芳香瀑布舒缓头皮SPA，还能享用进阶护理的首次体验价吗？",
-  "The first visit offer is for one trial per new KOMO Singapore guest. You can request Advanced at its regular price on a later visit.":
+    "体验过香薰瀑布放松，还能享用进阶护理的首次体验价吗？",
+  "The first-visit offer is for one trial per new KOMO Singapore guest. You can request Advanced at its regular price on a later visit.":
     "每位新顾客在 KOMO 新加坡仅限享用一次首次体验价。下次到店，您可以按原价预约进阶头皮护理。",
   "Featured treatments":
     "特色护理",
@@ -3303,23 +3337,19 @@ export default {
   "Professional Scalp & Hair Wellness in Singapore":
     "新加坡专业头皮与头发养护",
   "Integrative Care for Your Scalp & Hair":
-    "头皮与发丝的整合式养护",
+    "头皮和头发，一起养护",
   "At KOMO, we believe beauty and confidence start at the roots. Through integration of AI Scalp & Hair Analysis, herbal science, and standardized experience, we nurture the scalp to restore balance and bring out your personal glow. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.":
     "在 KOMO，我们相信美与自信从发根开始。我们将 AI 头皮与头发检测、草本科学与标准化的服务体验融为一体，悉心养护头皮，帮助它恢复平衡，让您焕发属于自己的光彩。这不只是一次护理，更是一段走出SPA之后依然留在身上的舒缓时光。",
-  "At KOMO, we believe beauty and confidence start at the roots. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.":
-    "在 KOMO，我们相信美与自信从发根开始。这不只是一次护理，更是一段走出SPA之后依然留在身上的舒缓时光。",
   "True wellness begins":
     "真正的健康，",
   "at the roots.":
     "从发根开始。",
   "True wellness begins at the roots.":
     "真正的健康，从发根开始。",
-  "Scalp Wellness goes beyond beauty.":
-    "头皮养护不只关乎美，",
-  "It’s health, balance, and a modern lifestyle.":
-    "更关乎健康、平衡与现代生活方式。",
-  "KOMO redefines care from the roots to within, restoring the dialogue between body and mind.":
-    "KOMO 重新定义由发根至内在的养护，让身与心重新对话。",
+  "Scalp Wellness is not beauty—it’s health, balance, and a modern lifestyle.":
+    "头皮养护不只关乎美，更关乎健康、平衡与现代生活方式。",
+  "KOMO redefines care from the roots to within.":
+    "KOMO 重新定义由发根至内在的养护。",
   "We help you reconnect with balance in a fast-paced life.":
     "在快节奏的生活中，我们帮助您找回平衡。",
   "Personalised Scalp Care Process":
@@ -3339,11 +3369,11 @@ export default {
   "Scalp & Hair Care Treatment":
     "头皮与头发护理",
   "Address scalp and hair concerns through a multi-dimensional care approach.":
-    "以多维度的护理方式，回应头皮与头发的各种困扰。",
+    "针对头皮和头发的不同问题，搭配多种护理方式。",
   "Standardised In-Store Service Procedures":
     "标准化门店服务流程",
   "Standardised SOPs, refined customer experience and a results-oriented approach.":
-    "标准化的服务流程、细致的顾客体验，并以效果为导向。",
+    "流程统一，服务细致，注重效果。",
   "Service Follow-up & Optimisation":
     "服务跟进与优化",
   "Monitor post-treatment progress and continuously optimise the care plan.":
@@ -3361,7 +3391,7 @@ export default {
   "Vision":
     "愿景",
   "KOMO redefines scalp care beyond traditional wash or massage. We bring together science, herbal expertise, and AI technology to create a new standard of scalp wellness.":
-    "KOMO 重新定义头皮养护，不止于传统的洗发与按摩。我们融合科学、草本专长与 AI 技术，树立头皮健康养护的新标准。",
+    "KOMO 重新定义头皮护理，突破传统洗护与按摩的局限。我们融合科学研究、草本智慧与 AI 科技，开创头皮健康管理新标准。",
   "More than visible results, KOMO delivers professional trust, empowering customers to feel both healthy and confident.":
     "除了看得见的效果，KOMO 更带来专业上的信赖，让每一位顾客健康而自信。",
   "To become a global leading scalp and hair wellness brand, setting the benchmark through standardized SOPs and building an entrusted national brand in scalp care.":
@@ -3389,7 +3419,7 @@ export default {
   "Using 50+ herbal extracts sourced globally, our products provide gentle, health-conscious care.":
     "甄选来自全球的 50 多种草本萃取，为您带来温和而注重健康的养护。",
   "AI Scalp & Hair Analysis guides cosmetic care. It cannot diagnose a medical condition.":
-    "AI 头皮与头发检测用于指导日常养护，不提供医疗诊断。",
+    "AI 头皮与头发检测仅用于指导日常头皮护理，不具备医学诊断功能。",
   "Oily, greasy hair with unpleasant odour.":
     "头发油腻，伴有异味。",
   "Itchy, red, and tight scalp.":
@@ -3410,8 +3440,8 @@ export default {
     "受损发质",
   "Split ends, dryness, frizz, and breakage.":
     "发尾分叉、干枯毛躁、容易断裂。",
-  "KOMO Collection":
-    "KOMO 产品系列",
+  "KOMO Product Matrix":
+    "KOMO 产品矩阵",
   "Purify":
     "净化",
   "Deep cleansing":
@@ -3442,10 +3472,26 @@ export default {
     "头发造型",
   "Tailored hair styling and shaping with professional finishing care.":
     "量身打造的造型与定型，配合专业的收尾护理。",
-  "Body":
-    "身体",
-  "Holistic body care":
-    "全身养护",
-  "Holistic body and neck care to relieve stress and enhance relaxation.":
-    "肩颈与身体的整体养护，舒缓压力，加深放松。",
+  "A KOMO specialist airbrushes an ampoule along a smiling guest's parting":
+    "KOMO 护理师用喷枪沿客人的发缝喷上安瓶精华，客人面带微笑",
+  "Six KOMO ampoules on stones beside a black KOMO gua sha tool":
+    "石头上摆放着六支 KOMO 安瓶精华，旁边是一块黑色 KOMO 刮痧板",
+  "Six KOMO scalp essences in a row: Soothing, Purifying, Hydrating, Refreshing, Strengthening and Oil Balancing, 100 ml each":
+    "六款 KOMO 头皮精华排成一列：舒缓、净化、保湿、清爽、强韧、控油平衡，每瓶 100 毫升",
+  "A young woman in a cream suit sits at a café table, one hand combing through her hair":
+    "一位身穿米色西装的年轻女士坐在咖啡馆桌旁，一只手梳理着头发",
+  "A street map: KOMO marked at LANDMARK Orchard, on the corner of Orchard Road and Paterson Road, with Angullia Park on its other side, Orchard Boulevard behind it and ION Orchard across Paterson Road":
+    "街道地图：KOMO 标注在 Orchard Road 与 Paterson Road 交界处的 LANDMARK Orchard，另一侧是 Angullia Park，后方是 Orchard Boulevard，Paterson Road 对面是 ION Orchard",
+  "A street map: KOMO marked at One Holland Village, beside Holland Village Way, with Holland Road to the north, Lorong Mambong and Lorong Liput to the east and Holland Avenue beyond them":
+    "街道地图：KOMO 标注在 Holland Village Way 旁的 One Holland Village，北面是 Holland Road，东面是 Lorong Mambong 与 Lorong Liput，再往外是 Holland Avenue",
+  "KOMO on Instagram":
+    "KOMO 的 Instagram",
+  "KOMO on Facebook":
+    "KOMO 的 Facebook",
+  "KOMO on TikTok":
+    "KOMO 的 TikTok",
+  "KOMO on RedNote (Xiaohongshu)":
+    "KOMO 的小红书",
+  "KOMO on WeChat":
+    "KOMO 的微信",
 } as Record<string, string>;

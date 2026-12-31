@@ -114,7 +114,7 @@ export const outlets: Outlet[] = [
       { label: "Explore LANDMARK Orchard", href: "/locations/landmark-orchard/", primary: true },
     ],
     intro:
-      "Located in the heart of Orchard Road, our LANDMARK Orchard outlet offers a tranquil retreat from the city, with personalised head spa experiences, professional scalp analysis and dedicated scalp and hair care.",
+      "Located in the heart of Orchard Road, our LANDMARK Orchard store offers a tranquil retreat from the city, with personalised head spa experiences, professional scalp analysis and dedicated scalp and hair care.",
     routes: [
       {
         by: "By MRT",
@@ -185,7 +185,7 @@ export const outlets: Outlet[] = [
       },
     ],
     intro:
-      "Nestled within the vibrant Holland Village neighbourhood, our One Holland Village outlet offers a relaxing environment for personalised head spa experiences, professional scalp analysis and scalp and hair wellness.",
+      "Nestled within the vibrant Holland Village neighbourhood, our One Holland Village store offers a relaxing environment for personalised head spa experiences, professional scalp analysis and scalp and hair wellness.",
     routes: [
       {
         by: "By MRT",
@@ -213,7 +213,7 @@ export const outlets: Outlet[] = [
   {
     id: "greatWorld",
     name: "Great World · Coming soon",
-    text: "Our Great World studio is coming soon. Until then, visit us at LANDMARK Orchard or One Holland Village.",
+    text: "Our Great World store is coming soon. Until then, visit us at LANDMARK Orchard or One Holland Village.",
     // The building: the outlet itself is not yet open.
     photo: images.outlets.greatWorld,
     map: images.outlets.maps.greatWorld,
@@ -224,7 +224,7 @@ export const outlets: Outlet[] = [
     ],
     actions: [],
     intro:
-      "Our Great World studio is coming soon. Until then, visit us at LANDMARK Orchard or One Holland Village.",
+      "Our Great World store is coming soon. Until then, visit us at LANDMARK Orchard or One Holland Village.",
     routes: [],
   },
 ];

@@ -344,7 +344,7 @@ const SESSION_WORDS: Record<string, string> = {
 type GuideCard = { nameLines: [string, string]; description: string; view: string };
 const GUIDE_CARDS: Record<string, GuideCard> = {
   waterfall: {
-    nameLines: isZh ? ["芳香瀑布", "舒缓头皮SPA"] : ["Aromatic Waterfall", "Relaxing Scalp SPA"],
+    nameLines: isZh ? ["香薰瀑布", "放松"] : ["Aromatic Waterfall", "Relaxing Scalp SPA"],
     description: "Close your eyes as warm water flows over your scalp. Gentle steam follows, then a slow head massage once your hair is dry.",
     view: "View Aromatic Waterfall Relaxing Scalp SPA",
   },
@@ -355,7 +355,7 @@ const GUIDE_CARDS: Record<string, GuideCard> = {
     view: "View Advanced Scalp Care",
   },
   "moisturising-cuticle": {
-    nameLines: ["Moisturising Cuticle", "Hair Care"],
+    nameLines: ["Moisturising Cuticle", isZh ? "养发" : "Hair Care"],
     description:
       "If your brush catches at the ends, we’ll work a moisturising treatment through your lengths and follow with warm steam.",
     view: "View Moisturising Cuticle Hair Care",
@@ -445,7 +445,7 @@ const readyToVisit = (outlet: OutletKey, place: string): OutletSection => ({
 const FIRST_VISIT_TERMS: LocationNote = {
   id: "op-first-visit-terms",
   heading: "First visit terms",
-  text: "New to KOMO Singapore? Choose one first visit offer. Your consultation and AI Scalp & Hair Analysis are included. Appointments are subject to availability.",
+  text: "New to KOMO Singapore? Choose one first-visit offer. Your consultation and AI Scalp & Hair Analysis are included. Appointments are subject to availability.",
   // The booking terms page (unpublished: linkProps leaves it inert).
   link: { label: "View first visit terms", href: "/booking-terms/" },
 };
@@ -460,7 +460,7 @@ const closerLook = (photo: ImageSlot, focus?: string) => ({
   id: "closer-look",
   heading: "A closer look at your scalp",
   paragraphs: [
-    "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. The image cannot provide a medical diagnosis.",
+    "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. This image is for reference only.",
   ],
   photo,
   focus,
@@ -473,7 +473,7 @@ export const orchardPage: OutletPageCopy = {
   outletId: "orchard",
   hero: {
     eyebrow: "LANDMARK Orchard",
-    h1: guide("Head spa and scalp treatments in Orchard", "KOMO Wellness at LANDMARK Orchard"),
+    h1: guide("KOMO Wellness | Head spa and scalp treatments in Orchard", "KOMO Wellness at LANDMARK Orchard"),
     lead: guide(
       "Step in from Orchard Road and take the lift to Level 3. There’s time for a closer look at your scalp, a slow head massage or warm water through your hair. First visits from S$58.",
       "Come up to Level 3 at LANDMARK Orchard on Orchard Road. Inside, you can take a closer look at your scalp with a specialist or settle into the basin for a waterfall head spa.",
@@ -658,12 +658,12 @@ export const hollandVillagePage: OutletPageCopy = {
   hero: {
     eyebrow: "One Holland Village",
     h1: guide(
-      "Head spa and scalp treatments in Holland Village",
+      "KOMO Wellness | Head spa and scalp treatments in Holland Village",
       "KOMO Wellness at One Holland Village",
     ),
     lead: guide(
       "A short walk from Holland Village MRT, you’ll find us on Level 3. Come with a question about your scalp or simply for a quiet hour at the basin. First visits from S$58.",
-      "Nestled within the vibrant Holland Village neighbourhood, our One Holland Village outlet offers a relaxing environment for personalised head spa experiences, professional scalp analysis and scalp and hair wellness.",
+      "Nestled within the vibrant Holland Village neighbourhood, our One Holland Village store offers a relaxing environment for personalised head spa experiences, professional scalp analysis and scalp and hair wellness.",
     ),
     note: "7 Holland Village Way, #03-11, One Holland Village, Singapore 275748.",
     image: images.outlets.hollandVillage,
@@ -703,7 +703,7 @@ export const hollandVillagePage: OutletPageCopy = {
     heading: guide("From Holland Village MRT to our door", "Getting to One Holland Village"),
     lead: guide(
       "Take Exit B at Holland Village MRT (CC21). Walk towards Lorong Liput and Holland Village Way. Allow three to five minutes to reach the mall, then head up to Level 3.",
-      "7 Holland Village Way, #03-11, One Holland Village, Singapore 275748. Use Holland Village Way for the mall entrance. The outlet is on Level 3.",
+      "7 Holland Village Way, #03-11, One Holland Village, Singapore 275748. Use Holland Village Way for the mall entrance. The store is on Level 3.",
     ),
     routes: [
       {

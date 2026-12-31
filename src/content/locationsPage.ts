@@ -218,10 +218,10 @@ export const locationOutlets: LocationOutlet[] = [
     name: "Great World",
     short: "Great World",
     area: "Coming soon",
-    eyebrow: "Our next studio",
+    eyebrow: "Our next store",
     status: "Coming soon",
     comingSoon: true,
-    description: "We look forward to welcoming you to our new studio at Great World.",
+    description: "We look forward to welcoming you to our new store at Great World.",
     address: ["Great World, 1 Kim Seng Promenade", "Singapore 237994"],
     note: "We’ll share the opening date here.",
     // The building: the outlet itself is not yet open.
@@ -272,7 +272,7 @@ export const locationsPage = {
     ),
     /** The opening's action, to the gallery (English only). */
     action: guide<{ label: string; href: string } | undefined>(
-      { label: "Choose a studio", href: "#destinations" },
+      { label: "Choose a store", href: "#destinations" },
       undefined,
     ),
     /** The opening photograph: the Holland Village styling floor (the
@@ -283,10 +283,10 @@ export const locationsPage = {
   /** The Destination Gallery (src/sections/DestinationGallery.tsx). */
   gallery: {
     id: "destinations",
-    eyebrow: "Our studios",
+    eyebrow: "Our stores",
     // The field guide's; the owner's of 10 December 2026 on the Chinese site.
-    heading: guide("Which studio is closer to you?", "A closer look at our spaces"),
-    lead: "Both studios are on Level 3, a short walk from the MRT. Take a look inside and plan your way here.",
+    heading: guide("Which store is closer to you?", "A closer look at our spaces"),
+    lead: "Both stores are on Level 3, a short walk from the MRT. Take a look inside and plan your way here.",
     /** The outlet shown first (its place in `locationOutlets`). */
     initial: 0,
     /** Spoken labels. "{name}", "{n}", "{total}" and "{label}" are filled
@@ -314,8 +314,8 @@ export const locationsPage = {
     {
       heading: ["Where would you like to visit us?"],
       body: [
-        "Mention your preferred studio, treatment and time in your request. Our team will confirm the details with you.",
-        "Still deciding between studios? Tell us where you’ll be travelling from.",
+        "Mention your preferred store, treatment and time in your request. Our team will confirm the details with you.",
+        "Still deciding between stores? Tell us where you’ll be travelling from.",
       ],
       cta: { label: "Request a visit", href: VISIT_FORM },
       link: WHATSAPP ? { label: "Chat on WhatsApp", href: WHATSAPP } : undefined,
@@ -349,7 +349,7 @@ export const locationsPage = {
       comingSoon: {
         id: "loc-great-world",
         heading: "Great World is coming soon",
-        text: "We’re getting our Great World studio ready. For now, you can visit us at LANDMARK Orchard or One Holland Village.",
+        text: "We’re getting our Great World store ready. For now, you can visit us at LANDMARK Orchard or One Holland Village.",
         photo: images.outlets.greatWorld,
       },
       questions: [
@@ -363,8 +363,8 @@ export const locationsPage = {
           link: { label: "View first visits", href: FIRST_VISIT },
         },
         {
-          question: "Can I visit either outlet?",
-          answer: "Check the outlets listed in your offer terms before choosing a time.",
+          question: "Can I visit either store?",
+          answer: "Check the stores listed in your offer terms before choosing a time.",
         },
       ],
     },

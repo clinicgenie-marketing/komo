@@ -1,6 +1,6 @@
 /**
  * The KOMO Product Matrix (src/content/productMatrix.ts): the homepage's
- * product section in head office's review of 24 December 2026. Seven
+ * product section in head office's review of 24 December 2026. Its
  * product families as a numbered list: no product names, prices or links.
  */
 import { useId } from "react";

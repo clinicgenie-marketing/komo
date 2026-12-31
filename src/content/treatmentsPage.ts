@@ -40,7 +40,7 @@ export const treatmentsPage = {
     scope: "KOMO provides cosmetic scalp and hair care. A doctor can assess ongoing symptoms or concerns about hair loss.",
     links: [
       { label: "Plan your first visit", href: "/first-visit/" },
-      { label: "Find a studio", href: "/locations/" },
+      { label: "Find a store", href: "/locations/" },
     ],
   },
 };

@@ -23,7 +23,7 @@
  * first, close-up beside them; no points or lines (there is no clean run
  * for them). Reduced motion: everything is shown at once.
  * ------------------------------------------------------------------------- */
-import { Fragment, useLayoutEffect, useRef } from "react";
+import { Fragment, useLayoutEffect, useRef, type CSSProperties } from "react";
 import { heroConcerns } from "@/content/hero";
 import { responsive } from "@/lib/media";
 
@@ -192,7 +192,7 @@ export function HeroConcerns() {
       ref={blockRef}
       data-connector="off"
       /* More than three concerns (head office's six, 24 December 2026):
-         words only, in two columns; the pictures, points and lines are for
+         an icon and words, in two columns on a phone; the pictures, points and lines are for
          three (index.css, "hero-concerns[data-plain]"). */
       data-plain={heroConcerns.cards.length > 3 ? "" : undefined}
     >
@@ -248,6 +248,12 @@ export function HeroConcerns() {
                 onPointerLeave={() => setHot(null)}
               >
                 <div className="hero-concern-text">
+                  {/* Decorative: the name beside it says the same. */}
+                  <span
+                    className="hero-concern-icon"
+                    style={{ "--icon": `url("${card.icon}")` } as CSSProperties}
+                    aria-hidden="true"
+                  />
                   <h3 className="hero-concern-title">{card.title}</h3>
                   <p className="hero-concern-body">{emphasised(card.body)}</p>
                 </div>

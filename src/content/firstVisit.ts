@@ -45,13 +45,13 @@ export const chapterOrder: VisitChapter[] = ["mirror", "basin"];
  */
 export const visitPhotos: VisitPhoto[] = [
   {
-    ...images.journey.scanning,
+    ...images.process.consultation,
     caption: "Professional In-depth One-on-One Consultation",
     body: "Understand each customer’s needs and lifestyle habits.",
     chapter: "mirror",
   },
   {
-    ...images.journey.imaging,
+    ...images.process.analysis,
     // Its own Chinese: the hero's eyebrow shares the English words.
     caption: "AI Scalp & Hair Analysis",
     body: "AI-powered assessment of key scalp health indicators.",
@@ -60,27 +60,26 @@ export const visitPhotos: VisitPhoto[] = [
     chapter: "mirror",
   },
   {
-    ...images.journey.discussion,
+    ...images.process.plan,
     caption: "Personalised Treatment Plan",
     body: "Professional analysis to identify and recommend the most suitable treatment plan.",
     chapter: "mirror",
   },
   {
-    ...images.journey.cleansing,
+    ...images.process.treatment,
     // Its own Chinese: "At the basin" is also a section's eyebrow.
     caption: "Scalp & Hair Care Treatment",
     body: "Address scalp and hair concerns through a multi-dimensional care approach.",
     chapter: "basin",
   },
   {
-    ...images.journey.massage,
+    ...images.process.service,
     caption: "Standardised In-Store Service Procedures",
     body: "Standardised SOPs, refined customer experience and a results-oriented approach.",
     chapter: "basin",
   },
-  // The therapist mists Scalp Balancing Essence onto the guest's scalp.
   {
-    ...images.journey.care,
+    ...images.process.followUp,
     caption: "Service Follow-up & Optimisation",
     body: "Monitor post-treatment progress and continuously optimise the care plan.",
     chapter: "basin",

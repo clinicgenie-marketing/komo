@@ -5,14 +5,13 @@ export const approach = {
   h2: "True wellness begins at the roots.",
   // The heading's two lines (the owner, 24 December 2026: "title in 2 lines").
   h2Lines: ["True wellness begins", "at the roots."],
-  // The bold opening line, in two lines and without the dash (the owner,
-  // 28 December 2026).
-  statement: [
-    "Scalp Wellness goes beyond beauty.",
-    "It’s health, balance, and a modern lifestyle.",
-  ],
+  // The bold opening line, head office's words as supplied (second round,
+  // 31 December 2026).
+  statement: ["Scalp Wellness is not beauty—it’s health, balance, and a modern lifestyle."],
   body: [
-    "KOMO redefines care from the roots to within, restoring the dialogue between body and mind.",
+    // Head office's line without its "restoring the dialogue between body
+    // and mind" (point 18, strictly scalp and hair, 31 December 2026).
+    "KOMO redefines care from the roots to within.",
     "We help you reconnect with balance in a fast-paced life.",
   ],
   link: { label: "About KOMO", href: "/about/" },

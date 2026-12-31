@@ -16,7 +16,7 @@ export const faqs = [
       "Single visit and trial conditions need to be checked for the session you choose. The quote request asks about package requirements and optional extras before you commit to a booking.",
   },
   {
-    question: "I’ve seen a first visit offer. Which price applies?",
+    question: "I’ve seen a first-visit offer. Which price applies?",
     answer:
       "Send its name or a screenshot with your enquiry. The team can check the dates, eligibility and total for your chosen session.",
   },

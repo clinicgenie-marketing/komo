@@ -322,21 +322,21 @@
    second action. No entrance of their own. ---- */
 /* One box (the owner, 21 December 2026; the six markets inside it, 24
    December 2026: "KOMO in six markets line can be inside the review box",
-   so the first visits sit higher): a thin linen outline on a faint linen
-   wash. Above, the Orchard listing (the storefront in a circle on the
+   so the first visits sit higher), in KOMO cream on the green (the owner,
+   31 December 2026). Above, the Orchard listing (the storefront in a circle on the
    left, its name, address and rating stacked on the right); beneath a
    fine rule, KOMO in six markets, its label and link on one line, under
    the listing's words. */
 .trials-proof {
   --proof-photo: clamp(76px, 9vw, 104px);
   --proof-gap: clamp(18px, 3vw, 32px);
-  background: color-mix(in srgb, var(--trials-ink) 6%, transparent);
-  border: 1px solid color-mix(in srgb, var(--trials-ink) 32%, transparent);
+  background: var(--komo-cream);
   border-radius: 20px;
   display: flex;
   flex-direction: column;
   list-style: none;
-  margin: 0 auto clamp(40px, 6svh, 64px);
+  /* A clear gap before the heading (the owner, 30 December 2026). */
+  margin: 0 auto clamp(64px, 11svh, 112px);
   max-width: 100%;
   padding: clamp(16px, 2.5vw, 24px) clamp(20px, 3.5vw, 40px) clamp(14px, 2vw, 20px) clamp(16px, 2.5vw, 24px);
   text-align: left;
@@ -458,16 +458,16 @@
   display: grid;
   gap: 8px;
   justify-items: center;
-  margin: clamp(40px, 6svh, 64px) auto 0;
+  /* Well clear of the prices above (the owner, 30 December 2026). */
+  margin: clamp(64px, 11svh, 112px) auto 0;
   text-align: center;
 }
 
 .trials-terms .trials-proof-text {
   margin-inline: auto;
-  /* Two or three even lines in place of one line the width of the screen
-     (the owner, 24 December 2026: "why is it in 1 whole line? split it
-     up"); the link on a line of its own beneath. */
-  max-width: 54ch;
+  /* Two even lines (the owner, 30 December 2026); narrower screens wrap
+     to more. The link on a line of its own beneath. */
+  max-width: 76ch;
   text-wrap: balance;
 }
 
@@ -530,6 +530,20 @@
   right: -12%;
   top: calc(var(--dip) * -1);
   z-index: 1;
+}
+
+/* The homepage, tablets and computers: the banner's own photograph runs
+   down into the curve (hero-banner.css), over the top of the green, in
+   place of the ivory (the owner, 31 December 2026). On phones the words
+   are at the banner's foot, so the ivory stays. */
+@media (min-width: 761px) {
+  .hb + .trials--inline {
+    margin-top: calc(-1 * var(--dip));
+  }
+
+  .hb + .trials--inline .trials-dip {
+    display: none;
+  }
 }
 
 /* Under an ivory section (First Visit, the outlets' pages): the ivory

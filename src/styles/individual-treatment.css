@@ -702,7 +702,7 @@ g[data-on] > .tt-spot-bridge {
   width: 100%;
 }
 
-/* The card at the Care Journey's edge (index.css --care-edge), so the
+/* The card at the page's content edge, so the
    bottle and the guest stay clear to its right. */
 .tt-wide-inner {
   padding: clamp(40px, 8svh, 88px) max(var(--pad), calc(50vw - 640px));
@@ -2448,4 +2448,15 @@ html[data-palette] :is(.tt--signature, .tt--advanced, .tt--waterfall, .tt--moist
    screen, so it keeps the page's one step between sections. */
 .tt--moisturising-cuticle .tt-lens-section:not(:has(.tt-lens-time)) {
   min-height: 0;
+}
+
+/* The narrowest phones: the heading takes a second line rather than run
+   past the edge of the screen (31 December 2026). */
+@media (max-width: 359px) {
+  .tt-gallery-concerns-heading {
+    line-height: 1.2;
+    text-align: center;
+    text-wrap: balance;
+    white-space: normal;
+  }
 }

@@ -28,7 +28,7 @@ export type Detail = keyof Details;
 export const DETAILS: { field: Detail; required: boolean }[] = [
   { field: "firstName", required: true },
   { field: "lastName", required: false },
-  { field: "phone", required: false },
+  { field: "phone", required: true },
   { field: "email", required: true },
   { field: "message", required: false },
 ];
@@ -42,17 +42,18 @@ export function emptyDetails(): Details {
   return { firstName: "", lastName: "", email: "", phone: "", message: params.get("message") ?? "" };
 }
 
-/** First name and email are required; a phone number, when given, must be
-    one the outlet can call. The server checks the same (api/visit-request.ts). */
+/** First name, phone and email are required (MASE books no visit without a
+    mobile number: found in its sandbox, 29 December 2026); the phone number
+    must be one the outlet can call. The server checks the same
+    (api/visit-request.ts). */
 export function detailErrors(values: Details): Partial<Record<Detail, string>> {
   const copy = page.form.fields;
   const errors: Partial<Record<Detail, string>> = {};
   if (!values.firstName.trim()) errors.firstName = copy.firstName.error;
   if (!values.email.trim()) errors.email = copy.email.error;
   else if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) errors.email = copy.email.invalid;
-  if (values.phone.trim() && values.phone.replace(/\D/g, "").length < 8) {
-    errors.phone = copy.phone.invalid;
-  }
+  if (!values.phone.trim()) errors.phone = copy.phone.error;
+  else if (values.phone.replace(/\D/g, "").length < 8) errors.phone = copy.phone.invalid;
   return errors;
 }
 

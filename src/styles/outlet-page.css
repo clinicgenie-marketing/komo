@@ -137,15 +137,8 @@ html[data-palette] .op .care,
   --care-foot: var(--warm-ivory);
 }
 
-/* Desktop, where the experience's photograph runs edge to edge straight
-   after the photographs' dock (the owner, 11 December 2026): no fade of
-   the ground over the photograph's top (index.css, .care::before), it
-   starts at a clean edge; and more room between the dock and that edge. */
+/* Room between the photographs' dock and the experience. */
 @media (min-width: 1024px) {
-  .op .care::before {
-    content: none;
-  }
-
   .op .outlets.outlets--single {
     margin-bottom: clamp(56px, 9svh, 110px);
   }
@@ -327,10 +320,6 @@ html[data-palette] .op .care,
   --trials-quiet: var(--charcoal);
   --trials-line: var(--accent-eucalyptus);
   max-width: calc(1240px + 2 * var(--pad));
-  /* On desktop the experience's scroll hold draws this section up over its
-     own foot (index.css, --care-out), so this section is drawn over it,
-     as Find your KOMO is on the homepage: otherwise that section's ground
-     would cover the heading here. */
   position: relative;
   z-index: 1;
 }
@@ -741,12 +730,6 @@ html[data-palette] .op .care,
 
 /* ---- The six steps and the close as on Your First Visit (the owner,
    21 December 2026; first-visit-page.css). ---- */
-/* The six steps: no "01 / 06" counter on the photograph as on Your First Visit (the
-   owner, 21 December 2026). */
-.op .care-chip {
-  display: none;
-}
-
 /* The close's curve without a flat ivory band at the sides; the same
    ellipse as the site's own rim (index.css .ritual::before: 124% wide, its
    ends past the screen), so the line meets the edges at a gentle slope (the owner,
@@ -767,8 +750,8 @@ html[data-palette] .op .care,
   mask-image: radial-gradient(62% calc(var(--fvp-rim) * 2) at 50% calc(var(--fvp-rim) * -1), transparent 99.5%, #000 100%);
 }
 
-/* No ivory at all: the green rises over the photograph's foot, its curved
-   top edge lying on the picture (the owner, 21 December 2026). */
+/* No ivory at all: the green rises over the steps' foot, its curved top
+   edge lying on the picture (the owner, 21 December 2026). */
 .op .care + .ritual {
   margin-top: calc(var(--fvp-rim) * -1);
   padding-top: calc(var(--ritual-dawn) * 0.9 + clamp(12px, 2svh, 28px) + var(--fvp-rim));
@@ -776,31 +759,10 @@ html[data-palette] .op .care,
   z-index: 1;
 }
 
-/* The photograph runs on under the green's curve, so the curve lies on the
-   picture, not on ivory. */
-.op {
-  --fvp-rim: clamp(36px, 6vw, 84px);
-}
-
-@media (min-width: 1024px) {
-  .op .care-figure {
-    margin-bottom: calc(var(--fvp-rim) * -1);
-  }
-}
-
 /* The questions on First Visit's leaf ground (the owner, 21 December 2026;
    considered-care.css .fvc--botanical), settling out of the ivory above. */
 .op .op-faq {
   --fvc-top: var(--warm-ivory);
-}
-
-/* No ease-out after the last step, as on Your First Visit (the owner,
-   21 December 2026): no strip of ivory between the photograph's foot and
-   the green's curve while scrolling. */
-@media (min-width: 1024px) and (min-height: 700px) {
-  .op .care:not([data-still]) {
-    --care-out: 0svh;
-  }
 }
 
 /* The leaves' photograph fades in from nothing at the questions' top edge,

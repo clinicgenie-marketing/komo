@@ -85,7 +85,7 @@ export type ArrivalWay = {
 export type ArrivalMap = {
   image: ImageSlot;
   /** The credit the map's source asks for, set small in its corner. */
-  credit?: { label: string; href: string };
+  credit?: { label: string };
   /** The outlet's own marker on the picture: where its halo is centred. */
   destination: MapPoint;
   /** Which part of the picture stays in view where its frame is narrower
@@ -298,9 +298,9 @@ export function ArrivalJourney({
               )}
             </div>
             {map.credit ? (
-              <a className="aj-map-credit" href={map.credit.href} target="_blank" rel="noreferrer">
+              <span className="aj-map-credit">
                 {map.credit.label}
-              </a>
+              </span>
             ) : null}
           </div>
           {/* Which way the map and the directions are set to. The same

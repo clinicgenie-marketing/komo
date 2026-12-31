@@ -59,7 +59,11 @@ export function OrchardTrials({
   closing = true,
   anchor = "orchard-trials",
   proof = true,
+  terms = true,
 }: {
+  /** The "First visit terms" note under the cards (not on First Visit:
+      head office, point 30). */
+  terms?: boolean;
   /** The Orchard listing above the heading (the homepage only: another
       page has its own outlet's details). */
   proof?: boolean;
@@ -146,8 +150,6 @@ export function OrchardTrials({
           : ({ "--closing-image": `url("${mediaUrl(GROUND, 1672, 1)}")` } as React.CSSProperties)
       }
       aria-labelledby={`${id}-heading`}
-      // Light header controls over the green.
-      data-header-tone="light"
     >
       {/* After the hero's sequence (the homepage): scroll room over the
           hero's last stretch, while the stage below is held on screen
@@ -278,11 +280,12 @@ export function OrchardTrials({
         </TrialCollection>
 
         {/* Under the cards (Phase 1 field guide). */}
-        {guide ? (
+        {guide && terms ? (
           <div className="trials-terms">
             <h3 className="trials-proof-heading">{guide.terms.heading}</h3>
             <p className="trials-proof-text">
-              {guide.terms.text}{" "}
+              {/* Its own element, so Chinese words stay whole (zhTypeset.ts). */}
+              <span>{guide.terms.text}</span>{" "}
               <a className="trials-proof-link" {...linkProps(guide.terms.link.href)}>
                 <span>{guide.terms.link.label}</span> <Arrow />
               </a>

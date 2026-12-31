@@ -42,7 +42,7 @@ const PRESS_DROP = { radius: 5, strength: 4.5 };
 
 /** Head office (24 December 2026) asked for no water ripple; the owner's
     boss decided the same day to keep it. Set to false to switch it off. */
-const WATER_RIPPLE = true;
+const WATER_RIPPLE = false;
 
 export function createWaterRipple(
   section: HTMLElement,

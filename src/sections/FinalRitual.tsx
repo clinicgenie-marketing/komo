@@ -187,8 +187,6 @@ export function FinalRitual({
       className={bare ? "ritual ritual--bare" : "ritual"}
       aria-labelledby={bare ? labelledBy : (labelledBy ?? `${id}-heading`)}
       aria-hidden={(bare && !children) || undefined}
-      // Light header controls over the green.
-      data-header-tone="light"
     >
       <canvas className="ritual-water" ref={rippleRef} aria-hidden="true" />
 

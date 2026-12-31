@@ -61,7 +61,7 @@ export const policyPages: Record<"privacy" | "websiteTerms" | "bookingTerms", Po
       {
         heading: "Information in an enquiry",
         blocks: [
-          "When you request a visit, the information may include your name, contact details, preferred outlet, service interest, preferred timing and the message you choose to send.",
+          "When you request a visit, the information may include your name, contact details, preferred store, service interest, preferred timing and the message you choose to send.",
           "Please provide only information relevant to your enquiry. Do not submit identification documents, medical records or sensitive photographs through the general website form.",
         ],
       },
@@ -157,13 +157,13 @@ export const policyPages: Record<"privacy" | "websiteTerms" | "bookingTerms", Po
         heading: "Service information",
         blocks: [
           "Service descriptions help explain the purpose of a service. They do not guarantee a result or establish that a service is suitable for everyone. The cosmetic care and spa services described are not medical diagnosis or treatment.",
-          "Confirm the service details, total price and applicable terms with the outlet before agreeing to proceed. If published information appears inconsistent with a quotation or offer, ask for clarification before paying.",
+          "Confirm the service details, total price and applicable terms with the store before agreeing to proceed. If published information appears inconsistent with a quotation or offer, ask for clarification before paying.",
         ],
       },
       {
         heading: "Enquiries and appointments",
         blocks: [
-          "Submitting a form or selecting a WhatsApp or telephone link does not by itself confirm an appointment or complete a purchase. An appointment is confirmed when the outlet confirms the details with you.",
+          "Submitting a form or selecting a WhatsApp or telephone link does not by itself confirm an appointment or complete a purchase. An appointment is confirmed when the store confirms the details with you.",
           "Any applicable trial, booking or purchase terms should be made available before you commit.",
           { link: "Read booking and trial information", href: "/booking-terms/" },
         ],
@@ -232,14 +232,14 @@ export const policyPages: Record<"privacy" | "websiteTerms" | "bookingTerms", Po
       {
         heading: "Before you confirm a visit",
         blocks: [
-          "A website enquiry is a request to discuss a visit. Your appointment is confirmed only after the outlet confirms the service, location, date and time with you.",
+          "A website enquiry is a request to discuss a visit. Your appointment is confirmed only after the store confirms the service, location, date and time with you.",
           "Before agreeing to proceed, check the full amount payable and the terms that apply to your appointment or purchase.",
         ],
       },
       {
-        heading: "First visit offers",
+        heading: "First-visit offers",
         blocks: [
-          "Ask whether a first visit offer is currently available for your chosen service and outlet. Confirm the eligibility requirements, included service, total price and any offer end date.",
+          "Ask whether a first-visit offer is currently available for your chosen service and store. Confirm the eligibility requirements, included service, total price and any offer end date.",
           "Do not assume that a price shown on an older advertisement or brochure still applies. The applicable offer and its conditions should be clear before you make a payment.",
         ],
       },
@@ -253,8 +253,8 @@ export const policyPages: Record<"privacy" | "websiteTerms" | "bookingTerms", Po
       {
         heading: "Changing or cancelling an appointment",
         blocks: [
-          "Contact the outlet if you need to change or cancel a visit. Before confirming a booking, ask what notice is required and whether any deposit or charge may be affected.",
-          "If you expect to arrive late, contact the outlet to ask whether the service can still go ahead or needs to be rearranged.",
+          "Contact the store if you need to change or cancel a visit. Before confirming a booking, ask what notice is required and whether any deposit or charge may be affected.",
+          "If you expect to arrive late, contact the store to ask whether the service can still go ahead or needs to be rearranged.",
         ],
       },
       {
@@ -267,8 +267,8 @@ export const policyPages: Record<"privacy" | "websiteTerms" | "bookingTerms", Po
       {
         heading: "Questions about an offer or booking",
         blocks: [
-          "If anything about the price, eligibility or arrangements is unclear, contact KOMO before making a payment or travelling to the outlet.",
-          { link: "Contact an outlet", href: "/locations/" },
+          "If anything about the price, eligibility or arrangements is unclear, contact KOMO before making a payment or travelling to the store.",
+          { link: "Contact a store", href: "/locations/" },
           // The brief's primary action (its link table lists /first-visit/;
           // the primary enquiry destination is the form, now on /contact/).
           { link: "Request a visit", href: VISIT_FORM },
@@ -290,7 +290,7 @@ export const policyPages: Record<"privacy" | "websiteTerms" | "bookingTerms", Po
         "Current trial offer and validity: unconfirmed.",
         "Tax basis: unconfirmed.",
         "Eligibility: unconfirmed.",
-        "Outlet coverage: unconfirmed.",
+        "Store coverage: unconfirmed.",
         "Inclusions: unconfirmed.",
         "Deposits: unconfirmed.",
         "Cancellation notice: unconfirmed.",

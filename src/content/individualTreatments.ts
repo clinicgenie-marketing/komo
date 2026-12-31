@@ -310,7 +310,7 @@ const trialItem = (id: string, minutes: string, extra: Partial<TreatmentComparis
 const closingFor = (name: string, short: string, cta: TreatmentCta): FinalRitualInvitation => ({
   heading: [`Request ${name} at KOMO`],
   body: [
-    `Choose the KOMO outlet that suits you best. Your voucher holds the ${short} price, and our team will be in touch to confirm your appointment.`,
+    `Choose the KOMO store that suits you best. Your voucher holds the ${short} price, and our team will be in touch to confirm your appointment.`,
   ],
   cta,
 });
@@ -366,7 +366,7 @@ const chinesePages: Record<PageKey, IndividualTreatment> = {
     id: "signature",
     route: "/treatments/scalp-care/signature/",
     hero: {
-      h1: "Scalp Care at KOMO Outlets",
+      h1: "Scalp Care at KOMO Stores",
       title: "KOMO Signature Scalp Care",
       intro:
         "You know how your scalp feels on the way home. We want to know how it felt when you left the house, too. That difference helps your specialist understand what brings you in.",
@@ -466,7 +466,7 @@ const chinesePages: Record<PageKey, IndividualTreatment> = {
     id: "waterfall",
     route: "/treatments/head-spa/waterfall/",
     hero: {
-      h1: "Head Spa at KOMO Outlets",
+      h1: "Head Spa at KOMO Stores",
       title: OFFICIAL_NAMES[WATERFALL],
       // The sheet's description, its first paragraph.
       intro: menuSession(WATERFALL).description[0],
@@ -616,7 +616,7 @@ const chineseAdvanced: IndividualTreatment = {
   id: "advanced",
   route: "/treatments/scalp-care/advanced/",
   hero: {
-    h1: "Scalp Care at KOMO Outlets",
+    h1: "Scalp Care at KOMO Stores",
     title: "KOMO Advanced Scalp Care",
     intro:
       "Based on your scalp’s condition, one focused solution is selected from four advanced directions and built into a single advanced protocol.",
@@ -766,7 +766,7 @@ const readyToVisit = (href: string): FinalRitualInvitation => ({
   // The guide: "Choose your outlet, treatment and time in KOMO’s booking
   // system." The visit form asks for the outlet and treatment; the team
   // confirms the time (the closing's earlier words).
-  body: ["Tell us which studio and time suit you. We’ll be in touch to confirm your treatment, date and time."],
+  body: ["Tell us which store and time suit you. We’ll be in touch to confirm your treatment, date and time."],
   cta: { label: "Request a visit", href },
 });
 
@@ -785,7 +785,7 @@ const sessionSteps = (items: string[], note: string, photos?: ImageSlot[]) => ({
 const closerLook = {
   heading: "A closer look at your scalp",
   paragraphs: [
-    "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. The image cannot provide a medical diagnosis.",
+    "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. This image is for reference only.",
   ],
   photos: {
     main: { image: images.mirror.partingMale, focus: "60% 50%" },
@@ -822,7 +822,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
     consultation: {
       heading: "A closer look at your scalp",
       paragraphs: [
-        "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. The image cannot provide a medical diagnosis.",
+        "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. This image is for reference only.",
       ],
       photos: {
         main: { image: images.mirror.partingMale, focus: "60% 50%" },
@@ -925,7 +925,7 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
           ],
         },
         {
-          heading: "Can I use the S$88 first visit offer for Signature?",
+          heading: "Can I use the S$88 first-visit offer for Signature?",
           paragraphs: [
             "The S$88 scalp care offer is for Advanced Scalp Care. If you prefer a shorter session without gua sha, ask us for the price of one Signature visit.",
           ],
@@ -1090,9 +1090,9 @@ const englishPages: Record<PageKey, IndividualTreatment> = {
           ],
         },
         {
-          heading: "Can I use the S$58 price again at another studio?",
+          heading: "Can I use the S$58 price again at another store?",
           paragraphs: [
-            "The offer is for one trial per new guest across KOMO Singapore. You can return to either studio for a regular Waterfall session.",
+            "The offer is for one trial per new guest across KOMO Singapore. You can return to either store for a regular Waterfall session.",
           ],
         },
       ]),
@@ -1286,7 +1286,7 @@ const englishAdvanced: IndividualTreatment = {
   consultation: {
     heading: "A closer look at your scalp",
     paragraphs: [
-      "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. The image cannot provide a medical diagnosis.",
+      "With AI Scalp & Hair Analysis, you and your specialist can see the skin around your roots, even at the back of your head. What you see together helps guide your choice of care. This image is for reference only.",
     ],
     photos: {
       // The long-haired guest at the scalp camera (Moisturising Cuticle's
@@ -1412,7 +1412,7 @@ const englishAdvanced: IndividualTreatment = {
       {
         heading: "I’ve tried Waterfall. Can I use the Advanced offer too?",
         paragraphs: [
-          "The first visit offer is for one trial per new KOMO Singapore guest. You can request Advanced at its regular price on a later visit.",
+          "The first-visit offer is for one trial per new KOMO Singapore guest. You can request Advanced at its regular price on a later visit.",
         ],
       },
       {
