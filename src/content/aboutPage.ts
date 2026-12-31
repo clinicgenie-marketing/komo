@@ -76,7 +76,7 @@ export const aboutPage = {
     // lines).
     headline: [
       "Refinement in every detail",
-      "Personalization for every scalp",
+      "Personalisation for every scalp",
       "Confidence in every moment",
     ],
     // One paragraph (the owner, 17 December 2026: the second sentence
@@ -84,7 +84,7 @@ export const aboutPage = {
     // begins the second, "the gentle rhythm of massage." is the third.
     // Wide screens keep these lines; narrower ones let it flow.
     lead: [
-      "At KOMO, we believe beauty and confidence start at the roots. Through integration of AI Scalp & Hair Analysis, herbal science, and standardized experience, we nurture the scalp to restore balance and bring out your personal glow. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.",
+      "At KOMO, we believe beauty and confidence start at the roots. Through integration of AI Scalp & Hair Analysis, herbal science, and standardised experience, we nurture the scalp to restore balance and bring out your personal glow. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.",
     ],
     photo: {
       // The owner's photograph of 31 December 2026: the Orchard store.
@@ -118,7 +118,7 @@ export const aboutPage = {
       },
       {
         title: "Vision",
-        text: "To become a global leading scalp and hair wellness brand, setting the benchmark through standardized SOPs and building an entrusted national brand in scalp care.",
+        text: "To become a global leading scalp and hair wellness brand, setting the benchmark through standardised SOPs and building an entrusted national brand in scalp care.",
       },
     ],
     paragraphs: [

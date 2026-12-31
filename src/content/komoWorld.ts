@@ -53,7 +53,7 @@ export const komoWorld = {
   /** "{n}" is the number of stores open; "{n}" in `soonCount` those to come. */
   outlet: "{n} store open",
   outlets: "{n} stores open",
-  soonCount: ", {n} coming soon",
+  soonCount: " · {n} opening soon",
   soon: "Opening soon",
   linksHeading: "Find KOMO online",
   linkNames: {

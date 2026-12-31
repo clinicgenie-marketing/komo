@@ -3150,7 +3150,7 @@ export default {
     "{n} 家门店营业中",
   "{n} stores open":
     "{n} 家门店营业中",
-  ", {n} coming soon":
+  " · {n} opening soon":
     " · 另有 {n} 家即将开业",
   "Can I use the S$88 first-visit offer for Signature?":
     "经典头皮护理也适用 S$88 首次体验价吗？",
@@ -3338,7 +3338,7 @@ export default {
     "新加坡专业头皮与头发养护",
   "Integrative Care for Your Scalp & Hair":
     "头皮和头发，一起养护",
-  "At KOMO, we believe beauty and confidence start at the roots. Through integration of AI Scalp & Hair Analysis, herbal science, and standardized experience, we nurture the scalp to restore balance and bring out your personal glow. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.":
+  "At KOMO, we believe beauty and confidence start at the roots. Through integration of AI Scalp & Hair Analysis, herbal science, and standardised experience, we nurture the scalp to restore balance and bring out your personal glow. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.":
     "在 KOMO，我们相信美与自信从发根开始。我们将 AI 头皮与头发检测、草本科学与标准化的服务体验融为一体，悉心养护头皮，帮助它恢复平衡，让您焕发属于自己的光彩。这不只是一次护理，更是一段走出SPA之后依然留在身上的舒缓时光。",
   "True wellness begins":
     "真正的健康，",
@@ -3380,7 +3380,7 @@ export default {
     "跟进护理后的状况，持续优化护理方案。",
   "Refinement in every detail":
     "每一处细节，皆见精致",
-  "Personalization for every scalp":
+  "Personalisation for every scalp":
     "每一寸头皮，专属定制",
   "Confidence in every moment":
     "每一个时刻，自信从容",
@@ -3394,7 +3394,7 @@ export default {
     "KOMO 重新定义头皮护理，突破传统洗护与按摩的局限。我们融合科学研究、草本智慧与 AI 科技，开创头皮健康管理新标准。",
   "More than visible results, KOMO delivers professional trust, empowering customers to feel both healthy and confident.":
     "除了看得见的效果，KOMO 更带来专业上的信赖，让每一位顾客健康而自信。",
-  "To become a global leading scalp and hair wellness brand, setting the benchmark through standardized SOPs and building an entrusted national brand in scalp care.":
+  "To become a global leading scalp and hair wellness brand, setting the benchmark through standardised SOPs and building an entrusted national brand in scalp care.":
     "成为全球领先的头皮与头发养护品牌，以标准化服务流程树立行业标杆，打造值得信赖的头皮养护国民品牌。",
   "KOMO Philosophy":
     "KOMO 理念",

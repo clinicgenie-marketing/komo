@@ -44,7 +44,7 @@ export const home = {
     h1: "Professional Scalp & Hair Wellness in Singapore",
     title: "Integrative Care for Your Scalp & Hair",
     // Head office's paragraph, whole (second round, 31 December 2026).
-    lead: "At KOMO, we believe beauty and confidence start at the roots. Through integration of AI Scalp & Hair Analysis, herbal science, and standardized experience, we nurture the scalp to restore balance and bring out your personal glow. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.",
+    lead: "At KOMO, we believe beauty and confidence start at the roots. Through integration of AI Scalp & Hair Analysis, herbal science, and standardised experience, we nurture the scalp to restore balance and bring out your personal glow. More than a treatment, it’s a moment of wellness that stays with you beyond the SPA.",
     primary: { label: "Explore first visit treatments", href: "#orchard-trials" },
     /** Beside the button (the owner's content check, 24 December 2026). */
     price: "First visits from S$58",
